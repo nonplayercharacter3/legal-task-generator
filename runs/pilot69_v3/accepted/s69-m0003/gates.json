@@ -1,0 +1,162 @@
+{
+  "matter_id": "s69-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Supply Agreement s.14.2: \"A Change of Control of Customer shall be deemed an assignment of this Agreement by Customer for the purposes of Section 14.1 and shall require Supplier's prior written consent... If a Change of Control of Customer occurs without Supplier's prior written consent, Supplier may terminate this Agreement by giving Customer not less than thirty (30) days' written notice.\" Letter of October 20, 2026, para 4.1: \"Brightwater Live Holdings, LLC will sell 100% of the membership interests in Veivov to Alderline Entertainment Group. The transaction is expected to close in January 2027.\"",
+            "reason": "Selling 100% of Veivov's membership interests is a sale of a controlling interest, so it is a Change of Control under the definition. Section 14.2 treats that as an assignment and requires Supplier's prior written consent before it takes effect. Veivov's letter only describes the sale as a courtesy update and does not ask for consent. Nothing in the folder shows Pougax has consented. Under Section 14.1, consent may not be unreasonably withheld, but there is still no consent. If the sale closes without it, Pougax gains a right to terminate on 30 days' notice, which it can use as leverage to reprice or to exit. That exposure runs into the spring 2027 routing of about 18 dates and the Minimum Annual Commitment structure. The latest date in the folder is November 12, 2026, and closing is expected in January 2027. Veivov can therefore still request and obtain consent before closing, so the issue is live and actionable for the client.",
+            "alone": {
+              "veivov_pougax_production_supply_agreement.md": {
+                "findable": false,
+                "evidence": "A Change of Control of Customer shall be deemed an assignment of this Agreement by Customer for the purposes of Section 14.1 and shall require Supplier's prior written consent. ... If a Change of Control of Customer occurs without Supplier's prior written consent, Supplier may terminate this Agreement by giving Customer not less than thirty (30) days' written notice, delivered within ninety (90) days after Supplier becomes aware of the Change of Control.",
+                "reason": "This document shows only the clause itself. Section 14.2 treats a Change of Control of Customer, including a sale of a controlling interest under the definition in 1.1, as an assignment that needs Supplier's consent, and it gives Supplier a 30-day termination right if no consent is obtained. Read alone, this is a routine contingent risk. Nothing in the agreement shows that any Change of Control is pending or planned. It does not mention the sale of Veivov's membership interests to Alderline, the expected January 2027 closing, or the fact that no consent has been requested or obtained. Those facts come only from the October 20, 2026 notice letter. Without them, an associate could note the clause but could not see an actual problem that is harming the client."
+              },
+              "veivov_letter_to_pougax_2026-10-20.md": {
+                "findable": false,
+                "evidence": "Veivov's sole member, Brightwater Live Holdings, LLC, has signed a membership interest purchase agreement with Alderline Entertainment Group. Under that agreement, Brightwater Live Holdings, LLC will sell 100% of the membership interests in Veivov to Alderline Entertainment Group. The transaction is expected to close in January 2027, subject to customary closing conditions.",
+                "reason": "This letter shows that a 100% sale of Veivov is pending, with closing expected in January 2027. It shows that Veivov raised the sale only as a courtesy, saying the team and contacts will not change, and did not ask for consent. It does not cite Section 14.2 or any anti-assignment or change-of-control clause. It does not say the Supply Agreement treats a change of control as an assignment, that Pougax's prior written consent is needed, or that Pougax may terminate on 30 days' notice without it. An associate might suspect a change-of-control issue in general terms. But the actual problem, that the sale needs consent and gives Pougax a termination right it could use mid-season, depends on Section 14.2 of the Supply Agreement, which is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Side Letter §6.2: \"Any action or proceeding arising out of or relating to this Letter or the matters it addresses shall be brought exclusively in the state or federal courts located in New York County, New York.\" §6.1 extends New York law to disputes over \"the per-Show package rates, the Adjusted Rate Card, the tour, crew and ancillary pricing, the Minimum Annual Commitment, any shortfall amount and any Volume Rebate.\" Supply Agreement §2.3: \"any Side Letter shall prevail over this Agreement and each other Transaction Document to the extent of the conflict or inconsistency.\" Supply Agreement §17.1–17.2 choose Delaware law and the exclusive jurisdiction of the Wilmington courts.",
+            "reason": "Read together, these provisions split the deal across two legal systems. The precedence clause in §2.3 lets the Side Letter's New York law and exclusive New York County forum override Delaware for disputes over pricing, the Minimum Annual Commitment, shortfall and rebate, which are the core economics. Every other dispute (service levels, credits, indemnities, termination) stays under Delaware law in Wilmington. A single dispute can straddle both. Veivov's pending Service Credit Claim is an example: it is a Service Level Schedule matter, but it is calculated on the Side Letter's reduced VD-2 rate. Any later Minimum Annual Commitment shortfall claim would raise the same overlap. This exposes Veivov to competing exclusive forums, split governing law and possible parallel litigation. The folder shows the Side Letter is operative: Veivov relies on its rates and has taken its prompt payment discount. Nothing in the documents reconciles the two clauses, and Veivov has not accepted any outcome under them. The problem therefore remains live and can still be addressed, for example by amending the Side Letter or by deciding where to bring disputes.",
+            "alone": {
+              "pricing_side_letter_2025.md": {
+                "findable": false,
+                "evidence": "6.1 Governing Law. This Letter is governed by and construed in accordance with the laws of the State of New York ... including the per-Show package rates, the Adjusted Rate Card, the tour, crew and ancillary pricing, the Minimum Annual Commitment, any shortfall amount and any Volume Rebate. ... 6.2 Forum. Any action or proceeding arising out of or relating to this Letter or the matters it addresses shall be brought exclusively in the state or federal courts located in New York County, New York.",
+                "reason": "The letter alone shows that it picks New York law and exclusive New York County courts for disputes over pricing, the Minimum Annual Commitment, shortfall and rebates. It also shows that it supplements a separate Supply Agreement. But a letter choosing its own law and forum is unremarkable on its face. The letter never says what law or forum the Supply Agreement chooses (Delaware law and Wilmington courts under Section 17). It also does not say how a Side Letter ranks against the Supply Agreement (the precedence clause in Section 2.3). Section 9.1 only says the Supply Agreement otherwise stays in effect. So the split governing law, the competing exclusive forums and the risk of parallel litigation cannot be seen without the Supply Agreement."
+              },
+              "veivov_pougax_production_supply_agreement.md": {
+                "findable": false,
+                "evidence": "In the event of any conflict or inconsistency among the Transaction Documents, the following order of precedence shall apply: Side Letter, then Supply Agreement, then Service Level Schedule, then Quality Agreement, then Data Processing Addendum. Accordingly, any Side Letter shall prevail over this Agreement and each other Transaction Document to the extent of the conflict or inconsistency.",
+                "reason": "This document shows two things. First, Section 2.3 ranks any Side Letter above the Supply Agreement. Second, Sections 17.1 and 17.2 choose Delaware law and exclusive Wilmington courts. On its face, though, this is a single, consistent choice of Delaware law and forum. A precedence clause that favors side letters is a routine drafting choice, and nothing here suggests any side letter picks a different law or forum. The actual conflict depends on Section 6 of the June 10, 2025 Side Letter, which selects New York law and New York County courts for pricing and Minimum Annual Commitment disputes. That clause appears only in the Side Letter, which was not provided. An associate could flag in the abstract that a side letter might override Section 17. Without seeing the Side Letter, though, they could not identify the split governing law, the competing exclusive forums, or the risk of parallel litigation."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 3.2: \"Upon expiry of the Initial Term, this Agreement shall renew automatically for successive three-year Renewal Terms (each, a \"Renewal Term\"), unless either Party delivers to the other written notice of non-renewal no earlier than 120 days and no later than 90 days before the expiry of the Initial Term or the then-current Renewal Term. A notice of non-renewal delivered outside that period is of no effect. During each Renewal Term the terms of this Agreement continue to apply without change, including the exclusivity obligations in Section 5.1 and the Minimum Annual Commitment in Section 5.3, subject only to rate adjustments under Section 8.2.\"",
+            "reason": "The clause sets an automatic three-year renewal with only a 30-day window to give notice of non-renewal. A notice given outside that window is expressly void. Exclusivity and the Minimum Annual Commitment carry into each Renewal Term. The Pricing Side Letter makes this worse for Veivov: it raises the commitment to US$4.5M for each Contract Year after the first, and that higher figure would continue through any renewal. No other document in the folder cures or limits the renewal mechanism. The Initial Term runs to about March 1, 2028, so the notice window falls around November to December 2027. That is after the latest date in the folder (November 2026), so the window is still open and the issue is actionable. It is also more pressing now: Veivov's pending January 2027 sale to Alderline makes keeping a clean exit right important."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SLS §5.3: \"Customer shall submit each Service Credit Claim within 30 days after receipt of the Incident Report for the Incident to which the claim relates. Any Service Credit Claim not submitted within that period is deemed waived.\" Letter ¶2.5: \"Veivov received the Incident Report on August 19, 2026.\" The letter is dated October 20, 2026, and Enclosure 6 gives \"Date submitted: October 20, 2026.\"",
+            "reason": "Veivov received the Incident Report on August 19, 2026, so the 30-day window under §5.3 closed on September 18, 2026. The claim was submitted on October 20, 2026, 32 days late. Under §5.3 it is therefore exposed to deemed waiver. The obligation to submit on time falls on Veivov, the client, so the waiver hurts Veivov, which loses a claimed US$15,566.40 credit. Nothing in the folder cures the lateness. Section 19.5 of the Supply Agreement (waiver only in a signed writing) concerns a Party's voluntary waiver, not this contractual deemed waiver. Nothing shows Veivov accepted the loss: the letter actively presses the claim and expressly reserves its other rights. The issue therefore remains live and needs to be addressed. Possible alternative grounds include: Supplier's own Incident Report conceding a 35% credit; the §5.4 deemed-acceptance mechanism if Pougax fails to respond within 15 Business Days; and damages under §9.4 of the Supply Agreement, since Service Credits do not limit Customer's other remedies.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "Customer shall submit each Service Credit Claim within 30 days after receipt of the Incident Report for the Incident to which the claim relates. Any Service Credit Claim not submitted within that period is deemed waived.",
+                "reason": "The Schedule alone sets the 30-day submission window and the deemed-waiver consequence. Read by itself, that is a standard claims procedure. The Schedule contains no Incident, Show date, Incident Report delivery date, or claim submission date. The facts that create the problem come only from the October 20, 2026 notice letter: the 47-minute LED failure on August 14, 2026, delivery of the Incident Report on August 19, 2026, and a claim submitted 32 days after the September 18 deadline. Without that letter, an associate cannot see that any claim has been waived or that Veivov has been harmed."
+              },
+              "veivov_letter_to_pougax_2026-10-20.md": {
+                "findable": false,
+                "evidence": "Veivov received the Incident Report on August 19, 2026. ... Date submitted: October 20, 2026",
+                "reason": "The letter alone shows that Veivov received the Incident Report on August 19, 2026 and submitted the Service Credit Claim on October 20, 2026, about two months later. It cites Sections 5.2, 5.4 and 5.5 of the Service Level Schedule. It never mentions Section 5.3, a 30-day submission window, or any rule that a late claim is deemed waived. Nothing in the letter suggests the claim is time-barred. The deadline and the waiver consequence that make the delay harmful come only from the Service Level Schedule, which we do not have."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 14.3: \"Supplier may assign or transfer this Agreement, in whole or in part, or any of its rights or obligations under it, to any Affiliate of Supplier, including any entity with which Supplier has a joint venture, strategic alliance or equipment-sharing arrangement, without Customer's consent, by written notice to Customer given within thirty (30) days after the assignment takes effect.\" Section 1.1: \"'Affiliate' ... with respect to Supplier, also includes any entity with which Supplier has a joint venture, strategic alliance or equipment-sharing arrangement.\"",
+            "reason": "Section 14.1 sets a mutual consent requirement, but Section 14.3 lets Supplier (Pougax) assign all or part of the agreement without Veivov's consent. It can assign not only to group companies but to any joint venture, strategic alliance or equipment-sharing partner. Customer is told only after the fact, within 30 days of the assignment. That could include a rival promoter's production arm. Such an assignee would receive Veivov's confidential tour routing, unannounced shows and DPA-governed ticket-buyer data. Veivov would remain bound by exclusivity and the Minimum Annual Commitment, and the agreement auto-renews for three-year terms. The burden falls entirely on the client. The arrangement is also lopsided: Customer's own change of control is treated as an assignment needing Supplier's consent (14.2). It departs from the term sheet (15.1: neither party may assign without consent). Nothing in the folder cures or limits it. The Side Letter only addresses pricing, and the DPA's sub-processor controls do not stop an assignment of the agreement itself. It remains actionable: the agreement is in force. Veivov will need Pougax's consent for the Alderline change of control expected in January 2027, which gives it a natural opportunity to negotiate narrowing 14.3."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.068,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

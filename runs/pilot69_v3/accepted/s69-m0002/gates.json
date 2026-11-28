@@ -1,0 +1,158 @@
+{
+  "matter_id": "s69-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 5,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Letter: \"We refer to Leikurt's Price Adjustment Notice dated September 8, 2026, bearing Leikurt reference PAN-2026-001, which Droukuth received on September 10, 2026. ... Under Section 5.3, Droukuth hereby objects in writing to the adjusted price stated in the Price Adjustment Notice.\" The letter is dated October 19, 2026. Agreement §5.3: \"Distributor may object to the adjusted price by written notice to Supplier delivered within thirty (30) days after receipt of the Price Adjustment Notice. If Distributor does not deliver a written objection within that period, the adjusted price shall be deemed accepted by Distributor and shall apply to all Purchase Orders for delivery on or after the Adjustment Date.\"",
+            "reason": "Droukuth received the notice on September 10, 2026, so the 30-day objection window under §5.3 closed on October 10, 2026. Section 5.3 uses calendar days and has no business-day rollover. Even rolled to Monday, October 12, the window had closed before this October 19 letter was dated, and the courier letter cannot have been received earlier than that. The objection is therefore untimely. Leikurt can treat the 9.5% increase as deemed accepted from November 1, 2026. That would also cost Droukuth the §5.3 protections it relies on: the continued prior price, the good-faith negotiation period and the termination right. The letter does not address the timing at all. It treats the objection as timely and demands invoicing at $4,656 per Unit. The folder shows no acceptance of the result: Droukuth disputes the increase, expressly reserves its rights, and nothing shows it has paid the adjusted price. The exposure therefore remains live and actionable. Droukuth should assess its position on timeliness, for example arguments based on waiver, estoppel or the price exceeding WAC, or seek Leikurt's agreement before the Adjustment Date.",
+            "alone": {
+              "droukuth_letter_to_leikurt_2026-10-19.md": {
+                "findable": false,
+                "evidence": "We refer to Leikurt's Price Adjustment Notice dated September 8, 2026, bearing Leikurt reference PAN-2026-001, which Droukuth received on September 10, 2026. ... Under Section 5.3, Droukuth hereby objects in writing to the adjusted price stated in the Price Adjustment Notice.",
+                "reason": "The letter gives the key dates. The notice was received September 10, 2026, the objection is dated October 19, 2026, and the Adjustment Date is November 1, 2026. It also shows the objection is made under Section 5.3. But it never says that Section 5.3 has a 30-calendar-day objection window, that there is no business-day rollover, or that a late objection means the price is deemed accepted. The letter treats Section 5.3 only as the basis for objecting and negotiating in good faith. Without the Agreement's text, an associate could not tell that the objection was late or that lateness would bind the client to the 9.5% increase. The deadline and its consequence come only from the Distribution Agreement."
+              },
+              "distribution_agreement_droukuth_leikurt.md": {
+                "findable": false,
+                "evidence": "Distributor may object to the adjusted price by written notice to Supplier delivered within thirty (30) days after receipt of the Price Adjustment Notice. If Distributor does not deliver a written objection within that period, the adjusted price shall be deemed accepted by Distributor and shall apply to all Purchase Orders for delivery on or after the Adjustment Date.",
+                "reason": "The agreement sets the 30-day objection window and the deemed-acceptance consequence. It has no business-day rollover. It does not say when any Price Adjustment Notice was received, when the client objected, or what increase was at stake. Those facts are the September 10 receipt, the October 19 objection letter and the 9.5% increase. Without them, a reader of this document alone sees only a short window with a harsh outcome. They cannot see that the client actually missed it."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Order Form Section 2.1: \"For purposes of the Agreement and this Order Form, \"Unit\" means one (1) shelf carton containing ten (10) 2 mL single-dose vials of Taloquel Injection...\" and Section 2.3: \"For purposes of Section 4.1, the Minimum Annual Purchase Commitment for each Contract Year is 15,000 Units.\" Agreement Section 1.22: \"\"Unit\" means a single 2 mL single-dose vial of Taloquel Injection.\" Agreement Section 2.4: \"the Order Form shall prevail with respect to Products, pricing, credits, quantities and units of measure... This Agreement supersedes the Term Sheet in its entirety.\"",
+            "reason": "The Agreement defines Unit as one vial. The Order Form redefines it as a ten-vial carton \"for purposes of the Agreement,\" and Section 2.4 of the Agreement makes the Order Form prevail on units of measure. Read together, the 15,000-Unit minimum under Agreement Section 4.1 becomes 150,000 vials. That is ten times the 15,000 vials in Term Sheet Section 6.3(a), and the Term Sheet is expressly superseded, so it cannot be relied on to fix the figure. The Distributor (the client) bears the commitment. The Section 4.3 shortfall payment and the Supplier's termination or non-exclusivity right are both measured against the inflated figure. Nothing in the folder cures this, and no document shows the client accepted it: the October 2026 letter addresses only pricing. The first Contract Year runs to March 1, 2027, so no shortfall has yet been assessed and the point remains actionable, for example by an amendment to the Order Form.",
+            "alone": {
+              "order_form_no_1.md": {
+                "findable": false,
+                "evidence": "2.1 Unit. For purposes of the Agreement and this Order Form, \"Unit\" means one (1) shelf carton containing ten (10) 2 mL single-dose vials of Taloquel Injection... 2.3 Minimum Annual Purchase Commitment. For purposes of Section 4.1, the Minimum Annual Purchase Commitment for each Contract Year is 15,000 Units.",
+                "reason": "Read alone, the Order Form defines Unit as a 10-vial carton and sets the minimum at 15,000 Units. That is 150,000 vials, and the arithmetic is visible on the face of the document. But nothing in this document shows that this is a problem for the client. It does not show that the Agreement's Section 1.22 defines Unit as a single vial. It does not show that the Agreement's precedence clause (Section 2.4) lets the Order Form's carton meaning override that definition for the Section 4.1 commitment. It does not show that the parties agreed in the Term Sheet to 15,000 vials. Without those facts, a 15,000-carton minimum looks like an ordinary commercial term stated in a consistent ordering unit. The conflicting definition, the precedence mechanism and the agreed deal are all in documents not provided."
+              },
+              "distribution_agreement_droukuth_leikurt.md": {
+                "findable": false,
+                "evidence": "2.4 Order of Precedence. In the event of any conflict or inconsistency between this Agreement and an Order Form, the Order Form shall prevail with respect to Products, pricing, credits, quantities and units of measure, and this Agreement shall prevail in all other respects.",
+                "reason": "This agreement alone defines 'Unit' as a single 2 mL vial (Section 1.22). It leaves the Minimum Annual Purchase Commitment to the Order Form (Section 4.1). It lets the Order Form prevail on units of measure (Section 2.4). An associate could note that the Order Form could in theory redefine the unit, but that is only a general drafting risk. The document does not show that the Order Form actually defines 'Unit' as a ten-vial carton, does not show the 15,000-Unit minimum, and does not show the Term Sheet's agreed 15,000-vial deal. Without those, nothing here shows a tenfold inflation of the commitment or harm to the client. Read alone, the vial definition looks favourable to the Distributor."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 12.1: \"Distributor shall defend, indemnify and hold harmless Supplier ... from and against any and all Losses arising out of or relating to: (a) the storage, handling, marketing, distribution or sale of the Products, whether or not caused by Distributor\". Section 13.3: \"The limitations and exclusions in Sections 13.1 and 13.2 shall not apply to: (a) a Party's obligations under Section 12.1\".",
+            "reason": "Droukuth is the only party with obligations under Section 12.1. Clause (a) is not limited by fault, so it reaches third-party product liability claims caused by Leikurt's manufacturing or design defects, since every such claim arises from the 'distribution or sale' of the Products. Section 13.3(a) is worded mutually but in practice removes the cap and the consequential-damages exclusion only for Droukuth's indemnity. Leikurt's product liability indemnity in Section 12.2 is not listed in Section 13.3, so it stays capped at 12 months of amounts paid to Supplier and remains subject to the exclusion of lost profits and consequential damages. The two indemnities also overlap: Leikurt could answer a defect claim brought under 12.2 by demanding an uncapped indemnity from Droukuth under 12.1(a). Nothing in the folder fixes this. The Term Sheet promised only 'customary' indemnities, and the Order Form makes things worse by subjecting recall credits to the 13.1 cap. The Agreement is in force, is in its first Contract Year of a five-year term, and can be amended under Section 16.10. The exposure runs forward and has not been accepted or waived, so it remains a live risk Droukuth can still act on."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Order Form Section 4.1: \"Recall Costs payable by Supplier to Distributor under Section 9.4 shall be recoverable by Distributor solely as credits against invoiced Product prices, subject to the limitation in Section 13.1.\" Agreement Section 2.4: \"the Order Form shall prevail with respect to Products, pricing, credits, quantities and units of measure.\" Agreement Section 13.3(b) excludes from the cap \"Supplier's obligations under Section 9.4 with respect to Recall Costs.\"",
+            "reason": "Under the Distribution Agreement, Supplier (Leikurt) must reimburse the client's Recall Costs in cash within 30 days (Section 9.4). Section 13.3(b) also carves that obligation out of the 12-month cap. Order Form Section 4.1 turns the same obligation into a credit-only remedy expressly subject to the Section 13.1 cap. Because Section 2.4 gives the later Order Form priority on \"credits,\" Leikurt can argue the Order Form controls. On that reading, the client, as the party owed recall reimbursement, loses cash recovery and uncapped recovery. Credits are also useless if supply stops or the Agreement ends after a sterile-injectable recall. Nothing in the folder cures this. The issue is still actionable: no Recall has occurred and the Order Form can be amended under its Section 11.1. The client is also already negotiating with Leikurt over the Order Form price terms.",
+            "alone": {
+              "order_form_no_1.md": {
+                "findable": false,
+                "evidence": "Recall Costs payable by Supplier to Distributor under Section 9.4 shall be recoverable by Distributor solely as credits against invoiced Product prices, subject to the limitation in Section 13.1.",
+                "reason": "On its own, the Order Form shows that recall reimbursement comes only as credits and is subject to a Section 13.1 limitation. It does not set out what Section 13.1 caps. It also does not show that Section 13.3(b) of the Agreement carves Section 9.4 recall obligations out of that cap, or that Section 2.4 makes the Order Form prevail on credits. Without the Agreement, the clause reads as an ordinary credit mechanism tied to an existing limitation. The real harm is that an uncapped cash reimbursement becomes a capped, credit-only remedy, and that only appears with the Agreement's carve-out and precedence clause, which are not in this document."
+              },
+              "distribution_agreement_droukuth_leikurt.md": {
+                "findable": false,
+                "evidence": "Section 13.3(b): \"The limitations and exclusions in Sections 13.1 and 13.2 shall not apply to: ... (b) Supplier's obligations under Section 9.4 with respect to Recall Costs\"; Section 2.4: \"the Order Form shall prevail with respect to Products, pricing, credits, quantities and units of measure.\"",
+                "reason": "Read alone, the Distribution Agreement protects the client. Section 9.4 requires Supplier to reimburse all Recall Costs in cash within 30 days. Section 13.3(b) takes those costs out of the liability cap. The precedence clause in Section 2.4 lets an Order Form override the Agreement on 'credits.' A careful associate might note that this could, in theory, reach recall reimbursement. But nothing in this document actually limits recall recovery to credits or subjects it to the Section 13.1 cap. The harm comes only from Section 4 of the separate Order Form, which this document does not contain. That Order Form provision makes Recall Costs recoverable solely as credits against invoiced prices, subject to Section 13.1. Without it, there is no conflict and no harm to the client."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 8,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C5 asks for the whole ranking in fact F4 ('Order Form prevails on Products, pricing, credits, quantities and units of measure; otherwise Agreement prevails; Term Sheet superseded'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.068,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

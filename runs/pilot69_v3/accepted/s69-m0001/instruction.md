@@ -1,0 +1,1 @@
+We act for Traiber Liquid Cooling Systems, Inc., the licensee under its software license agreement with Magos Controls, Inc. Traiber makes CDUs and needs to understand where it stands under the deal. Please review all nine documents in the folder and send me a memo. For each issue, list where it appears (document and section), why it matters for Traiber, and your recommended fix.

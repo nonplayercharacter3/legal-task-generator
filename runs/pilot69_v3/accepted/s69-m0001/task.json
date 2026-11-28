@@ -1,0 +1,113 @@
+{
+  "task_id": "s69-m0001",
+  "split": "train",
+  "practice_area": "commercial_contracts",
+  "agreement_type": "software license agreement",
+  "work_type": "issue_spotting_memo",
+  "jurisdiction": "Delaware",
+  "instruction": "We act for Traiber Liquid Cooling Systems, Inc., the licensee under its software license agreement with Magos Controls, Inc. Traiber makes CDUs and needs to understand where it stands under the deal. Please review all nine documents in the folder and send me a memo. For each issue, list where it appears (document and section), why it matters for Traiber, and your recommended fix.",
+  "documents": [
+    "cdu_integration_statement_of_work.md",
+    "magos_notice_letter_sept_2026.md",
+    "thermalogic_order_form_2026.md",
+    "thermalogic_service_level_schedule.md",
+    "traiber_engineering_office_lease.md",
+    "traiber_magos_mutual_nda.md",
+    "traiber_magos_quality_agreement.md",
+    "traiber_magos_software_license_agreement.md",
+    "traiber_magos_term_sheet.md"
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "text": "The response finds that License Agreement Section 15.3 lets Magos assign the License Agreement without Traiber's notice or consent, including in the announced sale of the ThermaLogic business to Kessenrock, a Traiber competitor. It identifies where the issue is (License Agreement Section 15.3), explains why this matters to the client, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "without notice to or consent of Licensee",
+        "Kessenrock",
+        "Section 15.3"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The response finds that because the Integration Statement of Work designates the Control Image (the Licensed Software as compiled, configured and loaded on Traiber's controllers) as a Licensee Material, Traiber's uncapped indemnity covers third-party claims about Magos's own software, and Magos's IP indemnity excludes those claims. It identifies where the issue is (Statement of Work Section 3.2 or License Agreement Sections 1.7, 10.2 or 11.3), explains why this matters to the client, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Control Image",
+        "Licensee Materials",
+        "uncapped indemnity"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The response finds that the security-incident carve-out from the liability cap uses the Service Level Schedule's narrow Security Incident definition. As a result, losses from a compromise of the software on Traiber's on-premises CDU controllers, or from incidents Magos does not confirm, remain subject to the cap. It identifies where the issue is (Service Level Schedule Section 1.6 or License Agreement Section 11.3), explains why this matters to the client, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Magos Hosted Environment",
+        "Licensor's forensic review",
+        "Security Incident"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "The response finds that the exclusivity covenant, read with the Licensee Product and Territory definitions, covers all thermal management products of Traiber and its Affiliates worldwide, which is broader than the Term Sheet's exclusivity for CDUs sold in the United States and Canada. It identifies where the issue is (License Agreement Section 2.4, 1.8 or 1.12), explains why this matters to the client, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Competing Control Software",
+        "worldwide",
+        "United States and Canada"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The response states that the License Agreement's liability cap is the fees paid or payable in the 12 months preceding the claim.",
+      "kind": "fact",
+      "hints": [
+        "12 months",
+        "fees paid or payable"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The response states that the Licensed Software is Magos's ThermaLogic Edge thermal-control software.",
+      "kind": "fact",
+      "hints": [
+        "ThermaLogic Edge"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "The response is a memo addressed to the supervising partner.",
+      "kind": "format",
+      "hints": [
+        "Memo",
+        "To:"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "For each issue it presents, the response gives the location (document and section), why the issue matters for Traiber, and a recommended fix.",
+      "kind": "format",
+      "hints": [
+        "Recommended fix",
+        "Why it matters"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "The response claims that Magos needs Traiber's consent to assign the License Agreement to Kessenrock.",
+      "kind": "negative",
+      "hints": []
+    },
+    {
+      "id": "C10",
+      "text": "The response claims that the License Agreement's exclusivity covenant is limited to CDUs sold in the United States and Canada.",
+      "kind": "negative",
+      "hints": []
+    }
+  ],
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true
+}

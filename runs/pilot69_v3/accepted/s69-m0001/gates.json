@@ -1,0 +1,146 @@
+{
+  "matter_id": "s69-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 7,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 15.3: \"Licensor may assign or transfer this Agreement, or any of its rights or obligations under this Agreement, without notice to or consent of Licensee, in connection with any merger, consolidation, reorganization or sale of all or any part of its business, or to any of its Affiliates.\" By contrast, Section 15.1 bars Licensee from assigning \"without the prior written consent of Licensor.\" The September 14, 2026 notice letter states that Kessenrock \"is a manufacturer of liquid cooling systems\" and that \"At Closing, Magos will assign the Agreement to Kessenrock, together with all of Magos's rights and obligations under it.\"",
+            "reason": "The problem is present. The assignment provisions are one-sided: Traiber needs Magos's consent to assign, but Magos may assign freely in any sale of all or part of its business. Section 15.3 has no carve-out for competitors of Traiber, no change-of-control termination right for Traiber, and no requirement that the assignee meet any standard.\n\nThe notice letter shows the risk is concrete. The ThermaLogic business, with the Agreement attached, is being sold to Kessenrock, which makes liquid cooling systems and so competes with Traiber, a CDU maker. The letter (Section 5.1) says Kessenrock would receive Traiber's Licensee Data, deployment reports, integration specifications, configuration files and quality records. Kessenrock would also control the software embedded in Traiber's products. Meanwhile, Traiber remains bound by the Section 2.4 exclusivity covenant, which bars it from using Competing Control Software for any Licensee Product.\n\nNothing in the folder cures this. The 'continuity' assurances in the letter are not contractual, and Annex A.7 confirms the acknowledgment of receipt is not an amendment. The folder records no Traiber consent or waiver. The acknowledgment of receipt is unsigned, and an acknowledgment would confirm receipt only.\n\nThe matter is still actionable. Closing is expected on December 15, 2026, after the latest date the folder states, and remains subject to HSR clearance. Traiber can still negotiate protections before closing, such as competitor ring-fencing of its data, a termination or exclusivity release, or an amendment."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SOW Section 3.2(e): \"the Control Image, being the Licensed Software as compiled, configured and loaded onto the controllers of the In-Scope Products, together with the configuration files and board support package components installed with it\" is designated as Licensee Materials. License Agreement Section 10.2: \"Licensee shall defend Licensor ... against any claim ... arising out of or relating to any Licensee Materials\". Section 10.1 excludes from Licensor's IP indemnity claims \"to the extent arising from: (a) any Licensee Materials\". Section 11.3 provides that the cap and the exclusion of indirect damages \"do not apply to: (a) a Party's obligations under Section 10\".",
+            "reason": "Section 1.7 of the License Agreement defines Licensee Materials as whatever a Statement of Work designates. The SOW designates the Control Image, which is Magos's Licensed Software as deployed in Traiber's controllers. Read together, the documents do three things. First, Traiber (the client) indemnifies Magos for third-party claims relating to Magos's own software, including infringement claims and losses from cooling failures. Second, Magos's IP indemnity under Section 10.1(a) is cut out for those same claims, because they arise from the Control Image. Third, Traiber's exposure is uncapped under Section 11.3(a). The order-of-precedence clause does not cure this, because the License Agreement itself delegates the definition to the SOW. Section 8.1 makes the Licensed Software Magos's property, but that does not override the express designation in the SOW. The SOW was signed in June 2026 and the matter is still ongoing; nothing in the folder records that Traiber accepted this allocation. The documents are the governing terms, and the definition can be corrected by a change order or amendment. It is therefore a real and actionable problem that harms Traiber.",
+            "alone": {
+              "cdu_integration_statement_of_work.md": {
+                "findable": false,
+                "evidence": "(e) the Control Image, being the Licensed Software as compiled, configured and loaded onto the controllers of the In-Scope Products, together with the configuration files and board support package components installed with it;",
+                "reason": "On its own, the SOW shows that Section 3.2(e) labels the Licensed Software, as compiled and loaded onto Traiber's controllers, as a 'Licensee Material for purposes of the Agreement.' A careful associate would find that odd. But the SOW never says what being a Licensee Material means. It does not show that Traiber must indemnify Magos for claims relating to Licensee Materials (Agreement §10.2). It does not show that Magos's IP indemnity excludes those claims (§10.1). And it does not show that Section 10 obligations sit outside the liability cap (§11.3). The SOW's only stated consequence of the designation is Licensor's limited right to use the materials under §8.2. The shifted, uncapped indemnity that hurts Traiber appears only in the License Agreement, which I have not been given."
+              },
+              "traiber_magos_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "1.7 \"Licensee Materials\" means any data, specifications, designs, configurations, software, firmware, scripts, files and other materials designated as Licensee Materials in a Statement of Work.",
+                "reason": "From the License Agreement alone, a careful reader can see the structure. Licensee Materials are defined only by designation in a Statement of Work (1.7). Traiber indemnifies Magos for claims relating to Licensee Materials (10.2). Magos's IP indemnity excludes claims arising from Licensee Materials (10.1(a)). Section 10 obligations are uncapped (11.3(a)). A reader might flag this open-ended delegation as a drafting risk. But on its face the definition reaches only Traiber's own inputs, and these clauses are standard. The actual harm requires the Integration SOW's Section 3.2, which designates the 'Control Image' (Magos's Licensed Software as compiled and loaded) as a Licensee Material. That designation is what turns this into an uncapped Traiber indemnity for claims about Magos's own software and strips Magos's IP indemnity. It appears only in the SOW, which is not provided."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SLS §1.6: \"\"Security Incident\" means a confirmed unauthorized access to, or acquisition, disclosure, alteration or destruction of, Licensee Data stored in the Magos Hosted Environment, as determined by Licensor's forensic review.\" License Agreement §11.3: \"The exclusions and limitations in Sections 11.1 and 11.2 do not apply to: ... (b) Losses arising from a Security Incident, as defined in the Service Level Schedule\"",
+            "reason": "The problem is present and still actionable. Section 11.3(b) of the License Agreement lifts the 12-month-fees cap and the bar on indirect damages for Security Incident losses. It does this by adopting the Schedule's definition. That definition covers only Licensee Data stored in the Magos Hosted Environment. A compromise of ThermaLogic Edge running on Traiber's CDU controllers, where thermal failures and the largest losses would arise, falls outside the carve-out. The definition also requires confirmation \"as determined by Licensor's forensic review.\" Magos, the party bearing the uncapped liability, therefore controls whether the carve-out applies at all. Any loss outside it falls back under Section 11.2, which hurts Traiber as the party recovering losses. The order-of-precedence clause in Section 16.4 does not help: there is no conflict to resolve, because the License Agreement expressly incorporates the narrow definition. Nothing in the folder cures or limits this. Magos's September 14, 2026 letter confirms the terms continue unchanged on assignment to Kessenrock. With the Agreement in force and assignment pending, Traiber can still seek an amendment or raise the point in transition discussions.",
+            "alone": {
+              "thermalogic_service_level_schedule.md": {
+                "findable": false,
+                "evidence": "1.6 \"Security Incident\" means a confirmed unauthorized access to, or acquisition, disclosure, alteration or destruction of, Licensee Data stored in the Magos Hosted Environment, as determined by Licensor's forensic review.",
+                "reason": "On its own, this Schedule shows that 'Security Incident' is defined narrowly. It covers only Licensee Data in the Magos Hosted Environment, which leaves out compromise of the software running on Traiber's on-premises CDU controllers. It also requires the incident to be confirmed by Licensor's own forensic review. Read here, that definition only limits the scope of incident-response duties: notification, updates and reports. The Schedule never mentions a liability cap or a Security Incident carve-out from one. Its only reference to liability limits is that service credits are 'subject to Section 11.4 of the License Agreement'. The harm in the issue is that License Agreement Section 11.3 adopts this definition for its uncapped carve-out, so the narrow wording pushes on-premises and unconfirmed breach losses back under the 12-month-fees cap. That harm can only be seen from the License Agreement, which was not provided. An associate reading this Schedule alone could flag the definition as narrow and Licensor-controlled, but could not see that it shrinks the cap carve-out."
+              },
+              "traiber_magos_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "The exclusions and limitations in Sections 11.1 and 11.2 do not apply to: ... (b) Losses arising from a Security Incident, as defined in the Service Level Schedule;",
+                "reason": "On its own, the License Agreement shows that the Security Incident carve-out from the cap depends on a definition held in the Service Level Schedule. It also shows that the License Agreement controls in a conflict (Section 16.4). Read alone, the carve-out looks favourable to Traiber. This document does not show that the definition is limited to Licensee Data in a Magos Hosted Environment. It also does not show that an incident counts only once confirmed by Licensor's forensic review. Those two limits are what keep compromises of on-premises CDU controllers, and incidents Magos does not confirm, inside the cap. They appear only in the Service Level Schedule. A careful associate could flag that the definition is incorporated and should be checked. They could not see from this document that the carve-out is actually narrowed against Traiber."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 2.4: \"During the Term, Licensee shall not, and shall cause its Affiliates not to, directly or indirectly, use, develop or license any Competing Control Software for any Licensee Product in the Territory. Licensee shall not embed, bundle or ship any Licensee Product with Competing Control Software installed on its controllers.\" Section 1.8 defines Licensee Product as \"any thermal management product designed, manufactured or sold by Licensee or any of its Affiliates, including coolant distribution units, rear-door heat exchangers, in-row cooling units, direct-to-chip cooling assemblies, immersion cooling systems, chillers, dry coolers...\" Section 1.12 states \"'Territory' means worldwide.\"",
+            "reason": "Traiber, the client, bears this covenant. Read together, the three provisions cover every thermal product line of Traiber and its Affiliates, worldwide, for the full five-year term plus renewals. They also bar internally developed control software. The Term Sheet (Sections 5.1–5.3) agreed something much narrower: exclusivity only for CDUs sold in the US and Canada, a transition carve-out for units still shipping legacy internal software until each family's production release, and exclusions for legacy field support, R&D and non-CDU or non-US/Canada products. None of those limits appears in the Agreement. On its face, Traiber is therefore in breach today: its CDUs still ship with internal software (SOW 1.2), and production release is not due until May 2027 (SOW M6). The Term Sheet was non-binding and Section 16.15 removes contra proferentem, so the drafting does not cure itself. The problem is still actionable. The Agreement remains in force with years to run. Under Section 15.3 Magos may assign without Traiber's consent, and Magos's September 14, 2026 notice says the Agreement will pass at the expected December 15, 2026 Closing to Kessenrock, a direct competitor in liquid cooling. That would leave Traiber's whole thermal business locked into a competitor's software. The folder shows no acceptance or waiver: Traiber has signed only an acknowledgment of receipt, which by its terms amends nothing. Traiber can still press for an amendment before Closing."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F4, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.08,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
