@@ -231,3 +231,9 @@ Dated, append-only. One entry per iteration.
   dark wakes; 32 of 431 label calls failed (connection reset or read timeout after 1 to 2 h). `SleepDisabled` is 0.
   Opened needs-sirui #53. Nothing to fix in code.
 - Lab mate: #36 open and assigned, no reply since 2026-11-23; order unchanged.
+
+## 2026-11-28 10:15, iteration 35
+- PID 14353 alive; s68-m0003 label attempt 2 started 08:30, still running. Laptop still asleep (dark wakes every
+  10-15 min per `pmset -g log`); `caffeinate -i` only blocks idle sleep, not lid-close sleep. #53 open, no reply.
+- Lab mate: #36 open and assigned, no reply since 2026-11-23; no open PRs. Order unchanged.
+- No code or results work: waiting on the batch. Wait file set for 3 h.

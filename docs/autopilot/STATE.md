@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-11-28 06:40, autopilot iteration 34.
+Last updated: 2026-11-28 10:15, autopilot iteration 35.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -43,7 +43,7 @@ agent. Full definition of done: PROMPT.md.
 ## Running jobs
 - `ltg batch` v3, seeds 65-70 (PID 14353, log `runs/batch_v3_s63-70.log`, out `runs/pilot{seed}_v3`), on code from
   before PR #51 and #52. Seeds 65-68 generated and committed (68: 3 of 3, f63e52e). Labels for 68: m0001 0.00,
-  m0002 0.00 (written, the batch commits them after m0003), m0003 labelling. Seeds 69-70 still to run.
+  m0002 0.00 (written, the batch commits them after m0003), m0003 on attempt 2 of 3 at 10:15. Seeds 69-70 still to run.
 - The laptop has slept since 2026-11-27 17:14 (lid-close sleep, `SleepDisabled 0`): seed 68's labels took 13 h, not
   30 min; 32 solver calls died after up to 2 h. Issue #53 asks Sirui She to keep it awake. The end depends on that:
   about 8 awake hours left.
