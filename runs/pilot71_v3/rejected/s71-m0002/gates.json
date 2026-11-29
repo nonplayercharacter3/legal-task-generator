@@ -1,0 +1,126 @@
+{
+  "matter_id": "s71-m0002",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I3\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I3"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA §9.5(d): \"The Cap shall not apply to Losses based upon, arising out of or with respect to any breach of any covenant, agreement or obligation for which indemnification is provided under Section 9.2(b) or Section 9.3(b) ... and the Basket shall not apply to any such Losses.\" Side Letter §3.3: \"Buyer shall indemnify, defend and hold harmless Seller ... from and against all Losses they incur or sustain under or in connection with the Seller Guarantees ... The obligations of Buyer under this Section 3.3 are deemed a covenant of Buyer under the Purchase Agreement for which indemnification is provided under Section 9.3(b) of the Purchase Agreement.\"",
+            "reason": "The problem is present and hurts the client. Buyer (the client) gives this indemnity and Seller receives it. Side Letter §3.3 makes Buyer's hold-harmless for the Seller Guarantees (up to $22,000,000, plus Seller's costs) a §9.3(b) covenant obligation. SPA §9.5(d) takes all §9.3(b) Losses outside both the Cap and the Basket. The Purchase Price ceiling in §9.5(c) covers only Fundamental and Tax representation claims and §9.3(a) claims, not §9.3(b). Under SPA §11.12 the Side Letter prevails over the SPA. Buyer's replacement obligation in §3.2 is only a commercially reasonable efforts obligation. So if the guarantees are not replaced, Buyer's exposure has no cap and no end date, and it includes 'all Losses ... in connection with' the guarantees, which goes beyond the guaranteed amounts. Nothing in the folder caps this exposure or shows Buyer accepted it after review. The board consent of November 4, 2026 limits only the size of any replacement credit support, not this indemnity. The issue is still actionable: closing is scheduled for December 15, 2026, and the parties can still negotiate an amendment, a cap or a sunset.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.5(d): \"The Cap shall not apply to Losses based upon, arising out of or with respect to any breach of any covenant, agreement or obligation for which indemnification is provided under Section 9.2(b) or Section 9.3(b)...\"; Section 11.12: \"...the following order of precedence shall apply: Side Letter; then each Ancillary Agreement as to its own subject matter; then the SPA.\"",
+                "reason": "Read alone, the SPA shows a mutual, market-standard structure. Buyer's representation-breach liability is capped at $14,850,000. Covenant claims on both sides are uncapped. The Side Letter is a Transaction Document that prevails under Section 11.12. Buyer's own SPA covenants (for example, employee benefits, D&O and records retention) carry modest exposure, so the uncapped covenant carve-out is not visibly harmful to Buyer from this document alone. The SPA does not mention the Seller Guarantees, the Ostrand supply agreement or furnace lease guarantees, the $22,000,000 amount, or any Buyer hold-harmless obligation. It also does not say that any such obligation is deemed a Buyer covenant under Section 9.3(b). All of that comes only from the Side Letter. Without it, an associate could not see that Buyer faces uncapped liability for a large guarantee indemnity."
+              },
+              "seller_side_letter.md": {
+                "findable": false,
+                "evidence": "The obligations of Buyer under this Section 3.3 are deemed a covenant of Buyer under the Purchase Agreement for which indemnification is provided under Section 9.3(b) of the Purchase Agreement. Claims in respect of them shall be made in accordance with Section 9.4 of the Purchase Agreement.",
+                "reason": "On its own, the Side Letter shows that Buyer must hold Seller harmless for 'all Losses' under guarantees of up to $22,000,000. That obligation lasts until release, and it is routed into the SPA's indemnification regime as a Section 9.3(b) covenant claim. The letter itself states no cap. However, it expressly sends these claims through SPA Article IX, so whether any liability limit applies depends on the SPA. An associate would need SPA Section 9.5(a), which sets the $14,850,000 Cap on 9.3(a) claims, and Section 9.5(d), which carves 9.3(b) covenant claims out of the Cap. Only then could they see that the deeming language moves the guarantee indemnity outside the Cap and exposes Buyer beyond it. The letter does not show the Cap, the carve-out, or the precedence clause in SPA 11.12. The key fact that makes this a problem therefore comes from the unseen SPA."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Escrow Agreement Section 12.1: \"Notwithstanding any provision of the Purchase Agreement, this Agreement, and all claims, disputes and causes of action ... that relate to the Escrow Funds or to any disbursement or entitlement to disbursement of the Escrow Funds, including any dispute as to whether a Buyer Indemnified Party is entitled to indemnification under the Purchase Agreement in respect of a claim set forth in a Claim Notice, shall be governed by and construed in accordance with the laws of the State of New York\"; Section 12.2 submits such disputes to the exclusive jurisdiction of New York courts in Manhattan.",
+            "reason": "SPA 11.8 and 11.9 put all disputes, including Article IX indemnification, under Delaware law and in the exclusive jurisdiction of the Court of Chancery. Escrow Agreement Section 12 overrides the Purchase Agreement and sends disputes over entitlement to indemnification for escrowed claims to New York law and New York courts. SPA 11.12 gives each Ancillary Agreement precedence as to its own subject matter, so the escrow clause likely controls disputes over the Escrow Funds. Under SPA 9.6(b), the escrow is Buyer's first recovery source for 9.2(a) Losses. Buyer would therefore likely have to litigate the same indemnity entitlement in two forums under two laws, facing parallel proceedings and the risk of inconsistent rulings. Nothing in the folder cures or limits this conflict. The Escrow Agreement is dated December 15, 2026 and remains unsigned, so the point can still be negotiated and is actionable for Buyer."
+          },
+          {
+            "issue": "I3",
+            "present": false,
+            "evidence": "SPA Section 7.2(d): \"The consents, approvals and waivers listed on Schedule 7.2(d) (the \"Required Consents\") shall have been obtained...\" Schedule 7.2(d) lists only \"The written consent of Truckee Meadows Industrial Properties, LLC, as landlord under the Reno Lease.\" Schedule 4.5, item 2, says: \"The Company purchases all of its float glass requirements under the Ostrand Float Glass Supply Agreement... any purported assignment made without that consent is a material breach. Under Section 15.1(b), Ostrand may terminate... The consummation of the transactions contemplated by the Agreement will constitute a change in control of the Company within the meaning of Section 14.2.\"",
+            "reason": "findable from seller_disclosure_schedule.md alone, so it does not need two documents",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"The consents, approvals and waivers listed on Schedule 7.2(d) (the \"Required Consents\") shall have been obtained in form and substance reasonably satisfactory to Buyer and shall be in full force and effect.\" (Section 7.2(d)); \"No consent ... is required ... except as set forth on Schedule 4.5.\" (Section 4.5)",
+                "reason": "The SPA sets up the mechanism: the closing condition covers only consents listed on Schedule 7.2(d), and the no-consents representation in Section 4.5 is qualified by Schedule 4.5. A careful associate could flag this as a structural point to check, namely whether the two schedules match. The SPA does not show that any change-of-control consent actually exists. It does not mention the Ostrand Float Glass Supply Agreement, its Section 14.2 anti-assignment and change-of-control clause, or that Ostrand is the sole source of float glass. It also does not show that Schedule 4.5 discloses Ostrand while Schedule 7.2(d) lists only the Reno landlord consent. Those facts are in the Disclosure Schedule, which is not provided. Without them, the actual gap is not visible: a triggered consent that is disclosed, so no breach claim, but not a closing condition, leaving Buyer exposed to termination with no indemnity. Section 4.9(a)(xi) and Section 6.3(b) only describe general categories and efforts obligations."
+              },
+              "seller_disclosure_schedule.md": {
+                "findable": true,
+                "evidence": "Schedule 4.5, item 2: \"Section 14.2 of the Ostrand Float Glass Supply Agreement provides that the Company may not assign the agreement ... without the prior written consent of Ostrand. This applies whether the assignment is voluntary, by operation of law, by merger or by a change in control of the Company. ... Under Section 15.1(b), Ostrand may terminate ... The consummation of the transactions contemplated by the Agreement will constitute a change in control of the Company within the meaning of Section 14.2.\" Schedule 7.2(d) — Required Consents: \"1. The written consent of Truckee Meadows Industrial Properties, LLC, as landlord under the Reno Lease ...\" (nothing else). Section 1.2: \"any disclosure in any section of this Disclosure Schedule qualifies the corresponding section of Article IV.\"",
+                "reason": "Both halves of the problem are in this one document. Schedule 4.5 discloses that the sale itself triggers Ostrand's consent right and termination right. Schedules 4.5 and 4.9 show Ostrand is the Company's sole float glass supplier and its top supplier, so losing it would be severe. Schedule 7.2(d), titled 'Required Consents' and numbered to match the SPA closing-condition section, lists only the Reno landlord consent. Section 1.2 states that disclosures qualify the Article IV representations. A careful associate would therefore see three things: (1) the Ostrand consent is omitted from the Required Consents; (2) Buyer may have no walk right if Ostrand withholds consent; and (3) because the item is disclosed, a no-conflicts representation-breach claim is foreclosed. The document does not reproduce SPA Section 7.2(d) itself, so it does not confirm that the closing condition is limited exclusively to the scheduled consents. However, the schedule's title, its numbering and Section 1.2 make that inference plain enough for a careful reader to flag the gap and the harm to Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SPA Section 6.8(a): \"For purposes of this Agreement, \"Competing Business\" has the meaning given to that term in Section 7.1 of the Key Employee Agreement, which definition is incorporated herein by reference.\" Key Employee Agreement Section 7.1: \"\"Competing Business\" means the business of designing, fabricating, assembling, marketing or selling insulating glass units for residential windows.\"",
+            "reason": "Buyer is the client and the beneficiary of the Seller non-compete, so a narrow restriction hurts Buyer. The SPA defines the acquired \"Business\" as commercial architectural glass and curtain-wall glazing (design, fabrication, tempering, laminating, coating and installation). Section 6.8 does not refer to that definition. It deliberately imports the Key Employee Agreement definition of \"Competing Business\", which covers only residential insulating glass units and was written for Ms. Bereneta's residential role. This is not a case of misreading a definition scoped to one document: the SPA itself expressly incorporates that definition. Read together, the clauses mean Seller and its Affiliates may compete in the commercial glass business for the whole five-year Restricted Period, despite Section 6.8(c) calling the restriction a material inducement to protect goodwill. Nothing in the folder cures the gap. Section 11.12 (order of precedence) does not help, and the Side Letter is silent on the point. The problem remains actionable. The documents are dated around the scheduled December 15, 2026 Closing, and nothing records Buyer accepting the narrow scope. Buyer can still seek an amendment, or raise the issue as a drafting defect to be corrected.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "For purposes of this Agreement, \"**Competing Business**\" has the meaning given to that term in Section 7.1 of the Key Employee Agreement, which definition is incorporated herein by reference.",
+                "reason": "The SPA alone shows that the Seller non-compete in Section 6.8 does not use the defined term 'Business'. Instead it borrows 'Competing Business' from Section 7.1 of the Key Employee Agreement. Section 11.12 also gives each Ancillary Agreement precedence on its own subject matter. A careful associate would flag this cross-reference as a drafting risk and want to check the KEA definition. The SPA does not show what that definition says. Nothing in it indicates that 'Competing Business' is limited to residential insulating glass units, or that it is narrower than the commercial architectural glass Business. It also does not mention Seller's affiliated coating plant. The actual gap, a non-compete that misses the commercial business Buyer is paying for, can only be seen in the Key Employee Agreement."
+              },
+              "key_employee_agreement_bereneta.md": {
+                "findable": false,
+                "evidence": "\"Competing Business\" means the business of designing, fabricating, assembling, marketing or selling insulating glass units for residential windows.",
+                "reason": "This document alone shows only a narrow 'Competing Business' definition limited to residential insulating glass units. That scope suits Ms. Bereneta's residential role and is unremarkable in an employee agreement. Nothing here says the SPA's Seller non-compete borrows this definition. Nothing here describes the Business Buyer is acquiring as commercial architectural glass and curtain-wall glazing. Nothing here mentions the Seller's affiliated coating plant. The harm to Buyer exists only because SPA Section 6.8 incorporates this definition into the Seller covenant. That link comes from the SPA, which was not provided."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "SPA Section 6.5(b): \"Any Environmental Objection Notice must be delivered no later than thirty (30) days after the Agreement Date, regardless of when the Phase I Report is delivered to Buyer.\" Section 6.5(d): \"If Buyer does not deliver an Environmental Objection Notice within the period specified in Section 6.5(b), Buyer shall be deemed to have waived its rights under this Section 6.5 with respect to all matters at the Company Real Property.\" Board Consent Recital 1.7: \"On October 30, 2026, the Corporation delivered to Seller ... an Environmental Objection Notice under Section 6.5(b).\" Recital 1.8: Seller's counsel stated \"that the Environmental Objection Notice was untimely.\" Recital 1.9: \"the Corporation disputes Seller's position and has reserved all of its rights.\"",
+            "reason": "With an Agreement Date of September 15, 2026, the window closed on October 15, 2026. The 30-day period runs from signing, not from delivery of the Phase I Report. The Phase I Report arrived on October 9, leaving Buyer only six days. Buyer's notice on October 30 was 15 days late. On the SPA's plain words, Section 6.5(d) deems Buyer to have waived its right to make Seller remediate the Fernley soil contamination or reduce the Purchase Price, and Seller has already refused on that basis. This hurts Buyer, the client. Buyer also has thin fallback protection: the environmental representations in Section 4.16 survive only 90 days after Closing, and they are subject to the Cap and Basket. The problem is still actionable. The latest date in the folder is the December 15, 2026 Closing. The Board Consent records Buyer's dispute and reservation of rights. It also bars officers from settling or releasing the claim without Board approval. Nothing in the folder shows Buyer accepting the lapse, and Section 11.7 requires any waiver to be in writing. Buyer can still respond before Closing, for example by negotiating, seeking an amendment or special indemnity, or relying on the Article VII conditions and termination rights.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Any Environmental Objection Notice must be delivered no later than thirty (30) days after the Agreement Date, regardless of when the Phase I Report is delivered to Buyer.",
+                "reason": "The SPA alone shows the risk. The objection window is fixed at 30 days from the September 15, 2026 Agreement Date, so it closes October 15, 2026, whenever the Phase I arrives. Section 6.5(d) treats a missed deadline as a waiver of the right to remediation or a price reduction. Environmental reps also survive only 90 days after Closing (Section 9.1). An associate could flag this as a drafting trap for Buyer. What the SPA does not show is that the trap actually caught Buyer. It does not say that the Phase I was delivered on October 9 or that it found soil contamination at the tempering plant. It also does not say that Buyer sent its notice on October 30, 15 days late, or that Seller rejected it as untimely. Those facts come only from the Board Consent. Without them, the expired window and the harm to the client cannot be seen."
+              },
+              "buyer_board_consent.md": {
+                "findable": false,
+                "evidence": "On November 3, 2026, counsel to Seller sent an email to the Chief Legal Officer of the Corporation stating Seller's position that the Environmental Objection Notice was untimely under Section 6.5 of the Purchase Agreement.",
+                "reason": "From this consent alone, an associate can see three things: the Phase I report was delivered on October 9, 2026; the Environmental Objection Notice went out on October 30, 2026; and Seller has called the notice untimely and refused to remediate or reduce the price. The associate can also see that the Corporation disputes Seller's position and believes it has a good-faith basis to do so. So the consent shows a contested position, not a missed deadline. It does not set out the terms of SPA Section 6.5. It does not say the 30-day window runs from the September 15 Agreement Date regardless of when the Phase I report arrives, and it does not say a late notice waives the right. Without those terms, the notice could have been timely, for example if the window ran from delivery of the Phase I report, which would make October 30 within 30 days. To conclude that the window closed on October 15 and that the notice was 15 days late, and therefore waived, the associate needs the SPA itself."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 1.1: \"'Environmental Survival Date' means the date that is ninety (90) days after the Closing Date.\" Section 9.1: \"the representations and warranties in Section 4.16 (Environmental Matters) shall survive until the Environmental Survival Date... No claim may be asserted under this Article IX in respect of any representation or warranty unless written notice of the claim, describing it in reasonable detail, is delivered before the expiration of the applicable survival period.\"",
+            "reason": "Buyer is the indemnified party, and the definition cuts its environmental indemnity window to 90 days, against 18 months for general representations. Seller's indemnity for breach of the Section 4.16 representations under Section 9.2(a) therefore lapses about March 15, 2027 if the Closing occurs on December 15, 2026. The 18-month escrow does not help, because no claim survives unless it is noticed before the survival period ends. No other document cures this. The Side Letter does not address environmental survival. The Section 6.5 remedy is separate, and Seller already treats it as forfeited as untimely. The Board consent shows Buyer has not accepted that outcome and is still reserving its rights. The Phase I Report has already flagged soil contamination at the Fernley Plant quench station and sump, and the recommended Phase II has not been performed. That leaves a real risk that contamination is confirmed only after the 90-day window closes. The folder's latest date is the December 15, 2026 Closing, so the window is still open. Buyer can still act by giving detailed claim notice promptly, or by seeking an extension or a special environmental indemnity."
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}
