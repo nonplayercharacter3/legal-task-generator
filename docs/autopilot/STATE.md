@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-11-28 10:15, autopilot iteration 35.
+Last updated: 2026-11-28 16:55, autopilot iteration 36.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -42,11 +42,17 @@ agent. Full definition of done: PROMPT.md.
 
 ## Running jobs
 - `ltg batch` v3, seeds 65-70 (PID 14353, log `runs/batch_v3_s63-70.log`, out `runs/pilot{seed}_v3`), on code from
-  before PR #51 and #52. Seeds 65-68 generated and committed (68: 3 of 3, f63e52e). Labels for 68: m0001 0.00,
-  m0002 0.00 (written, the batch commits them after m0003), m0003 on attempt 2 of 3 at 10:15. Seeds 69-70 still to run.
-- The laptop has slept since 2026-11-27 17:14 (lid-close sleep, `SleepDisabled 0`): seed 68's labels took 13 h, not
-  30 min; 32 solver calls died after up to 2 h. Issue #53 asks Sirui She to keep it awake. The end depends on that:
-  about 8 awake hours left.
+  before PR #51 and #52. Seed 69 generated, 3 of 3 (a6e3b4e); its labels started 11:28, one attempt done by 12:33,
+  then the laptop slept 13:34-16:33 (caffeinate holds only idle sleep, not lid-close). Seed 70 still to run.
+  About 4 awake hours left (s69 labels, then seed 70 generate and label).
+
+## v3 level 2 stats, seeds 62-69 (19 tasks, `scripts/dataset_stats.py`, 2026-11-28)
+- Folder words median 34,535 (min 26,507; pass, needs 20,000). Documents median 8, instruction median 71 words,
+  naming every file 0%, criteria median 11 (soft miss, needs 20). 98 issues, 10 issue types.
+- Labels (16 tasks, 48 attempts): all-pass 8.3%, criteria 81.4% (LAB 10% and 86.1%: within 15 and 5 points).
+  Unsolved 14 of 19: the level 1 referee audit must say whether they are hard or too strict.
+  Issue criteria pass 69.8%, fact 85.3%, negative 92.7%.
+- Referee audit script: PR #54 (`scripts/referee_audit.py`, one Opus call per task).
 
 ## v3 seeds 66-67 (read 2026-11-27)
 - 66: 3 of 3 (labels 0.00, 0.00, 0.67). 67: 1 of 3 (label 0.00). Both 67 rejections at issue_check, correct, known
@@ -99,8 +105,8 @@ agent. Full definition of done: PROMPT.md.
 1. When PID 14353 ends: read every s66-s70 result (accepted and rejected). Count yield against v2 after PR #40
    (16 of 21) and the share of consistency and issue_check losses; if longer drafting raises either class, fix it in
    the drafter or ledger writer by PR. Check folder words per task.
-2. Then on v3 (at least 20 tasks): level 2 stats (`scripts/dataset_stats.py`), level 1 referee audit of 10% (at
-   least 3), and level 3 through LAB's harness (add a set `ours_v3` to `sample.json`, dev and test first). Watch
+2. Then on v3 (at least 20 tasks): rerun level 2 stats with seed 70, level 1 referee audit (`scripts/referee_audit.py`
+   after PR #54, `--sample 4`, plus every unsolved task with a criterion failed in all attempts if cheap enough), and level 3 through LAB's harness (add a set `ours_v3` to `sample.json`, dev and test first). Watch
    whether longer folders push item pass below LAB's by more than 5 points.
 3. Lab mate labels his own seeds 500-507 (issue #36, no reply since the reopen on 2026-11-23); do not label them
    here. When he finishes, post his next order in the same iteration: v3 seeds 508-515 if s63-70 look sound, else

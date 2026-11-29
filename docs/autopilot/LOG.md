@@ -237,3 +237,10 @@ Dated, append-only. One entry per iteration.
   10-15 min per `pmset -g log`); `caffeinate -i` only blocks idle sleep, not lid-close sleep. #53 open, no reply.
 - Lab mate: #36 open and assigned, no reply since 2026-11-23; no open PRs. Order unchanged.
 - No code or results work: waiting on the batch. Wait file set for 3 h.
+
+## 2026-11-28 16:55, iteration 36
+- Batch PID 14353 alive: seed 69 accepted 3 of 3 (a6e3b4e), labels in progress. Laptop slept 13:34-16:33 again
+  (lid closed; caffeinate only blocks idle sleep). #53 stays open.
+- Level 2 stats on v3 seeds 62-69 (19 tasks): folder words median 34,535 (pass), criteria median 11 (soft miss);
+  labels all-pass 8.3%, criteria 81.4% (LAB 10%, 86.1%). 14 of 19 unsolved.
+- Wrote `scripts/referee_audit.py` for the level 1 audit (PR #54, 166 tests pass).
