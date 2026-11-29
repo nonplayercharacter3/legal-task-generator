@@ -62,6 +62,7 @@ except Exception as e:
   if echo "$summary" | grep -qiE "unknown option|unrecognized"; then
     log "this claude version lacks a flag the loop uses (needs 2.1.259 or later); update Claude Code. Exiting."; exit 2; fi
   if echo "$summary" | grep -qiE "hit your .*limit|usage limit|limit reached|rate.?limit|resets [0-9]"; then
+    i=$((i - 1))  # a refused session does no work, so it does not count against MAX_ITER
     log "usage limit; sleeping 30 min"; sleep 1800; continue; fi
   if [ "$rc" -ne 0 ]; then
     fails=$((fails + 1)); log "failure $fails in a row"
