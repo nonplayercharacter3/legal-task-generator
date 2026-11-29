@@ -53,6 +53,14 @@ Rules:
   read together: a carve-out that swallows a cap through a cross-reference, a precedence clause that lets the flawed
   document control, a defined term that means something different in another document, a deadline that has to be
   computed from dates stated in different places. Say in the description which provisions combine.
+- A definition scoped to one document ("as used in this Order Form", "in this Schedule") changes nothing in another
+  document, even one that uses the same defined term: never plant an issue that needs it to. To make a defined term
+  differ across documents, put the conflicting meaning where it governs the other document (its own definitions, or
+  a precedence or incorporation clause that reaches it).
+- Each issue's conclusion must follow from the words alone, with no second reasonable reading. If a competent
+  associate could read the clause the other way (whether "malt beverages" covers flavoured malt drinks), either
+  draft the words so only one reading is left, or make the issue the ambiguity itself ("the non-compete does not
+  clearly reach hard seltzer") and say so in `expected_finding`.
 - An issue may depend only on what the documents say. If it turns on a deal event (a pending sale of the client or
   its parent, a closing, a notice sent), state that event in one of the documents (a recital, a letter, an email):
   the summary never reaches the associate, so an event recorded only there makes the issue unfindable. Name that
@@ -161,7 +169,8 @@ If a `second_document` is given, the problem needs both documents read together 
 `section_of_second_document`): judge it from the two together.
 Answer whether a careful associate reading this document could find that problem there, and whether it is a real
 problem for the client. Answer false if the problem is absent, or if the documents cure it, limit it expressly, make
-it intentional and harmless, or turn it to the client's advantage. Weigh it from the client's side: work out which
+it intentional and harmless, or turn it to the client's advantage. Answer false also if the problem rests on reading a definition scoped to one
+document ("as used in this Order Form") as changing another document's terms. Weigh it from the client's side: work out which
 party bears each obligation the problem touches (who gives the indemnity, who must give the notice) before deciding
 whom it hurts. Answer false also if the client can no longer act on it: a missed deadline or lapsed window is
 history, not a problem to raise, when the folder shows the client has since accepted the result (a restated note it
@@ -209,7 +218,8 @@ You receive the facts ledger, the task instruction and the deliverable. Write cr
   (b) where it is (document and section), (c) that it matters to the client, and (d) that a fix is recommended. It
   may NOT require a particular harm, a particular remedy or a particular supporting provision (a precedence clause,
   a definition in another document) unless the issue's `expected_finding` names it: a response that reaches the
-  right conclusion by any sound route must pass. For an issue with `doc2` the finding is the conclusion that follows
+  right conclusion by any sound route must pass. When the words allow a second reasonable reading, require the response to
+  flag the point (the gap, the ambiguity, the risk), never to choose one reading. For an issue with `doc2` the finding is the conclusion that follows
   from both documents; where it is may be met by citing either section or both, so never require both. Write "explains why this matters to the client" and "recommends a
   fix", not which harm or which fix.
   All four go in that ONE criterion, never in separate criteria for finding, location, significance and fix (code
@@ -223,7 +233,9 @@ You receive the facts ledger, the task instruction and the deliverable. Write cr
   expected finding does not, and sends the rubric back to you once with those clauses under `problems`.
 - kind "fact": 1 to 3 criteria, each asking only that the response state ONE ledger fact (source = an id from the
   ledger's `facts`, never an issue id). Pick facts any correct memo states whether or not it finds any issue: the
-  deal's key terms that several issues rest on. Never a fact only one issue's finding would state (the date that
+  deal's key terms that several issues rest on, as the memo would state them while explaining an issue. Never a recap
+  of deal terms the instruction does not ask for (how a price splits into cash and a note, a closing date no issue
+  counts from). Never a fact only one issue's finding would state (the date that
   issue's deadline runs from, a figure only that issue uses): the flawed answer omits an issue and must still pass
   every fact criterion. Never two facts in one criterion, and never a whole ranking or list when one pair of it
   matters: ask for the pair the issues use ("the Order Form prevails over the MSA"), not the full order of
