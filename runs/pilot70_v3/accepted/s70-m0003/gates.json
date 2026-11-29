@@ -1,0 +1,174 @@
+{
+  "matter_id": "s70-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 8.1: \"The Maker may assign this Note, and may delegate any or all of its obligations under this Note, to any Person without the consent of the Holder. ... Upon that delivery, the assignee will succeed to the rights and obligations of the Maker under this Note, and the assigning Maker will be released from all obligations under this Note.\"",
+            "reason": "Rekeind is the Holder of the $6,000,000 Note. Section 8.1 lets Glirund, the Maker and the party that owes payment, hand that obligation to any Person without Rekeind's consent. Once it does, Glirund is fully released. Rekeind could lose its claim against the obligor whose solvency it underwrote (SPA 5.4) and be left with an unvetted assignee. The Holder's only protection is that the assumption instrument must be 'reasonably satisfactory' in form, which does not test the assignee's creditworthiness. Nothing in the folder fixes this. SPA 11.4 restricts assignment only of 'this Agreement' and says an assignment does not release the assignor, but it does not cover the Note. SPA 11.10 makes the SPA control only where there is a conflict, and there is none here. The board consent does not address assignment. The Note is still in form: the email thread shows an execution version yet to be circulated for a December 15, 2026 closing. Rekeind can therefore still negotiate a consent requirement or a no-release provision, so the problem is actionable."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA §8.4(a): \"The aggregate amount of all Losses for which Seller is liable under this Article VIII shall not exceed $3,600,000 (the \"Cap Amount\"). The Cap Amount does not apply to Losses arising from Fraud or the Specified Matters.\" Disclosure Schedule 8.2(d), item 2: \"Any other claims arising from product spoilage, temperature excursion or food-safety recall relating to goods stored, handled or transported by the Company before the Closing, whether asserted before or after the Closing Date.\"",
+            "reason": "Rekeind is the Indemnifying Party under §8.2(d), so the exposure falls on the client. On its face, §8.4(a) looks like a narrow carve-out for one known, scheduled dispute (the Harbin Pacific action, about $1.14M). Item 2 of Schedule 8.2(d), however, widens 'Specified Matters' to every pre-Closing spoilage, temperature-excursion or recall claim. That is the Company's core operating risk as a cold-storage business. Those Losses therefore fall outside the $3.6M Cap. Other provisions widen the exposure further: (a) the Basket in §8.4(b) applies only to §8.2(a) claims, so it does not reach these claims; (b) under §8.1, §8.2(d) claims survive until 60 days after the statute of limitations, rather than the 12-month general survival period; and (c) under §8.5(b), recovery is not limited to the escrow and runs directly against Seller. Nothing in the folder narrows item 2. The board consent describes indemnification only as 'subject to the limitations set out in that Article' and does not mention the uncapped scope. The issue remains actionable: the matter date is late November 2026 and Closing is set for December 15, 2026. Before Closing, Rekeind can still seek an amendment under SPA §11.5 to delete item 2 or cap it. It can also confirm the insurance backstop for these claims, which comprises warehouse legal liability ($10M), the spoilage sublimit ($5M) and recall coverage ($5M). It should also assess the Board's understanding of the deal, since the directors approved it on the basis of a capped indemnity.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "The Cap Amount does not apply to Losses arising from Fraud or the Specified Matters.",
+                "reason": "The SPA alone shows that the Specified Matters are carved out of the $3,600,000 cap and the Basket and are indemnified under Section 8.2(d). It also shows that 'Specified Matters' is defined only by reference to Schedule 8.2(d) of the separately delivered Disclosure Schedule. Read alone, this looks like a standard uncapped indemnity for some known, scheduled matter. Its size and its harm to Seller depend entirely on what the schedule lists, and the SPA does not say. The core problem is that Item 2 of the schedule sweeps in all pre-Closing spoilage, temperature-excursion and recall claims, which makes Seller's indemnity for the Company's core operating risk unlimited. That content appears only in the Disclosure Schedule. An associate could flag that the scope of the schedule must be checked, but could not see from this document that the carve-out is broad or harmful."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "2. Any other claims arising from product spoilage, temperature excursion or food-safety recall relating to goods stored, handled or transported by the Company before the Closing, whether asserted before or after the Closing Date.",
+                "reason": "The schedule shows that 'Specified Matters' goes beyond the scheduled Harbin Pacific action. Item 2 sweeps in all pre-Closing spoilage, temperature-excursion and recall claims, which are the Company's core operating risk. A careful associate would notice that this is unusually broad. The schedule does not say how the SPA treats Specified Matters. It does not show that Seller indemnifies them under Section 8.2(d), that Section 8.4(a) caps Seller's liability at $3,600,000, or that the cap excludes Specified Matters. The harm to Rekeind is that this broad category is uncapped, and that depends on SPA terms not in this document. Without them, the associate cannot tell whether Specified Matters are capped, limited to the escrow, subject to a basket, or even indemnified by Seller at all."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Schedule 4.14(i), item 1: \"Under Section 17.2 of the agreement, Pellmont may terminate the agreement on 60 days' written notice upon any change of control of the Company effected without the prior written consent of Pellmont.\" Schedule 4.5 lists only \"Allentown Lease — Landlord Consent.\" SPA Section 4.5(a): \"Except as set forth on Schedule 4.5, no consent, approval or waiver of ... any Person that is a party to a Material Contract ... is required ... and the consummation of the Transactions will not ... give any Person the right to ... terminate ... any Material Contract.\" SPA Section 11.12: \"Each section of the Disclosure Schedule qualifies solely the correspondingly numbered Section of this Agreement.\"",
+            "reason": "The problem is present. Section 11.12 limits each schedule to its own Section, so the Pellmont change-of-control right disclosed in Schedule 4.14 does not qualify Section 4.5. That leaves Rekeind's consents representation inaccurate on the day it was given, and the Section 7.2(c) bring-down certificate Rekeind must sign would also be inaccurate. Pellmont is the Company's largest customer, at about $7.82M of FY2025 revenue. If Pellmont terminates, Buyer has an indemnity claim against Rekeind under Section 8.2(a). Because Rekeind is the indemnitor, that claim could draw on the $3.6M escrow, up to the Cap. Sections 6.4 and 7.2(d) reach only consents listed on Schedule 4.5. Nothing therefore requires the Pellmont consent to be sought or obtained before Closing. The closing emails, through November 25, 2026, address only the Allentown landlord consent and say nothing about Pellmont. Closing is set for December 15, 2026, so the issue is still actionable: Rekeind can seek Pellmont's consent or negotiate a cross-reference or amendment to Schedule 4.5 before signing the bring-down certificate.",
+            "alone": {
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Schedule 4.5: \"The following consent is required in connection with the consummation of the Transactions: 1. Allentown Lease — Landlord Consent.\" Schedule 4.14(i)(1): \"Under Section 17.2 of the agreement, Pellmont may terminate the agreement on 60 days' written notice upon any change of control of the Company effected without the prior written consent of Pellmont.\"",
+                "reason": "Read alone, this schedule shows that the Pellmont change-of-control consent appears under Schedule 4.14 but not under Schedule 4.5, which lists only the Allentown landlord consent. A careful associate could flag that as an inconsistency worth checking. The schedule does not show that the omission hurts Rekeind. Three things that make it harmful are in the SPA, not here: (1) the wording of the Section 4.5 representation, including whether a termination right triggered by a change of control counts as a 'required consent'; (2) Section 11.12, which says each Schedule qualifies only its correspondingly numbered Section, so the Schedule 4.14 disclosure does not cure Section 4.5; and (3) the consents covenant and closing condition being limited to consents scheduled against Section 4.5. Preliminary Statement 2 only says that numbers correspond. It does not exclude cross-qualification, and many agreements let a disclosure qualify other sections where its relevance is 'reasonably apparent.' Without the SPA, the associate cannot tell whether the representation is breached, whether Rekeind faces an indemnity, or whether any mechanism requires the Pellmont consent before Closing."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 4.5(a): \"Except as set forth on Schedule 4.5, no consent, approval or waiver of, or notice to, any Person that is a party to a Material Contract or a Lease is required in connection with the execution, delivery and performance by Seller of this Agreement or the consummation of the Transactions...\" Section 11.12: \"Each section of the Disclosure Schedule qualifies solely the correspondingly numbered Section of this Agreement.\"",
+                "reason": "The SPA by itself shows the setup for the problem. The consents representation in 4.5 is qualified only by Schedule 4.5. Section 11.12 confines each schedule section to its matching Section. Section 6.4 and condition 7.2(d) reach only consents listed on Schedule 4.5. The SPA does not show three things: that the Pellmont contract has a change-of-control termination right, that this right is disclosed only on Schedule 4.14, or that Schedule 4.5 lists just a landlord consent for a different facility. Those facts are in the Disclosure Schedule, which was delivered separately and is not here. Without them, an associate could spot a general drafting risk but not this actual breach and indemnity exposure for Rekeind."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Schedule 4.10, item 1: \"Initial Term: Ten (10) years, commencing September 1, 2017 and expiring August 31, 2027\" ... \"exercisable by written notice to the landlord delivered not later than twelve (12) months prior to the expiration of the Initial Term\" ... \"Status: The Company intends to deliver the extension notice prior to the Closing.\" SPA Section 4.10(c): \"Each renewal or extension option described on Schedule 4.10 remains exercisable by the Company in accordance with its terms.\"",
+            "reason": "The extension notice was due by August 31, 2026, twelve months before the August 31, 2027 expiry. The SPA and the Schedule are dated September 14, 2026, so the window had already closed when Seller (Rekeind, the client) gave the Section 4.10(c) representation that the option 'remains exercisable.' The Schedule does not cure this. It does not disclose the lapse, and saying the Company 'intends to deliver the extension notice prior to the Closing' affirms that the option is still live. Rekeind gives the representation, so Rekeind bears the exposure: an indemnity claim under Section 8.2(a), recoverable from the $3.6M escrow and potentially by setoff pressure against the Seller Note relationship, and a possible failure of the Section 7.2(a) bring-down condition. Losing a five-year extension at 95% of fair market rent on a 186,000 sq ft freezer facility is plausibly material. Section 6.2 says Buyer's own investigation does not waive the representation. Section 6.3 says a later notice from Seller does not amend the Schedule. The latest date in the folder is November 25, 2026, and closing is set for December 15, 2026. Nothing in the folder shows Rekeind or Buyer accepting the lapse, any waiver, or any landlord accommodation, and the closing emails never mention the Kearny option. The issue is therefore still actionable before Closing: Rekeind can approach the landlord, seek a waiver or a specific indemnity carve-out from Buyer, or address the bring-down certificate.",
+            "alone": {
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Under Section 3.2 of the Lease, the Company has one (1) option to extend the term for a period of five (5) years, exercisable by written notice to the landlord delivered not later than twelve (12) months prior to the expiration of the Initial Term. ... *Status:* The Company intends to deliver the extension notice prior to the Closing.",
+                "reason": "From this schedule alone, an associate can compute the deadline. The Initial Term ends August 31, 2027, so the extension notice was due by August 31, 2026. The schedule is dated September 14, 2026, which is after that deadline. The same item says the notice will be sent before Closing, so the associate can see the Kearny option appears to have lapsed and the schedule treats it as still live. What the schedule does not show is why this hurts Seller. It contains no representation that the listed options remain exercisable. On its own, it reads as a disclosure that sets out the option terms in full. Preliminary statements 3 and 4 add that the descriptions are summaries and that inclusion is not an admission of materiality. Read that way, the schedule could even be argued to have put Buyer on notice of the timing. The exposure described, a rep that was false when made, indemnity claims and a failed bring-down condition, depends on SPA Section 4.10(c) and the SPA's closing and indemnity terms. Those are not in this document. The schedule shows the lapse but not the client harm, which comes from the SPA."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Each renewal or extension option described on Schedule 4.10 remains exercisable by the Company in accordance with its terms.",
+                "reason": "The SPA by itself shows the signing date (September 14, 2026) and the Section 4.10(c) representation that every extension option described on Schedule 4.10 remains exercisable. It does not show the Kearny lease's expiration date (August 31, 2027) or its twelve-month notice requirement. Those terms appear only in Disclosure Schedule 4.10, which is delivered separately. Without the schedule, an associate cannot work out the August 31, 2026 notice deadline or see that it passed before signing. The defect, and the resulting indemnity and bring-down exposure for Rekeind, therefore depend on the other document."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Escrow Agreement Section 1.1: \"'Release Date' means the date that is eighteen (18) months after the Closing Date.\" SPA Section 2.3(b): \"On the date that is 12 months after the Closing Date, the Escrow Funds, less the aggregate amount of all claims ... then pending ... will be released to Seller.\" SPA Section 11.10: \"this Agreement controls over all other documents, except that the Escrow Agreement controls as to the release and disbursement of the Escrow Funds.\"",
+            "reason": "The SPA releases the escrow to Seller 12 months after Closing, which matches the 12-month general survival period in Section 8.1. The Escrow Agreement instead defines the Release Date as 18 months after Closing. Under Section 4.3 the Escrow Agent releases funds only after that date, and Section 5.1 lets Buyer lodge Claim Notices against the funds at any time up to it. SPA Section 11.10 makes the Escrow Agreement control as to release and disbursement, so the 18-month term governs. Rekeind, the Seller and our client, would have its $3,600,000 held six months longer than the SPA bargain, with buyer claims able to be lodged against it for that whole time. The Escrow Agreement is still an unsigned form for a December 15, 2026 closing, so the point can still be fixed before execution. Nothing in the folder shows that Rekeind agreed to the 18-month period. The board consent approved the form, but it also summarizes the deal as an SPA under which the escrow is disbursed under the Purchase Agreement. The problem is present and still actionable for the client.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Release Date\" means the date that is eighteen (18) months after the Closing Date.",
+                "reason": "This document alone shows an 18-month Release Date that drives the Section 4.3 release to Seller. It also shows Claim Notices can be delivered up to that date. An 18-month indemnity escrow is a common market term, and nothing in this agreement points to a different agreed period. The problem depends on two things only the SPA would show. First, SPA Section 2.3(b) sets a 12-month release, so 18 months is a mismatch. Second, SPA Section 11.10 makes the Escrow Agreement control release and disbursement, so the 18-month term would govern against Rekeind. Section 1.2 and Section 7.1 say the Escrow Agent relies only on this agreement, but they do not show any conflict with the SPA. Read alone, the document shows nothing irregular that hurts the client."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "On the date that is 12 months after the Closing Date, the Escrow Funds, less the aggregate amount of all claims for indemnification asserted in good faith by any Buyer Indemnitee under Article VIII on or before that date and then pending (each, a \"Pending Claim\"), will be released to Seller. ... In the event of any conflict or inconsistency between this Agreement and any other Transaction Document, this Agreement controls over all other documents, except that the Escrow Agreement controls as to the release and disbursement of the Escrow Funds.",
+                "reason": "The SPA alone sets a 12-month release (Section 2.3(b)) and gives the Escrow Agreement precedence on release and disbursement (Section 11.10). An associate might flag the carve-out as a general risk, since it lets a separate document override the release terms. But the SPA does not show that the Escrow Agreement actually uses a different release date. The 18-month 'Release Date' definition, which is what delays Rekeind's $3,600,000 by six months and extends the window for buyer claims, appears only in the Escrow Agreement. That document is not provided, and the SPA attaches it only as a form exhibit that is not reproduced. The conflict and the harm to the client therefore cannot be seen from this document alone."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.092,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
