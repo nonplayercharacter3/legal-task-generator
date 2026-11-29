@@ -266,3 +266,11 @@ Dated, append-only. One entry per iteration.
 - Started referee audit of s70-m0001..3 and s64-m0001 (PID 51189, `runs/audit_v3_s64-70`).
 - Closed #53 (label attempts at normal speed). Lab mate: #36 open and assigned, no reply since 2026-11-23; no open
   PRs. Order unchanged.
+
+## 2026-11-29 03:10, iteration 39
+- Referee audit s64-m0001, s70-m0001..3 done (4 Opus calls): 2 of 4 clean. Dropped s70-m0001 C6, s70-m0002 C1 and C6
+  (`scripts/drop_criteria.py`); s70-m0002 0/3 -> 1/3. Summary committed as `docs/research/referee_audit_v3_s64-70.json` (80cbca2).
+- Batch s71-78 (PID 51069) stalled: 0 calls in 2 h. The SDK transcripts show "Connection lost while your computer was
+  asleep" five times; `pmset` shows the lid closed, on battery, Maintenance Sleep cycles. The 3600 s call ceiling does
+  not fire because asyncio's clock stops while the machine sleeps. Opened needs-sirui #56; batch left running.
+- Lab mate: #36 open, assigned, no activity since 2026-11-23.

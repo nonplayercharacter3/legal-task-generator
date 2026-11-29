@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-11-29 01:20, autopilot iteration 38.
+Last updated: 2026-11-29 03:10, autopilot iteration 39.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -42,10 +42,9 @@ agent. Full definition of done: PROMPT.md.
 
 ## Running jobs
 - `ltg batch` v3, seeds 71-78 (PID 51069, log `runs/batch_v3_s71-78.log`, out `runs/pilot{seed}_v3`), started
-  2026-11-29 01:09 on main 6746c23, so with PR #51, #52 and #55 (first seeds with the level 1 fixes). Generates and
-  labels each seed and commits it; about 2 h per seed generated plus labels, expected end around 2026-11-30 00:00.
-- Referee audit of s70-m0001..3 and s64-m0001 (PID 51189, log `runs/audit_v3_s64-70.log`, out
-  `runs/audit_v3_s64-70`), 4 Opus calls, about 15 min. Result goes to `docs/research/referee_audit_v3_s64-70.json`.
+  2026-11-29 01:09 on main 6746c23, so with PR #51, #52 and #55 (first seeds with the level 1 fixes). **Stalled:**
+  0 calls done by 03:02, the laptop sleeps (lid closed, on battery; issue #56). Left running: it resumes when the
+  machine stays awake. About 2 h per seed plus labels once awake.
 
 ## v3 seeds 62-70 overall (2026-11-29)
 - 22 kept of 27 matters. Seeds 68, 69, 70 all 3 of 3, so no new rejections to read. Losses: issue_check findable
@@ -95,10 +94,14 @@ agent. Full definition of done: PROMPT.md.
   (pass), naming every file 0% (pass), two-document problems 64% (pass), industries 23 (pass), folder words median
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
+## Level 1 referee audit, v3 seeds 64 and 70 (4 tasks, 2026-11-29, 80cbca2)
+- 2 of 4 clean (s70-m0003, s64-m0001); all generated before PR #55. v3 before PR #55: 4 of 8 clean.
+- s70-m0001 C6 (agreement date as background, too strict), s70-m0002 C1 (broken: demands 'subject to the cap' when
+  a disclosure schedule supports 'no indemnity at all') and C6 (standalone precedence rule, too strict): dropped.
+  s70-m0002 now 1/3 with I1 ungraded. No new prompt fix: the classes are what PR #55 targets; measure it first.
+
 ## Next
-1. When PID 51189 ends: read its summary, commit it as `docs/research/referee_audit_v3_s64-70.json`, drop any broken
-   or too-strict criteria (`scripts/drop_criteria.py`), and fix any new defect class by PR (live for later seeds).
-   Level 1 rate so far: 2 of 4 clean on v3 before PR #55.
+1. If issue #56 is resolved (batch making calls, `wc -l runs/pilot71_v3/calls.jsonl` > 0), close #56.
 2. As seeds 71-78 land: read every rejection; then audit 4 of their tasks to see whether PR #55 raised the clean
    rate toward 90%. That decides M4 cycle 1 (v3 + PR #55) pass or fail.
 3. Strong-model check on 3 unsolved v3 tasks (Opus solves once, EVALUATION.md level 1) after the batch, not during
@@ -108,11 +111,13 @@ agent. Full definition of done: PROMPT.md.
    enough, else 8 more seeds on v2. Test-run first.
 
 ## Needs Sirui
+- #56 (2026-11-29): laptop asleep with lid closed on battery; batch s71-78 stalled. Plug in and open the lid.
 - #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.
 - When all jobs are done for good: remind Sirui She to undo `sudo pmset -a disablesleep 0` (#44, closed 2026-11-21).
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-11-29: no prompt fix after the s64/s70 audit; its three unfair criteria are PR #55's classes, and s71-78 measure PR #55.
 - 2026-11-27: kubectl login works again (checked by Sirui She's session: `kubectl get pods -n ecepxie` answers; no ltg pods or jobs, PVC `ltg-hf-cache` kept). M6 and the vLLM fallback are unblocked. Still cap every kubectl call (`--request-timeout=20s`).
 - 2026-11-23: v2 fails M4 on level 2 folder length only; hardening cycle 1 is v3 = v2 with longer documents (drafter
   asked for 6,000-9,000 words main, 2,500-4,000 others) and 50 solver steps; checklist size (soft) left alone so one
