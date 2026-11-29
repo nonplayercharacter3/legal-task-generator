@@ -1,0 +1,47 @@
+"""`scripts/referee_audit.py` on a hand-made task folder with a stub model (no model calls)."""
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from referee_audit import main as audit_main  # noqa: E402
+from ltg.models import extract_input  # noqa: E402
+
+
+class Stub:
+    def __init__(self):
+        self.seen = []
+
+    def complete(self, role, system, user):
+        self.seen.append((role, extract_input(user)))
+        return json.dumps({"clean": True, "issues": [], "unfair_criteria": [], "unplanted": [],
+                           "always_failed": [{"id": "C2", "verdict": "too_strict", "reason": "x"}], "summary": "ok"})
+
+
+def _task(root: Path) -> Path:
+    t = root / "run" / "accepted" / "s1-m0001"
+    (t / "docs").mkdir(parents=True)
+    (t / "solver").mkdir()
+    (t / "docs" / "msa.md").write_text("MSA text")
+    (t / "solver" / "attempt_1.md").write_text("memo 1")
+    (t / "instruction.md").write_text("Review the folder.")
+    (t / "ledger.json").write_text(json.dumps({"facts": [], "issues": []}))
+    (t / "rubric.json").write_text(json.dumps({"criteria": [{"id": "C1"}, {"id": "C2"}]}))
+    runs = [{"failed_criteria": ["C1", "C2"]}, {"failed_criteria": ["C2"]}]
+    (t / "gates.json").write_text(json.dumps({"gates": [{"name": "solver_check", "details": {"runs": {"q": runs}}}]}))
+    return t
+
+
+def test_audit_sends_folder_and_always_failed(tmp_path):
+    _task(tmp_path)
+    stub = Stub()
+    s = audit_main(["unused.toml", str(tmp_path / "out"), str(tmp_path / "run")], client=stub)
+    role, p = stub.seen[0]
+    assert role == "referee" and p["always_failed"] == ["C2"]
+    assert p["documents"] == {"msa.md": "MSA text"} and p["memos"] == {"attempt_1": "memo 1"}
+    assert s["tasks"] == 1 and s["clean"] == 1 and s["always_failed"]["too_strict"] == 1
+    # cached: a second run makes no call
+    audit_main(["unused.toml", str(tmp_path / "out"), str(tmp_path / "run")], client=stub)
+    assert len(stub.seen) == 1

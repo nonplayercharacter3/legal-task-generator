@@ -1,0 +1,122 @@
+"""Level 1 referee audit (docs/autopilot/EVALUATION.md): one Opus call per accepted task.
+
+The referee sees the instruction, every document, the ledger, the rubric and the solver's memos, and answers the four
+audit questions: is each planted issue a real problem, would a correct memo pass every criterion, does a criterion
+demand one route, is there an unplanted problem the rubric would punish or ignore. It also rules on every criterion the
+solver failed in all its attempts (genuine miss, too strict, broken).
+
+  .venv/bin/python scripts/referee_audit.py configs/pilot_nrp_solver.toml runs/audit_v3 runs/pilot6*_v3 --sample 4
+
+Arguments may be run folders (every task under accepted/) or task folders. Replies are cached per task under <out>/;
+<out>/summary.json holds the verdicts. No --sample audits every task given.
+"""
+
+import argparse
+import json
+import random
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from ltg.config import build_client, load_config  # noqa: E402
+from ltg.models import CallLog, call_json, render_input  # noqa: E402
+
+REFEREE = """You audit one generated legal-review task before it is used to train models. You see the partner's
+instruction, the matter documents, the answer key (the ledger: facts and planted issues), the grading rubric, and
+memos a solver model wrote (with the criteria the grader failed). Answer as a careful senior associate under the
+governing law the documents state.
+
+1. For each planted issue: is it a real, still actionable problem for the client, findable where the ledger says?
+2. Would a correct, thorough memo by a competent associate pass every criterion? Name any criterion it could fail.
+3. Does any criterion demand one particular route, wording or background fact rather than the conclusion?
+4. Is there an unplanted problem in the documents that a good memo would raise and the rubric would punish or ignore?
+5. For each criterion listed in "always_failed": "genuine_miss" (a correct memo must say it and these memos do not),
+   "too_strict" (a sound memo could leave it out or say it differently), or "broken" (the criterion misstates the
+   documents or cannot be met).
+
+The task is "clean" only if every issue is real, no criterion is too strict, route-bound or broken, and no unplanted
+problem would be punished.
+
+Reply with ONLY a JSON object: {"clean": bool, "issues": [{"id": str, "real": bool, "reason": str}],
+"unfair_criteria": [{"id": str, "problem": "too_strict"|"one_route"|"broken", "reason": str}],
+"unplanted": [{"description": str, "rubric_effect": "punished"|"ignored"}],
+"always_failed": [{"id": str, "verdict": "genuine_miss"|"too_strict"|"broken", "reason": str}],
+"summary": str (two or three sentences)}"""
+
+
+def task_folders(paths: list[str]) -> list[Path]:
+    out = []
+    for p in map(Path, paths):
+        out += sorted(x for x in (p / "accepted").iterdir() if x.is_dir()) if (p / "accepted").is_dir() else [p]
+    return out
+
+
+def always_failed(gates: dict) -> list[str]:
+    """Criteria failed in every labelled attempt, over all solver models."""
+    sc = next((g for g in gates.get("gates", []) if g["name"] == "solver_check"), None)
+    runs = [r for rs in (sc or {}).get("details", {}).get("runs", {}).values() for r in rs]
+    if not runs:
+        return []
+    sets = [set(r.get("failed_criteria", [])) for r in runs]
+    return sorted(set.intersection(*sets))
+
+
+def payload(folder: Path) -> dict:
+    gates = json.loads((folder / "gates.json").read_text())
+    return {
+        "instruction": (folder / "instruction.md").read_text(),
+        "documents": {p.name: p.read_text() for p in sorted((folder / "docs").glob("*"))},
+        "ledger": json.loads((folder / "ledger.json").read_text()),
+        "rubric": json.loads((folder / "rubric.json").read_text())["criteria"],
+        "memos": {p.stem: p.read_text() for p in sorted((folder / "solver").glob("attempt_*.md"))},
+        "always_failed": always_failed(gates),
+    }
+
+
+def audit(client, folder: Path, out: Path) -> dict:
+    name = f"{folder.parent.parent.name}/{folder.name}"
+    cache = out / folder.parent.parent.name / f"{folder.name}.json"
+    if cache.exists():
+        got = json.loads(cache.read_text())
+    else:
+        got = call_json(client, "referee", REFEREE, render_input(payload(folder)))
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(got, indent=2))
+    return {"task": name, **got}
+
+
+def main(argv: list[str] | None = None, client=None) -> dict:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("config")
+    ap.add_argument("out")
+    ap.add_argument("paths", nargs="+")
+    ap.add_argument("--sample", type=int, help="audit this many tasks, picked at random")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--workers", type=int, default=2)
+    a = ap.parse_args(argv)
+
+    folders = task_folders(a.paths)
+    if a.sample and a.sample < len(folders):
+        folders = sorted(random.Random(a.seed).sample(folders, a.sample))
+    if client is None:
+        client = build_client(load_config(a.config), CallLog())
+    out = Path(a.out)
+    with ThreadPoolExecutor(a.workers) as pool:
+        results = list(pool.map(lambda f: audit(client, f, out), folders))
+
+    verdicts = [v.get("verdict") for r in results for v in r.get("always_failed", [])]
+    summary = {
+        "tasks": len(results),
+        "clean": sum(bool(r.get("clean")) for r in results),
+        "always_failed": {k: verdicts.count(k) for k in ("genuine_miss", "too_strict", "broken")},
+        "results": results,
+    }
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "summary.json").write_text(json.dumps(summary, indent=2))
+    print(f"{summary['clean']} of {summary['tasks']} clean; always-failed criteria: {summary['always_failed']}")
+    return summary
+
+
+if __name__ == "__main__":
+    main()
