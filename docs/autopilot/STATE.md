@@ -41,7 +41,7 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- `ltg batch` v3, seeds 71-78 (PID 51069, log `runs/batch_v3_s71-78.log`, out `runs/pilot{seed}_v3`), started
+- `ltg batch` v3, seeds 71-78 (PID 56266 (was 51069 before the PR #57 restart), log `runs/batch_v3_s71-78.log`, out `runs/pilot{seed}_v3`), started
   2026-11-29 01:09 on main 6746c23, so with PR #51, #52 and #55 (first seeds with the level 1 fixes). Ran while the
   laptop was awake: seed 71 done 04:37 (2 of 3, 8af023a), labels started. **Stalled again since 04:45** (laptop
   asleep on battery, 62%; issue #56). A dark wake moved it a little: s71-m0001 attempt 3 started 08:16, s71-m0003's
@@ -108,12 +108,9 @@ agent. Full definition of done: PROMPT.md.
   s70-m0002 now 1/3 with I1 ungraded. No new prompt fix: the classes are what PR #55 targets; measure it first.
 
 ## Next
-0. PR #57 (Sirui She's session, 2026-11-29): usage-limit waits no longer use up `ltg batch` tries or loop iterations,
-   so a weekly limit is waited out instead of skipping seeds. Review and merge once CI is green. The running batch
-   (PID 51069) has the old code: at the next seed boundary (its log says "committed"), stop it (`touch
-   runs/.batch.stop`), wait for it to exit, then restart the same command; it resumes. Restart the loop on new code
-   only when it is idle (Sirui She can do it). LAB jobs: rerun with `lab_run.py --errored-only` after a limit;
-   referee audit reuses its cache.
+0. Done 2026-11-29 13:24 (Sirui She's session): PR #57 merged (usage limits never use up a batch try or a loop
+   iteration); batch s71-78 restarted on it as PID 56266, same command and log, resumed at s71-m0003's label. The loop
+   (PID 14105) still runs the old script; restart it on new code when it is idle (Sirui She).
 1. If issue #56 is resolved (log `runs/batch_v3_s71-78.log` advancing past 04:45 and seed 72 started), close #56.
 2. As seeds 71-78 land: read every rejection; then audit 4 of their tasks to see whether PR #55 raised the clean
    rate toward 90%. That decides M4 cycle 1 (v3 + PR #55) pass or fail.
