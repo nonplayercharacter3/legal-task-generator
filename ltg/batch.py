@@ -5,8 +5,8 @@ export every run folder of the batch and print the labels' spread.
     python -m ltg batch --config configs/pilot_generate_v2.toml --seeds 46-53 --out-pattern 'runs/pilot{seed}_v2'
 
 Waits: a Claude usage limit ("You've hit your session limit · resets 8:40pm") sleeps until that time, else
-`--retry-wait` minutes; any other error sleeps `--retry-wait` minutes. An NRP refusal (an HTTP 403 with a body) stops
-the batch. One batch at a time per checkout (a lock folder); `touch` the stop file to stop between steps.
+`--retry-wait` minutes, and does not count against `--max-tries`, so even a weekly limit is waited out; any other error
+sleeps `--retry-wait` minutes. An NRP refusal (an HTTP 403 with a body) stops the batch. One batch at a time per checkout (a lock folder); `touch` the stop file to stop between steps.
 Commits go straight to `main` (pull --ff-only first), or with `--branch` to that branch, pushed, with one PR opened.
 Every commit runs under `runs/.git-commit.lock`, so two writers never commit at once.
 """
@@ -29,7 +29,9 @@ from .config import load_config
 
 GIT_LOCK = Path("runs/.git-commit.lock")
 LIMIT = re.compile(r"hit your .{0,40}limit|usage limit", re.I)
-RESETS = re.compile(r"resets\s+(?:[A-Za-z]{3,9}\s+\d{1,2},?\s+)?(\d{1,2})(?::(\d\d))?\s*([ap]m)", re.I)
+# "resets 8:40pm", "resets Nov 20, 9am", "resets Dec 3 at 7pm", "resets Wed 7pm": the date is skipped, so a reset more
+# than a day away is reached by waiting again (a usage limit never uses up a try).
+RESETS = re.compile(r"resets\s+(?:\S+\s+){0,3}?(\d{1,2})(?::(\d\d))?\s*([ap]m)", re.I)
 REFUSED = re.compile(r"HTTP 403: b'[^']")  # a bare 403 (empty body) is NRP's flaky gateway, which the client retries
 HEARTBEAT = 600  # a long wait logs a line this often, so a watchdog on the log's age does not take it for a hang
 
@@ -301,7 +303,9 @@ def _generate(args, seed: int, out: Path, stop: Path, sleep) -> str:
     if not (out / "settings.json").exists() and (other := seed_used_by(str(out), seed)):
         log(f"seed {seed} was already used by {other}; skipped")
         return "skipped"
-    for t in range(1, args.max_tries + 1):
+    t = 0
+    while t < args.max_tries:
+        t += 1
         resume = (out / "settings.json").exists()
         log(f"seed {seed} try {t}" + (" (resume)" if resume else ""))
         cfg = load_config(args.config, {"run": {"seed": seed, "out_dir": str(out)}})
@@ -314,6 +318,7 @@ def _generate(args, seed: int, out: Path, stop: Path, sleep) -> str:
             log(f"seed {seed}: try crashed: {text[:300]}")
         if not text:
             return "done"
+        t -= bool(LIMIT.search(text))  # a usage limit is not a failed try: wait it out, however long it lasts
         status = _wait(args, text, stop, sleep, f"seed {seed}")
         if status:
             return status
@@ -323,7 +328,9 @@ def _generate(args, seed: int, out: Path, stop: Path, sleep) -> str:
 
 def _label(args, label_config: str, out: Path, stop: Path, sleep) -> str:
     lcfg = load_config(label_config)
-    for t in range(1, args.max_tries + 1):
+    t = 0
+    while t < args.max_tries:
+        t += 1
         log(f"{out}: labelling {pending(out)} task(s), try {t}")
         try:
             res = orchestrator.label_runs(lcfg, [str(out)], label_config)
@@ -334,6 +341,7 @@ def _label(args, label_config: str, out: Path, stop: Path, sleep) -> str:
             log(f"{out}: labelling crashed: {text[:300]}")
         if not text:
             return "done"
+        t -= bool(LIMIT.search(text))  # a usage limit is not a failed try: wait it out, however long it lasts
         status = _wait(args, text, stop, sleep, str(out))
         if status:
             return status

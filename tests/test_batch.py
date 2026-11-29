@@ -20,6 +20,9 @@ def test_limit_wait_reads_the_reset_time():
     msg = "Claude Code returned an error result: You've hit your session limit · resets 8:40pm (America/Los_Angeles)"
     assert batch.limit_wait(msg, 1800, now) == 2 * 3600 + 40 * 60 + 120
     assert batch.limit_wait("You've hit your weekly limit · resets Nov 20, 9am", 1800, now) == 15 * 3600 + 120  # next 9am
+    assert batch.limit_wait("You've hit your weekly limit · resets Nov 20 at 9am", 1800, now) == 15 * 3600 + 120
+    assert batch.limit_wait("You've hit your weekly limit · resets Wed 7:30pm", 1800, now) == 90 * 60 + 120
+    assert batch.limit_wait("You've hit your weekly limit · resets in 2 days", 1800, now) == 1800
     assert batch.limit_wait("You've hit your usage limit", 1800, now) == 1800
     assert batch.limit_wait("HTTP 500: b'oops'", 1800, now) is None
 
@@ -52,7 +55,7 @@ def test_batch_generates_labels_and_exports(ws, capsys):
 
 
 def test_batch_waits_for_a_usage_limit_then_resumes(ws, monkeypatch):
-    fails = {"n": 2}
+    fails = {"n": 5}  # more limits than --max-tries: a usage limit never uses up a try
 
     class Limited(FakeModel):
         def complete(self, role, system, user):
