@@ -108,6 +108,12 @@ agent. Full definition of done: PROMPT.md.
   s70-m0002 now 1/3 with I1 ungraded. No new prompt fix: the classes are what PR #55 targets; measure it first.
 
 ## Next
+0. PR #57 (Sirui She's session, 2026-11-29): usage-limit waits no longer use up `ltg batch` tries or loop iterations,
+   so a weekly limit is waited out instead of skipping seeds. Review and merge once CI is green. The running batch
+   (PID 51069) has the old code: at the next seed boundary (its log says "committed"), stop it (`touch
+   runs/.batch.stop`), wait for it to exit, then restart the same command; it resumes. Restart the loop on new code
+   only when it is idle (Sirui She can do it). LAB jobs: rerun with `lab_run.py --errored-only` after a limit;
+   referee audit reuses its cache.
 1. If issue #56 is resolved (log `runs/batch_v3_s71-78.log` advancing past 04:45 and seed 72 started), close #56.
 2. As seeds 71-78 land: read every rejection; then audit 4 of their tasks to see whether PR #55 raised the clean
    rate toward 90%. That decides M4 cycle 1 (v3 + PR #55) pass or fail.
