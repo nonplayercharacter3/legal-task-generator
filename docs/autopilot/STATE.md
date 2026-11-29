@@ -110,7 +110,7 @@ agent. Full definition of done: PROMPT.md.
 ## Next
 0. Done 2026-11-29 13:24 (Sirui She's session): PR #57 merged (usage limits never use up a batch try or a loop
    iteration); batch s71-78 restarted on it as PID 56266, same command and log, resumed at s71-m0003's label. The loop
-   (PID 14105) still runs the old script; restart it on new code when it is idle (Sirui She).
+   was restarted on the new script too (PID 56402, 13:24).
 1. If issue #56 is resolved (log `runs/batch_v3_s71-78.log` advancing past 04:45 and seed 72 started), close #56.
 2. As seeds 71-78 land: read every rejection; then audit 4 of their tasks to see whether PR #55 raised the clean
    rate toward 90%. That decides M4 cycle 1 (v3 + PR #55) pass or fail.
