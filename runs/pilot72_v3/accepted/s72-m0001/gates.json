@@ -1,0 +1,174 @@
+{
+  "matter_id": "s72-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "APA 2.4(d): Excluded Liabilities include \"any Liability arising out of or relating to any Product manufactured, processed, packaged, labeled or sold by Seller, whether before or after the Closing, including any Product manufactured by Seller for Buyer under the Transition Services Agreement, and including any Liability for product liability, personal injury, death or damage to property or animals, breach of warranty, adulteration or misbranding, and any recall...\" APA 9.5(c): \"The Cap and the Deductible shall not apply to Losses under Section 9.2(b)...\" APA 11.12: \"The Escrow Agreement, the Transition Services Agreement and the Key Employee Agreement shall each control with respect to its subject matter.\" TSA 8.4: \"The aggregate liability of Provider arising out of or relating to this Agreement, the Services and the Products manufactured under this Agreement, including any Liability for product liability, personal injury, death or damage to property or animals, breach of warranty, adulteration or misbranding, and any recall... shall not exceed the Service Fees paid in the six (6) months immediately preceding the event giving rise to the most recent claim.\"",
+            "reason": "The APA makes Seller's liability for Products it co-manufactures under the TSA an Excluded Liability. Section 9.5(c) leaves that indemnity uncapped. TSA 8.4 caps the same liability (product liability, adulteration, recall) at six months of Service Fees. Section 11.12 says the TSA controls with respect to its subject matter, and TSA-manufactured Products are squarely that subject matter. Seller can therefore argue that the TSA cap overrides the uncapped APA indemnity for post-Closing contaminated product. The APA does not say that 2.4(d) or 9.5(c) prevails over TSA 8.4. TSA 8.4's carve-outs reach only fraud, willful misconduct and confidentiality breaches. This risk is acute for Buyer, since the TrueRaw line is already under an FDA Warning Letter and a Class II recall and Seller will keep making TrueRaw for Buyer. The TSA is still an agreed form to be signed at Closing, and the folder shows no Closing, so Buyer can still fix this. It can add a carve-out in TSA 8.4 for liabilities that are Excluded Liabilities under APA 2.4(d), or add express APA precedence language.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "The Escrow Agreement, the Transition Services Agreement and the Key Employee Agreement shall each control with respect to its subject matter.",
+                "reason": "On its own, the APA makes Seller's liability for Products it manufactures for Buyer under the TSA an Excluded Liability (Section 2.4(d)). It takes Section 9.2(b) Excluded Liability claims outside the Cap (Section 9.5(c)). It also says the TSA controls with respect to its subject matter (Section 11.12). An associate could see a general risk that the TSA might override these protections. The APA does not say the TSA contains any liability cap, and nothing in it limits Seller's liability for TSA-manufactured product. The actual problem is that TSA Section 8.4 caps Provider's liability at six months of Service Fees, which shrinks the uncapped carve-out. That cap appears only in the TSA, which I was not given."
+              },
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "The aggregate liability of Provider arising out of or relating to this Agreement, the Services and the Products manufactured under this Agreement, including any Liability for product liability, personal injury, death or damage to property or animals, breach of warranty, adulteration or misbranding, and any recall, market withdrawal or field correction, ... shall not exceed the Service Fees paid in the six (6) months immediately preceding the event giving rise to the most recent claim.",
+                "reason": "The TSA alone shows that Section 8.4 caps Provider's liability for product liability and recalls on TSA-manufactured Products at six months of fees, and that it carves out only fraud, willful misconduct and confidentiality breaches. An associate could find the cap low. But this document does not show the problem described. It does not say that APA Section 2.4(d) makes Seller's product liability for post-Closing TSA-manufactured Products an Excluded Liability. It does not say that APA Section 9.5(c) leaves those claims uncapped. It does not say that APA Section 11.12 makes the TSA control over its subject matter. Without the APA, nothing here shows that the cap overrides an uncapped indemnity Buyer bargained for. Read alone, the cap looks like a negotiated commercial limit, not a conflict."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Key Employee Agreement §1.1: \"'Business' means the research, development, formulation, manufacture, marketing, distribution and sale of dry extruded dog and cat food.\" Section 6.1(a)–(b) restricts Executive only from engaging in, or providing services relating to, \"the Business\". APA §1.1: \"'Business' means the manufacture and sale of dry, wet and freeze-dried pet food and pet treats.\" APA §6.11: \"Dr. Imogen Saskell ... leads formulation of the TrueRaw freeze-dried line.\" APA §11.12: \"the Key Employee Agreement shall each control with respect to its subject matter.\"",
+            "reason": "The Key Employee Agreement defines \"Business\" for itself, and that narrow definition controls its own restrictive covenants. This is not a case of importing a definition from another document; KEA §1.2 imports only \"Closing,\" \"Closing Date\" and \"Dayton Facility\" from the APA, and APA §11.12 confirms the KEA controls its own subject matter. As a result, the non-compete and the customer and employee non-solicits in §6.1 cover only dry extruded dog and cat food. They do not reach wet food or freeze-dried treats. Yet the APA shows Lunail is buying the TrueRaw freeze-dried and wet lines, and that Saskell leads TrueRaw formulation. Lunail is the party protected by these covenants and loses that protection, so Saskell could leave and compete in freeze-dried treats or wet food. Nothing elsewhere cures this. The confidentiality covenant in §7 helps only partly. The recitals and §6.3 show the covenants were meant to protect the acquired goodwill, so the narrow scope looks like a gap rather than a deliberate choice. The KEA is still unsigned ([●], 2026) and has not closed, so Lunail can still fix it. This is a real, actionable problem for the client.",
+            "alone": {
+              "key_employee_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business\" means the research, development, formulation, manufacture, marketing, distribution and sale of dry extruded dog and cat food.",
+                "reason": "This agreement on its own shows that the restrictive covenants in Section 6.1 are limited to dry extruded dog and cat food. Nothing in it shows that the acquired business also covers wet food, freeze-dried food or treats, or that Dr. Saskell leads formulation of the TrueRaw freeze-dried line. Her duties and the Confidential Information definition are described generically. Without the APA's broader definition of \"Business\", its Section 2.1 Purchased Assets and its Section 6.11, the narrow definition reads as an ordinary scope choice, not a gap that harms Lunail."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.12: \"The Escrow Agreement, the Transition Services Agreement and the Key Employee Agreement shall each control with respect to its subject matter.\"",
+                "reason": "The APA alone shows several things. It defines Business broadly as dry, wet and freeze-dried pet food and treats. Section 6.11 identifies Dr. Saskell as the person who leads TrueRaw freeze-dried formulation. Section 11.12 gives the Key Employee Agreement control over its own subject matter. The APA does not show how the Key Employee Agreement defines \"Business\" or what scope its restrictive covenants have. The narrow 'dry extruded dog and cat food' definition, and the fact that the Section 6.1 covenants are tied to it, can only be seen in the Key Employee Agreement. Read alone, the APA gives no sign that her covenants fail to cover wet or freeze-dried products."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 9.3(c): Buyer shall indemnify the Seller Indemnitees for Losses arising from \"(c) any Environmental Condition at the Dayton Facility, whether existing before or after the Closing, including any investigation, monitoring, removal, remediation or corrective action required by any Governmental Authority or Environmental Law with respect to it, and any third-party claim for personal injury, property damage or natural resource damage arising from it.\" Section 9.5(d): \"The limitations set forth in this Section 9.5, including the Cap and the Deductible, and the survival periods set forth in Section 9.1 shall not apply to Buyer's obligations under Section 9.3(c).\"",
+            "reason": "The problem is present and it falls on the client. Under Section 9.3(c), Buyer (Lunail, the client) must indemnify Seller for every Environmental Condition at the Dayton Facility, including contamination that existed before Closing. Section 9.5(d) removes the Cap, the Deductible and the survival limits from that obligation, so Buyer's exposure has no amount limit and no time limit. Section 2.4(j) makes it worse: it carves Liabilities \"that are the subject of Section 9.3(c)\" out of the Excluded Liabilities, so Seller's pre-Closing environmental non-compliance moves to Buyer. Nothing else in the folder shifts that liability back to Seller. The Section 4.13 environmental representations are capped and survive only 18 months, and the Escrow Agreement and the other ancillary documents do not address the point. The issue is still actionable. The latest date in the folder is August 17, 2026, Closing has not occurred, and the Outside Date (February 15, 2027) has not passed. Buyer can still negotiate this term before Closing."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "APA §6.8: \"Any Schedule Supplement shall be deemed to have cured any inaccuracy in or breach of any representation or warranty contained in this Agreement, including for purposes of Article IX and the closing condition in Section 7.2(a), unless Buyer delivers written objection to Seller within five (5) Business Days after receipt of such Schedule Supplement.\" Disclosure Schedule, Supplement No. 1 cover page: \"This Schedule Supplement No. 1 was delivered to Buyer by email on August 4, 2026, as a signed PDF sent to legal@lunailpet.com, in accordance with Section 11.2 of the Agreement.\" Buyer's letter is dated \"August 17, 2026\" and states: \"Buyer objects to Schedule Supplement No. 1 under Section 6.8 of the Agreement.\"",
+            "reason": "The supplement was emailed to Buyer on Tuesday, August 4, 2026. Five Business Days ran Aug 5, 6, 7, 10 and 11, so the window closed August 11. Even if the email arrived after business hours and receipt rolls to August 5, the window closed August 12. Buyer's objection dated August 17 is late. Under §6.8 the FDA Warning Letter, the Class II TrueRaw recall and the related claims are therefore deemed to cure Seller's breaches of §§4.11, 4.12, 4.15 and others. That cure applies for Article IX rep-breach indemnity and for the §7.2(a) closing condition. It also undercuts Buyer's termination right under §8.1(b)(iii), which requires a timely objection. The §9.2(b) Excluded Liability indemnity for Seller-made Products partly offsets this but does not restore the rep-based remedies. Nothing shows Buyer accepted the cure: its August 17 letter expressly disputes it and reserves rights. The folder's latest date is August 17, 2026 and Closing has not occurred, so Buyer can still act, for example by negotiating an express waiver of the deemed cure, a special indemnity or a price adjustment before closing. The problem shows only when §6.8 is read with the cover page and the letter dates together.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Any Schedule Supplement shall be deemed to have cured any inaccuracy in or breach of any representation or warranty contained in this Agreement, including for purposes of Article IX and the closing condition in Section 7.2(a), unless Buyer delivers written objection to Seller within five (5) Business Days after receipt of such Schedule Supplement.",
+                "reason": "The APA alone shows Section 6.8's deemed-cure mechanism and the five-Business-Day objection deadline. That is a structural risk to Buyer, because an untimely objection lets a supplement cure breaches for indemnity and for the 7.2(a) closing condition. The APA does not show that any Schedule Supplement was delivered, what it disclosed (the FDA Warning Letter and the TrueRaw Class II recall), when it was received (August 4, 2026), or when Buyer objected (August 17, 2026). Those dates and contents come only from the Disclosure Schedule. Without them, an associate cannot see that the objection window actually expired or that a cure was deemed to occur that hurts Buyer."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "\"This Schedule Supplement No. 1 was delivered to Buyer by email on August 4, 2026, as a signed PDF sent to legal@lunailpet.com, in accordance with Section 11.2 of the Agreement.\" / \"August 17, 2026 ... Buyer objects to Schedule Supplement No. 1 under Section 6.8 of the Agreement.\"",
+                "reason": "The Disclosure Schedule shows both dates: the supplement was delivered on August 4, 2026, and Buyer's written objection under Section 6.8 is dated August 17, 2026. It does not state the terms of Section 6.8. It does not say that an objection must be delivered within five Business Days of receipt, and it does not say that a supplement is deemed to cure breaches for Article IX and Section 7.2(a) unless Buyer objects in time. Nothing in the document suggests the objection was late. Buyer's letter treats its objection as effective. Both the deadline and the consequence of missing it come from the APA itself, so an associate reading only this document could not tell that the window had closed or that the client was harmed."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Escrow Agreement §12.2: \"Any legal suit, action or proceeding arising out of or based upon this Agreement, the Escrow Fund or the release or disbursement of any portion of the Escrow Fund, including any dispute between the Transaction Parties as to their respective entitlement to any Disputed Amount or Retained Amount, shall be instituted exclusively in the state courts of the State of New York sitting in the Borough of Manhattan or the United States District Court for the Southern District of New York\" (with §12.1 choosing New York law). APA §11.10: \"Any legal suit, Action or proceeding arising out of or based upon this Agreement, the Ancillary Agreements or the Transactions shall be instituted exclusively in the Court of Chancery of the State of Delaware\"; APA §11.12: \"The Escrow Agreement, the Transition Services Agreement and the Key Employee Agreement shall each control with respect to its subject matter.\"",
+            "reason": "The problem is present and still actionable. The APA defines the Escrow Agreement as an Ancillary Agreement. APA §§11.9 and 11.10 send all disputes under the APA and the Ancillary Agreements to Delaware law and the Delaware Court of Chancery. APA §11.12, however, lets the Escrow Agreement control its own subject matter, so the escrow's New York law and Manhattan exclusive-forum clause governs disputes over release of the escrow. Release of any Disputed Amount requires either a joint instruction or a Final Order (Escrow §5.4). Buyer must therefore win the indemnity merits in Delaware under APA §9.6, and disputes over who is entitled to Disputed or Retained Amounts are expressly sent exclusively to New York. Buyer's recovery is split between two forums, with a risk of duplicate litigation and inconsistent rulings. This hurts Buyer in particular: it is the claimant, and it faces significant TrueRaw recall claims against the $4.2M escrow. Seller can resist the joint instruction and force a second proceeding. The Escrow Agreement is still an unsigned draft ('[●], 2026'; Closing has not occurred) and can be conformed before signing, so the issue remains open for Buyer to fix.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement ... shall be governed by and construed in accordance with the internal laws of the State of New York ... [and any proceeding], including any dispute between the Transaction Parties as to their respective entitlement to any Disputed Amount or Retained Amount, shall be instituted exclusively in the state courts of the State of New York sitting in the Borough of Manhattan or the United States District Court for the Southern District of New York",
+                "reason": "The escrow agreement alone shows a New York governing law clause and exclusive Manhattan forum for escrow disputes, including entitlement to Disputed Amounts. It also shows that indemnification rights come from Article IX of the Purchase Agreement. It does not show what law or forum the Purchase Agreement uses. Nothing here says the APA picks Delaware law or the Court of Chancery, or that APA Section 11.12 makes the escrow agreement control. A New York choice for an escrow with a New York bank is ordinary on its face. The split forum, with indemnity merits decided in Delaware and escrow release decided in New York, and the risk of inconsistent rulings both depend on the APA provisions, which are not in this document."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "11.12 Order of Precedence. ... The Escrow Agreement, the Transition Services Agreement and the Key Employee Agreement shall each control with respect to its subject matter.",
+                "reason": "The APA alone shows that Delaware law and Delaware Court of Chancery exclusive jurisdiction cover disputes under the APA and the Ancillary Agreements (Sections 11.9 and 11.10). It also shows that the Escrow Agreement controls with respect to its subject matter (Section 11.12). That is a possible gap a careful associate might flag, but it is not by itself a problem. The APA does not reveal that the Escrow Agreement picks New York law and Manhattan courts. If the Escrow Agreement had no forum clause or chose Delaware, there would be no split. The conflicting choice of law and forum that splits Buyer's indemnity recovery can only be seen in the Escrow Agreement, which was not provided."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 9,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

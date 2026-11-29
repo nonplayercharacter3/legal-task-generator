@@ -1,0 +1,192 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 2,
+  "errors": 0,
+  "resumed": 0,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 2,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 2,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s72-m0001",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s72-m0002",
+      "accepted": false,
+      "failed_gate": "issue_check",
+      "reason": "missing: [\"I6\"]",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    },
+    {
+      "matter_id": "s72-m0003",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "dev",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    }
+  ],
+  "model_calls": {
+    "ledger_writer": {
+      "calls": 3,
+      "input_tokens": 15215,
+      "output_tokens": 66278,
+      "errors": 0
+    },
+    "drafter": {
+      "calls": 24,
+      "input_tokens": 1477241,
+      "output_tokens": 328490,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 3,
+      "input_tokens": 328188,
+      "output_tokens": 10501,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 3,
+      "input_tokens": 5401,
+      "output_tokens": 967,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 17,
+      "input_tokens": 1745730,
+      "output_tokens": 15550,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 20,
+      "input_tokens": 394854,
+      "output_tokens": 9570,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 2,
+      "input_tokens": 2634,
+      "output_tokens": 283,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 2,
+      "input_tokens": 16291,
+      "output_tokens": 4780,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 4,
+      "input_tokens": 392764,
+      "output_tokens": 30149,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 6,
+      "input_tokens": 45755,
+      "output_tokens": 4699,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "pet food manufacturing": 1,
+      "dental clinics": 1,
+      "medical imaging equipment": 1
+    },
+    "agreement_types": {
+      "asset purchase agreement": 2,
+      "stock purchase agreement": 1
+    },
+    "issue_types": {
+      "defined_term_inconsistency": 3,
+      "uncapped_indemnity": 3,
+      "expired_notice_window": 3,
+      "survival_gap": 2,
+      "missing_assignment_restriction": 2,
+      "change_of_control_consent": 2,
+      "liability_cap_carveout": 1,
+      "governing_law_mismatch": 1
+    },
+    "repeated_names": {
+      "dr": [
+        "s72-m0001",
+        "s72-m0003"
+      ]
+    },
+    "repeated_issue_sets": {
+      "change_of_control_consent + defined_term_inconsistency + expired_notice_window + missing_assignment_restriction + survival_gap + uncapped_indemnity": 2
+    }
+  }
+}
