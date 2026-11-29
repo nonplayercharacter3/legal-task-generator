@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-11-29 07:05, autopilot iteration 40.
+Last updated: 2026-11-29 11:55, autopilot iteration 41.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -44,7 +44,9 @@ agent. Full definition of done: PROMPT.md.
 - `ltg batch` v3, seeds 71-78 (PID 51069, log `runs/batch_v3_s71-78.log`, out `runs/pilot{seed}_v3`), started
   2026-11-29 01:09 on main 6746c23, so with PR #51, #52 and #55 (first seeds with the level 1 fixes). Ran while the
   laptop was awake: seed 71 done 04:37 (2 of 3, 8af023a), labels started. **Stalled again since 04:45** (laptop
-  asleep on battery, 62%; issue #56). Left running; it resumes when the machine is awake. About 2 h per seed.
+  asleep on battery, 62%; issue #56). A dark wake moved it a little: s71-m0001 attempt 3 started 08:16, s71-m0003's
+  label hit a solver read timeout at 08:42 (pending, the batch retries it). Still stalled at 11:55, battery 60%.
+  Left running; it resumes when the machine is awake. About 2 h per seed.
 
 ## Seeds 71-78 rejections (read)
 - s71-m0002 issue_check, correct: I3 (Ostrand change-of-control consent missing from Required Consents) is findable

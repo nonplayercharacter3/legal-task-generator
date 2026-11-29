@@ -281,3 +281,8 @@ Dated, append-only. One entry per iteration.
 - Read s71-m0002 (issue_check, I3 findable from the Disclosure Schedule alone: Schedules 4.5 and 7.2(d) both in it).
   Correct. v3 findable-alone count now 4 of 30. No fix yet.
 - Lab mate: no activity on #36 since 2026-11-23; order (label 500-507) unchanged and current.
+
+## 2026-11-29 11:55, iteration 41
+- Batch s71-78 (PID 51069) still stalled by sleep: last log line 08:42 (s71-m0003 label: solver read timeout, left
+  pending for the batch's retry); s71-m0001 attempt 3 since 08:16. Battery 60%, maintenance sleeps only. #56 open,
+  no new comment (one already says it). Lab mate: no activity on #36 since 2026-11-23. No open PRs. Waiting 3 h.
