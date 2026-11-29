@@ -274,3 +274,10 @@ Dated, append-only. One entry per iteration.
   asleep" five times; `pmset` shows the lid closed, on battery, Maintenance Sleep cycles. The 3600 s call ceiling does
   not fire because asyncio's clock stops while the machine sleeps. Opened needs-sirui #56; batch left running.
 - Lab mate: #36 open, assigned, no activity since 2026-11-23.
+
+## 2026-11-29 07:05, iteration 40
+- Batch s71-78 ran 03:xx-04:45 while awake: seed 71 2 of 3 (8af023a), labels of s71-m0001/m0003 started; stalled
+  again since 04:45 (laptop asleep on battery, dark wakes only). Commented on #56.
+- Read s71-m0002 (issue_check, I3 findable from the Disclosure Schedule alone: Schedules 4.5 and 7.2(d) both in it).
+  Correct. v3 findable-alone count now 4 of 30. No fix yet.
+- Lab mate: no activity on #36 since 2026-11-23; order (label 500-507) unchanged and current.

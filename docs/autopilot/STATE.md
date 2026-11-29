@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-11-29 03:10, autopilot iteration 39.
+Last updated: 2026-11-29 07:05, autopilot iteration 40.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -42,9 +42,14 @@ agent. Full definition of done: PROMPT.md.
 
 ## Running jobs
 - `ltg batch` v3, seeds 71-78 (PID 51069, log `runs/batch_v3_s71-78.log`, out `runs/pilot{seed}_v3`), started
-  2026-11-29 01:09 on main 6746c23, so with PR #51, #52 and #55 (first seeds with the level 1 fixes). **Stalled:**
-  0 calls done by 03:02, the laptop sleeps (lid closed, on battery; issue #56). Left running: it resumes when the
-  machine stays awake. About 2 h per seed plus labels once awake.
+  2026-11-29 01:09 on main 6746c23, so with PR #51, #52 and #55 (first seeds with the level 1 fixes). Ran while the
+  laptop was awake: seed 71 done 04:37 (2 of 3, 8af023a), labels started. **Stalled again since 04:45** (laptop
+  asleep on battery, 62%; issue #56). Left running; it resumes when the machine is awake. About 2 h per seed.
+
+## Seeds 71-78 rejections (read)
+- s71-m0002 issue_check, correct: I3 (Ostrand change-of-control consent missing from Required Consents) is findable
+  from the Disclosure Schedule alone, which holds both Schedule 4.5 and Schedule 7.2(d). v3 total of this class: 4 of
+  30 matters. Variant: the list a SPA section points to lives in the other document. Fix only if it recurs in 72-78.
 
 ## v3 seeds 62-70 overall (2026-11-29)
 - 22 kept of 27 matters. Seeds 68, 69, 70 all 3 of 3, so no new rejections to read. Losses: issue_check findable
@@ -101,7 +106,7 @@ agent. Full definition of done: PROMPT.md.
   s70-m0002 now 1/3 with I1 ungraded. No new prompt fix: the classes are what PR #55 targets; measure it first.
 
 ## Next
-1. If issue #56 is resolved (batch making calls, `wc -l runs/pilot71_v3/calls.jsonl` > 0), close #56.
+1. If issue #56 is resolved (log `runs/batch_v3_s71-78.log` advancing past 04:45 and seed 72 started), close #56.
 2. As seeds 71-78 land: read every rejection; then audit 4 of their tasks to see whether PR #55 raised the clean
    rate toward 90%. That decides M4 cycle 1 (v3 + PR #55) pass or fail.
 3. Strong-model check on 3 unsolved v3 tasks (Opus solves once, EVALUATION.md level 1) after the batch, not during
