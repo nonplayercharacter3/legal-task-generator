@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-11-28 16:55, autopilot iteration 36.
+Last updated: 2026-11-28 23:55, autopilot iteration 37.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -42,11 +42,17 @@ agent. Full definition of done: PROMPT.md.
 
 ## Running jobs
 - `ltg batch` v3, seeds 65-70 (PID 14353, log `runs/batch_v3_s63-70.log`, out `runs/pilot{seed}_v3`), on code from
-  before PR #51 and #52. Seed 69 generated, 3 of 3 (a6e3b4e); its labels started 11:28, one attempt done by 12:33,
-  then the laptop slept 13:34-16:33 (caffeinate holds only idle sleep, not lid-close). Seed 70 still to run.
-  About 4 awake hours left (s69 labels, then seed 70 generate and label).
-- Referee audit, 4 random v3 tasks of seeds 62-69 (PID 44199, started 16:58, log `runs/audit_v3_s62-69.log`, out
-  `runs/audit_v3_s62-69/summary.json`; 4 Opus calls, cached per task, rerun the same command to resume).
+  before PR #51, #52 and #55. Seed 70 generated, 3 of 3 (c1f8be2); labels: s70-m0002 and s70-m0003 done (one 0.67),
+  s70-m0001 errored at 23:29 on a DNS failure (laptop network) and retries after a 30-minute wait (about 23:59).
+  The batch commits seed 70's labels itself when done; the uncommitted `runs/pilot70_v3` files are that.
+
+## Level 1 referee audit, v3 seeds 62-69 (4 tasks, 2026-11-28, bc07e71)
+- 2 of 4 clean (s63-m0001, s68-m0001); target 90%. Summary in `docs/research/referee_audit_v3_s62-69.json`.
+- s65-m0003: I3 not real (an Order Form definition scoped "in this Order Form" read as changing the License
+  Agreement); C3 broken. s67-m0001: C3 too strict (one of two reasonable readings of "malt beverages"), C7 too strict
+  (deal-terms recap). All three criteria dropped (`scripts/drop_criteria.py`); labels stay 0/3 (genuine misses left).
+- Always-failed criteria in the 4 tasks: 4 genuine misses, 1 too strict, 1 broken: unsolved tasks are mostly hard.
+- One prompt fix per class: PR #55, merged (e61e442), live from seed 71.
 
 ## v3 level 2 stats, seeds 62-69 (19 tasks, `scripts/dataset_stats.py`, 2026-11-28)
 - Folder words median 34,535 (min 26,507; pass, needs 20,000). Documents median 8, instruction median 71 words,
@@ -107,8 +113,8 @@ agent. Full definition of done: PROMPT.md.
 1. When PID 14353 ends: read every s66-s70 result (accepted and rejected). Count yield against v2 after PR #40
    (16 of 21) and the share of consistency and issue_check losses; if longer drafting raises either class, fix it in
    the drafter or ledger writer by PR. Check folder words per task.
-2. Then on v3 (at least 20 tasks): rerun level 2 stats with seed 70, read the referee audit (PID 44199)
-   and commit its summary; if it finds too-strict criteria, audit every unsolved task the same way, and level 3 through LAB's harness (add a set `ours_v3` to `sample.json`, dev and test first). Watch
+2. Then on v3 (22 tasks with seed 70): rerun level 2 stats with seed 70. Audit 4 more tasks (seed 70 and the
+   unaudited unsolved ones) with `scripts/referee_audit.py` to firm up the level 1 rate (now 2 of 4), and level 3 through LAB's harness (add a set `ours_v3` to `sample.json`, dev and test first). Watch
    whether longer folders push item pass below LAB's by more than 5 points.
 3. Lab mate labels his own seeds 500-507 (issue #36, no reply since the reopen on 2026-11-23); do not label them
    here. When he finishes, post his next order in the same iteration: v3 seeds 508-515 if s63-70 look sound, else

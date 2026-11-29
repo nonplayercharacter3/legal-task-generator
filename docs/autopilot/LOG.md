@@ -245,3 +245,14 @@ Dated, append-only. One entry per iteration.
   labels all-pass 8.3%, criteria 81.4% (LAB 10%, 86.1%). 14 of 19 unsolved.
 - Wrote `scripts/referee_audit.py` for the level 1 audit (PR #54, 166 tests pass).
 - PR #54 merged (38f82dc). Referee audit started on 4 random v3 tasks (PID 44199).
+
+## 2026-11-28 23:55, iteration 37
+- Batch PID 14353 alive: seed 70 accepted 3 of 3 (c1f8be2); 2 labels done, s70-m0001 hit a DNS error at 23:29
+  and retries after the batch's 30-minute wait.
+- Referee audit (PID 44199) finished: 2 of 4 clean. Findings: s65-m0003 I3 rests on a document-scoped definition
+  read as global (C3 broken); s67-m0001 C3 (one of two reasonable readings) and C7 (deal-terms recap) too strict.
+  Dropped the 3 criteria, labels unchanged (0/3). Summary committed as `docs/research/referee_audit_v3_s62-69.json`
+  (bc07e71).
+- PR #55: one prompt fix per class (ledger writer, issue verifier, rubric writer), 166 tests, CI green, merged
+  (e61e442). Applies from seed 71; the running batch keeps the old prompts.
+- Lab mate: #36 open and assigned, no reply since 2026-11-23; no open PRs. Order unchanged.
