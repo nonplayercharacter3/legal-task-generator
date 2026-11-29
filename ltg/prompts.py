@@ -233,7 +233,9 @@ You receive the facts ledger, the task instruction and the deliverable. Write cr
   expected finding does not, and sends the rubric back to you once with those clauses under `problems`.
 - kind "fact": 1 to 3 criteria, each asking only that the response state ONE ledger fact (source = an id from the
   ledger's `facts`, never an issue id). Pick facts any correct memo states whether or not it finds any issue: the
-  deal's key terms that several issues rest on. Never a fact only one issue's finding would state (the date that
+  deal's key terms that several issues rest on, as the memo would state them while explaining an issue. Never a recap
+  of deal terms the instruction does not ask for (how a price splits into cash and a note, a closing date no issue
+  counts from). Never a fact only one issue's finding would state (the date that
   issue's deadline runs from, a figure only that issue uses): the flawed answer omits an issue and must still pass
   every fact criterion. Never two facts in one criterion, and never a whole ranking or list when one pair of it
   matters: ask for the pair the issues use ("the Order Form prevails over the MSA"), not the full order of
