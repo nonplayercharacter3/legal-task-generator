@@ -45,6 +45,8 @@ agent. Full definition of done: PROMPT.md.
   before PR #51 and #52. Seed 69 generated, 3 of 3 (a6e3b4e); its labels started 11:28, one attempt done by 12:33,
   then the laptop slept 13:34-16:33 (caffeinate holds only idle sleep, not lid-close). Seed 70 still to run.
   About 4 awake hours left (s69 labels, then seed 70 generate and label).
+- Referee audit, 4 random v3 tasks of seeds 62-69 (PID 44199, started 16:58, log `runs/audit_v3_s62-69.log`, out
+  `runs/audit_v3_s62-69/summary.json`; 4 Opus calls, cached per task, rerun the same command to resume).
 
 ## v3 level 2 stats, seeds 62-69 (19 tasks, `scripts/dataset_stats.py`, 2026-11-28)
 - Folder words median 34,535 (min 26,507; pass, needs 20,000). Documents median 8, instruction median 71 words,
@@ -52,7 +54,7 @@ agent. Full definition of done: PROMPT.md.
 - Labels (16 tasks, 48 attempts): all-pass 8.3%, criteria 81.4% (LAB 10% and 86.1%: within 15 and 5 points).
   Unsolved 14 of 19: the level 1 referee audit must say whether they are hard or too strict.
   Issue criteria pass 69.8%, fact 85.3%, negative 92.7%.
-- Referee audit script: PR #54 (`scripts/referee_audit.py`, one Opus call per task).
+- Referee audit script: PR #54, merged (`scripts/referee_audit.py`, one Opus call per task).
 
 ## v3 seeds 66-67 (read 2026-11-27)
 - 66: 3 of 3 (labels 0.00, 0.00, 0.67). 67: 1 of 3 (label 0.00). Both 67 rejections at issue_check, correct, known
@@ -105,8 +107,8 @@ agent. Full definition of done: PROMPT.md.
 1. When PID 14353 ends: read every s66-s70 result (accepted and rejected). Count yield against v2 after PR #40
    (16 of 21) and the share of consistency and issue_check losses; if longer drafting raises either class, fix it in
    the drafter or ledger writer by PR. Check folder words per task.
-2. Then on v3 (at least 20 tasks): rerun level 2 stats with seed 70, level 1 referee audit (`scripts/referee_audit.py`
-   after PR #54, `--sample 4`, plus every unsolved task with a criterion failed in all attempts if cheap enough), and level 3 through LAB's harness (add a set `ours_v3` to `sample.json`, dev and test first). Watch
+2. Then on v3 (at least 20 tasks): rerun level 2 stats with seed 70, read the referee audit (PID 44199)
+   and commit its summary; if it finds too-strict criteria, audit every unsolved task the same way, and level 3 through LAB's harness (add a set `ours_v3` to `sample.json`, dev and test first). Watch
    whether longer folders push item pass below LAB's by more than 5 points.
 3. Lab mate labels his own seeds 500-507 (issue #36, no reply since the reopen on 2026-11-23); do not label them
    here. When he finishes, post his next order in the same iteration: v3 seeds 508-515 if s63-70 look sound, else

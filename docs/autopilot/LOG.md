@@ -244,3 +244,4 @@ Dated, append-only. One entry per iteration.
 - Level 2 stats on v3 seeds 62-69 (19 tasks): folder words median 34,535 (pass), criteria median 11 (soft miss);
   labels all-pass 8.3%, criteria 81.4% (LAB 10%, 86.1%). 14 of 19 unsolved.
 - Wrote `scripts/referee_audit.py` for the level 1 audit (PR #54, 166 tests pass).
+- PR #54 merged (38f82dc). Referee audit started on 4 random v3 tasks (PID 44199).
