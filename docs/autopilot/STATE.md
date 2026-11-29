@@ -71,29 +71,6 @@ agent. Full definition of done: PROMPT.md.
   Issue criteria pass 69.8%, fact 85.3%, negative 92.7%.
 - Referee audit script: PR #54, merged (`scripts/referee_audit.py`, one Opus call per task).
 
-## v3 seeds 66-67 (read 2026-11-27)
-- 66: 3 of 3 (labels 0.00, 0.00, 0.67). 67: 1 of 3 (label 0.00). Both 67 rejections at issue_check, correct, known
-  class: a two-document issue findable from one document (s67-m0002 I6: the side letter alone shows it rewrites the
-  Fundamental Representations definition; s67-m0003 I1: the TSA's narrow definition alone shows the gap).
-- v3 so far (62-68): 15 kept of 21 decided; issue_check findable-alone losses 3 (s62-m0002, s67-m0002, s67-m0003).
-  Decide after seed 70 whether that class is rising with longer drafting.
-
-## v3 seeds 63-65 (read 2026-11-26)
-- 8 of 9 kept (63: 3, 64: 3, 65: 2). Folder words 31,600 to 43,800 per task (level 2 length met on all).
-- Labels 63-64 (qwen3-small): 0.00 on 5 of 6, 0.67 on 1. Too many unsolved to trust yet: the level 1 audit must check
-  whether they fail on too-strict criteria (as 5 of 13 did in rounds 20-27) or are truly hard.
-- s65-m0002 rejected at issue_check, **false**: detect term "received on September 3, 2026", letter says "received
-  the September Notice on September 3, 2026". Second of this class (s502-m0002). Fixed in PR #51 (`gates.has_term`:
-  the term's words in order, up to 4 words inserted).
-
-## v3 round seed 62 (read 2026-11-23)
-- 1 of 3 kept: s62-m0003 (SPA, boutique hotels, 6 documents, 5 issues, 10 criteria), Qwen 0.00 (unsolved; C2 and C5
-  failed in all 3 attempts, 35 of 50 steps, every file opened). Folder 30,461 words (main 11,250, others 2,741 to
-  4,483): level 2 folder length met on this task. Instruction and rubric read: sound.
-- Both rejections correct, known classes: s62-m0001 consistency (drafter added fallback courts to an exclusive
-  Chancery forum); s62-m0002 issue_check I5 (two-document issue findable from the guaranty alone, its recital lists
-  the services). Longer drafting may make both classes more frequent; seeds 63-70 will show it.
-
 ## M3 result (LAB harness, same model and judge, tag s1, 0 grading errors)
 - LAB 30: all-pass 3 (10%), criteria 1,660 of 1,927 (86.1%), median 60.5 criteria, 1,747 judge calls (last pass).
 - Ours v2 20: all-pass 3 (15%), criteria 167 of 202 (82.7%), median 10 criteria, 202 judge calls.
