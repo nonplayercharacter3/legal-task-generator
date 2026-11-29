@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-11-28 23:55, autopilot iteration 37.
+Last updated: 2026-11-29 01:20, autopilot iteration 38.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -41,10 +41,19 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- `ltg batch` v3, seeds 65-70 (PID 14353, log `runs/batch_v3_s63-70.log`, out `runs/pilot{seed}_v3`), on code from
-  before PR #51, #52 and #55. Seed 70 generated, 3 of 3 (c1f8be2); labels: s70-m0002 and s70-m0003 done (one 0.67),
-  s70-m0001 errored at 23:29 on a DNS failure (laptop network) and retries after a 30-minute wait (about 23:59).
-  The batch commits seed 70's labels itself when done; the uncommitted `runs/pilot70_v3` files are that.
+- `ltg batch` v3, seeds 71-78 (PID 51069, log `runs/batch_v3_s71-78.log`, out `runs/pilot{seed}_v3`), started
+  2026-11-29 01:09 on main 6746c23, so with PR #51, #52 and #55 (first seeds with the level 1 fixes). Generates and
+  labels each seed and commits it; about 2 h per seed generated plus labels, expected end around 2026-11-30 00:00.
+- Referee audit of s70-m0001..3 and s64-m0001 (PID 51189, log `runs/audit_v3_s64-70.log`, out
+  `runs/audit_v3_s64-70`), 4 Opus calls, about 15 min. Result goes to `docs/research/referee_audit_v3_s64-70.json`.
+
+## v3 seeds 62-70 overall (2026-11-29)
+- 22 kept of 27 matters. Seeds 68, 69, 70 all 3 of 3, so no new rejections to read. Losses: issue_check findable
+  alone 3, consistency 1 (all correct), issue_check false 1 (s65-m0002, fixed PR #51).
+- Labels: 0.00 on 19 of 22, 0.67 on 3. Level 2 (`runs/stats_v3_s62-70`): folder words median 34,675 (pass),
+  documents median 7.5, criteria median 10 (soft miss), attempts all-pass 9.1% (6 of 66), criteria 82.4%.
+- 19 of 22 unsolved is the open worry: the level 1 audit and the strong-model check (Opus solves an unsolved task
+  once) must show they are hard, not unfair.
 
 ## Level 1 referee audit, v3 seeds 62-69 (4 tasks, 2026-11-28, bc07e71)
 - 2 of 4 clean (s63-m0001, s68-m0001); target 90%. Summary in `docs/research/referee_audit_v3_s62-69.json`.
@@ -110,21 +119,19 @@ agent. Full definition of done: PROMPT.md.
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
 ## Next
-1. When PID 14353 ends: read every s66-s70 result (accepted and rejected). Count yield against v2 after PR #40
-   (16 of 21) and the share of consistency and issue_check losses; if longer drafting raises either class, fix it in
-   the drafter or ledger writer by PR. Check folder words per task.
-2. Then on v3 (22 tasks with seed 70): rerun level 2 stats with seed 70. Audit 4 more tasks (seed 70 and the
-   unaudited unsolved ones) with `scripts/referee_audit.py` to firm up the level 1 rate (now 2 of 4), and level 3 through LAB's harness (add a set `ours_v3` to `sample.json`, dev and test first). Watch
-   whether longer folders push item pass below LAB's by more than 5 points.
-3. Lab mate labels his own seeds 500-507 (issue #36, no reply since the reopen on 2026-11-23); do not label them
-   here. When he finishes, post his next order in the same iteration: v3 seeds 508-515 if s63-70 look sound, else
-   8 more seeds on v2. Test-run first.
-4. Claude SDK calls now have a 1-hour cap (PR #52); NRP calls already had one (`max_seconds`). If seed 66's retries
-   also error, look at the network before anything else.
+1. When PID 51189 ends: read its summary, commit it as `docs/research/referee_audit_v3_s64-70.json`, drop any broken
+   or too-strict criteria (`scripts/drop_criteria.py`), and fix any new defect class by PR (live for later seeds).
+   Level 1 rate so far: 2 of 4 clean on v3 before PR #55.
+2. As seeds 71-78 land: read every rejection; then audit 4 of their tasks to see whether PR #55 raised the clean
+   rate toward 90%. That decides M4 cycle 1 (v3 + PR #55) pass or fail.
+3. Strong-model check on 3 unsolved v3 tasks (Opus solves once, EVALUATION.md level 1) after the batch, not during
+   it (one heavy Opus job at a time). Then level 3 through LAB's harness (set `ours_v3`).
+4. Lab mate labels his seeds 500-507 (issue #36, no reply since the reopen on 2026-11-23); do not label them here.
+   When he finishes, post his next order in the same iteration: v3 seeds 508-515 if the s71-78 audit is clean
+   enough, else 8 more seeds on v2. Test-run first.
 
 ## Needs Sirui
-- #53 (2026-11-28): keep the laptop awake (lid open, or `sudo pmset -a disablesleep 1`). Close it when the log
-  shows label attempts at normal speed (about 10-20 min each).
+- #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.
 - When all jobs are done for good: remind Sirui She to undo `sudo pmset -a disablesleep 0` (#44, closed 2026-11-21).
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 

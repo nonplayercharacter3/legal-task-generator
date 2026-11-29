@@ -256,3 +256,13 @@ Dated, append-only. One entry per iteration.
 - PR #55: one prompt fix per class (ledger writer, issue verifier, rubric writer), 166 tests, CI green, merged
   (e61e442). Applies from seed 71; the running batch keeps the old prompts.
 - Lab mate: #36 open and assigned, no reply since 2026-11-23; no open PRs. Order unchanged.
+
+## 2026-11-29 01:20, iteration 38
+- Batch PID 14353 ended 00:22 (exit 0): s70-m0001 labelled 0.00 after the DNS retry; committed 6746c23. Seeds 68-70
+  were 3 of 3, no rejections to read. v3 62-70: 22 kept of 27; labels 0.00: 19, 0.67: 3.
+- Level 2 on v3 62-70 (`runs/stats_v3_s62-70`, 22 tasks): folder words median 34,675, documents 7.5, criteria 10,
+  all-pass 9.1% of 66 attempts, criteria 82.4% of 675 grades.
+- Started `ltg batch` v3 seeds 71-78 (PID 51069, log `runs/batch_v3_s71-78.log`), first seeds with PR #55.
+- Started referee audit of s70-m0001..3 and s64-m0001 (PID 51189, `runs/audit_v3_s64-70`).
+- Closed #53 (label attempts at normal speed). Lab mate: #36 open and assigned, no reply since 2026-11-23; no open
+  PRs. Order unchanged.
