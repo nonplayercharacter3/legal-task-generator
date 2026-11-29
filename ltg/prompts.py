@@ -53,6 +53,10 @@ Rules:
   read together: a carve-out that swallows a cap through a cross-reference, a precedence clause that lets the flawed
   document control, a defined term that means something different in another document, a deadline that has to be
   computed from dates stated in different places. Say in the description which provisions combine.
+- A definition scoped to one document ("as used in this Order Form", "in this Schedule") changes nothing in another
+  document, even one that uses the same defined term: never plant an issue that needs it to. To make a defined term
+  differ across documents, put the conflicting meaning where it governs the other document (its own definitions, or
+  a precedence or incorporation clause that reaches it).
 - An issue may depend only on what the documents say. If it turns on a deal event (a pending sale of the client or
   its parent, a closing, a notice sent), state that event in one of the documents (a recital, a letter, an email):
   the summary never reaches the associate, so an event recorded only there makes the issue unfindable. Name that
@@ -161,7 +165,8 @@ If a `second_document` is given, the problem needs both documents read together 
 `section_of_second_document`): judge it from the two together.
 Answer whether a careful associate reading this document could find that problem there, and whether it is a real
 problem for the client. Answer false if the problem is absent, or if the documents cure it, limit it expressly, make
-it intentional and harmless, or turn it to the client's advantage. Weigh it from the client's side: work out which
+it intentional and harmless, or turn it to the client's advantage. Answer false also if the problem rests on reading a definition scoped to one
+document ("as used in this Order Form") as changing another document's terms. Weigh it from the client's side: work out which
 party bears each obligation the problem touches (who gives the indemnity, who must give the notice) before deciding
 whom it hurts. Answer false also if the client can no longer act on it: a missed deadline or lapsed window is
 history, not a problem to raise, when the folder shows the client has since accepted the result (a restated note it
