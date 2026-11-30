@@ -294,3 +294,13 @@ Dated, append-only. One entry per iteration.
 - Read the 7 rejections of 71-76, all correct: findable alone 3, all issues in one document 2, consistency 2
   (meaning-changing qualifier). Findable-alone recurred (6 of 48 v3 matters); fix after the batch, not during it.
 - Lab mate: #36 open, assigned, no activity since 2026-11-23. No open PRs.
+
+## 2026-11-30 13:10, iteration 43
+- Batch s71-78 (PID 56266) resumed once the laptop woke: s76-m0002's label hung (NRP read timeout after the night's
+  sleep), the batch waited 30 min, retried, labelled 0.67, committed 9b1d61c. Seed 77 started 12:53.
+- Read the three v3 findable-alone rejections' verifier reasons: s71-m0002 I3 (both schedules in the Disclosure
+  Schedule), s72-m0002 I6 (the schedule states the 180-day window, that notice was not sent, and the SPA date),
+  s74-m0003 I4 (the guaranty's own narrow "Losses" definition). PR #58: ledger writer keeps the halves apart, no
+  window run from a date every document repeats, narrow definition in the other instrument, test with the other
+  document hidden. Not merged until the batch ends.
+- Lab mate: #36 open, assigned, no activity since 2026-11-23; order (label 500-507) unchanged.

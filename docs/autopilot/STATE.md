@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-11-30 08:45, autopilot iteration 42.
+Last updated: 2026-11-30 13:10, autopilot iteration 43.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -42,10 +42,9 @@ agent. Full definition of done: PROMPT.md.
 
 ## Running jobs
 - `ltg batch` v3, seeds 71-78 (PID 56266, log `runs/batch_v3_s71-78.log`, out `runs/pilot{seed}_v3`), restarted
-  2026-11-29 13:24 on PR #57. Seeds 71-76 done and committed (af94422 last). Seed 76's labels: s76-m0001 0.00 (written,
-  not yet committed: the batch commits after s76-m0002); s76-m0002 stuck since 21:25 because the laptop slept on
-  battery all night (one NRP call hung 9.3 h until 06:51). Still asleep at 08:45 (dark wakes only, issue #56).
-  Left running; it resumes when the machine is awake. Seeds 77-78 left, about 2 h each.
+  2026-11-29 13:24 on PR #57. Seeds 71-76 done, generated, labelled and committed (9b1d61c: s76-m0002 0.67 after
+  one retry, its first try hung while the laptop slept). Laptop awake again from about 10:50 (on battery, 83% at
+  13:00). Seed 77 started 12:53; seeds 77-78 about 2 h each, expected end about 17:30.
 
 ## Seeds 71-76 (read 2026-11-30)
 - Kept 11 of 18: 2, 2, 2, 2, 1, 2. Labels (10 so far): 0.00: 7, 0.33: 1, 0.67: 1, 1.00: 1 (s72-m0001).
@@ -115,7 +114,8 @@ agent. Full definition of done: PROMPT.md.
 ## Next
 1. When batch s71-78 ends (PID 56266): read seed 77-78 rejections; level 2 stats on v3 71-78; referee audit of 4
    tasks from 71-78 (first after PR #55) to decide M4 cycle 1. Close #56 once a batch runs through a night.
-2. Then the findable-alone ledger-writer fix (PR, tests), before the next batch.
+2. Then merge PR #58 (findable-alone ledger-writer fix, prompt only, 166 tests pass; held so s71-78 stay on one
+   prompt version) before the next batch.
 3. Strong-model check on 3 unsolved v3 tasks (Opus solves once, EVALUATION.md level 1) after the batch, not during
    it (one heavy Opus job at a time). Then level 3 through LAB's harness (set `ours_v3`).
 4. Lab mate labels his seeds 500-507 (issue #36, no reply since the reopen on 2026-11-23); do not label them here.
