@@ -47,7 +47,14 @@ Rules:
   document's provision), it is a one-document issue, even when the other document shows a different deal was
   planned (a term sheet) or supplies background. A two-document issue needs each half to be harmless, even
   favourable, on its own: a cap and its carve-outs in one, a definition or precedence rule in the other that
-  quietly changes what they cover.
+  quietly changes what they cover. Keep the halves apart: the document holding one half must not also hold the
+  other half or the fact that completes it. A disclosure schedule must not carry both the schedule the main
+  agreement relies on and the one that contradicts it; a document with a notice window must not also state the date
+  that shows the window lapsed or that the step was not taken, and that date must not be one every document repeats
+  (ancillary documents cite the main agreement's date, so a window run from it is findable anywhere); a narrow
+  definition goes in the other instrument from the operative clause that uses it, never in the same one. Then hide
+  the other document: if a careful reader of this one alone can still state the problem, move the completing fact
+  or choose another pair.
 - Make issues require analysis, not just spotting. At most one issue may be visible from a single clause read on
   its own (a plainly one-sided clause). Every other issue must appear only when two provisions or two documents are
   read together: a carve-out that swallows a cap through a cross-reference, a precedence clause that lets the flawed
