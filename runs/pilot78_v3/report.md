@@ -13,7 +13,7 @@ Backend: `claude_sdk`. Accepted **2 of 3** candidate matters.
 | rubric_trace | 2 | 2 | 0 | 0 |
 | rubric_tests | 2 | 2 | 0 | 0 |
 | decontamination | 2 | 2 | 0 | 0 |
-| solver_check | 2 | 0 | 0 | 2 |
+| solver_check | 2 | 2 | 0 | 0 |
 
 ## Difficulty
 
@@ -21,16 +21,17 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
+| qwen3-small | 2 | 0.00: 2 |
 
-**2 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+**2 accepted task(s) are marked unsolved (no attempt passed): check they are not broken.**
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
-| s78-m0001 | accepted (label pending) | train |  |  |
+| s78-m0001 | accepted (unsolved) | train | qwen3-small 0.00 |  |
 | s78-m0002 | rejected at consistency |  |  | mismatches: [{"fact": "F9", "key": "Base malt price", "filename": "term_sheet.md", "ledger": "$0.62 per pound, FOB Gouveil's Buffalo malt house", "document": "$ |
-| s78-m0003 | accepted (label pending) | train |  |  |
+| s78-m0003 | accepted (unsolved) | train | qwen3-small 0.00 |  |
 
 ## Variety
 
@@ -51,6 +52,7 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 2 | 2603 | 290 | 0 |
 | issue_solo_verifier | 12 | 180162 | 5158 | 0 |
 | issue_verifier | 9 | 846462 | 7717 | 0 |
-| judge | 6 | 41215 | 4125 | 0 |
+| judge | 14 | 134422 | 12374 | 0 |
 | ledger_writer | 3 | 15067 | 39449 | 0 |
 | rubric_writer | 2 | 14343 | 4185 | 0 |
+| solver | 343 | 8820479 | 231642 | 0 |
