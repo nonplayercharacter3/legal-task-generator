@@ -286,3 +286,11 @@ Dated, append-only. One entry per iteration.
 - Batch s71-78 (PID 51069) still stalled by sleep: last log line 08:42 (s71-m0003 label: solver read timeout, left
   pending for the batch's retry); s71-m0001 attempt 3 since 08:16. Battery 60%, maintenance sleeps only. #56 open,
   no new comment (one already says it). Lab mate: no activity on #36 since 2026-11-23. No open PRs. Waiting 3 h.
+
+## 2026-11-30 08:45, iteration 42
+- Batch s71-78 (PID 56266) ran seeds 72-76 on 2026-11-29 afternoon and evening (11 of 18 kept over 71-76), then
+  stalled at 21:25 in s76-m0002's labels: the laptop slept on battery overnight, one NRP solver call hung 9.3 h and
+  timed out at 06:51. Still asleep at 08:45 (dark wakes only). #56 open, already says it; no new comment.
+- Read the 7 rejections of 71-76, all correct: findable alone 3, all issues in one document 2, consistency 2
+  (meaning-changing qualifier). Findable-alone recurred (6 of 48 v3 matters); fix after the batch, not during it.
+- Lab mate: #36 open, assigned, no activity since 2026-11-23. No open PRs.
