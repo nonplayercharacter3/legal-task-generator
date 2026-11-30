@@ -14,7 +14,7 @@ Backend: `claude_sdk`. Accepted **1 of 3** candidate matters.
 | rubric_trace | 1 | 1 | 0 | 0 |
 | rubric_tests | 1 | 1 | 0 | 0 |
 | decontamination | 1 | 1 | 0 | 0 |
-| solver_check | 1 | 0 | 0 | 1 |
+| solver_check | 1 | 1 | 0 | 0 |
 
 ## Difficulty
 
@@ -22,14 +22,13 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
-
-**1 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+| qwen3-small | 1 | 0.67: 1 |
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
-| s75-m0001 | accepted (label pending) | dev |  |  |
+| s75-m0001 | accepted | dev | qwen3-small 0.67 |  |
 | s75-m0002 | rejected at ledger_schema |  |  | errors: ["all issues sit in one document; spread them across documents"] |
 | s75-m0003 | rejected at consistency |  |  | mismatches: [{"fact": "F6", "key": "APA forum", "filename": "asset_purchase_agreement.md", "ledger": "Delaware Court of Chancery (exclusive)", "document": "the  |
 
@@ -52,5 +51,6 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 1 | 1312 | 147 | 0 |
 | issue_solo_verifier | 8 | 123029 | 3557 | 0 |
 | issue_verifier | 5 | 503590 | 5075 | 0 |
-| judge | 3 | 17684 | 2125 | 0 |
+| judge | 7 | 49380 | 6362 | 0 |
 | rubric_writer | 1 | 7549 | 2008 | 0 |
+| solver | 183 | 4970892 | 96717 | 0 |
