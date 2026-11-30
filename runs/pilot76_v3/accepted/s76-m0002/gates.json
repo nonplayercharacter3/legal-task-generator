@@ -1,0 +1,146 @@
+{
+  "matter_id": "s76-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 0,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "APA Section 9.1(a): \"the representations and warranties of Seller (other than the Fundamental Representations and the representations and warranties in Section 4.16 (Taxes)) ... shall survive the Closing until the Escrow Release Date (as defined in the Escrow Agreement)\". Section 9.4(b) adds: \"Any claim for which a Claim Notice has not been so delivered is irrevocably waived and released.\" Escrow Agreement Section 1.1: \"'Escrow Release Date' means the date that is 270 days after the Closing Date\", and \"'Closing Date' means 15 January 2027.\"",
+            "reason": "Read together, the two documents make every general Seller representation expire 270 days after the 15 January 2027 Closing, which is 12 October 2027. Claims not noticed by then are irrevocably waived under 9.4(b). Those reps include financial statements (4.4), product warranty and no systemic defect (4.11), inventory (4.12) and FAA/Part 137 compliance (4.13). The cutoff comes before the end of the 2027 spray season and before Lagev's first post-closing annual audit. That is when breaches of these reps would typically come to light. The Excluded Liability indemnity in 9.2(c) survives indefinitely and covers pre-closing product liability, product warranty and violation-of-law liabilities. That reduces the harm but does not cure it. Rep-based claims that do not fit an Excluded Liability category are still cut off, including those for diminished asset value, inventory quality, financial statement inaccuracy and a systemic design defect affecting post-closing sales. Section 9.4(c) does not extend the survival period. Nothing in the folder lengthens survival for these reps, and Lagev has not accepted any lapse. The folder is set at Closing, so the window has not closed and the problem is still actionable for Lagev as Buyer.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "the representations and warranties of Seller (other than the Fundamental Representations and the representations and warranties in Section 4.16 (Taxes)) ... shall survive the Closing until the Escrow Release Date (as defined in the Escrow Agreement)",
+                "reason": "The APA shows that the general reps, including 4.11 (product warranty) and 4.13 (FAA/Part 137), survive only until the Escrow Release Date. Section 9.4(b) bars any claim not noticed before that date, and Section 3.1 sets the Closing Date at 15 January 2027. But the APA never defines the Escrow Release Date; it defers to the Escrow Agreement. Reading the APA alone, an associate cannot tell how long the survival period is, so cannot conclude it is too short (about 270 days, ending 12 October 2027, before harvest-season claims and the first annual audit). The fact that makes this a problem comes from the Escrow Agreement, which was not provided."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Escrow Release Date\" means the date that is 270 days after the Closing Date. ... \"Closing Date\" means 15 January 2027.",
+                "reason": "On its own, this document shows only that the escrow runs about nine months, to roughly 12 October 2027. It also shows that only Claim Notices delivered by that date keep funds held back in escrow (Sections 4.3, 5.1 and 5.2). That is an ordinary short escrow term. It limits the security that backs Seller's indemnity, not the indemnity itself, and Section 5.4 sends recovery of any shortfall to APA Section 9.6(a). Nothing here ties the survival of Seller's representations, or the deadline for bringing indemnity claims, to the Escrow Release Date. The document does not say which reps are involved (product warranty, FAA/Part 137), and it does not say that unnoticed claims are barred outright. Those points come from APA Sections 9.1 and 9.4, which I do not have. Without them, an associate could not see that Lagev's general rep claims would be cut off after nine months."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Side Letter Section 2.2: \"The indemnity is given under Section 9.2(a) of the Purchase Agreement on the basis of the deemed breach in Section 2.1. Indemnification under Section 9.2(a) of the Purchase Agreement is Buyer's sole and exclusive remedy for Ostrel Losses.\" APA Section 9.5(a): \"The aggregate amount of all Losses for which Seller shall be liable pursuant to Section 9.2(a) ... shall not exceed the Cap. The \"Cap\" is $3,240,000\". APA Section 9.5(c): the Cap and Deductible \"do not apply to Losses ... by reason of any matter described in ... Section 9.2(c)\". APA Section 11.9: \"Buyer-Seller side letters, then the APA\".",
+            "reason": "Without the Side Letter, Lagev would recover Ostrel Losses in full. APA Section 2.4(e) makes Ostrel-related and other pre-Closing infringement Liabilities, including damages, royalties, settlement, injunction, redesign and defense costs, Excluded Liabilities. Those are recoverable under Section 9.2(c) with no cap or deductible (Section 9.5(c)) and survive indefinitely (Section 9.1(d)). Side Letter Section 2.2 instead routes Ostrel Losses through Section 9.2(a) only, on a deemed breach of Section 4.9, and makes that route the sole and exclusive remedy. Under Section 11.9 the Side Letter prevails over the APA. As a result, Ostrel Losses fall under the $3,240,000 Cap, which is shared with all other rep claims, and the $270,000 Deductible. Section 4.9 is not a Fundamental Representation, so the claim also falls under the general survival period ending on the Escrow Release Date (270 days after Closing). Ostrel's damages claim alone is put at $4.85M before enhanced damages and fees, so the cap hurts Lagev, which is the indemnified party. Side Letter Section 2.4 lets Buyer give a Claim Notice 'at any time' after Losses are incurred, but that does not remove the Cap and may not override APA Section 9.4(b). The documents are dated the Closing Date with signature blocks unsigned, and nothing in the folder shows Lagev accepted this result. The provision can still be renegotiated or clarified, so the problem is real and actionable for Lagev.",
+            "alone": {
+              "side_letter_patent_litigation.md": {
+                "findable": false,
+                "evidence": "Indemnification under Section 9.2(a) of the Purchase Agreement is Buyer's sole and exclusive remedy for Ostrel Losses.",
+                "reason": "On its own, the side letter shows that Ostrel Losses are sent through a deemed breach of rep Section 4.9 and that Section 9.2(a) is the sole and exclusive remedy. It reads as protective of Buyer: disclosure does not cure the breach, knowledge defenses are waived, and Ostrel Losses are broadly defined. The document does not show the facts that make this harmful. It never mentions that APA Section 2.4(e) makes Ostrel-related infringement liabilities Excluded Liabilities. It never mentions that those liabilities are recoverable uncapped under Section 9.2(c). It never mentions that Section 9.5(a) caps 9.2(a) claims at $3,240,000, or that a shorter survival period applies to rep claims. It also does not show that APA Section 11.9 makes the side letter prevail. The only hint of APA limits is a passing reference to Section 9.5(g) on insurance proceeds, which does not reveal a cap. Without the APA, an associate could not see that the sole-remedy routing moves Ostrel Losses out of an uncapped carve-out and into a shared, capped bucket."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.9: \"In the event of any inconsistency between the provisions of the Transaction Documents, the Transaction Documents shall prevail in the following order: Buyer-Seller side letters, then the APA, then the Disclosure Schedule, then other Ancillary Agreements.\"",
+                "reason": "The APA by itself is favourable to Lagev on Ostrel. Section 2.4(e) makes Ostrel Liabilities Excluded Liabilities. Section 9.2(c) indemnifies them. Sections 9.5(c) and 9.1(d) leave those claims uncapped and surviving indefinitely. The APA also shows the mechanism that could reverse this: Section 11.9 gives Buyer-Seller side letters priority over the APA, and the definition of Transaction Documents includes side letters. An associate would see that a side letter could override these protections. But nothing in the APA shows that a side letter exists, or that it deems Ostrel Losses a breach of Section 4.9 and makes Section 9.2(a) the sole and exclusive remedy. That routing is what brings Ostrel Losses under the $3,240,000 Cap and the Escrow Release Date survival period. Since that content comes only from the side letter, the harm to Lagev cannot be seen from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 8.1: \"The Holder may assign, transfer or pledge this Note, in whole or in part, and any or all of its rights under this Note, to any Person without the consent of the Maker. Upon any such assignment or transfer, the assignee or transferee becomes the Holder for all purposes of this Note ... and is entitled to all rights of the Holder under this Note, including the rights under Section 6.\"",
+            "reason": "Section 8.1 of the Note lets Trasir transfer the Note to anyone without Lagev's consent. It expressly passes the Section 6 information rights to the transferee: quarterly and annual financials, the board-approved operating budget, and books-and-records inspection with access to officers and accountants. Nothing elsewhere in the folder cures this. APA Section 11.6 restricts assignment only of rights under \"this Agreement\" (the APA), so it does not reach the separate Note. The precedence clause in APA Section 11.9 therefore has no conflicting term to resolve. The Note itself has no confidentiality obligation and no competitor carve-out. APA Section 6.1 and the NDA bind Trasir, not a transferee, and the NDA's coverage of post-closing Business information gives way to the APA. As the Maker, Lagev bears the burden: a competing drone maker could buy the Note, receive Lagev's confidential financial and budget data, and enforce payment and default remedies. This is a live drafting point for Lagev in the Section 8 transfer clause."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Side Letter Section 6.1: \"This Side Letter, and all claims or causes of action ... that may be based upon, arise out of or relate to it or to the Ostrel Litigation, shall be governed by and construed in accordance with the internal laws of the State of Delaware. This includes any claim for indemnification under the Purchase Agreement arising from the Ostrel Litigation.\" Section 6.2: \"Any legal suit, action, proceeding or dispute arising out of or related to this Side Letter or the Ostrel Litigation shall be instituted exclusively in the Court of Chancery of the State of Delaware. This includes any claim for indemnification under the Purchase Agreement arising from the Ostrel Litigation.\"",
+            "reason": "The mismatch is present and still actionable for Lagev.\n\n- **The conflicting clauses.** APA §11.10 chooses New York law. APA §11.11 sends every dispute under the APA and the other Transaction Documents exclusively to the New York County courts. The Escrow Agreement and the Seller Note use the same New York law and New York forum.\n- **Which clause controls.** The Side Letter is a Transaction Document. APA §11.9 ranks Buyer-Seller side letters above the APA. So the Delaware law and Delaware Chancery clause governs Ostrel indemnity claims.\n- **Effect on Lagev.** Lagev is the indemnified party and the maker of the Note. Its Ostrel claim under §9.2(a) is the largest exposure (about $4.85M in claimed damages, plus injunction and design-around costs). That claim would have to be brought in Delaware under Delaware law.\n- **Where the related disputes go.** These all stay in New York under New York law:\n  - other indemnity claims under the same Cap and Deductible;\n  - disputes over escrow disbursement and the claims retained at release;\n  - any Holder action on the Note that challenges a set-off taken for Ostrel Losses.\n- **The risk.** Two forums could rule inconsistently on the same Losses, the shared $3.24M Cap, and whether a set-off was taken in good faith. That gives Seller room to play the forums against each other.\n- **Nothing cures it.** No document reconciles the two forum clauses. The Side Letter is dated 15 January 2027, the latest date in the folder, so the issue remains open and fixable."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 9,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C5 asks for the whole ranking in fact F7 ('Buyer-Seller side letters, then the APA, then the Disclosure Schedule, then other Ancillary Agreements'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
