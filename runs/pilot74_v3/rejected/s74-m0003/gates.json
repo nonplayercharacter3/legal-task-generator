@@ -1,0 +1,138 @@
+{
+  "matter_id": "s74-m0003",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I4\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 8,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I4"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Letter, opening paragraph: \"We write about Dogeisk's Price Adjustment Notice dated September 2, 2026 (the \"Notice\"), which Fupert received on September 3, 2026 ... This letter is Fupert's written notice of objection under Section 4.4 of the MSA.\" The letter is dated October 19, 2026. MSA Section 4.4: \"Customer may object to a Price Adjustment Notice by written notice to Provider delivered within thirty (30) days after its receipt of that Price Adjustment Notice. If Customer does not timely object, the adjusted Fees are deemed accepted and will apply to all Services ordered on or after the January 1 effective date.\"",
+            "reason": "Fupert is the Customer, so it bears the 30-day objection obligation. Measured from receipt on September 3, 2026, the window closed on October 3, 2026. The October 19 objection is about 16 days late. Dogeisk's Notice was itself on time: it was dated September 2, before the September 30 cutoff. Under Section 4.4, the 14% increase is therefore at risk of being deemed accepted from January 1, 2027, which the letter estimates at roughly $1.3 to $1.5 million a year. The letter does not address the lateness. It presents itself as a timely Section 4.4 objection and does not argue that the Notice's lack of supporting detail kept the window from starting. The general non-waiver clause (MSA Section 21.4) does not cure a contractual deemed-acceptance. The problem is still actionable. The adjusted Fees do not take effect until January 1, 2027, which is after the latest date in the folder (October 19, 2026). Fupert has not paid or accepted the adjusted Fees and is expressly disputing them. It can therefore still argue that the Notice was defective and the deadline never started, seek a waiver or agreement from Dogeisk, or otherwise address the deemed-acceptance risk before the increase takes effect.",
+            "alone": {
+              "fupert_letter_to_dogeisk_2026-10-19.md": {
+                "findable": false,
+                "evidence": "We write about Dogeisk's Price Adjustment Notice dated September 2, 2026 (the \"**Notice**\"), which Fupert received on September 3, 2026. ... This letter is Fupert's written notice of objection under Section 4.4 of the MSA.",
+                "reason": "The letter alone shows that Fupert received the Notice on September 3, 2026, that the objection letter is dated October 19, 2026 (about 46 days later), and that Fupert relies on MSA Section 4.4 for its objection. It does not state any deadline for objecting. It does not say that the objection must be made within thirty days of receipt, and it does not say that a missed deadline means the adjusted Fees are deemed accepted. Its own wording (\"Fupert does not accept,\" continued performance at current Fees, escalation under Section 4.4) assumes the objection is valid. The 30-day window and the deemed-acceptance consequence come only from the MSA text, which is not provided. An associate reading only this letter could not tell that the objection is late or that the 14% increase may already bind Fupert."
+              },
+              "fupert_dogeisk_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Customer may object to a Price Adjustment Notice by written notice to Provider delivered within thirty (30) days after its receipt of that Price Adjustment Notice. If Customer does not timely object, the adjusted Fees are deemed accepted and will apply to all Services ordered on or after the January 1 effective date.",
+                "reason": "The MSA alone establishes the 30-day objection window and the deemed-acceptance consequence. It does not show that any Price Adjustment Notice was actually given. It does not give the September 3, 2026 receipt date, the 14% increase, or the October 19, 2026 date of Fupert's objection. Those facts come only from the letter (D5). Without them, an associate reading the MSA could flag deemed acceptance as a general risk, but could not see that Fupert's objection was late or that the increase is binding on Fupert."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "MSA 12.2(d): \"The limitation in Section 12.1 does not apply to: ... (d) Provider's obligation under Section 9.4 to reimburse the costs of any Recall\". MSA 1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given in the Quality Agreement.\" Quality Agreement 1.1: \"'Recall' means a removal or correction of a Product from the market, initiated by Customer or required by a Governmental Authority, that FDA has classified as a Class I recall under 21 C.F.R. Part 7.\"",
+            "reason": "The MSA uses \"Recall\" in Sections 9.4 and 12.2(d) and in the definition of Losses, but never defines it. MSA 1.2 itself imports Quality Agreement definitions for undefined terms. So this is not a definition scoped to one document being stretched into another: the MSA expressly adopts it. The Quality Agreement limits \"Recall\" to FDA Class I recalls. There is no competing MSA definition, so the order-of-precedence clause in MSA 2.4 does not resolve it. The result is that Dogeisk's duty to reimburse recall costs, and the carve-out of those costs from the 12-month-fees cap, reach only Class I recalls. Class II and Class III recalls, voluntary corrections and field actions are excluded, and those are the likely outcomes of a coating defect. Fupert is the party bearing recall costs, so it is the party harmed. Its own direct recall costs are not Third-Party Claims, so the indemnity carve-out in 12.2(a) does not rescue them, and they fall back under the cap. No recall has occurred and nothing in the folder shows Fupert accepting this outcome. The point remains actionable, for example by amending the definition or the carve-out.",
+            "alone": {
+              "fupert_dogeisk_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"**1.2 Terms Defined in the Quality Agreement.** Capitalized terms used but not defined in this Agreement have the meanings given in the Quality Agreement.\" (read with Section 12.2(d): \"Provider's obligation under Section 9.4 to reimburse the costs of any Recall\")",
+                "reason": "The MSA alone shows that \"Recall\" is capitalized but never defined. It also shows that Section 1.2 imports undefined terms from the Quality Agreement, and that the Recall reimbursement duty (9.4) and the cap carve-out (12.2(d)) both depend on that term. A careful associate would flag this as a dependency to check. The MSA does not show what the Quality Agreement says. The harm to Fupert comes only from the Quality Agreement's definition limiting \"Recall\" to FDA-classified Class I recalls, which would leave Class II and III recalls and field corrections subject to the cap. Nothing in the MSA suggests the term is narrower than its ordinary meaning, so the actual problem and its harm depend on the unseen document."
+              },
+              "fupert_dogeisk_quality_agreement.md": {
+                "findable": false,
+                "evidence": "\"Recall\" means a removal or correction of a Product from the market, initiated by Customer or required by a Governmental Authority, that FDA has classified as a Class I recall under 21 C.F.R. Part 7.",
+                "reason": "This document alone shows that \"Recall\" is defined narrowly, covering only FDA Class I recalls. Within the Quality Agreement, though, the term is used only in Section 9.3. That section makes Customer solely responsible for field actions and requires Provider support. Nothing here ties \"Recall\" to a reimbursement duty or a liability cap, so the narrow definition does not visibly hurt Fupert. Section 1.2 points the other way: QA terms take their meaning from the MSA, and nothing says the MSA imports QA definitions. The harm depends on facts found only in the MSA. Those are the Section 9.4 duty to reimburse Recall costs, the Section 12.2(d) carve-out from the cap, the absence of an MSA definition of \"Recall,\" and the MSA Section 1.2 rule borrowing QA definitions. None of these appears in this document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "MSA Section 3.2: \"During the Term and for twenty-four (24) months after the expiration or termination of this Agreement, Customer shall not, and shall cause its Affiliates not to, purchase or otherwise obtain from any person other than Provider any surface coating, surface treatment, cleaning or passivation services for any orthopedic, spinal, trauma or dental implant or implant component, anywhere in the world. Customer and its Affiliates shall not perform any such services internally for commercial supply during the same period.\" Term sheet Section 5.1: \"Scope: HA coating of acetabular shells, United States and Canada, during the Term only.\" SOW No. 1 Section 2.2: \"application of porous titanium or other base layers, final cleaning and passivation of finished implants ... are performed by Customer or its other suppliers.\"",
+            "reason": "The exclusivity obligation falls on Fupert, so the breadth hurts Fupert. The term sheet limited exclusivity to HA coating of acetabular shells, in the US and Canada, during the Term only. Section 3.2 goes well beyond that. It covers all coating, surface treatment, cleaning and passivation services. It reaches every orthopedic, spinal, trauma and dental implant line, binds Affiliates, applies worldwide and runs for a 24-month tail. It also bars Fupert from doing this work in-house. The documents do not cure this. SOW No. 1 Section 2.2 confirms that Fupert or its other suppliers perform porous titanium coating and final cleaning and passivation. Under the MSA as written, those existing arrangements breach Section 3.2. Under Section 2.4 the MSA takes precedence over the SOW, so the SOW's carve-out does not override it. The only exceptions are the force majeure carve-out in Section 18.2 and survival of the tail under Section 16.5. They do not narrow the scope, and the term sheet's other customary exceptions were dropped. The term sheet is non-binding, so it gives no defense. The issue is still actionable: Fupert can seek an amendment under Section 21.3 and faces ongoing breach exposure. Nothing in the folder shows Fupert has accepted this scope as a settled result."
+          },
+          {
+            "issue": "I4",
+            "present": false,
+            "evidence": "Guaranty §1.1: \"'Losses' means all amounts, including damages, interest and costs awarded, that a court of competent jurisdiction has finally adjudged Provider owes Beneficiary under the MSA, by a judgment that is no longer subject to appeal or further review...\" Guaranty §2.1 then limits the guaranty to \"the full and punctual payment when due of all Losses that Provider is obligated to pay Beneficiary under the MSA.\" By contrast, MSA §1.1 says: \"'Losses' means all losses, liabilities, damages, fines, penalties, judgments, settlements, costs of Recall, interest, and reasonable attorneys' fees and expenses...\"",
+            "reason": "findable from dogeisk_parent_guaranty.md alone, so it does not need two documents",
+            "alone": {
+              "dogeisk_parent_guaranty.md": {
+                "findable": true,
+                "evidence": "\"Losses\" means all amounts, including damages, interest and costs awarded, that a court of competent jurisdiction has finally adjudged Provider owes Beneficiary under the MSA, by a judgment that is no longer subject to appeal or further review, or for which the time to appeal or seek further review has expired. ... Guarantor absolutely, unconditionally and irrevocably guarantees ... the full and punctual payment when due of all Losses that Provider is obligated to pay Beneficiary under the MSA",
+                "reason": "The guaranty alone shows the harm to Fupert. Section 2.1 limits the guaranteed obligations to \"Losses.\" Section 1.1 defines Losses only as amounts in a final, non-appealable court judgment. Section 1.2 says MSA definitions apply only to terms this guaranty does not define, so this local definition clearly overrides. A careful associate could see that settlements and unadjudicated recall or defense costs fall outside the guaranty. They could also see that Fupert must litigate Provider to a final judgment before it can demand payment. That is at odds with the 'guaranty of payment, not collection' and 'primary obligor' language in Sections 2.1 and 2.2. This document does not show the exact wording of the broader MSA definition. That wording only shows how far the two definitions differ. It is not needed to see that the guaranty's coverage is narrow and hurts the client."
+              },
+              "fupert_dogeisk_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"Losses\" means all losses, liabilities, damages, fines, penalties, judgments, settlements, costs of Recall, interest, and reasonable attorneys' fees and expenses, including reasonable costs of investigation, litigation and enforcement of rights under this Agreement.",
+                "reason": "The MSA by itself gives only the broad definition of \"Losses\" (settlements, costs of Recall, attorneys' fees). Section 17.1 requires a guaranty of Provider's obligations \"in form and substance satisfactory to Customer,\" but it does not set the guaranty's terms. Nothing in the MSA shows that the Guaranty covers only \"Losses,\" redefines that term as amounts finally adjudged by a court, or makes the guarantor liable only after a final judgment. That narrower definition and its displacing effect appear only in the Guaranty document, which was not provided. An associate reading only the MSA would see no inconsistency and no harm to Fupert."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Guaranty §9.1: \"This Guaranty ... [is] governed by and construed in accordance with the laws of the State of Delaware\"; §9.2: \"Guarantor and Beneficiary each irrevocably submits to the exclusive jurisdiction of the courts of the State of Delaware located in New Castle County ... and agrees that all claims ... shall be heard and determined only in such courts.\" MSA §20.1: \"governed by and construed in accordance with the laws of the State of New York\"; §20.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York.\"",
+            "reason": "The problem is present and still actionable. The Guaranty chooses Delaware law and exclusive Delaware courts. The MSA chooses New York law and exclusive New York County courts. Guarantor is not a party to the MSA. MSA §2.4 ranks only the MSA, the Quality Agreement and SOWs, so nothing reconciles the two clauses. The Guaranty's definition of \"Losses\" makes this worse. It covers only amounts that a court has \"finally adjudged Provider owes Beneficiary under the MSA\" by a non-appealable judgment. Fupert must therefore first win a final judgment against Provider in New York under New York law. Only then can it sue Guarantor, in a separate Delaware action under Delaware law. That means two proceedings, delay, and a risk of inconsistent rulings. §2.4 of the Guaranty lets Guarantor raise Provider's defenses, so those defenses could be relitigated in Delaware. Fupert countersigned its agreement to §9, but nothing makes the mismatch harmless, cures it, or gives Fupert any advantage from it. The Guaranty can still be amended under §12.1, and no dispute has yet been brought. Fixing it remains open to Fupert, for example by aligning the forum or allowing joinder in New York.",
+            "alone": {
+              "dogeisk_parent_guaranty.md": {
+                "findable": false,
+                "evidence": "This Guaranty, and all claims and causes of action arising out of or relating to it, are governed by and construed in accordance with the laws of the State of Delaware... Guarantor and Beneficiary each irrevocably submits to the exclusive jurisdiction of the courts of the State of Delaware located in New Castle County...",
+                "reason": "The guaranty shows its own choice of Delaware law and exclusive Delaware courts in New Castle County (Section 9). It also shows that Losses must be finally adjudged against Provider under the MSA before they are guaranteed. It does not say what law or forum the MSA chooses. Nothing in it reveals that MSA Sections 20.1 and 20.2 select New York law and New York County courts. It also does not show that the MSA's precedence clause leaves the conflict unresolved. Without the MSA, a reader cannot tell whether there is any mismatch, so the split-forum and inconsistent-results harm to Fupert cannot be seen from this document alone."
+              },
+              "fupert_dogeisk_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 20.1: \"This Agreement, and all claims and causes of action arising out of or relating to it, are governed by and construed in accordance with the laws of the State of New York...\" Section 17.1: \"...a guaranty of Provider's obligations to Customer under this Agreement in form and substance satisfactory to Customer (the \"Guaranty\").\"",
+                "reason": "The MSA alone shows several things. It chooses New York law and exclusive New York County courts (Sections 20.1 and 20.2). The Guaranty is a separate instrument from the Guarantor, who is not a party to the MSA (Section 17.1). The precedence clause in Section 2.4 lists only the MSA, the Quality Agreement and the SOW. The notice block also refers to an address 'stated in the Guaranty.' The MSA does not show what law or forum the Guaranty chooses. Delaware law, the New Castle County courts and the final-judgment requirement appear only in the Guaranty. The MSA lets Customer approve the Guaranty's form (Section 17.1), and nothing in the MSA indicates the Guaranty departs from New York. The conflict, and the resulting split litigation that hurts Fupert, cannot be seen without the Guaranty itself."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "SOW §7.3: \"Customer shall defend, indemnify and hold harmless the Provider Indemnitees from and against all Losses arising out of or relating to any Customer-Furnished Materials delivered to the Facility, including any contamination, residue, foreign material or defect in the Customer-Furnished Materials, and including Losses consisting of damage to Provider's coating equipment, the Coating Line and associated tooling, decontamination and cleaning of the Facility, and lost production during any period in which the Coating Line or any part of the Facility is out of service as a result.\" MSA §12.2(a): \"The limitation in Section 12.1 does not apply to: (a) either Party's indemnification obligations under this Agreement\"; MSA §12.3: \"EXCEPT WITH RESPECT TO THE MATTERS LISTED IN SECTION 12.2, NEITHER PARTY WILL BE LIABLE ... FOR ANY ... LOSS OF PROFITS, REVENUE ...\"",
+            "reason": "Fupert, the client, gives this indemnity. Under MSA §1.1, \"Agreement\" includes each Statement of Work, so the SOW §7.3 indemnity is an \"indemnification obligation under this Agreement\". That puts it outside the §12.1 cap under §12.2(a). It also falls outside the §12.3 waiver of consequential damages and lost profits, because §12.3 does not apply to matters listed in §12.2. \n\nThe indemnity is not limited to Third-Party Claims, unlike MSA §11.2. It reaches Dogeisk's own first-party losses: equipment damage, decontamination of the Facility and lost production. It is triggered by any contamination or defect, with no fault, negligence or causation threshold. \n\nThe MSA's order of precedence (§2.4) applies only to conflicts. The MSA has no conflicting customer indemnity on this point, so §2.4 does not cure the problem. The result is uncapped exposure for Fupert, including consequential losses, from a single contaminated substrate batch. \n\nThe issue is still actionable. The SOW is in force, and nothing in the folder shows that Fupert has accepted a claim under it. The client can seek an amendment under SOW §11.1 and MSA §21.3.",
+            "alone": {
+              "sow_01_ha_coating_acetabular_shells.md": {
+                "findable": false,
+                "evidence": "Customer shall defend, indemnify and hold harmless the Provider Indemnitees from and against all Losses arising out of or relating to any Customer-Furnished Materials delivered to the Facility, ... including Losses consisting of damage to Provider's coating equipment, the Coating Line and associated tooling, decontamination and cleaning of the Facility, and lost production during any period in which the Coating Line or any part of the Facility is out of service as a result.",
+                "reason": "The SOW alone shows a broad, one-way indemnity running from Fupert to Dogeisk. It covers all Losses from Customer-Furnished Materials, including equipment damage, decontamination and lost production, and an associate would see that it is unfavorable to Fupert. It does not show the defining problem, which is that the indemnity is uncapped and escapes the consequential-damages waiver. The SOW contains no liability cap, no carve-out language and no damages waiver. It defers to the MSA for defined terms such as 'Losses' and 'Agreement'. Whether exposure is unlimited, and whether lost production survives a consequential-damages waiver, depends on MSA Sections 1.1, 12.1, 12.2(a) and 12.3, which are not in this document. A reader of the SOW alone could reasonably assume the MSA cap and waiver apply."
+              },
+              "fupert_dogeisk_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "The limitation in Section 12.1 does not apply to: (a) either Party's indemnification obligations under this Agreement;",
+                "reason": "The MSA alone shows only part of the problem. Section 12.2(a) removes all indemnities from the cap. Section 12.3 then lifts the consequential-damages waiver for those indemnities. Section 1.1 defines \"Agreement\" to include each SOW, so any SOW indemnity would also be uncapped. That is a structural risk an associate could flag. But the MSA's own Customer indemnity in Section 11.2 is narrow. It covers only Third-Party Claims arising from Product design, IP infringement through the Specifications, or Customer breach. It does not reach damage to Dogeisk's own equipment, decontamination of the Facility, or lost production caused by Customer-Furnished Materials. Those are first-party losses of Provider, not third-party claims. The broad indemnity that creates the unlimited exposure is in SOW No. 1 Section 7.3, which is not in this document. Without it, the MSA does not show that Fupert has taken on that liability."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}
