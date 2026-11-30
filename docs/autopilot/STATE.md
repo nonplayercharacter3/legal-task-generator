@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-11-30 13:10, autopilot iteration 43.
+Last updated: 2026-11-30 15:20, autopilot iteration 44.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -41,21 +41,23 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- `ltg batch` v3, seeds 71-78 (PID 56266, log `runs/batch_v3_s71-78.log`, out `runs/pilot{seed}_v3`), restarted
-  2026-11-29 13:24 on PR #57. Seeds 71-76 done, generated, labelled and committed (9b1d61c: s76-m0002 0.67 after
-  one retry, its first try hung while the laptop slept). Laptop awake again from about 10:50 (on battery, 83% at
-  13:00). Seed 77 started 12:53; seeds 77-78 about 2 h each, expected end about 17:30.
+- Referee audit of 4 random tasks from seeds 71-78 (first audit after PR #55): PID 69885, log
+  `runs/audit_v3_s71-78.log`, out `runs/audit_v3_s71-78`, started 15:12, about 15 min.
+- Strong-model check: Opus solves s73-m0002, s76-m0001, s78-m0003 once each (copies in `runs/strong_v3_s71-78`,
+  temp config `runs/strong_v3_s71-78/opus_solver.toml`, Opus solver, 1 attempt, 50 steps), PID 71236, log
+  `runs/strong_v3_s71-78.log`, started 15:16, expected end about 17:00. The real labels are untouched.
+- Batch s71-78 ended 14:59 (exit 0, all seeds committed, last 8399b2d).
 
-## Seeds 71-76 (read 2026-11-30)
-- Kept 11 of 18: 2, 2, 2, 2, 1, 2. Labels (10 so far): 0.00: 7, 0.33: 1, 0.67: 1, 1.00: 1 (s72-m0001).
-- Rejections, all correct: issue_check findable from one document 3 (s71-m0002 Schedule 4.5 and 7.2(d) both in the
-  Disclosure Schedule; s72-m0002 I6 the schedule states the SPA date and the lapsed renewal window itself;
-  s74-m0003 I4 the guaranty's own narrow "Losses" definition shows the gap), ledger_schema "all issues in one
-  document" 2 (s73-m0001, s75-m0002; cheap, rejected before drafting), consistency 2 (drafter added a
-  meaning-changing qualifier: s75-m0003 a fallback Delaware court, s76-m0003 a fee step-down after year one).
-- Findable-alone has recurred (v3: 6 of 48 matters). Fix after the batch ends, not during it (a merged prompt change
-  would mix two versions inside s71-78): the ledger writer must not put the second document's fact (dates, the
-  other side of a definition) inside the document holding the first half.
+## Seeds 71-78 (v3, before PR #58; read 2026-11-30)
+- Kept 14 of 24: 2, 2, 2, 2, 1, 2, 1, 2. Labels: 0.00: 10, 0.33: 1, 0.67: 2, 1.00: 1.
+- Level 2 (`runs/stats_v3_s71-78`): folder words median 38,327 (pass), documents median 8, criteria median 9.5
+  (soft miss), attempts all-pass 19% (8 of 42), criteria passed 85.1% (LAB 10%, 86.1%: within 15 and 5 points).
+  Issue criteria 75.8%, fact 86.7%, negative 93.6%.
+- Seed 77-78 rejections, all correct: s77-m0002 issue_check (I3 findable from the agreement alone; I5 order fully
+  performed, not actionable), s77-m0003 issue_check (I4: the side letter restates the whole amended renewal clause,
+  findable alone), s78-m0002 consistency (drafter added "for bulk shipments" to the base malt price).
+- Findable alone in 71-78: 5 of 24 matters. PR #58 (ledger writer keeps the halves apart) merged 15:08 (6821f71),
+  live from seed 79.
 
 ## v3 seeds 62-70 overall (2026-11-29)
 - 22 kept of 27 matters. Seeds 68, 69, 70 all 3 of 3, so no new rejections to read. Losses: issue_check findable
@@ -112,12 +114,12 @@ agent. Full definition of done: PROMPT.md.
   s70-m0002 now 1/3 with I1 ungraded. No new prompt fix: the classes are what PR #55 targets; measure it first.
 
 ## Next
-1. When batch s71-78 ends (PID 56266): read seed 77-78 rejections; level 2 stats on v3 71-78; referee audit of 4
-   tasks from 71-78 (first after PR #55) to decide M4 cycle 1. Close #56 once a batch runs through a night.
-2. Then merge PR #58 (findable-alone ledger-writer fix, prompt only, 166 tests pass; held so s71-78 stay on one
-   prompt version) before the next batch.
-3. Strong-model check on 3 unsolved v3 tasks (Opus solves once, EVALUATION.md level 1) after the batch, not during
-   it (one heavy Opus job at a time). Then level 3 through LAB's harness (set `ours_v3`).
+1. When the audit and strong check end: read both. Opus failing the same item as Qwen -> send to the referee /
+   `scripts/drop_criteria.py`. Decide M4 cycle 1 from audit (target 90% clean) plus level 2 above (passes but the
+   soft checklist size).
+2. Then start `ltg batch` v3 seeds 79-86 (first with PR #58), out `runs/pilot{seed}_v3`, overnight. Close #56 once it
+   runs through a night.
+3. Level 3 through LAB's harness for v3 (set `ours_v3`) in the day, not during a batch.
 4. Lab mate labels his seeds 500-507 (issue #36, no reply since the reopen on 2026-11-23); do not label them here.
    When he finishes, post his next order in the same iteration: v3 seeds 508-515 if the s71-78 audit is clean
    enough, else 8 more seeds on v2. Test-run first.

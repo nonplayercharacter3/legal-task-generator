@@ -304,3 +304,15 @@ Dated, append-only. One entry per iteration.
   window run from a date every document repeats, narrow definition in the other instrument, test with the other
   document hidden. Not merged until the batch ends.
 - Lab mate: #36 open, assigned, no activity since 2026-11-23; order (label 500-507) unchanged.
+
+## 2026-11-30 15:20, iteration 44
+- Batch s71-78 ended 14:59 (exit 0): 14 of 24 kept; labels 0.00: 10, 0.33: 1, 0.67: 2, 1.00: 1.
+- Read seed 77-78 rejections, all correct: s77-m0002 issue_check (I3 findable alone, I5 not actionable: order fully
+  performed), s77-m0003 issue_check (I4 findable from the side letter alone), s78-m0002 consistency ("for bulk
+  shipments" added to the base price).
+- Merged PR #58 (findable-alone ledger-writer fix, CI green, prompt only), 6821f71; worktree and branch removed.
+- Level 2 on v3 71-78 (`runs/stats_v3_s71-78`, 14 tasks): folder words median 38,327, documents 8, criteria 9.5,
+  all-pass 19% of 42 attempts, criteria 85.1%.
+- Started referee audit of 4 random 71-78 tasks (PID 69885, `runs/audit_v3_s71-78`, Opus via pilot_generate_v3) and
+  the strong-model check: Opus solves s73-m0002, s76-m0001, s78-m0003 once (PID 71236, copies in
+  `runs/strong_v3_s71-78`, Opus as solver, 1 attempt).
