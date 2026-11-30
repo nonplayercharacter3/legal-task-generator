@@ -1,0 +1,182 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 1,
+  "errors": 0,
+  "resumed": 1,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 2,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 1,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s75-m0001",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "dev",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s75-m0002",
+      "accepted": false,
+      "failed_gate": "ledger_schema",
+      "reason": "errors: [\"all issues sit in one document; spread them across documents\"]",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    },
+    {
+      "matter_id": "s75-m0003",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F6\", \"key\": \"APA forum\", \"filename\": \"asset_purchase_agreement.md\", \"ledger\": \"Delaware Court of Chancery (exclusive)\", \"document\": \"the Delaware Court of Chancery (or, solely if that court lacks subject matter jurisdiction, the Superior Court of the State of Delaware or the United States",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    }
+  ],
+  "model_calls": {
+    "drafter": {
+      "calls": 17,
+      "input_tokens": 1330351,
+      "output_tokens": 197332,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 2,
+      "input_tokens": 207253,
+      "output_tokens": 8832,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 3,
+      "input_tokens": 6142,
+      "output_tokens": 2038,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 5,
+      "input_tokens": 503590,
+      "output_tokens": 5075,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 8,
+      "input_tokens": 123029,
+      "output_tokens": 3557,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 1,
+      "input_tokens": 1312,
+      "output_tokens": 147,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 1,
+      "input_tokens": 7549,
+      "output_tokens": 2008,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 2,
+      "input_tokens": 213784,
+      "output_tokens": 10890,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 3,
+      "input_tokens": 17684,
+      "output_tokens": 2125,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "organic dairy": 1,
+      "precision agriculture drones": 1,
+      "commercial laundry services": 1
+    },
+    "agreement_types": {
+      "software license agreement": 1,
+      "distribution agreement": 1,
+      "asset purchase agreement": 1
+    },
+    "issue_types": {
+      "missing_assignment_restriction": 2,
+      "governing_law_mismatch": 2,
+      "expired_notice_window": 2,
+      "defined_term_inconsistency": 2,
+      "uncapped_indemnity": 2,
+      "liability_cap_carveout": 1,
+      "exclusivity_scope": 1,
+      "change_of_control_consent": 1,
+      "auto_renewal": 1,
+      "survival_gap": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}

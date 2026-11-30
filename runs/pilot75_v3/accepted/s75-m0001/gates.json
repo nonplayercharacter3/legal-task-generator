@@ -1,0 +1,176 @@
+{
+  "matter_id": "s75-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 13,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 14.2: \"Licensor may assign or transfer this Agreement, in whole or in part, or any of its rights or obligations under it, to any person without the consent of Licensee and without notice.\" Compare Section 14.1, under which Licensee may not assign without Licensor's consent.",
+            "reason": "The assignment rights are one-sided. Madeir may assign to anyone, including in part, with no consent, no notice, no carve-out for competitors and no requirement that the assignee assume the obligations in writing. Debund, by contrast, needs Madeir's consent (Section 14.1).\n\nNothing in the folder cures this:\n- **Parent Guaranty.** Section 3.1(f) keeps the guarantor liable after any assignment. That protects Debund financially, but it does not stop Debund's data and the relationship moving to a hostile transferee.\n- **DPA.** The subprocessor objection right in Section 6.4 covers only subprocessors, not an assignee of the Agreement itself.\n- **Section 14.3.** This binds \"successors and permitted assigns\" in general terms, but there is no express assumption requirement.\n\nThe issue is still live. Debund gave notice of non-renewal on October 14, 2026. The Agreement runs to November 30, 2026, and a 180-day Transition Period follows, running to May 29, 2027. Throughout that time Madeir will continue to host and export Debund's producer pricing, supplier and herd data. During those months Madeir could assign, in whole or in part, to a competing dairy processor or an unvetted buyer without telling Debund. Debund can still act on this, for example by seeking an amendment or written commitments as part of the transition plan."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Order Form Section 6.1: \"Each party's total aggregate liability arising out of or relating to this Order Form or the Agreement, whether in contract, tort (including negligence) or otherwise, shall not exceed the total Fees paid by Licensee to Licensor in the twelve (12) months preceding the event giving rise to the claim.\" Section 6.2: \"The limitation in Section 6.1 does not apply to a party's indemnification obligations under Section 10 of the Agreement.\" License Agreement Section 16.4: \"Accordingly, in the event of any conflict between the Order Form and this Agreement, the Order Form shall prevail.\"",
+            "reason": "Section 11.3 of the License Agreement takes three categories out of the 12-month-fees cap: indemnification, breach of Section 8 (confidentiality and data security), and gross negligence or willful misconduct. Order Form Section 6 sets its own cap. That cap expressly reaches liability under the Agreement as well as the Order Form, and its only exception is indemnification. The two lists conflict, and Section 16.4 ranks the Order Form above the Agreement. Read together, Madeir's liability is therefore capped at about 12 months of fees for: Section 8 breaches, including Section 8.7 incident-response cost reimbursement; direct losses from data or confidentiality breaches; and gross negligence or willful misconduct. The term sheet (Section 14.3) and Agreement Section 11.3 both treated these claims as uncapped. Madeir is the party holding Debund's Licensee Data, so the narrowing mainly hurts Debund as licensee. Indemnity for third-party claims arising from Security Incidents (Section 10.1(b)) is still uncapped, but Debund's own first-party losses are not. Nothing in the folder cures or waives this, and no restated document fixes it. The issue is still actionable. Section 8 and the liability provisions survive expiration (Agreement Section 13.4). Madeir will keep holding Debund's data through a Transition Period running to May 2027 and until deletion. The matter is set no earlier than October 14, 2026, so the risk remains live and could be raised in the transition negotiations or in any claim.",
+            "alone": {
+              "madeir_order_form_no1.md": {
+                "findable": false,
+                "evidence": "Each party's total aggregate liability arising out of or relating to this Order Form or the Agreement, whether in contract, tort (including negligence) or otherwise, shall not exceed the total Fees paid by Licensee to Licensor in the twelve (12) months preceding the event giving rise to the claim. ... The limitation in Section 6.1 does not apply to a party's indemnification obligations under Section 10 of the Agreement.",
+                "reason": "On its own, the Order Form sets a 12-month-fees cap with a single indemnification carve-out. That reads as an ordinary, if licensor-friendly, limitation of liability. An associate could note that the cap has no data-security or gross-negligence carve-out. But nothing here shows a conflict with the Agreement. Three facts are missing from this document: (1) Section 11.3 of the Agreement already carves out confidentiality and data-security breaches and gross negligence or willful misconduct; (2) Section 16.4 of the Agreement makes the Order Form prevail in a conflict, so the narrower list would override the Agreement's broader one; and (3) the term sheet treated those claims as uncapped. Without the Agreement, the associate cannot tell whether Section 6 narrows the Agreement's protections or is overridden by them. So the harm to Debund, Madeir's capped liability for data breaches, depends on the unseen document."
+              },
+              "debund_madeir_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Section 16.4: \"In the event of any conflict or inconsistency among the Transaction Documents, the documents shall govern in the following order of precedence: (a) the Order Form; (b) the Data Processing Addendum; (c) this Agreement... Accordingly, in the event of any conflict between the Order Form and this Agreement, the Order Form shall prevail.\"",
+                "reason": "The License Agreement on its own looks protective for Debund. Section 11.3 takes indemnification, breach of Section 8 (Confidentiality and Data Security), and gross negligence or willful misconduct out of the 12-month-fees cap. Section 16.4 shows the Order Form outranks the Agreement, so an associate could note a general risk that an Order Form might override these terms. What the Agreement does not show is that Order Form No. 1 contains its own liability cap whose only exception is indemnification. That narrower exception list is the conflict that, through Section 16.4, would cap Madeir's liability for data-breach and confidentiality claims. It comes only from the Order Form, which is not provided here. Without it, there is no actual conflict and no visible harm to the client."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Parent Guaranty §11.2: \"Any action or proceeding arising out of or relating to this Guaranty shall be brought exclusively in the courts of the State of Delaware sitting in New Castle County...\" and §11.1 chooses Delaware law. License Agreement §16.2: \"Any action or proceeding arising out of or relating to this Agreement or any Transaction Document shall be brought exclusively in the state and federal courts located in New York County, New York.\" License Agreement §1.1 defines \"Transaction Documents\" to include \"the Parent Guaranty\", and §16.1 chooses New York law.",
+            "reason": "Debund signed both instruments, and the two exclusive-forum clauses conflict. The License Agreement puts every dispute relating to any Transaction Document, expressly including the Parent Guaranty, in New York courts under New York law. The Guaranty, which binds the guarantor (not a party to the License Agreement), requires Delaware courts and Delaware law. Nothing in the folder reconciles the two. The §16.4 precedence clause does not list the Guaranty, Guaranty §12.2 only makes remedies cumulative, and Guaranty §11.3 preserves only other means of service, not another forum. The result is that Debund cannot sue Madeir and the guarantor together. It would face split proceedings in New York and Delaware, a risk of inconsistent results, and delay in reaching the guarantor. That undercuts the 'primary obligor' benefit of the Guaranty. The issue is still actionable. The Guaranty is continuing (§2.5), and at the latest folder date Debund's October 2026 letter relies on it for transition, export and deletion obligations that extend into 2027.",
+            "alone": {
+              "madeir_holdings_parent_guaranty.md": {
+                "findable": false,
+                "evidence": "Section 11.2: \"Any action or proceeding arising out of or relating to this Guaranty shall be brought exclusively in the courts of the State of Delaware sitting in New Castle County...\"",
+                "reason": "On its own, the Guaranty shows only a Delaware governing-law clause (Section 11.1) and a Delaware exclusive-forum clause (Section 11.2). Read alone, these are ordinary and internally consistent. The Guaranty refers to the License Agreement's definition of Transaction Documents (Section 1.1) but does not say what that definition covers. It also never states that the License Agreement chooses New York law or makes the New York County courts the exclusive forum for disputes under any Transaction Document. The conflict between the two exclusive-forum clauses, and the resulting risk that Debund must sue Madeir in New York and the guarantor in Delaware under different law, depends entirely on Sections 1.1, 16.1 and 16.2 of the License Agreement, which this document does not contain."
+              },
+              "debund_madeir_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Any action or proceeding arising out of or relating to this Agreement or any Transaction Document shall be brought exclusively in the state and federal courts located in New York County, New York.",
+                "reason": "This document alone shows that the Parent Guaranty is a Transaction Document. It also shows that Sections 16.1 and 16.2 select New York law and exclusive New York County courts for disputes relating to any Transaction Document. On its face that is ordinary drafting and works in Debund's favor by pulling guaranty disputes into New York. The conflict comes from Section 11 of the Parent Guaranty, which chooses Delaware law and exclusive Delaware courts, and that document is not provided. An associate might note that the guarantor is not a party to this Agreement and may not be bound by its forum clause. But the actual clash between the two exclusive-forum clauses, and the resulting duplicative and inconsistent proceedings, can only be seen with the Guaranty in hand."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 12.2 of the Agreement: \"this Agreement shall renew automatically for successive renewal terms of three (3) years each ... unless either party gives the other written notice of non-renewal at least ninety (90) days prior to the expiration of the then-current term.\" Debund's letter, dated October 14, 2026 and deposited with an overnight courier that day, states: \"Debund's position is that the Agreement will expire at the end of the Initial Term, on November 30, 2026.\"",
+            "reason": "Under Section 12.1 the Initial Term runs 24 months from December 1, 2024 and ends November 30, 2026. Notice was therefore due by about September 1, 2026. Debund's notice took effect one Business Day after deposit under Section 15.2, on October 15, 2026, about six weeks late. On the Agreement's terms, Madeir can treat the Agreement as renewed for a three-year Renewal Term through November 30, 2029. The renewal term is three years at full Subscription Fees, and the exclusivity covenant in Section 3.4 is limited to the Initial Term. Debund's letter does not address the deadline and assumes the Agreement expires in November 2026. Nothing in the folder shows that Debund accepted a renewal, paid a renewal invoice, or that Madeir waived the late notice. The issue is therefore still live and actionable: counsel should seek Madeir's written waiver or a negotiated exit before November 30, 2026, or otherwise manage the risk of a renewal.",
+            "alone": {
+              "debund_madeir_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Upon expiration of the Initial Term, this Agreement shall renew automatically for successive renewal terms of three (3) years each (each, a \"Renewal Term\"), unless either party gives the other written notice of non-renewal at least ninety (90) days prior to the expiration of the then-current term.",
+                "reason": "This agreement alone shows the 24-month Initial Term from December 1, 2024 (Section 12.1), which expires November 30, 2026. It also shows the automatic three-year renewal unless notice of non-renewal is given at least 90 days before expiration (Section 12.2). From these terms an associate can work out the September 1, 2026 deadline and see that an auto-renewal risk exists. What makes this a defect that hurts Debund, rather than a normal renewal term, is the October 14, 2026 date of Debund's notice letter. That date comes only from the other document. Nothing in the agreement shows that Debund gave late notice, or any notice at all, so the missed deadline cannot be found from this document alone."
+              },
+              "debund_notice_letter_2026-10-14.md": {
+                "findable": false,
+                "evidence": "Under Section 12.2 of the Agreement, Debund gives Madeir written notice of non-renewal of the Agreement. ... Debund's position is that the Agreement will expire at the end of the Initial Term, on November 30, 2026",
+                "reason": "Read alone, the letter shows a few things: it is dated October 14, 2026; it gives non-renewal notice under Section 12.2; it says the Initial Term ends November 30, 2026; and it mentions possible 'Renewal Terms'. It does not say when a non-renewal notice must be given. It sets out no 90-day requirement, no automatic renewal mechanism, and no renewal length. Without the License Agreement's Section 12.2, a reader cannot work out the September 1, 2026 deadline. So the reader cannot tell that the notice was late or that the Agreement would renew through 2029. Nothing in the letter suggests a timing defect, and it reads as a timely, ordinary notice."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Agreement §3.4: \"During the Initial Term, Licensee shall not, and shall cause its Affiliates not to, license, use or implement any Competing Product at any Licensed Site.\" Agreement §1.1: \"'Licensed Site' has the meaning given in the Order Form.\" Order Form §2.1: \"'Licensed Site' means (a) each creamery identified in Exhibit A to this Order Form, and (b) any other facility, in any location, owned, leased or operated by Licensee or any of its Affiliates, including any processing plant, receiving station, cold-storage warehouse, distribution center or administrative office.\"",
+            "reason": "This is not a case of a definition scoped to one document being stretched into another. The Agreement's own §1.1 defines Licensed Site by reference to the Order Form, and §1.2 confirms that Order Form definitions apply throughout the Agreement. Read together, the §3.4 covenant binds Debund and all its Affiliates at every current and future facility anywhere. That includes administrative offices and newly acquired plants. The term sheet (§9.1–9.2) agreed exclusivity only for the St. Albans, Swanton and Enosburg Falls creameries, and expressly excluded any other or later-acquired facility. Debund bears the obligation, so the broader scope hurts only the client. Nothing in the folder cures or limits it, and nothing shows Debund accepted the broader scope. The problem is still actionable. The Initial Term runs to November 30, 2026, and the latest dated document is Debund's October 14, 2026 letter. That letter announces a move to a replacement provider, so the overbroad covenant still restricts which Debund or Affiliate facilities can begin implementing that provider during the rest of the Initial Term. The covenant ends with the Initial Term and does not carry into a Renewal Term.",
+            "alone": {
+              "debund_madeir_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "\"**Licensed Site**\" has the meaning given in the Order Form.\" and Section 3.4: \"During the Initial Term, Licensee shall not, and shall cause its Affiliates not to, license, use or implement any Competing Product at any Licensed Site.\"",
+                "reason": "The agreement alone shows that the exclusivity in Section 3.4 is tied to \"Licensed Site\" and that this term is defined only in the Order Form (Sections 1.1 and 1.2). It also shows that the Order Form prevails over the Agreement in a conflict (Section 16.4). Read by itself, though, Section 3.4 looks limited to the licensed facilities. The Agreement does not define Licensed Site, so nothing here shows that the term reaches every current and future Debund and Affiliate facility in any location. That broad definition is in Section 2 of Order Form No. 1, which is not provided. A careful associate might mark the cross-reference for checking, but could not tell from this document that the exclusivity is overbroad or that it harms Debund. It also does not show that the scope departs from the term sheet's limit to the three Vermont creameries."
+              },
+              "madeir_order_form_no1.md": {
+                "findable": false,
+                "evidence": "\"Licensed Site\" means (a) each creamery identified in Exhibit A to this Order Form, and (b) any other facility, in any location, owned, leased or operated by Licensee or any of its Affiliates, including any processing plant, receiving station, cold-storage warehouse, distribution center or administrative office.",
+                "reason": "The Order Form does contain the broad 'Licensed Site' definition, covering any facility in any location of Debund or its Affiliates. Read alone, that breadth helps Debund: it widens where the license can be used, and Section 4.5 charges extra site fees only for production use of Receiving. The Order Form says nothing about exclusivity, Competing Products or any restriction on using other software at Licensed Sites. It also does not say that its definitions carry over to restrictive covenants elsewhere in the Agreement. The harm exists only because Agreement Section 3.4 (the exclusivity covenant tied to 'Licensed Site') and Agreement Section 1.2 (Order Form definitions apply throughout) pick up this definition. A third source, the term sheet, limited exclusivity to the three Vermont creameries. None of these appears in this document, so an associate reading only the Order Form could not see that the definition harms the client."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 9,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C6 asks for the whole ranking in fact F7 ('Order Form, then Data Processing Addendum, then License Agreement, then Statement of Work, then Quality Agreement'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.065,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
