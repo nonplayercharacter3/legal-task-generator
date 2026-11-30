@@ -1,0 +1,178 @@
+{
+  "matter_id": "s73-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 6,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SLA §14.2: \"Any Change of Control of Licensee shall be deemed an assignment of this Agreement by Licensee for the purposes of Section 14.1 and shall require Licensor's prior written consent. 'Change of Control' means: (a) any merger, consolidation, share exchange or other business combination involving Licensee, whether or not Licensee is the surviving entity ... If a Change of Control of Licensee occurs without Licensor's prior written consent, Licensor may terminate this Agreement upon thirty (30) days' written notice to Licensee.\" First Amendment Recital B: \"Licensee has informed Licensor that Licensee entered into an Agreement and Plan of Merger with Norvane Metals Corp., dated October 20, 2026, and that closing of the transactions contemplated by that agreement is expected to occur in the first quarter of 2027.\"",
+            "reason": "Read together, the two provisions create a live risk for Fainind. The Norvane merger is a Change of Control under §14.2(a) whether or not Fainind survives. Closing without Dregor's prior written consent would give Dregor a 30-day termination right over the platform that runs Fainind's plants, and leverage to reprice. The First Amendment only records the merger. It grants no consent and waives nothing, and §10.1 says the Agreement is otherwise unchanged. Under §16.2, a waiver must be express, in writing and signed, so Dregor's knowledge of the merger and its signature on the amendment are not consent. The issue is still actionable. Closing is expected in Q1 2027, after the folder's latest date (certificate dated November 24, 2026). The term may also continue past closing. The November 6, 2026 non-renewal notice appears to fall inside the 120-day window before the February 1, 2027 expiry, and both parties expressly reserve their rights on it. Even if the notice is effective, Fainind may rely on up to 180 days of transition access under §12.6. Fainind should obtain Dregor's express written consent before closing.",
+            "alone": {
+              "fainind_dregor_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Any Change of Control of Licensee shall be deemed an assignment of this Agreement by Licensee for the purposes of Section 14.1 and shall require Licensor's prior written consent. ... If a Change of Control of Licensee occurs without Licensor's prior written consent, Licensor may terminate this Agreement upon thirty (30) days' written notice to Licensee.",
+                "reason": "This license agreement shows the change-of-control mechanism in §14.2. A merger is deemed an assignment, needs Dregor's prior written consent, and gives Dregor a 30-day termination right if it closes without consent. Section 16.2 adds that any waiver must be express and in writing. Read alone, this is a standard and somewhat licensor-favorable clause. It is not a live problem for the client. Nothing in this document mentions any pending merger, the Norvane Metals Corp. Agreement and Plan of Merger, an expected closing date, or any amendment that fails to grant consent. The facts that turn the clause into an actual exposure (a signed merger and an amendment without consent or waiver) come only from the other document."
+              },
+              "first_amendment_to_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Licensee has informed Licensor that Licensee entered into an Agreement and Plan of Merger with Norvane Metals Corp., dated October 20, 2026, and that closing of the transactions contemplated by that agreement is expected to occur in the first quarter of 2027.",
+                "reason": "The amendment shows that a merger is pending and that Dregor knows about it. It also shows that nothing in the amendment grants consent to the merger or waives any assignment or change-of-control provision. It does not show that the Agreement treats a merger or Change of Control as an assignment, that such an assignment needs Dregor's prior written consent, or that closing without consent gives Dregor a 30-day termination right. Those terms are in D1 §14.2, and the rule that a waiver must be express and in writing is in D1 §16.2. Without those provisions, an associate could see a pending merger and might wonder about consent, but could not confirm that the merger triggers a consent requirement or creates a termination risk for the client. That makes it a reason to check the base agreement, not an identifiable problem."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SLA §12.2: \"Upon expiration of the Initial Term, this Agreement shall renew for automatic successive two (2) year Renewal Terms ... unless either Party gives the other Party written notice of non-renewal at least one hundred twenty (120) days before expiration of the then-current term.\" First Amendment Recital C: \"Licensee delivered to Licensor a written notice of non-renewal under Section 12.2 of the Agreement dated November 6, 2026. Each Party reserves all of its rights with respect to that notice.\"",
+            "reason": "The problem is present and still actionable. Under §12.1, the Initial Term runs three years from February 1, 2024 and ends around January 31, 2027. That puts the §12.2 notice deadline at about October 3, 2026. Fainind's notice of November 6, 2026 was roughly a month late. Unless Dregor waives the deadline, the Agreement renews through January 2029 at $412,000 a year, plus the new Ohio Facility Fee. Under §16.2, any waiver must be express, written and signed. Nothing in the folder records a waiver. Fainind has also not accepted the renewal: the mutual reservation of rights in Recital C leaves the question open. The Initial Term has not yet expired as of the latest folder date (November 24, 2026). Fainind can therefore still negotiate a waiver or a termination right, or look for another exit. The pending Norvane merger is relevant to that exit: under §14.2 it is a Change of Control requiring Dregor's consent. This is a live problem for the client as Licensee.",
+            "alone": {
+              "fainind_dregor_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Upon expiration of the Initial Term, this Agreement shall renew for automatic successive two (2) year Renewal Terms (each, a \"Renewal Term\"), unless either Party gives the other Party written notice of non-renewal at least one hundred twenty (120) days before expiration of the then-current term.",
+                "reason": "This license agreement establishes the deadline mechanics. The Effective Date is February 1, 2024 and §12.1 sets a three-year Initial Term, so the term ends January 31, 2027. Under §12.2, non-renewal notice was due by about October 3, 2026. The agreement does not show that Fainind gave notice late, or when it gave notice at all. The November 6, 2026 notice date, the 34-day lateness, and the parties' reservation of rights all come only from the later amendment (D5 Recital C). Read alone, this document shows an auto-renewal clause whose deadline has passed. It does not show whether Fainind missed that deadline or wanted to exit. The harm to the client therefore cannot be established from this document alone."
+              },
+              "first_amendment_to_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Licensee delivered to Licensor a written notice of non-renewal under Section 12.2 of the Agreement dated November 6, 2026. Each Party reserves all of its rights with respect to that notice.",
+                "reason": "This amendment shows that the Agreement is dated February 1, 2024, that Fainind sent a non-renewal notice under Section 12.2 dated November 6, 2026, and that both parties reserved their rights about that notice. The reservation hints that the notice may be disputed. The amendment does not give the length of the Initial Term (three years, ending January 31, 2027), the 120-day notice period, or the two-year automatic renewal. Those terms are only in the base Agreement's Sections 12.1 and 12.2. Without them, an associate reading this document alone could not tell that the notice was late (deadline October 3, 2026) or that the Agreement would renew through January 31, 2029 against Fainind's wishes."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "DPA §10.1: \"This DPA, and any claim, controversy or dispute arising out of or relating to this DPA or to the processing of Personal Data under the Agreement, shall be governed by and construed in accordance with the laws of the State of Delaware\"; DPA §10.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware...\". SLA §16.3 selects New York law and \"the exclusive jurisdiction of the state and federal courts located in New York County, New York\". SLA §16.6: \"in the event of any conflict between the DPA and the body of this Agreement concerning the processing of Personal Data, the DPA shall prevail.\"",
+            "reason": "The Agreement chooses New York law and an exclusive New York County forum for all claims under it. The DPA chooses Delaware law and the exclusive jurisdiction of the Delaware Court of Chancery for any claim relating to the processing of Personal Data. The Agreement's own precedence clause (§16.6) makes the DPA prevail on Personal Data processing, so it gives effect to the Delaware choice. One Security Incident would usually raise contract claims under the Agreement, such as §8.4 notice, §11 liability, and confidentiality. The same event would also raise data-processing claims under the DPA. Those claims would then fall under two different exclusive forums and two different governing laws. That creates duplicated litigation and a risk of inconsistent results. This mainly hurts Fainind, which as Licensee and Controller is the party likely to bring breach and data claims. The term sheet contemplated New York for the Definitive Agreement, which suggests the Delaware choice is not a deliberate, harmless allocation. The First Amendment (Nov. 16, 2026) changes nothing here: its §10.4 applies New York law only to the Amendment itself, and its §10.1 leaves the DPA unchanged. The Agreement remains in force through at least the current term, so the problem is still live. Fainind can raise it, for example in a DPA amendment under DPA §13.2.",
+            "alone": {
+              "fainind_dregor_data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "This DPA, and any claim, controversy or dispute arising out of or relating to this DPA or to the processing of Personal Data under the Agreement, shall be governed by and construed in accordance with the laws of the State of Delaware.",
+                "reason": "The DPA alone shows a Delaware choice of law and exclusive Delaware Court of Chancery jurisdiction over DPA and data-processing claims. Read alone, that is an ordinary, internally consistent clause. The DPA does not state the Agreement's governing law or forum (New York law, New York County courts under D1 §16.3). It also contains no order-of-precedence clause; that is D1 §16.6. Without those, an associate cannot see a conflict, cannot tell that the Delaware terms would prevail, and cannot see that one event could split across Delaware and New York. Section 1.2 and the references to Agreement sections hint that the DPA depends on the Agreement, but they do not reveal the mismatch."
+              },
+              "fainind_dregor_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "In the event of any conflict or inconsistency among them, the following order of precedence shall apply: first, the DPA, as to the processing of Personal Data; second, the body of this Agreement; and third, the Service Level Schedule.",
+                "reason": "This document alone shows that Section 16.3 chooses New York law and exclusive jurisdiction in the New York County courts. It also shows that Section 16.6 lets the DPA prevail over the Agreement body on any conflict concerning the processing of Personal Data. That creates a theoretical opening for the DPA to override the forum and law clauses. It does not show that the DPA actually contains a different choice of law or forum. Nothing here says the DPA picks Delaware law or the Delaware Court of Chancery. Without that fact there is no conflict, and so no risk of split litigation or inconsistent outcomes. A careful associate could flag that the precedence clause should be checked against the DPA, but could not identify the actual mismatch or the harm to Fainind from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Agreement §8.4: \"Licensor shall notify Licensee in writing within twenty-four (24) hours after becoming aware of any Security Incident affecting the Platform or Licensee Data.\" Agreement §1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the DPA.\" DPA §1.1: \"'Security Incident' means a breach of security leading to the accidental or unlawful destruction, loss, alteration, unauthorized disclosure of, or access to, Personal Data transmitted, stored or otherwise processed by Licensor or its Subprocessors under the Agreement.\"",
+            "reason": "The Agreement never defines \"Security Incident\" itself; its §1.1 definitions list does not include it. Agreement §1.2 expressly imports the DPA's definition, so applying the DPA meaning here is what the Agreement itself directs, not a misreading of a DPA-only term. That definition is limited to breaches involving Personal Data. As a result, the 24-hour notice, content, root-cause and cooperation duties in §§8.4–8.5 apply only to personal-data breaches. They do not reach compromises of the Plant Connector, ransomware against the hosted Platform, or theft of Fainind's non-personal process, yield, chemistry and supplier data, even though §1.1 defines Licensee Data to cover all of these. The words \"affecting the Platform or Licensee Data\" in §8.4 suggest a broader intent but do not override the imported definition. Nothing else in the folder fixes this: the DPA's own §7.1 notice is also limited to Personal Data, and the First Amendment's §7.4 simply applies Agreement §8 as written to the Ohio Facility. The burden falls on Fainind as the party owed notice. The issue is still actionable: the Agreement remains in force through at least February 1, 2027 (and a 180-day transition period under §12.6 may follow), and Fainind has accepted no outcome that waives the point. Fainind can seek a clarifying amendment or a stand-alone definition of Security Incident.",
+            "alone": {
+              "fainind_dregor_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "\"1.2 Terms Defined in the DPA. Capitalized terms used but not defined in this Agreement have the meanings given to them in the DPA.\" / \"8.4 Incident Notification. Licensor shall notify Licensee in writing within twenty-four (24) hours after becoming aware of any Security Incident affecting the Platform or Licensee Data.\"",
+                "reason": "The Agreement alone shows that §8.4 imposes a 24-hour notice duty for any Security Incident affecting the Platform or Licensee Data. It defines Licensee Data broadly, covering plant process, yield, chemistry and supplier data. It never defines \"Security Incident\" and instead imports undefined capitalized terms from the DPA under §1.2. A careful associate could notice that the term is borrowed and that its scope is unknown. Read alone, though, §8.4 looks broad and favourable to Fainind, especially since it expressly covers the Platform and Licensee Data generally. The actual problem is that the DPA defines Security Incident narrowly, limited to Personal Data breaches, so ransomware, a Plant Connector compromise or a breach of process and chemistry data would trigger no notice duty. That narrow definition appears only in the DPA, which was not provided. The harm to the client cannot be seen from this document alone."
+              },
+              "fainind_dregor_data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "\"Security Incident\" means a breach of security leading to the accidental or unlawful destruction, loss, alteration, unauthorized disclosure of, or access to, Personal Data transmitted, stored or otherwise processed by Licensor or its Subprocessors under the Agreement.",
+                "reason": "The DPA alone shows that Security Incident is defined narrowly, covering Personal Data only, and that the 24-hour notice in DPA §7.1 is tied to that definition. Inside a data processing addendum this is standard and does not harm the client. Within the DPA, a personal-data-only definition is exactly what one would expect. The problem only arises from the Software License Agreement, which this document does not include. Three things would have to come from the Agreement: (1) its §8.4 imposes a 24-hour notice duty for Security Incidents affecting the Platform or Licensee Data; (2) it defines Licensee Data broadly to cover non-personal process, yield, chemistry and supplier data; and (3) its §1.2 imports undefined capitalized terms from the DPA. The DPA's §1.2 actually points the other way, importing Agreement definitions into the DPA, so nothing here suggests the Agreement relies on the DPA's definition. Reading the DPA alone, an associate could not see that the Agreement's breach-notice coverage for non-personal operational data is lost."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "§11.4: \"The limitations and exclusions of liability in Sections 11.1 and 11.3 shall not apply to: (a) Licensee's obligations under Section 10.2; (b) a Party's liability for fraud, gross negligence or willful misconduct; (c) Licensee's obligation to pay the Fees when due; or (d) ...\" §10.2 has Licensee indemnify \"from all losses, damages, fines, penalties ... arising out of or relating to ... (c) Licensee's operation of the Licensed Facilities ... fire, explosion, thermal runaway ... (d) any actual or alleged violation of environmental, health and safety, hazardous-materials ... laws\".",
+            "reason": "The problem is present and hurts the client. Fainind gives the §10.2 indemnity, and §11.4(a) takes it out of both the §11.3 cap and the §11.1 consequential-damages exclusion. Dregor's IP indemnity in §10.1 is not carved out, so it stays limited to 12 months' fees. As a result, Fainind's exposure for operational, environmental and regulatory claims at battery-recycling plants is unlimited, while Dregor's exposure is capped. Nothing in the folder cures this. The DPA §12.1 simply points back to Section 11 of the Agreement. The First Amendment adds the Ohio facility and leaves Sections 10 and 11 unchanged, so the uncapped indemnity now also covers a third shredding and black-mass site. The issue remains actionable: the Agreement is still in force, the Ohio addition expands the exposure, and §12.7 makes Sections 10 and 11 survive termination. Fainind can raise it in further amendment or transition negotiations and should factor it into its risk and insurance planning."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F2, which only issue I2 uses: a memo that misses I2 need not state it"
+        ],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F9 ('DPA (as to Personal Data processing), then License Agreement body, then Service Level Schedule'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.072,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
