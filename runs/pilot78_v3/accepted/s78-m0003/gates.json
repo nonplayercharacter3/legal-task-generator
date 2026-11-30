@@ -1,0 +1,176 @@
+{
+  "matter_id": "s78-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 3.2: \"On expiry of the Initial Term, this Agreement shall renew automatically for successive 36-month Renewal Terms (each, a \"Renewal Term\"), unless either Party delivers to the other Party written notice of non-renewal not earlier than 120 days and not later than 90 days before the end of the then-current Initial Term or Renewal Term. A notice of non-renewal delivered outside that period shall be of no effect.\"",
+            "reason": "The Initial Term ends January 31, 2028 (Section 3.1). That makes the only valid non-renewal window about October 3 to November 2, 2027, and any notice outside it is void. If Nimus misses the window, it is bound for another 36 months on the same terms (Section 3.3). Those terms include the Section 6.1 requirements-exclusivity. The Supply Agreement gives Nimus no termination for convenience: Section 4 allows termination only for breach, non-payment or insolvency. Amendment No. 1 did not change Section 3.2, and no other document in the folder cures or limits the trap. The latest date in the folder is November 20, 2026, so the 2027 window is still open and the issue is actionable. Nimus should diarize the window or negotiate a wider window or a convenience exit. This matters more because of the pending Ostrel merger, after which Nimus may want flexibility over its supply arrangements."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Service Level Schedule §4.2: \"To claim a Service Credit, Customer shall deliver a Credit Request to Supplier within forty-five (45) days after the end of the calendar quarter in which the Service Level Failure occurred... Any Service Credit for which a Credit Request is not delivered within that period shall be deemed waived.\" Side Letter (November 20, 2026), Recital B: \"Customer intends to deliver a Credit Request to Supplier in respect of the Launch Delivery. Supplier has informed Customer that it will contest any such Credit Request.\" Side Letter §3.1: \"Customer may deliver its Credit Request in respect of the Launch Delivery in accordance with the Service Level Schedule.\" Side Letter §3.3: \"Each Party reserves all of its rights and defenses under the Contract Documents ... in respect of ... any Credit Request relating to it.\"",
+            "reason": "The deadline has passed and nothing in the folder extends it. Under SLS §1.4(a), a Late Delivery failure occurs on the Scheduled Delivery Date. That date was August 10, 2026 (SOW No. 2 §3.1), which falls in Q3 2026. Forty-five days after September 30 is November 14, 2026. The Side Letter is dated November 20, 2026, and Recital B says Nimus only 'intends to deliver' a Credit Request, so none had been delivered by the deadline. Under §4.2 the launch-delivery Service Credits are therefore deemed waived. These credits are significant, because A.2 doubles the rates for a launch delivery and the 19-day delay on 625,000+ Units would likely reach the 25% maximum. The Side Letter does not cure this. Section 3.1 lets Nimus deliver the request only 'in accordance with the Service Level Schedule', which brings the §4.2 deadline back in. Section 3.3 expressly reserves Gougev's defenses, which would include the time bar. Section 18.5 of the Supply Agreement requires any waiver to be in writing, and Gougev has given none. The burden falls on Nimus, which is the party that must give the notice and the party that loses the credits. The matter is still actionable. Nimus has not accepted losing the credits: it is asserting the claim and reserving its rights. It can still deliver the request at once and argue waiver or estoppel from §3.1, or seek a written extension, before Gougev raises the bar.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "To claim a Service Credit, Customer shall deliver a Credit Request to Supplier within forty-five (45) days after the end of the calendar quarter in which the Service Level Failure occurred. ... Any Service Credit for which a Credit Request is not delivered within that period shall be deemed waived.",
+                "reason": "The Schedule alone shows the rule: a 45-day post-quarter deadline for Credit Requests, with waiver if missed (Section 4.2), and that a Late Delivery failure occurs on the Scheduled Delivery Date (Section 1.4(a)). It does not show the facts that make this a live problem. Those are the Ashfall Crown Scheduled Delivery Date of August 10, 2026 (from SOW No. 2), the actual delivery on August 29, 2026, and the fact that Nimus had still not submitted a Credit Request by November 20, 2026 (from the Side Letter). Without those facts, a reader cannot tell that the failure fell in Q3 2026, that the November 14, 2026 deadline has passed, or that the credits are at risk of waiver. Reading this document alone, an associate would see a strict deadline but no missed deadline."
+              },
+              "side_letter_ashfall_crown_rerun.md": {
+                "findable": false,
+                "evidence": "Customer intends to deliver a Credit Request to Supplier in respect of the Launch Delivery. Supplier has informed Customer that it will contest any such Credit Request.",
+                "reason": "On its own, the Side Letter shows the key facts. The Scheduled Delivery Date was August 10, 2026, and actual delivery was August 29, 2026, so the failure fell in Q3 2026. As of November 20, 2026, Nimus had not yet delivered a Credit Request. The letter also says the parties reserve all rights and defenses, and Section 3.1 says the request goes 'in accordance with the Service Level Schedule.' What it does not state is the time limit or the consequence of missing it. The rule that a request must come within 45 days after quarter-end, or is waived, is in Service Level Schedule Section 4.2, which is not provided. Without it, an associate cannot work out the November 14 deadline or see that it has already passed. The letter even appears to treat the request as still timely ('Customer may deliver its Credit Request'). An associate might suspect a timing risk, but the actual problem depends on the other document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Supply Agreement s.9.1: \"For a period of twelve (12) months after delivery of each Unit, Supplier shall, at its sole cost, replace or credit any Nonconforming Unit identified by Customer, at Customer's election.\" Supply Agreement s.1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Quality Agreement.\" Quality Agreement s.1.4: \"'Nonconforming Unit' means a Unit that fails Supplier's Final Release Inspection prior to shipment...\"",
+            "reason": "The problem is present and works against Nimus. The Supply Agreement uses 'Nonconforming Unit' in s.9.1 but never defines it, so s.1.2 imports the Quality Agreement's s.1.4 definition. That definition is not limited to the Quality Agreement, and it covers only Units that failed Gougev's own pre-shipment Final Release Inspection. Units that fail that inspection should never be shipped (QA s.5.5, s.6.1). So Nimus's 12-month post-delivery replace-or-credit right, where Gougev bears the cost, effectively covers nothing. Field defects such as disc read errors, cartridge faults and damaged cases fall outside it. The order of precedence in s.1.4 does not help, because the Supply Agreement has no conflicting definition. Nothing in the folder cures this: Amendment No. 1, the Service Level Schedule, SOW No. 2, the side letter and the Order Form do not redefine the term. Section 9.6 disclaims implied warranties, and s.9.2 contains no express warranty of conformity to Specifications. That leaves Nimus to rely on general breach claims under s.7.1, which are subject to the liability cap and the exclusion of consequential damages. The agreement runs to January 2028 and Units are still being delivered, including the Holiday Re-Run. The issue therefore remains live and can be fixed by amendment.",
+            "alone": {
+              "nimus_gougev_supply_agreement.md": {
+                "findable": false,
+                "evidence": "\"For a period of twelve (12) months after delivery of each Unit, Supplier shall, at its sole cost, replace or credit any Nonconforming Unit identified by Customer, at Customer's election.\" / \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Quality Agreement.\"",
+                "reason": "Reading the Supply Agreement alone, an associate can see three things. Section 9.1 uses the capitalized term 'Nonconforming Unit'. Section 1.1 never defines it. Section 1.2 imports the meaning from the Quality Agreement. Section 9.5 also makes 9.1 the sole and exclusive remedy for Nonconforming Units. So the document shows that the scope of the post-delivery warranty depends entirely on an outside definition. That is worth flagging as a drafting risk. What the document does not show is the harm. It says nothing about how the Quality Agreement defines the term. The narrowing to units that failed Gougev's own Final Release Inspection before shipment comes only from Quality Agreement Section 1.4. That narrowing is what leaves field defects found after delivery without a remedy. A reader of this document alone could reasonably assume the term means units that fail to meet the Specifications, which would protect Nimus. The concrete problem and its effect on the client therefore cannot be seen without the other document."
+              },
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "\"Nonconforming Unit\" means a Unit that fails Supplier's Final Release Inspection prior to shipment, whether because of a Critical Defect, a Major Defect or a Minor Defect, or because the Lot of which the Unit forms part is rejected under the sampling plan in Section 5.3.",
+                "reason": "Read alone, the Quality Agreement shows that Section 1.4 defines 'Nonconforming Unit' narrowly, limiting it to units that fail Gougev's own pre-shipment Final Release Inspection. Within this document the definition is used only for internal quality control (segregation, disposition, destruction under Section 6), where that scope is sensible and does no harm to Nimus. The harm depends on facts found only in the Supply Agreement: that Section 9.1 uses 'Nonconforming Unit' as the trigger for a 12-month post-delivery replace-or-credit remedy, that the Supply Agreement leaves the term undefined, and that its Section 1.2 imports Quality Agreement definitions. Nothing here mentions a warranty or post-delivery remedy keyed to this term. A careful associate reading only this document would see a narrow definition but could not tell that it cuts field defects out of Nimus's warranty."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Supply Agreement §6.1: \"During the Term, Customer shall purchase from Supplier all of its requirements for Covered Products, and shall not purchase Covered Products from any other person, or manufacture Covered Products itself, except as expressly permitted by Section 6.3.\" Order Form §2.1(e) designates as a Covered Product: \"Other Branded Physical Products. Any other physical product bearing Customer Marks or Customer Title artwork, including apparel, figurines, plush toys and art books.\"",
+            "reason": "The problem is present and hurts Nimus. Section 1.1 of the Supply Agreement defines \"Covered Products\" by reference to the categories the Order Form designates, and Order Form §2.1(e) adds a catch-all for all branded merchandise. Read together, §6.1 obliges Nimus, the buyer, to take all of its requirements for apparel, figurines, plush toys, art books and any other branded goods from Gougev, a disc and packaging manufacturer. The recital confines Gougev's business to game media and packaging, so the exclusivity reaches well beyond the deal's subject matter. The only carve-out is §6.3, which applies to supply failure under an accepted Purchase Order and does not release merchandise generally. The order-of-precedence clause does not help Nimus, because the Agreement body and the Order Form do not conflict: the body expressly takes its definition from the Order Form. Neither Amendment No. 1 nor any other document narrows the designation. The exclusivity runs through the Term, which ends January 31, 2028 and renews automatically. Purchases of merchandise from Nimus's existing vendors are therefore a live breach risk, and the clause is still actionable: Nimus can seek an Order Form update narrowing §2.1(e), for example in the annual pricing review or alongside the pending Ostrel transaction.",
+            "alone": {
+              "nimus_gougev_supply_agreement.md": {
+                "findable": false,
+                "evidence": "\"Covered Products\" means the product categories designated as Covered Products in the Order Form, as such designation may be updated from time to time by the Parties in accordance with this Agreement.",
+                "reason": "The Supply Agreement alone shows that Section 6.1 imposes an all-requirements exclusivity on Nimus. It also shows that the scope of that exclusivity depends entirely on the Order Form's designation of Covered Products. The recitals point to game media (disc replication, cartridge assembly, packaging). Nothing in this document extends Covered Products to apparel, figurines, plush toys, art books or other branded merchandise. That catch-all appears only in Order Form Section 2, which is not provided. An associate could flag the general drafting risk that an all-requirements obligation is tied to an externally defined category list, and that the Order Form ranks last in precedence. They could not see that the exclusivity actually captures Nimus's merchandise sourcing, which is the harm described."
+              },
+              "order_form.md": {
+                "findable": false,
+                "evidence": "**2.1 Designation.** The following product categories are designated as Covered Products for the purposes of the Supply Agreement: ... (e) **Other Branded Physical Products.** Any other physical product bearing Customer Marks or Customer Title artwork, including apparel, figurines, plush toys and art books.",
+                "reason": "On its own, the Order Form shows that branded merchandise (apparel, figurines, plush toys, art books) is listed as a Covered Product category alongside discs, cartridges and packaging. Read alone, this is just a list of what Gougev may supply. Pricing for these items is only by quote on request (Section 3.8), and quotes do not bind Nimus until put into a Statement of Work (Section 9.3). Nothing in the Order Form says Nimus must buy all its Covered Products from Gougev. It has no exclusivity or requirements clause, and no mention of Supply Agreement Section 6.1. The harm, that Nimus is locked out of its own merchandise vendors, depends on the Supply Agreement's requirements obligation, which this document does not show. An associate could find the catch-all broad or odd for a disc manufacturer, but could not see from this document that it hurts Nimus."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Supply Agreement §16.2: \"Neither Party shall undergo a Change of Control without the other Party's prior written consent expressly referring to this Section 16.2. No knowledge of, or acquiescence in, a proposed or completed Change of Control by the other Party, no course of dealing between the Parties, and no acceptance of performance or payment by the other Party before or after a Change of Control shall constitute or evidence such consent.\" Amendment No. 1, Recital C: \"On October 6, 2026, Customer entered into an Agreement and Plan of Merger ... under which the merger subsidiary will merge with and into Customer and Customer will survive the merger as a wholly owned subsidiary of Ostrel Holdings, Inc. ... The closing ... is expected to occur in the first quarter of 2027 ... Customer has informed Supplier of its entry into the Merger Agreement.\"",
+            "reason": "The Ostrel merger is a Change of Control of Nimus under §1.1(a) and (b), because Ostrel will acquire 100% of Nimus's voting securities. Under §16.2, Nimus therefore needs Gougev's prior written consent, and that consent must expressly refer to §16.2. Amendment No. 1 records only that Nimus informed Gougev of the merger. It neither refers to §16.2 nor grants consent, and §16.2 says knowledge or acquiescence is not consent. Nothing else in the folder supplies consent: the November 20, 2026 side letter does not mention the merger, and its §10.1 confirms the Contract Documents are otherwise unchanged. If the merger closes without consent, it is an incurable material breach, and Gougev may terminate on 30 days' notice at any time. Nimus is bound by exclusive supply obligations and has a live dispute with Gougev over the Launch Delivery credit, so that termination right would also give Gougev leverage against Nimus. Closing is expected in Q1 2027, after the latest date in the folder, so the issue is still actionable: Nimus should obtain an express §16.2 consent before closing.",
+            "alone": {
+              "nimus_gougev_supply_agreement.md": {
+                "findable": false,
+                "evidence": "Neither Party shall undergo a Change of Control without the other Party's prior written consent expressly referring to this Section 16.2. ... A Change of Control undergone by a Party without such consent shall constitute a material breach of this Agreement that is not capable of remedy, and the other Party may terminate this Agreement upon thirty (30) days' written notice to the Party that has undergone the Change of Control",
+                "reason": "The Supply Agreement by itself sets up the risk. Section 16.2 requires express written consent for any Change of Control, says knowledge, course of dealing or acceptance of performance does not count as consent, and makes an unconsented Change of Control an incurable material breach with a 30-day termination right. Section 1.1 defines Change of Control to cover mergers where someone acquires more than 50% of a party's voting securities. Section 16.3 adds a duty to notify after signing a definitive agreement. But nothing in this document shows that Nimus is undergoing or planning any Change of Control. The October 6, 2026 merger agreement with Ostrel Holdings, which would make Nimus a wholly owned subsidiary, appears only in Amendment No. 1, as does the fact that the Amendment gives no consent under Section 16.2. Without that document, an associate would see only a standard mutual consent clause, not an actual problem that hurts Nimus."
+              },
+              "amendment_no_1_supply_agreement.md": {
+                "findable": false,
+                "evidence": "Customer has informed Supplier of its entry into the Merger Agreement.",
+                "reason": "This amendment alone shows that Nimus signed a merger agreement under which it will become a wholly owned subsidiary of Ostrel. It also shows that Nimus only 'informed' Gougev of this, and that the amendment does not grant consent or mention any change-of-control provision. However, nothing in the amendment says the Supply Agreement requires consent to a Change of Control, defines Change of Control to cover this merger, makes an unconsented change a material breach, provides a termination right, or says that knowledge or acceptance of performance is not consent. Those terms come from Sections 16.2 and 1.1 of the Supply Agreement, which I have not been given. Without them, an associate reading only the amendment could not tell that the pending merger triggers a consent requirement or that Gougev's awareness of it is not enough, so they would not see the harm to Nimus."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F2, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.077,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "matter_id": "s78-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "DPA §11.1: \"This Addendum and any dispute, claim or controversy arising out of or relating to it, whether in contract, tort or otherwise, shall be governed by and construed in accordance with the laws of the State of Texas\"; DPA §11.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state or federal courts located in Harris County, Texas for any action, suit or proceeding arising out of or relating to this Addendum, including any dispute concerning a Security Incident or the Processing of Customer Data.\" By contrast, Distribution Agreement §17.2 selects \"the laws of the State of Delaware\" and \"the exclusive jurisdiction of the state or federal courts located in New Castle County, Delaware,\" and §1.4 provides that \"The Data Processing Addendum prevails on matters concerning the Processing of Personal Data.\"",
+            "reason": "The two signed documents contain conflicting exclusive governing-law and forum clauses. Nothing in the folder reconciles them. Under DA §1.4 the Addendum prevails on data-processing matters, so the main agreement does not cure the conflict. If anything, it confirms that data claims go to Texas law in Harris County, which is Bepais's home forum, while all other disputes go to Delaware. Leiveth bears most of the exposure. It is the controller, and it is the party that would sue Bepais for Security Incidents, misuse of municipal customer data, or reimbursement under DPA §8.4. Those claims are closely tied to distribution claims: DPA §12.2 routes liability through DA §12, and the same facts may raise confidentiality or breach claims under the DA. Leiveth therefore faces split proceedings in two forums, inconsistent law, and a risk of conflicting judgments. The jury waivers match, so they do not help. The Addendum's own §13.3 allows amendment, so the conflict can still be fixed by agreement and remains actionable. Nothing shows Leiveth has accepted any adverse result from the conflict."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Agreement §12.3(d) removes from the cap \"Supplier's liability for Losses arising from any Quality Failure, including recall, replacement, decontamination and Customer remediation costs\", and §1.1 says \"'Quality Failure' has the meaning given in the Service Level Schedule.\" Service Level Schedule §1.1 then defines it as: \"'Quality Failure' means any delivery of Product that does not conform to the Specifications, as shown by the Certificate of Analysis accompanying that delivery or by Distributor's incoming inspection of that delivery, and that Distributor reports to Supplier in writing within 72 hours after delivery.\"",
+            "reason": "The problem is present and hurts Leiveth. The only product-defect carve-out from the $1,500,000 cap in §12.3(d) depends on the Schedule's definition of Quality Failure. That definition is a service-credit trigger. It covers only nonconformity shown on the CoA or by incoming inspection and reported within 72 hours. Latent contamination found weeks later at a Customer plant is therefore not a Quality Failure, so Leiveth's direct losses from it fall back under the cap. Those losses include warranty losses under §10.2, recall and replacement costs it bears directly, and decontamination. They also become subject to the §12.1 exclusion of lost profits and consequential damages. The §12.3(a) carve-out for Section 11 indemnities does not cure this. Those indemnities cover only third-party Claims, not Leiveth's own first-party losses. The §1.4 order of precedence does not help either: there is no conflict to resolve, because the body itself adopts the Schedule's definition. Nothing in the other documents widens the definition. The agreement runs for its full Term, so the issue can still be negotiated or amended.",
+            "alone": {
+              "leiveth_bepais_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "\"Quality Failure\" has the meaning given in the Service Level Schedule. ... (d) Supplier's liability for Losses arising from any Quality Failure, including recall, replacement, decontamination and Customer remediation costs;",
+                "reason": "This agreement shows that the Section 12.3(d) carve-out from the $1,500,000 cap depends entirely on the term \"Quality Failure\", and that the term is defined only in the Service Level Schedule. Schedule 1 is attached separately and is not in this document. Read alone, the carve-out looks broad and protective of Leiveth. Nothing here shows the definition is limited to off-spec deliveries shown by a certificate of analysis or incoming inspection and reported within 72 hours. That narrowing is what pushes latent contamination found later back under the cap, and it comes only from the Schedule. A careful associate could note that the scope of the carve-out cannot be confirmed without the Schedule, and that first-party warranty losses are not separately carved out. They could not see the actual gap or that it harms the client."
+              },
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "\"Quality Failure\" means any delivery of Product that does not conform to the Specifications, as shown by the Certificate of Analysis accompanying that delivery or by Distributor's incoming inspection of that delivery, and that Distributor reports to Supplier in writing within 72 hours after delivery.",
+                "reason": "The Schedule by itself shows the narrow Quality Failure definition with its 72-hour reporting window. Within the Schedule, that definition only drives service credits, the Quality Conformance Rate, Service Level Failure Months, and the Section 6 response steps. Read alone, it looks like an ordinary performance-measurement trigger. The Schedule does not mention the $1,500,000 liability cap. It also does not mention the Section 12.3(d) carve-out that ties uncapped liability to the Quality Failure definition, or the 12-month conformity warranty. Its only links to the main Agreement are general cross-references (for example, Section 2.3 refers to the 'character described in Section 12.4 of the Agreement' and Section 10.3 refers to Section 7.4), and none of them shows that this definition controls the liability cap. The harm to Leiveth is that latent defects found after 72 hours fall back under the cap. That harm only appears once the Agreement's limitation-of-liability clause is read alongside this Schedule, so it cannot be identified from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 3.3: \"During the Term and for a period of twenty-four (24) months after its expiration or termination, Distributor shall not, and shall cause its Affiliates not to, directly or indirectly, market, sell or distribute any Water Treatment Chemical other than the Products anywhere in the United States, whether on its own account or as agent, distributor, sales representative or reseller for any other person.\" Recital B: \"Distributor currently distributes sodium hypochlorite and polymer flocculants manufactured by third parties to customers in and outside the Territory.\"",
+            "reason": "The restraint runs against Leiveth, the client. It covers the whole United States, although the appointment covers only Texas, Oklahoma and Louisiana. It also reaches every 'Water Treatment Chemical', a defined term broad enough to include the sodium hypochlorite and polymer flocculants that the Recitals say Leiveth already sells from other manufacturers. The Ruskell carrier agreement lists both as commodities, which confirms that line of business is ongoing. Nothing in the agreement cures this. The only carve-outs are for buying substitute product when Supplier fails to deliver or a force majeure event occurs (Sections 6.6 and 17.5). There is no grandfathering of existing lines and no territorial or product limit. As written, the clause puts Leiveth in breach from the Effective Date and would make it give up existing business, both during the Term and for 24 months afterwards. Section 16.6 confirms that Section 3.3 survives termination. The point remains actionable: the restriction is continuing and forward-looking. Leiveth can seek an amendment, rely on the clause being unenforceable as an unreasonable restraint, or use it as leverage."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Side letter §3.1: \"Distributor shall defend, indemnify and hold harmless the Supplier Indemnitees from and against all Losses arising out of Distributor's performance of any Transferred Account Contract after the Transfer Date. This includes ... any claim, credit, deduction or other amount assessed by a Transferred Account Customer under a Transferred Account Contract in respect of Distributor's performance.\" §3.3: \"The indemnity in Section 3.1 is deemed an indemnification obligation of Distributor under Section 11.2 of the Agreement.\" Distribution Agreement §12.3: \"The limitations and exclusions in Sections 12.1 and 12.2 shall not apply to: (a) any obligations under Section 11 (Indemnification)\".",
+            "reason": "Leiveth is the indemnitor under §3.1, so this exposure falls on the client. Section 3.3 of the side letter deems the §3.1 indemnity an obligation under §11.2 of the Distribution Agreement. Section 12.3(a) then carves every Section 11 obligation out of both the $1,500,000 cap and the consequential-damages exclusion. Section 3.4 of the side letter also treats any customer demand, default notice or assessment as a Claim. Read together, these provisions leave Leiveth with unlimited liability for municipal liquidated damages, credits and claims under contracts Bepais still holds. One example is the $500 per day liquidated damages under the Beaumont contract. Another is the bond-backed Brazosport performance obligations. Nothing in the folder caps or limits this exposure. The contracts run into 2027, so the risk is ongoing, and Leiveth can still seek an amendment under §10.5 or negotiate a cap.",
+            "alone": {
+              "side_letter_transferred_accounts.md": {
+                "findable": false,
+                "evidence": "The indemnity in Section 3.1 is deemed an indemnification obligation of Distributor under Section 11.2 of the Agreement.",
+                "reason": "The side letter shows that Leiveth gives a broad indemnity covering all Losses from its performance of the Transferred Account Contracts. That includes customer-assessed claims, credits and deductions. Annex A also discloses a $500/day liquidated damages clause. The letter ties this indemnity to Section 11.2 of the Agreement. However, the letter has no cap and no carve-out language of its own. Nothing in it says whether Section 11 indemnities fall inside or outside the Agreement's liability cap. Without the Agreement, a reader would assume the indemnity sits under whatever cap the Agreement sets. The issue is that Section 12.3(a) of the Agreement removes Section 11 obligations from the $1,500,000 cap, which makes the exposure unlimited. That fact is only in the Agreement, so the problem cannot be found from this document alone."
+              },
+              "leiveth_bepais_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "The limitations and exclusions in Sections 12.1 and 12.2 shall not apply to: (a) any obligations under Section 11 (Indemnification);",
+                "reason": "The agreement alone shows that all Section 11 indemnities fall outside the $1,500,000 cap. Distributor's indemnity in Section 11.2 is limited to its own storage and handling, its warranties to Customers, its violations of law, and its negligence. Read alone, that is a fairly ordinary carve-out tied to Distributor's own conduct. The agreement does not create any indemnity for Distributor's performance of Bepais's municipal contracts. Section 3.2 only mentions that legacy Customer contracts may be 'transferred to Distributor.' The broad performance indemnity, the Transferred Account Contracts, and the provision that deems that indemnity a Section 11.2 obligation all come from the side letter. Without it, an associate could not see that Leiveth faces uncapped liability for municipal contract penalties and liquidated damages."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 8,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.077,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

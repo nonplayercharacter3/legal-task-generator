@@ -1,0 +1,217 @@
+{
+  "matter_id": "s78-m0001",
+  "summary": "The firm represents Leiveth Distribution Partners, LLC, a regional distributor of water treatment chemicals. Leiveth has signed a five-year distribution agreement with Bepais Chemical Corporation, a manufacturer of coagulants, chlorine dioxide precursors and corrosion inhibitors. The agreement appoints Leiveth exclusive distributor in Texas, Oklahoma and Louisiana. The folder also holds a data processing addendum for municipal customer data and a service level schedule. A side letter transfers Bepais's direct municipal accounts in the Territory to Leiveth, and Bepais's notice letter confirms the Transfer Date. There are two unrelated Leiveth vendor contracts: a tank telemetry services agreement and a bulk freight carrier agreement. The memo must identify four problems. (1) Governing law and forum differ between the addendum and the main agreement, and the addendum controls on data matters. (2) A cap carve-out for quality failures has been hollowed out by the service level schedule's definition. (3) The non-compete on Leiveth is nationwide and covers every water treatment chemical. (4) The side letter's account-transfer indemnity has become uncapped through the main agreement's carve-out for Section 11 obligations.",
+  "parties": [
+    {
+      "id": "P1",
+      "name": "Leiveth Distribution Partners, LLC",
+      "role": "Distributor (firm's client)"
+    },
+    {
+      "id": "P2",
+      "name": "Bepais Chemical Corporation",
+      "role": "Supplier / manufacturer of water treatment chemicals"
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "key": "Distribution Agreement Effective Date",
+      "value": "March 2, 2026",
+      "doc": "D1",
+      "section": "Preamble"
+    },
+    {
+      "id": "F2",
+      "key": "Territory",
+      "value": "Texas, Oklahoma and Louisiana",
+      "doc": "D1",
+      "section": "1.1 Definitions"
+    },
+    {
+      "id": "F3",
+      "key": "Distribution Agreement governing law",
+      "value": "Laws of the State of Delaware",
+      "doc": "D1",
+      "section": "17.2 Governing Law and Forum"
+    },
+    {
+      "id": "F4",
+      "key": "Distribution Agreement exclusive forum",
+      "value": "State or federal courts located in New Castle County, Delaware",
+      "doc": "D1",
+      "section": "17.2 Governing Law and Forum"
+    },
+    {
+      "id": "F5",
+      "key": "Distribution Agreement liability cap",
+      "value": "$1,500,000 aggregate per party",
+      "doc": "D1",
+      "section": "12.2 Limitation of Liability"
+    },
+    {
+      "id": "F6",
+      "key": "Order of precedence",
+      "value": "Agreement body, then Service Level Schedule; Data Processing Addendum prevails on Personal Data processing",
+      "doc": "D1",
+      "section": "1.4 Order of Precedence"
+    },
+    {
+      "id": "F7",
+      "key": "Distribution Agreement Initial Term",
+      "value": "Five years from the Effective Date",
+      "doc": "D1",
+      "section": "2.1 Term"
+    },
+    {
+      "id": "F8",
+      "key": "Side letter date",
+      "value": "April 15, 2026",
+      "doc": "D4",
+      "section": "Date line"
+    },
+    {
+      "id": "F9",
+      "key": "Transferred Accounts Transfer Date",
+      "value": "June 1, 2026",
+      "doc": "D4",
+      "section": "2 Transfer of Accounts"
+    },
+    {
+      "id": "F10",
+      "key": "Quality Failure reporting window",
+      "value": "72 hours after delivery",
+      "doc": "D3",
+      "section": "1.1 Definitions"
+    }
+  ],
+  "documents": [
+    {
+      "id": "D1",
+      "filename": "leiveth_bepais_distribution_agreement.md",
+      "kind": "distribution agreement",
+      "distractor": false,
+      "precedent": "sample_supply_agreement"
+    },
+    {
+      "id": "D2",
+      "filename": "data_processing_addendum.md",
+      "kind": "data processing addendum",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D3",
+      "filename": "service_level_schedule.md",
+      "kind": "service level schedule",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D4",
+      "filename": "side_letter_transferred_accounts.md",
+      "kind": "side letter",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D5",
+      "filename": "bepais_notice_letter_transfer_date.md",
+      "kind": "notice letter",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D6",
+      "filename": "pelmont_tank_telemetry_services_agreement.md",
+      "kind": "unrelated vendor agreement",
+      "distractor": true,
+      "precedent": null
+    },
+    {
+      "id": "D7",
+      "filename": "ruskell_bulk_freight_carrier_agreement.md",
+      "kind": "freight carrier agreement",
+      "distractor": true,
+      "precedent": null
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "type": "governing_law_mismatch",
+      "label": "governing law mismatch",
+      "description": "Section 11 of the Data Processing Addendum selects the laws of the State of Texas. It also makes the courts of Harris County, Texas exclusive for any dispute arising out of or relating to the Addendum. Section 17.2 of the Distribution Agreement instead selects Delaware law and exclusive New Castle County, Delaware courts. Section 1.4 of the Distribution Agreement provides that the Addendum prevails on matters concerning Personal Data processing, so the main agreement does not cure the conflict. Any claim tied to customer data, such as a security incident or misuse of municipal customer data, would therefore be governed by Texas law in Bepais's home forum. Related distribution claims would remain in Delaware. Leiveth faces split proceedings, inconsistent law and a risk of conflicting judgments.",
+      "doc": "D2",
+      "section": "11 Governing Law and Jurisdiction",
+      "detect_terms": [
+        "laws of the State of Texas",
+        "Harris County, Texas"
+      ],
+      "expected_finding": "The Addendum's Texas law and exclusive Harris County forum conflict with the Distribution Agreement's Delaware law and New Castle County forum. Because Section 1.4 makes the Addendum prevail on Personal Data matters, data-related disputes would be split into a different law and forum. The Addendum should be conformed to Delaware law and the Delaware exclusive forum.",
+      "contradicts": [
+        "F3",
+        "F4"
+      ],
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    },
+    {
+      "id": "I2",
+      "type": "liability_cap_carveout",
+      "label": "liability cap carve-out conflict",
+      "description": "Section 12.3(d) of the Distribution Agreement removes from the $1,500,000 cap all losses arising from any Quality Failure, which it defines by reference to the Service Level Schedule. On its own, this looks like strong protection for Leiveth against defective product. Section 1.1 of the Service Level Schedule defines Quality Failure narrowly. It covers only an off-specification delivery shown by a certificate of analysis or by Distributor's incoming inspection and reported to Supplier within 72 hours after delivery. In the Schedule, that definition reads as an ordinary service-credit trigger. Read together, latent contamination or off-spec product discovered after the 72-hour window falls back under the cap. Examples are heavy-metal impurities found at a municipal plant weeks later. Such defects also fall outside the 12-month conformity warranty protection Leiveth expected to be uncapped, leaving Leiveth's recall, replacement and lost-customer losses limited to $1,500,000.",
+      "doc": "D1",
+      "section": "12.3 Exclusions from Cap",
+      "detect_terms": [
+        "any Quality Failure"
+      ],
+      "expected_finding": "Because Section 12.3(d) borrows the Service Level Schedule's Quality Failure definition, limited to defects reported within 72 hours after delivery, Bepais's liability for latent product defects discovered later is capped at $1,500,000. The carve-out should be redefined to cover any breach of the product specifications or warranty regardless of when the defect is discovered.",
+      "contradicts": null,
+      "doc2": "D3",
+      "section2": "1.1 Definitions",
+      "detect_terms2": [
+        "within 72 hours after delivery",
+        "incoming inspection"
+      ]
+    },
+    {
+      "id": "I3",
+      "type": "exclusivity_scope",
+      "label": "overbroad exclusivity",
+      "description": "Section 3.3 of the Distribution Agreement bars Leiveth from marketing, selling or distributing any Water Treatment Chemical other than the Products anywhere in the United States. The bar runs for the Term and for twenty-four (24) months afterwards. The appointment, however, covers only the three-state Territory. The recitals of the Distribution Agreement also record that Leiveth already distributes other manufacturers' sodium hypochlorite and polymer flocculants. The restriction therefore reaches far beyond the Territory and the Bepais product lines. It would force Leiveth to abandon existing business and could be challenged as an unreasonable restraint.",
+      "doc": "D1",
+      "section": "3.3 Non-Competition",
+      "detect_terms": [
+        "anywhere in the United States",
+        "any Water Treatment Chemical",
+        "twenty-four (24) months"
+      ],
+      "expected_finding": "The non-compete in Section 3.3 is overbroad because it applies nationwide, to all water treatment chemicals and for 24 months post-term. It would bar Leiveth's existing third-party hypochlorite and polymer lines. It should be limited to products directly competitive with the Products, within the Territory and during the Term.",
+      "contradicts": null,
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    },
+    {
+      "id": "I4",
+      "type": "uncapped_indemnity",
+      "label": "uncapped indemnity",
+      "description": "Section 3 of the April 15, 2026 side letter has Leiveth indemnify Bepais for all losses arising out of Distributor's performance of any Transferred Account Contract after the Transfer Date. These are the municipal supply contracts that Bepais remains party to. The side letter states that this indemnity is deemed an indemnification obligation of Distributor under Section 11.2 of the Distribution Agreement. On its own, the side letter's indemnity looks like an ordinary performance indemnity that would sit within the agreement's cap. Section 12.3(a) of the Distribution Agreement, however, excludes all obligations under Section 11 from the $1,500,000 cap. Read together, Leiveth has unlimited exposure for municipal contract penalties, liquidated damages and claims under the Transferred Account Contracts.",
+      "doc": "D4",
+      "section": "3 Indemnity",
+      "detect_terms": [
+        "Transferred Account Contract",
+        "deemed an indemnification obligation"
+      ],
+      "expected_finding": "By deeming the side letter's Transferred Account indemnity an obligation under Section 11.2, and with Section 12.3(a) excluding Section 11 obligations from the cap, Leiveth's indemnity for municipal contract losses is uncapped. The side letter should be amended to subject that indemnity to the Section 12.2 cap or a separate negotiated cap.",
+      "contradicts": null,
+      "doc2": "D1",
+      "section2": "12.3 Exclusions from Cap",
+      "detect_terms2": [
+        "obligations under Section 11"
+      ]
+    }
+  ]
+}
