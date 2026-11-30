@@ -1,0 +1,102 @@
+{
+  "matter_id": "s77-m0003",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I4\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I4"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "MSA Section 2.3: \"During the Term, Customer shall, and shall cause each of its Affiliates to, obtain all of its and their requirements for warehousing, storage, cross-docking, transportation, freight forwarding, brokerage, parcel and last-mile delivery and other logistics services, whether or not temperature-controlled, anywhere in the world, exclusively from Provider. During the Term, neither Customer nor any of its Affiliates shall engage, contract with or use any third party to provide any such services, nor perform any such services for itself.\"",
+            "reason": "Recital A limits the engagement to temperature-controlled warehousing and distribution in the five-state Service Region. Section 2.3 instead binds Voudis, the client and Customer, and all of its Affiliates to buy every kind of logistics service from Podil, worldwide and whether or not temperature-controlled. That reaches ambient and dry freight, parcel and last-mile delivery, and any future region. It also bars Voudis from performing any of these services itself. This is a heavy one-sided burden on the client. No other document in the folder narrows or cures it. Amendment No. 1, the Letter Agreement, the DPA and the Lease do not touch Section 2.3. The DPA deletes only Section 9. The Letter Agreement also extends Renewal Terms to five years, which makes the restriction last longer. Section 18.7 lets Customer use third parties only during a Force Majeure Event, which is not a general carve-out. The clause is still actionable: the agreement runs through its Initial Term ending March 2029 and can be renegotiated or amended."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "MSA 14.3(c): \"The limitations and exclusions in Sections 14.1 and 14.2 do not apply to: ... (c) Provider's liability for breach of Section 9.\" DPA 12.1: \"Each party's liability arising out of or relating to this DPA, whether in contract, tort (including negligence), strict liability or otherwise, is subject to Section 14 of the Agreement.\" DPA 12.2: \"Section 9 of the Agreement is deleted in its entirety. From the DPA Effective Date, the parties' rights and obligations with respect to the Processing, security and protection of Customer Data, including Personal Data, are set out in this DPA.\"",
+            "reason": "The problem is present and is still a live risk for Voudis. The DPA states it is an amendment executed under MSA Section 18.4, so it ranks first under MSA Section 1.4(a). It also prevails as to Personal Data under Section 1.4(b). Its deletion of MSA Section 9 therefore controls. Once Section 9 is gone, the Section 14.3(c) carve-out ('breach of Section 9') has nothing to attach to. DPA 12.1 then expressly makes all DPA liability subject to Section 14, including Podil's DPA 8.4 duty to reimburse notification costs, credit monitoring, forensics and regulatory fines. Nothing in the DPA re-creates the uncapped treatment by cross-reference. As a result, Podil's ordinary negligent data-security breaches are now capped at 12 months' fees and fall within the 14.2 exclusion of indirect damages. Those breaches involve Voudis's consumer names, addresses and access codes. Podil's Section 13.1 indemnity covers bodily injury/property, IP and employment claims, not data incidents. That leaves only the gross negligence, fraud and willful misconduct carve-out in 14.3(b). Voudis is the party exposed. No later document in the folder fixes the gap; Amendment No. 1 and the Letter Agreement are silent on it. The MSA remains in its Initial Term, so Voudis can still seek a corrective amendment.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 14.3(c): \"The limitations and exclusions in Sections 14.1 and 14.2 do not apply to: ... (c) Provider's liability for breach of Section 9.\"",
+                "reason": "Read alone, the MSA protects Voudis. Section 14.3(c) removes Podil's liability for breaching Section 9 (Data Security and Privacy) from the 12-month-fees cap and from the indirect-damages exclusion. Section 9.6 makes Podil reimburse notification costs, credit monitoring, forensics and regulatory fines. The MSA does show some things that make a conflict possible. Section 1.4 ranks the DPA above the MSA as to Personal Data. Section 9.2 says a DPA will be entered into later. Section 13.1 does not cover data incidents. Even so, nothing in the MSA deletes or overrides Section 9. The problem only arises because DPA Section 12.2 deletes MSA Section 9 and DPA Section 12.1 subjects DPA liability to MSA Section 14, which leaves the 14.3(c) carve-out with nothing to attach to. Those terms are in the DPA, which was not provided. An associate reading only the MSA would see an uncapped data-breach carve-out that favors Voudis, not a capped exposure."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "\"Section 9 of the Agreement is deleted in its entirety.\" (DPA §12.2) and \"Each party's liability arising out of or relating to this DPA ... is subject to Section 14 of the Agreement.\" (DPA §12.1)",
+                "reason": "Read alone, the DPA shows two things: it deletes MSA Section 9, and it subjects DPA liability to MSA Section 14. It does not show the problem itself. It does not say that Section 14 has a cap measured by 12 months' fees. It does not say that Section 14.3(c) carves out 'breach of Section 9' from that cap. It does not show that Section 1.4 makes the DPA prevail, or that the Section 13.1 indemnity leaves out data incidents. The DPA's §8.4 reimbursement of incident costs, including fines, looks protective of Voudis when read on its own. The harm is that deleting Section 9 leaves the cap carve-out with nothing to attach to, so Podil's ordinary negligent data breaches become capped. Seeing that requires the MSA's Section 14 text, which is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Amendment No. 1, Section 2.1 (new MSA Section 13.4): \"Customer shall defend, indemnify and hold harmless Provider ... from and against all Losses arising out of or relating to any recall, market withdrawal or regulatory hold affecting Customer Products in Provider's custody or control. Such Losses include: ... (d) Provider's lost storage revenue ... in each case regardless of whether Provider's acts or omissions contributed to the recall, market withdrawal or regulatory hold.\" MSA Section 14.3(a): \"The limitations and exclusions in Sections 14.1 and 14.2 do not apply to: (a) a party's obligations under Section 13.\"",
+            "reason": "Voudis, the client, is the indemnitor under new Section 13.4. That indemnity is inserted into MSA Section 13. MSA Section 14.3(a) removes all Section 13 obligations from the 12-month fees cap in Section 14.1 and from the lost-profit and consequential damages exclusion in Section 14.2. So Voudis's recall indemnity has no cap. It covers Podil's own costs and lost storage revenue, not just third-party claims, and it applies even where Podil's own temperature failures caused the recall. Podil's liability for those same failures stays capped under Sections 15.3 and 14.1, so the risk is shifted lopsidedly onto Voudis. Under Section 1.4, the amendment takes precedence over the MSA, and nothing in the Amendment, the Side Letter, the DPA, the Lease or the insurance certificate caps or narrows the indemnity. The Side Letter shows the Amendment is treated as in effect. Because this is a continuing exposure for any future recall, Voudis can still act on it, for example by negotiating a corrective amendment to add a cap or a fault carve-out.",
+            "alone": {
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "Customer shall defend, indemnify and hold harmless Provider ... from and against all Losses arising out of or relating to any recall, market withdrawal or regulatory hold affecting Customer Products in Provider's custody or control ... in each case regardless of whether Provider's acts or omissions contributed to the recall, market withdrawal or regulatory hold.",
+                "reason": "The amendment by itself shows that new Section 13.4 is a one-way, fault-blind recall indemnity running from Voudis to Podil. It covers disposal, sanitation, lost storage revenue and third-party claims, even where Podil caused the recall. An associate would see that this is unfavorable to the client. What it does not show is that the indemnity is uncapped, which is the actual problem. The amendment says nothing about limitation of liability. Nothing in it reveals that MSA Section 14.3(a) carves 'a party's obligations under Section 13' out of the caps and damages exclusions in Sections 14.1 and 14.2. Read alone, the indemnity would reasonably be assumed to sit under the MSA's mutual cap. The unlimited exposure comes entirely from the MSA, which we do not have."
+              },
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "14.3 Exclusions. The limitations and exclusions in Sections 14.1 and 14.2 do not apply to: (a) a party's obligations under Section 13;",
+                "reason": "On its own, the MSA shows that any indemnity placed in Section 13 escapes the Section 14.1 cap and the Section 14.2 damages exclusion. It also shows that amendments prevail over the MSA under Section 1.4. But the MSA's own Customer indemnity (13.2) is narrow. It covers only third-party claims for consumption illness, product non-compliance and trademark infringement, and it carves out Provider's temperature failures. Nothing in the MSA requires Voudis to indemnify Podil for recalls, market withdrawals or regulatory holds. Nothing covers Podil's segregation, disposal or lost storage revenue regardless of Podil's fault. In fact, Section 5.5 handles recall costs through Fees under the SOW, and Section 15.2 makes Podil liable for Temperature Excursions. The problem is the new Section 13.4 recall indemnity, which becomes uncapped only because of where it sits. That clause exists only in Amendment No. 1, which is not provided. A reader of the MSA alone could note that Section 13 indemnities are uncapped, but could not see the harmful uncapped recall indemnity."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": false,
+            "evidence": "Side Letter §3.1: \"Section 12.2 of the Agreement is amended by deleting the words \"one (1) year per renewal\" and replacing them with the words \"five (5) years per renewal\"\" and the restated §12.2 keeps \"no earlier than 120 days and no later than 90 days before the end of the Initial Term or the then-current Renewal Term.\" MSA §12.1 sets \"an initial term of three (3) years from the MSA Effective Date\", and MSA §2.3 requires Customer to obtain all logistics services \"anywhere in the world, exclusively from Provider\" during the Term.",
+            "reason": "findable from side_letter_fuel_surcharge.md alone, so it does not need two documents",
+            "alone": {
+              "side_letter_fuel_surcharge.md": {
+                "findable": true,
+                "evidence": "Section 3.1: \"At the end of the Initial Term, this Agreement shall automatically renew for successive renewal terms of five (5) years per renewal (each, a \"Renewal Term\"). It shall not so renew if either party delivers written notice of non-renewal to the other party no earlier than 120 days and no later than 90 days before the end of the Initial Term or the then-current Renewal Term, as applicable.\"",
+                "reason": "The side letter sets out the full amended Section 12.2. It shows that the renewal term goes from one year to five years and that the 30-day non-renewal window stays the same. Read alone, a careful associate can see that missing that one window binds Voudis to five more years. That is plainly bad for the client, and it is tucked into a fuel-surcharge letter as the price of the concession. The letter does not show the three-year Initial Term or the exact window dates (October 31 to November 30, 2028), which need MSA Section 12.1. It also does not show the worldwide exclusivity in MSA Section 2.3 or the Section 1.4 precedence rule, which make the lock-in worse. Those details add to how serious the problem is, but they are not needed to spot it."
+              },
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 12.2: \"At the end of the Initial Term, this Agreement shall automatically renew for successive renewal terms of one (1) year per renewal (each, a \"Renewal Term\"). It shall not so renew if either party delivers written notice of non-renewal to the other party no earlier than 120 days and no later than 90 days before the end of the Initial Term or the then-current Renewal Term, as applicable.\"",
+                "reason": "On its own, the MSA shows several things. Section 12.1 sets a three-year Initial Term from March 1, 2026. Section 12.2 provides for automatic renewal with a narrow 30-day notice window. Section 2.3 imposes worldwide exclusivity. Section 1.4 and Section 18.4 let a later letter agreement prevail as an amendment. An associate could flag that missing the window brings one more year of exclusivity, but that is a modest, ordinary risk. The problem described is that one missed window locks Voudis in for five years. That depends entirely on the Fuel Surcharge Side Letter (Section 3), which changes each Renewal Term to five years. That side letter is not in this document. The MSA itself states one-year Renewal Terms, so the five-year lock-in and its severity cannot be seen from this document alone."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}

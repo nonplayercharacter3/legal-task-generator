@@ -1,0 +1,146 @@
+{
+  "matter_id": "s77-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Supply Agreement §15.2: \"A Change of Control of either party shall be deemed an assignment of this Agreement by that party and shall require the prior written consent of the other party.\" §1.3(a) covers acquisition of \"more than fifty percent (50%) of the outstanding voting securities of such party or of any entity that Controls such party\". §15.3: \"If Supplier terminates this Agreement under this Section 15.3 following a Change of Control of Customer, Customer shall pay the Early Termination Fee in accordance with Section 4.6.\" Parent Guaranty Recital D: \"On September 21, 2026, the Guarantor entered into an Agreement and Plan of Merger with Calvetta Live Group, Inc. ... and a wholly owned subsidiary of Calvetta Live Group. The closing ... is expected to occur in the first quarter of 2027.\"",
+            "reason": "The problem is present and still actionable for Predond. Recital B of the guaranty says Predond is wholly owned by Predond Entertainment Holdings, so Holdings Controls it. The merger with Calvetta and its merger subsidiary will put Holdings under Calvetta's ownership, or Holdings will merge into another entity. Either way it is a Change of Control of Predond through its parent under §1.3(a) or (b). §15.2 then treats it as a deemed assignment that needs Fesour's prior written consent. Predond must also give at least 30 days' advance notice before closing. Nothing in the folder records Fesour's consent or a waiver. Fesour's acceptance of a guaranty that recites the merger is not consent under the Supply Agreement: §18.6 requires a written waiver for the specific instance. Guaranty §§3.2(d) and 7.4 only keep the guaranty in force after a merger; they do not affect Fesour's rights under the Supply Agreement. If closing happens without consent, Fesour can terminate on 30 days' notice under §15.3 and collect the Early Termination Fee, which is the unpaid balance of the Annual Minimum Commitment. Holdings has guaranteed that fee. Closing is expected in Q1 2027, after the latest date in the folder (November–December 2026). Predond can therefore still request consent or negotiate a waiver before closing.",
+            "alone": {
+              "supply_agreement.md": {
+                "findable": false,
+                "evidence": "Section 15.2: \"A Change of Control of either party shall be deemed an assignment of this Agreement by that party and shall require the prior written consent of the other party.\" Section 15.3: \"If Supplier terminates this Agreement under this Section 15.3 following a Change of Control of Customer, Customer shall pay the Early Termination Fee in accordance with Section 4.6.\"",
+                "reason": "On its own, the Supply Agreement sets out a mutual change-of-control consent requirement. Under Section 1.3, that requirement reaches acquisitions of an entity that Controls the party. If a change of control happens without consent, Section 15.3 gives a termination right, and the Customer pays the Section 4.6 Early Termination Fee. Section 16.1 names the Parent, Predond Entertainment Holdings, Inc. These are ordinary reciprocal terms, and nothing here mentions any pending or planned merger, acquisition, or transaction involving the Parent or the client. The facts that turn the clause into a live problem for the client come only from the parent guaranty, which the agreement does not include: the September 21, 2026 merger agreement with Calvetta Live Group and the expected Q1 2027 closing. Without them, an associate would see a standard clause, not an exposure."
+              },
+              "parent_guaranty.md": {
+                "findable": false,
+                "evidence": "On September 21, 2026, the Guarantor entered into an Agreement and Plan of Merger with Calvetta Live Group, Inc., a Delaware corporation (\"Calvetta Live Group\"), and a wholly owned subsidiary of Calvetta Live Group. The closing of the transactions contemplated by that agreement is expected to occur in the first quarter of 2027, subject to the satisfaction or waiver of the conditions set out in it.",
+                "reason": "On its own, the guaranty shows three things. Recital D says the client's parent has signed a merger agreement with Calvetta Live Group, with closing expected in Q1 2027. The guaranty also mentions an 'Early Termination Fee, where payable under the Supply Agreement' (Sections 2.1(c) and 10.2(c)). And it treats a merger or change of ownership as something the guaranty survives and permits: Section 3.2(d) says the guaranty is unaffected by any merger, and Section 7.4 expressly allows the Guarantor to merge if the surviving entity assumes the guaranty. None of that tells the reader there is a problem. The guaranty does not show that the Supply Agreement treats a change of control of a party's parent as a deemed assignment requiring Fesour's prior written consent (Sections 1.3 and 15.2). It does not show that Fesour can terminate if it does not consent (Section 15.3). It does not show that the client would then owe the Section 4.6 Early Termination Fee. Read alone, the document suggests the merger is contemplated and allowed. The consent requirement, the termination right and the fee consequence all come from the Supply Agreement, which is not in front of us. An associate reading only the guaranty could not see that the merger exposes the client."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Supply Agreement 1.9: \"'Safety Indemnity Obligations' has the meaning given in the Quality Agreement.\" Supply Agreement 12.3: \"The limitations in Sections 12.1 and 12.2 shall not apply to Safety Indemnity Obligations...\" Quality Agreement 1.4: \"'Safety Indemnity Obligations' means each party's obligations under Section 7 of this Quality Agreement.\" Quality Agreement 7.2: \"Customer shall defend, indemnify and hold harmless Supplier... from and against all Losses arising out of or relating to crowd loading, audience conduct or venue operations at any Show, howsoever caused.\"",
+            "reason": "The problem is present and still actionable for Predond. Supply Agreement 1.9 expressly adopts the Quality Agreement definition, so this is not a case of a definition scoped to one document being read into another. Under that definition, the Section 12.3 carve-out covers both parties' Quality Agreement Section 7 obligations. That includes Predond's Section 7.2 indemnity for crowd loading, audience conduct and venue operations, which applies 'howsoever caused', even where Fesour is at fault. That indemnity therefore escapes both the 12-month-payments cap in 12.1 and the consequential damages exclusion in 12.2. Fesour's matching Quality Agreement 7.1 indemnity is narrow, limited to its own inspection, certification and change-control failures, so the uncapped exposure falls mostly on Predond. The order-of-precedence clause in 2.3 does not cure this: the two documents do not conflict, because the Supply Agreement itself imports the definition. Nothing in the folder limits or waives the point. The agreement runs through February 2029, and Predond runs high-capacity shows with front-of-stage barricades, so its crowd-crush and barricade exposure is unlimited and remains open to raise and renegotiate.",
+            "alone": {
+              "supply_agreement.md": {
+                "findable": false,
+                "evidence": "1.9 \"Safety Indemnity Obligations\" has the meaning given in the Quality Agreement. ... 12.3 Exceptions. The limitations in Sections 12.1 and 12.2 shall not apply to Safety Indemnity Obligations, to a party's indemnification obligations under Section 11.1 or Section 11.2...",
+                "reason": "From the Supply Agreement alone, an associate can see three things: Section 12.1 caps each party's liability at 12 months' payments, Section 12.3 takes 'Safety Indemnity Obligations' out of that cap, and the term is defined only by reference to the Quality Agreement. Read in context, the carve-out looks aimed at Supplier's safety indemnity, and the only Customer indemnity in this document (Section 11.3) is narrow, limited to material breach of 8.5 or gross negligence. Nothing here shows that the term covers Customer obligations, or that the Customer has agreed to a broad indemnity for crowd loading, audience conduct or venue operations. Both of those facts come from Quality Agreement Sections 1.4 and 7.2. An associate could note that importing an undefined term into a cap carve-out is a drafting risk worth checking. But the actual harm to Predond, an uncapped liability for crowd-crush and barricade claims, cannot be seen without the Quality Agreement."
+              },
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "1.4 \"Safety Indemnity Obligations\" means each party's obligations under Section 7 of this Quality Agreement. / 7.2 Customer shall defend, indemnify and hold harmless Supplier ... from and against all Losses arising out of or relating to crowd loading, audience conduct or venue operations at any Show, howsoever caused.",
+                "reason": "This document shows that Predond gives a broad, fault-blind crowd and venue indemnity in Section 7.2. It also shows that 'Safety Indemnity Obligations' is defined to cover all of Section 7. That term is never used anywhere else in the Quality Agreement. An associate reading it alone could see the indemnity is one-sided and broad. They could not see that it is uncapped. Nothing here mentions a liability cap or excludes Section 7 from one. Section 7.4 says only that these indemnities are 'in addition to' the Supply Agreement indemnities. The harm in this issue is unlimited exposure. That depends on Supply Agreement Section 12.1 (the cap), Section 12.3 (the carve-out for 'Safety Indemnity Obligations') and Section 1.9 (which imports this definition). None of those provisions appear in this document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Parent Guaranty Section 9.1: \"This Guaranty, and all claims and disputes arising out of or relating to this Guaranty ... shall be governed by and construed in accordance with the laws of the State of Delaware.\" Section 9.2: the parties \"each irrevocably submits to the exclusive jurisdiction of the courts of the State of Delaware and the United States District Court for the District of Delaware.\" By contrast, Supply Agreement Section 17.1 applies New York law to \"all claims and disputes arising out of or relating to this Agreement or any other Transaction Document.\" Section 17.2 gives exclusive jurisdiction to courts in New York County, and Section 1.12 defines \"Transaction Documents\" to include \"the Parent Guaranty.\"",
+            "reason": "The problem is present and still actionable. The two documents set conflicting exclusive governing-law and forum clauses for disputes about the Parent Guaranty: Delaware in the guaranty, New York in the Supply Agreement. Nothing in the folder reconciles them. Section 2.3 of the Supply Agreement sets an order of precedence only among the Supply Agreement, Order Forms and Quality Agreement. The guaranty contains no clause deferring to the Supply Agreement's dispute terms. The guaranty is signed only by the parent and Fesour, with Predond Live merely acknowledging receipt. Under Section 2.5, the guarantor's defenses are the Customer's defenses and set-offs under the Supply Documents. As a result, Fesour could enforce the guaranty in Delaware while Predond Live's own payment disputes and set-offs are decided in New York. That creates a real risk of split proceedings, inconsistent results and a costly forum fight for the client and its parent. The guaranty is dated October 5, 2026 and is ongoing, so the client can still seek an amendment to align the two clauses."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Order Form §6.2: \"Customer delivered to Supplier a Volume Reduction Notice dated November 14, 2025. That notice identified Contract Year 3 as the affected Contract Year and stated a reduced Annual Minimum Commitment for Contract Year 3 of $1,600,000.\" §6.3: \"Supplier has notified Customer in writing that it treats the Volume Reduction Notice as untimely under Section 4.4 of the Supply Agreement... The amount in Section 6.1 reflects that position.\" Supply Agreement §4.4: \"...delivering written notice to Supplier (a \"Volume Reduction Notice\") no later than 120 days before the first day of the affected Contract Year.\"",
+            "reason": "The problem is present and still actionable. Contract Year 3 began March 1, 2026 (SA §1.4; OF §2.1), so the §4.4 deadline was November 1, 2025. Customer's notice of November 14, 2025 was 13 days late. Order Form No. 5 fixes the Annual Minimum Commitment at $2,400,000, which is Supplier's position. Customer only signed 'under reservation of all rights' (§6.4). Nothing in the folder shows Customer has since accepted the result, for example by paying a shortfall. Contract Year 3 runs to February 28, 2027, and the Annual Statement and any Shortfall Amount under SA §4.5 are still in the future. Customer therefore remains exposed to a shortfall measured against $2.4M rather than $1.6M. Its position that the late notice is effective is weak, and the shortfall is guaranteed by the Parent Guaranty §2.1(b). The dispute is live and matters to Customer's planning and to any challenge it brings."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 8,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F2, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.062,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
