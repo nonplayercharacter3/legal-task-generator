@@ -1,7 +1,7 @@
 """Draw the LAB sample and ours, run them through lab_run.py (4 at a time), and write summary.json.
 
     runs/lab_venv/bin/python scripts/lab_sample.py draw   # prints the draw and the judge-call projection, writes sample.json
-    runs/lab_venv/bin/python scripts/lab_sample.py draw-v2  # appends 20 v2 tasks (set ours_v2) to sample.json
+    runs/lab_venv/bin/python scripts/lab_sample.py draw-v2  # appends 20 v2 tasks (set ours_v2) to sample.json; draw-v3 likewise
     runs/lab_venv/bin/python scripts/lab_sample.py run [SET]  # runs every task (of SET) in sample.json without a scores.json yet
 
 LAB root is runs/lab_root of the main checkout (see lab_run.py); the sample, logs and summary.json go to
@@ -66,9 +66,10 @@ def draw() -> dict:
             "judge_calls_projected": sum(r["criteria"] for r in rows)}
 
 
-def draw_v2(n: int = 20) -> list[dict]:
-    """v2 tasks (runs/*_v2): every dev and test task first, then train tasks drawn by SEED to fill n."""
-    tasks = [t.parent for t in sorted(MAIN.glob("runs/*_v2/accepted/*/task.json")) if not json.loads(t.read_text()).get("hold")]
+def draw_version(v: str, n: int = 20) -> list[dict]:
+    """Tasks of one generator version (runs/*_<v>, set ours_<v>): every dev and test task first, then train tasks
+    drawn by SEED to fill n."""
+    tasks = [t.parent for t in sorted(MAIN.glob(f"runs/*_{v}/accepted/*/task.json")) if not json.loads(t.read_text()).get("hold")]
     held = [m for m in tasks if json.loads((m / "task.json").read_text()).get("split") in ("dev", "test")]
     rest = [m for m in tasks if m not in held]
     rows = []
@@ -76,7 +77,7 @@ def draw_v2(n: int = 20) -> list[dict]:
         mine = [d for d in difficulty(json.loads((m / "task.json").read_text()), {}) if d["model"] == "qwen3-small"]
         name = to_lab_format.convert(m, ROOT / "tasks")
         c = len(json.loads((ROOT / "tasks" / name / "task.json").read_text())["criteria"])
-        rows.append({"task": name, "set": "ours_v2", "label": mine[0]["pass_rate"] if mine else None, "matter": str(m), "criteria": c})
+        rows.append({"task": name, "set": f"ours_{v}", "label": mine[0]["pass_rate"] if mine else None, "matter": str(m), "criteria": c})
     return rows
 
 
@@ -103,7 +104,7 @@ def summarise(rows: list[dict]) -> dict:
                     "output_tokens": m["output_tokens"], "seconds": m["wall_clock_seconds"], "finish": m["finish_reason"],
                     "judge_calls": j["calls"], "wrote_output": any((d / "output").iterdir())})
     sets = {}
-    for name in ("lab_slice", "lab_other", "ours", "ours_v2"):
+    for name in dict.fromkeys(r["set"] for r in rows):
         g = [o for o in out if o["set"] == name and "n_criteria" in o]
         if g:
             sets[name] = {"tasks": len(g), "all_pass": sum(o["all_pass"] for o in g) / len(g),
@@ -123,12 +124,13 @@ if __name__ == "__main__":
         print(json.dumps({k: v for k, v in s.items() if k != "rows"}))
         for r in s["rows"]:
             print(f"{r['set']:9} {r['task']} {r.get('label', '')} {r['criteria']}")
-    elif sys.argv[1] == "draw-v2":
+    elif sys.argv[1].startswith("draw-v"):
+        v = sys.argv[1].removeprefix("draw-")
         s = json.loads((OUT / "sample.json").read_text())
-        s["rows"] = [r for r in s["rows"] if r["set"] != "ours_v2"] + draw_v2()
+        s["rows"] = [r for r in s["rows"] if r["set"] != f"ours_{v}"] + draw_version(v)
         (OUT / "sample.json").write_text(json.dumps(s, indent=1))
         for r in s["rows"]:
-            if r["set"] == "ours_v2":
+            if r["set"] == f"ours_{v}":
                 print(r["task"], r["label"], r["criteria"])
     else:
         rows = json.loads((OUT / "sample.json").read_text())["rows"]
