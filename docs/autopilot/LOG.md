@@ -325,3 +325,14 @@ Dated, append-only. One entry per iteration.
 - Chained batch v3 seeds 79-86 to start when the strong check ends (PID 47365, log `runs/batch_v3_s79-86.log`).
   Laptop on AC power.
 - Lab mate: #36 open, assigned, no activity since 2026-11-23; order unchanged.
+
+## 2026-11-30 18:10, iteration 46
+- Strong-model check on v3 s71-78 ended 17:43 (Opus, one attempt each): s73-m0002 passed; s76-m0001 and s78-m0003
+  failed only C6, a background fact item no issue uses (s76: product list, every Qwen attempt also failed it; s78:
+  Initial Term "36 months, ending January 31, 2028", Opus stated the end date only). Dropped both with
+  `scripts/drop_criteria.py` (9469b22): s76-m0001 0/3 -> 1/3, s78-m0003 0/3 (C3 still failed by Qwen 3 of 3, Opus
+  passed it).
+- Fact items over 36 labelled v3 tasks: Qwen fails 24 of 150 attempt-grades (16%); always failed: s69-m0003 C7,
+  s76-m0001 C6. No prompt fix yet.
+- PR #59 merged (66a62ca): `scripts/lab_sample.py draw-v3` for level 3 on v3.
+- Batch v3 seeds 79-86 started 17:43 after the strong check (PID 47365). Laptop on AC power.

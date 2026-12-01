@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-11-30 17:40, autopilot iteration 45.
+Last updated: 2026-11-30 18:10, autopilot iteration 46.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -41,13 +41,16 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- Strong-model check, rerun 17:35 after a Claude session limit stopped it at 15:23 (all 3 pending, nothing scored):
-  Opus solves s73-m0002, s76-m0001, s78-m0003 once each (copies in `runs/strong_v3_s71-78`, temp config
-  `runs/strong_v3_s71-78/opus_solver.toml`), PID 47015, log `runs/strong_v3_s71-78.log`, expected end about 19:00.
-- Batch v3 seeds 79-86 (first with PR #58), chained: PID 47365 waits for 47015, then runs `ltg batch --config
+- Batch v3 seeds 79-86 (first with PR #58), PID 47365, started 17:43, `ltg batch --config
   configs/pilot_generate_v3.toml --seeds 79-86 --out-pattern "runs/pilot{seed}_v3" --label-config
   configs/pilot_nrp_solver.toml`, log `runs/batch_v3_s79-86.log`, expected end about 2026-12-01 14:00.
-- Batch s71-78 ended 14:59 (exit 0, all seeds committed, last 8399b2d).
+
+## Strong-model check, v3 s71-78 (done 2026-11-30 17:43, 9469b22)
+- Opus solved each Qwen-unsolved task once: s73-m0002 passed; s76-m0001 and s78-m0003 failed only C6, a background
+  fact (product list; Initial Term length plus end date in one item). Both dropped: s76-m0001 Qwen 0/3 -> 1/3,
+  s78-m0003 stays 0/3 (C3, Opus passed it: a genuine miss). So 3 of 3 "unsolved" are passable by a strong model.
+- Fact criteria in v3 fail 16% of Qwen attempts; always-failed fact items: s69-m0003 C7 (not checked) and s76 C6.
+  Too small a class for a prompt fix now; watch it in the 79-86 audit.
 
 ## Level 1 referee audit, v3 seeds 71-78 (4 tasks, first after PR #55, 2026-11-30)
 - 4 of 4 clean (s71-m0003, and one each from seeds 75, 77, 78); always-failed criteria: 3 genuine misses, 0 too
@@ -111,15 +114,15 @@ agent. Full definition of done: PROMPT.md.
   s70-m0002 now 1/3 with I1 ungraded. No new prompt fix: the classes are what PR #55 targets; measure it first.
 
 ## Next
-1. When the strong check ends: read it. Opus failing the same item as Qwen -> send to the referee /
-   `scripts/drop_criteria.py`. Then decide M4 cycle 1: audit after PR #55 is 4 of 4 clean, level 2 passes except the
-   soft checklist size; level 3 for v3 still to run.
-2. Batch 79-86 runs after it (chained). Close #56 once it runs through a night. Read its rejections; count
-   findable-alone (PR #58's target; 5 of 24 in 71-78).
-3. Level 3 through LAB's harness for v3 (set `ours_v3`) in the day, not during a batch.
+1. When batch 79-86 ends: read its rejections, count findable-alone (PR #58's target; 5 of 24 in 71-78). Close #56
+   once it ran through the night. Level 1 audit of 4 tasks from it (post-#55 sample to 8; target 90% clean).
+2. Level 3 for v3 through LAB's harness, in the day, not during a batch: `runs/lab_venv/bin/python
+   scripts/lab_sample.py draw-v3` (PR #59: 11 dev/test v3 tasks first, then train to 20), then `... run ours_v3`,
+   then the regrade pass as in `runs/lab_sample/chain_v2.sh`. Compare with LAB's 30 (same tag s1).
+3. Then decide M4 cycle 1 (v3): level 1 audit post-#55, level 2 (passes but soft checklist size), level 3.
+   Qwen solved-once rate on v3 so far: about 8 of 36 (22%, needs 10%).
 4. Lab mate labels his seeds 500-507 (issue #36, no reply since the reopen on 2026-11-23); do not label them here.
-   When he finishes, post his next order in the same iteration: v3 seeds 508-515 (the s71-78 audit was clean).
-   Test-run first.
+   When he finishes, post his next order in the same iteration: v3 seeds 508-515. Test-run first.
 
 ## Needs Sirui
 - #56 (2026-11-29): laptop asleep with lid closed on battery; batch s71-78 stalled. Plug in and open the lid.
