@@ -49,9 +49,9 @@
     },
     "solver_check": {
       "evaluated": 2,
-      "passed": 0,
+      "passed": 2,
       "failed": 0,
-      "skipped": 2
+      "skipped": 0
     }
   },
   "rubric_repairs": {
@@ -59,9 +59,17 @@
     "cleared": 0,
     "bundled_after": 0
   },
-  "unsolved": 0,
-  "label_pending": 2,
-  "difficulty": {},
+  "unsolved": 1,
+  "label_pending": 0,
+  "difficulty": {
+    "qwen3-small": {
+      "tasks": 2,
+      "pass_rates": {
+        "0.00": 1,
+        "0.33": 1
+      }
+    }
+  },
   "matters": [
     {
       "matter_id": "s80-m0001",
@@ -69,10 +77,17 @@
       "failed_gate": null,
       "reason": null,
       "split": "train",
-      "solver_pass_rate": null,
+      "solver_pass_rate": 0.333,
       "unsolved": false,
-      "difficulty": [],
-      "label_pending": true
+      "difficulty": [
+        {
+          "model": "qwen3-small",
+          "attempts": 3,
+          "passes": 1,
+          "pass_rate": 0.333
+        }
+      ],
+      "label_pending": false
     },
     {
       "matter_id": "s80-m0002",
@@ -91,10 +106,17 @@
       "failed_gate": null,
       "reason": null,
       "split": "train",
-      "solver_pass_rate": null,
-      "unsolved": false,
-      "difficulty": [],
-      "label_pending": true
+      "solver_pass_rate": 0.0,
+      "unsolved": true,
+      "difficulty": [
+        {
+          "model": "qwen3-small",
+          "attempts": 3,
+          "passes": 0,
+          "pass_rate": 0.0
+        }
+      ],
+      "label_pending": false
     }
   ],
   "model_calls": {
@@ -147,15 +169,21 @@
       "errors": 0
     },
     "judge": {
-      "calls": 6,
-      "input_tokens": 47512,
-      "output_tokens": 4547,
+      "calls": 14,
+      "input_tokens": 136130,
+      "output_tokens": 13427,
       "errors": 0
     },
     "ledger_writer": {
       "calls": 1,
       "input_tokens": 5311,
       "output_tokens": 17185,
+      "errors": 0
+    },
+    "solver": {
+      "calls": 274,
+      "input_tokens": 6400663,
+      "output_tokens": 242807,
       "errors": 0
     }
   },

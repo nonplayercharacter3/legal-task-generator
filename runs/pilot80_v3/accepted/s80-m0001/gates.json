@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "train",
-  "solver_pass_rate": null,
+  "solver_pass_rate": 0.333,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 1,
+      "pass_rate": 0.333
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -156,8 +170,64 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 0.333,
+        "unsolved": false,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 1,
+            "pass_rate": 0.333
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 30,
+              "files_opened": [
+                "mutual_nda.md",
+                "nouraith_certificate_of_insurance.md",
+                "parts_supply_agreement.md",
+                "rebate_side_letter.md",
+                "supply_term_sheet.md",
+                "tamour_letter_to_nouraith_2026-09-29.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C6"
+              ],
+              "steps": 30,
+              "files_opened": [
+                "mutual_nda.md",
+                "nouraith_certificate_of_insurance.md",
+                "parts_supply_agreement.md",
+                "rebate_side_letter.md",
+                "supply_term_sheet.md",
+                "tamour_letter_to_nouraith_2026-09-29.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C6"
+              ],
+              "steps": 30,
+              "files_opened": [
+                "mutual_nda.md",
+                "nouraith_certificate_of_insurance.md",
+                "parts_supply_agreement.md",
+                "rebate_side_letter.md",
+                "supply_term_sheet.md",
+                "tamour_letter_to_nouraith_2026-09-29.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
