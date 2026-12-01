@@ -80,14 +80,6 @@ agent. Full definition of done: PROMPT.md.
 - Always-failed criteria in the 4 tasks: 4 genuine misses, 1 too strict, 1 broken: unsolved tasks are mostly hard.
 - One prompt fix per class: PR #55, merged (e61e442), live from seed 71.
 
-## v3 level 2 stats, seeds 62-69 (19 tasks, `scripts/dataset_stats.py`, 2026-11-28)
-- Folder words median 34,535 (min 26,507; pass, needs 20,000). Documents median 8, instruction median 71 words,
-  naming every file 0%, criteria median 11 (soft miss, needs 20). 98 issues, 10 issue types.
-- Labels (16 tasks, 48 attempts): all-pass 8.3%, criteria 81.4% (LAB 10% and 86.1%: within 15 and 5 points).
-  Unsolved 14 of 19: the level 1 referee audit must say whether they are hard or too strict.
-  Issue criteria pass 69.8%, fact 85.3%, negative 92.7%.
-- Referee audit script: PR #54, merged (`scripts/referee_audit.py`, one Opus call per task).
-
 ## M3 result (LAB harness, same model and judge, tag s1, 0 grading errors)
 - LAB 30: all-pass 3 (10%), criteria 1,660 of 1,927 (86.1%), median 60.5 criteria, 1,747 judge calls (last pass).
 - Ours v2 20: all-pass 3 (15%), criteria 167 of 202 (82.7%), median 10 criteria, 202 judge calls.
