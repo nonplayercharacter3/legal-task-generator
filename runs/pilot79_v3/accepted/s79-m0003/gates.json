@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "train",
-  "solver_pass_rate": null,
+  "solver_pass_rate": 0.333,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 1,
+      "pass_rate": 0.333
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -162,8 +176,79 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 0.333,
+        "unsolved": false,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 1,
+            "pass_rate": 0.333
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C3",
+                "C8",
+                "C10"
+              ],
+              "steps": 46,
+              "files_opened": [
+                "amendment_no_1.md",
+                "certificate_of_insurance.md",
+                "data_processing_addendum.md",
+                "parent_guaranty.md",
+                "press_release.md",
+                "price_objection_letter.md",
+                "sow_grain_free_kibble.md",
+                "supply_agreement.md",
+                "term_sheet.md"
+              ]
+            },
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 45,
+              "files_opened": [
+                "amendment_no_1.md",
+                "certificate_of_insurance.md",
+                "data_processing_addendum.md",
+                "parent_guaranty.md",
+                "press_release.md",
+                "price_objection_letter.md",
+                "sow_grain_free_kibble.md",
+                "supply_agreement.md",
+                "term_sheet.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C3",
+                "C4",
+                "C6",
+                "C8",
+                "C10"
+              ],
+              "steps": 46,
+              "files_opened": [
+                "amendment_no_1.md",
+                "certificate_of_insurance.md",
+                "data_processing_addendum.md",
+                "parent_guaranty.md",
+                "press_release.md",
+                "price_objection_letter.md",
+                "sow_grain_free_kibble.md",
+                "supply_agreement.md",
+                "term_sheet.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
