@@ -1,0 +1,180 @@
+{
+  "matter_id": "s79-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 10.2: \"Provider may assign this Agreement or any of its rights or obligations under this Agreement, and may delegate or subcontract the performance of any Service, in whole or in part, to any Person without the consent of Recipient. Recipient may not assign this Agreement or any of its rights or obligations under this Agreement without the prior written consent of Provider.\"",
+            "reason": "The problem is present and hurts the client. Provider (Seller) may assign the TSA, or delegate or subcontract any Service, to any Person without the Company's consent. The Company, which Soulir now wholly owns, needs Provider's consent to assign. The Services cover sensitive assets: LumaView customer monitoring data, interconnection files, SREC registry account administration and the Data Migration (Schedule A, Parts A-1 to A-3 and A-8). Nothing in the TSA limits who the assignee or delegate can be. Nothing says Provider stays liable after an outright assignment. Nothing requires notice to the Company. The SPA does not cure this. Section 11.4 applies only to assignment of the SPA itself, and Section 11.6 says the TSA governs performance of the Transition Services. The SPA non-compete (6.7) and confidentiality covenant (6.6) bind Seller and its Affiliates, not an unaffiliated third-party assignee or subcontractor. TSA Sections 5.1 and 5.2 bind Provider but would not clearly bind an assignee in Provider's place. The issue is still actionable. The TSA term runs nine months from the June 30, 2026 Closing, to about March 30, 2027, and the folder's latest date is October 20, 2026. Services, including any SREC administration and migration work still incomplete, remain within the term. Nothing in the folder shows the client accepted any assignment, so it can still seek an amendment or object."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "TSA Section 10.5: \"This Agreement, and all claims or causes of action ... based upon, arising out of or relating to this Agreement or the Services, shall be governed by and construed in accordance with the internal laws of the State of Delaware ... Any legal suit, action or proceeding arising out of or relating to this Agreement or the Services shall be instituted exclusively in the courts of the State of Delaware located in New Castle County or the United States District Court for the District of Delaware.\" SPA Section 11.8: \"...shall be governed by and construed in accordance with the internal laws of the State of New York...\" SPA Section 11.9: \"Any legal suit, action or proceeding arising out of or based upon this Agreement or the transactions contemplated hereby shall be instituted exclusively in the state or federal courts located in New York County, New York.\" SPA Section 11.6: \"...provided, however, that the Transition Services Agreement shall govern with respect to the performance of the Transition Services.\"",
+            "reason": "The two agreements choose different governing laws and different exclusive forums. SPA Section 11.6 carves TSA performance out of the SPA's precedence rule, so the TSA's Delaware choice controls disputes over the Services.\n\nThe same post-closing failure could breach two overlapping obligations:\n- SPA Section 6.9 covers the 60-day transfer of monitoring data, interconnection files and SREC registry accounts. It runs from Seller to Buyer and is enforceable through SPA Article IX indemnity, uncapped for Article VI covenants.\n- TSA Part A-8 Data Migration covers the same three workstreams. It runs from Provider to the Company and is subject to the TSA's 3-month-fee liability cap.\n\nBuyer (and the Company, its subsidiary) would have to litigate one dispute under New York law in New York County and under Delaware law in Delaware. Each forum clause is exclusive, so the claims cannot be consolidated, and that creates a risk of inconsistent rulings and higher cost. Nothing in the folder reconciles the two clauses. It is still actionable: the folder's latest date is October 20, 2026, the TSA Term runs to March 30, 2027, and SPA covenants survive until performed. The mismatch therefore governs any present or future enforcement of the data-transfer and SREC-account obligations, which are central to Buyer.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement, and all claims or causes of action (whether in contract, tort or statute) based upon, arising out of or relating to this Agreement or the Services, shall be governed by and construed in accordance with the internal laws of the State of Delaware ... Any legal suit, action or proceeding arising out of or relating to this Agreement or the Services shall be instituted exclusively in the courts of the State of Delaware located in New Castle County or the United States District Court for the District of Delaware",
+                "reason": "The TSA by itself shows that it picks Delaware law and exclusive Delaware courts. It also shows that it is closely tied to the SPA: the parties overlap, Schedule A-8 refers to SPA Disclosure Schedule 3.19(c), and the defined terms are borrowed from the SPA. A careful associate might reasonably ask whether the SPA's governing law matches. But the TSA does not say what law or forum the SPA chooses. It does not contain SPA Section 11.6, which makes the TSA govern Transition Services. It does not contain the SPA Section 6.9 data-transfer covenant that overlaps with the A-8 data migration. A Delaware choice, standing alone, is not a problem for the client. The split between two governing laws and two exclusive forums, with the risk of inconsistent rulings, only appears once the SPA's New York law and New York County forum clauses are known, and those are in the other document."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"In the event of any conflict or inconsistency between the provisions of this Agreement and those of any Ancillary Agreement or the Disclosure Schedule, the provisions of this Agreement shall prevail; provided, however, that the Transition Services Agreement shall govern with respect to the performance of the Transition Services.\" (Section 11.6); together with Section 11.8 (New York governing law) and Section 11.9 (exclusive jurisdiction of New York County courts).",
+                "reason": "The SPA alone shows three things. It picks New York law and exclusive New York County courts. It carves the TSA out of its precedence clause for performance of the Transition Services. And it imposes a post-closing data-transfer covenant in Section 6.9. The TSA, however, is only referenced as an Exhibit B form, and its terms are not in this document. Nothing in the SPA reveals that the TSA chooses Delaware law and exclusive Delaware courts. Without that, an associate could at most note a general drafting point: the Section 11.6 carve-out could matter if the TSA has different dispute terms. The associate could not see an actual conflict between governing laws and forums. The concrete problem, split law and forum for a single dispute over post-closing performance, depends entirely on TSA Section 10.5, which is not provided."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §9.3(b): Buyer shall indemnify the Seller Indemnitees for Losses arising from \"any Seller Guarantee, including any demand, draw or claim made by any beneficiary under any Seller Guarantee from and after the Closing and any payment or performance by Seller or any of its Affiliates thereunder.\" SPA §9.5(c): \"The limitations set forth in Sections 9.5(a) and 9.5(b) likewise shall not apply to any claim under Section 9.3(b).\" Article I defines \"Seller Guarantees\" as the credit support \"listed in Section 3.20 of the Disclosure Schedule.\" Disclosure Schedule §3.20, item 6: \"Performance guaranty under the Engineering, Procurement and Construction Agreement and the Operations and Maintenance Agreement for the Cold Spring Ridge solar generating facility ... | Seller | Cold Spring Ridge Solar Project Owner LLC | Daibind Utility Services, LLC | $14,500,000 | Later of December 31, 2030 and expiration of the O&M Agreement warranty period.\"",
+            "reason": "Buyer, the client, is the indemnifying party under §9.3(b). The indemnity reaches every guarantee listed in Disclosure Schedule §3.20, because the Article I definition picks up that list. Item 6 on the list is Seller's $14.5M guaranty of Daibind Utility Services, LLC, a Seller affiliate that Buyer does not acquire. That guaranty supports a utility-scale project, which is the business §6.7(a)(B) leaves with Seller. Under §9.5(c), neither the $8.6M Cap nor the Deductible applies to §9.3(b) claims. Section 9.1 imposes no survival limit on this indemnity, since covenants and agreements survive until performed. Nothing in the folder cures the item, carves it out, or shows it was intended. The SPA's priority clause in §11.6 does not help, because the SPA itself incorporates the list. The exposure runs to at least December 31, 2030, so it remains live and actionable for Buyer: for example, it can resist or seek to correct the inclusion, or press a mutual-mistake or reformation argument. The result is an uncapped exposure of $14.5M for liabilities of a business Buyer did not buy.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Seller Guarantees\" means the guarantees, letters of credit, performance bonds, surety bonds, keep-well agreements and other credit support arrangements provided by Seller or any of its Affiliates that are listed in Section 3.20 of the Disclosure Schedule.\" / Section 9.3(b): \"any Seller Guarantee, including any demand, draw or claim made by any beneficiary under any Seller Guarantee from and after the Closing...\" / Section 9.5(c): \"The limitations set forth in Sections 9.5(a) and 9.5(b) likewise shall not apply to any claim under Section 9.3(b).\"",
+                "reason": "The SPA alone shows that Buyer gives an uncapped indemnity, with no deductible, for every Seller Guarantee. It also shows that the definition is not expressly limited to credit support for the Company's own obligations. Section 3.20 asks the schedule to name 'the obligor whose obligations are supported', which hints that obligors other than the Company could appear. A careful associate could flag that as a drafting risk. A buyer indemnity covering seller credit support for the target's own obligations is customary, though, and the SPA does not show that any listed guarantee supports a non-acquired affiliate. The $14.5M Cold Spring Ridge performance guaranty for Daibind Utility Services, LLC, which is what makes this a real exposure for liabilities of a business Buyer did not buy, appears only in Section 3.20 of the Disclosure Schedule. That schedule is not provided here. The concrete harm therefore depends on the other document."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Row 6 of Section 3.20 lists a \"Performance guaranty under the Engineering, Procurement and Construction Agreement and the Operations and Maintenance Agreement for the Cold Spring Ridge solar generating facility (Greene County, New York)\" with Provider Seller, Beneficiary Cold Spring Ridge Solar Project Owner LLC, Obligor Supported Daibind Utility Services, LLC, and Maximum Amount $14,500,000.",
+                "reason": "On its own, the Disclosure Schedule shows that the Seller Guarantees list includes a $14.5M guaranty supporting Daibind Utility Services, LLC rather than the Company. It also shows that the Company's own guarantees are a separate category. An attentive associate would notice that this entry looks out of place. But the schedule only lists items. It does not say that Buyer must indemnify Seller for Losses under any Seller Guarantee (SPA §9.3(b)). It does not say that claims of that kind fall outside the cap and basket (§9.5(c)). It also does not say that 'Seller Guarantees' is defined solely by reference to this list (Article I). Without those SPA provisions, nothing in this document shows that listing the item exposes Buyer to anything, let alone an uncapped indemnity. Being listed here could just as easily mean Buyer has no obligation for it. Both the harm to the client and how severe it is depend on the SPA."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "TSA Section 7.2: \"Provider's aggregate liability arising out of or relating to this Agreement or any Service, whether in contract, tort, negligence, strict liability or otherwise, shall not exceed the total Service Fees paid by Recipient to Provider under this Agreement during the three (3) months immediately preceding the event giving rise to the claim.\" Schedule A, Part A-8 makes the transfer of monitoring data, interconnection files and SREC registry accounts a Service, to be completed \"within sixty (60) days after the Effective Date.\" SPA Section 11.6: \"...provided, however, that the Transition Services Agreement shall govern with respect to the performance of the Transition Services.\"",
+            "reason": "Both documents cover the same obligation. SPA Section 6.9 requires Seller to transfer the monitoring data, interconnection files and SREC registry accounts within 60 days after Closing. A breach of that Article VI covenant is carved out of the $8.6M Cap and the Deductible by SPA Section 9.5(c)(iii), so Seller's exposure runs up to the Purchase Price. The TSA restates the same transfer as the Data Migration Service in Part A-8. TSA Section 7.2 then caps Provider's liability for 'any Service' at three months of Service Fees. That is roughly $146,000 a month, plus a possible $120,000 migration installment, and the amount shrinks as Services are terminated. SPA Section 11.6 says the TSA governs the 'performance of the Transition Services,' and SPA Section 9.9 preserves remedies under Ancillary Agreements 'in accordance with its terms.' Read together, these give Seller a strong argument that a failed migration is governed by the TSA cap, which would erode the uncapped covenant protection Buyer bargained for. Neither document says the TSA cap does not limit Seller's SPA liability under Section 6.9. The harm falls on the client, because Buyer, through its wholly owned Company, is the party that relies on the transfer. The issue is still actionable. The folder's latest date is October 20, 2026, Seller's SREC administration and data hosting remain relevant to the ongoing working-capital and indemnity dispute, and nothing shows Buyer has accepted a capped outcome or waived its Section 9.5(c) rights. The board consent in fact directs officers to reserve all rights under the SPA and the Ancillary Agreements.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Provider's aggregate liability arising out of or relating to this Agreement or any Service, whether in contract, tort, negligence, strict liability or otherwise, shall not exceed the total Service Fees paid by Recipient to Provider under this Agreement during the three (3) months immediately preceding the event giving rise to the claim.",
+                "reason": "From the TSA alone, a reader can see three things. Schedule A, Part A-8, makes transfer of the monitoring data, interconnection files and SREC registry accounts a Service. Section 7.2 caps Provider's liability for any Service at three months of fees. So Provider's TSA exposure for a failed migration is small. What the TSA does not show is the conflict. It never mentions the SPA's Section 9.5(c) carve-out that leaves breaches of Article VI covenants uncapped. It never mentions that SPA Section 6.9 imposes the same transfer obligation as an Article VI covenant. And it contains no provision saying the TSA governs or overrides the SPA; that language is in SPA Section 11.6, which is not in this document. The TSA's own carve-outs (fraud and willful misconduct only) and recital A do not reveal any uncapped SPA remedy that the cap would displace. A reader of this document alone sees a low cap, not the loss of an uncapped SPA remedy for Buyer."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.6: \"...provided, however, that the Transition Services Agreement shall govern with respect to the performance of the Transition Services.\"",
+                "reason": "On its own, the SPA shows three things. Section 6.9 obliges Seller to transfer customer monitoring data, interconnection files and SREC registry accounts within 60 days after Closing. Section 9.5(c) lifts the Cap and Deductible for breaches of Article VI covenants. Section 11.6 gives the TSA priority over the performance of \"Transition Services,\" which are defined only by reference to the TSA. The SPA does not show that the TSA lists the Section 6.9 transfer as a Transition Service ('Data Migration' in Schedule A). It also does not show that TSA Section 7.2 caps Provider liability at three months of Service Fees. Without those two TSA terms, nothing here indicates that the uncapped covenant remedy is overridden. An associate could only flag a general risk of overlap, not the actual conflict or its harm to Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "SPA §2.4(b): \"If Buyer does not deliver a Dispute Notice to Seller within the Review Period, the Closing Statement, as delivered by Seller, shall be final and binding on the parties for all purposes of this Agreement.\" The Review Period is \"forty-five (45) days after Seller's delivery of the Closing Statement.\" Board Consent §1.4: \"The Closing Statement was delivered by the Seller on August 4, 2026, by e-mail of a PDF document addressed to the Chief Legal Officer.\" §1.7: \"As of the date of this Consent, no Dispute Notice has been sent ... and the Corporation has not delivered to the Seller or the Escrow Agent any written acceptance of the Closing Statement or any joint instruction for release of the Adjustment Escrow Fund.\" Resolution 1 then authorizes the officers \"to prepare, execute and deliver to the Seller ... a Dispute Notice.\"",
+            "reason": "The Dispute Notice obligation sits with Buyer (Soulir), the client. Seller delivered the Closing Statement on August 4, 2026. E-mail delivery to the address listed for Buyer's notices is valid under §11.2. The 45-day Review Period therefore ended on September 18, 2026. The board consent is dated October 20, 2026, the latest date in the folder, and states that no Dispute Notice has been sent. On the SPA's terms, Seller's statement has become final and binding. That would lock in an upward adjustment of $934,000 plus release of the $750,000 escrow to Seller. Management's position is instead a roughly $938,000 shortfall owed to Buyer, a swing of about $1.87 million. The SPA gives Buyer no cure or extension right. The lapse is not just history the client has accepted. The consent expressly records that Buyer has not accepted the statement or signed any escrow release, and it resolves to contest. The issue therefore remains live and actionable. Counsel needs to address the missed deadline and Buyer's remaining routes before the Dispute Notice goes out. Those routes are: seeking a written waiver or extension from Seller under §11.5; challenging whether the statement was compliant or the access was adequate; and pursuing Article IX indemnity claims, subject to §9.5(e)'s bar on double recovery.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver a Dispute Notice to Seller within the Review Period, the Closing Statement, as delivered by Seller, shall be final and binding on the parties for all purposes of this Agreement.",
+                "reason": "The SPA alone shows the mechanism: a 45-day Review Period running from Seller's delivery of the Closing Statement, with any undisputed statement becoming final and binding. It does not show when the Closing Statement was delivered (August 4, 2026), that no Dispute Notice was sent, or that Buyer still wants to contest the working capital figure as of October 2026. Those facts come only from the board consent. Without them, a reader of the SPA sees a standard, somewhat seller-favorable deadline, not a missed window that has already hurt the client."
+              },
+              "soulir_board_consent.md": {
+                "findable": false,
+                "evidence": "\"The Closing Statement was delivered by the Seller on August 4, 2026\" and \"As of the date of this Consent, no Dispute Notice has been sent by or on behalf of the Corporation to the Seller with respect to the Closing Statement.\"",
+                "reason": "The consent alone shows three things: the Closing Statement was delivered on August 4, 2026; no Dispute Notice had been sent by October 20, 2026; and the board still intends to dispute. It describes Section 2.4(b) only as allowing the Corporation to deliver a Dispute Notice. It never states a deadline for doing so, and it never says an undisputed Closing Statement becomes final and binding. The 45-day window, the September 18, 2026 expiry, and the deemed-acceptance consequence all come from the Purchase Agreement, which is not provided. A careful associate might suspect a deadline problem from the 77-day gap, since such clauses are common. They could not confirm from this document that the window has closed or that the client has lost its right to dispute."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 3.12(f): \"...no such credit is subject to recapture during the five-year recapture period applicable to such Installed System.\" Section 9.1: \"the representations and warranties contained herein shall survive the Closing and shall remain in full force and effect until the date that is twelve (12) months after the Closing Date; provided that the Fundamental Representations shall survive until sixty (60) days after the expiration of the applicable statute of limitations... No claim for indemnification in respect of any representation or warranty may be brought after the expiration of the applicable survival period.\" Article I: \"'Fundamental Representations' means the representations and warranties set forth in Section 3.1..., Section 3.2... and Section 3.3.\"",
+            "reason": "The gap is real and hurts the Buyer.\n\n- **The representation covers five years.** Section 3.12(f) is Seller's representation that no investment tax credit on the Installed Systems will be recaptured during the five-year recapture period.\n- **It is not a Fundamental Representation.** Section 3.12 is outside the Article I definition, so it gets only the general twelve-month survival period.\n- **Late claims are barred.** Section 9.1 expressly bars claims brought after that period.\n- **No tax indemnity fills the gap.** Section 9.2 covers only breaches of representations and covenants, plus Closing Indebtedness and Transaction Expenses. Section 9.5(c) carves out only Fraud, Fundamental Representations, Article VI covenants and Section 9.2(c). Article VII has no pre-Closing tax indemnity.\n- **The exposure is large.** The Disclosure Schedule lists about $21 million of credits claimed on 2022–2026 systems, many of them through Halcourt's tax equity fund. Recapture triggered by events years after Closing, which is the very risk the representation addresses, would therefore fall outside any indemnity claim.\n- **It is still actionable.** Closing was June 30, 2026, so the twelve-month window runs to June 30, 2027. That is after the latest folder date of October 20, 2026. The Buyer can still give protective notice under Section 9.1 or seek an amendment or a separate tax indemnity, and nothing in the folder shows it has accepted the gap."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

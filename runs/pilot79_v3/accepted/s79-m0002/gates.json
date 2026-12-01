@@ -1,0 +1,162 @@
+{
+  "matter_id": "s79-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 9,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 9.5(a): \"Seller's aggregate liability under Section 9.2 shall not exceed $21,400,000 (the \"Cap\"). Buyer's aggregate liability under Section 9.3(a) shall not exceed the Cap.\" Section 9.3(b) separately makes Buyer indemnify the Seller Indemnitees for Losses arising from \"any breach of any covenant or agreement of Buyer in this Agreement.\"",
+            "reason": "The asymmetry is real and works against the client.\n\n- **Seller is capped across the board.** Seller's cap covers all of Section 9.2, including covenant breaches under 9.2(b). Section 9.5(b) removes the cap only for Fraud, Fundamental Representations and IP Representations, so Seller's covenant indemnity stays at $21.4M.\n- **Buyer is capped only for representations.** Buyer's cap covers only 9.3(a). Its covenant indemnity under 9.3(b) has no ceiling, not even the Purchase Price backstop that 9.5(b) gives Seller.\n- **Buyer's covenants carry open-ended risk.** They include the Section 6.9 obligations on the Kestrel Park Guarantee: reasonable best efforts to obtain release, no amendment, extension or renewal of the lease, and reimbursement of guarantee payments. They also include the 6.6 employee covenants and the 6.13 records covenant. A breach of any of these exposes Buyer to unlimited liability, while Seller's matching covenants (for example the non-compete) are capped.\n- **Nothing in the folder fixes this.** No other document cures or limits the gap. The board consent only limits officers from increasing Buyer's Article IX exposure, which shows the board cares about this exposure.\n- **It is still actionable.** The agreement is pre-closing, with Closing on November 20, 2026 and the Outside Date of January 31, 2027 still open, and liability would arise post-closing. The client can still seek an amendment or raise the point."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA §1.1: \"'IP Representations' has the meaning set forth in the IP Assignment Agreement.\" SPA §9.5(b): \"The Cap and the Deductible shall not apply to Losses arising from Fraud, breach of any Fundamental Representation or breach of any IP Representation.\" IP Assignment Agreement §6.4: \"As used in this Agreement, 'IP Representations means the representations and warranties of Assignor set forth in Section 6.1.'\" Board consent §1.2.2: \"The Board approves the transaction on the understanding ... that Novisk's liability for breach of the Section 4.12 IP representations will not be subject to the Cap.\"",
+            "reason": "Broukond is the indemnified party, so it bears the harm. The Section 9.5(b) carve-out relies on 'IP Representations', and Section 1.1 of the SPA expressly takes that term's meaning from the IP Assignment Agreement. This is not a case of a definition scoped to one document leaking into another. The SPA itself chooses to import the definition, so the 'As used in this Agreement' wording in Section 6.4 does not stop it from applying. That definition covers only Assignor's Section 6.1 representations, which deal with title, registration, maintenance, inventor assignments, licenses, proceedings and government rights in the Coating Patents. It does not reach the SPA Section 4.12 representations on non-infringement, sufficiency and trade-secret protection. Those are also not Fundamental Representations, since that term covers Sections 4.1 to 4.3 only. As a result, Losses for breach of Section 4.12 remain subject to the $1,605,000 Deductible and the $21,400,000 Cap. That contradicts the board's stated basis for approving the deal. Section 11.9 (order of precedence) does not fix this, because there is no conflict between the documents: the SPA defers to the IP Assignment Agreement's definition. The point is still actionable. Nothing in the folder shows Broukond accepted the narrower carve-out, and the parties can amend the definition in Section 1.1 or Section 9.5(b) to restore the intended coverage, or at minimum the issue should be reported to the board.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"IP Representations\" has the meaning set forth in the IP Assignment Agreement. ... (b) The Cap and the Deductible shall not apply to Losses arising from Fraud, breach of any Fundamental Representation or breach of any IP Representation.",
+                "reason": "The SPA alone shows that the IP carve-out from the $21.4M Cap in Section 9.5(b) depends on a term defined only in the IP Assignment Agreement (Exhibit A). It also shows that Section 4.12 is not a Fundamental Representation, since those are limited to Sections 4.1–4.3. A careful associate would flag the cross-reference as something to check. But this document does not say what the IP Assignment Agreement's definition covers. Nothing here shows that 'IP Representations' is limited to the assignor's Section 6.1 title and registration reps on the Coating Patents. Nothing here shows that it excludes the Section 4.12 non-infringement, sufficiency and trade-secret reps. On the SPA's face, 'IP Representations' could equally include or cross-refer to Section 4.12. The narrowing that leaves Section 4.12 losses under the Cap comes from Section 6.4 of the IP Assignment Agreement, which I was not given. The board's contrary understanding comes from the board consent, which I also was not given. So the harm to Broukond cannot be established from this document alone."
+              },
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "Section 6.4: \"As used in this Agreement, \\\"IP Representations means the representations and warranties of Assignor set forth in Section 6.1.\\\"\" Section 6.6: \"Claims for breach of the representations and warranties in this Article 6 shall be made and resolved in accordance with Article IX of the Purchase Agreement.\"",
+                "reason": "This document shows only that 'IP Representations' is defined narrowly, limited to the Section 6.1 title, registration, maintenance and chain-of-title representations about the coating patents. It also shows that claims are routed to Article IX of the Purchase Agreement. It does not show that the Stock Purchase Agreement's Cap carve-out uses this definition. It does not show that the SPA's Section 4.12 non-infringement, sufficiency and trade-secret representations would then be left under the $21.4M Cap. It does not show what the Fundamental Representations are. It does not show that Broukond's board relied on those representations being uncapped. Read alone, Section 6.4 looks like an ordinary internal definition, and Section 6.4 says it applies 'as used in this Agreement.' The harm to the client appears only when the SPA's cross-reference and its cap terms are read alongside it."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "TSA §1.1: \"'Business' means the business of fabrication of insulated glass units conducted by Recipient at the Ashby Road Facility as of the Closing Date.\" TSA §2.4: \"If, during the Term, Recipient identifies any service that Provider or any of its Affiliates provided to the Business during the twelve (12) months before the Closing Date and that is not described in Schedule A (an 'Omitted Service')...\" SPA §1.1: \"'Business' means architectural glass design, fabrication, low-emissivity coating, lamination and sale at Ashby Road and Kestrel Park facilities, including ... the low-emissivity sputter-coating line operated at the Kestrel Park Coating Facility...\" SPA §11.9: \"...except that the Transition Services Agreement shall control with respect to the scope, standard and pricing of the Services.\"",
+            "reason": "The TSA's own definition of 'Business' replaces the SPA definition within the TSA. That definition covers only insulated glass unit fabrication at Ashby Road. The TSA never mentions Kestrel Park. The §2.4 omitted-services catch-all, and Schedule A descriptions such as 'the MES used by the Business', are tied to that narrow definition. So Provider (Novisk) has no TSA obligation to supply services it gave the Kestrel Park low-e coating line before Closing, such as MES and recipe-control systems support. SPA §11.9 makes the TSA control the scope of the Services, so the SPA's broader definition does not cure the gap. The SPA §4.12(d) sufficiency representation at most gives a capped, after-the-fact indemnity claim. It does not create an obligation to provide the services. The gap hurts the client (Buyer), through its subsidiary Vesterlite as Recipient. It is still actionable: the TSA term runs 12 months from November 20, 2026, and the folder shows no amendment or acceptance. The client can seek an amendment under §13.5 or another fix.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business\" means the business of fabrication of insulated glass units conducted by Recipient at the Ashby Road Facility as of the Closing Date.",
+                "reason": "The TSA alone shows a narrow definition of 'Business': insulated glass fabrication at Ashby Road only. It also shows that the Section 2.4 omitted-services catch-all reaches only services 'provided to the Business.' But nothing in the TSA mentions Kestrel Park, low-emissivity coating, or any operation outside Ashby Road. Read alone, the definition looks like an accurate description of what Recipient does, so there is no visible gap. The problem depends on facts only the Stock Purchase Agreement supplies: that its 'Business' definition also covers the Kestrel Park coating line, and that its Section 11.9 makes the TSA control the scope of Services. An associate reading only the TSA could not tell that services to an acquired operation fall outside the catch-all."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business\" means architectural glass design, fabrication, low-emissivity coating, lamination and sale at Ashby Road and Kestrel Park facilities, including insulated glass unit fabrication at the Ashby Road Facility and the low-emissivity sputter-coating line operated at the Kestrel Park Coating Facility... (Section 11.9: \"...except that the Transition Services Agreement shall control with respect to the scope, standard and pricing of the Services.\")",
+                "reason": "The SPA by itself shows a broad definition of 'Business' that covers both the Ashby Road and Kestrel Park facilities. It also shows that Section 11.9 makes the TSA control the scope of Services, and Section 6.8 describes the TSA services generally. An associate might notice that Section 11.9 gives the TSA control over scope. But nothing in the SPA reveals that the TSA defines 'Business' more narrowly as Ashby Road insulated glass fabrication only. It also does not reveal that the TSA never mentions Kestrel Park, or that the TSA's omitted-services clause (Section 2.4) depends on that narrower definition. Those facts are what make the inconsistency harmful to the Buyer, and they are only in the TSA, which I have not been given. Read alone, the SPA's definitions are internally consistent and favorable to the Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "TSA §11.3: \"Provider may terminate this Agreement or any Service, effective upon written notice to Recipient, if Recipient undergoes a Change of Control without Provider's prior written consent.\" TSA §1.1 defines Change of Control as a transaction \"as a result of which Buyer ceases to own, directly or indirectly, more than fifty percent (50%) of the outstanding voting equity securities of Recipient.\" Board Consent §7.1–7.2: \"the Board approves the contribution by the Corporation of all of the Shares of Vesterlite to Facadeline Holdings LLC ... within sixty days after the Closing ... Pellanor will hold fifty-five percent (55%) of the outstanding limited liability company interests of Facadeline; and the Corporation will hold forty-five percent (45%).\"",
+            "reason": "The two documents together show the problem. Broukond's board approved contributing Vesterlite to Facadeline within 60 days after the November 20, 2026 Closing. After that contribution, Broukond would hold only 45% of Facadeline and therefore only 45% indirectly of Vesterlite. That falls below the TSA's more-than-50% threshold and is a Change of Control. Under §11.3, Novisk could then terminate the TSA or any Service on notice alone: no cure period, no wind-down, and no consent standard (such as 'not unreasonably withheld'). The TSA runs 12 months, so the contribution would land early in its term. Termination would cut off Vesterlite's ERP, MES, payroll and logistics services. That would hurt Broukond, the client, as Vesterlite's parent and Facadeline's JV partner. Nothing in the folder records Novisk's consent or a waiver. The board consent's list of consents to obtain (§7.7) mentions only the Credit Facility lenders. The matter date is November 30, 2026, so the contribution window is still open and the issue can still be acted on: obtain Provider's consent in advance or amend §11.3.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Provider may terminate this Agreement or any Service, effective upon written notice to Recipient, if Recipient undergoes a Change of Control without Provider's prior written consent.",
+                "reason": "The TSA by itself sets out the termination right in Section 11.3. Section 1.1 defines Change of Control as Broukond ceasing to own, directly or indirectly, more than 50% of Recipient's voting equity. Read alone, this is an ordinary protection against a possible future event. Nothing in the TSA says any restructuring is planned. The planned post-closing contribution of Vesterlite shares to Facadeline Holdings, with Pellanor at 55% and Broukond at 45%, appears only in Broukond's board consent. That planned event is what makes the clause an actual near-term risk that Seller could cut off ERP, MES, payroll and logistics services during the 12-month term. An associate reading only the TSA could not see that the client's own approved plan would trigger the clause."
+              },
+              "broukond_board_consent.md": {
+                "findable": false,
+                "evidence": "Section 7.2: \"immediately following the Post-Closing Contribution and Pellanor's cash contribution to Facadeline: Pellanor will hold fifty-five percent (55%) of the outstanding limited liability company interests of Facadeline; and the Corporation will hold forty-five percent (45%) of those interests.\" Also Section 1.2.1(h): the Transition Services Agreement under which \"Novisk provides enterprise resource planning, manufacturing execution system, payroll and logistics support to Vesterlite for 12 months after the Closing Date.\"",
+                "reason": "The board consent shows that, within sixty days after Closing, Broukond plans to contribute Vesterlite to Facadeline, which would cut Broukond's indirect ownership to 45%. It also shows that the 12-month TSA would still be running at that point. It does not show that the TSA contains a change of control termination right (TSA Section 11.3), or how the TSA defines Change of Control (more than 50% ownership by Broukond, TSA Section 1.1). The consent never mentions Novisk's consent or any termination risk under the Ancillary Agreements. It says only that the Board approved their forms. A careful associate might flag change of control provisions as a general diligence point. However, the specific problem, that the approved restructuring triggers Seller's right to terminate the TSA, depends on terms that appear only in the TSA."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 13.2: \"Recipient may not assign this Agreement or any of its rights or obligations under it without the prior written consent of Provider. Provider may assign this Agreement, in whole or in part, to any Person without the consent of Recipient.\"",
+            "reason": "The problem is present and hurts the client. Provider (Novisk) can assign the TSA, in whole or in part, to any Person without Recipient's consent, while Recipient (Vesterlite, now owned by Broukond) needs Provider's consent to assign.\n\nSection 6.2 confirms Provider has access to Recipient's ERP, MES, customer order and production data. Nothing in the folder cures this:\n- Section 2.3 requires Recipient's consent only for Provider's engagement of a new Third-Party Provider. A wholesale assignment bypasses that control.\n- The SPA Section 6.10 non-compete binds only Seller and its Affiliates, not an unaffiliated assignee.\n- Article 11 gives Recipient no termination right triggered by Provider's assignment. Recipient's options are convenience termination on 30 days' notice, which would cut off services it needs during the transition, or breach termination.\n- The successors-and-assigns clause carries the obligations over to an assignee, but gives Recipient no say in who that assignee is.\n\nThe term runs 12 months from November 20, 2026, so the risk is current and Buyer can still raise it (for example, by seeking an amendment under Section 13.5)."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.1,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

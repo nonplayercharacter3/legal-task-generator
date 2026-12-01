@@ -1,0 +1,1 @@
+We act for Soulir Energy Holdings, Inc., the buyer, on its stock purchase from Daibind Renewables Group LLC. Please review all six documents in the folder and send me a memo identifying each issue you find. For each, state the document and section where it appears, explain why it matters for Soulir, and recommend a fix. I need this before we finalize our position.
