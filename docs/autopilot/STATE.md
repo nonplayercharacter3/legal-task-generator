@@ -107,12 +107,6 @@ agent. Full definition of done: PROMPT.md.
   (pass), naming every file 0% (pass), two-document problems 64% (pass), industries 23 (pass), folder words median
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
-## Level 1 referee audit, v3 seeds 64 and 70 (4 tasks, 2026-11-29, 80cbca2)
-- 2 of 4 clean (s70-m0003, s64-m0001); all generated before PR #55. v3 before PR #55: 4 of 8 clean.
-- s70-m0001 C6 (agreement date as background, too strict), s70-m0002 C1 (broken: demands 'subject to the cap' when
-  a disclosure schedule supports 'no indemnity at all') and C6 (standalone precedence rule, too strict): dropped.
-  s70-m0002 now 1/3 with I1 ungraded. No new prompt fix: the classes are what PR #55 targets; measure it first.
-
 ## Next
 1. When batch 79-86 ends: read its rejections, count findable-alone (PR #58's target; 5 of 24 in 71-78). Close #56
    once it ran through the night. Level 1 audit of 4 tasks from it (post-#55 sample to 8; target 90% clean).
