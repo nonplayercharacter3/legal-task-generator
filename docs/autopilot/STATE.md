@@ -41,7 +41,7 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- Batch v3 seeds 79-86 (first with PR #58), PID 47365, started 17:43, `ltg batch --config
+- Batch v3 seeds 79-86 (first with PR #58), PID 55040 (was 47365; restarted 2026-12-01 12:33 by Sirui She's session), started 17:43, `ltg batch --config
   configs/pilot_generate_v3.toml --seeds 79-86 --out-pattern "runs/pilot{seed}_v3" --label-config
   configs/pilot_nrp_solver.toml`, log `runs/batch_v3_s79-86.log`, expected end about 2026-12-01 14:00.
 
@@ -108,6 +108,10 @@ agent. Full definition of done: PROMPT.md.
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
 ## Next
+0. 2026-12-01 12:33 (Sirui She's session): batch s79-86 was stuck in seed 80's usage-limit wait (limit 20:08, laptop
+   asleep 22:56 to 12:32, log still "103 min left"): `_wait` counted sleeps, which do not advance while macOS sleeps.
+   Restarted by hand as PID 55040 (resumed seed 80); PR #60 merged (waits end by the wall clock). The running batch
+   has the old code; batches started from now on have the fix.
 1. When batch 79-86 ends: read its rejections, count findable-alone (PR #58's target; 5 of 24 in 71-78). Close #56
    once it ran through the night. Level 1 audit of 4 tasks from it (post-#55 sample to 8; target 90% clean).
 2. Level 3 for v3 through LAB's harness, in the day, not during a batch: `runs/lab_venv/bin/python
