@@ -1,0 +1,103 @@
+{
+  "matter_id": "s82-m0002",
+  "accepted": false,
+  "failed_gate": "leak_check",
+  "reason": "hits: [{\"issue\": \"I3\", \"phrase\": \"Dethwick Employment Agreement\", \"in\": \"dethwick_employment_agreement.md\"}]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 6,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Escrow Agreement §5.3: \"The Escrow Fund shall be the sole and exclusive source of recovery for all Losses to which any Buyer Indemnitee is entitled under Article IX of the Purchase Agreement, other than Losses arising from Fraud.\" APA §11.10: \"In the event of any conflict or inconsistency between this Agreement and any Ancillary Agreement, the Ancillary Agreement shall control.\"",
+            "reason": "The problem is present and hurts Founar, the Buyer. The APA defines \"Ancillary Agreements\" to include the Escrow Agreement. Under the APA, several claims sit outside the $4,850,000 Cap: breaches of Fundamental Representations (§9.5(b), capped only at the Purchase Price) and the Excluded Liability indemnity under §9.2(c), which covers pre-Closing product liability claims. APA §9.6(b) also lets Buyer recover directly from Seller, or by set-off, once the Escrow Fund is insufficient or has been released. Escrow §5.3 conflicts with all of this: it makes the escrow the sole and exclusive source of recovery for every Article IX Loss except Fraud. Because §11.10 says the Ancillary Agreement controls in a conflict, §5.3 would govern. Buyer's recovery for title, authority and tax breaches, and for pre-Closing implant claims (including the claim on Schedule 3.9), would then be limited to the escrow and would fall to nothing after the 18-month release. It would also undercut Buyer's set-off right in §2.6(h). The issue is still actionable. The Escrow Agreement is an unsigned form to be executed at Closing, and Closing has not occurred as of the latest folder date. Buyer can conform §5.3 to APA §9.6, or narrow the precedence clause, before signing.",
+            "alone": {
+              "escrow_agreement_form.md": {
+                "findable": false,
+                "evidence": "Section 5.3: \"The Escrow Fund shall be the sole and exclusive source of recovery for all Losses to which any Buyer Indemnitee is entitled under Article IX of the Purchase Agreement, other than Losses arising from Fraud.\"",
+                "reason": "On its own, this document shows that Buyer's Article IX recovery is limited to the escrow, with only Fraud excepted. A careful buyer-side associate might find that broad sole-recourse language in an escrow agreement worth a question. But the document cannot show that this is a problem that hurts Buyer, for three reasons. First, it does not say that the APA carves Fundamental Representations and the Section 9.2(c) Excluded Liabilities indemnity (including pre-Closing product liability) out of the Cap. Second, it does not show that the APA's Cap covers only Section 9.2(a) claims. Third, it does not show that APA Section 11.10 makes an Ancillary Agreement control over the APA in a conflict. Without those APA terms, Section 5.3 could simply repeat a negotiated APA limit, or the APA could prevail over it. So the conflict, and the loss of uncapped recovery once funds are released on the Escrow Release Date, can only be seen by reading this document together with the APA."
+              },
+              "asset_purchase_agreement_founar_gleivaith.md": {
+                "findable": false,
+                "evidence": "\"11.10 Order of Precedence. In the event of any conflict or inconsistency between this Agreement and any Ancillary Agreement, the Ancillary Agreement shall control.\"",
+                "reason": "The APA alone shows the pieces on its side. Section 11.10 lets Ancillary Agreements override the APA, and the Escrow Agreement is defined as an Ancillary Agreement, \"substantially in the form provided\" before signing. Section 9.5(a) caps only Section 9.2(a) claims at the $4,850,000 Escrow Amount. Section 9.5(b) carves out Fraud and Fundamental Representations, and Section 9.2(c) indemnity for Excluded Liabilities (including pre-Closing product liability) sits outside the Cap. Section 9.6(b) allows recovery directly from Seller or by set-off once the escrow runs out. Read alone, the APA therefore gives Buyer recourse beyond the escrow. The harm depends on Escrow Agreement Section 5.3, which makes the Escrow Fund the sole and exclusive source of recovery for all non-Fraud Article IX Losses. That text is not in this document. An associate could note that 11.10 is generally risky for Buyer, but could not see from the APA that any Ancillary Agreement actually conflicts with it, or that the conflict would limit recovery for Fundamental Representations and Excluded Liabilities to the escrow and leave nothing once the escrow is released."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 9.3: \"Buyer shall indemnify, defend and hold harmless Seller ... from and against all Losses ... arising out of or resulting from: (a) any inaccuracy in or breach of any representation or warranty of Buyer ... (b) any breach of any covenant of Buyer in this Agreement, including the covenants of Buyer in Section 2.6\". Section 9.5(a): \"The aggregate amount of all Losses for which Seller shall be liable under Section 9.2(a) shall not exceed an amount equal to the Escrow Amount ($4,850,000) (the \"Cap\").\"",
+            "reason": "Buyer, the firm's client, is the indemnifying party under 9.3, and the problem runs against it. The Cap and Deductible in 9.5(a) apply only to Seller's liability under 9.2(a), and nothing in 9.5 or elsewhere in the APA limits Buyer's exposure. 'Losses' expressly includes diminution in value and lost profits. As a result, a Seller claim that Buyer breached the 2.6(d) commercially-reasonable-efforts covenant, or one of Buyer's representations, is uncapped, has no deductible, and is not tied to the unpaid Milestone amounts. The LOI (Section 7.3 and Annex A) contemplated a cap and deductible that 'would apply mutually and on the same terms to Buyer and Seller', so the asymmetry departs from the agreed deal. Nothing in the folder cures the gap. Section 9.7 makes Article IX the exclusive remedy but sets no amount limit. The Escrow Agreement's sole-source language in 5.3 covers only Buyer Indemnitees' recoveries. The APA is signed, but the exposure is live for the whole post-Closing and milestone period. Buyer can still raise it through a negotiated amendment or invoke it in any dispute, so it remains actionable."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Dethwick Employment Agreement §9.2: \"This Agreement may not be assigned by the Company, whether voluntarily, by operation of law, by merger or consolidation, or in connection with a sale of all or substantially all of the Company's assets or of any business or product line to which Employee's services relate, without Employee's prior written consent. Any purported assignment in violation of this Section 9.2 is void.\" APA §3.5: \"No consent of any third party is required for the assignment of the Assigned Contracts to Buyer ... other than the consent of Unity Health Purchasing Alliance under the Unity Health Supply Agreement (the \"Required Consent\").\" APA Schedule 1.1(b), item 2, lists the \"Employment Agreement between Seller and Marisol Dethwick, dated as of March 1, 2021 (the \"Dethwick Employment Agreement\").\"",
+            "reason": "The APA makes the Dethwick Employment Agreement an Assigned Contract. Under its §9.2, assigning it in a sale of the product line her services relate to requires her prior written consent, and an assignment without that consent is void. The APA does not account for this. §3.5 names only the Unity Health consent as required, §5.3 obliges Seller to pursue only that consent, and §7.2(d) makes only that consent a closing deliverable. Without Dethwick's consent, Buyer (the client) may not receive the benefit of her confidentiality, invention-assignment, further-assistance and non-compete covenants. Those covenants protect the Tervanis design know-how Buyer is paying for, and §8 of her agreement is drafted around the 'Company'. A post-closing indemnity claim for breach of §3.5 is capped and is not an adequate substitute. The APA was signed October 14, 2026, and nothing in the folder shows Closing has occurred; the Outside Date is March 31, 2027. Buyer can therefore still require her written consent as a closing deliverable, or address it through a new Buyer employment agreement under §5.7. The problem is present and actionable.",
+            "alone": {
+              "dethwick_employment_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement may not be assigned by the Company, whether voluntarily, by operation of law, by merger or consolidation, or in connection with a sale of all or substantially all of the Company's assets or of any business or product line to which Employee's services relate, without Employee's prior written consent. Any purported assignment in violation of this Section 9.2 is void.",
+                "reason": "By itself, this agreement shows that Gleivaith cannot assign it without Dethwick's written consent, including through an asset sale or merger, and that an assignment without consent is void. It also shows that the agreement carries the confidentiality, invention-assignment and non-compete covenants covering TERVANIS know-how. So an associate would see a consent requirement worth noting. The agreement does not mention Founar, the deal structure, or that this contract is being transferred. The actual problem comes only from the APA: the contract is listed as an Assigned Contract in Schedule 1.1(b), Section 3.5 represents that only the Unity Health consent is needed, and the Section 7.2 closing deliverables leave out Dethwick's consent. Without the APA, nothing shows that the Buyer's deal documents miss this consent or that the Buyer is exposed."
+              },
+              "asset_purchase_agreement_founar_gleivaith.md": {
+                "findable": false,
+                "evidence": "Schedule 1.1(b), item 2: \"Employment Agreement between Seller and Marisol Dethwick, dated as of March 1, 2021 (the \"Dethwick Employment Agreement\").\" Section 3.5: \"No consent of any third party is required for the assignment of the Assigned Contracts to Buyer or for the consummation of the Transactions, other than the consent of Unity Health Purchasing Alliance under the Unity Health Supply Agreement (the \"Required Consent\").\"",
+                "reason": "The APA alone shows several things. The Dethwick Employment Agreement is an Assigned Contract. Seller represents that the only consent needed is Unity Health's. The Section 7.2(d) closing deliverables require only that consent. A careful associate might, as a general diligence point, question whether an employment agreement can be assigned to an employer's buyer without the employee's agreement. But nothing in the APA shows that Dethwick's agreement actually contains an anti-assignment clause. It also does not show that the clause covers a sale of substantially all assets, or that the agreement holds the invention-assignment, confidentiality and non-compete covenants protecting the Tervanis know-how. On its face the APA looks internally consistent: Seller represents no other consents are needed. The consent right, and so the gap in the APA, appears only from Section 9.2 of the employment agreement, which has not been provided. If Section 3.5 proved false, Buyer would have an indemnity claim, but the APA alone does not show that it is false."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 11.4: \"Buyer may not assign this Agreement or any of its rights or obligations under it without the prior written consent of Seller. Seller may assign this Agreement, or any of its rights under it, including the right to receive Milestone Payments, without the consent of Buyer.\" Section 2.6(f)(i)-(ii): Buyer shall deliver quarterly reports of \"gross sales and Net Sales of Tervanis Products for that quarter, by product family and by customer category, together with the deductions taken,\" and Seller may audit \"the books and records of Buyer and its Affiliates relating to sales of Tervanis Products.\"",
+            "reason": "Section 11.4 is lopsided. Buyer (Founar, the client) needs Seller's consent to assign. Seller may freely assign the whole APA or the Milestone rights, with no carve-out for competitors and no confidentiality condition on the assignee. The milestone holder gets detailed quarterly sales data by product family and customer category, including GPO deductions. It also gets audit access to Buyer's books and can enforce Buyer's efforts and anti-avoidance covenants in Sections 2.6(d) and 2.6(g). Seller is a continuing orthopedic company and could sell or assign these rights to a spinal implant competitor. The safeguards do not close the gap. Section 5.5 binds only Seller, not an assignee. The Mutual Confidentiality Agreement is limited and cannot be assigned. The auditor need only be 'reasonably acceptable to Buyer', which does not restrict the quarterly reports. No document in the folder cures this, and the agreement is dated October 14, 2026 with closing not yet shown. The risk is therefore real and still actionable for Buyer, for example by adding a consent requirement or a competitor/confidentiality restriction on Seller assignments."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": false,
+      "details": {
+        "hits": [
+          {
+            "issue": "I3",
+            "phrase": "Dethwick Employment Agreement",
+            "in": "dethwick_employment_agreement.md"
+          }
+        ],
+        "html_comments": [],
+        "empty": false
+      }
+    }
+  ]
+}

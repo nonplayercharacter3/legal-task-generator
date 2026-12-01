@@ -1,0 +1,184 @@
+{
+  "matter_id": "s82-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA §9.1: \"the representations and warranties in Section 3.17 (Product Warranty; Product Liability) and Section 3.18 (Inventory) shall survive the Closing until the earlier of (i) 18 months after the Closing Date and (ii) the last day of the Transition Period.\" SPA §1.1: \"Transition Period means the term of the Transition Services Agreement.\" TSA §2.1: \"The term of this Agreement begins on the Closing Date and ends 120 days after the Closing Date, unless earlier terminated in accordance with Article 10.\"",
+            "reason": "Read together, these provisions cut survival of Seller's product warranty, product liability and inventory representations from 18 months to at most 120 days after Closing. Those representations cover CDU leak, pump and seal defects, recall patterns and warranty-reserve adequacy. Under §9.1, no §9.2(a) claim on them can be asserted after that date. The window can shrink further: TSA §10.1 lets the Company, now Buyer's subsidiary, terminate for convenience on 30 days' notice, which would end the Transition Period sooner. That would penalise Buyer for migrating off Seller's systems quickly. The burden falls on Buyer, the firm's client, as the indemnified party. Field failures under multi-year customer warranties typically surface well after 120 days. The LOI contemplated 18-month general survival with no carve-down, so this departs from the agreed deal. Nothing in the folder cures the gap. The Side Letter amends only §3.3/§3.25 and leaves §9.1 unchanged. §3.17 and §3.18 are not Fundamental Representations. SPA §11.12 gives the TSA control only over the terms, fees and performance of the Transition Services. The Ondermere recall policy does not cure it either: it excludes known pre-inception circumstances and is not an indemnity from Seller. The documents are unsigned execution drafts from Seller's counsel, so Buyer can still raise and fix the point. It is a real, actionable issue for the client.",
+            "alone": {
+              "stock_purchase_agreement_execution_draft.md": {
+                "findable": false,
+                "evidence": "the representations and warranties in Section 3.17 (Product Warranty; Product Liability) and Section 3.18 (Inventory) shall survive the Closing until the earlier of (i) 18 months after the Closing Date and (ii) the last day of the Transition Period.",
+                "reason": "From the SPA alone, an associate can see that survival of the Product Warranty and Inventory reps is capped at the earlier of 18 months and the end of the Transition Period. Section 1.1 defines Transition Period only as 'the term of the Transition Services Agreement' and never gives its length. So the SPA shows the cutoff could fall before 18 months, which is a point to query. It does not show that the TSA term ends 120 days after Closing, or that Buyer can end it early. Those facts turn an odd cross-reference into a near-elimination of warranty and defect claims long before field failures typically appear, and they come only from TSA §2.1. Without the TSA, the actual harm to Buyer and its size cannot be confirmed."
+              },
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "The term of this Agreement begins on the Closing Date and ends 120 days after the Closing Date, unless earlier terminated in accordance with Article 10 (the \"Term\").",
+                "reason": "Read alone, the TSA shows only an ordinary 120-day services term, which Recipient can end early for convenience on 30 days' notice (§10.1). Nothing in it refers to the survival of the SPA's Product Warranty (§3.17) or Inventory (§3.18) representations. It does not define or use 'Transition Period'. It does not link Buyer's indemnity claim window to the TSA term. The harm comes from SPA §9.1, which ends survival at 'the earlier of' 18 months or the last day of the Transition Period, and from SPA §1.1, which defines the Transition Period as the TSA term. Neither appears in this document. An associate reading only the TSA would see a short services term, not that Buyer's warranty and inventory claims would lapse about 120 days after Closing, or sooner if Buyer ends services early."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "§9.3(c): Buyer shall indemnify the Seller Indemnitees against \"any and all Losses under or in respect of the Seller Credit Support, whether arising before or after the Closing.\" §9.5(b): \"Seller's aggregate liability under Section 9.2(a) shall not exceed $18,600,000 (the \"Cap\"). Buyer's aggregate liability under Section 9.3(a) shall not exceed the Cap.\"",
+            "reason": "The problem is present and is a live risk for Buyer, the firm's client. The Seller Credit Support is Seller's parent guaranty of the Company's obligations under the Vantorre MSA, including performance credits and liquidated damages. §9.3(c) makes Buyer indemnify Seller for every Loss under that guaranty, including Losses from pre-Closing supply failures. The Cap in §9.5(b) and the Deductible in §9.5(a) apply only to §9.3(a), so neither limits §9.3(c). No survival period applies either, because §9.1 time-limits only claims under §9.2(a) and §9.3(a). Nothing else in the folder cures this. The Side Letter changes only the capitalization representation. The TSA and the other closing documents do not address the guaranty. The LOI never contemplated Buyer backstopping Seller's guaranty. Seller-period failures, which should fall within Seller's capped indemnity for the §3.9 and §3.17 representations, are instead shifted to Buyer without limit. The SPA is still an unsigned execution draft prepared by Seller's counsel, so Buyer can still raise and negotiate the point."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "TSA §12.8(b): \"Each Party irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ... in any action or proceeding arising out of or relating to this Agreement or the Transition Services,\" under Delaware law (§12.8(a)). SPA §11.9(b): \"Each party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York, in any action or proceeding arising out of or relating to this Agreement, the other Transaction Documents or the transactions contemplated hereby or thereby,\" under New York law (§11.9(a)). SPA §11.12: \"the Transition Services Agreement shall control with respect to the terms, fees and performance of the Transition Services.\"",
+            "reason": "The two clauses set up competing exclusive forums and governing laws. The TSA is expressly a 'Transaction Document' under the SPA. The Company signed the SPA for Article XI purposes, so it is bound by §11.9, and it is also the TSA Recipient. The order-of-precedence clause does not cleanly resolve the conflict. The SPA generally prevails over the TSA, but the proviso gives the TSA control over 'terms ... and performance of the Transition Services'. That leaves it uncertain whether TSA service-failure or data claims belong in Delaware Chancery under Delaware law or in New York under New York law. This hurts the Buyer. A Buyer indemnity claim under SPA §6.9/§9.2(b) based on Seller's service failures or data breaches would have to be brought in New York. The Company's parallel TSA claims for the same failures would arguably have to be brought in Delaware. That risks split proceedings, inconsistent results and forum fights. Nothing in the folder cures the conflict or shows the Buyer accepted it. Both documents are unsigned execution drafts prepared by Seller's counsel, so the Buyer can still raise and fix the point before signing.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware... Each Party irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware... in any action or proceeding arising out of or relating to this Agreement or the Transition Services.",
+                "reason": "Read alone, the TSA shows only a Delaware governing-law clause and a Delaware exclusive-forum clause covering the TSA and the Transition Services. That is a routine, internally consistent choice for Delaware parties. The TSA does refer to the Purchase Agreement in several places (Recitals, §7.4, §9.1). But it never says what law or forum the SPA uses. The conflict depends on SPA §11.9, which picks New York law and New York County courts and reaches 'the other Transaction Documents', and on the SPA §11.12 precedence rule. Neither appears in this document. An associate holding only the TSA could not tell that two competing exclusive-forum regimes exist, or that parallel proceedings could harm Buyer."
+              },
+              "stock_purchase_agreement_execution_draft.md": {
+                "findable": false,
+                "evidence": "Each party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York, in any action or proceeding arising out of or relating to this Agreement, the other Transaction Documents or the transactions contemplated hereby or thereby... (§11.9(b)); provided that the Transition Services Agreement shall control with respect to the terms, fees and performance of the Transition Services (§11.12).",
+                "reason": "Read alone, the SPA shows New York law and an exclusive New York County forum, with the forum clause reaching the other Transaction Documents. Under §11.12, the TSA controls on the terms, fees and performance of the Transition Services. That is a single, consistent regime and a standard clause. The SPA does not say what governing law or forum the TSA uses. The conflict depends on TSA §12.8, which applies Delaware law and gives exclusive jurisdiction to the Delaware Court of Chancery, and that document is not provided. An associate reading only the SPA might flag that §11.12 could let a different TSA forum clause prevail. They could not see that an actual conflicting regime exists, or the resulting risk to Buyer of parallel New York and Delaware proceedings."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Side Letter §2.1: \"Section 3.3 (Capitalization) of the Purchase Agreement is hereby deleted in its entirety and replaced with the following: '3.3 Intentionally Omitted.'\" §2.2 inserts the capitalization representation as new \"Section 3.25 (Capitalization; Subsidiaries)\". §5.3: \"Except as expressly amended by Section 2, the Purchase Agreement remains unchanged.\" SPA §1.1 still reads: \"Fundamental Representations means the representations and warranties in Section 3.1 (Organization), Section 3.2 (Authority), Section 3.3 (Capitalization), Section 3.13 (Taxes) and Section 3.22 (Brokers).\" SPA §9.5(d): \"The Deductible and the Cap shall not apply to Losses arising out of Fraud or out of any inaccuracy in or breach of any of the Fundamental Representations.\"",
+            "reason": "The problem is present and hurts Buyer, the firm's client. Seller gives the capitalization and title representations and owes the indemnity under SPA §9.2(a). The Side Letter controls under SPA §11.12. It empties Section 3.3 and moves the capitalization representation to new Section 3.25, but it never adds Section 3.25 to the Fundamental Representations definition. Side Letter §5.3 leaves that definition unchanged. Side Letter §5.4 treats breaches of Section 3.25 as ordinary Article III breaches 'subject to Article IX.' As a result, the share-title and capitalization representations, including §3.25(b) and (d), lose their Fundamental status. Seller's liability for a title defect would then be subject to the $1,395,000 Deductible and the $18,600,000 Cap. The claim period would also fall from six years to the 18-month general survival period. That is contrary to the LOI §3.3(b), which treats capitalization as a fundamental representation with six-year survival. No provision in the folder fixes this. The documents are unsigned execution drafts for a simultaneous signing and closing, so Buyer can still fix it by amending the definition or the Side Letter.",
+            "alone": {
+              "seller_side_letter.md": {
+                "findable": false,
+                "evidence": "2.1 Section 3.3. Section 3.3 (Capitalization) of the Purchase Agreement is hereby deleted in its entirety and replaced with the following: \"3.3 Intentionally Omitted.\" ... 5.4 ... In each case such matters are subject to Article IX of the Purchase Agreement.",
+                "reason": "The side letter shows that the capitalization representation is moved out of Section 3.3 (now 'Intentionally Omitted') into a new Section 3.25. It also shows that breaches of 3.25 are routed to SPA §9.2(a) 'subject to Article IX'. A careful associate might suspect that renumbering a capitalization rep is risky. But nothing in this document says that 'Fundamental Representations' are defined by reference to Section 3.3, that Fundamental Representations are carved out of a Cap or get extended survival, that the Cap is $18,600,000, or that general survival is 18 months. The side letter never uses the term 'Fundamental Representations' and does not mention the Cap or survival periods. On its face, the change reads as an expansion favourable to Buyer. The fact that this hurts the client (the title rep losing fundamental status and becoming capped and short-lived) depends entirely on SPA §§1.1, 9.1 and 9.5(d), which are not in this document."
+              },
+              "stock_purchase_agreement_execution_draft.md": {
+                "findable": false,
+                "evidence": "Fundamental Representations means the representations and warranties in Section 3.1 (Organization), Section 3.2 (Authority), Section 3.3 (Capitalization), Section 3.13 (Taxes) and Section 3.22 (Brokers).",
+                "reason": "Read alone, the SPA protects Buyer. Section 3.3 (Capitalization) is a Fundamental Representation, so a breach of it is excluded from the $18.6M Cap under §9.5(d) and survives six years under §9.1. The SPA does show that a Side Letter 'relating to certain of the representations and warranties in Article III' exists and that it prevails over the SPA under §11.12. A careful associate could therefore flag a general risk that the Side Letter changes Article III. What the SPA does not show is the problem itself: that the Side Letter replaces §3.3 with 'Intentionally Omitted', moves capitalization into a new §3.25, and leaves the Fundamental Representations definition unchanged. Without those terms, the loss of uncapped, six-year protection for title to the Shares cannot be seen."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "TSA §1.1: \"'Cost' means, with respect to any Transition Service, Provider's fully burdened cost of providing such Transition Service... an allocation of Provider's general and administrative overhead, facilities, information technology and depreciation expense... plus fifteen percent (15%).\" TSA §4.1: \"Recipient shall pay Provider fees for each Transition Service equal to Cost.\" SPA §1.1: \"Cost means Seller's actual out-of-pocket cost, without markup or overhead allocation.\" SPA §6.9: \"Seller shall provide... the Transition Services to the Company at Cost during the Transition Period in accordance with the Transition Services Agreement.\" SPA §11.12: \"provided that the Transition Services Agreement shall control with respect to the terms, fees and performance of the Transition Services.\"",
+            "reason": "The two documents define 'Cost' in conflicting ways. This is not a definition scoped to one document being read into the other. Each document defines the term for itself, and the SPA's own precedence clause (§11.12) expressly makes the TSA control on fees. So the TSA's 'fully burdened cost plus 15%' governs pricing. That overrides the Buyer's SPA commitment to out-of-pocket cost with no markup or overhead, a commitment also reflected in LOI §4.1 ('Seller's actual cost'). The fees are paid by Recipient (Coldline), which becomes Buyer's wholly owned subsidiary at Closing, so the extra cost falls economically on the client. Nothing in the folder cures this. TSA §1.2 removes the contra proferentem presumption, which undercuts any argument based on who drafted the clause. Both documents are still seller's-counsel execution drafts with the Effective Date blank, and no record shows Buyer accepted the result. The point is therefore live and actionable: Buyer can conform the TSA definition or carve fees out of §11.12.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"Cost\" means, with respect to any Transition Service, Provider's fully burdened cost of providing such Transition Service. Fully burdened cost includes ... an allocation of Provider's general and administrative overhead, facilities, information technology and depreciation expense, ... plus fifteen percent (15%).\" (§1.1); \"Recipient shall pay Provider fees for each Transition Service equal to Cost.\" (§4.1)",
+                "reason": "The TSA alone shows that fees equal a fully burdened cost with allocated overhead plus a 15% markup. It also notes that Schedule A fee figures are non-binding estimates. Read by itself, that is an ordinary, if seller-friendly, cost-plus pricing term. The TSA does not show the actual problem. It does not show that SPA §1.1 defines Cost as out-of-pocket cost without markup or overhead. It does not show that SPA §6.9 promised Transition Services 'at Cost' on that basis. It does not show that SPA §11.12 makes the TSA control on fees. The TSA does say that undefined capitalized terms take their SPA meanings, but Cost is defined in the TSA itself, so nothing on its face reveals a conflicting definition. Seeing that Buyer's no-markup commitment is overridden requires the SPA."
+              },
+              "stock_purchase_agreement_execution_draft.md": {
+                "findable": false,
+                "evidence": "Cost means Seller's actual out-of-pocket cost, without markup or overhead allocation, incurred in providing the applicable service to the Company, as reasonably documented by Seller. ... Seller shall provide, or cause its Affiliates to provide, the Transition Services to the Company at Cost during the Transition Period in accordance with the Transition Services Agreement. ... provided that the Transition Services Agreement shall control with respect to the terms, fees and performance of the Transition Services.",
+                "reason": "Read alone, the SPA looks favourable to Buyer. Section 1.1 defines Cost as out-of-pocket cost with no markup or overhead, and §6.9 requires the Transition Services to be provided at Cost. Section 11.12 does let the TSA control on fees, so an associate might flag a general risk that the TSA could set different pricing. But nothing in the SPA shows that the TSA actually does so. The problem only exists because TSA §1.1 defines Cost as fully burdened cost plus 15%, and TSA §4.1 prices the services on that basis. That conflicting definition, and the resulting fee increase, can only be seen in the TSA, which was not provided."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "TSA §11.3: \"Recipient may not assign or transfer this Agreement or any of its rights or obligations hereunder, whether by operation of law or otherwise, without the prior written consent of Provider. Provider may assign, delegate or subcontract this Agreement or any of its rights or obligations hereunder, including the performance of any Transition Service, in whole or in part, to any Person without the consent of Recipient.\"",
+            "reason": "The problem is present and still actionable for Buyer.\n\n- **One-sided clause.** The restriction on assignment binds only Coldline, which after Closing is Buyer's subsidiary. Sogeirt may assign, delegate or subcontract any Transition Service to \"any Person\" without Coldline's consent. There is no exclusion for competitors and no requirement to vet the assignee.\n- **What would pass to the assignee.** §8.2 expressly carries the license over Recipient Data and Company Intellectual Property to \"a permitted assignee or subcontractor under Section 11.3.\" Recipient Data includes customer pricing, CDU design files, bills of material and employee payroll data, so all of it would travel with the services.\n- **Nothing elsewhere in the TSA cures it.**\n  - The confidentiality and data provisions (Articles 6 and 7, including Provider's responsibility for subcontractors under §7.2) limit use of the data after transfer. They do not give Coldline any say over who receives the services or the data.\n  - The only assignee-related condition anywhere in the folder is §7.2's requirement that disclosees be bound by confidentiality. It says nothing about competitors.\n- **The SPA does not cure it either.**\n  - SPA §11.6 governs assignment of the SPA only.\n  - SPA §11.12 makes the TSA control on the terms and performance of the Transition Services.\n  - The non-compete in SPA §6.2 restricts Seller's own business. It does not stop Seller from delegating the services to a third-party competitor.\n- **Still open to negotiate.** The document is a Seller-prepared execution draft that has not yet been signed. Buyer can still require Recipient consent, a competitor carve-out, or a reciprocal right for Coldline to assign to an Affiliate of Buyer or a successor."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F3, which only issue I4 uses: a memo that misses I4 need not state it"
+        ],
+        "ranking_facts": [
+          "criterion C8 asks for the whole ranking in fact F7 ('Side Letter, then SPA, then TSA; TSA controls on terms, fees and performance of Transition Services'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.09,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

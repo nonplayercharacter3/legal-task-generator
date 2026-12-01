@@ -1,0 +1,161 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 2,
+  "errors": 0,
+  "resumed": 2,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 2,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 2,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s82-m0001",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s82-m0002",
+      "accepted": false,
+      "failed_gate": "leak_check",
+      "reason": "hits: [{\"issue\": \"I3\", \"phrase\": \"Dethwick Employment Agreement\", \"in\": \"dethwick_employment_agreement.md\"}]",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    },
+    {
+      "matter_id": "s82-m0003",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    }
+  ],
+  "model_calls": {
+    "drafter": {
+      "calls": 8,
+      "input_tokens": 406036,
+      "output_tokens": 101387,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 1,
+      "input_tokens": 102500,
+      "output_tokens": 4401,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 1,
+      "input_tokens": 2046,
+      "output_tokens": 409,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 4,
+      "input_tokens": 380132,
+      "output_tokens": 3126,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 4,
+      "input_tokens": 66433,
+      "output_tokens": 2999,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 1,
+      "input_tokens": 1304,
+      "output_tokens": 143,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "seed genetics": 1,
+      "orthopedic implants": 1,
+      "data center cooling": 1
+    },
+    "agreement_types": {
+      "stock purchase agreement": 2,
+      "asset purchase agreement": 1
+    },
+    "issue_types": {
+      "defined_term_inconsistency": 2,
+      "survival_gap": 2,
+      "governing_law_mismatch": 2,
+      "liability_cap_carveout": 2,
+      "uncapped_indemnity": 2,
+      "missing_assignment_restriction": 2,
+      "expired_notice_window": 1,
+      "change_of_control_consent": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}
