@@ -75,6 +75,15 @@ def test_batch_waits_for_a_usage_limit_then_resumes(ws, monkeypatch):
     assert json.loads((ws / "runs/b5/report.json").read_text())["errors"] == 0 and (ws / "runs/b5/tries").is_dir()
 
 
+def test_wait_ends_by_the_wall_clock_after_the_laptop_slept(monkeypatch):
+    clock = iter([0, 7200])  # the first sleep spans two hours of wall time (the laptop slept)
+    monkeypatch.setattr(batch.time, "time", lambda: next(clock, 7200))
+    slept = []
+    a = __import__("argparse").Namespace(retry_wait=60)
+    assert batch._wait(a, "HTTP 500: b'oops'", __import__("pathlib").Path("no-stop-file"), slept.append, "t") is None
+    assert slept == [batch.HEARTBEAT]  # not the five more heartbeats a sleep counter would still owe
+
+
 def test_batch_stops_on_an_nrp_refusal(ws, monkeypatch):
     class Refused(FakeModel):
         def complete(self, role, system, user):

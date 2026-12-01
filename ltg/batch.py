@@ -359,9 +359,12 @@ def _wait(args, text: str, stop: Path, sleep, what: str) -> str | None:
     wait = limit_wait(text, args.retry_wait * 60)
     log(f"{what}: " + ("usage limit" if wait is not None else "errors") + f", waiting {(wait or args.retry_wait * 60) / 60:.0f} min")
     left = wait if wait is not None else args.retry_wait * 60
+    end = time.time() + left
     while left > 0:
         sleep(min(left, HEARTBEAT))
-        left -= HEARTBEAT
+        # Wall clock too: time.sleep does not advance while the laptop sleeps, so a wait would otherwise resume
+        # after waking with its whole remainder still to go (2026-11-30: a 143-minute wait spanning 14 hours asleep).
+        left = min(left - HEARTBEAT, end - time.time())
         if stop.exists():
             log(f"{what}: stop file {stop} found")
             return "stopped"
