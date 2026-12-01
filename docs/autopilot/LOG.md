@@ -316,3 +316,12 @@ Dated, append-only. One entry per iteration.
 - Started referee audit of 4 random 71-78 tasks (PID 69885, `runs/audit_v3_s71-78`, Opus via pilot_generate_v3) and
   the strong-model check: Opus solves s73-m0002, s76-m0001, s78-m0003 once (PID 71236, copies in
   `runs/strong_v3_s71-78`, Opus as solver, 1 attempt).
+
+## 2026-11-30 17:40, iteration 45
+- Referee audit s71-78 ended: 4 of 4 clean, always-failed criteria 3 genuine misses, 0 too strict, 0 broken
+  (`docs/research/referee_audit_v3_s71-78.json`). First audit after PR #55.
+- Strong-model check hit the Claude session limit at 15:23 (resets 17:20) before scoring anything; rerun with
+  `ltg label` at 17:35 (PID 47015).
+- Chained batch v3 seeds 79-86 to start when the strong check ends (PID 47365, log `runs/batch_v3_s79-86.log`).
+  Laptop on AC power.
+- Lab mate: #36 open, assigned, no activity since 2026-11-23; order unchanged.

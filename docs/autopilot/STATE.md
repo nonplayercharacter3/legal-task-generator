@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-11-30 15:20, autopilot iteration 44.
+Last updated: 2026-11-30 17:40, autopilot iteration 45.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -41,12 +41,17 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- Referee audit of 4 random tasks from seeds 71-78 (first audit after PR #55): PID 69885, log
-  `runs/audit_v3_s71-78.log`, out `runs/audit_v3_s71-78`, started 15:12, about 15 min.
-- Strong-model check: Opus solves s73-m0002, s76-m0001, s78-m0003 once each (copies in `runs/strong_v3_s71-78`,
-  temp config `runs/strong_v3_s71-78/opus_solver.toml`, Opus solver, 1 attempt, 50 steps), PID 71236, log
-  `runs/strong_v3_s71-78.log`, started 15:16, expected end about 17:00. The real labels are untouched.
+- Strong-model check, rerun 17:35 after a Claude session limit stopped it at 15:23 (all 3 pending, nothing scored):
+  Opus solves s73-m0002, s76-m0001, s78-m0003 once each (copies in `runs/strong_v3_s71-78`, temp config
+  `runs/strong_v3_s71-78/opus_solver.toml`), PID 47015, log `runs/strong_v3_s71-78.log`, expected end about 19:00.
+- Batch v3 seeds 79-86 (first with PR #58), chained: PID 47365 waits for 47015, then runs `ltg batch --config
+  configs/pilot_generate_v3.toml --seeds 79-86 --out-pattern "runs/pilot{seed}_v3" --label-config
+  configs/pilot_nrp_solver.toml`, log `runs/batch_v3_s79-86.log`, expected end about 2026-12-01 14:00.
 - Batch s71-78 ended 14:59 (exit 0, all seeds committed, last 8399b2d).
+
+## Level 1 referee audit, v3 seeds 71-78 (4 tasks, first after PR #55, 2026-11-30)
+- 4 of 4 clean (s71-m0003, and one each from seeds 75, 77, 78); always-failed criteria: 3 genuine misses, 0 too
+  strict, 0 broken. Summary in `docs/research/referee_audit_v3_s71-78.json`. v3 after PR #55: 4 of 4; overall v3 8 of 12.
 
 ## Seeds 71-78 (v3, before PR #58; read 2026-11-30)
 - Kept 14 of 24: 2, 2, 2, 2, 1, 2, 1, 2. Labels: 0.00: 10, 0.33: 1, 0.67: 2, 1.00: 1.
@@ -114,15 +119,15 @@ agent. Full definition of done: PROMPT.md.
   s70-m0002 now 1/3 with I1 ungraded. No new prompt fix: the classes are what PR #55 targets; measure it first.
 
 ## Next
-1. When the audit and strong check end: read both. Opus failing the same item as Qwen -> send to the referee /
-   `scripts/drop_criteria.py`. Decide M4 cycle 1 from audit (target 90% clean) plus level 2 above (passes but the
-   soft checklist size).
-2. Then start `ltg batch` v3 seeds 79-86 (first with PR #58), out `runs/pilot{seed}_v3`, overnight. Close #56 once it
-   runs through a night.
+1. When the strong check ends: read it. Opus failing the same item as Qwen -> send to the referee /
+   `scripts/drop_criteria.py`. Then decide M4 cycle 1: audit after PR #55 is 4 of 4 clean, level 2 passes except the
+   soft checklist size; level 3 for v3 still to run.
+2. Batch 79-86 runs after it (chained). Close #56 once it runs through a night. Read its rejections; count
+   findable-alone (PR #58's target; 5 of 24 in 71-78).
 3. Level 3 through LAB's harness for v3 (set `ours_v3`) in the day, not during a batch.
 4. Lab mate labels his seeds 500-507 (issue #36, no reply since the reopen on 2026-11-23); do not label them here.
-   When he finishes, post his next order in the same iteration: v3 seeds 508-515 if the s71-78 audit is clean
-   enough, else 8 more seeds on v2. Test-run first.
+   When he finishes, post his next order in the same iteration: v3 seeds 508-515 (the s71-78 audit was clean).
+   Test-run first.
 
 ## Needs Sirui
 - #56 (2026-11-29): laptop asleep with lid closed on battery; batch s71-78 stalled. Plug in and open the lid.
