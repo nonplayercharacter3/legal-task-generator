@@ -1,0 +1,170 @@
+{
+  "matter_id": "s81-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 5,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 1.1: \"'Fundamental Representations' means the representations and warranties set forth in Sections 4.1, 4.2 and 4.3.\" Section 9.5(c): \"The limitations set forth in Section 9.5(a) and the Basket shall not apply to Losses arising from Fraud or from any inaccuracy in or breach of a Fundamental Representation.\" LOI ¶5.2: \"The representations and warranties of Seller regarding organization, authority, title to Purchased Assets, and taxes will be 'Fundamental Representations.' Seller's liability for any breach of the Fundamental Representations will be capped only at Purchase Price.\"",
+            "reason": "The problem is present. The APA definition of Fundamental Representations covers only organization, authority and no-conflicts (Sections 4.1 to 4.3). It leaves out the title representation (Section 4.7) and the tax representation (Section 4.15), even though LOI ¶5.2 expressly made both of them fundamental. As a result, claims for breach of those two representations are subject to the $4.2M cap (Section 9.5(a)) and the $210K Basket. Under Section 9.1 they survive only 12 months, and under Section 9.6 they can be recovered only from escrow. Seller gives these indemnities and Buyer, the client, bears the shortfall.\n\nThe defect is only partly mitigated. Buyer will have title insurance under Section 7.2(e). Seller's own pre-Closing taxes may also fall within Excluded Liabilities, which Section 9.2(c) indemnifies without the cap. Even so, a breach of the title and tax representations themselves remains capped and short-lived, contrary to the agreed deal terms.\n\nThe APA is still an execution draft that has not been signed. The latest date in the folder is the December 1, 2026 checklist. Buyer can therefore still fix the definition before signing, so the issue remains actionable."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 8.2: \"Recipient shall indemnify, defend and hold harmless Provider and its Affiliates and their respective Representatives from and against all Losses arising out of or relating to the Services or Recipient's receipt or use of the Services, including any claims by guests, group customers, travel agents, Governmental Authorities or other third parties concerning reservations, rates, bookings or Hotel Guest Data, except to the extent resulting from Provider's gross negligence or willful misconduct.\" Section 8.4(a): \"Provider's aggregate liability arising out of or relating to this Agreement and the Services ... shall not exceed the total Service Fees paid by Recipient to Provider under this Agreement in the twelve (12) months immediately before the event giving rise to the liability.\"",
+            "reason": "Tumuv is the Recipient, so it gives the Section 8.2 indemnity. The only carve-out is Provider's gross negligence or willful misconduct. Losses caused by Tegart's ordinary negligence in running the reservation and guest-data systems therefore stay with Tumuv, including third-party guest-data claims. Section 8.4 limits only Provider's liability: (a) caps it at 12 months' fees and (b) excludes consequential damages. Nothing limits Recipient's liability. Section 8.1 makes the imbalance worse, because Tegart indemnifies Tumuv only for gross negligence, willful misconduct or breach of Section 5.2. The other documents do not cure this. Section 8.6 takes TSA claims out of the APA Article 9 limits and the escrow. The APA does not address TSA indemnity, so APA Section 12.4 (order of precedence) has nothing to override. The TSA is still an execution draft that has not been signed, so Tumuv can still negotiate the point."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "APA Section 9.1: \"the representations and warranties contained herein shall survive the Closing and shall remain in full force and effect until the date that is twelve (12) months following the Closing Date.\" APA Section 9.6: \"Any Losses payable to a Buyer Indemnitee pursuant to Section 9.2(a) (other than Losses arising from Fraud or from any inaccuracy in or breach of a Fundamental Representation) shall be satisfied solely from the Escrow Funds, and the Escrow Funds shall be the sole and exclusive source of recovery of the Buyer Indemnitees for such Losses.\" Escrow Agreement Section 4.2: \"On the date that is nine (9) months after the Closing Date (the \"Release Date\") ... the Escrow Agent shall release to Seller all Escrow Funds then remaining, less ... the aggregate Claim Amounts of all Claim Notices delivered to the Escrow Agent before the Release Date.\" APA Section 12.4: \"the Escrow Agreement shall control with respect to the holding and release of the Escrow Funds.\"",
+            "reason": "The gap is real and hurts Buyer (Tumuv), the firm's client.\n\n1. **Survival runs to 12 months.** Section 9.1 lets Buyer assert claims on general representations for twelve months after Closing.\n2. **The escrow is the only source of recovery.** Section 9.6 makes the Escrow Funds the sole and exclusive source for those claims. Section 9.7 makes Article 9 the exclusive remedy, so Buyer cannot recover from Seller directly.\n3. **The escrow empties at 9 months.** Escrow Agreement Section 4.2 releases all unclaimed funds to Seller nine months after Closing. Under Section 4.3, Claim Notices can only be delivered before that Release Date.\n4. **The APA does not fix this.** Section 12.4 says the Escrow Agreement controls on release, so the APA cannot override the nine-month release.\n5. **Result.** A breach of a non-fundamental representation first discovered in months 9 to 12 is still a valid claim on paper, but there is no fund left to pay it. Buyer's practical survival period shrinks from 12 to 9 months. This also departs from LOI Paragraph 5.3, which set twelve-month survival with the escrow securing Seller's indemnity.\n6. **Nothing cures it.** No other document in the folder reconciles the two periods. Both the APA and the Escrow Agreement are still execution drafts, so the client can still fix the problem before signing, for example by moving the release to 12 months or allowing direct recourse against Seller after release.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.1: \"the representations and warranties contained herein shall survive the Closing and shall remain in full force and effect until the date that is twelve (12) months following the Closing Date\"; Section 9.6: \"the Escrow Funds shall be the sole and exclusive source of recovery of the Buyer Indemnitees for such Losses\"; Section 12.4: \"the Escrow Agreement shall control with respect to the holding and release of the Escrow Funds.\"",
+                "reason": "From the APA alone, a reader can see three things. General representations survive for twelve months. Recovery for non-fundamental representation claims comes only from the Escrow Funds. The Escrow Agreement, not the APA, controls when those funds are held and released. That flags a dependency worth checking. But the APA nowhere states when the escrow is released. The nine-month release date, with holdbacks only for Claim Notices already delivered, is in Escrow Agreement Section 4.2, which I was not given. Without that release date, nothing in the APA shows that funds leave escrow before the survival period ends, so the gap between months 9 and 12 cannot be seen from this document alone."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "On the date that is nine (9) months after the Closing Date (the \"Release Date\") ... the Escrow Agent shall release to Seller all Escrow Funds then remaining, less the sum of (a) the aggregate Claim Amounts of all Claim Notices delivered to the Escrow Agent before the Release Date that ... have not been paid to Buyer ...",
+                "reason": "This document alone shows that the escrow pays out to Seller nine months after Closing. It holds back only amounts for Claim Notices delivered before that date, and Claim Notices may be given only before the Release Date. It does not show three facts the problem depends on: (1) general representations survive for twelve months under APA Section 9.1; (2) under APA Section 9.6 the escrow is Buyer's sole and exclusive source of recovery for non-fundamental representation claims; and (3) under APA Section 12.4 the Escrow Agreement controls on release. Recital B says only that the fund is 'available to satisfy' Article 9 claims, not that it is the exclusive remedy. Without the APA, an associate cannot tell that the nine-month release is shorter than the survival period, or that claims arising in months 9 to 12 would have no source of recovery. Read alone, the release could look like an ordinary escrow term with Buyer still able to recover directly from Seller."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "TSA Section 12.3: \"Neither Party may assign this Agreement or any of its rights under it, or delegate any of its obligations under it, without the prior written consent of the other Party, except to a Permitted Assignee.\" TSA Section 1.1: \"'Permitted Assignee' has the meaning given to such term in the Purchase Agreement.\" APA Section 1.1: \"'Permitted Assignee' means, with respect to any party, (a) any Affiliate of such party, or (b) any Person that acquires all or substantially all of the assets or equity of such party or of the business unit of such party to which the applicable agreement relates.\"",
+            "reason": "The problem is present and actionable for Tumuv.\n\n- **The import is deliberate, not a scoping error.** The TSA itself adopts the APA definition of Permitted Assignee. The APA definition is generic: it applies \"with respect to any party\" and refers to \"the applicable agreement.\" So reading it into the TSA is correct.\n- **Tegart can assign without Tumuv's consent.** Under TSA Section 12.3, Tegart, as Provider, may assign or delegate the TSA to an Affiliate or to any buyer of Tegart or of its business unit.\n- **The buyer could be a competitor.** The recitals confirm that Tegart keeps operating competing boutique hotels. An acquirer would then run Tumuv's reservations, rate strategy and Hotel Guest Data.\n- **The TSA lacks the APA's protections.** APA Section 12.6 requires written notice, gives a reasonableness standard for consent, and keeps the assignor jointly and severally liable. TSA Section 12.3 has none of these, and it has no competitor carve-out.\n- **Nothing else cures it.** APA Section 12.6 governs assignment of the APA only, so APA Section 12.4's precedence clause does not fill the gap. The data and confidentiality covenants bind only the assignee and do not prevent the transfer.\n- **It can still be fixed.** The TSA is an unsigned execution draft as of December 1, 2026, so Tumuv can still negotiate the point.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Neither Party may assign this Agreement or any of its rights under it, or delegate any of its obligations under it, without the prior written consent of the other Party, except to a Permitted Assignee. (Section 12.3); \"Permitted Assignee\" has the meaning given to such term in the Purchase Agreement. (Section 1.1)",
+                "reason": "From the TSA alone, a reader can see three things. Provider may assign or delegate without consent to a \"Permitted Assignee.\" Recital B says Provider keeps operating its own boutique hotels. The TSA has no clause keeping the assignor liable and no competitor exclusion. But the TSA does not say who counts as a Permitted Assignee; it only points to the Purchase Agreement. The problem depends on that definition covering any acquirer of all or substantially all of Tegart's assets, equity or business unit, which could be a competing hotel operator. That definition is in the APA, which we do not have. If the term were limited to, say, wholly owned subsidiaries that stay under Provider's control, the exception would cause little harm. An associate could note that the term needs checking, but could not tell from this document that it lets the TSA pass to a competitor without Tumuv's consent."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Permitted Assignee\" means, with respect to any party, (a) any Affiliate of such party, or (b) any Person that acquires all or substantially all of the assets or equity of such party or of the business unit of such party to which the applicable agreement relates.",
+                "reason": "The APA contains the broad Permitted Assignee definition, which also mentions 'the applicable agreement'. But in the APA the definition does no harm. Section 12.6 states that 'No assignment shall relieve the assigning party of any of its obligations hereunder, and the assigning party shall remain jointly and severally liable with its assignee.' The APA does not contain the TSA's assignment clause. It does not show that the TSA adopts this definition, or that the TSA lacks a competitor exclusion and lacks continuing assignor liability. Those are the facts that would let Tegart pass the reservation, rate and guest-data services to a competing buyer without Tumuv's consent. A reader of the APA alone could at most guess that the TSA might reuse the term. The actual problem only appears in the TSA."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Escrow Agreement Section 10.2: \"Any legal suit, action or proceeding arising out of or relating to this Agreement, including any dispute concerning entitlement to the Escrow Funds or any part of them, shall be instituted exclusively in the Court of Chancery of the State of Delaware...\" Section 10.1 also selects Delaware law. APA Section 12.10, by contrast, says \"Any legal suit, Action or proceeding arising out of or based upon this Agreement, the Ancillary Agreements or the transactions contemplated hereby or thereby shall be instituted exclusively in the state or federal courts located in New York County, New York.\" APA Section 12.9 selects New York law. APA Section 12.4 provides that \"the Escrow Agreement shall control with respect to the holding and release of the Escrow Funds.\"",
+            "reason": "The conflict is real and nothing in the folder cures it. The APA defines the Escrow Agreement as an Ancillary Agreement and sends any proceeding under it exclusively to New York courts under New York law. The Escrow Agreement sends any dispute over entitlement to the Escrow Funds exclusively to Delaware Chancery under Delaware law. Section 12.4 resolves conflicts in favor of the APA except on holding and release of the Escrow Funds, where the Escrow Agreement controls. As a result, the Delaware forum governs release disputes, while the merits of the underlying indemnity claim stay in New York. This matters to Tumuv because APA Section 9.6 makes the escrow the sole source of recovery for general representation claims and the first source for all other claims. Tumuv could have to litigate the merits in New York and then fight again in Delaware for release of the funds, with a risk of inconsistent results and delay on its own indemnity recoveries. Both documents are still execution drafts and the closing checklist shows the Escrow Agreement is not yet signed, so Tumuv can still align the two provisions."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "APA Section 1.1: \"'Restricted Period' has the meaning given to such term in the Key Employee Agreement.\" APA Section 6.9(a): \"During the Restricted Period, Seller shall not, and shall cause its Affiliates and the Seller Principal not to, directly or indirectly, (i) engage in, own, operate, manage, franchise, brand or acquire any Competing Business within the Restricted Territory...\" KEA Section 1.1: \"'Restricted Period' means the Employment Period and the period of six (6) months following the termination of Executive's employment with the Company for any reason, whether by the Company or by Executive, and whether with or without Cause or Good Reason.\"",
+            "reason": "The problem is present and actionable for Tumuv. The APA borrows its 'Restricted Period' definition from the KEA. In the KEA that term is an employment-based period: the Employment Period plus six months after termination. Seller's sale-of-business non-compete in APA 6.9 therefore lasts only as long as Kettering stays employed plus six months. If she resigns or is terminated early, Seller, its Affiliates and Kettering are free to compete with the acquired Hotels shortly after Closing. That undercuts the goodwill Buyer pays for under APA 2.1(i). It also conflicts with LOI Paragraph 6.1, which called for a five-year Seller non-compete that Seller countersigned and Kettering acknowledged. The cross-reference is express, not a definition limited to one document, so it does govern the APA covenant. Nothing in the folder cures it. APA 6.9(d) reformation only reduces scope and cannot extend it. The documents are still execution drafts and the matter date is December 1, 2026, so Buyer can still fix this by defining a fixed five-year period from Closing in the APA.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Restricted Period\" has the meaning given to such term in the Key Employee Agreement.",
+                "reason": "The APA shows that the duration of Seller's Section 6.9 non-compete is set by a term borrowed from the Key Employee Agreement, an employment contract with the Seller Principal. A careful associate might flag that cross-reference as risky drafting. But the APA does not say what the KEA definition is. The harm depends on the KEA defining the Restricted Period as the Employment Period plus six months, so that the Seller's non-compete could end shortly after Closing if Kettering leaves. That definition is not in this document. The five-year term from the LOI also comes from a document not provided. From the APA alone, the non-compete could run for any length, including five years or more."
+              },
+              "key_employee_agreement.md": {
+                "findable": false,
+                "evidence": "\"Restricted Period\" means the Employment Period and the period of six (6) months following the termination of Executive's employment with the Company for any reason, whether by the Company or by Executive, and whether with or without Cause or Good Reason.",
+                "reason": "On its own, the KEA defines 'Restricted Period' as employment plus six months and applies it only to Kettering's personal covenants in Section 10. That is an ordinary term for an executive non-compete and is not a problem for the client by itself. The document does not show that APA Section 1.1 imports this definition into Seller's sale-of-business non-compete in APA Section 6.9. Nor does it show that the LOI called for a five-year Seller non-compete. The harm, that Seller's non-compete could end months after Closing if Kettering leaves early, only appears once the APA cross-reference is read alongside this definition."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F2, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.07,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
