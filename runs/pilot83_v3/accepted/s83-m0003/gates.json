@@ -1,0 +1,176 @@
+{
+  "matter_id": "s83-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "DPA §8.2: \"Supplier shall defend, indemnify and hold harmless the Customer Indemnitees from and against all Losses arising out of or relating to any Security Incident ... whether or not those Losses arise from a Claim ... (f) Customer's lost profits, lost revenue and loss of goodwill ... Supplier's obligations under this Section 8.2 constitute an indemnification obligation under Section 10 of the Agreement.\" Supply Agreement §11.2: \"Nothing in this Section 11 limits either Party's obligations under Section 10 (Indemnification)...\"",
+            "reason": "The problem is present and hurts Gleitart. Only Gleitart, as Supplier, gives the DPA §8.2 indemnity. It covers first-party losses as well as third-party claims, and it applies to 'any' Security Incident, including a merely suspected one, whether or not Gleitart was at fault. Section 8.2 labels this indemnity a Section 10 indemnification obligation. Section 11.2 of the Agreement says nothing in Section 11 limits Section 10 obligations, so the indemnity escapes the 12-month-fees cap in §11.1. It also escapes the §11.3 exclusion of lost profits, revenue and goodwill, because §11.2 covers all of Section 11. Agreement §17.4 gives the DPA precedence on matters arising under it, which reinforces this reading. The only insurance backstop is $2M of cyber cover under §12.1(f), and §12.4 says insurance does not limit liability. The result is open-ended data-breach exposure for a dairy supplier whose role is only incidental data processing. Nothing in the folder cures or limits this. The Agreement and the DPA remain in force, and the October 2026 notice letter confirms the DPA continues unchanged. The issue therefore remains live and could be raised, for example in renegotiation or when Gleitart seeks Trisourt's consent to the Change of Control.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Supplier's obligations under this Section 8.2 constitute an indemnification obligation under Section 10 of the Agreement.",
+                "reason": "On its own, the DPA shows that Gleitart gives a one-way indemnity for any Security Incident. It covers first-party losses not tied to a Claim, regulatory fines, notification and credit-monitoring costs, and Trisourt's lost profits and loyalty-program attrition. It also shows that this indemnity is labeled a Section 10 obligation under the Supply Agreement. A careful associate would flag the indemnity as broad and one-sided. What the DPA does not show is the harm described: that the obligation is uncapped. The DPA says nothing about liability caps. Only the Supply Agreement shows that its Section 11.2 carves Section 10 indemnities out of the 12-month-fees cap in Section 11.1. Without that document, the associate cannot tell whether labeling the indemnity a Section 10 obligation helps or hurts Gleitart, or whether the indemnity is capped at all."
+              },
+              "gleitart_trisourt_supply_agreement.md": {
+                "findable": false,
+                "evidence": "Nothing in this Section 11 limits either Party's obligations under Section 10 (Indemnification), or either Party's liability for (a) its gross negligence, fraud or willful misconduct, (b) its breach of Section 14 (Confidentiality), or (c) Customer's obligation to pay for Products and Seasonal Items delivered and accepted under this Agreement.",
+                "reason": "Read alone, the Supply Agreement shows that Section 10 indemnities sit outside the Section 11.1 cap. But those indemnities are limited to third-party Claims and are largely mutual, which is a market-standard carve-out. Section 13.3 and Section 14.7 only refer to the DPA for how personal data is handled. Nothing here mentions a Security Incident indemnity, first-party Losses such as Trisourt's own lost profits, or regulatory fines. Nothing says any DPA obligation counts as a Section 10 indemnity. The one-sided, uncapped data-breach exposure only appears from DPA Section 8.2, which pulls itself into Section 10. That document is not provided, so an associate could not see the problem from this agreement alone."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "DPA §12.1: \"This Addendum, and any dispute arising out of or relating to it, including any dispute concerning a Security Incident or Supplier's obligations under Section 8, shall be governed by and construed in accordance with the laws of the State of Illinois\"; DPA §12.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state courts located in Cook County, Illinois\". Supply Agreement §17.1/17.2 choose \"the laws of the State of New York\" and \"the exclusive jurisdiction of the state and federal courts located in New York County, New York\"; §17.4: \"(a) the DPA shall prevail as to any matter arising under it\".",
+            "reason": "The problem is present. Read together, the two documents split one supply relationship between two governing laws and two exclusive forums. The DPA chooses Illinois law and Cook County state courts. The Supply Agreement chooses New York law and New York County courts. Supply Agreement §17.4 does not resolve the conflict. Instead, it makes the DPA's Illinois choice control for any matter arising under the DPA. That matter includes Gleitart's uncapped §8.2 Security Incident indemnity. That indemnity expressly includes Trisourt's lost profits and loss of goodwill, and DPA §8.2 makes it an indemnification obligation under Agreement §10. A single dispute, such as a breach tied to a Recall notification, could therefore have to be fought in two exclusive forums under two laws, with a risk of parallel proceedings. Gleitart's largest exposure would also be litigated in Trisourt's home forum and home law. Two further points sharpen the mismatch. Only the Agreement has a jury waiver (§17.3) and pre-suit escalation (§17.5). The DPA's forum is state-court-only, while the Agreement's includes federal courts. Nothing in the folder cures or limits this, and it is not shown to be intentional. The issue is still actionable: both contracts are in force through at least the Initial Term ending in 2028. Gleitart can also seek an aligning amendment, for example while dealing with Trisourt over the Fenwold change of control.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "This Addendum, and any dispute arising out of or relating to it, including any dispute concerning a Security Incident or Supplier's obligations under Section 8, shall be governed by and construed in accordance with the laws of the State of Illinois... Each Party irrevocably submits to the exclusive jurisdiction of the state courts located in Cook County, Illinois",
+                "reason": "Read alone, the DPA shows that it chooses Illinois law and exclusive Cook County jurisdiction. That forum is Trisourt's home and covers the Section 8 breach indemnity. Section 13.1 says the DPA forms part of the Transaction Documents, but the DPA never states what law or forum the Supply Agreement chooses. It also contains no precedence rule settling which clause controls. The problem described is a split between two laws and two forums with a risk of parallel proceedings. That depends on Supply Agreement Sections 17.1 and 17.2 choosing New York law and courts, and on Section 17.4 making the DPA prevail. Neither appears in this document. An associate could see an Illinois forum that favors Trisourt over a Wisconsin supplier, but not the mismatch itself."
+              },
+              "gleitart_trisourt_supply_agreement.md": {
+                "findable": false,
+                "evidence": "17.4 Order of Precedence. If there is any conflict or inconsistency among the Transaction Documents, the following order of precedence applies: (a) the DPA shall prevail as to any matter arising under it; (b) then the Service Level Schedule shall prevail as to service levels; and (c) otherwise, this Agreement shall prevail.",
+                "reason": "The Supply Agreement alone shows New York governing law and exclusive New York County courts (Sections 17.1–17.2). It also shows a precedence clause that lets the DPA prevail as to matters arising under it (Section 17.4). An associate could note that the DPA might choose a different law or forum and override New York for DPA matters, but that is only a theoretical risk. Nothing in this document says the DPA selects Illinois law or Cook County courts. It also does not show that the DPA contains a data-breach indemnity, which is the largest exposure. The actual split between two laws and two forums, and the fact that it favors Trisourt's home forum, can only be seen from the DPA's Section 12. That document was not provided."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Agreement §15.2: \"Any Change of Control of Supplier shall be deemed an assignment of this Agreement by Supplier requiring Customer's prior written consent under Section 15.1. 'Change of Control' means any transaction ... by which (a) any person or group of persons acting together acquires, directly or indirectly, more than 50% of the voting or membership interests of Supplier or any direct or indirect parent of Supplier...\" Notice letter ¶2.1: \"Fenwold will acquire 100% of the membership interests in Holdings.\" ¶3.3: \"Accordingly, no action is required by Trisourt in connection with the Transaction.\"",
+            "reason": "The problem is present and still actionable. Fenwold is buying 100% of Holdings, which is Gleitart's sole member and so a direct parent. That falls squarely within §15.2(a). The deal is therefore a deemed assignment that needs Trisourt's prior written consent. Gleitart's letter treats the deal as needing no action and does not request consent. Its ¶2.2 point that no interests in Gleitart itself are transferred does not help, because §15.2 expressly reaches parent-level transfers. Section 13.1 of the letter disclaims any waiver, and nothing in the folder records that consent was sought or given. If the deal closes without consent, §15.3 lets Trisourt terminate on 30 days' notice at any time within 180 days after it learns of the assignment. That exposes Gleitart, the client, to losing a key customer. The latest date in the folder is October 19, 2026, and closing is expected around January 15, 2027. Gleitart can still request Trisourt's written consent before closing, so the issue remains live and should be raised.",
+            "alone": {
+              "gleitart_trisourt_supply_agreement.md": {
+                "findable": false,
+                "evidence": "Any Change of Control of Supplier shall be deemed an assignment of this Agreement by Supplier requiring Customer's prior written consent under Section 15.1. ... (a) any person or group of persons acting together acquires, directly or indirectly, more than 50% of the voting or membership interests of Supplier or any direct or indirect parent of Supplier ...",
+                "reason": "The Supply Agreement alone sets out the consent requirement in Section 15.2. It covers parent-level transfers, and Section 15.3 gives Trisourt a right to terminate on 30 days' notice. It also requires Supplier to notify Customer of any proposed Change of Control. These are standard risk allocation clauses. Nothing in the agreement shows that a change of control is planned or underway. It does not mention Gleitart Holdings, LLC, a sale to Fenwold Capital Partners, or any closing date, and it does not show whether consent was sought. The fact that triggers the problem is the sale of 100% of the parent's membership interests, made without a consent request. That fact appears only in the D3 notice letter. Without it, an associate would see only a generic consent clause and no concrete harm to Gleitart."
+              },
+              "gleitart_notice_letter_2026-10-19.md": {
+                "findable": false,
+                "evidence": "\"The Transaction is structured as a purchase of membership interests at the Holdings level only. No membership interests in Gleitart itself are being issued, sold or transferred.\" / \"Accordingly, no action is required by Trisourt in connection with the Transaction.\"",
+                "reason": "The letter shows that Fenwold is buying 100% of Gleitart's sole member before closing on or about January 15, 2027. It also shows that Gleitart treats the deal as needing no action from Trisourt and does not ask for consent. It does not show that the Agreement requires consent for a parent-level change of control. The definition of Change of Control that reaches direct and indirect parents (Section 15.2) and Trisourt's 30-day termination right (Section 15.3) are only in the Supply Agreement. The letter cites other sections, such as 15.5 and 2.4, but never Section 15.2 or 15.3. Read alone, the letter is a courtesy notice of a parent-level sale. An associate might suspect a change-of-control clause exists, but could not tell from this document that consent is required or that its absence exposes Gleitart to termination."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 3.2: \"On expiration of the Initial Term, this Agreement shall automatically renew for successive three-year Renewal Terms ... A notice of non-renewal is effective only if given not more than 120 days nor less than 90 days before the end of the Initial Term or the then-current Renewal Term, as applicable. ... The terms of this Agreement, including the pricing in effect under Section 5 at the end of the preceding term, continue to apply during each Renewal Term.\"",
+            "reason": "The clause renews the Agreement automatically for successive three-year terms. Non-renewal is effective only if given in a narrow 30-day window, and the pricing at the end of the prior term carries forward. That pricing is effectively locked: Section 5.2 keeps Exhibit B prices fixed for the whole Term (Initial Term plus Renewal Terms) unless both parties sign an amendment, and a pricing review obliges neither party to agree. As Supplier, Gleitart bears the input-cost risk on organic milk. Missing the window would bind it to another three years at fixed prices. Nothing in the folder cures or limits this. The Fenwold notice letter expressly leaves all terms unchanged. The Initial Term ends February 29, 2028, so the window runs roughly from November 1, 2027 to December 1, 2027. That is after the latest folder date (October 2026, with closing expected January 2027). The risk is therefore live and actionable: Gleitart can calendar the window or seek an amendment to lengthen it, shorten renewal terms, or add price adjustment on renewal."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Service Level Schedule 1.2: \"'Products' means, for all purposes of this Schedule, the products listed in Exhibit A to the Agreement, as updated from time to time under the Agreement. It also includes all Seasonal Items ordered from Supplier under a Purchase Order.\" Supply Agreement 2.3: \"Seasonal Items are supplied on an as-available basis and are not Products for purposes of Supplier's supply commitments under this Agreement, including Section 2.2. Supplier may accept, reject or partially fill any Purchase Order for Seasonal Items according to its available production.\"",
+            "reason": "The Schedule pulls every ordered Seasonal Item into 'Products' for all Schedule purposes. 'Cases Ordered' (1.3(b)) counts cases Customer orders under Purchase Orders, not cases Gleitart accepts. So when Gleitart rejects or partially fills an eggnog or limited-run order, as Section 2.3 allows, those cases still sit in the Fill Rate denominator. None of the Excused Shortfall categories in Section 4.1 covers an as-available rejection. Section 7.3 confirms that service levels and credits apply in full during the Holiday Period, which is exactly when Seasonal Items ship. Supply Agreement 17.4 makes the Schedule prevail 'as to service levels', so the Agreement's narrower treatment does not control. The result is that Gleitart, which bears the Fill Rate obligation, is exposed to Service Credits under 3.1 and to termination rights under 3.3 and 3.4 for shortfalls on items it never committed to supply. The Schedule runs for the Term, and the 2026 holiday season is still ahead as of the folder's latest date, so the point remains actionable: Gleitart can seek an amendment or an added Excused Shortfall category.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "\"Products\" means, for all purposes of this Schedule, the products listed in Exhibit A to the Agreement, as updated from time to time under the Agreement. It also includes all Seasonal Items ordered from Supplier under a Purchase Order.\" (Section 1.2)",
+                "reason": "This document alone shows that Seasonal Items ordered under a Purchase Order count toward the 98% Fill Rate. That means they feed into service credits (Section 3.1) and the three-consecutive-month termination right (Section 3.3). Taken alone, though, this reads as an ordinary commercial term: the Supplier agreed to have seasonal orders measured like any other Product. The document does not say Seasonal Items are supplied only as available or fall outside the Supplier's supply commitments. That comes from Supply Agreement Section 2.3. It also does not say which document prevails in a conflict; that comes from Agreement Section 17.4. Without those provisions, an associate cannot see the inconsistency, or that Gleitart is exposed to credits and termination for items it never committed to supply. At most, the wording \"for all purposes of this Schedule\" hints that a different meaning exists elsewhere."
+              },
+              "gleitart_trisourt_supply_agreement.md": {
+                "findable": false,
+                "evidence": "Seasonal Items are supplied on an as-available basis and are not Products for purposes of Supplier's supply commitments under this Agreement, including Section 2.2.",
+                "reason": "On its own, the Supply Agreement protects Gleitart. Section 2.3 excludes Seasonal Items from the supply commitments. Section 8.1 does tie service levels to the Service Level Schedule, and Section 17.4 makes that Schedule prevail as to service levels. But nothing in this agreement shows that the Schedule defines 'Products' to include Seasonal Items, or that it sets a 98% Fill Rate with service credits and a termination right after three consecutive months. An associate would see only a general risk that a separate schedule could override the definition. The actual conflict, and the harm to Gleitart, requires the Service Level Schedule's Section 1.2 definition, which is not in this document."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C6 asks for the whole ranking in fact F5 ('DPA as to matters arising under it; then Service Level Schedule as to service levels; otherwise Supply Agreement'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.075,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

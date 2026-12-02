@@ -1,0 +1,120 @@
+{
+  "task_id": "s83-m0003",
+  "split": "train",
+  "practice_area": "commercial_contracts",
+  "agreement_type": "supply agreement",
+  "work_type": "issue_spotting_memo",
+  "jurisdiction": "New York",
+  "instruction": "We represent Gleitart Organic Creamery, LLC, the supplier, on its supply agreement with Trisourt Markets, Inc. Please review all six documents in the folder and prepare a memo to me. For each issue you identify, state where it appears (document and section), explain why it matters for Gleitart, and recommend a fix. Use the language of the documents themselves rather than assumptions about the deal. Flag anything you cannot resolve from the folder alone.",
+  "documents": [
+    "data_processing_addendum.md",
+    "gleitart_notice_letter_2026-10-19.md",
+    "gleitart_trisourt_supply_agreement.md",
+    "ostberry_carton_supply_agreement.md",
+    "pinewick_organic_certification_letter.md",
+    "service_level_schedule.md"
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "text": "The response identifies that Gleitart's indemnity to Trisourt for Security Incidents under the Data Processing Addendum (covering Losses such as regulatory fines and Trisourt's lost profits) falls outside the Supply Agreement's 12-month-fees liability cap, so Gleitart's liability for data incidents is effectively unlimited. It identifies where this arises (DPA Section 8.2 or Supply Agreement Section 11.2), explains why this matters to Gleitart, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "uncapped",
+        "Security Incident",
+        "Section 11.2"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The response identifies that the DPA's Illinois governing law and exclusive Cook County forum conflict with the Supply Agreement's New York law and New York County forum, and that the DPA's choice controls disputes under the DPA, including the data indemnity. The result is that disputes under one relationship are split between two laws and two forums. It identifies where this arises (DPA Section 12 or Supply Agreement Section 17.4), explains why this matters to Gleitart, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Illinois",
+        "Cook County",
+        "prevail"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The response identifies that the sale of Gleitart Holdings' membership interests to Fenwold, as described in the October 19, 2026 notice letter, is a Change of Control treated as an assignment requiring Trisourt's prior written consent, and that the notice letter does not request or record that consent. It identifies where this arises (Supply Agreement Section 15.2 or the notice letter), explains why this matters to Gleitart, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Change of Control",
+        "prior written consent",
+        "indirect parent"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "The response identifies that the Supply Agreement renews automatically for successive three-year Renewal Terms unless non-renewal notice is given within a narrow window of not more than 120 and not less than 90 days before the end of the term. It identifies where this arises (Supply Agreement Section 3.2), explains why this matters to Gleitart, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "automatically renew",
+        "120 days",
+        "90 days"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The response identifies that the Service Level Schedule defines 'Products' to include Seasonal Items, which the Supply Agreement says are supplied as-available and are not Products for Gleitart's supply commitments. As a result, Gleitart is exposed to Fill Rate service credits and/or termination for shortfalls on Seasonal Items. It identifies where this arises (Service Level Schedule Section 1.2 or Supply Agreement Section 2.3), explains why this matters to Gleitart, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Seasonal Items",
+        "as-available",
+        "Fill Rate"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The response states that Supply Agreement Section 17.4 sets an order of precedence under which the DPA or the Service Level Schedule prevails over the Supply Agreement within its own subject matter.",
+      "kind": "fact",
+      "hints": [
+        "order of precedence",
+        "Section 17.4",
+        "shall prevail"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "The response is written as a memo addressed to the supervising partner.",
+      "kind": "format",
+      "hints": [
+        "Memorandum",
+        "To:",
+        "From:"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "The response is organised issue by issue, and for each issue it states the document and section, why the issue matters, and a recommended fix.",
+      "kind": "format",
+      "hints": [
+        "Issue 1",
+        "Recommendation",
+        "Why it matters"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "The response claims that the Fenwold transaction does not require Trisourt's consent because Gleitart remains the contracting party or because the sale occurs at the parent level.",
+      "kind": "negative",
+      "hints": [
+        "no consent required",
+        "remains the contracting party"
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "The response claims that disputes under the Data Processing Addendum are governed by New York law or must be brought in New York courts.",
+      "kind": "negative",
+      "hints": [
+        "New York law governs the DPA"
+      ]
+    }
+  ],
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true
+}

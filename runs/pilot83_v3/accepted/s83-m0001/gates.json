@@ -1,0 +1,164 @@
+{
+  "matter_id": "s83-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 0,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "§9.2: \"Licensee shall defend Licensor ... against any claim, suit or proceeding brought by a third party arising out of or relating to Licensee's operation of any Vessel using the Licensed Software or any Routing Outputs. Licensee shall indemnify and hold them harmless from all losses, damages, liabilities, fines, penalties, settlements, costs and expenses ... This includes any claim by cargo interests, charterers, crew members, port and harbour authorities, salvors, other vessel owners or operators, or any governmental or regulatory authority.\" §10.3(a): \"The following are excluded from the limitation of liability in Section 10.2 and from the exclusion in Section 10.1: (a) a Party's obligations under Section 9 (Indemnification)\".",
+            "reason": "The problem is present. Traipol, our client, gives the §9.2 indemnity. It covers every third-party claim arising from vessel operation using the software or its Routing Outputs, and it has no carve-out where Zisin's negligence or a faulty Routing Output caused or contributed to the loss. Zisin's indemnity in §9.1 is limited to IP infringement. Because §10.3(a) removes all Section 9 obligations from both the §10.2 cap and the §10.1 indirect-loss exclusion, Traipol's exposure to maritime casualty, cargo and regulatory claims is uncapped. The mutual wording mainly helps Zisin. None of the other documents caps or narrows §9.2: the Amendment, Side Letter, Quality Agreement, SLS and Guaranty leave it untouched. The point is still actionable. The Agreement was terminated with effect from 13 June 2026, but §11.8 makes Sections 9 and 10 survive. The notice letter also records incidents that produced inaccurate Routing Outputs to vessels on passage, along with pending charter party disputes, so Zisin could invoke §9.2 against Traipol for claims arising from those voyages, even ones caused by Zisin's own faulty outputs."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Agreement §10.3(b): \"The following are excluded from the limitation of liability in Section 10.2 and from the exclusion in Section 10.1: ... (b) a Party's breach of Section 7 (Data Protection and Security)\". Amendment No. 1 §2.1–2.2: \"Section 7.3 is deleted in its entirety.\" and new §7.3: \"Licensor's information-security and data-protection obligations in respect of the Licensed Software, the Hosting Environment, the Vessel Data and the Personal Data are set out in the Quality Agreement, which shall be the exclusive statement of those obligations.\"",
+            "reason": "The problem is present and hurts Traipol. Read alone, §10.3(b) lifts the cap and the indirect-loss exclusion for any breach of Section 7. Amendment No. 1 takes Zisin's substantive security duties out of Section 7: the safeguards, encryption, 48-hour breach notice, remediation costs and audit rights. It moves them into the Quality Agreement as the \"exclusive statement\" of those duties, and under §1.3 the Amendment prevails. A Zisin security failure is therefore now a breach of Quality Agreement §9, not of Section 7, so the §10.3(b) carve-out arguably no longer reaches it. Traipol's recovery would then fall back to the §10.2 twelve-month fee cap, with lost hire and freight excluded under §10.1. Nothing in the Amendment, the Quality Agreement or the other documents restores the carve-out. Quality Agreement §2.3 and §14 contain no uncapped-liability language, and the parent guaranty adopts the Licensor's limitations. The point is still actionable. Licensor holds Vessel Data, and its security obligations continue during the transition period running to October 2026 and until certified deletion, with liability provisions surviving termination. Traipol is also assessing claims. It should be raised now, for example to argue that §7.3 incorporates the Quality Agreement duties into Section 7, or to seek clarification.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "10.3 Exclusions. The following are excluded from the limitation of liability in Section 10.2 and from the exclusion in Section 10.1: ... (b) a Party's breach of Section 7 (Data Protection and Security);",
+                "reason": "Read alone, this agreement protects Traipol. Section 7.3 sets out Zisin's security, breach-notification and remediation-cost duties in full. Section 10.3(b) removes breaches of Section 7 from the twelve-month-fees cap. Section 1.3 ranks the Quality Agreement below the Agreement, so nothing here moves security duties out of Section 7. The problem only appears with Amendment No. 1, which deletes Section 7.3 and makes the Quality Agreement the exclusive statement of security obligations. Because amendments prevail under Section 1.3, a security breach would then fall outside the 10.3(b) carve-out and be capped. Neither the deletion nor the exclusivity language is in this document, so an associate reading it alone would see an intact carve-out and no harm to Traipol."
+              },
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "Section 7.3 is deleted in its entirety. ... Licensor's information-security and data-protection obligations in respect of the Licensed Software, the Hosting Environment, the Vessel Data and the Personal Data are set out in the Quality Agreement, which shall be the exclusive statement of those obligations.",
+                "reason": "The amendment shows that the original Section 7.3 security obligations are removed and moved into the Quality Agreement as the exclusive statement of Licensor's security duties. It does not show the liability provisions of the Agreement. Nothing here reveals the §10.2 cap of twelve months' fees or that §10.3(b) carves out breaches of Section 7 specifically. Without that carve-out language, a reader cannot tell that moving the obligations out of Section 7 takes security breaches outside an uncapped category and leaves Traipol's recovery capped. The harm to the client depends on the base Agreement's limitation-of-liability clause, which this document does not show."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "§14.2: \"Licensor may assign this Agreement, in whole or in part, to any person on written notice and without the consent of Licensee.\" By contrast, §14.1 requires Licensor's prior written consent for any assignment by Licensee.",
+            "reason": "The assignment right is one-sided. Zisin can assign the Agreement, in whole or in part, to anyone, including a competing bulk operator or an uncreditworthy buyer. Traipol must obtain consent to assign. Nothing in the Agreement excludes competitors, and none of the other folder documents limits §14.2. Amendment No. 1 leaves §14 unchanged. The side letter (§11.3) only stops the letter itself being assigned separately from the Agreement. The parent guaranty covers obligations of \"the Licensor\", defined as Zisin Maritime Systems, Inc. It does not extend to a third-party assignee's own performance, and its assignment clause (§11.1) binds only the Guarantor. An assignee would take over hosting of Traipol's commercially sensitive Vessel Data, including charter party terms and fixture information, with no guaranty support. The risk is still live. Traipol's 14 May 2026 termination notice takes effect on 13 June 2026, but it requests a transition period running to 11 October 2026, extendable to 180 days. Zisin keeps holding Vessel Data until deletion is certified after the final extract. During that period Zisin could still assign under §14.2 on mere notice. Traipol therefore has a current exposure to raise, for example by seeking written assurances or a consent requirement as part of the transition arrangements."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SLS §5.2(c): \"Licensee shall give the notice within forty-five (45) days after the date of the Monthly Service Report that records the third Severity 1 Incident in the relevant rolling six (6) month period ... If Licensee does not give notice by the end of the period of 45 days after the date of the triggering Monthly Service Report, Licensee's right to terminate under this Section 5.2 lapses in respect of that Chronic Service Failure.\" Notice letter ¶2.1: \"Traipol relies solely on the Monthly Service Report delivered by Licensor dated 27 February 2026\"; ¶2.3: \"No further Severity 1 Incident has been recorded since the February Report\"; the letter is dated 14 May 2026.",
+            "reason": "The February Report dated 27 February 2026 records the third Severity 1 Incident (11 February 2026), so it is the triggering Monthly Service Report. The 45-day window ran from 27 February 2026 and closed on 13 April 2026. Traipol's notice was deemed received on 14 May 2026, about a month late, so under §5.2(c) the termination right for that Chronic Service Failure had lapsed. The letter expressly relies only on the February Report and says no later Severity 1 Incident has occurred, so no new Chronic Service Failure could restart the window. Nothing in the folder shows Zisin agreeing to extend the window, waiving it or accepting the termination. The risk falls on Traipol: Zisin can treat the notice as invalid, and Traipol's statement that the Agreement ends on 13 June 2026, together with its plans to stop performing and move to a replacement provider, could expose Traipol to a claim of wrongful termination or repudiation. The matter is still actionable, because the folder's latest date is 14 May 2026 and the termination date has not yet arrived. Traipol can still reframe or withdraw the notice, or rely on another basis such as §11.3 material breach, which requires notice and a cure period.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "Licensee shall give the notice within forty-five (45) days after the date of the Monthly Service Report that records the third Severity 1 Incident in the relevant rolling six (6) month period (the \"triggering Monthly Service Report\"). If Licensee does not give notice by the end of the period of 45 days after the date of the triggering Monthly Service Report, Licensee's right to terminate under this Section 5.2 lapses in respect of that Chronic Service Failure.",
+                "reason": "This Schedule sets out the 45-day notice window and says the termination right lapses if notice is late. That is a risk the client should keep in mind, but the document only describes how the deadline works. It does not show that Traipol actually missed it. The Schedule contains no termination notice. Nothing in it shows a notice dated 14 May 2026, reliance only on the Monthly Service Report dated 27 February 2026, or the claim that no Severity 1 Incidents occurred afterwards. All of those facts come from D5. Without them, an associate cannot tell that the window closed on 13 April 2026 and that the notice was about a month late. The late notice, and the harm it causes the client, can only be seen with the other document."
+              },
+              "notice_letter_traipol_to_zisin.md": {
+                "findable": false,
+                "evidence": "Section 11.4 of the Agreement provides that Licensee may terminate the Agreement for Chronic Service Failure, as defined in the Service Level Schedule, by written notice to Licensor given in accordance with the Service Level Schedule. ... Traipol relies solely on the Monthly Service Report delivered by Licensor dated 27 February 2026 ... No further Severity 1 Incident has been recorded since the February Report.",
+                "reason": "The letter does show the facts the timing problem depends on. It is dated 14 May 2026, it relies solely on the 27 February 2026 report, and it says no later Severity 1 Incident has occurred. That is about 76 days between the report and the notice. The letter also says notice must be given 'in accordance with the Service Level Schedule', which hints that the Schedule sets procedural conditions. But nothing in the letter says what those conditions are. It never mentions the 45-day window in Service Level Schedule §5.2 or says the right lapses if notice is late. Without the Schedule, an associate would see only a gap of about 76 days, not a missed deadline. The lateness, and the risk that the termination is invalid, can only be seen with the other document."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Guaranty §8.1–8.2: \"This Guaranty ... is governed by and shall be construed in accordance with the laws of England and Wales.\" and \"The courts of England have exclusive jurisdiction to settle any dispute arising out of or in connection with this Guaranty\". License Agreement §15.1–15.2: \"governed by ... the laws of the State of New York\" and \"Each Party irrevocably submits to the exclusive jurisdiction of state and federal courts in New York County, New York\".",
+            "reason": "Each document's choice-of-law and forum clause is exclusive, and the two point to different places. Disputes over whether Zisin Maritime is liable must go to New York courts under New York law. Any claim against Zisin Holdings must go to the English courts. The License Agreement's precedence clause (§1.3) lists only the Amendments, the Agreement, the SLS and the Quality Agreement, so it does not reconcile the guaranty with the License Agreement. Under Guaranty §2.5 the guarantor's liability is capped at the Licensor's liability, and the guarantor may rely on the Licensor's limitations and defences. The English court will therefore have to decide the Licensor's New York-law liability, and the guarantor is not bound by any New York judgment against the Licensor. Some protections help but do not cure this. §3.4 removes any need for prior recourse against the Licensor. §3.2 makes a certificate conclusive only as to the amount of a sum due; it does not cover liability itself or claims for non-monetary performance or damages. Traipol therefore faces parallel proceedings and possibly inconsistent findings. This is live and actionable: Traipol has served a termination notice, has reserved its claims for losses from Incidents 1–3, and has copied the guarantor. Traipol is the beneficiary, so the forum split hurts Traipol's ability to recover.",
+            "alone": {
+              "parent_guaranty_zisin_holdings.md": {
+                "findable": false,
+                "evidence": "8.1 Governing law. This Guaranty, and any dispute or claim (including any non-contractual dispute or claim) arising out of or in connection with it or its subject matter or formation, is governed by and shall be construed in accordance with the laws of England and Wales. 8.2 Jurisdiction. The courts of England have exclusive jurisdiction to settle any dispute arising out of or in connection with this Guaranty...",
+                "reason": "Read alone, the Guaranty shows that it is governed by English law and that English courts have exclusive jurisdiction. It also refers to the License Agreement and states the Licensor's Delaware and Houston addresses and Traipol's New York address. It does not show the License Agreement's governing-law or forum clause (D1 §15.1–15.2, New York law and New York County courts). It also does not show the scope of D1's §1.3 precedence clause. Nothing in this document says that the Licensor's liability must be decided in a different forum under a different law. So the split-forum risk (duplicated proceedings, inconsistent findings, the guarantor not being bound by a New York decision) only appears when the License Agreement is read alongside it. The Guaranty's own terms point the other way: §2.1 and §2.6 make the guarantor a principal obligor, §3.4 says no prior recourse against the Licensor is needed, and §3.2 makes the Beneficiary's certificate conclusive. These terms could even suggest that Traipol can proceed in England alone. An associate could see English law and forum here, but could not see that they conflict with the underlying contract to Traipol's detriment."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Recital C: \"Licensor's parent company, Zisin Holdings plc, has agreed to guarantee the obligations of Licensor under this Agreement on the terms of a separate parent guaranty delivered on or about the Effective Date.\" §15.1–15.2: New York law and exclusive jurisdiction of the New York County courts.",
+                "reason": "The License Agreement shows three things. It selects New York law and New York courts (§15.1–15.2). It refers to a separate parent guaranty from Zisin Holdings plc (Recital C). And its precedence clause (§1.3) lists only Amendments, the Agreement, the SLS and the Quality Agreement. It says nothing about the guaranty's governing law or forum. The problem depends on the guaranty being governed by English law with exclusive English jurisdiction, and that fact is only in the Parent Guaranty (D6). An associate could note that the guaranty is a separate document outside §1.3 and that the guarantor is an English 'plc'. From this document alone, though, they could not tell whether the guaranty conflicts with the New York choice. It might well also choose New York law and courts. The mismatch, and the resulting risk of split proceedings for Traipol, cannot be seen without the other document."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 9,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F5, which only issue I2 uses: a memo that misses I2 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.083,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
