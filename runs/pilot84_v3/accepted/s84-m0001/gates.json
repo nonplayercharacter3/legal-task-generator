@@ -1,0 +1,168 @@
+{
+  "matter_id": "s84-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "DPA Section 12.1: \"This DPA, and any dispute, claim or controversy arising out of or relating to it or to the Processing of Personal Data under the Agreement, whether in contract, tort or otherwise, are governed by and construed in accordance with the laws of the State of Washington...\" DPA Section 12.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state or federal courts located in King County, Washington for any action arising out of or relating to this DPA or to the Processing of Personal Data under the Agreement.\" These sit against MSA Section 17.1 (Delaware law), MSA Section 17.2 (exclusive jurisdiction of New Castle County, Delaware courts) and MSA Section 1.3 (\"DPA (Personal Data matters only), then MSA...\").",
+            "reason": "The DPA does not use the word \"notwithstanding.\" It does not need to. Under MSA Section 1.3, the DPA prevails over the MSA on Personal Data matters, so the Washington law and King County forum clause controls those disputes. The rest of the relationship stays under Delaware law in the New Castle County courts. That gives two conflicting exclusive forums. A security incident involving consumer order or return data would typically raise both kinds of claim: DPA claims (notification, the cost reimbursement in Section 4.7, uncapped Data Protection Obligations) and MSA claims (confidentiality, warranties, service failures). Geresk would face split proceedings, forum fights and inconsistent results. The Personal Data claims would be heard in Pragoun's home forum, which hurts Geresk as the party most likely to bring them. Nothing in the folder cures this or limits it. The DPA was signed on November 10, 2026, and the folder's latest date is December 1, 2026. Geresk can still raise the point and seek an amendment under MSA Section 18.4, so the problem is present and actionable."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "MSA §14.2: \"A Change of Control of either Party shall be deemed an assignment of this Agreement by that Party for the purposes of this Section 14.2 and requires the prior written consent of the other Party. Any purported assignment, delegation or transfer in violation of this Section 14.2 is void. If a Party assigns or is deemed to have assigned this Agreement without the other Party's prior written consent, the non-assigning Party may terminate this Agreement by giving thirty (30) days' written notice to the other Party.\" SOW No. 3 Recital C: \"Under the Merger Agreement, Customer will become a wholly owned subsidiary of Alderline Brands Holdings, Inc. ... Closing ... is expected on or about January 15, 2027.\"",
+            "reason": "Under the merger, Geresk becomes a subsidiary of another entity. That fits limb (b) of the Change of Control definition, so §14.2 deems it an assignment by Geresk that needs Pragoun's prior written consent. SOW No. 3 recites the merger and engages Pragoun for integration planning, but it does not grant consent. §4.1 says the work is planning only, and §§18.4 and 18.5 require any waiver or amendment to be a signed writing. No other document in the folder records Pragoun's consent. The latest date in the folder is December 1, 2026 and closing is expected January 15, 2027, so Geresk can still obtain consent before closing. If the deal closes without it, Pragoun gets a 30-day termination right just as the integration and peak season are under way, and can use that right as leverage. This is a live, actionable risk for Geresk.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "A Change of Control of either Party shall be deemed an assignment of this Agreement by that Party for the purposes of this Section 14.2 and requires the prior written consent of the other Party.",
+                "reason": "On its own, the MSA shows only a mutual, standard anti-assignment and change-of-control clause. Section 14.2 says a Change of Control needs the other Party's consent, that an unconsented assignment is void, and that the non-assigning Party may terminate on 30 days' notice. Nothing in the MSA mentions any merger, Alderline Brands Holdings, or a planned transaction that would make Geresk a subsidiary. The facts that make this a live risk for Geresk (the September 28, 2026 merger agreement, the expected January 2027 closing, and the absence of Pragoun's consent) come only from SOW No. 3. The MSA alone does not show that the problem exists."
+              },
+              "sow_03_peak_and_integration.md": {
+                "findable": false,
+                "evidence": "Under the Merger Agreement, Customer will become a wholly owned subsidiary of Alderline Brands Holdings, Inc. (\"Alderline Brands Holdings\"). Closing of the transactions contemplated by the Merger Agreement is expected on or about January 15, 2027.",
+                "reason": "The SOW by itself shows the pending merger, that Geresk will become a wholly owned subsidiary of Alderline, and the expected closing date. It also shows that the SOW only covers integration planning and grants no consent. It does not show that the MSA treats a Change of Control as an assignment requiring Pragoun's prior written consent, that an unconsented assignment is void, or that Pragoun may terminate on 30 days' notice. The SOW cites many MSA sections, including Sections 15.1–15.4 and 18.1 as termination rights, but never mentions Section 14.2 or any change-of-control provision. An associate could note a general need to check the MSA's assignment terms. The consent requirement and termination right that harm the client come only from MSA Section 14.2, which is not provided here."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Service Level Schedule §5.2: \"The notice must be delivered within 45 days after the relevant Monthly Performance Report is issued. The relevant Monthly Performance Report is the one showing Order Accuracy below the Order Accuracy Target for the third consecutive month.\" Quality Agreement Recital C / §7.4(a): \"Provider's Monthly Performance Report for the September 2026 Measurement Period, issued October 5, 2026, showed Order Accuracy of 97.1%. That was the third consecutive month below the Order Accuracy Target.\" Recital D / §7.4(c): \"By letter dated November 3, 2026, Customer disputed Provider's attribution of the shortfall to carrier delays and requested a corrective action plan. In the same letter, Customer reserved all of its rights.\"",
+            "reason": "Read together, the documents trigger a Chronic Failure under §5.1(a) when the September report issues on October 5, 2026. Geresk, as Customer, holds the right to terminate the affected SOW and bears the obligation to give notice. The 45-day window ran from October 5 and closed on November 19, 2026. That is before the latest dates in the folder: the Quality Agreement is dated November 24, 2026 and the insurance letter December 1, 2026. Nothing in the folder records a termination notice under MSA §18.2. The only Customer communication on record is the November 3 letter, which disputed root cause, asked for a CAPA and reserved rights. A general reservation of rights does not deliver the notice §5.2 requires. Geresk has therefore lost its no-fee contractual exit for this Chronic Failure. This matters to Geresk because the alternative routes are worse: termination for convenience needs 120 days' notice under MSA §15.1, and termination for breach requires a material breach plus a 30-day cure period. The point is still worth raising. The restated Quality Agreement expressly records Geresk's reservation of all rights, so the folder does not show Geresk accepting the result without objection. Geresk can still act: it can seek Pragoun's written extension or waiver, rely on the reservation and the MSA §18.5 no-waiver clause, or watch for a fresh Chronic Failure trigger. The agreed CAPA-2026-014 does not cure the lapse.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "The notice must be delivered within 45 days after the relevant Monthly Performance Report is issued. The relevant Monthly Performance Report is the one showing Order Accuracy below the Order Accuracy Target for the third consecutive month.",
+                "reason": "This schedule sets up the 45-day Chronic Failure termination window in Section 5.2 and says a report is issued on the date it is delivered (Section 3.2). Read alone, it is a normal, neutral clause. It contains no performance data. It does not show that a third consecutive month below target happened, that the relevant report was issued on October 5, 2026, or that Geresk sent only a root-cause dispute letter on November 3 and no termination notice. Those facts come from the Quality Agreement. Without them, an associate could not tell that the window opened, closed on November 19, 2026, or lapsed to the client's harm."
+              },
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "Provider's Monthly Performance Report for the September 2026 Measurement Period, issued October 5, 2026, showed Order Accuracy of 97.1%. That was the third consecutive month below the Order Accuracy Target. ... By letter dated November 3, 2026, Customer disputed Provider's attribution of the shortfall to carrier delays and requested a corrective action plan. In the same letter, Customer reserved all of its rights.",
+                "reason": "The Quality Agreement alone shows the facts that trigger the timing: three consecutive months below the 99.5% target, the October 5, 2026 report date, and a November 3 letter that disputed root cause and reserved rights but did not terminate. It never mentions a Chronic Failure termination right, a 45-day notice window, or any deadline running from the report date. Its references to Sections 5.3 and 5.4 of the Service Level Schedule cover CAPA and enhanced oversight, not termination. Without Section 5.2 of the Service Level Schedule, an associate could not know that an exit right existed, that it had a 45-day window, or that the window closed on November 19, 2026. The lapse that hurts the client depends on the document not provided."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 11.2: \"Customer shall defend, indemnify and hold harmless Provider ... from and against any and all Losses arising out of or relating to the Products or Customer Instructions, including any claim that the Products are defective, unsafe, mislabeled or noncompliant with Applicable Law, or that the Products, their packaging or labeling, or Customer's trademarks or materials infringe ... in each case regardless of whether caused in part by Provider's negligence.\" Section 12.3(a): \"The exclusion in Section 12.1 and the cap in Section 12.2 do not apply to: (a) a Party's indemnification obligations under Section 11\". Compare Section 11.1: Provider indemnifies only for third-party bodily injury or property damage \"occurring at a Facility, to the extent caused by the gross negligence of Provider or Provider Personnel.\"",
+            "reason": "Geresk, the client, gives the broad indemnity in 11.2. It covers any Losses relating to the Products or Customer Instructions, including losses partly caused by Pragoun's own negligence. Because 12.3(a) removes all Section 11 indemnities from the 12-month-fees cap and from the consequential-damages exclusion, Geresk's exposure is uncapped. Pragoun's reciprocal indemnity in 11.1 is limited to gross negligence causing bodily injury or property damage at a Facility, so the mutual carve-out mostly burdens Geresk. Nothing in the other documents narrows this. The SOW, the restated Quality Agreement and the restated DPA do not amend Sections 11 or 12, and the term sheet left indemnity scope to be agreed. The MSA runs until at least February 2028 and can be amended under 18.4. The SOW 3 change-of-control process and the upcoming merger also give Geresk leverage to renegotiate. This remains a live, actionable risk for the client."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 2.2: \"At the end of the Initial Term, this Agreement will renew automatically for successive three-year renewal terms ... unless either Party gives the other written notice of non-renewal delivered no earlier than 270 days and no later than 240 days before the end of the then-current term.\"",
+            "reason": "Section 2.2 renews the Agreement automatically for three-year terms. The only way out is a non-renewal notice delivered inside a narrow 30-day window. The Initial Term runs three years from February 1, 2025 and ends around January 31, 2028. The window for that term therefore runs from roughly May 6 to June 5, 2027. If Geresk misses it, it is bound for another three years, to about January 2031. That is far stickier than the term sheet's proposal of one-year renewals with non-renewal on at least 90 days' notice. Nothing else in the folder cures or overrides this. The SOWs, Quality Agreement, DPA and letters do not touch the renewal mechanics. The clause is mutual, but it hurts Geresk in particular. Geresk is the customer that may want to change providers. It is also about to become an Alderline subsidiary (closing expected January 2027) and may want to consolidate logistics, while Provider's recent performance has been poor (three consecutive months below the order-accuracy target). The latest date in the folder is December 1, 2026, so the 2027 window has not opened yet. The issue is still actionable: Geresk can calendar the window or negotiate an amendment under Section 18.4."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "MSA Section 12.3(c) carves out of the cap \"a Party's breach of Data Protection Obligations, as defined in the data processing addendum then in effect\". DPA Section 1.2 (Nov. 10, 2026) defines \"Data Protection Obligations means Provider's obligations under Section 4.3 (Security Incident notification).\"",
+            "reason": "The problem is present and hurts Geresk. MSA 12.3(c) itself imports the definition from the DPA \"then in effect\", so the narrow DPA definition does change the MSA carve-out. This is not a definition limited to one document being stretched to another. Since the Amended and Restated DPA took effect, the uncapped carve-out reaches only Pragoun's 48-hour breach-notification duty. The other routes to uncapped recovery do not cover data security failures. MSA 9.1 excludes Personal Data from Confidential Information, so the confidentiality carve-out in 12.3(d) does not apply. Pragoun's indemnity in 11.1 covers only bodily injury and property damage caused by gross negligence. The DPA has no liability clause of its own. As a result, an ordinarily negligent failure to maintain the DPA Section 6 Security Measures, and any resulting breach of consumer order or return data, is capped at 12 months' fees. Consequential losses from such a breach are also excluded under 12.1. Only gross negligence or willful misconduct escapes the cap under 12.3(b). Nothing in the folder cures or explains this narrowing. It is still actionable: Geresk can seek a DPA amendment under MSA 18.4, and the pending Alderline merger is a natural point to renegotiate.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "(c) a Party's breach of Data Protection Obligations, as defined in the data processing addendum then in effect;",
+                "reason": "The MSA by itself shows that the data carve-out from the cap in Section 12.3(c) takes its scope from a term defined in a separate, changeable DPA (\"then in effect\"). It also shows that Section 9.1 removes Personal Data from Confidential Information, so the confidentiality carve-out in 12.3(d) does not cover data claims. An associate could flag the general risk that a later DPA could narrow the carve-out. What the MSA does not show is the harm itself: that the Amended and Restated DPA defines Data Protection Obligations as only the Section 4.3 breach-notification duty, so failures of the security measures required by DPA Section 6 fall back under the 12-month fees cap. That narrowing comes only from the DPA, so the concrete problem cannot be found from this document alone."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "\"Data Protection Obligations means Provider's obligations under Section 4.3 (Security Incident notification).\"",
+                "reason": "The DPA alone shows only an unusually narrow definition of 'Data Protection Obligations', limited to Section 4.3 breach notification. The term is not otherwise used in the DPA. The DPA has no liability or limitation clause, so nothing in it ties the definition to a cap or carve-out. Seeing the harm requires the MSA: Section 12.3(c) uses this DPA-defined term to set the uncapped carve-out, Section 12.2 imposes the 12-month fees cap, and Section 9.1 excludes Personal Data from Confidential Information. Only with those provisions does the narrow definition push breaches of the Section 6 security measures back under the cap. An associate might find an unused defined term odd, but could not tell from this document that it hurts Geresk."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C6"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.062,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
