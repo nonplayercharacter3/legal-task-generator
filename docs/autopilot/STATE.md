@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-02 06:20, autopilot iteration 47.
+Last updated: 2026-12-02 13:20, autopilot iteration 48.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -42,9 +42,8 @@ agent. Full definition of done: PROMPT.md.
 
 ## Running jobs
 - Generation-only batch v3 seeds 83-86 (`--no-label`), PID 37300, log `runs/batch_v3_s83-86_gen.log`. Seed 83: 3 of 3
-  kept (ddf443d). Seed 84 try 1: 3 errors from a usage limit at 18:18, waiting to 19:32; then the laptop went to sleep
-  on battery about 19:20 and stayed asleep (only dark wakes) through 06:16 on 2026-12-02. The process is alive and
-  resumes within 10 minutes of a real wake (PR #60 wall-clock wait). Expected end: about 4 hours after the lid opens.
+  (ddf443d); seed 84: 3 of 3 (aa9141c, resumed 12:39 on 2026-12-02 once the laptop woke). Seed 85 started 13:15;
+  a seed takes about 36 minutes, so expected end about 14:30.
 
 ## Strong-model check, v3 s71-78 (done 2026-11-30 17:43, 9469b22)
 - Opus solved each Qwen-unsolved task once: s73-m0002 passed; s76-m0001 and s78-m0003 failed only C6, a background
@@ -134,7 +133,7 @@ agent. Full definition of done: PROMPT.md.
    When he finishes, post his next order in the same iteration: v3 seeds 508-515. Test-run first.
 
 ## Needs Sirui
-- #56 again 2026-12-02 (commented): laptop asleep on battery since 2026-12-01 ~19:20, batch s83-86 stalled.
+- #56 again 2026-12-02: laptop slept 19:20 to 12:39; batch resumed by itself (PR #60 wall-clock wait worked).
 - #56 (2026-11-29): laptop asleep with lid closed on battery; batch s71-78 stalled. Plug in and open the lid.
 - #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.
 - When all jobs are done for good: remind Sirui She to undo `sudo pmset -a disablesleep 0` (#44, closed 2026-11-21).

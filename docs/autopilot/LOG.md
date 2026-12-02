@@ -342,3 +342,9 @@ Dated, append-only. One entry per iteration.
   wait to 19:32), then the laptop slept on battery (pmset: only dark wakes through 06:16). This session itself ran in
   a dark wake. Commented on #56. No lab-mate activity on #36 since 2026-11-23, no open PRs. No other work started:
   nothing can run while the laptop sleeps.
+
+## 2026-12-02 13:20, iteration 48
+- Laptop woke about 12:39; batch s83-86 (PID 37300) resumed seed 84 on its own (PR #60 wall-clock wait) and kept
+  3 of 3 (aa9141c). Seed 85 started 13:15, expected batch end about 14:30.
+- Lab mate: #36 open, assigned, no activity since 2026-11-23; work order unchanged (label seeds 500-507).
+- No other work: the batch is the one heavy Opus job; LAB level 3 for v3 waits until it ends.
