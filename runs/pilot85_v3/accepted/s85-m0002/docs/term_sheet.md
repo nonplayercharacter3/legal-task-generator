@@ -1,0 +1,394 @@
+# TERM SHEET
+
+## GalleyOps Catering-Operations Platform: Software License and Implementation
+
+**Prigil Software Systems, LLC** and **Lameith Flight Kitchens, Inc.**
+
+**Date:** September 22, 2025
+
+**Status:** Non-binding summary of principal terms, except as provided in Section 18
+
+---
+
+## 1. Purpose
+
+1.1 This term sheet (this "**Term Sheet**") summarises the principal terms on which Prigil Software Systems, LLC ("**Prigil**") proposes to license its GalleyOps catering-operations software platform to Lameith Flight Kitchens, Inc. ("**Lameith**"), and to provide related implementation, hosting, support and maintenance services. Prigil and Lameith are each a "**party**" and together the "**parties**".
+
+1.2 The parties intend that this Term Sheet will form the basis for negotiating definitive agreements (the "**Definitive Agreements**"). The Definitive Agreements are expected to comprise:
+
+(a) a software license agreement (the "**License Agreement**");
+
+(b) an implementation statement of work (the "**Statement of Work**"); and
+
+(c) a service level schedule (the "**Service Level Schedule**").
+
+1.3 Except as provided in Section 18, this Term Sheet is an expression of intent only. It does not create any legally binding obligation on either party.
+
+## 2. Parties
+
+| Role | Party |
+|---|---|
+| Licensor | Prigil Software Systems, LLC, a Delaware limited liability company, 410 Hollis Street, Suite 600, Burlington, Massachusetts 01803 |
+| Licensee | Lameith Flight Kitchens, Inc., a New York corporation, 147-20 Rockaway Boulevard, Jamaica, New York 11436 |
+
+2.1 Lameith's sole shareholder is Lameith Holdings LLC. Lameith Holdings LLC is not expected to be a party to the Definitive Agreements.
+
+## 3. Background
+
+3.1 Lameith operates flight kitchens serving airline customers at three airports:
+
+(a) John F. Kennedy International Airport ("**JFK**");
+
+(b) Boston Logan International Airport ("**BOS**"); and
+
+(c) Philadelphia International Airport ("**PHL**").
+
+3.2 Lameith currently manages production planning, galley inventory, menu specifications and flight provisioning through a combination of legacy on-premises tools, spreadsheets and manual processes. These differ from kitchen to kitchen. Lameith wishes to consolidate these functions onto a single hosted platform.
+
+3.3 Prigil develops, hosts and licenses the GalleyOps platform for airline caterers. The platform supports four functions:
+
+(a) production planning;
+
+(b) galley inventory and galley inventory forecasting;
+
+(c) menu management; and
+
+(d) flight provisioning.
+
+3.4 The parties held product demonstrations and a scoping workshop at the JFK kitchen in August 2025. Following those sessions, they wish to record the commercial and legal terms agreed in principle.
+
+## 4. Licensed Software
+
+4.1 **Platform.** The licensed software will be the GalleyOps platform delivered on a hosted, multi-tenant basis (the "**Licensed Software**"). It will include the documentation and all updates and upgrades that Prigil makes generally available to its customers during the term.
+
+4.2 **Core Platform.** The production configuration of the following modules will be designated the "**Core Platform**" in the Statement of Work:
+
+(a) Production Planning;
+
+(b) Galley Inventory and Forecasting;
+
+(c) Menu and Specification Management; and
+
+(d) Flight Provisioning and Load Planning.
+
+4.3 **Optional modules.** Prigil will offer Lameith the following optional modules at the pricing set out in the Statement of Work:
+
+(a) Supplier Ordering;
+
+(b) Labour Scheduling; and
+
+(c) Airline Customer Portal.
+
+4.4 **Integrations.** The Statement of Work will describe the integrations to be built. These are expected to cover:
+
+(a) Lameith's airline customers' flight schedule and passenger load feeds;
+
+(b) Lameith's existing ERP and accounts payable system; and
+
+(c) Lameith's warehouse barcode scanning hardware.
+
+## 5. License Grant
+
+5.1 **Scope of license.** Prigil will grant Lameith a license to access and use the Licensed Software for the internal business operations of Lameith and its Affiliates. This includes the operation of Lameith's flight kitchens and the provision of catering services to Lameith's airline customers. The license will be:
+
+(a) non-exclusive;
+
+(b) non-transferable, except as permitted under the License Agreement;
+
+(c) non-sublicensable; and
+
+(d) for the term.
+
+5.2 **Locations.** The license will initially cover the JFK, BOS and PHL kitchens. Lameith may extend use to additional kitchens or facilities operated by Lameith or its Affiliates on written notice. Additional subscription fees will apply for those facilities at the rates set out in the Statement of Work.
+
+5.3 **Users.** The Statement of Work will set out the named-user and concurrent-user allocations. Lameith may reassign named-user licenses at any time.
+
+5.4 **Outputs.** Lameith may export reports and outputs generated by the Licensed Software. It may use them without restriction for internal purposes and in dealings with its airline customers, suppliers and regulators.
+
+5.5 **Restrictions.** The License Agreement will include restrictions customary for hosted software of this type, including:
+
+(a) no reverse engineering;
+
+(b) no service-bureau use; and
+
+(c) no use of the Licensed Software to develop a competing commercial product for sale to third parties.
+
+## 6. Exclusivity
+
+6.1 **Lameith's undertaking.** Lameith will source its galley inventory forecasting software exclusively from Prigil. The exclusivity will be limited to galley inventory forecasting software at JFK, BOS and PHL kitchens, during the initial term only.
+
+6.2 **Matters outside the undertaking.** Exclusivity will not extend to any other category of software or to any other location, and will not continue after the initial term.
+
+## 7. Term
+
+7.1 **Initial term.** The License Agreement will commence on its effective date. It will continue for an initial term equal to the subscription period specified in the Statement of Work.
+
+7.2 **Subscription period.** The subscription period will be sixty (60) months from the effective date of the License Agreement.
+
+7.3 **Non-renewal.** Either party may elect not to renew by written notice given at least 30 days before expiration of the then-current term.
+
+7.4 **Renewal terms.** The parties will agree the length of any renewal term, and the pricing for it, in the Definitive Agreements.
+
+## 8. Implementation Services
+
+8.1 **Scope.** Prigil will perform the configuration, integration, data migration, testing, training and deployment services described in the Statement of Work (the "**Implementation Services**").
+
+8.2 **Phased deployment.** The parties anticipate a phased deployment:
+
+(a) the JFK kitchen first, as the pilot site;
+
+(b) then the BOS kitchen; and
+
+(c) then the PHL kitchen.
+
+The Statement of Work will set out a project plan and target dates.
+
+8.3 **Project management.** Each party will appoint a project manager. The project managers will hold weekly status meetings during implementation. Prigil will identify key personnel in the Statement of Work and will not replace them without Lameith's approval, except in customary circumstances.
+
+8.4 **Site access.** Prigil personnel working at Lameith's kitchens will comply with Lameith's food safety, hygiene and site rules and with airport security and badging requirements.
+
+8.5 **Milestones and fees.** Implementation fees will be payable on achievement of milestones defined in the Statement of Work. Milestone 3 will be the acceptance of the Core Platform, and the fee for Milestone 3 will be $310,000. The fees for the other milestones will be set out in the Statement of Work.
+
+8.6 **Acceptance.** The Core Platform and other deliverables will be subject to testing and acceptance in accordance with procedures set out in the Statement of Work. Those procedures will include:
+
+(a) notice by Prigil that a deliverable is ready for acceptance testing;
+
+(b) a testing period for Lameith; and
+
+(c) a mechanism for Lameith to reject non-conforming deliverables and for Prigil to correct and resubmit them.
+
+8.7 **Remedy for repeated failure.** The Statement of Work will give Lameith a right to terminate the Statement of Work and recover implementation fees if the Core Platform repeatedly fails acceptance testing.
+
+8.8 **Change control.** Changes to scope, fees, timeline or specifications will require a written change order signed by both parties.
+
+## 9. Fees and Payment
+
+9.1 **Subscription fees.** Subscription fees will be set out in the Statement of Work. They will be fixed for the initial term and invoiced annually in advance from the date specified in the Statement of Work.
+
+9.2 **Implementation fees.** Implementation fees will be invoiced on achievement of the applicable milestones.
+
+9.3 **Payment terms.** Lameith will pay undisputed invoices within forty-five (45) days after receipt.
+
+9.4 **Disputed invoices.** Lameith may withhold amounts disputed in good faith, provided it notifies Prigil of the dispute before the due date. Lameith will pay the undisputed portion on time.
+
+9.5 **Late payment and suspension.** Undisputed late amounts will bear interest at the lesser of 1% per month and the maximum lawful rate. Prigil will not suspend access for non-payment except after a specific written notice and cure period. It will not suspend access while amounts are disputed in good faith.
+
+9.6 **Expenses.** Lameith will reimburse travel and out-of-pocket expenses only if they are pre-approved, documented and in accordance with Lameith's travel expense policy, unless the Statement of Work includes them in the implementation fees.
+
+9.7 **Taxes.** Fees are exclusive of applicable sales, use and similar taxes.
+
+## 10. Hosting, Service Levels and Support
+
+10.1 **Hosting location.** Prigil will host the Licensed Software and Lameith's data only in data centres in the continental United States. Those data centres must hold current SOC 2 Type II or ISO/IEC 27001 certification or equivalent.
+
+10.2 **Service levels.** The Service Level Schedule will set out:
+
+(a) a monthly platform availability commitment;
+
+(b) incident severity levels;
+
+(c) response and resolution targets; and
+
+(d) service credits for failure to meet those commitments.
+
+10.3 **Nature of service credits.** Service credits will be a price adjustment and will be without prejudice to Lameith's other remedies, except as stated in the Service Level Schedule.
+
+10.4 **Chronic failure.** Lameith will have a termination right for chronic failure to meet the availability commitment.
+
+10.5 **Maintenance.** Scheduled maintenance will be performed within maintenance windows and with advance notice set out in the Service Level Schedule. Prigil will schedule maintenance to minimise disruption to Lameith's flight production.
+
+10.6 **Support desk.** Prigil will provide a support desk by telephone, e-mail and online ticketing portal. It will also provide an emergency hotline for the most severe incidents.
+
+10.7 **Account management.** Prigil will provide a named customer success manager and hold quarterly service reviews.
+
+10.8 **Business continuity.** Prigil will maintain and test at least annually a business continuity and disaster recovery plan. It will keep daily backups in a geographically separate US facility.
+
+## 11. Data and Security
+
+11.1 **Ownership.** Lameith will own all data entered into, uploaded to, generated by or processed through the Licensed Software by or on behalf of Lameith ("**Licensee Data**"). This includes flight schedules, passenger loads, meal orders, special meal requests, airline customer specifications, recipes, inventory and supplier data, and personal information.
+
+11.2 **Use by Prigil.** Prigil will use Licensee Data only to provide the services. Prigil may compile aggregated, de-identified usage statistics that do not identify Lameith, its airline customers or any individual.
+
+11.3 **Security program.** Prigil will maintain a written information security program consistent with good industry practice. The program will include:
+
+(a) encryption in transit and at rest;
+
+(b) multi-factor authentication for privileged access;
+
+(c) logging and monitoring;
+
+(d) vulnerability management;
+
+(e) annual independent penetration testing; and
+
+(f) background screening of personnel.
+
+11.4 **Security incidents.** Prigil will notify Lameith of a security incident affecting Licensee Data within forty-eight (48) hours after becoming aware of it. Prigil will cooperate with Lameith in any required notifications to individuals, airline customers or regulators.
+
+11.5 **Audit.** Lameith will receive Prigil's annual SOC 2 Type II report. Lameith will also have an annual audit right, plus a further right following a security incident.
+
+11.6 **Subcontractors.** Prigil will use only subcontractors notified to Lameith to host or process Licensee Data. It will remain liable for those subcontractors.
+
+11.7 **Export and transition.** Lameith may export Licensee Data at any time. On expiry or termination, Prigil will:
+
+(a) provide a complete export of Licensee Data at no charge; and
+
+(b) provide up to six (6) months of transition access at prorated subscription rates.
+
+After transition, Prigil will securely delete Licensee Data and certify the deletion.
+
+## 12. Intellectual Property
+
+12.1 **Prigil.** Prigil will retain ownership of the Licensed Software, the documentation, and configurations of or extensions to the Licensed Software.
+
+12.2 **Lameith.** Lameith will retain ownership of:
+
+(a) Licensee Data;
+
+(b) its recipes, menu specifications, operating procedures and trademarks; and
+
+(c) reports and outputs generated from Licensee Data.
+
+12.3 **Feedback.** Prigil may use feedback without obligation, provided it does not disclose Lameith's confidential information or identify Lameith as the source.
+
+## 13. Warranties
+
+13.1 **Mutual warranties.** The License Agreement will include customary mutual warranties of authority and compliance with law.
+
+13.2 **Prigil's warranties.** Prigil will warrant that:
+
+(a) the Licensed Software will operate in all material respects in accordance with its documentation and specifications, during a warranty period beginning on acceptance of the Core Platform and thereafter for the remainder of the term;
+
+(b) the services will be performed in a professional and workmanlike manner;
+
+(c) the Licensed Software will not contain malicious code; and
+
+(d) the Licensed Software will not contain disabling mechanisms.
+
+13.3 **Failure to correct.** If Prigil fails to correct a material non-conformity within thirty (30) days after notice, Lameith may terminate and receive a refund of prepaid subscription fees.
+
+## 14. Indemnities and Liability
+
+14.1 **Indemnity by Prigil.** Prigil will defend and indemnify Lameith and its Affiliates against third-party claims that the Licensed Software or deliverables infringe or misappropriate third-party intellectual property rights. The indemnity will include customary mitigation options and a refund remedy.
+
+14.2 **Indemnity by Lameith.** Lameith will defend and indemnify Prigil against third-party claims that:
+
+(a) arise from Licensee Data or Lameith materials as provided by Lameith; or
+
+(b) arise from Lameith's use of the Licensed Software in breach of the use restrictions.
+
+14.3 **Indemnification procedure.** The License Agreement will contain a customary indemnification procedure. It will cover notice, control of the defence and consent to settlements.
+
+14.4 **Liability cap.** Each party's aggregate liability under the License Agreement will be capped at fees paid or payable in the 12 months preceding the event giving rise to the claim. The parties will agree in the Definitive Agreements the customary exclusions from the cap and from the exclusion of indirect losses.
+
+14.5 **Insurance.** Prigil will maintain the following insurance at levels to be set out in the License Agreement:
+
+(a) commercial general liability insurance;
+
+(b) technology errors and omissions insurance;
+
+(c) cyber liability insurance;
+
+(d) workers' compensation and employer's liability insurance; and
+
+(e) umbrella insurance.
+
+Lameith and its Affiliates will be named as additional insureds where customary.
+
+## 15. Termination
+
+15.1 **Material breach.** Either party may terminate for uncured material breach after a thirty (30) day cure period.
+
+15.2 **Insolvency.** Either party may terminate on the other party's insolvency.
+
+15.3 **Lameith's additional rights.** Lameith will have additional termination rights for:
+
+(a) chronic service level failure;
+
+(b) prolonged force majeure; and
+
+(c) uncorrected material warranty breach.
+
+15.4 **Refund.** On termination by Lameith for Prigil's breach or insolvency, Prigil will refund prepaid subscription fees for the unexpired period.
+
+15.5 **Bankruptcy Code.** The License Agreement will include customary protection under Section 365(n) of the United States Bankruptcy Code.
+
+## 16. Other Principal Terms
+
+16.1 **Assignment.** The License Agreement will contain assignment and subcontracting provisions to be agreed in the Definitive Agreements.
+
+16.2 **Confidentiality.** The License Agreement will contain mutual confidentiality obligations lasting during the term and for five (5) years afterwards. Obligations for trade secrets and personal information will last for as long as the information retains that character.
+
+16.3 **Non-solicitation.** There will be a mutual non-solicitation covenant for employees materially involved in the engagement. It will last during the term and for twelve (12) months afterwards, and will carve out general solicitations.
+
+16.4 **Publicity.** Neither party may make any publicity announcement without consent. Prigil will not identify Lameith's airline customers.
+
+16.5 **Governing law and forum.** The Definitive Agreements will be governed by the laws of the State of New York. The exclusive forum will be the state and federal courts in the Borough of Manhattan, New York.
+
+16.6 **Dispute escalation.** Disputes will be escalated in stages before litigation:
+
+(a) first, to the parties' project managers; and
+
+(b) then, to senior executives.
+
+16.7 **Accessibility and compliance.** Prigil will use commercially reasonable efforts to meet WCAG 2.1 Level AA. Each party will comply with export control, sanctions and anti-corruption laws. Prigil will reasonably assist Lameith in responding to airline customer security and reliability questionnaires.
+
+## 17. Process and Timetable
+
+17.1 **First drafts.** Prigil will prepare first drafts of the License Agreement, the Statement of Work and the Service Level Schedule. It will circulate them to Lameith within ten (10) Business Days after both parties sign this Term Sheet.
+
+17.2 **Target signing.** The parties will aim to sign the Definitive Agreements on or before November 7, 2025. Implementation would then commence at the JFK kitchen in the fourth quarter of 2025.
+
+17.3 **Due diligence.** Lameith will complete its information security review before signing. This review will include Prigil's current SOC 2 Type II report and a security questionnaire. Lameith will also complete a reference check with at least two existing Prigil airline catering customers.
+
+17.4 **Approvals.** Each party's entry into the Definitive Agreements is subject to its internal approvals. For Lameith, this includes approval by the board of directors.
+
+17.5 **Costs.** Each party will bear its own costs in connection with this Term Sheet and the negotiation of the Definitive Agreements, whether or not the Definitive Agreements are signed.
+
+## 18. Binding Provisions
+
+18.1 **Binding sections.** Only the following provisions of this Term Sheet are legally binding:
+
+(a) Section 1.3;
+
+(b) Section 17.5;
+
+(c) this Section 18; and
+
+(d) Section 19.
+
+18.2 **Confidentiality.** The existence and terms of this Term Sheet, and all information exchanged in connection with it, are confidential. They are subject to the mutual nondisclosure agreement in effect between the parties.
+
+18.3 **No binding obligation until signing.** Neither party is obliged to enter into the Definitive Agreements or to continue negotiations. Either party may end negotiations at any time by written notice, without liability to the other party. No binding obligation to license, purchase or perform services will arise until the Definitive Agreements have been executed and delivered by both parties.
+
+18.4 **Governing law of binding provisions.** The binding provisions of this Term Sheet are governed by the laws of the State of New York.
+
+## 19. General
+
+19.1 **Definitions.** In this Term Sheet:
+
+(a) "**Affiliate**" means any entity controlling, controlled by or under common control with a party; and
+
+(b) "**Business Day**" means a day other than a Saturday, Sunday or a day on which commercial banks in New York, New York are authorized or required to close.
+
+19.2 **Counterparts; electronic signatures.** This Term Sheet may be executed in counterparts and delivered electronically. Each counterpart is an original, and all counterparts together constitute one instrument.
+
+19.3 **Amendment.** This Term Sheet may be amended only in writing signed by both parties.
+
+---
+
+Acknowledged and agreed as a summary of principal terms as of the date first written above.
+
+**PRIGIL SOFTWARE SYSTEMS, LLC**
+
+By: ______________________________
+Name: Daniel R. Okonkwo-Hale
+Title: Chief Executive Officer
+Date: September 22, 2025
+
+**LAMEITH FLIGHT KITCHENS, INC.**
+
+By: ______________________________
+Name: Theresa M. Vaillancourt
+Title: President and Chief Executive Officer
+Date: September 22, 2025

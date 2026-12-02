@@ -1,0 +1,170 @@
+{
+  "matter_id": "s85-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 3.2: \"Upon expiration of the Initial Term, this Agreement will renew automatically for successive Renewal Terms, unless either Party gives the other written notice of non-renewal. A notice of non-renewal will be effective only if it is received by the other Party during the thirty (30) day period ending one hundred eighty (180) days before the expiration of the then-current Initial Term or Renewal Term.\" Section 1.21: \"'Renewal Term' means a period of sixty (60) months...\"",
+            "reason": "The 36-month Initial Term runs from March 2, 2026 and ends around March 2, 2029. Napail's only effective non-renewal window is therefore a single 30-day period ending about early September 2028. Notice must be received by Dudeil within that window, and any other notice is void. If Napail misses it, the MSA renews for 60 months. Each Renewal Term carries the same mechanism. The renewal keeps the Section 4.1 exclusivity (Napail may not self-perform or use third parties), the $4.2M Annual Minimum Commitment in Section 5.2 and the rate escalator in Section 5.4. The clause is mutual on its face, but the harm falls on Napail as the paying customer bound by exclusivity and a minimum spend. Napail has no termination for convenience of the MSA itself. Section 17.1 lets it terminate SOWs only, and expressly without affecting the Annual Minimum Commitment. Nothing in the DPA, Guaranty, SOW No. 1, kickoff notes or insurance certificate shortens the renewal or widens the window, and SOW 9.5 confirms the SOW does not amend the MSA. The latest date in the folder is October 2026, so the 2028 window is still open. The problem is therefore present and actionable: Napail should diary the window, and ideally amend the clause to provide a shorter renewal term or a wider window."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "MSA §12.3(b) removes from the cap only \"Losses arising from a Security Incident\", and MSA §1.22 says \"'Security Incident' has the meaning given in the DPA.\" DPA §1.1(i) defines it as \"a breach of security affecting Napail Data in the possession, custody or control of Processor or any Subprocessor that Processor is required by applicable Data Protection Law to report to a Governmental Authority or to affected individuals.\"",
+            "reason": "Read together, the MSA adopts the DPA's narrow definition, so the Security Incident carve-out reaches only breaches that must legally be reported. The other carve-outs in §12.3 do not reach data misconduct generally. They cover the IP and bodily-injury indemnities, gross negligence, fraud and willful misconduct, and Napail's payment obligations. Dudeil's §13.1(e) indemnity for breach of §11 or the DPA is not carved out at all. Napail is the customer whose data Dudeil handles, so Napail bears the risk. Its losses from these events stay capped at 12 months' fees: non-reportable PHI exposures, exfiltration of encrypted DICOM data, misuse of scanner telemetry and service logs, and failure to return or delete Napail Data. The precedence clause (§2.3) does not help, because the MSA itself incorporates the DPA definition, so there is no conflict to resolve. Nothing in the folder cures, waives or limits this point. The DPA uses the broader 'Data Event' term only for notice, not for liability. The contract is in force and can be amended under §23.4, so the issue remains actionable for Napail.",
+            "alone": {
+              "napail_dudeil_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 1.22: \"'Security Incident' has the meaning given in the DPA.\" Section 12.3(b): the cap does not apply to \"Losses arising from a Security Incident.\"",
+                "reason": "The MSA alone shows that the Section 12.2 cap of 12 months' fees is lifted for 'Losses arising from a Security Incident.' It also shows that this term takes its meaning from the DPA. The other carve-outs (IP and bodily-injury indemnities, gross negligence, fraud, willful misconduct, Napail's payment obligations) do not expressly cover confidentiality breaches under Section 11 or DPA breaches under Section 13.1(e). An associate could flag that the scope of the data carve-out depends on an outside definition. Read alone, though, 'Security Incident' could easily be understood broadly, as any unauthorized access, loss or misuse of Napail Data, and on that reading the carve-out would protect Napail well. What makes this a problem is the DPA's narrow definition: only breaches the processor is legally required to report. That is what leaves non-reportable PHI breaches, encrypted DICOM exfiltration, telemetry misuse and failures to return or delete data under the cap. That definition is only in the DPA, which is not provided, so the harm to Napail cannot be seen from this document alone."
+              },
+              "napail_dudeil_data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "\"Security Incident\" means a breach of security affecting Napail Data in the possession, custody or control of Processor or any Subprocessor that Processor is required by applicable Data Protection Law to report to a Governmental Authority or to affected individuals.",
+                "reason": "The DPA alone shows a narrow 'Security Incident' definition limited to legally reportable breaches, alongside a broader 'Data Event' term. Inside the DPA, the narrow term is used only for reimbursing notification costs under Section 7, and incident notice under Section 6 runs off 'Data Event'. Read alone, that structure is ordinary and does not hurt Napail. The DPA does not show the liability cap in MSA Section 12.2, the carve-out in Section 12.3 for 'Losses arising from a Security Incident', or that the MSA borrows the DPA definition for that carve-out. It also does not show that no other carve-out covers data breaches. Without the MSA, an associate could not see that non-reportable breaches, telemetry misuse, or failures to return or delete data stay capped at 12 months' fees."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Guaranty §11.1: \"This Guaranty ... will be governed by and construed in accordance with the laws of the State of Delaware\"; §11.2: \"The Guarantor and Napail each irrevocably submits to the exclusive jurisdiction of the courts of the State of Delaware and the United States District Court for the District of Delaware ...\" By contrast, MSA §22.1 selects \"the laws of the State of New York\" and §22.2 gives \"exclusive jurisdiction of the state and federal courts located in New York County, New York.\"",
+            "reason": "The two forum clauses conflict, and both are exclusive. The MSA's order-of-precedence clause (§2.3) covers only the MSA, DPA and SOWs. The guaranty is a separate instrument signed by a non-party to the MSA. Nothing in the folder reconciles the two clauses. Guaranty §3.3 lets Napail sue the Guarantor separately, but §11.2 bars Napail from joining the Guarantor in a New York action against Dudeil. Guaranty §2.5 also lets the Guarantor raise every defense Dudeil could raise. So the underlying breach could be litigated twice, in two forums under different governing law, with a risk of inconsistent results. That weakens the credit support Napail required under MSA §15.4. The guaranty is in force, no claim has been made, and §12.2 allows a written amendment, so Napail can still fix this, for example by conforming the guaranty to New York law and forum or adding consent to New York jurisdiction. It remains a live, actionable problem for Napail."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "MSA §16.2: \"Napail will not undergo a Change of Control of Napail without the prior written consent of Dudeil. Consent under this Section 16.2 will be effective only if it is given in a writing signed by an authorized officer of Dudeil that expressly references this Section 16.2.\" SOW No. 1 §1.3: \"Under that merger agreement, Kestrow will acquire all of the outstanding equity of Napail, and Napail will become a wholly owned subsidiary of Kestrow. The closing is expected to occur in the first quarter of 2027.\" SOW §9.5: \"This SOW does not amend the Agreement, and nothing in this SOW will be construed as an amendment, waiver or consent under the Agreement.\"",
+            "reason": "Under MSA §1.5(a), the Kestrow merger, in which Kestrow acquires 100% of Napail's equity, is a Change of Control of Napail. Section 16.2 therefore requires Dudeil's prior written consent, signed by an authorized Dudeil officer and expressly referencing §16.2. The SOW recital shows Dudeil knew of the deal and agreed to post-closing integration planning. But the SOW does not reference §16.2, and §9.5 expressly says it is not a consent under the Agreement. No other document in the folder records consent: not the DPA, the guaranty, the kickoff notes or the insurance certificate. If closing occurs without consent, Dudeil may terminate within 120 days of notice. It could then collect an Early Termination Fee equal to the $4.2M Annual Minimum Commitment for each remaining Contract Year of the 36-month term, which runs to March 2029. That is roughly $8M or more. Under §12.3(d) this fee is excluded from the liability cap. Section 19.3 also shows the asymmetry: Dudeil may assign freely, but Napail is bound by §16.2. The latest date in the folder is October 2026, and closing is expected in Q1 2027. Napail can therefore still act by obtaining a compliant §16.2 consent before closing. The issue is present and actionable for Napail.",
+            "alone": {
+              "napail_dudeil_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Napail will not undergo a Change of Control of Napail without the prior written consent of Dudeil. Consent under this Section 16.2 will be effective only if it is given in a writing signed by an authorized officer of Dudeil that expressly references this Section 16.2.",
+                "reason": "On its own, the MSA shows a one-sided change-of-control restriction on Napail: Dudeil must consent in writing that expressly references Section 16.2, and without that consent Dudeil can terminate and collect an Early Termination Fee equal to the Annual Minimum Commitment for the unexpired Term, a fee that is not subject to the liability cap. An associate could flag this as an onerous clause in the abstract. But the MSA mentions no pending or planned transaction. Nothing in it identifies Kestrow, the September 14, 2026 merger agreement, or an expected Q1 2027 closing. Without knowing that a Change of Control is actually underway and that no qualifying consent has been obtained, this document cannot show the specific problem: that the Kestrow acquisition would trigger Section 16.2 and expose Napail to termination and the fee. Those facts come only from SOW No. 1."
+              },
+              "statement_of_work_no_1_field_service.md": {
+                "findable": false,
+                "evidence": "On September 14, 2026, Napail entered into an Agreement and Plan of Merger with Kestrow Health Technologies, Inc. (\"Kestrow\"). Under that merger agreement, Kestrow will acquire all of the outstanding equity of Napail, and Napail will become a wholly owned subsidiary of Kestrow.",
+                "reason": "Read alone, the SOW shows that Kestrow has agreed to acquire Napail, closing expected in Q1 2027. It also shows that the SOW is not an amendment, waiver or consent under the Agreement (Section 9.5), and that Dudeil has agreed to join integration planning after closing. Nothing in the SOW says the MSA restricts a change of control of Napail, requires Dudeil's consent, requires consent in a writing that cites Section 16.2, or allows Dudeil to terminate and collect an early termination fee if consent is missing. The SOW actually treats the post-closing integration as a routine matter. A careful associate might think to check the MSA for a change-of-control clause, but could not see from this document that the merger is a problem or that it hurts Napail. The consent requirement and the fee exposure appear only in the MSA."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 19.3: \"Dudeil may, upon written notice to Napail, assign or delegate this Agreement or any SOW, in whole or in part, to any Affiliate of Dudeil or to any third party in connection with any financing, reorganization or transfer of any portion of its business.\" Section 19.1 makes the mutual consent requirement apply \"Except as provided in Section 19.3.\"",
+            "reason": "The consent requirement in Section 19.1 looks mutual but is carved out for Dudeil only. Section 19.3 lets Dudeil assign or delegate the whole MSA or any SOW on notice alone. The permitted assignees include any third party, so long as the transfer is tied to any portion of its business. Napail has no matching right.\n\nNothing in the folder cures this:\n- **No safeguards on the assignee.** There is no competitor exclusion, no requirement that the assignee assume Dudeil's obligations and no requirement that Dudeil stay liable.\n- **Subcontractor consent is bypassed.** Section 8.5 requires Napail's consent to subcontractors. Delegation under 19.3 sidesteps that, and with it access to Customer Sites, PHI and the Napail Service Tools.\n- **The guaranty may not follow.** It covers obligations \"of Dudeil.\" Its Section 3.2(e) addresses changes in Dudeil's structure, not obligations taken on by a third-party assignee, so an assignee's performance may fall outside it.\n- **Napail's own transfers are restricted.** Napail is a medical device maker with HIPAA obligations to End Customers and is locked into exclusivity. It cannot transfer the contract itself, and Section 16.2 requires Dudeil's consent to Napail's change of control. The asymmetry is therefore a real, uncured risk to Napail.\n\nNo lapsed window or acceptance is shown, so the point remains actionable, for example in negotiating an amendment or consent conditions."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "SOW Exhibit A, Section 1: \"The equipment to be serviced by Dudeil under this SOW consists of all diagnostic imaging systems installed, owned, sold or serviced by Napail or its Affiliates anywhere in the world. This includes computed tomography (CT), magnetic resonance imaging (MRI), X-ray, ultrasound, PET and mammography systems...\" MSA Section 1.8: \"'Covered Equipment' means the equipment described in Exhibit A to the then-current SOW.\" MSA Section 4.1: \"Napail will not, and will cause its Affiliates not to, perform Covered Services on Covered Equipment itself or engage any third party to perform Covered Services on Covered Equipment.\"",
+            "reason": "The problem is present when the two documents are read together, and it hurts Napail. The exclusivity obligation sits with Napail and its Affiliates. MSA 4.1 applies it to all \"Covered Equipment\", and MSA 1.8 defines that term by pointing to SOW Exhibit A. Exhibit A then sweeps in every imaging modality worldwide, including any Affiliate's fleet. The result goes far beyond the U.S. CT/MRI outsourcing described in MSA Recital C. Nothing in the folder cures this:\n- Recital C is not operative.\n- The order of precedence (MSA over SOW) does not help, because there is no conflict: the MSA definition itself adopts the SOW scope.\n- SOW 2.2 and 10.4 protect Napail's in-house and existing providers only until each Go-Live Date.\n- Exhibit A Section 4 and Section 7.1 limit fees to systems under warranty or contract, but they do not limit the exclusivity.\n- SOW 9.5 says the SOW does not amend the MSA, which does not narrow the definition the MSA itself delegates.\nThe exposure grows after the Kestrow closing. Kestrow, as the controlling parent, becomes a Napail Affiliate under MSA 1.1, so its systems \"serviced by Napail or its Affiliates\" and its service teams could be caught. The issue is still actionable. The latest date in the folder is mid-December 2026, and the first Go-Live is February 1, 2027. Napail can still seek a change order under MSA 2.4 or an amendment to narrow Exhibit A before the exclusivity takes practical effect.",
+            "alone": {
+              "statement_of_work_no_1_field_service.md": {
+                "findable": false,
+                "evidence": "Exhibit A §1: \"The equipment to be serviced by Dudeil under this SOW consists of all diagnostic imaging systems installed, owned, sold or serviced by Napail or its Affiliates anywhere in the world.\" See also SOW §10.4: \"Napail may also continue to use its existing providers in the affected Service Region until Go-Live without breach of Section 4.1 of the Agreement.\"",
+                "reason": "Read alone, the SOW shows a scope list that is very broad: every modality, worldwide, including Affiliates' fleets. That would sweep in Kestrow after closing. A careful associate might find this surprising for a CT/MRI outsourcing. But on its face, the SOW only bills coverage fees for systems under warranty or contract, so a broad scope list does not by itself hurt Napail. The harm comes from two MSA provisions the SOW does not contain. First, MSA §4.1 requires Napail to buy Covered Services exclusively from Dudeil and bars self-performance and other third parties. Second, the MSA defines Covered Equipment by reference to SOW Exhibit A. The §10.4 reference to 'breach of Section 4.1' hints that some exclusivity exists, but it does not state its terms, its scope, or how it ties to Exhibit A. The U.S. CT/MRI deal description in the MSA recitals is also missing. So the SOW alone does not show that Napail's in-house teams and other vendors are barred across every modality worldwide."
+              },
+              "napail_dudeil_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "4.1 Exclusivity. During the Term, Napail will procure Covered Services for all Covered Equipment exclusively from Dudeil. Napail will not, and will cause its Affiliates not to, perform Covered Services on Covered Equipment itself or engage any third party to perform Covered Services on Covered Equipment.",
+                "reason": "The MSA alone shows that Section 4.1 bars Napail and its Affiliates from servicing Covered Equipment themselves or using other vendors. It also shows that Section 1.8 defines Covered Equipment only by reference to Exhibit A of the then-current SOW. The recitals limit the described deal to Napail's U.S. CT and MRI installed base, which reads as a harmless, appropriately bounded exclusivity. A careful associate could note that the scope floats with the SOW, but could not see that it actually reaches every modality worldwide, including Affiliates' fleets. That fact comes only from Exhibit A to SOW No. 1, which is not provided. So the harm to Napail cannot be established from this document alone."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F8, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.055,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
