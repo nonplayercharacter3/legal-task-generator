@@ -336,3 +336,9 @@ Dated, append-only. One entry per iteration.
   s76-m0001 C6. No prompt fix yet.
 - PR #59 merged (66a62ca): `scripts/lab_sample.py draw-v3` for level 3 on v3.
 - Batch v3 seeds 79-86 started 17:43 after the strong check (PID 47365). Laptop on AC power.
+
+## 2026-12-02 06:20, iteration 47
+- Batch s83-86 (PID 37300) alive but silent since 2026-12-01 19:19: seed 84 hit a usage limit at 18:18 (3 errors,
+  wait to 19:32), then the laptop slept on battery (pmset: only dark wakes through 06:16). This session itself ran in
+  a dark wake. Commented on #56. No lab-mate activity on #36 since 2026-11-23, no open PRs. No other work started:
+  nothing can run while the laptop sleeps.
