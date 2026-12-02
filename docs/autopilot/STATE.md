@@ -41,7 +41,7 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- Batch v3 seeds 79-86 (first with PR #58), PID 55040 (was 47365; restarted 2026-12-01 12:33 by Sirui She's session), started 17:43, `ltg batch --config
+- Batch v3 seeds 79-86 (first with PR #58), PID 55040, killed 17:20, see Next 0, started 17:43, `ltg batch --config
   configs/pilot_generate_v3.toml --seeds 79-86 --out-pattern "runs/pilot{seed}_v3" --label-config
   configs/pilot_nrp_solver.toml`, log `runs/batch_v3_s79-86.log`, expected end about 2026-12-01 14:00.
 
@@ -108,6 +108,16 @@ agent. Full definition of done: PROMPT.md.
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
 ## Next
+0. 2026-12-01 17:23 (Sirui She's session, her choice): NRP `qwen3-small` degraded from ~16:15 (about 3 tokens/s on a
+   streamed test, 5 solver calls hung 20 min and failed "stream ended before a finish_reason"; not our rate limit:
+   47,999 of 48,000 left). Batch s79-86 (PID 55040) was killed during seed 82's labels (SIGKILL, threads stuck in
+   reads; lock removed by hand). Generation continues without labels: `ltg batch --seeds 83-86 --no-label`, PID 37300,
+   log `runs/batch_v3_s83-86_gen.log`, expected end about 22:30. Seeds 79-81 are labelled; s82 (2 tasks, label_pending)
+   and 83-86 are not. Next: once NRP answers a streamed 400-word test at normal speed (well under a minute), label
+   them with `ltg batch --config configs/pilot_generate_v3.toml --seeds 82-86 --out-pattern 'runs/pilot{seed}_v3'
+   --label-config configs/pilot_nrp_solver.toml --author "Sirui She <shesirui1902@gmail.com>"` (finished seeds only
+   label and commit). If NRP is still slow the next morning, use the vLLM pod (`configs/vllm_nautilus_solver.toml`)
+   and delete it after.
 0. 2026-12-01 12:33 (Sirui She's session): batch s79-86 was stuck in seed 80's usage-limit wait (limit 20:08, laptop
    asleep 22:56 to 12:32, log still "103 min left"): `_wait` counted sleeps, which do not advance while macOS sleeps.
    Restarted by hand as PID 55040 (resumed seed 80); PR #60 merged (waits end by the wall clock). The running batch
