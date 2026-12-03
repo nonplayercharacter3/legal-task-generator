@@ -1,0 +1,188 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 2,
+  "errors": 0,
+  "resumed": 0,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 2,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 2,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s86-m0001",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s86-m0002",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s86-m0003",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F5\", \"key\": \"Order of precedence\", \"filename\": \"stock_purchase_agreement.md\", \"ledger\": \"Buyer-Seller side letters and amendments, then the Stock Purchase Agreement, then the other Ancillary Agreements\", \"document\": \"Buyer-Seller side letters and amendments, then this Stock Purchase Agree",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    }
+  ],
+  "model_calls": {
+    "fact_extractor": {
+      "calls": 3,
+      "input_tokens": 251750,
+      "output_tokens": 9289,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 4,
+      "input_tokens": 5820,
+      "output_tokens": 1158,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 9,
+      "input_tokens": 682468,
+      "output_tokens": 8663,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 10,
+      "input_tokens": 145669,
+      "output_tokens": 4933,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 2,
+      "input_tokens": 2607,
+      "output_tokens": 299,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 2,
+      "input_tokens": 14340,
+      "output_tokens": 4342,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 4,
+      "input_tokens": 325834,
+      "output_tokens": 30819,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 6,
+      "input_tokens": 41786,
+      "output_tokens": 4576,
+      "errors": 0
+    },
+    "ledger_writer": {
+      "calls": 1,
+      "input_tokens": 5298,
+      "output_tokens": 17487,
+      "errors": 0
+    },
+    "drafter": {
+      "calls": 7,
+      "input_tokens": 344197,
+      "output_tokens": 90164,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "concert promotion": 1,
+      "seed genetics": 1,
+      "commercial bakery": 1
+    },
+    "agreement_types": {
+      "distribution agreement": 1,
+      "asset purchase agreement": 1,
+      "stock purchase agreement": 1
+    },
+    "issue_types": {
+      "expired_notice_window": 3,
+      "missing_assignment_restriction": 2,
+      "uncapped_indemnity": 2,
+      "survival_gap": 2,
+      "auto_renewal": 1,
+      "exclusivity_scope": 1,
+      "defined_term_inconsistency": 1,
+      "change_of_control_consent": 1,
+      "governing_law_mismatch": 1,
+      "liability_cap_carveout": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "matter_id": "s86-m0003",
+  "accepted": false,
+  "failed_gate": "consistency",
+  "reason": "mismatches: [{\"fact\": \"F5\", \"key\": \"Order of precedence\", \"filename\": \"stock_purchase_agreement.md\", \"ledger\": \"Buyer-Seller side letters and amendments, then the Stock Purchase Agreement, then the other Ancillary Agreements\", \"document\": \"Buyer-Seller side letters and amendments, then this Stock Purchase Agree",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": false,
+      "details": {
+        "mismatches": [
+          {
+            "fact": "F5",
+            "key": "Order of precedence",
+            "filename": "stock_purchase_agreement.md",
+            "ledger": "Buyer-Seller side letters and amendments, then the Stock Purchase Agreement, then the other Ancillary Agreements",
+            "document": "Buyer-Seller side letters and amendments, then this Stock Purchase Agreement, then the other Ancillary Agreements; provided that the governing law and forum provisions of each Ancillary Agreement shall govern disputes arising under that Ancillary Agreement",
+            "matcher": [
+              "The order matches, but the document adds a carve-out: each Ancillary Agreement's own governing law and forum provisions control disputes under it. That narrows the flat precedence the ledger records.",
+              "The ranking matches, but the document adds a proviso: for disputes under each Ancillary Agreement, that agreement's own governing law and forum provisions govern. This carve-out cuts back the Stock Purchase Agreement's precedence over the Ancillary Agreements, which the answer key states without exception, so the scope is narrower."
+            ]
+          }
+        ],
+        "reworded": 1,
+        "checked": 70
+      }
+    }
+  ]
+}
