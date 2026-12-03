@@ -48,7 +48,8 @@ def relabel(matter: Path, dropped: list[str], by: str) -> tuple[list[dict], list
     task = json.loads((matter / "task.json").read_text())
     task["rubric"] = [c for c in task["rubric"] if c["id"] not in dropped]
     task.update({"difficulty": new, "solver_pass_rate": new[0]["pass_rate"], "unsolved": unsolved,
-                 "relabelled": {"dropped": dropped, "by": by}})
+                 "relabelled": {"dropped": task.get("relabelled", {}).get("dropped", []) + dropped,
+                                "by": "; ".join(filter(None, [task.get("relabelled", {}).get("by"), by]))}})
     _write(matter / "task.json", task)
     return old, new
 

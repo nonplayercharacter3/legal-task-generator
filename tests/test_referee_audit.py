@@ -45,3 +45,18 @@ def test_audit_sends_folder_and_always_failed(tmp_path):
     # cached: a second run makes no call
     audit_main(["unused.toml", str(tmp_path / "out"), str(tmp_path / "run")], client=stub)
     assert len(stub.seen) == 1
+
+
+def test_drop_removes_always_failed_criteria_ruled_too_strict(tmp_path):
+    t = _task(tmp_path)
+    gates = json.loads((t / "gates.json").read_text())
+    sc = gates["gates"][0]["details"]
+    sc["difficulty"] = [{"model": "q", "attempts": 2, "passes": 0, "pass_rate": 0.0}]
+    (t / "gates.json").write_text(json.dumps(gates))
+    (t / "task.json").write_text(json.dumps({"rubric": [{"id": "C1"}, {"id": "C2"}]}))
+    args = ["unused.toml", str(tmp_path / "out"), str(tmp_path / "run"), "--drop"]
+    s = audit_main(args, client=Stub())
+    assert s["dropped"]["run/s1-m0001"]["criteria"] == ["C2"]  # C1 failed once only: kept
+    task = json.loads((t / "task.json").read_text())
+    assert [c["id"] for c in task["rubric"]] == ["C1"] and task["difficulty"][0]["passes"] == 1 and not task["unsolved"]
+    assert audit_main(args, client=Stub())["dropped"] == {}  # rerun from cache: already dropped, nothing to do
