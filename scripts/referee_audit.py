@@ -9,6 +9,10 @@ solver failed in all its attempts (genuine miss, too strict, broken).
 
 Arguments may be run folders (every task under accepted/) or task folders. Replies are cached per task under <out>/;
 <out>/summary.json holds the verdicts. No --sample audits every task given.
+
+--drop removes every always-failed criterion the referee rules too_strict or broken (scripts/drop_criteria.py, no
+further model calls) and relabels the task from its stored grades. Only always-failed criteria are dropped: the
+solver's grades are the evidence, the referee's verdict the ruling.
 """
 
 import argparse
@@ -21,6 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ltg.config import build_client, load_config  # noqa: E402
 from ltg.models import CallLog, call_json, render_input  # noqa: E402
+from drop_criteria import relabel  # noqa: E402
 
 REFEREE = """You audit one generated legal-review task before it is used to train models. You see the partner's
 instruction, the matter documents, the answer key (the ledger: facts and planted issues), the grading rubric, and
@@ -94,6 +99,7 @@ def main(argv: list[str] | None = None, client=None) -> dict:
     ap.add_argument("--sample", type=int, help="audit this many tasks, picked at random")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--drop", action="store_true", help="drop always-failed criteria ruled too_strict or broken")
     a = ap.parse_args(argv)
 
     folders = task_folders(a.paths)
@@ -112,6 +118,15 @@ def main(argv: list[str] | None = None, client=None) -> dict:
         "always_failed": {k: verdicts.count(k) for k in ("genuine_miss", "too_strict", "broken")},
         "results": results,
     }
+    if a.drop:
+        summary["dropped"] = {}
+        for f, r in zip(folders, results):
+            ids = {c["id"] for c in json.loads((f / "rubric.json").read_text())["criteria"]}  # a rerun skips dropped ones
+            bad = sorted(v["id"] for v in r.get("always_failed", []) if v.get("verdict") in ("too_strict", "broken") and v["id"] in ids)
+            if bad:
+                old, new = relabel(f, bad, f"referee_audit --drop {out.name}")
+                summary["dropped"][r["task"]] = {"criteria": bad, "before": old, "after": new}
+                print(f"{r['task']}: dropped {', '.join(bad)}")
     out.mkdir(parents=True, exist_ok=True)
     (out / "summary.json").write_text(json.dumps(summary, indent=2))
     print(f"{summary['clean']} of {summary['tasks']} clean; always-failed criteria: {summary['always_failed']}")
