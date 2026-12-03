@@ -374,3 +374,9 @@ Dated, append-only. One entry per iteration.
   criteria ruled too_strict/broken via drop_criteria.relabel; drop_criteria keeps earlier drops. Applied to the 3
   (e31a341): s80-m0003 and s84-m0002 0/3 -> 1/3. Summary 1ec75c4.
 - Chained `--drop` on the 24 unaudited v3 tasks with always-failed criteria after the LAB chain (PID 26313).
+
+## 2026-12-03 04:35, iteration 51
+- v3 LAB chain (PID 21277): first pass ran 00:21 to 04:27; 19 of 20 ours_v3 scored, 0 grading errors, regrade had
+  nothing to do. Interim: all-pass 3 of 19 (15.8%), criteria 154 of 193 (79.8%); LAB 30: 10%, 86.1%. Items 6.3 points
+  off (level 3 wants 5). s63-m0003 still running in the rewrite pass. Drop pass (PID 26313) waits on it.
+- Lab mate: #36 open, assigned, no activity since 2026-11-23. No open PRs, no ltg pods.

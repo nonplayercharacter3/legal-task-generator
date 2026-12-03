@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-03 01:15, autopilot iteration 50.
+Last updated: 2026-12-03 04:35, autopilot iteration 51.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -45,6 +45,9 @@ agent. Full definition of done: PROMPT.md.
   20 v3 tasks drawn (set ours_v3: 11 dev/test, 9 train; `sample.before_v3.json` is the old sample). Runs Qwen (NRP,
   4 at a time) plus the SDK judge, then a regrade pass, then rewrites `runs/lab_sample/summary.json`. Started 00:40;
   v2's 20 took 45 min, expect 1.5 to 2 h (longer folders).
+  Status 04:35: the first pass took 4 h 06 min; 19 of 20 scored, 0 grading errors; the last task (s63-m0003)
+  is running in the summary-rewrite pass. Interim, 19 tasks: all-pass 3 (15.8%), criteria 154 of 193 (79.8%) vs
+  LAB 10% and 86.1%: all-pass within 15, items 6.3 points off (needs 5). Drawn rubrics are pre-drop.
 - Then, chained (PID 26313, `runs/referee_drop_v3.sh`, log `runs/referee_drop_v3.log`): `referee_audit.py --drop`
   on the 24 unaudited v3 tasks with an always-failed criterion (list `runs/referee_drop_v3.list`, out
   `runs/referee_drop_v3/`). 24 Opus calls; drops too-strict or broken always-failed criteria and relabels.
