@@ -1,0 +1,168 @@
+{
+  "matter_id": "s89-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 9.2: \"The Holder may sell, assign, transfer, pledge, grant participations in or otherwise dispose of this Note, in whole or in part, and any or all of its rights under this Note, to any Person without the consent of Maker, subject only to compliance with applicable securities Laws.\" Section 6.1(b) requires Maker to deliver \"a report setting forth, on a customer-by-customer basis ... the Company's sales volume by product line ..., the net selling price per unit realized from each customer, and any rebates, discounts or credits granted to each customer.\"",
+            "reason": "The problem is present and hurts Broleind. As Maker, Broleind owes the Section 6.1 monthly financial and customer-pricing reports to whoever is the \"Holder\". Holder is defined to include successors and assigns, and under Section 9.2 \"each transferee becomes the Holder for all purposes\". Section 9.2 allows transfer to any Person, including participations, with only notice to Maker. The Note has no carve-out for competitors, no Maker consent right and no confidentiality undertaking binding a transferee. The SPA does not fix this. Section 6.5 of the SPA binds only Seller and its Affiliates and Representatives, not a transferee. Section 11.6 of the SPA restricts assignment only of \"this Agreement\", so there is no conflict that would trigger the Section 11.10 precedence clause. As a result, Seller could transfer the Note to a coated-fabrics competitor, and Broleind would have to send that competitor its customer-level pricing until repayment in 2030. The Note is outstanding and nothing in the folder shows a transfer has occurred, so the point is still actionable. Broleind could seek an amendment under Section 11.5 adding a competitor restriction, a consent right or a confidentiality condition."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA §6.8: \"At the Closing, Seller shall, and shall cause its Affiliates to, assign, transfer and convey to the Company all Intellectual Property owned by Seller or any of its Affiliates and used in, or held for use in, the Business, pursuant to the IP Assignment Agreement. Seller's execution and delivery of the IP Assignment Agreement at the Closing shall satisfy in full Seller's obligations under this Section 6.8, and Seller shall have no further obligation to Buyer or the Company with respect to the transfer of Intellectual Property used in the Business.\" IP Assignment Agreement §1.1: \"'Intellectual Property' means all patents, trademarks and registered copyrights owned by Assignor or any of its Affiliates and used in, or held for use in, the Business\"",
+            "reason": "The problem is present and actionable for Buyer.\n\n1. **The SPA covenant is broad.** SPA §1.1 defines Intellectual Property to include trade secrets, know-how, coating formulations, chemical recipes and process specifications. §6.8 obliges Seller to assign all such Seller-held IP to the Company.\n\n2. **What was actually conveyed is narrower.** The IP Assignment Agreement, the instrument that does the conveying, assigns only patents, trademarks and registered copyrights. SPA §11.10 says each Ancillary Agreement \"shall govern the conveyance of the assets it transfers.\" So the Company received no trade secrets, formulations or process know-how. These include the fluorochemical finishing recipes central to the Business.\n\n3. **Buyer's remedies are cut off.**\n   - §6.8 deems Seller's covenant satisfied in full on delivery of the IP Assignment Agreement and disclaims any further transfer obligation. That forecloses a covenant breach claim under §9.2(b).\n   - The IP representation in §4.10 covers only IP owned by the Company before Closing. No representation covers Seller-held IP.\n   - Further assurances in §11.5 are limited to title to the Shares.\n\n4. **Why the scoped-definition exception does not apply.** The issue does not depend on reading the IP Assignment's definition as rewriting the SPA's definition. It arises because the SPA itself makes the narrower instrument the measure of both performance (§6.8) and conveyance (§11.10).\n\n5. **Effect on Buyer.** Buyer's acquired Company may lack ownership of key process know-how, with the gap uncured. Nothing in the folder shows Buyer accepting this result, and the matter remains open for correction, for example by a supplemental assignment or amendment.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Seller's execution and delivery of the IP Assignment Agreement at the Closing shall satisfy in full Seller's obligations under this Section 6.8, and Seller shall have no further obligation to Buyer or the Company with respect to the transfer of Intellectual Property used in the Business.\" (Section 6.8); \"each Ancillary Agreement shall govern the conveyance of the assets it transfers\" (Section 11.10)",
+                "reason": "The SPA alone sets up a risky structure. Section 1.1 defines Intellectual Property broadly, including trade secrets, know-how, coating formulations and process specifications. Section 6.8 treats delivery of the IP Assignment Agreement as full performance, whatever that agreement actually conveys. Section 4.10 represents only on IP the Company already owned before Closing, so no representation covers Seller-held IP. Section 11.10 lets the Ancillary Agreement govern conveyance. A careful associate could flag that Buyer is exposed if the IP Assignment Agreement turns out to be narrower. The SPA does not show that it is narrower. Nothing here reveals that the IP Assignment Agreement defines Intellectual Property as only patents, trademarks and registered copyrights. Without that, there is no shown conflict between definitions and no showing that the formulations and trade secrets stayed with Seller. The SPA by itself contemplates assigning all IP used in the Business. The actual harm depends on the IP Assignment Agreement's narrower definition, which is in a document not provided."
+              },
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "\"Intellectual Property\" means all patents, trademarks and registered copyrights owned by Assignor or any of its Affiliates and used in, or held for use in, the Business ... (Section 1.1); Section 2.1 assigns only \"the Intellectual Property\" so defined.",
+                "reason": "This document alone shows that the assignment is limited to patents, trademarks and registered copyrights. A careful associate would see that trade secrets, know-how, formulations and unregistered copyrights are not conveyed. It also shows that Section 7.1 only stops Seller from exploiting the 'Assigned IP', and that Section 8.2 points back to the Purchase Agreement for warranties. It does not show that Seller actually holds the coating formulations or process know-how; Recital C says only that 'certain' IP is held by Seller, and the Company may already own its trade secrets. More importantly, it does not show that this hurts the Buyer. The harm depends on SPA terms that are not in this document: the broad SPA definition of Intellectual Property, the Section 6.8 covenant, the clause deeming delivery of this Agreement to 'satisfy in full' Seller's transfer obligation, the Section 4.10 representation covering only Company-owned IP, and the Section 11.10 conveyance rule. Read alone, the narrow scope looks like an ordinary registered-IP deliverable. The Buyer could still have SPA remedies for any untransferred know-how. So the problem is not established from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §9.5(b): \"The aggregate amount of all Losses for which Buyer shall be liable pursuant to Section 9.3 shall not exceed $5,200,000, except for Losses arising from the Seller Support Obligations...\"; SPA §9.3(c): Buyer indemnifies for \"any Losses arising after the Closing under or in respect of the Seller Support Obligations listed in Section 9.3 of the Disclosure Schedule\"; Disclosure Schedule §9.3, item 2: \"Seller guarantees the performance by the Company of all investigation, remediation, monitoring, reporting and long-term operation and maintenance obligations under the Consent Order ... relating to soil and groundwater contamination at and emanating from the Company's former dyehouse at 2210 Riverfront Avenue, Reading ... The undertaking is unlimited in amount and continues until PADEP issues a final release of liability under Act 2.\"",
+            "reason": "The problem is present when the two documents are read together. Broleind, the Buyer and the firm's client, is the indemnifying party under §9.3(c). The carve-out in §9.5(b) removes the $5.2M cap for Seller Support Obligations. Through the definition and Disclosure Schedule §9.3, those obligations include Seller's unlimited Guaranty and Remediation Undertaking to PADEP for pre-Closing chlorinated-solvent and PFAS contamination at the Reading site. PADEP has not yet approved a final remedial action plan for the groundwater component. Nothing in the folder cures this. Section 6.6 only requires Broleind to replace or release the credit support, which itself shifts the burden to Buyer. Seller's own environmental indemnity is qualified by the Disclosure Schedule, which discloses the Reading contamination, and it is capped and survives only nine months. The result is an uncapped, open-ended obligation on Buyer to reimburse Seller for remediating Seller-period contamination, which strips away Seller's backstop. The exposure is continuing and still live after the March 31, 2026 Closing. Nothing shows Broleind has accepted the result through any later act or payment.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.3(c): \"any Losses arising after the Closing under or in respect of the Seller Support Obligations listed in Section 9.3 of the Disclosure Schedule\"; Section 9.5(b): \"shall not exceed $5,200,000, except for Losses arising from the Seller Support Obligations\"",
+                "reason": "On its own, the SPA shows that Buyer's indemnity for Seller Support Obligations is uncapped. It defines those obligations only as 'guaranties, undertakings, letters of credit, bonds and other credit support... for the benefit of the Company' listed in the Disclosure Schedule. Read alone, that looks like a routine carve-out tied to replacing guaranties on ongoing Company contracts (Section 6.6), which Buyer would control after Closing. The SPA does not say that one listed item is an unlimited remediation undertaking to Pennsylvania DEP for pre-Closing contamination at a former dyehouse. Section 4.11 actually represents that there is no contamination and no pending environmental obligations. What makes this a problem is that Buyer would be taking on uncapped liability for a Seller-period environmental cleanup. That fact comes only from Disclosure Schedule Section 9.3, which is not provided. A careful associate might note that the uncapped indemnity depends on whatever is in the schedule, but could not see the actual harm from this document alone."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "The undertaking is unlimited in amount and continues until PADEP issues a final release of liability under Act 2 for both soil and groundwater at the site.",
+                "reason": "On its own, the schedule shows that Seller gave PADEP an unlimited guaranty and remediation undertaking for pre-Closing contamination at the Reading dyehouse. It lists that undertaking as a 'Seller Support Obligation' under Section 9.3, and notes that PADEP has not yet approved a final groundwater remedial plan. On its face, though, this is Seller's obligation, and nothing here shows it costs Broleind anything. The schedule does not say that Buyer must indemnify Seller for Losses under the Seller Support Obligations (SPA Section 9.3(c)). It also does not say those Losses are carved out of Buyer's $5,200,000 cap (SPA Section 9.5(b)). Both facts come only from the SPA. Without them, an associate reading only this schedule could not see that Broleind has taken on uncapped liability for Seller-period remediation."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Disclosure Schedule, Schedule Supplement No. 1, para. 1: \"It was delivered to Buyer on March 3, 2026 by e-mail of a PDF document to Buyer's Chief Legal Officer, in accordance with Section 11.2 of the Agreement.\" Bill of Sale, Section 4.1: \"Buyer's written objection to Schedule Supplement No. 1 was delivered to Seller on March 20, 2026.\"",
+            "reason": "Under SPA Section 6.9, a Schedule Supplement is deemed to cure any inaccuracy or breach, for both the Article VII closing conditions and Article IX indemnification, unless Buyer objects in writing within five Business Days after receipt. Supplement No. 1 was delivered on Tuesday, March 3, 2026, so the window closed on Tuesday, March 10, 2026. Buyer's objection on March 20 was late. On the face of the contract, the PFAS notice of violation and the underlying matters are therefore deemed cured for purposes of Sections 4.8, 4.9 and 4.11. That removes them from Buyer's Section 9.2(a) indemnity and from any setoff against the Seller Note. Neither document alone shows the lapse: the Disclosure Schedule gives the delivery date and the Bill of Sale gives the objection date. The point is still actionable. The Bill of Sale, which Buyer joined as to Section 4, expressly refuses to accept the cure and reserves Buyer's indemnity rights, so Broleind has not acquiesced. The nine-month general survival period runs from the March 31, 2026 Closing, so it remains open as of the latest date in the folder. Counsel therefore needs to deal with Seller's likely lateness defense. For example, Buyer could argue that the supplement reaches matters that predate the Agreement and so are not \"first arising\" after February 9, 2026, namely the missed November 30, 2025 plan deadline and the 2025 discharge exceedances.",
+            "alone": {
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "It was delivered to Buyer on March 3, 2026 by e-mail of a PDF document to Buyer's Chief Legal Officer, in accordance with Section 11.2 of the Agreement.",
+                "reason": "The Disclosure Schedule shows the supplement's delivery date (March 3, 2026) and that it discloses the PFAS NOV. It also refers to Section 6.9 as the basis for delivering supplements. It does not set out Section 6.9's five-Business-Day objection window or its deemed-cure effect. More importantly, it does not show when, or whether, Buyer objected. The late objection date (March 20, 2026) appears only in the Bill of Sale. From this document alone an associate could not see that the objection window was missed or that Broleind lost its indemnity and closing-condition claim for the NOV."
+              },
+              "bill_of_sale.md": {
+                "findable": false,
+                "evidence": "Buyer's written objection to Schedule Supplement No. 1 was delivered to Seller on March 20, 2026.",
+                "reason": "The Bill of Sale gives the objection date (March 20, 2026). It says Seller delivered Schedule Supplement No. 1 \"before the Closing\" and that the supplement concerns a PFAS notice of violation. It also shows Buyer disputing the cure and reserving its rights. What it leaves out is the date Buyer received the supplement and the five-Business-Day objection window in SPA Section 6.9 with its deemed-cure effect. Read alone, the objection looks like a valid, preserved dispute. To see that it was late and that the deemed cure may hurt Broleind's indemnity claim, an associate needs the March 3 delivery date in the Disclosure Schedule and the deadline mechanics in the SPA."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Under Section 14.3 of the Kaldren MSA, Kaldren may terminate the Kaldren MSA on ninety (90) days' written notice upon a change of control of the Company effected without Kaldren's prior written consent. For this purpose, \"change of control\" includes any transfer of more than fifty percent (50%) of the outstanding voting securities of the Company. ... No consent has been requested as of the date hereof.",
+            "reason": "The problem is present and still actionable for Buyer. Disclosure Schedule Section 4.5 discloses that Kaldren can terminate on a change of control made without its consent. Kaldren is the largest customer, at about $12.1M of FY2025 sales. Section 4.4 cross-refers to this item as a consent matter, but Section 7.2(d) lists only the Tulpehocken landlord consent. Under SPA Section 7.2(d), obtaining the Kaldren consent was therefore never a closing condition. SPA Section 6.3 obliges Seller to seek only the consents listed in Section 7.2(d), so no covenant required Seller to get Kaldren's consent. SPA Section 9.2(a) indemnifies rep breaches only 'as qualified by the Disclosure Schedule', so the express disclosure removes any indemnity claim for loss of the Kaldren contract. It also means Buyer cannot set the loss off against the Seller Note. The stock sale closed on March 31, 2026, which is the transfer of 100% of the voting securities, and no document records Kaldren's consent or waiver. Kaldren's 90-day termination right is therefore triggered and remains open; nothing shows it was exercised, lapsed or waived. Buyer bears this unindemnified risk to the Company's largest revenue source. It can still act, for example by seeking a consent or waiver from Kaldren now. This is not a closed historical window."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "SPA Section 9.1: \"The Specified Representations (being, in the case of Seller, the representations and warranties set forth in Sections 4.1, 4.2 and 4.3) shall survive until the date that is thirty-six (36) months after the Closing Date. All other representations and warranties contained herein, and all related rights to indemnification, shall survive until nine (9) months after the Closing Date.\" Section 9.4: \"No claim for indemnification under Section 9.2(a) ... may be asserted unless written notice of such claim ... is delivered ... before the expiration of the applicable survival period set forth in Section 9.1.\"",
+            "reason": "The Specified Representations are defined to include only Sections 4.1–4.3. That leaves the Environmental representation (4.11) and the Taxes representation (4.13) in the nine-month bucket. Closing occurred March 31, 2026 (Seller Note, Bill of Sale and IP Assignment are all dated that day), so the bucket ends December 31, 2026. The SPA has no stand-alone environmental indemnity and no pre-closing tax indemnity: Section 9.2(c) covers only Indebtedness and Transaction Expenses, and the Article X tax covenants do not allocate pre-closing Taxes to Seller. Buyer's recovery for these exposures therefore depends entirely on representation claims, which are barred after nine months under Section 9.4. The exposures are concrete. They include the PADEP PFAS notice of violation, under which civil penalties and treatment measures are still undetermined, possible further PFAS contamination at the Coating Plant, and tax audits of pre-closing periods. These typically surface after December 2026, and the Company's 2026 returns will not be filed by then. The PFAS NOV was disputed: Buyer objected to Schedule Supplement No. 1 and reserved its claims in Bill of Sale Section 4. But that reservation does not extend the survival period. Measured from the latest date in the folder (March 31, 2026), the window is still open. Buyer can therefore still act, for example by giving protective, detailed claim notices before the deadline or by negotiating an extension. This is a real, live gap that hurts Broleind."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.107,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

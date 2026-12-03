@@ -1,0 +1,180 @@
+{
+  "matter_id": "s89-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Closing Side Letter Section 2.1: \"Effective as of the Closing, the definition of \"Fundamental Representations\" in Section 1.1 of the Purchase Agreement is amended and restated to read in its entirety as follows: > \"Fundamental Representations\" means the representations and warranties set forth in Sections 4.1, 4.2 and 4.3.\" SPA Section 9.5(b): \"The limitations set forth in Section 9.5(a) shall not apply to Losses arising from Fraud or any breach of a Fundamental Representation.\" The original SPA definition covered \"Sections 4.1, 4.2, 4.3, 4.12 (Taxes) and 4.15 (Product Warranty and IGU Seal Failure).\"",
+            "reason": "The problem is present and it hurts the client. The Side Letter is a written amendment signed by Buyer and Seller under SPA Section 11.4. Under SPA Section 11.12 it prevails over the SPA. Section 2.2 of the Side Letter extends the new definition to every SPA reference and certificate. It is labelled a \"conforming change,\" but it removes the Taxes rep (4.12) and the Product Warranty/IGU Seal Failure rep (4.15) from the Fundamental Representations. As a result, breaches of those reps lose the Section 9.5(b) carve-out. They now fall under the $485,000 Deductible and the $4,850,000 Cap. They also fall under the 18-month general survival period in Section 9.1 instead of statute of limitations plus 60 days. Teilith is the Buyer and the indemnified party under Section 9.2, so it bears all of this. Pre-closing tax and IGU seal-failure warranty claims are the Company's main latent exposures. This was not agreed: the LOI expressly treated tax and IGU warranty as fundamental. The issue is still actionable. The folder's latest date is April 2026, and the board's ratification shows no awareness of the substantive change. The 18-month survival window runs to July 2027 and is still open. The client can still assert claims within it, and can seek to correct or reform the amendment because it was described as merely conforming. Nothing in the documents cures or expressly limits the change.",
+            "alone": {
+              "closing_side_letter.md": {
+                "findable": false,
+                "evidence": "Effective as of the Closing, the definition of \"Fundamental Representations\" in Section 1.1 of the Purchase Agreement is amended and restated to read in its entirety as follows: > \"Fundamental Representations\" means the representations and warranties set forth in Sections 4.1, 4.2 and 4.3.",
+                "reason": "The side letter shows that Buyer and Seller signed an amendment restating the definition of Fundamental Representations as Sections 4.1, 4.2 and 4.3 only, and calls this a 'conforming change.' It does not show what the definition said before, so a reader cannot tell that Sections 4.12 (Taxes) and 4.15 (Product Warranty/IGU Seal Failure) were removed. It also does not show that the SPA ties Fundamental Representations to an uncapped carve-out under Section 9.5(b), what the $4,850,000 cap is, or that a signed amendment prevails under Section 11.12. Without the SPA, an associate could not see that the change narrows the client's indemnity protection or that it hurts the client. On its face the side letter reads as a neutral list."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Fundamental Representations\" means the representations and warranties set forth in Sections 4.1, 4.2, 4.3, 4.12 (Taxes) and 4.15 (Product Warranty and IGU Seal Failure). ... The limitations set forth in Section 9.5(a) shall not apply to Losses arising from Fraud or any breach of a Fundamental Representation. ... provided that a written amendment to this Agreement signed by Buyer and Seller shall prevail over this Agreement.",
+                "reason": "Read alone, the SPA works in the Buyer's favour. Tax and IGU seal-failure claims are Fundamental Representations, so they fall outside the $4,850,000 cap and $485,000 deductible. Section 11.12 lets a signed Buyer-Seller amendment override the SPA, but that is an ordinary clause and causes no harm by itself. The SPA does not show that the Fundamental Representations definition was later narrowed to Sections 4.1–4.3. That narrowing, which puts tax and IGU exposures under the cap, appears only in the Closing Side Letter. Without that letter, an associate would see no problem for the client."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Seller Note §12.2: \"The Maker and the Holder each irrevocably submit to the exclusive jurisdiction of the Court of Chancery of the State of Delaware in any action or proceeding arising out of or relating to this Note, including any action to enforce payment of the Obligations, and agree that all claims ... shall be heard and determined only in that court.\" (with §12.1 choosing Delaware law). SPA §11.8: \"Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York, in any action or proceeding arising out of or relating to this Agreement, including any claim for indemnification under Article IX and any dispute concerning the exercise of the right of setoff under Section 9.8 ...\" (with New York law). Note §4.1 makes payment \"subject to the Maker's right of setoff as set forth in Section 9.8 of the Purchase Agreement.\"",
+            "reason": "The problem is present and still actionable for Buyer (Teilith), which is the Maker of the Note. If Buyer withholds an installment under SPA §9.8, Seller can sue in Delaware Chancery under Delaware law to collect or accelerate under the Note. Buyer's setoff defense depends on whether it is entitled to indemnity under Article IX. Under SPA §11.8, that question must be decided in New York County courts under New York law. Each clause claims exclusive jurisdiction over overlapping disputes, so there is a real risk of parallel suits and inconsistent rulings. Buyer could also end up defending in a forum that has no power to decide the indemnity claim underlying its setoff. SPA §11.12 says the SPA prevails in a conflict, but it does not cleanly fix this. The Note's forum clause governs actions on the Note itself. The SPA neither addresses the Note's governing law nor amends its forum clause, so a fight over which clause controls is likely. Nothing in the folder reconciles the two clauses. The Closing Side Letter amends only the Fundamental Representations definition, and nothing records Buyer accepting the result. The Note runs to 2029, and setoff may become relevant, for example over the disputed working-capital adjustment. Buyer can still seek a conforming amendment.",
+            "alone": {
+              "seller_promissory_note.md": {
+                "findable": false,
+                "evidence": "12.1 Governing Law. This Note, and any claim, controversy or cause of action arising out of or relating to this Note ... shall be governed by and construed in accordance with the laws of the State of Delaware ... 12.2 Jurisdiction. The Maker and the Holder each irrevocably submit to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ... 4.1 Setoff. The Maker's obligation to pay principal and interest under this Note is subject to the Maker's right of setoff as set forth in Section 9.8 of the Purchase Agreement.",
+                "reason": "From the Note alone, an associate can see two things. Disputes about the Note go exclusively to the Delaware Chancery Court under Delaware law. The Buyer's setoff right is defined by reference to SPA Section 9.8 and Article IX indemnity claims. The Note does not show that the SPA chooses New York law and requires New York County courts for Article IX indemnity and Section 9.8 setoff claims. It also does not show that the SPA's forum clause excludes Ancillary Agreements, or that the SPA's precedence rule fails to resolve the conflict. Without the SPA's New York forum and law provisions, nothing here shows a split forum or the risk of inconsistent rulings. Read alone, the Note sends everything, including the setoff defense, to one Delaware forum. The core of the problem, the conflict with the SPA's New York clause, comes only from the document not provided."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York, in any action or proceeding arising out of or relating to this Agreement, including any claim for indemnification under Article IX and any dispute concerning the exercise of the right of setoff under Section 9.8, and agrees that all claims in respect of any such action or proceeding shall be heard and determined only in those courts.",
+                "reason": "The SPA alone sets New York law and exclusive New York County jurisdiction for Agreement disputes, expressly including Article IX indemnity claims and Section 9.8 setoff disputes. It also says good-faith setoff is not a default under the Seller Note, and Section 11.12 makes the SPA prevail over Ancillary Agreements. Read alone, these terms look coherent and protective of Buyer. Nothing in the SPA shows that the Seller Note picks Delaware law or the Delaware Court of Chancery, or that it lets Seller accelerate in another forum. The conflict, and the risk of split forums and inconsistent rulings, appears only from the Note's Section 12, which is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 9.3(c): Buyer shall indemnify, defend and hold harmless Seller ... from and against all Losses ... arising out of or relating to ... \"(c) any Environmental Liabilities relating to the Owned Real Property, whether arising before or after the Closing.\" Section 9.5(c): \"Buyer's aggregate liability under Section 9.3(a) shall not exceed $4,850,000, and Buyer shall not be liable under Section 9.3(a) unless and until the aggregate Losses of the Seller Indemnitees under Section 9.3(a) exceed $485,000 ...\"",
+            "reason": "Buyer, the firm's client, gives the Section 9.3(c) indemnity, and Seller receives it. It covers all Environmental Liabilities at the Rochester plant, including contamination from Seller's period of ownership. Section 9.5(c) caps and sets a deductible only for claims under Section 9.3(a). No cap, deductible or survival limit applies to Section 9.3(c). Section 9.1 time-limits only representations and warranties, not indemnity covenants. The Closing Side Letter amends only the Fundamental Representations definition and otherwise leaves the agreement 'unmodified', so nothing in the folder cures or limits this exposure. The indemnity also largely negates Seller's Section 4.13 environmental representations, which already have a 36-month survival and are capped at $4.85M. Buyer would end up absorbing pre-Closing contamination costs without limit, and could even owe them back to Seller. The exposure is ongoing and open-ended, so it remains a live problem for the client to flag and seek to renegotiate."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 5.4: \"Licensee may assign this license, or any of its rights under this Article 5, in whole or in part, to any Person without the consent of Licensor. Any assignee of this license shall take it subject to Sections 5.2, 5.3 and 5.5 and Article 7, and shall be bound by them as Licensee.\"",
+            "reason": "The problem is present and still actionable for Teilith.\n\n**What Section 5.4 allows.** Romask, the licensee, may transfer the perpetual, royalty-free license-back to anyone, with no consent from the Company, the licensor that Teilith now owns. Nothing in the clause:\n- excludes competitors of Teilith or the Company;\n- conditions the transfer on a sale of the related business;\n- gives the Company a termination right if Romask changes control.\n\nBecause the transfer may be made \"in whole or in part,\" Romask could also split the license among several unrelated assignees. Each would hold a license under the Assigned Patents and access to the confidential Assigned Know-How that Buyer paid to have assigned.\n\n**Limits that exist but do not cure it.** Assignees are bound by the field restriction (5.2) and confidentiality (Article 7). That narrows the risk but does not remove it. An architectural-glass competitor that also works in automotive or solar glass could take the license. It would then receive the coating recipes and process parameters, and the Company could protect itself only through enforcement after the fact.\n\n**No reciprocal protection for the client.** The Company has no matching right that controls who the licensee becomes. The Company's own free assignment right in 12.2 does not offset this exposure. Buyer is a third-party beneficiary of Articles 2, 3, 4, 7 and 8, but not of Article 5.\n\n**Not agreed or cured elsewhere.** The LOI expressly left \"transfer of the license-back\" open for negotiation, so the parties did not settle it in the client's favor. Nothing else in the folder cures it.\n\n**Still actionable.** No assignment has occurred, and Teilith can seek an amendment under 12.3 or monitor the risk."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "KEA Section 7.1: \"During the Restricted Period, the Executive shall not, directly or indirectly, anywhere within the Restricted Territory, engage in the Business, or own, manage, operate, control, finance, be employed by, consult for, or otherwise render services to any Person that engages in the Business...\" KEA Section 1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Purchase Agreement.\" SPA Section 1.1: \"'Business' means the fabrication, tempering and laminating of monolithic flat glass for commercial buildings, as conducted by the Company as of the date of this Agreement.\"",
+            "reason": "The problem is present and hurts the client. The KEA defines only \"Company Business\" (Recital B), which covers IGUs and unitized curtain-wall systems. Section 7.1, however, restricts the undefined term \"Business\". Under Section 1.2 that term takes the SPA definition, which is limited to monolithic flat glass. Nothing in the KEA links \"Business\" to \"Company Business\", and the SPA's order-of-precedence clause does not cure the gap. As a result, Pryde's non-compete does not reach insulating glass or curtain-wall systems, which is the division he runs and the main reason for the covenant. Section 7.7 reformation lets a court narrow an overbroad covenant, not widen a narrow one. This harms Teilith: it negotiated the covenant as a closing condition (Section 7.5(c)), is an express third-party beneficiary of Section 7 (Section 10.2), and as parent bears the value loss. It is still actionable. As of the latest folder date (April 2026), Pryde remains employed with the Retention Bonus unvested, so Teilith can seek a corrective amendment under Section 10.5 now, before any departure triggers the Restricted Period.",
+            "alone": {
+              "pryde_key_employee_agreement.md": {
+                "findable": false,
+                "evidence": "Section 7.1: \"During the Restricted Period, the Executive shall not, directly or indirectly, anywhere within the Restricted Territory, engage in the Business...\"; Section 1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Purchase Agreement.\"",
+                "reason": "On its own, this agreement shows only a drafting oddity. The recitals define \"Company Business\" broadly, covering IGUs, unitized curtain-wall and related services. Section 7.1 instead uses \"the Business\", which this agreement never defines, so Section 1.2 sends the reader to the Purchase Agreement for its meaning. A careful associate could flag the mismatch and check the SPA definition. What this document cannot show is that the SPA defines \"Business\" narrowly as monolithic flat glass and leaves out insulating glass and curtain-wall. That missing fact is what turns the mismatch into real harm to Teilith, because Pryde could then compete in the very division he runs. If the SPA definition were broad or matched \"Company Business\", there would be no problem. The harm therefore depends on the document I have not been given."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business\" means the fabrication, tempering and laminating of monolithic flat glass for commercial buildings, as conducted by the Company as of the date of this Agreement.",
+                "reason": "The issue description says the SPA never mentions IGUs. That is wrong: Section 4.15 covers 'IGU Seal Failure' and claims involving any insulating glass unit 'manufactured or supplied by the Company.' So a careful reader of the SPA alone could notice that the narrow 'Business' definition leaves out an IGU line the Company actually runs. Even so, this document cannot show the specific harm. It does not say Anselm Pryde runs an Insulating Glass and Curtain-Wall Division. It does not contain his non-compete. It does not say the Key Employee Agreement takes 'Business' from the SPA. It mentions curtain-wall nowhere. Those facts are all in the Key Employee Agreement, so the loss of the non-compete over IGUs and curtain-wall cannot be seen from the SPA alone."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "SPA §2.5(b): \"Buyer may dispute the Closing Statement only by delivering to Seller written notice of objection (an \"Objection Notice\") within 45 days after delivery of the Closing Statement. ... If Buyer does not deliver an Objection Notice within that period, the Closing Statement and the calculation of Closing Net Working Capital set forth in it shall be final and binding on the Parties for all purposes of this Agreement.\" Board Consent Recital C: \"Seller delivered the Closing Statement on February 10, 2026. The Closing Statement reports Closing Net Working Capital of $7,440,000, which exceeds the Target Net Working Capital of $6,200,000 by $1,240,000.\" Recital F: \"No Objection Notice has been delivered to Seller as of the date of this consent.\"",
+            "reason": "Read together, the documents show the problem. Seller delivered the Closing Statement on February 10, 2026, so Buyer's 45-day window under §2.5(b) closed on March 27, 2026. The April 2, 2026 board consent still says no Objection Notice has gone out. It nonetheless authorizes officers to deliver one under §2.5(b) and to pursue the Independent Accountant process under §2.5(c), as if the mechanism were still open. Under the SPA's terms, the Closing Statement is now final and binding, and Teilith would owe Seller $1,240,000 under §2.5(d). The board estimates that roughly $1.15–1.38M of inventory overstatement would have eliminated that payment. Other routes are closed or limited. §9.10 carves §2.5 disputes out of the indemnity remedy, and §9.5(d) bars indemnity recovery for items taken into account in the final Closing Net Working Capital. Nothing in the side letter or elsewhere extends the window or records a waiver by Seller. The matter is still actionable for Teilith: the board consent records a continuing dispute, and the folder contains no payment to Seller or other acceptance of the result. Counsel needs to flag that the contractual objection right appears to have lapsed. Counsel should also assess the fallback options before the officers serve a notice that may be untimely: seeking Seller's agreement to extend or waive, arguing waiver or estoppel, or relying on a fraud carve-out if the facts support one.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Buyer may dispute the Closing Statement only by delivering to Seller written notice of objection (an \"Objection Notice\") within 45 days after delivery of the Closing Statement. ... If Buyer does not deliver an Objection Notice within that period, the Closing Statement and the calculation of Closing Net Working Capital set forth in it shall be final and binding on the Parties for all purposes of this Agreement.",
+                "reason": "The SPA alone sets out the 45-day objection window and the rule that the Closing Statement becomes final and binding if no objection is made. It also sets the planned Closing date (January 9, 2026) and the 60-day deadline for Seller to deliver the Closing Statement. It does not show when the Closing Statement was actually delivered (February 10, 2026), that it showed Net Working Capital $1,240,000 above Target, that Buyer disputes the inventory valuation, or that no objection was delivered before March 27, 2026. Those facts come only from the board consent. Without them, an associate reading only the SPA can see a deadline risk in general, but cannot tell that the window has already closed or that the client has been harmed."
+              },
+              "teilith_board_consent_april_2026.md": {
+                "findable": false,
+                "evidence": "Seller delivered the Closing Statement on February 10, 2026. ... No Objection Notice has been delivered to Seller as of the date of this consent.",
+                "reason": "The consent alone shows that Seller delivered the Closing Statement on February 10, 2026. It shows the statement implies a $1,240,000 payment by the client to Seller. It shows that as of April 2, 2026 the board had only authorized an Objection Notice under Section 2.5(b) and none had been delivered. What it does not show is the length of the objection period under Section 2.5(b). It also does not say that missing the period makes the Closing Statement final and binding. The consent refers to Section 2.5(b) but never states its 45-day window or any deadline. An associate could sense that about seven weeks have passed. But they could not tell whether the window had closed without the SPA's 45-day term and its deemed-acceptance consequence, and those come from the document not provided."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.085,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
