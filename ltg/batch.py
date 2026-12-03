@@ -284,9 +284,13 @@ def _batch(args, seeds: list[int], stop: Path, sleep) -> int:
                 if status == "stopped":
                     break
             elif getattr(args, "referee_config", None):  # tests build args by hand
-                _referee(args.referee_config, out)
+                status = _referee(args, out, stop, sleep)
                 if git:
                     git.commit(out, f"Referee drops for seed {seed} ({out})")
+                if status != "done":
+                    code = 1
+                    if status == "stopped":
+                        break
     _summary(outs, args.export_out)
     log(f"end (exit {code})")
     return code
@@ -295,12 +299,26 @@ def _batch(args, seeds: list[int], stop: Path, sleep) -> int:
 REFEREE = Path(__file__).resolve().parent.parent / "scripts" / "referee_audit.py"
 
 
-def _referee(config: str, out: Path) -> None:
+def _referee(args, out: Path, stop: Path, sleep) -> str:
     """One referee call per labelled task; drops the criteria it rules unfair and relabels (scripts/referee_audit.py).
-    Verdicts are cached under runs/.referee/<run>/, so a rerun makes no calls. A failure leaves the tasks as they are."""
-    r = sh(sys.executable, str(REFEREE), config, str(Path("runs/.referee") / out.name), str(out), "--drop")
-    lines = (r.stdout.strip() or r.stderr.strip()).splitlines() or [""]
-    log(f"{out}: referee: {lines[-1][:300]}" if r.returncode == 0 else f"{out}: referee failed: {lines[-1][:300]}")
+    Verdicts are cached under runs/.referee/<run>/, so a retry calls only for tasks not yet refereed. A failure waits
+    and retries like labelling (a usage limit never uses up a try); after --max-tries the tasks stay as they are."""
+    t = 0
+    while t < args.max_tries:
+        t += 1
+        r = sh(sys.executable, str(REFEREE), args.referee_config, str(Path("runs/.referee") / out.name), str(out), "--drop")
+        lines = (r.stdout.strip() or r.stderr.strip()).splitlines() or [""]
+        if r.returncode == 0:
+            log(f"{out}: referee: {lines[-1][:300]}")
+            return "done"
+        text = r.stdout + "\n" + r.stderr
+        log(f"{out}: referee failed (try {t}): {lines[-1][:300]}")
+        t -= bool(LIMIT.search(text))
+        status = _wait(args, text, stop, sleep, f"{out} referee")
+        if status:
+            return status
+    log(f"{out}: referee errors after {args.max_tries} tries; criteria left as they are")
+    return "gave up"
 
 
 def _committed(out: Path) -> bool:
