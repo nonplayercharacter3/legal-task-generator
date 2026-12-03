@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-03 00:45, autopilot iteration 50.
+Last updated: 2026-12-03 01:15, autopilot iteration 50.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -45,8 +45,16 @@ agent. Full definition of done: PROMPT.md.
   20 v3 tasks drawn (set ours_v3: 11 dev/test, 9 train; `sample.before_v3.json` is the old sample). Runs Qwen (NRP,
   4 at a time) plus the SDK judge, then a regrade pass, then rewrites `runs/lab_sample/summary.json`. Started 00:40;
   v2's 20 took 45 min, expect 1.5 to 2 h (longer folders).
-- Level 1 referee audit of 4 random tasks from 79-86: PID 21553, out `runs/audit_v3_s79-86/summary.json`, log
-  `runs/audit_v3_s79-86.log`. 4 Opus calls.
+- Then, chained (PID 26313, `runs/referee_drop_v3.sh`, log `runs/referee_drop_v3.log`): `referee_audit.py --drop`
+  on the 24 unaudited v3 tasks with an always-failed criterion (list `runs/referee_drop_v3.list`, out
+  `runs/referee_drop_v3/`). 24 Opus calls; drops too-strict or broken always-failed criteria and relabels.
+
+## Level 1 audit v3 s79-86 (2026-12-03, `docs/research/referee_audit_v3_s79-86.json`)
+- 1 of 4 clean. Every issue real; 3 unfair criteria, all always-failed fact criteria: s80-m0003 C7 (both halves of
+  the precedence clause), s83-m0002 C6 (a signing date), s84-m0002 C6 (a precedence pair no issue uses). Dropped
+  (e31a341): s80-m0003 and s84-m0002 0/3 -> 1/3, s83-m0002 stays 0/3. Post-#55 audits: 5 of 8 clean (target 90%).
+- The warn-only checks do not predict unfair fact criteria (flagged and unflagged both pass 77% of v3 grades), so
+  PR #62 adds `referee_audit.py --drop` as a post-label step instead of another prompt rule.
 
 ## Seeds 79-86 (v3, after PR #58; read 2026-12-03)
 - Kept 21 of 24: 3, 2, 3, 2, 3, 3, 3, 2. Labels: 0.00: 12, 0.33: 6, 0.67: 3. Level 2 (`runs/stats_v3_s79-86`):
@@ -110,13 +118,14 @@ agent. Full definition of done: PROMPT.md.
 ## Next
 1. When the LAB chain (PID 21277) ends: check `runs/lab_sample/chain_v3.out` (0 grading errors), compare ours_v3 with
    LAB's 30 (all-pass 10%, criteria 86.1%; level 3 wants within 15 and 5 points), write both into
-   `docs/research/lab_harness.md`, commit `runs/lab_sample/summary.json`.
-2. When the audit (PID 21553) ends: read `runs/audit_v3_s79-86/summary.json`; drop too-strict or broken criteria
-   with `scripts/drop_criteria.py` as before; commit the summary as `docs/research/referee_audit_v3_s79-86.json`.
-   Post-#55 sample becomes 8 (target 90% clean).
-3. Then decide M4 cycle 1 (v3): level 1 (post-#55 audits), level 2 (folder words pass, checklist soft miss),
-   level 3. If v3 passes: start M5 with `ltg batch` on `configs/pilot_generate_v3.toml` from seed 87 at night, and
-   post the lab mate's next order (v3 seeds 508-515, test-run first) once he finishes labelling.
+   `docs/research/lab_harness.md`, commit `runs/lab_sample/summary.json`. (The drawn v3 rubrics are the pre-drop ones.)
+2. When the drop pass (PID 26313) ends: commit the relabelled task files (run-output rule, `git add -f` the changed
+   accepted/ files without solver/), and its summary as `docs/research/referee_drop_v3.json`; record drops per class.
+3. Decide M4 cycle 1 (v3). Level 1 is the miss (5 of 8 post-#55 clean, all misses fact criteria). If the drop step is
+   adopted as part of the pipeline, the next audit must be on a fresh batch after the drop step, on tasks the drop
+   pass has seen (an audit by the same referee is then a check of residual unfairness; say so). Level 2: folder words
+   pass, checklist soft miss. Level 3: from item 1. If v3 plus the drop step is good enough, add the drop step to
+   `ltg batch` (after labels, `--referee-config`), then M5 from seed 87 at night, and the lab mate's next order.
 4. Lab mate labels his seeds 500-507 (issue #36, no reply since the reopen on 2026-11-23); do not label them here.
 
 ## Needs Sirui
@@ -126,6 +135,8 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-03: unfair fact criteria are handled by a referee ruling on always-failed criteria after labelling (PR #62),
+  not another prompt rule: the prompt already forbids them and the warn checks do not predict them.
 - 2026-11-29: no prompt fix after the s64/s70 audit; its three unfair criteria are PR #55's classes, and s71-78 measure PR #55.
 - 2026-11-27: kubectl login works again (checked by Sirui She's session: `kubectl get pods -n ecepxie` answers; no ltg pods or jobs, PVC `ltg-hf-cache` kept). M6 and the vLLM fallback are unblocked. Still cap every kubectl call (`--request-timeout=20s`).
 - 2026-11-23: v2 fails M4 on level 2 folder length only; hardening cycle 1 is v3 = v2 with longer documents (drafter

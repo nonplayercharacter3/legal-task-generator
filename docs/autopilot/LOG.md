@@ -367,3 +367,10 @@ Dated, append-only. One entry per iteration.
 - Findable alone 0 of 24 (5 of 24 in 71-78): PR #58 worked. Closed #56.
 - Started M4 level 3 for v3 (draw-v3: 20 tasks, 11 dev/test; chain PID 21277) and referee audit of 4 tasks from
   79-86 (PID 21553). Moved the s62-69 audit and Opus strong-model check detail out of STATE.md (see 2026-11-28/30).
+- Referee audit s79-86: 1 of 4 clean (s81-m0001 clean); 3 too-strict always-failed fact criteria (s80-m0003 C7,
+  s83-m0002 C6, s84-m0002 C6), 2 genuine misses, all issues real. Post-#55 audits 5 of 8 clean.
+- Measured: v3 fact criteria flagged single_issue pass 89.7% of 78 grades, ranking 77.1% of 48, unflagged 77.1% of
+  105: the warn checks do not predict failure. PR #62 (merged a8873e4): `referee_audit.py --drop` drops always-failed
+  criteria ruled too_strict/broken via drop_criteria.relabel; drop_criteria keeps earlier drops. Applied to the 3
+  (e31a341): s80-m0003 and s84-m0002 0/3 -> 1/3. Summary 1ec75c4.
+- Chained `--drop` on the 24 unaudited v3 tasks with always-failed criteria after the LAB chain (PID 26313).
