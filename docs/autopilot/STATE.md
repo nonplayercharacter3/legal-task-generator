@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-02 13:20, autopilot iteration 48.
+Last updated: 2026-12-02 19:05, autopilot iteration 49.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -41,9 +41,12 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- Generation-only batch v3 seeds 83-86 (`--no-label`), PID 37300, log `runs/batch_v3_s83-86_gen.log`. Seed 83: 3 of 3
-  (ddf443d); seed 84: 3 of 3 (aa9141c, resumed 12:39 on 2026-12-02 once the laptop woke). Seed 85 started 13:15;
-  a seed takes about 36 minutes, so expected end about 14:30.
+- Generation-only batch v3 seeds 83-86 (`--no-label`), PID 37300, log `runs/batch_v3_s83-86_gen.log`. Seeds 83, 84,
+  85: 3 of 3 each (ddf443d, aa9141c, e6f9c1a). Seed 86 hit the session limit at 14:23 (all 3 matters in error), then
+  the laptop slept about 16:10 to 18:55; the wall-clock wait (PR #60) resumes it. Expected end about 19:45.
+- Chained labelling, PID 23687 (`.inbox/2026-12-02-label/chain.sh`, log `runs/batch_v3_s82-86_label.log`): waits for
+  PID 37300 to exit, then `ltg batch --seeds 82-86` with `--label-config configs/pilot_nrp_solver.toml` (labels and
+  commits finished seeds). NRP healthy again at 18:58 (streamed 400 words in 14 s). Expected end about 23:30.
 
 ## Strong-model check, v3 s71-78 (done 2026-11-30 17:43, 9469b22)
 - Opus solved each Qwen-unsolved task once: s73-m0002 passed; s76-m0001 and s78-m0003 failed only C6, a background
@@ -108,6 +111,7 @@ agent. Full definition of done: PROMPT.md.
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
 ## Next
+0. 2026-12-02 19:05: labels for 82-86 are chained (Running jobs). When they end: check the label commits, then item 1.
 0. 2026-12-01 17:23 (Sirui She's session, her choice): NRP `qwen3-small` degraded from ~16:15 (about 3 tokens/s on a
    streamed test, 5 solver calls hung 20 min and failed "stream ended before a finish_reason"; not our rate limit:
    47,999 of 48,000 left). Batch s79-86 (PID 55040) was killed during seed 82's labels (SIGKILL, threads stuck in

@@ -348,3 +348,11 @@ Dated, append-only. One entry per iteration.
   3 of 3 (aa9141c). Seed 85 started 13:15, expected batch end about 14:30.
 - Lab mate: #36 open, assigned, no activity since 2026-11-23; work order unchanged (label seeds 500-507).
 - No other work: the batch is the one heavy Opus job; LAB level 3 for v3 waits until it ends.
+
+## 2026-12-02 19:05, iteration 49
+- Laptop slept about 16:10 to 18:55 during seed 86's usage-limit wait (limit hit 14:23, reset 17:30); batch PID 37300
+  still alive and will resume seed 86 by the wall clock. Seed 85 was 3 of 3 (e6f9c1a).
+- NRP `qwen3-small` healthy again: streamed 400 words in 14 s (was ~3 tokens/s on 2026-12-01).
+- Chained the labelling of seeds 82-86 after the generation batch: PID 23687, `.inbox/2026-12-02-label/chain.sh`,
+  log `runs/batch_v3_s82-86_label.log`.
+- Lab mate: issue #36 open, assigned, body matches STATE (label 500-507); no activity since 2026-11-23, no open PRs.
