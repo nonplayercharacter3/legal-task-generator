@@ -117,3 +117,22 @@ item pass -11.8 to +6.4 points. Judge calls count only the last judge pass of ea
 EVALUATION.md level 3: all-pass within 15 points (10% vs 15%, pass); item pass within 5 points (86.1% vs 82.7%, pass,
 though the interval is wide); solved at least once in 3 labelling tries at least 10% (ours: 18 of 33 labelled v2
 tasks, pass). Caveat: our tasks have a sixth of LAB's criteria, so an all-pass on ours needs far fewer items right.
+
+## Our v3 tasks through the same harness (M4 cycle 1, 2026-12-03)
+
+Same model, harness, judge and tag as above; 20 v3 tasks drawn from seeds 63 to 85 (11 dev/test, 9 train; the
+previous sample is `runs/lab_sample/sample.before_v3.json`). 0 grading errors. None of the 20 drawn rubrics lost a
+criterion to a referee drop, so the rubrics graded are the current ones.
+
+| Set | Tasks | All-pass | Criteria passed (pooled) | Per-task mean | Median criteria | Median turns | Judge calls |
+|---|---|---|---|---|---|---|---|
+| LAB, 30 | 30 | 3 (10%) | 1,660 of 1,927 (86.1%) | 81.8% | 60.5 | 16 | 1,747 |
+| ours, v3 | 20 | 4 (20%) | 163 of 202 (80.7%) | 81.3% | 10.5 | 10 | 202 |
+
+Qwen's agent time on ours went from 167 minutes (v2) to 889 minutes (v3), longer folders. Bootstrap (5,000
+resamples), ours minus LAB, 95% interval: all-pass -10 to +32 points; pooled items -13.3 to +3.9 points.
+
+EVALUATION.md level 3 on v3: all-pass within 15 points (20% vs 10%, pass); item pass within 5 points (80.7% vs 86.1%,
+5.4 points, a miss by 0.4 points, well inside the noise); solved at least once in 3 labelling tries (22 of 57
+labelled v3 tasks, 39%, pass). The per-task means (81.3% vs 81.8%) are within a point: LAB's pooled rate is
+pulled up by its 40- to 90-criterion tasks, where most criteria are easy items.
