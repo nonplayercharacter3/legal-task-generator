@@ -806,3 +806,13 @@ def test_validate_ledger_wants_the_two_document_issues_the_spec_asks_for(tmp_pat
     assert any("both its documents" in e for e in validate_ledger(ledger, spec))
     ledger.issues[0].doc2 = None
     assert any("expected 2 issues that need two documents" in e for e in validate_ledger(ledger, spec))
+
+
+def test_negative_criteria_key_reaches_the_rubric_writer(tmp_path):
+    over = {"run": {"out_dir": str(tmp_path / "a"), "n_matters": 1, "seed": 5}, "spec": {"negative_criteria": [3, 4]}}
+    fake = RecordingFake(seed=5)
+    Pipeline(load_config(None, over), client=fake).run()
+    assert fake.payloads["rubric_writer"][0]["negative_criteria"] == "3 to 4"
+    fake = RecordingFake(seed=5)
+    Pipeline(load_config(None, {"run": {"out_dir": str(tmp_path / "b"), "n_matters": 1, "seed": 5}}), client=fake).run()
+    assert "negative_criteria" not in fake.payloads["rubric_writer"][0]

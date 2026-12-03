@@ -161,7 +161,8 @@ def write_instruction(client: ModelClient, spec: MatterSpec, ledger: Ledger, nam
     return text
 
 
-def write_rubric(client: ModelClient, spec: MatterSpec, ledger: Ledger, instruction: str, bundling: str = "warn") -> tuple[Rubric, dict]:
+def write_rubric(client: ModelClient, spec: MatterSpec, ledger: Ledger, instruction: str, bundling: str = "warn",
+                 negative: list[int] | None = None) -> tuple[Rubric, dict]:
     """The rubric, and what was done about bundled issue criteria (`gates.check_bundling`).
 
     With `bundling == "repair"`, a rubric whose only faults are clauses demanding a harm, remedy or provision the
@@ -170,6 +171,8 @@ def write_rubric(client: ModelClient, spec: MatterSpec, ledger: Ledger, instruct
     rejects only if the correction still fails. Any other fault skips the repair and rejects at `rubric_trace`.
     """
     payload = {"ledger": ledger.to_dict(), "instruction": instruction, "deliverable": spec.deliverable}
+    if negative:
+        payload["negative_criteria"] = f"{negative[0]} to {negative[-1]}"
     rubric = Rubric.from_dict(call_json(client, "rubric_writer", prompts.RUBRIC_WRITER, render_input(payload)))
     repair: dict = {"ran": False}
     split = split_issue_errors(rubric, ledger)
