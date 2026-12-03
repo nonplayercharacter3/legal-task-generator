@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-03 10:55, autopilot iteration 53.
+Last updated: 2026-12-03 12:10, autopilot iteration 54.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -14,7 +14,7 @@ agent. Full definition of done: PROMPT.md.
 
 ## Where things are (2026-12-03)
 - Pool: v1 87 tasks (too easy, too small), v2 33 ours + 20 lab mate's (unlabelled), v3 about 79 (seeds 62-87).
-- v3 failed M4 narrowly (see below); v4 is hardening cycle 2. Its first round (seed 88) runs now.
+- v3 failed M4 narrowly (see below); v4 is hardening cycle 2. Round seed 88: 3 of 3 accepted, sound; batch 89-96 runs now.
 - LAB baseline done (M3). `ltg batch` has a referee step (`--referee-config`, PR #64).
 - Handoff code exists (`scripts/build_handoff.py`, `scripts/handoff_evaluate.py`). M6 plan in `docs/autopilot/pilot_finetune.md`.
 - kubectl works again since 2026-11-27; no ltg pods or jobs in `ecepxie`.
@@ -24,21 +24,18 @@ agent. Full definition of done: PROMPT.md.
 - [x] M1 `ltg batch` command: PR #39 (tests in `tests/test_batch.py`, README section); lab mate told on #36
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
-- [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63, #64): round seed 88 running
+- [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63, #64, #65): seed 88 3 of 3, batch 89-96 running
 - [ ] M5 250 tasks on the passing version, test split at least 30
 - [ ] M6 Usefulness pilot fine-tune: plan written (`docs/autopilot/pilot_finetune.md`); arm B (v1 control) first, after the batch
 - [ ] M7 Handoff package and notes for Pengtao
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- v4 round of 3, seed 88: chain PID 12941 (`runs/chain_v4_s88.sh`, log `runs/chain_v4_s88.log`), batch PID 60607.
-  It hit the Claude session limit at 06:43 (all 3 matters in error, try 1) and waited for the 10:10 reset; the laptop
-  hibernated on 1% battery from 07:49 to 10:48 (now on AC), so the batch resumes about 10:55 and retries seed 88
-  (`ltg batch --config configs/pilot_generate_v4.toml --out-pattern runs/pilot{seed}_v4 --referee-config
-  configs/pilot_generate_v4.toml`, commits to main by itself). Expected end about 13:30 to 14:30.
-- The pilot87_v3 referee drop failed on the same limit (06:42). Retry queued: PID 2108 (`runs/chain_ref87.sh`, log
-  `runs/chain_ref87.log`) waits for PID 12941, then reruns it (cache `runs/.referee/pilot87_v3`). Its drops are not
-  committed by the script: commit them after.
+- v4 batch seeds 89-96: PID 50793, log `runs/batch_v4_89_96.log`, started 12:04; generates, labels, referees and
+  commits each seed to main by itself. About 1 to 1.5 h per seed: expected end about 22:00 to 02:00.
+  It started before PR #65 merged, so its referee step has the old code: if the log says "referee failed", rerun
+  `scripts/referee_audit.py configs/pilot_generate_v4.toml runs/.referee/pilot<seed>_v4 runs/pilot<seed>_v4 --drop`
+  and commit the drops (as f585f0e).
 
 ## M4 hardening cycle 2: v4 (decided 2026-12-03, PR #64)
 - v3 result: level 2 pass (folder words median 32k, documents 7); checklist median 10 (soft miss).
@@ -50,6 +47,8 @@ agent. Full definition of done: PROMPT.md.
   Dropped: always-failed 2 (s69-m0003 C7, s86-m0001 C6); unfair but sometimes passed (PR #63) 10: s66-m0002 C7,
   s68-m0002 C5, s68-m0003 C6 C7, s63-m0002 C7, s65-m0001 C3 C6 C8, s66-m0003 C1, s81-m0003 C7, s84-m0001 C10.
   All drops committed (abaca5a, 93f3c66, c0f1a2f).
+- Seed 88 (v4, 3 matters): 3 of 3 accepted, 0 errors; rubrics 11, 12, 12 criteria with 4 negatives each; labels 0.67,
+  0.00, 0.00; referee 3 of 3 clean (2 always-failed criteria judged genuine misses). Checklist median 12 (v3: 10).
 - v4 = v3 + `spec.negative_criteria = [3, 4]` (checklist +2 items at about 94% pass: projected items about 82.6%)
   + `ltg batch --referee-config` (referee drop after each seed's labels). Measure on seed 88 (3 matters), then a batch of
   8: level 1 audit (independent of the drop: use the strong-model check, Opus solving, on unsolved tasks, plus a
@@ -81,12 +80,11 @@ agent. Full definition of done: PROMPT.md.
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
 ## Next
-1. When `runs/chain_ref87.log` says chain done: commit the pilot87_v3 referee drops the same way as c0f1a2f.
-2. When v4 seed 88 ends: read every result (rejections, rubric sizes: negatives 3-4? checklist median), check the
-   referee step ran and committed. If sound, start the v4 batch seeds 89-96 with `--referee-config` (one heavy job).
-3. After the v4 batch: level 2 stats (`scripts/dataset_stats.py`), level 1 (strong-model check on unsolved + referee
-   audit of 4), level 3 (draw 20 v4 tasks through the LAB harness, as `runs/lab_sample/chain_v3.sh`). Decide M4.
-4. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23); do not label them here. If v4 passes,
+1. When the v4 batch 89-96 ends (wait file): read every rejection, check every seed's referee step ran (grep
+   "referee" in the log) and its results are on main.
+2. Then: level 2 stats (`scripts/dataset_stats.py`), level 1 (strong-model check on unsolved + referee audit of 4),
+   level 3 (draw 20 v4 tasks, seed 88-96, through the LAB harness, as `runs/lab_sample/chain_v3.sh`). Decide M4.
+3. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23); do not label them here. If v4 passes,
    his next order is a v4 batch on seeds 508-515 with `--referee-config` (needs his Claude plan for the referee).
 
 ## Needs Sirui

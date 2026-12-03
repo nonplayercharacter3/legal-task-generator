@@ -405,3 +405,12 @@ Dated, append-only. One entry per iteration.
   The batch's wall-clock wait (PR #60) resumes it after its current 10-minute heartbeat.
 - Queued `runs/chain_ref87.sh` (PID 2108): reruns the pilot87_v3 referee drop after the seed 88 chain ends.
 - Lab mate: #36 open, assigned, no activity since 2026-11-23, no open PRs. Order unchanged (label seeds 500-507).
+
+## 2026-12-03 12:10, iteration 54
+- v4 round seed 88 finished 11:59 after the usage-limit wait: 3 of 3 accepted (e64e134, labels 095a9c2), rubrics 11-12
+  criteria with 4 negatives each, labels 0.67, 0.00, 0.00, referee 3 of 3 clean. Sound: v4 batch started.
+- pilot87_v3 referee retry ran 12:00: dropped s87-m0002 C7 (route-bound precedence fact); committed f585f0e with the
+  verdicts in `docs/research/referee_drop_pilot87_v3.json`.
+- Reviewed and merged PR #65 (referee step retries and waits out a usage limit; 172 passed, CI green).
+- Started v4 batch seeds 89-96, PID 50793, log `runs/batch_v4_89_96.log` (old referee code in memory).
+- Lab mate: #36 open, assigned, no activity since 2026-11-23, no open PRs. No ltg pods or jobs in ecepxie.
