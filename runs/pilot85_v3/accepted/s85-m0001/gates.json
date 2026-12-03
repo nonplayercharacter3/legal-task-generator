@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "train",
-  "solver_pass_rate": null,
-  "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "solver_pass_rate": 0.0,
+  "unsolved": true,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 0,
+      "pass_rate": 0.0
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -162,8 +176,70 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 0.0,
+        "unsolved": true,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 0,
+            "pass_rate": 0.0
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C2",
+                "C3",
+                "C6"
+              ],
+              "steps": 34,
+              "files_opened": [
+                "dudeil_certificate_of_insurance.md",
+                "dudeil_group_parent_guaranty.md",
+                "implementation_kickoff_meeting_notes.md",
+                "napail_dudeil_data_processing_addendum.md",
+                "napail_dudeil_master_services_agreement.md",
+                "statement_of_work_no_1_field_service.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C2",
+                "C6",
+                "C10"
+              ],
+              "steps": 34,
+              "files_opened": [
+                "dudeil_certificate_of_insurance.md",
+                "dudeil_group_parent_guaranty.md",
+                "implementation_kickoff_meeting_notes.md",
+                "napail_dudeil_data_processing_addendum.md",
+                "napail_dudeil_master_services_agreement.md",
+                "statement_of_work_no_1_field_service.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C6"
+              ],
+              "steps": 34,
+              "files_opened": [
+                "dudeil_certificate_of_insurance.md",
+                "dudeil_group_parent_guaranty.md",
+                "implementation_kickoff_meeting_notes.md",
+                "napail_dudeil_data_processing_addendum.md",
+                "napail_dudeil_master_services_agreement.md",
+                "statement_of_work_no_1_field_service.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
