@@ -57,6 +57,9 @@ class SpecCfg:
     # Empty: the drafter prompt's own "realistic length" (v1 and v2 folders ran a median 15,750 words; LAB 33k+).
     main_words: list[int] = field(default_factory=list)
     support_words: list[int] = field(default_factory=list)
+    # [lo, hi] negative criteria the rubric writer is asked for; empty: the prompt's own 1 to 2. v4 asks for more, to
+    # grow the checklist toward LAB's with items that punish only a wrong conclusion.
+    negative_criteria: list[int] = field(default_factory=list)
 
 
 @dataclass

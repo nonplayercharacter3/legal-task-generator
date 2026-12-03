@@ -283,9 +283,24 @@ def _batch(args, seeds: list[int], stop: Path, sleep) -> int:
                 code = 1
                 if status == "stopped":
                     break
+            elif getattr(args, "referee_config", None):  # tests build args by hand
+                _referee(args.referee_config, out)
+                if git:
+                    git.commit(out, f"Referee drops for seed {seed} ({out})")
     _summary(outs, args.export_out)
     log(f"end (exit {code})")
     return code
+
+
+REFEREE = Path(__file__).resolve().parent.parent / "scripts" / "referee_audit.py"
+
+
+def _referee(config: str, out: Path) -> None:
+    """One referee call per labelled task; drops the criteria it rules unfair and relabels (scripts/referee_audit.py).
+    Verdicts are cached under runs/.referee/<run>/, so a rerun makes no calls. A failure leaves the tasks as they are."""
+    r = sh(sys.executable, str(REFEREE), config, str(Path("runs/.referee") / out.name), str(out), "--drop")
+    lines = (r.stdout.strip() or r.stderr.strip()).splitlines() or [""]
+    log(f"{out}: referee: {lines[-1][:300]}" if r.returncode == 0 else f"{out}: referee failed: {lines[-1][:300]}")
 
 
 def _committed(out: Path) -> bool:
@@ -402,6 +417,8 @@ def add_parser(sub) -> None:
                    help="commit each seed's results by the run-output rule (default on)")
     b.add_argument("--author", help="commit author, 'Name <email>' (default: git config)")
     b.add_argument("--branch", help="commit to this branch, push it and open a PR, instead of committing to main")
+    b.add_argument("--referee-config", help="after labels, referee each task and drop criteria it rules unfair "
+                   "(scripts/referee_audit.py --drop, one Opus call per task); off by default")
     b.add_argument("--max-tries", type=int, default=12, help="tries per seed, and per labelling (default %(default)s)")
     b.add_argument("--retry-wait", type=float, default=30, help="minutes between tries without a reset time (default %(default)s)")
     b.add_argument("--export-out", help="after the batch, export its run folders here (unsolved included)")

@@ -196,7 +196,7 @@ class Pipeline:
                                 lambda v: _write(work / "instruction.md", v), lambda: (work / "instruction.md").read_text(encoding="utf-8"))
             check(gates.leak_check(instruction, ledger, docs, cfg.instruction.name_files, cfg.instruction.max_words))
 
-            rubric, repair = stage("rubric", lambda: stages.write_rubric(self.client, spec, ledger, instruction, cfg.gates.check_bundling),
+            rubric, repair = stage("rubric", lambda: stages.write_rubric(self.client, spec, ledger, instruction, cfg.gates.check_bundling, cfg.spec.negative_criteria),
                                    save_rubric, lambda: (Rubric.from_dict(_read(work / "rubric.json")), made["rubric_repair"]))
             answers = stage("answers", lambda: stages.write_answers(self.client, ledger, instruction, rubric, docs, omit=rng.choice(ledger.issues).id),
                             lambda v: _write(work / "answers.json", v.to_dict()), lambda: Answers(**_read(work / "answers.json")))
@@ -268,7 +268,7 @@ class Pipeline:
         s["instruction"] = {k: v for k, v in s["instruction"].items() if v != getattr(InstructionCfg, k)}
         if not s["instruction"]:
             s.pop("instruction")
-        for k in ("cross_document_share", "main_words", "support_words"):
+        for k in ("cross_document_share", "main_words", "support_words", "negative_criteria"):
             if not s["spec"].get(k):
                 s["spec"].pop(k, None)
         # How a reply travels does not change what it says, so runs begun without streaming resume with it on.

@@ -257,7 +257,9 @@ You receive the facts ledger, the task instruction and the deliverable. Write cr
   assignment of the TSA." The response fails it only if it makes that claim. Never stack negations ("does not
   conclude that X does not...", "fails to recognise that Y is not..."). Never penalise a response
   for commenting on, criticising or recommending changes to any document, distractors included: a thorough
-  reviewer may raise points beyond the planted issues, and the rubric cannot know they are wrong.
+  reviewer may raise points beyond the planted issues, and the rubric cannot know they are wrong. If the input has
+  `negative_criteria`, write that many instead of 1 to 2, each a different wrong conclusion: a plausible misreading
+  of a planted issue's documents, of a distractor, or of a fact several issues rest on.
 For each criterion give `hints`: 1 to 3 short phrases a passing response would very likely contain.
 Every criterion must be satisfiable from the instruction and the documents alone: the solver never sees the ledger,
 so never require facts that appear only in the ledger (its summary, the client's plans or the deal background).
