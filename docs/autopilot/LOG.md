@@ -380,3 +380,21 @@ Dated, append-only. One entry per iteration.
   nothing to do. Interim: all-pass 3 of 19 (15.8%), criteria 154 of 193 (79.8%); LAB 30: 10%, 86.1%. Items 6.3 points
   off (level 3 wants 5). s63-m0003 still running in the rewrite pass. Drop pass (PID 26313) waits on it.
 - Lab mate: #36 open, assigned, no activity since 2026-11-23. No open PRs, no ltg pods.
+
+## 2026-12-03 06:30, iteration 52
+- v3 LAB chain ended 05:01: 20 of 20 ours_v3 scored, 0 grading errors. All-pass 4 of 20 (20%), criteria 163 of 202
+  (80.7%) vs LAB 30: 10%, 86.1%. Bootstrap ours minus LAB: all-pass -10 to +32, items -13.3 to +3.9. Per-task means
+  81.3% vs 81.8%. Solved once: 22 of 57 labelled v3. Written to `docs/research/lab_harness.md`; summary.json committed
+  (abaca5a).
+- Drop pass (PID 26313) on 24 v3 tasks: 19 of 24 clean; always-failed 26 genuine, 2 too strict (dropped s69-m0003 C7,
+  s86-m0001 C6). 4 unfair criteria the solver sometimes passed were kept by the always-failed rule.
+- PR #63 (merged 6f1d036): `--drop` also drops `unfair_criteria`. Reapplied from cache to every v3 audit folder, no
+  calls: dropped s66-m0002 C7, s68-m0002 C5, s68-m0003 C6 C7 (93f3c66). Earlier audits had nothing left to drop.
+- Referee --drop on the 7 LAB-drawn v3 tasks without a verdict (7 calls): 2 of 7 clean, 7 criteria dropped in 5 tasks
+  (c0f1a2f, with every rubric.original.json of today's drops). Level 3 on post-drop rubrics: 157 of 195 (80.5%): the
+  drops do not close the item gap, which comes from checklist makeup (10 items, half issue criteria at about 76%).
+- M4 decision: v3 fails (level 1 5 of 8 clean, level 3 items 0.4 points out). Cycle 2 = v4, PR #64 (merged 5e8109c):
+  `spec.negative_criteria` ([3, 4] in `configs/pilot_generate_v4.toml`) and `ltg batch --referee-config`.
+- Started v3 batch seeds 87-94 at 05:14 (PID 2846) before the decision; set the stop file so it ends after seed 87.
+  Chain PID 12941 (`runs/chain_v4_s88.sh`): referee pilot87_v3, then the v4 round seed 88 with the referee step.
+- Lab mate: #36 open, assigned, no activity since 2026-11-23. No ltg pods. Updated overview.md and CLAUDE.md "Now".
