@@ -11,12 +11,13 @@ from ltg.models import extract_input  # noqa: E402
 
 
 class Stub:
-    def __init__(self):
+    def __init__(self, unfair=()):
         self.seen = []
+        self.unfair = [{"id": i, "problem": "one_route", "reason": "x"} for i in unfair]
 
     def complete(self, role, system, user):
         self.seen.append((role, extract_input(user)))
-        return json.dumps({"clean": True, "issues": [], "unfair_criteria": [], "unplanted": [],
+        return json.dumps({"clean": True, "issues": [], "unfair_criteria": self.unfair, "unplanted": [],
                            "always_failed": [{"id": "C2", "verdict": "too_strict", "reason": "x"}], "summary": "ok"})
 
 
@@ -60,3 +61,17 @@ def test_drop_removes_always_failed_criteria_ruled_too_strict(tmp_path):
     task = json.loads((t / "task.json").read_text())
     assert [c["id"] for c in task["rubric"]] == ["C1"] and task["difficulty"][0]["passes"] == 1 and not task["unsolved"]
     assert audit_main(args, client=Stub())["dropped"] == {}  # rerun from cache: already dropped, nothing to do
+
+
+def test_drop_also_removes_unfair_criteria_the_solver_sometimes_passed(tmp_path):
+    t = _task(tmp_path)
+    (t / "rubric.json").write_text(json.dumps({"criteria": [{"id": "C1"}, {"id": "C2"}, {"id": "C3"}]}))
+    gates = json.loads((t / "gates.json").read_text())
+    gates["gates"][0]["details"]["difficulty"] = [{"model": "q", "attempts": 2, "passes": 0, "pass_rate": 0.0}]
+    (t / "gates.json").write_text(json.dumps(gates))
+    (t / "task.json").write_text(json.dumps({"rubric": [{"id": "C1"}, {"id": "C2"}, {"id": "C3"}]}))
+    args = ["unused.toml", str(tmp_path / "out"), str(tmp_path / "run"), "--drop"]
+    s = audit_main(args, client=Stub(unfair=["C1", "C9"]))  # C9 is not in the rubric: ignored
+    assert s["dropped"]["run/s1-m0001"]["criteria"] == ["C1", "C2"]
+    task = json.loads((t / "task.json").read_text())
+    assert [c["id"] for c in task["rubric"]] == ["C3"] and task["difficulty"][0]["passes"] == 2
