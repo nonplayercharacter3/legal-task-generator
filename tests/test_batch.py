@@ -169,3 +169,13 @@ def test_batch_lock_is_released_on_sigterm(ws, monkeypatch):
     with pytest.raises(SystemExit):
         batch.run_batch(a)
     assert not (ws / "runs/.batch.lock").exists()
+
+
+def test_batch_referees_each_seed_after_labels(ws, monkeypatch):
+    seen = ws / "referee_args.txt"
+    script = ws / "referee.py"
+    script.write_text(f"import sys\nopen({str(seen)!r}, 'a').write(' '.join(sys.argv[1:]) + '\\n')\nprint('0 of 0 clean')\n")
+    monkeypatch.setattr(batch, "REFEREE", script)
+    assert main(args("--seeds", "3", "--referee-config", "ref.toml")) == 0
+    assert seen.read_text().split() == ["ref.toml", "runs/.referee/b3", "runs/b3", "--drop"]
+    assert main(args("--seeds", "4")) == 0 and len(seen.read_text().splitlines()) == 1  # off unless asked

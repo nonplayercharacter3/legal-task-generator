@@ -116,6 +116,10 @@ At the end it prints the pass-rate spread and, with `--export-out`, exports the 
 - **Commits:** to `main` by default (`git pull --ff-only` first, then push). `--branch lm/v2-s500-507` commits to that
   branch instead, pushes it and opens one PR into `main` (the lab mate's way). `--no-commit` writes files only. Commits
   take `runs/.git-commit.lock`.
+- **Referee:** `--referee-config configs/pilot_generate_v4.toml` adds a step after each seed's labels: one Opus call
+  per task (`scripts/referee_audit.py --drop`) drops the criteria the referee rules unfair (too strict, route-bound or
+  broken) and relabels from the stored grades, then a "Referee drops for seed N" commit. Verdicts are cached under
+  `runs/.referee/`.
 - **Control:** one batch per checkout (`runs/.batch.lock`); `touch runs/.batch.stop` stops it between steps. Rerunning
   the same command skips seeds already finished and labels whatever is still pending. A seed another run folder has
   used is skipped.
