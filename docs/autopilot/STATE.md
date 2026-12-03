@@ -83,13 +83,7 @@ agent. Full definition of done: PROMPT.md.
 - Findable alone in 71-78: 5 of 24 matters. PR #58 (ledger writer keeps the halves apart) merged 15:08 (6821f71),
   live from seed 79.
 
-## v3 seeds 62-70 overall (2026-11-29)
-- 22 kept of 27 matters. Seeds 68, 69, 70 all 3 of 3, so no new rejections to read. Losses: issue_check findable
-  alone 3, consistency 1 (all correct), issue_check false 1 (s65-m0002, fixed PR #51).
-- Labels: 0.00 on 19 of 22, 0.67 on 3. Level 2 (`runs/stats_v3_s62-70`): folder words median 34,675 (pass),
-  documents median 7.5, criteria median 10 (soft miss), attempts all-pass 9.1% (6 of 66), criteria 82.4%.
-- 19 of 22 unsolved is the open worry: the level 1 audit and the strong-model check (Opus solves an unsolved task
-  once) must show they are hard, not unfair.
+## v3 seeds 62-70: 22 of 27 kept, 19 unsolved; level 2 in `runs/stats_v3_s62-70` (details in LOG.md).
 
 ## M3 result (LAB harness, same model and judge, tag s1, 0 grading errors)
 - LAB 30: all-pass 3 (10%), criteria 1,660 of 1,927 (86.1%), median 60.5 criteria, 1,747 judge calls (last pass).
