@@ -179,3 +179,20 @@ def test_batch_referees_each_seed_after_labels(ws, monkeypatch):
     assert main(args("--seeds", "3", "--referee-config", "ref.toml")) == 0
     assert seen.read_text().split() == ["ref.toml", "runs/.referee/b3", "runs/b3", "--drop"]
     assert main(args("--seeds", "4")) == 0 and len(seen.read_text().splitlines()) == 1  # off unless asked
+
+
+def test_batch_referee_waits_out_a_usage_limit(ws, monkeypatch):
+    n = ws / "referee_calls.txt"
+    script = ws / "referee.py"
+    script.write_text(  # fails on a usage limit 4 times (more than --max-tries), then succeeds
+        f"import sys\nf = open({str(n)!r}, 'a+'); f.seek(0); k = len(f.read()); f.write('x')\n"
+        "if k < 4: sys.exit(\"ModelError: referee: You've hit your session limit · resets 10:10am\")\n"
+        "print('2 of 2 clean')\n")
+    monkeypatch.setattr(batch, "REFEREE", script)
+    slept = []
+    a = __import__("argparse").Namespace(
+        config="gen.toml", seeds="6", out_pattern="runs/b{seed}", label_config=None, no_label=False, commit=False,
+        author=None, branch=None, max_tries=3, retry_wait=1, export_out=None, lock="runs/.batch.lock",
+        stop_file="runs/.batch.stop", referee_config="ref.toml")
+    assert batch.run_batch(a, sleep=slept.append) == 0
+    assert n.read_text() == "xxxxx" and slept  # retried after each limit, then refereed
