@@ -356,3 +356,14 @@ Dated, append-only. One entry per iteration.
 - Chained the labelling of seeds 82-86 after the generation batch: PID 23687, `.inbox/2026-12-02-label/chain.sh`,
   log `runs/batch_v3_s82-86_label.log`.
 - Lab mate: issue #36 open, assigned, body matches STATE (label 500-507); no activity since 2026-11-23, no open PRs.
+
+## 2026-12-03 00:45, iteration 50
+- Batch v3 s82-86 labels ended 00:11 (d261715, exit 0). Seeds 79-86: 21 of 24 kept; labels 0.00: 12, 0.33: 6,
+  0.67: 3; level 2 folder words median 32,180, criteria median 10, attempts all-pass 19% (12/63), criteria 84.9%.
+- Rejections read: s80-m0002 issue_check (I6 survival window lapsed before the matter date, correct), s86-m0003
+  consistency (drafter's governing-law proviso on the precedence clause, correct), s82-m0002 leak_check (false:
+  detect term "Dethwick Employment Agreement" equals the filename). Fixed in PR #61 (merged 8f9086d): a detect term
+  equal to a filename's stem is skipped for that filename; label still checked. 1 of about 114 rejected matters.
+- Findable alone 0 of 24 (5 of 24 in 71-78): PR #58 worked. Closed #56.
+- Started M4 level 3 for v3 (draw-v3: 20 tasks, 11 dev/test; chain PID 21277) and referee audit of 4 tasks from
+  79-86 (PID 21553). Moved the s62-69 audit and Opus strong-model check detail out of STATE.md (see 2026-11-28/30).

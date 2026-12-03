@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-02 19:05, autopilot iteration 49.
+Last updated: 2026-12-03 00:45, autopilot iteration 50.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -41,20 +41,25 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- Generation-only batch v3 seeds 83-86 (`--no-label`), PID 37300, log `runs/batch_v3_s83-86_gen.log`. Seeds 83, 84,
-  85: 3 of 3 each (ddf443d, aa9141c, e6f9c1a). Seed 86 hit the session limit at 14:23 (all 3 matters in error), then
-  the laptop slept about 16:10 to 18:55; the wall-clock wait (PR #60) resumes it. Expected end about 19:45.
-- Chained labelling, PID 23687 (`.inbox/2026-12-02-label/chain.sh`, log `runs/batch_v3_s82-86_label.log`): waits for
-  PID 37300 to exit, then `ltg batch --seeds 82-86` with `--label-config configs/pilot_nrp_solver.toml` (labels and
-  commits finished seeds). NRP healthy again at 18:58 (streamed 400 words in 14 s). Expected end about 23:30.
+- M4 level 3 for v3 through LAB's harness: `runs/lab_sample/chain_v3.sh`, PID 21277, log `runs/lab_sample/chain_v3.out`.
+  20 v3 tasks drawn (set ours_v3: 11 dev/test, 9 train; `sample.before_v3.json` is the old sample). Runs Qwen (NRP,
+  4 at a time) plus the SDK judge, then a regrade pass, then rewrites `runs/lab_sample/summary.json`. Started 00:40;
+  v2's 20 took 45 min, expect 1.5 to 2 h (longer folders).
+- Level 1 referee audit of 4 random tasks from 79-86: PID 21553, out `runs/audit_v3_s79-86/summary.json`, log
+  `runs/audit_v3_s79-86.log`. 4 Opus calls.
 
-## Strong-model check, v3 s71-78 (done 2026-11-30 17:43, 9469b22)
-- Opus solved each Qwen-unsolved task once: s73-m0002 passed; s76-m0001 and s78-m0003 failed only C6, a background
-  fact (product list; Initial Term length plus end date in one item). Both dropped: s76-m0001 Qwen 0/3 -> 1/3,
-  s78-m0003 stays 0/3 (C3, Opus passed it: a genuine miss). So 3 of 3 "unsolved" are passable by a strong model.
-- Fact criteria in v3 fail 16% of Qwen attempts; always-failed fact items: s69-m0003 C7 (not checked) and s76 C6.
-  Too small a class for a prompt fix now; watch it in the 79-86 audit.
+## Seeds 79-86 (v3, after PR #58; read 2026-12-03)
+- Kept 21 of 24: 3, 2, 3, 2, 3, 3, 3, 2. Labels: 0.00: 12, 0.33: 6, 0.67: 3. Level 2 (`runs/stats_v3_s79-86`):
+  folder words median 32,180 (pass), documents median 7, criteria median 10 (soft miss), attempts all-pass 19%
+  (12 of 63), criteria 84.9%.
+- Rejections: s80-m0002 issue_check (I6 a survival window that lapsed before the matter date: not actionable,
+  correct), s86-m0003 consistency (drafter added a governing-law proviso to the order of precedence, correct),
+  s82-m0002 leak_check (false: a detect term was the document's own name and matched its filename; fixed in PR #61,
+  merged 8f9086d). Findable alone: 0 of 24 (5 of 24 in 71-78), so PR #58 worked.
 
+## Level 1 referee audits (details in LOG.md)
+- v3 s62-69 (pre-#55): 2 of 4 clean; 3 unfair criteria dropped; PR #55 fixed their classes. Strong-model check
+  (Opus, s71-78): 3 of 3 Qwen-unsolved tasks passable by a strong model after dropping 2 background-fact criteria.
 ## Level 1 referee audit, v3 seeds 71-78 (4 tasks, first after PR #55, 2026-11-30)
 - 4 of 4 clean (s71-m0003, and one each from seeds 75, 77, 78); always-failed criteria: 3 genuine misses, 0 too
   strict, 0 broken. Summary in `docs/research/referee_audit_v3_s71-78.json`. v3 after PR #55: 4 of 4; overall v3 8 of 12.
@@ -77,14 +82,6 @@ agent. Full definition of done: PROMPT.md.
   documents median 7.5, criteria median 10 (soft miss), attempts all-pass 9.1% (6 of 66), criteria 82.4%.
 - 19 of 22 unsolved is the open worry: the level 1 audit and the strong-model check (Opus solves an unsolved task
   once) must show they are hard, not unfair.
-
-## Level 1 referee audit, v3 seeds 62-69 (4 tasks, 2026-11-28, bc07e71)
-- 2 of 4 clean (s63-m0001, s68-m0001); target 90%. Summary in `docs/research/referee_audit_v3_s62-69.json`.
-- s65-m0003: I3 not real (an Order Form definition scoped "in this Order Form" read as changing the License
-  Agreement); C3 broken. s67-m0001: C3 too strict (one of two reasonable readings of "malt beverages"), C7 too strict
-  (deal-terms recap). All three criteria dropped (`scripts/drop_criteria.py`); labels stay 0/3 (genuine misses left).
-- Always-failed criteria in the 4 tasks: 4 genuine misses, 1 too strict, 1 broken: unsolved tasks are mostly hard.
-- One prompt fix per class: PR #55, merged (e61e442), live from seed 71.
 
 ## M3 result (LAB harness, same model and judge, tag s1, 0 grading errors)
 - LAB 30: all-pass 3 (10%), criteria 1,660 of 1,927 (86.1%), median 60.5 criteria, 1,747 judge calls (last pass).
@@ -111,34 +108,19 @@ agent. Full definition of done: PROMPT.md.
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
 ## Next
-0. 2026-12-02 19:05: labels for 82-86 are chained (Running jobs). When they end: check the label commits, then item 1.
-0. 2026-12-01 17:23 (Sirui She's session, her choice): NRP `qwen3-small` degraded from ~16:15 (about 3 tokens/s on a
-   streamed test, 5 solver calls hung 20 min and failed "stream ended before a finish_reason"; not our rate limit:
-   47,999 of 48,000 left). Batch s79-86 (PID 55040) was killed during seed 82's labels (SIGKILL, threads stuck in
-   reads; lock removed by hand). Generation continues without labels: `ltg batch --seeds 83-86 --no-label`, PID 37300,
-   log `runs/batch_v3_s83-86_gen.log`, expected end about 22:30. Seeds 79-81 are labelled; s82 (2 tasks, label_pending)
-   and 83-86 are not. Next: once NRP answers a streamed 400-word test at normal speed (well under a minute), label
-   them with `ltg batch --config configs/pilot_generate_v3.toml --seeds 82-86 --out-pattern 'runs/pilot{seed}_v3'
-   --label-config configs/pilot_nrp_solver.toml --author "Sirui She <shesirui1902@gmail.com>"` (finished seeds only
-   label and commit). If NRP is still slow the next morning, use the vLLM pod (`configs/vllm_nautilus_solver.toml`)
-   and delete it after.
-0. 2026-12-01 12:33 (Sirui She's session): batch s79-86 was stuck in seed 80's usage-limit wait (limit 20:08, laptop
-   asleep 22:56 to 12:32, log still "103 min left"): `_wait` counted sleeps, which do not advance while macOS sleeps.
-   Restarted by hand as PID 55040 (resumed seed 80); PR #60 merged (waits end by the wall clock). The running batch
-   has the old code; batches started from now on have the fix.
-1. When batch 79-86 ends: read its rejections, count findable-alone (PR #58's target; 5 of 24 in 71-78). Close #56
-   once it ran through the night. Level 1 audit of 4 tasks from it (post-#55 sample to 8; target 90% clean).
-2. Level 3 for v3 through LAB's harness, in the day, not during a batch: `runs/lab_venv/bin/python
-   scripts/lab_sample.py draw-v3` (PR #59: 11 dev/test v3 tasks first, then train to 20), then `... run ours_v3`,
-   then the regrade pass as in `runs/lab_sample/chain_v2.sh`. Compare with LAB's 30 (same tag s1).
-3. Then decide M4 cycle 1 (v3): level 1 audit post-#55, level 2 (passes but soft checklist size), level 3.
-   Qwen solved-once rate on v3 so far: about 8 of 36 (22%, needs 10%).
+1. When the LAB chain (PID 21277) ends: check `runs/lab_sample/chain_v3.out` (0 grading errors), compare ours_v3 with
+   LAB's 30 (all-pass 10%, criteria 86.1%; level 3 wants within 15 and 5 points), write both into
+   `docs/research/lab_harness.md`, commit `runs/lab_sample/summary.json`.
+2. When the audit (PID 21553) ends: read `runs/audit_v3_s79-86/summary.json`; drop too-strict or broken criteria
+   with `scripts/drop_criteria.py` as before; commit the summary as `docs/research/referee_audit_v3_s79-86.json`.
+   Post-#55 sample becomes 8 (target 90% clean).
+3. Then decide M4 cycle 1 (v3): level 1 (post-#55 audits), level 2 (folder words pass, checklist soft miss),
+   level 3. If v3 passes: start M5 with `ltg batch` on `configs/pilot_generate_v3.toml` from seed 87 at night, and
+   post the lab mate's next order (v3 seeds 508-515, test-run first) once he finishes labelling.
 4. Lab mate labels his seeds 500-507 (issue #36, no reply since the reopen on 2026-11-23); do not label them here.
-   When he finishes, post his next order in the same iteration: v3 seeds 508-515. Test-run first.
 
 ## Needs Sirui
-- #56 again 2026-12-02: laptop slept 19:20 to 12:39; batch resumed by itself (PR #60 wall-clock wait worked).
-- #56 (2026-11-29): laptop asleep with lid closed on battery; batch s71-78 stalled. Plug in and open the lid.
+- #56 closed 2026-12-03: batches now resume by themselves after the laptop sleeps (PR #60); lid open still saves hours.
 - #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.
 - When all jobs are done for good: remind Sirui She to undo `sudo pmset -a disablesleep 0` (#44, closed 2026-11-21).
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
