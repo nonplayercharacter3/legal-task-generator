@@ -118,6 +118,11 @@ def test_leak_check_flags_an_instruction_that_names_an_issue():
     ledger.documents[1].filename = "side_letter.md"
     assert not gates.leak_check(clean, ledger, {"side_letter.md": "Text <!-- planted: I1 --> more"}).passed
 
+    ledger.issues[1].detect_terms2 = ["Side Letter"]  # a detect term that is the document's own name is no hint
+    assert gates.leak_check(clean, ledger, {}).passed
+    ledger.documents[1].filename = "side_letter_amendment.md"  # but inside a longer filename it still counts
+    assert not gates.leak_check(clean, ledger, {}).passed
+
 
 def test_same_seed_same_result(tmp_path):
     reps = []

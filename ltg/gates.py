@@ -98,8 +98,11 @@ def leak_check(instruction: str, ledger: Ledger, docs: Documents, name_files: bo
     visible = {"instruction": instruction, **{d.filename: f"{d.filename} {d.kind}" for d in ledger.documents}}
     hits = []
     for where, text in visible.items():
+        name = _words(where.rsplit(".", 1)[0]) if where != "instruction" else None
         for i in ledger.issues:
             for phrase in [i.label, *[t for t in [*i.detect_terms, *i.detect_terms2] if len(t.split()) > 1]]:
+                if phrase != i.label and _words(phrase) == name:
+                    continue  # a detect term that is this document's own name ("Dethwick Employment Agreement") hints nothing
                 if _words(phrase).strip() and _words(phrase) in _words(text):
                     hits.append({"issue": i.id, "phrase": phrase, "in": where})
     comments = sorted(n for n, c in docs.items() if "<!--" in c)
