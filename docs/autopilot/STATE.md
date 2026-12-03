@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-03 06:25, autopilot iteration 52.
+Last updated: 2026-12-03 10:55, autopilot iteration 53.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -31,12 +31,14 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- v3 batch seeds 87-94 (PID 2846, log `runs/batch_v3_s87-94.log`), started 05:14, stop file set so it ends after
-  seed 87 (generate, label, commit). Chain PID 12941 (`runs/chain_v4_s88.sh`, log `runs/chain_v4_s88.log`) waits on
-  it, then: referee `--drop` on pilot87_v3 (cache `runs/.referee/pilot87_v3`, drops not committed by the chain:
-  commit them), then the **v4 round of 3, seed 88** (`ltg batch --config configs/pilot_generate_v4.toml
-  --out-pattern runs/pilot{seed}_v4 --referee-config configs/pilot_generate_v4.toml`, commits to main by itself).
-  Expected end about 10:00 to 11:00.
+- v4 round of 3, seed 88: chain PID 12941 (`runs/chain_v4_s88.sh`, log `runs/chain_v4_s88.log`), batch PID 60607.
+  It hit the Claude session limit at 06:43 (all 3 matters in error, try 1) and waited for the 10:10 reset; the laptop
+  hibernated on 1% battery from 07:49 to 10:48 (now on AC), so the batch resumes about 10:55 and retries seed 88
+  (`ltg batch --config configs/pilot_generate_v4.toml --out-pattern runs/pilot{seed}_v4 --referee-config
+  configs/pilot_generate_v4.toml`, commits to main by itself). Expected end about 13:30 to 14:30.
+- The pilot87_v3 referee drop failed on the same limit (06:42). Retry queued: PID 2108 (`runs/chain_ref87.sh`, log
+  `runs/chain_ref87.log`) waits for PID 12941, then reruns it (cache `runs/.referee/pilot87_v3`). Its drops are not
+  committed by the script: commit them after.
 
 ## M4 hardening cycle 2: v4 (decided 2026-12-03, PR #64)
 - v3 result: level 2 pass (folder words median 32k, documents 7); checklist median 10 (soft miss).
@@ -79,7 +81,7 @@ agent. Full definition of done: PROMPT.md.
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
 ## Next
-1. When the chain (PID 12941) has run the pilot87_v3 referee: commit those drops the same way.
+1. When `runs/chain_ref87.log` says chain done: commit the pilot87_v3 referee drops the same way as c0f1a2f.
 2. When v4 seed 88 ends: read every result (rejections, rubric sizes: negatives 3-4? checklist median), check the
    referee step ran and committed. If sound, start the v4 batch seeds 89-96 with `--referee-config` (one heavy job).
 3. After the v4 batch: level 2 stats (`scripts/dataset_stats.py`), level 1 (strong-model check on unsolved + referee
@@ -88,6 +90,7 @@ agent. Full definition of done: PROMPT.md.
    his next order is a v4 batch on seeds 508-515 with `--referee-config` (needs his Claude plan for the referee).
 
 ## Needs Sirui
+- Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - #56 closed 2026-12-03: batches now resume by themselves after the laptop sleeps (PR #60); lid open still saves hours.
 - #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.
 - When all jobs are done for good: remind Sirui She to undo `sudo pmset -a disablesleep 0` (#44, closed 2026-11-21).

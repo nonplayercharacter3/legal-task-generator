@@ -398,3 +398,10 @@ Dated, append-only. One entry per iteration.
 - Started v3 batch seeds 87-94 at 05:14 (PID 2846) before the decision; set the stop file so it ends after seed 87.
   Chain PID 12941 (`runs/chain_v4_s88.sh`): referee pilot87_v3, then the v4 round seed 88 with the referee step.
 - Lab mate: #36 open, assigned, no activity since 2026-11-23. No ltg pods. Updated overview.md and CLAUDE.md "Now".
+
+## 2026-12-03 10:55, iteration 53
+- The chain's pilot87_v3 referee (06:42) and v4 seed 88 try 1 (06:43, 3 matters in error) both hit the Claude session
+  limit (reset 10:10). The batch waited as designed; the laptop hibernated on 1% battery 07:49-10:48, now on AC.
+  The batch's wall-clock wait (PR #60) resumes it after its current 10-minute heartbeat.
+- Queued `runs/chain_ref87.sh` (PID 2108): reruns the pilot87_v3 referee drop after the seed 88 chain ends.
+- Lab mate: #36 open, assigned, no activity since 2026-11-23, no open PRs. Order unchanged (label seeds 500-507).
