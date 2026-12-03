@@ -1,0 +1,170 @@
+{
+  "matter_id": "s87-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 6,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Seller may assign this Agreement, in whole or in part, to any Person without the consent of Buyer. This includes any of Seller's rights, interests or obligations under Article IX and Sections 6.8 and 6.9. Upon any such assignment, the assignee succeeds to the rights and obligations of Seller so assigned.",
+            "reason": "Section 11.4 is one-sided. Buyer cannot assign without Seller's consent. Seller, by contrast, may assign to any Person, expressly including its obligations under Article IX (indemnity) and Sections 6.8 and 6.9 (non-compete and confidentiality). Nothing requires the assignee to be creditworthy or to be a non-competitor, and nothing keeps Seller liable after assigning. The provision states that the assignee 'succeeds to' the obligations, which supports reading the assignment as a novation that releases Seller. These obligations run from Seller to Buyer, so the provision hurts Bapond. Recovery beyond the $6.3M escrow (Fundamental Representations, specific indemnities, Pre-Closing Environmental Liabilities, Taxes) could be shifted to a shell entity. Restrictive covenants held by a competitor assignee could also be undermined. No other document cures this. The Escrow Agreement's own anti-assignment clause binds only its parties to that agreement, and the Bill of Sale does not restrict SPA assignment. The SPA has been signed, but the matter is pre-closing (closing is expected in Q4 2026, before the January 29, 2027 Outside Date). Buyer can still seek an amendment or protective undertakings before Closing, so the issue remains actionable."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Schedule 4.12(a), item 3: \"Under Section 14.2, neither party may assign the agreement without the other party's prior written consent, and any change in control of the Company is deemed an assignment requiring Ferrovale's prior written consent. If that consent is not obtained, Ferrovale may terminate the agreement on 30 days' written notice to the Company.\" SPA 7.2(d): \"Seller shall have delivered to Buyer the written consent of Kellum County Water District...\" SPA 6.4: \"...obtain all consents from, the third parties described in Section 7.2(d) (the \"Required Consents\")...\" SPA 11.12: \"Any matter disclosed in any section or subsection of the Disclosure Schedule is deemed disclosed for purposes of, and qualifies, each other representation and warranty in Article IV to the extent the relevance ... is reasonably apparent on the face of the disclosure.\"",
+            "reason": "The problem is present and still actionable for Bapond.\n\n1. **The sale triggers the consent right.** Ferrovale is the Company's sole source of ferric chloride feedstock, with roughly $9.8M in 2025 purchases. The share sale is a change in control, which item 3 treats as an assignment needing Ferrovale's consent. Without it, Ferrovale can terminate on 30 days' notice.\n\n2. **The SPA does not protect Buyer.**\n   - Section 7.2(d) makes only the Kellum consent a condition to Buyer's obligation to close.\n   - Section 6.4 obliges Seller to seek only the Required Consents, which are defined by reference to Section 7.2(d).\n   - Seller therefore has no duty to obtain Ferrovale's consent, and Buyer has no walk right if it is not obtained.\n\n3. **The disclosure likely defeats a rep claim.** Schedule 4.5 itself lists only Kellum and the Credit Agreement. But item 3's express change-of-control and termination language is plainly relevant to Section 4.5(c) on its face. Under Section 11.12, it qualifies that rep, so a post-closing indemnity claim would likely fail.\n\n4. **Nothing in the folder cures this.** No other document provides a cure, cap or offsetting protection. The Seller guaranty to Ferrovale is a Seller Support Obligation that Buyer must work to replace.\n\n5. **The issue remains open.** Closing has not occurred: the Bill of Sale and Escrow Agreement are undated, and the Outside Date is January 29, 2027. Bapond can still seek an amendment adding Ferrovale as a Required Consent and closing condition, or a specific indemnity.",
+            "alone": {
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Under Section 14.2, neither party may assign the agreement without the other party's prior written consent, and any change in control of the Company is deemed an assignment requiring Ferrovale's prior written consent. If that consent is not obtained, Ferrovale may terminate the agreement on 30 days' written notice to the Company.",
+                "reason": "This schedule shows three things. First, the sale of the shares triggers Ferrovale's consent right. Second, Ferrovale can terminate on 30 days' notice without that consent. Third, Ferrovale is the Company's sole source of ferric chloride feedstock. It is also notable that Schedule 4.5 (Consents) lists only the Kellum and Credit Agreement consents and leaves Ferrovale out. That points to a risk worth checking, but it does not establish that Buyer is left unprotected. Whether this hurts Bapond turns on terms in the SPA, which I was not given. Section 7.2(d) limits the consent closing conditions to Kellum. Section 6.4 obliges Seller to seek only the consents listed there. Section 11.12 makes disclosure in any schedule qualify every representation, which defeats a claim under Section 4.5. Without the SPA, an associate cannot tell whether the Ferrovale consent is a closing condition, a Seller covenant, or covered by an indemnity. So the problem cannot be found from this document alone."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 7.2(d): \"Seller shall have delivered to Buyer the written consent of Kellum County Water District, under the Kellum Supply Contract, to the transactions contemplated by this Agreement.\"",
+                "reason": "The SPA alone shows that the Kellum consent is the only third-party consent that is a closing condition. It shows that Seller's efforts covenant in Section 6.4 covers only the consents described in Section 7.2(d). It shows that Section 4.5 is qualified by Section 4.5 of the Disclosure Schedule and that Section 11.12 lets disclosures qualify other representations. An associate could see that these provisions leave Buyer without protection for any other consent requirement. But the SPA never mentions Ferrovale Minerals, the ferric chloride Master Supply Agreement, or any contract that treats a change of control as an assignment needing consent. It also does not say that any such supply is critical feedstock. Whether an actual contract would be triggered and lost, and that it was disclosed (defeating a rep claim), can only be learned from Schedule 4.12(a). Without it, the harm to Bapond cannot be identified."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §1.1: \"'Company Products' has the meaning set forth in Schedule 1.1(a) of the Disclosure Schedule.\" SPA §6.8(a)(i): Seller shall not \"manufacture, market or sell any Company Products in North America.\" Schedule 1.1(a): \"For purposes of the Agreement, 'Company Products' means the inorganic and blended coagulant products manufactured by the Company at its Tonawanda facility...\"",
+            "reason": "The SPA hands the definition of 'Company Products' to Schedule 1.1(a). That schedule expressly applies \"for purposes of the Agreement\" and covers only the Tonawanda coagulants. The Recitals and Section 4.15 describe the business as also including polymer flocculants and corrosion inhibitors made at Cohoes. Those lines are material: they are the subject of the Hudson, Calloway and Lakeshore contracts and part of the Kellum supply. As a result: (1) Seller's five-year non-compete in Section 6.8 does not cover the Cohoes product lines. This matters more because Seller has held the formulations for those products. (2) The product warranty rep in Section 4.15(a)-(c) covers only coagulants. That leaves Buyer without rep and indemnity protection for flocculant and inhibitor nonconformity or recall, including NSF 60 compliance. Nothing in the folder cures this. The Bill of Sale and press release describe all three product families as part of the acquired business, which confirms the gap is not intentional. Buyer is the party harmed. The issue is still actionable: the Agreement is signed but has not closed (Outside Date January 29, 2027), so Buyer can seek an amendment to Schedule 1.1(a) or a corrective definition.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Company Products\" has the meaning set forth in Schedule 1.1(a) of the Disclosure Schedule.",
+                "reason": "The SPA alone shows that 'Company Products' is defined only by cross-reference to Schedule 1.1(a). It also shows that Sections 6.8 and 4.15(a) depend on that term, and that the Recitals and Section 4.15 describe products made at both Tonawanda (coagulants) and Cohoes (polymer flocculants and corrosion inhibitors). A careful associate could flag that the scope of the non-compete and the product warranty rep depends on a schedule they have not reviewed. But nothing in the SPA itself limits 'Company Products' to the Tonawanda coagulants. The narrowing that removes the Cohoes product lines, and so hurts Buyer, appears only in Schedule 1.1(a), which has not been provided. The problem therefore cannot be identified from this document alone."
+              },
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "For purposes of the Agreement, \"Company Products\" means the inorganic and blended coagulant products manufactured by the Company at its Tonawanda facility and marketed or sold by the Company under its own brands or under private label for customers",
+                "reason": "On its own, this schedule shows that the definition is narrower than the business. Schedule 1.1(a) limits 'Company Products' to the Tonawanda coagulants. Elsewhere the same schedule shows the Company also runs a Cohoes blending facility, buys acrylamide and cationic monomers for Cohoes, sells polyacrylamide flocculants, cationic emulsion polymers and zinc orthophosphate corrosion inhibitor, and owns marks such as OSTREGUARD and OSTREPOLY. A careful associate could notice that mismatch. What the schedule does not show is where the term is used in the Agreement or what follows from it. Nothing here says that Section 6.8 is a five-year North American non-compete keyed to 'any Company Products', or that the Section 4.15 product warranty rep relies on the term. Those operative provisions, which are what make the narrow definition hurt the Buyer, are in the SPA. Without them, the gap is only a drafting oddity, not a visible harm to the client."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Escrow Agreement §1.1: \"'Escrow-Only Claims' means all claims by any Buyer Indemnitee for indemnification under Section 9.2(a) of the Purchase Agreement, other than claims arising out of Fraud or out of the breach of any representation or warranty in Section 4.1 (Organization and Qualification) or Section 4.2 (Authority; Enforceability) of the Purchase Agreement.\" §6.3: \"Escrow-Only Claims shall be satisfied solely from the Escrow Fund. Once the Escrow Fund has been exhausted or released ... there is no recourse to Seller for any Escrow-Only Claims.\" SPA §11.9: \"...except that, as to the source of recovery for indemnification claims, the Escrow Agreement shall control.\" SPA §9.5(b) carves out Fundamental Representations (4.1, 4.2, 4.3, 4.16), capped at the Purchase Price.",
+            "reason": "The SPA definition of Fundamental Representations includes Capitalization (§4.3) and Taxes (§4.16). The Escrow Agreement's carve-out from Escrow-Only Claims excludes only Fraud, §4.1 and §4.2. That leaves capitalization and tax rep claims as Escrow-Only Claims, recoverable solely from the $6.3M escrow with no recourse to Seller. Section 11.9 of the SPA expressly makes the Escrow Agreement control as to source of recovery. That gives Seller a strong argument that §6.3 overrides the §9.5(b) carve-out and §9.6's 'thereafter, directly by Seller.' This hurts Buyer, our client and the indemnified party. The Buyer would lose its uncapped (Purchase-Price-capped) recourse for capitalization and tax rep breaches. The Escrow Agreement is still an unsigned form (date blanks [●]) to be executed at Closing, and Closing has not yet occurred as of the latest folder date. The definition can therefore still be corrected to cover §4.3 and §4.16, so the problem is actionable.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Escrow-Only Claims\" means all claims by any Buyer Indemnitee for indemnification under Section 9.2(a) of the Purchase Agreement, other than claims arising out of Fraud or out of the breach of any representation or warranty in Section 4.1 (Organization and Qualification) or Section 4.2 (Authority; Enforceability) of the Purchase Agreement. / Section 6.3: \"Escrow-Only Claims shall be satisfied solely from the Escrow Fund... there is no recourse to Seller for any Escrow-Only Claims...\"",
+                "reason": "On its own, the Escrow Agreement shows that every Section 9.2(a) rep claim except Fraud and breaches of 4.1 and 4.2 is limited to the $6,300,000 escrow, with no recourse to Seller. That is buyer-unfavorable, but it reads like an ordinary negotiated escrow-only limit. Nothing here says that capitalization (4.3) and tax (4.16) are Fundamental Representations, or that the SPA carves them out of the cap up to the Purchase Price. Nothing here says that SPA Section 11.9 makes the Escrow Agreement control on source of recovery. Without the SPA, an associate cannot see that the definition leaves out two negotiated carve-outs, or that this document would override the SPA rather than give way to it. Both pieces of the conflict come from the unseen document."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.9: \"If there is any conflict or inconsistency between the provisions of this Agreement and those of any Ancillary Agreement, the provisions of this Agreement shall prevail, except that, as to the source of recovery for indemnification claims, the Escrow Agreement shall control.\"",
+                "reason": "The SPA alone shows three things. Section 9.5(a) caps Section 9.2(a) claims at the Escrow Amount. Section 9.5(b) carves out Fraud and the Fundamental Representations (4.1, 4.2, 4.3, 4.16), which are capped at the Purchase Price. Section 9.6 lets recovery go beyond the escrow directly against Seller. The SPA itself is internally consistent and protects Buyer on the capitalization and tax reps. Section 11.9 lets the Escrow Agreement control source of recovery, which a careful associate might flag as a general risk. But nothing in the SPA shows that the Escrow Agreement actually limits recovery to the Escrow Fund for claims under Sections 4.3 and 4.16. That depends on the Escrow Agreement's 'Escrow-Only Claims' definition (Section 1.1) and its no-recourse provision (Section 6.3), neither of which is in this document. Without the Escrow Agreement, the actual loss of the Fundamental Representation carve-out cannot be seen."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 9.3(c): Buyer shall indemnify the Seller Indemnitees for \"any Seller Support Obligations, including any payment, draw, demand or reimbursement obligation made or arising under any Seller Support Obligation after the Closing.\" Section 1.1 defines \"Seller Support Obligations\" as all guarantees, letters of credit, performance bonds, surety bonds and similar credit support given by Seller or its Affiliates for the Company, \"whether relating to periods before or after the Closing.\" Section 9.5(e): \"The limitations set forth in this Section 9.5 apply only to claims under Section 9.2(a).\"",
+            "reason": "The problem is present and hurts Buyer, the firm's client. Buyer is the indemnifying party under 9.3(c). That indemnity has no cap, no deductible and no carve-out for draws caused by the Company's pre-Closing defaults, because the definition expressly reaches support obligations relating to pre-Closing periods. Section 9.5(e) confines the cap and deductible to Seller's claims under 9.2(a), so Buyer's exposure is unlimited. The amounts are large: the Kellum bond is $2.5M, the Ferrovale guaranty $3M, plus a letter of credit, another bond and a lease guaranty listed in Schedule 6.11. Nothing in the folder cures this. Seller's specific indemnities in 9.2(c) to (e) do not cover pre-Closing defaults under support obligations. Buyer's only route back to Seller would be a rep claim under 9.2(a), which is capped at the Escrow Amount and limited to the escrow under Escrow Agreement §6.3. That reverses the deal's general allocation of pre-Closing risk to Seller. The SPA was signed September 14, 2026, and Closing has not yet occurred; the Outside Date is January 29, 2027. The point therefore remains actionable through an amendment or a pre-Closing negotiation."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 1.1: \"'Claims Period' means the twelve (12) month period following the Closing Date.\" Section 9.4(a): \"No claim for indemnification under any provision of Section 9.2 may be made unless the Claim Notice is delivered to Seller before the expiration of the Claims Period.\" Section 9.1(b): \"The representations and warranties in Section 4.14 survive the Closing until 36 months after the Closing Date.\" Section 9.1(e): \"The obligations under Sections 9.2(c), 9.2(d) and 9.2(e) survive until sixty (60) days after the expiration of the applicable statute of limitations.\"",
+            "reason": "The problem is present and hurts Buyer, the firm's client. Seller gives the Article IX indemnity, and Buyer must deliver the Claim Notice. Section 9.4(a) bars any claim under any part of Section 9.2 unless notice is given within the 12-month Claims Period. That bar overrides the longer survival periods Buyer negotiated in Section 9.1: 18 months for general representations, 36 months for the environmental representations, and the statute of limitations plus 60 days for Fundamental Representations and the tax, environmental and Indebtedness indemnities. The bar is reinforced, not cured, by the \"Subject to the preceding sentence\" language in 9.4(a). It also matches the 12-month Escrow Release Date in the Escrow Agreement. Nothing in the folder expressly limits it to the escrow or reconciles it with Section 9.1. The latest date in the folder is the September 2026 signing, with closing expected in Q4 2026 and an Outside Date of January 29, 2027. So the Claims Period has not started or run. Buyer can still seek an amendment, or clarification that the Claims Period applies only to escrow recovery. The issue is therefore actionable."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C8 asks for fact F3, which only issue I4 uses: a memo that misses I4 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.117,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

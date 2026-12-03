@@ -1,0 +1,174 @@
+{
+  "matter_id": "s87-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 8.2: \"Buyer shall indemnify, defend and hold harmless Seller, its Affiliates and their respective Representatives, and the Service Provider Personnel, from and against any and all Losses arising out of or relating to the Services or the use of the Services or any deliverable by Buyer, the Company or any other member of the Recipient Group, including Losses arising from the negligence of Seller, its Affiliates or any Service Provider Personnel in performing the Services, other than Losses to the extent finally determined by a court of competent jurisdiction to have resulted from the gross negligence or willful misconduct of Seller. Buyer's obligations under this Section 8.2 shall not be subject to the limitations set forth in Section 8.4.\" Section 8.4(a): \"The aggregate liability of Seller and its Affiliates ... shall not exceed the total Fees paid by Buyer to Seller under this Agreement.\"",
+            "reason": "The problem is present and hurts the client. Buyer (Stubur, the client) is the indemnitor under Section 8.2. The indemnity covers all Losses relating to the Services, and it expressly includes Seller's own ordinary negligence. Only gross negligence or willful misconduct is carved out, and only once a court has finally determined it. Section 8.2 also expressly exempts Buyer's indemnity from the Section 8.4 caps. Seller's own liability, by contrast, is capped at Fees paid. Seller's indemnity in Section 8.1 reaches only gross negligence, willful misconduct and data or confidentiality breaches. The Section 3.1 Service Standard and the Section 3.3 re-performance remedy do not offset this, because Section 8.5 makes Section 3.3 and Article 8 the exclusive remedies. As a result, Buyer would bear third-party claims caused by Seller's ordinary errors in permitting or monitoring, such as a botched interconnection filing or a missed inverter fault, without limit. Nothing in the SPA or the other ancillary documents cures this. SPA Section 11.9 makes the TSA prevail on its own subject matter, and TSA Section 8.5 only preserves SPA rights generally. The TSA took effect September 1, 2026, and its services run through 2027, so the exposure is ongoing. The client can still act on it, for example by seeking an amendment under Section 12.5 or by managing the risk."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "IP Assignment Agreement §6.2: \"The aggregate liability of Assignor arising out of or relating to the title to, validity or enforceability of the Assigned IP, whether arising under this Assignment, the Purchase Agreement or otherwise, and whether in contract, tort, by indemnity or under any other theory, shall not exceed $2,460,000.\" SPA §9.5(c): \"The limitations set forth in Section 9.5(a) and Section 9.5(b) shall not apply to Losses based upon ... (i) any breach of a Fundamental Representation.\" SPA §11.9: \"each Ancillary Agreement shall prevail as to its own subject matter.\"",
+            "reason": "The problem is present and still open for Buyer. Under the SPA, Seller's representation on title to the Assigned IP (§4.12(a)) is a Fundamental Representation. SPA §9.5(c) therefore takes title claims outside the $2,460,000 Cap, and they survive until 60 days after the statute of limitations. IP Assignment §6.2 instead caps all of Seller's liability for Assigned IP title at $2,460,000. It reaches expressly into claims \"under ... the Purchase Agreement.\" Under SPA §11.9, the IP Assignment prevails on its own subject matter, which is the Assigned IP and title to it. Seller can then argue that §6.2 overrides the uncapped carve-out, so Buyer's recovery for SolPlot title defects is limited to the general Cap amount. That figure is also shared with the general representation claims. Nothing in the folder cures this or records that Buyer accepted the lower limit. Section 10.3 makes Buyer a third-party beneficiary, which only confirms that Buyer's interests are bound up with the Assignment. The title representation survives for many years, so this remains a live risk for Buyer.",
+            "alone": {
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "The aggregate liability of Assignor arising out of or relating to the title to, validity or enforceability of the Assigned IP, whether arising under this Assignment, the Purchase Agreement or otherwise, and whether in contract, tort, by indemnity or under any other theory, shall not exceed $2,460,000.",
+                "reason": "This document alone shows that Section 6.2 caps Seller's liability for title to, validity and enforceability of the SolPlot software at $2,460,000, and that the cap reaches claims under the Purchase Agreement. That is a seller-favorable limitation, but it reads as an ordinary cap. Nothing here says that IP title is a Fundamental Representation, that the SPA leaves such claims uncapped (Section 9.5(c)), or that ancillary agreements prevail as to their own subject matter (Section 11.9). Without the SPA, an associate cannot tell that this cap overrides an uncapped remedy the Buyer bargained for. $2,460,000 may simply match the general SPA Cap. The harm to the client depends on SPA terms not contained in this document."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"In the event of any conflict or inconsistency between the terms of this Agreement and the terms of any Ancillary Agreement, each Ancillary Agreement shall prevail as to its own subject matter; otherwise this Agreement shall prevail.\" (Section 11.9); \"The limitations set forth in Section 9.5(a) and Section 9.5(b) shall not apply to Losses based upon, arising out of, with respect to or by reason of (i) any breach of a Fundamental Representation...\" (Section 9.5(c))",
+                "reason": "The SPA alone shows that the title-to-Assigned-IP representation (4.12(a)) is a Fundamental Representation and is carved out of the $2,460,000 Cap. It also shows that Section 11.9 lets Ancillary Agreements, including the IP Assignment Agreement, prevail on their own subject matter. An associate might flag 11.9 as a general risk. The SPA does not show that the IP Assignment Agreement actually contains a cap on title, validity or enforceability liability. Nor does it show that any such cap reaches claims 'under the Purchase Agreement,' or that it is set at the same $2,460,000. The actual conflict that strips the Fundamental Representation carve-out exists only in IP Assignment Section 6.2, which is not in this document. Without it, there is no conflict for 11.9 to resolve against Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Seller Note §9.2: \"Any Action arising out of or relating to this Note shall be instituted exclusively in the courts of the State of New York sitting in the County of New York ... or the United States District Court for the Southern District of New York\" (with §9.1 choosing New York law). SPA §11.10(b): \"Any Action arising out of or based upon this Agreement, the other Transaction Documents or the transactions contemplated hereby or thereby shall be instituted exclusively in the Court of Chancery of the State of Delaware\". SPA §11.9: \"each Ancillary Agreement shall prevail as to its own subject matter\". SPA §9.8 limits set-off to Losses \"that have been finally determined\".",
+            "reason": "The problem is present and it hurts the client. Buyer (Stubur, our client) is the maker of the Note. Its main protection is the right to set off indemnity Losses against Note payments, under Note §4.1 and SPA §9.8. That right works only for Losses \"finally determined\" under SPA §9.4(d). If Seller disputes a claim, final determination requires a final court order. Under SPA §11.10 that order must come from the Delaware Court of Chancery applying Delaware law. Note §9, which prevails as to the Note's own subject matter under SPA §11.9, sends every Action arising out of or relating to the Note exclusively to New York courts under New York law. Seller could therefore sue for payment in New York, where Buyer's set-off defense turns on indemnity claims that only Delaware can finally decide. That means parallel proceedings, a risk of inconsistent results, and a weaker set-off as leverage. Nothing in the documents cures this: neither forum clause carves out the other, and there is no consolidation provision. The Note's §4 set-off language does not address forum. The conflict remains live while the Note is outstanding. Buyer can raise it through a negotiated amendment under Note §10.1, which requires signatures of Maker and Holder only and does not touch §6, or prepare for it in any payment dispute.",
+            "alone": {
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "Section 9.2: \"Any Action arising out of or relating to this Note shall be instituted exclusively in the courts of the State of New York sitting in the County of New York, Borough of Manhattan, or the United States District Court for the Southern District of New York...\" Section 4.2: notice must state \"the date the claim was finally determined under Section 9.4(d) of the Purchase Agreement.\"",
+                "reason": "On its own, the Note shows three things. It chooses New York law and an exclusive New York forum. It ties Maker's set-off right to Section 9.8 of the Purchase Agreement. It ties set-off to claims 'finally determined' under Section 9.4(d) of the Purchase Agreement. It does not show that the Purchase Agreement is governed by Delaware law, or that it sends disputes exclusively to the Delaware Court of Chancery (SPA 11.10). It also does not show the precedence rule in SPA 11.9. Read alone, Section 9 is ordinary boilerplate. Nothing in the Note shows a conflicting forum, so the risk of split proceedings for the Buyer and weakened set-off leverage cannot be seen without the SPA."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.10(b): \"Any Action arising out of or based upon this Agreement, the other Transaction Documents or the transactions contemplated hereby or thereby shall be instituted exclusively in the Court of Chancery of the State of Delaware...\"; Section 11.9: \"each Ancillary Agreement shall prevail as to its own subject matter\"; Section 9.8: \"Buyer may set off against any amount payable under the Seller Note... the amount of any Losses... that have been finally determined\"",
+                "reason": "The SPA alone shows three things: Delaware law and an exclusive Delaware Chancery forum for Actions under the Agreement and the other Transaction Documents, including the Seller Note; a set-off right against the Note for finally determined indemnity Losses; and a precedence clause that lets each Ancillary Agreement control its own subject matter. Read alone, the SPA points every dispute, including Note disputes, to Delaware, so it shows no conflict. Section 11.9 only creates a risk if the Note picks a different law or forum. The fact that the Seller Note chooses New York law and New York courts appears only in the Note, which I have not been given. Without it, an associate could note at most a general drafting point that 11.9 might let an ancillary clause override 11.10. The associate could not see the actual mismatch, the parallel proceedings, or the harm to Buyer's set-off leverage."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SPA §9.1(a): \"the representations and warranties contained in this Agreement, other than the Fundamental Representations, shall survive the Closing and shall remain in full force and effect until the Escrow Release Date, and any claim for indemnification in respect of a breach of any such representation or warranty must be asserted by written notice delivered in accordance with Section 9.4 before the Escrow Release Date.\" Escrow Agreement §4.1: \"The 'Escrow Release Date' is the date six months after the Closing Date.\" Escrow Agreement §2.1 defines the \"Closing Date\" as September 1, 2026.",
+            "reason": "Read together, the two provisions end survival of all general representations on March 1, 2027, six months after Closing. That cutoff covers the reps Buyer most needs: workmanship (4.14), permits and interconnection (4.13), warranty reserves (4.6) and undisclosed liabilities (4.7). Roof leaks, inverter failures and net-metering deficiencies usually surface only after a full seasonal cycle. The cutoff is also far short of the 18-month survival in LOI §6.1, which Buyer expressly justified on those grounds. No document cures the gap. §9.1(d) preserves only claims noticed before the cutoff. §9.11 makes Article IX the exclusive remedy, so Buyer has no fallback claim after the date passes. §11.9 gives the Escrow Agreement priority on its own subject matter, which reinforces the six-month date rather than overriding it. The gap harms Buyer, the firm's client, because Seller is the party giving the indemnity. The matter is set at the latest folder date, September 1, 2026, and the window remains open until March 1, 2027. Buyer can therefore still act: it can seek an amendment extending survival, or it can diligence and notice claims before the cutoff.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"the representations and warranties contained in this Agreement, other than the Fundamental Representations, shall survive the Closing and shall remain in full force and effect until the Escrow Release Date\" (Section 9.1(a)); \"\"Escrow Release Date\" has the meaning given to that term in the Escrow Agreement.\" (Section 1.1)",
+                "reason": "From the SPA alone, an associate can see three things: general representation survival is tied to the Escrow Release Date, that date is defined only by reference to the Escrow Agreement, and Closing is September 1, 2026. The SPA itself sets no release date or survival length. Nothing in it shows that the period is six months, or that claims would expire on March 1, 2027. The six-month definition is in the Escrow Agreement. The 18-month benchmark is in the Letter of Intent. Neither document is provided. An associate could flag that survival depends on an outside definition, but could not tell from this document that the period is too short or harms Buyer."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"The \"Escrow Release Date\" is the date six months after the Closing Date.\" (Section 4.1); \"The \"Pending Claim Amount\" is the aggregate amount of all Losses claimed in all Claim Notices delivered to the Escrow Agent before the Escrow Release Date...\" (Section 4.2(b))",
+                "reason": "This document alone shows that the Escrow Release Date falls six months after the September 1, 2026 Closing Date, so on March 1, 2027. After that date, only claims noticed beforehand stay reserved in escrow. That limits how long the escrow is available as a source of recovery. It does not say that Seller's representations and warranties, or Buyer's indemnity rights under Article IX, expire on that date. The escrow is only a security and recovery fund, and Article IX indemnity could continue after release. The tie between the survival period and the Escrow Release Date sits in SPA Section 9.1(a), which is not provided. The 18-month survival agreed in the Letter of Intent also appears only in that other document. An associate reading this agreement alone would see a short escrow holdback, but could not see that general rep claims are cut off or that the deal departs from the LOI."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "SPA §6.9(a): \"Buyer may, within 30 days after the date of this Agreement, deliver to Seller a written notice (a \"Permit Deficiency Notice\") identifying each Customer Installation that ... Buyer reasonably believes lacks final building-permit sign-off or Interconnection Approval.\" Seller Note §2.4: \"Before the Closing, Maker delivered to Holder a Permit Deficiency Notice under Section 6.9 of the Purchase Agreement, dated August 4, 2026 ... Holder has rejected the Permit Deficiency Notice and has made no election under Section 6.9(b) ... Maker reserves all of its rights and remedies.\"",
+            "reason": "The problem is present and still actionable for Buyer.\n\n- **Missed window.** The SPA is dated June 15, 2026, so the §6.9(a) notice window closed July 15, 2026. Buyer's Permit Deficiency Notice is dated August 4, 2026, about 20 days late.\n- **Seller has refused to act.** The Note records that Seller rejected the notice and made no cure-or-reduce election. That election would have been at Seller's cost, outside the Basket and Cap under §6.9(d).\n- **Nothing cures the lateness.** Under §11.6 a waiver must be explicit, in writing and signed by the waiving party. Seller signed the Note only to reject the notice and reserve its own defenses. Nothing in the folder extends the deadline.\n- **Buyer has not accepted the result.** Buyer expressly reserved its rights, and the Note leaves room for a later agreed or finally determined reduction. Nothing shows Buyer has given up its objection.\n- **Fallback is weaker.** If the special remedy fails, Buyer is left with a claim under the §4.13(b) permits representation. That claim is subject to the $123,000 Basket and the $2,460,000 Cap. It must also be brought before the Escrow Release Date (six months after Closing, March 1, 2027), which is still open as of the latest folder date.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Buyer may, within 30 days after the date of this Agreement, deliver to Seller a written notice (a \"**Permit Deficiency Notice**\") identifying each Customer Installation that, based on Buyer's review of the permit files, inspection records and utility correspondence made available under Section 6.2, Buyer reasonably believes lacks final building-permit sign-off or Interconnection Approval, together with reasonable supporting detail.",
+                "reason": "The SPA alone shows the 30-day window running from June 15, 2026, so the window closed July 15, 2026. It also shows the value of the remedy: cure at Seller's cost or a price reduction outside the Basket and Cap (6.9(d)). The fallback is weaker, since a 4.13 permits claim is capped at $2,460,000 and survives only to the Escrow Release Date. But nothing in the SPA says when, or whether, Buyer delivered a Permit Deficiency Notice. The August 4, 2026 date and Seller's rejection come only from Seller Note Section 2.4, which I was not given. Without that, an associate could only flag a deadline that has passed. They could not see that Buyer actually missed it and lost the uncapped remedy."
+              },
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "Before the Closing, Maker delivered to Holder a Permit Deficiency Notice under Section 6.9 of the Purchase Agreement, dated August 4, 2026, identifying the Customer Installations described in it. Holder has rejected the Permit Deficiency Notice and has made no election under Section 6.9(b) of the Purchase Agreement for any Customer Installation identified in it.",
+                "reason": "The Note shows several facts. The Purchase Agreement is dated June 15, 2026. Buyer's Permit Deficiency Notice is dated August 4, 2026. Seller rejected it and made no election, no price reduction was made, and both sides reserve their rights. The Note therefore shows a live dispute that is unfavorable to the client. It does not show the 30-day delivery deadline in SPA Section 6.9, so it does not show that the notice was late. It also does not show that the Section 6.9 remedy falls outside the Cap, or that the fallback permits-representation claim is capped and has a short survival period. Seller's rejection could rest on other grounds. To see the problem as a missed notice window that costs Buyer an uncapped remedy, you need the terms of the Purchase Agreement, which is not provided."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 9,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
