@@ -1,0 +1,220 @@
+{
+  "matter_id": "s88-m0001",
+  "summary": "Brapeith Agritech Holdings, Inc. (the firm's client, Buyer) is buying all of the outstanding stock of Loamfield Aerial Systems, Inc. from Vouresk Industries Corp. (Seller). Loamfield makes multirotor crop-spraying drones and runs the FieldSight crop-imaging analytics software platform. The folder holds seven documents: the Stock Purchase Agreement, Seller's Disclosure Schedule, a Transition Services Agreement under which Vouresk will host Loamfield's flight telemetry and customer agronomic data and give access to its RTK base-station network, an IP Assignment Agreement transferring parent-held spray-control firmware patents from Vouresk to Loamfield, the earlier Letter of Intent, an insurance broker's cover letter, and a Loamfield board consent. Four issues are planted. Two of them need two documents read together: (1) the non-compete's 'Business' is defined through a Disclosure Schedule entry that leaves out FieldSight analytics; (2) the IP title representations treated as Fundamental are defined in the IP Assignment Agreement, so the Company IP representations in the SPA fall into the 12-month general survival bucket. The other two are (3) a TSA assignment clause that lets Vouresk assign freely, and (4) a Delaware law and forum clause in the IP Assignment Agreement that controls through the SPA's precedence carve-out.",
+  "parties": [
+    {
+      "id": "P1",
+      "name": "Brapeith Agritech Holdings, Inc.",
+      "role": "Buyer under the Stock Purchase Agreement (firm's client)"
+    },
+    {
+      "id": "P2",
+      "name": "Vouresk Industries Corp.",
+      "role": "Seller under the Stock Purchase Agreement; Provider under the Transition Services Agreement; Assignor under the IP Assignment Agreement"
+    },
+    {
+      "id": "P3",
+      "name": "Loamfield Aerial Systems, Inc.",
+      "role": "Target company (the Company); Recipient under the Transition Services Agreement; Assignee under the IP Assignment Agreement"
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "key": "Stock Purchase Agreement signing date",
+      "value": "September 14, 2026",
+      "doc": "D1",
+      "section": "Preamble"
+    },
+    {
+      "id": "F2",
+      "key": "Purchase price",
+      "value": "$148,500,000",
+      "doc": "D1",
+      "section": "Section 2.1"
+    },
+    {
+      "id": "F3",
+      "key": "Closing Date",
+      "value": "October 30, 2026",
+      "doc": "D3",
+      "section": "Section 1.1"
+    },
+    {
+      "id": "F4",
+      "key": "Stock Purchase Agreement governing law",
+      "value": "laws of the State of New York",
+      "doc": "D1",
+      "section": "Section 11.8"
+    },
+    {
+      "id": "F5",
+      "key": "Stock Purchase Agreement forum",
+      "value": "state or federal courts located in New York County, New York (exclusive)",
+      "doc": "D1",
+      "section": "Section 11.9"
+    },
+    {
+      "id": "F6",
+      "key": "Order of precedence",
+      "value": "SPA prevails over Ancillary Agreements, except IP Assignment Agreement prevails on matters relating to Assigned IP",
+      "doc": "D1",
+      "section": "Section 11.10"
+    },
+    {
+      "id": "F7",
+      "key": "Stock Purchase Agreement general representation survival period",
+      "value": "twelve (12) months after the Closing Date",
+      "doc": "D1",
+      "section": "Section 9.1"
+    },
+    {
+      "id": "F8",
+      "key": "Seller non-compete period",
+      "value": "five (5) years after the Closing Date",
+      "doc": "D1",
+      "section": "Section 6.7"
+    },
+    {
+      "id": "F9",
+      "key": "Transition Services Agreement services term",
+      "value": "nine (9) months after the Closing Date",
+      "doc": "D3",
+      "section": "Section 2.3"
+    },
+    {
+      "id": "F10",
+      "key": "Letter of Intent proposed survival of IP representations",
+      "value": "six (6) years after closing",
+      "doc": "D5",
+      "section": "Paragraph 6"
+    }
+  ],
+  "documents": [
+    {
+      "id": "D1",
+      "filename": "stock_purchase_agreement.md",
+      "kind": "stock purchase agreement",
+      "distractor": false,
+      "precedent": "sample_stock_purchase_agreement"
+    },
+    {
+      "id": "D2",
+      "filename": "seller_disclosure_schedule.md",
+      "kind": "disclosure schedule",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D3",
+      "filename": "transition_services_agreement.md",
+      "kind": "transition services agreement",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D4",
+      "filename": "ip_assignment_agreement.md",
+      "kind": "IP assignment agreement",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D5",
+      "filename": "letter_of_intent.md",
+      "kind": "letter of intent",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D6",
+      "filename": "insurance_certificate_cover_letter.md",
+      "kind": "insurance certificate cover letter",
+      "distractor": true,
+      "precedent": null
+    },
+    {
+      "id": "D7",
+      "filename": "company_board_written_consent.md",
+      "kind": "board written consent approving the transaction",
+      "distractor": true,
+      "precedent": null
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "type": "missing_assignment_restriction",
+      "label": "unrestricted assignment",
+      "description": "Section 14.2 of the Transition Services Agreement lets Provider (Vouresk) assign the TSA, in whole or in part, to any Person, including any acquirer of its business, without Recipient's consent. Recipient (Loamfield, which Brapeith will own) may assign only with Provider's prior written consent. Under the TSA, Provider hosts Loamfield's flight telemetry and customer agronomic data and supplies access to its RTK base-station network for the 9-month services term. Provider could therefore move those services, and custody of Loamfield's data, to a competing drone or ag-analytics company, or to a provider unable to perform. Nothing in the SPA restricts assignment of the TSA. The SPA's assignment clause binds only the SPA parties to the SPA itself, so nothing cures the point.",
+      "doc": "D3",
+      "section": "Section 14.2",
+      "detect_terms": [
+        "without the consent of Recipient",
+        "including any acquirer"
+      ],
+      "expected_finding": "TSA Section 14.2 lets Vouresk assign the TSA without Loamfield's consent to anyone, including a competitor, putting Loamfield's hosted telemetry and customer agronomic data and its service continuity at risk. The clause should require Recipient's prior written consent and bar assignment to competitors.",
+      "contradicts": null,
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    },
+    {
+      "id": "I2",
+      "type": "defined_term_inconsistency",
+      "label": "defined term inconsistency",
+      "description": "SPA Section 6.7 bars Seller for five years from engaging in 'the Business'. SPA Section 1.1 defines 'Business' as the business of the Company as described in Schedule 1.1(a), and the SPA recitals describe the Company as developing both spraying drones and the FieldSight crop-imaging analytics software platform. Schedule 1.1(a) of the Disclosure Schedule describes the Business as 'consisting solely of the design, manufacture and sale' of unmanned aerial spraying hardware. Read together, the non-compete does not reach FieldSight analytics software, so Vouresk may launch or keep a competing crop-analytics offering immediately after Closing. On its own the SPA non-compete looks complete, and on its own the schedule is an ordinary business description. The narrowing appears only when the two are read together. The LOI's broader description is superseded by the SPA's entire-agreement clause.",
+      "doc": "D1",
+      "section": "Section 6.7 and Section 1.1 (definition of Business)",
+      "detect_terms": [
+        "engage in the Business"
+      ],
+      "expected_finding": "Because SPA Section 6.7's non-compete covers 'the Business' and Disclosure Schedule 1.1(a) limits that term solely to spraying-drone hardware, Seller is free to compete against the FieldSight analytics software. 'Business' should be redefined in the SPA itself to expressly include the FieldSight crop-imaging analytics platform.",
+      "contradicts": null,
+      "doc2": "D2",
+      "section2": "Schedule 1.1(a)",
+      "detect_terms2": [
+        "consisting solely of the design, manufacture and sale"
+      ]
+    },
+    {
+      "id": "I3",
+      "type": "survival_gap",
+      "label": "indemnity survival gap",
+      "description": "SPA Section 9.1 has two survival periods. Fundamental Representations survive until 60 days after the applicable statute of limitations. All other representations survive only twelve (12) months after the Closing Date. Section 9.1 lists the Fundamental Representations as including the 'Intellectual Property Title Representations (as defined in the IP Assignment Agreement)'. IP Assignment Agreement Section 1.1 defines that term as the representations and warranties of Assignor set forth in Section 3.1 of that agreement, which cover only the parent-held spray-control firmware patents being assigned. As a result, the SPA's own Company IP representations in Section 4.12 (title to and non-infringement of Company IP, including FieldSight) are not Fundamental. They expire 12 months after the October 30, 2026 Closing Date. IP ownership and infringement claims typically surface years later, and the LOI contemplated 6-year survival for IP representations. The SPA alone appears to treat IP title as fundamental, and the IP Assignment definition alone is ordinary. The gap appears only when the two are read together. The SPA's entire-agreement clause supersedes the LOI.",
+      "doc": "D1",
+      "section": "Section 9.1",
+      "detect_terms": [
+        "Intellectual Property Title Representations",
+        "twelve (12) months after the Closing Date"
+      ],
+      "expected_finding": "Because the IP Assignment Agreement defines 'Intellectual Property Title Representations' as only Assignor's Section 3.1 representations, the SPA Section 4.12 Company IP representations fall into the 12-month general survival period under SPA Section 9.1, leaving Brapeith without a practical indemnity claim for later-discovered IP title or infringement problems. The SPA should expressly name Section 4.12 as a Fundamental Representation with long-tail survival (consistent with the LOI's 6 years).",
+      "contradicts": null,
+      "doc2": "D4",
+      "section2": "Section 1.1",
+      "detect_terms2": [
+        "representations and warranties of Assignor set forth in Section 3.1"
+      ]
+    },
+    {
+      "id": "I4",
+      "type": "governing_law_mismatch",
+      "label": "governing law mismatch",
+      "description": "IP Assignment Agreement Section 8 chooses the laws of the State of Delaware. It also gives the Court of Chancery of the State of Delaware exclusive jurisdiction over any dispute relating to the Assigned IP, including title, ownership and infringement. SPA Sections 11.8 and 11.9 choose New York law and the exclusive jurisdiction of courts in New York County. SPA Section 11.10 makes the SPA prevail over Ancillary Agreements, except that the IP Assignment Agreement prevails on matters relating to Assigned IP. The precedence clause therefore does not cure the conflict; it lets the Delaware clause control. A Brapeith indemnity claim for an IP title defect would be split: the title question goes to Delaware Chancery under Delaware law, and the indemnity claim goes to New York under New York law. That creates a risk of parallel proceedings, inconsistent results and added cost.",
+      "doc": "D4",
+      "section": "Section 8",
+      "detect_terms": [
+        "laws of the State of Delaware",
+        "Court of Chancery of the State of Delaware"
+      ],
+      "expected_finding": "The IP Assignment Agreement's Delaware governing law and exclusive Delaware Chancery forum conflict with the SPA's New York law and New York County forum, and the SPA Section 11.10 carve-out lets the IP Assignment Agreement control on Assigned IP, splitting IP-related claims across two forums and two laws. Section 8 should be conformed to New York law and forum, or the Section 11.10 carve-out should be removed.",
+      "contradicts": [
+        "F4",
+        "F5"
+      ],
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    }
+  ]
+}

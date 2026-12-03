@@ -1,0 +1,159 @@
+{
+  "matter_id": "s88-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 12.2: \"At the end of the Initial Term, this Agreement will automatically renew for successive renewal terms of three years each (each, a \"Renewal Term\") at Taiseil's then-current list prices for the Platform modules, Facilities, and Authorized User quantities then subscribed, unless either Party gives the other written notice of non-renewal during the thirty (30) day period commencing one hundred fifty (150) days before the end of the Initial Term or the then-current Renewal Term, as applicable.\"",
+            "reason": "The problem is present and still actionable for Zairask.\n\n1. **The clause.** The Initial Term ends May 31, 2027 (Section 12.1). Under Section 12.2 the only non-renewal window is January 1 to January 30, 2027. If Zairask misses it, the Agreement renews for three more years, to May 31, 2030, at Taiseil's uncapped list prices. Nothing in the Amendment, Side Letter or other documents changes this. The Side Letter (Section 8.3) confirms the Agreement is otherwise unchanged.\n\n2. **The November 6, 2026 termination notice does not cure it.** Schedule B Section 5.2 requires a Chronic Failure termination notice to be delivered within 45 days after the end of the third failing month. The third month was August 2026, so the deadline was about October15, 2026. The notice was dispatched November 6, 2026 and so appears untimely. Taiseil can likely treat the termination as ineffective, leaving the Agreement in force.\n\n3. **The window is still open.** The latest date stated in the folder is November 6, 2026, and the window runs January 1–30, 2027. Zairask should serve a protective non-renewal notice within that window, delivered under Section 17.3, in case its termination fails."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Schedule B §5.2: \"Customer may terminate the Agreement ... by written notice to Taiseil delivered within forty-five (45) days after the end of the third consecutive calendar month in which Monthly Availability was below the commitment in Section 2.1.\" Notice letter dated November 6, 2026, §2.1: \"Taiseil failed to meet that commitment in each of June, July and August 2026.\" §3.2: \"Accordingly, under Section 5.2 of the Service Level Schedule, Zairask hereby terminates the Agreement ...\"",
+            "reason": "The problem is present and still actionable for Zairask. The third failing month ended August 31, 2026, so the 45-day window under §5.2 closed October 15, 2026. Zairask sent the notice by courier on Friday, November 6, 2026, which makes it deemed given on Monday, November 9 under §17.3. That is well after the window closed. Section 5.4 lets later Chronic Failures overlap earlier ones, but the folder shows no failed month after August, so no later window saves the notice. The Agreement body has no other chronic-failure right that precedence under §17.8 could import. Section 12.3 termination needs a 30-day cure notice, and the letter did not give one. Nothing shows Taiseil accepted the termination. The letter's own position (Zairask has terminated, wants transition access, and will dispute post-termination invoices) therefore exposes Zairask in two ways: Taiseil can reject the termination, and if Zairask stops paying or using the platform, Taiseil can treat that as Zairask's breach. Zairask can still act on this, for example by re-serving the notice under §12.3 or reserving its position, so it is a live problem to raise.",
+            "alone": {
+              "schedule_b_service_levels.md": {
+                "findable": false,
+                "evidence": "Customer may terminate the Agreement, including all SOWs and Orders under it, by written notice to Taiseil delivered within forty-five (45) days after the end of the third consecutive calendar month in which Monthly Availability was below the commitment in Section 2.1.",
+                "reason": "This Schedule sets up the Chronic Failure termination right and its 45-day notice window, and it says no cure period applies. It does not say which months Taiseil missed the 99.9% commitment, when Zairask sent any termination notice, or that Zairask has tried to terminate at all. A careful associate reading only this Schedule would see a deadline that could become a trap, but could not see that it was missed. The failure months (June to August 2026) and the November 6, 2026 notice date both come from the notice letter, which I was not given. The lapse, and the resulting harm to Zairask, cannot be found from this document alone."
+              },
+              "notice_letter_2026-11-06.md": {
+                "findable": false,
+                "evidence": "Taiseil failed to achieve the Monthly Availability commitment of 99.9% in three consecutive calendar months, June, July and August 2026. That failure constitutes a Chronic Failure under Section 5.2 of the Service Level Schedule. ... Accordingly, under Section 5.2 of the Service Level Schedule, Zairask hereby terminates the Agreement",
+                "reason": "The letter shows the timing facts: the three failure months ended August 31, 2026, the last service report arrived September 10, and the notice is dated November 6, 2026, more than two months later. It also shows that Zairask relies only on the Section 5.2 Chronic Failure right and says the termination is final. What it does not show is that Section 5.2 must be exercised within 45 days after the third month ends. The letter never mentions any deadline for exercising the right. A careful associate might notice the delay and want to check the Schedule, but could not tell from this letter alone that the right had lapsed on October 15 or that the termination is invalid. The key fact, the 45-day window, comes only from the Service Level Schedule, which is not provided."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Agreement §10.4: \"The limitations and exclusions in Sections 10.1 and 10.3 do not apply to liability arising from: ... (b) Taiseil's breach of Section 8 (Security of Customer Data)\". Amendment No. 1 §2.1: \"Section 1.6 of the Agreement is deleted in its entirety and replaced with the following: 1.6 'Customer Data' means only Personal Data that is submitted, uploaded, transmitted, or otherwise made available to the Platform...\"",
+            "reason": "The problem is present and hurts Zairask. In the original Agreement, Section 8 protects 'Customer Data', which §1.6 defined to include telemetry, location and route data, inventory records and consignee records. Breach of Section 8 sits outside the 12-month-fees cap under §10.4(b). Amendment No. 1 §2.1, recited as a mere 'harmonization' of definitions, rewrites §1.6 so that Customer Data means only Personal Data. Under §17.8, signed amendments take precedence, and Amendment §1.4 and §9.3 make the Agreement and the Amendment one instrument. The amendment changes the Agreement's own defined term, not a term scoped to some other document. As a result, Section 8 and the 'Security Incident' definition now reach only personal-data compromises. A security failure exposing Zairask's commercial cold-chain data no longer engages the uncapped §10.4(b) carve-out. At most it is a Section 7 confidentiality breach, and Section 7 is not carved out, so it falls under the §10.3 cap unless gross negligence is proven. The §8.5 cost reimbursement is narrowed the same way, including re-verification of telemetry and chain-of-custody records and product recall. Nothing in the folder cures this, and no document shows the narrowing was intended to affect liability. The issue is still actionable. The Agreement was terminated on November 6, 2026, but Taiseil still holds the data during the 90-day Transition Period, and Section 8 survives for as long as Taiseil holds Customer Data. Zairask has also expressly reserved its damages claims. Its exposure on any security failure involving its commercial data remains live.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "10.4 Exclusions from Limitations. The limitations and exclusions in Sections 10.1 and 10.3 do not apply to liability arising from: ... (b) Taiseil's breach of Section 8 (Security of Customer Data)",
+                "reason": "This document alone defines Customer Data broadly in Section 1.6. That definition covers telemetry, location, inventory, and consignee records as well as Personal Data. So the Section 10.4(b) carve-out for Section 8 breaches appears to leave security failures over all of Zairask's commercial cold-chain data uncapped. The document shows the 12-month-fees cap (10.3), the limited carve-outs (10.4), the absence of a Section 7 confidentiality carve-out, and the order-of-precedence clause (17.8) under which signed amendments control. It does not show the amendment that narrows 'Customer Data' to Personal Data only. That narrowing is what shrinks the uncapped carve-out and pushes commercial-data breaches under the cap. Without the other document, the carve-out looks complete and protects the client, so the problem cannot be seen from this document by itself."
+              },
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "1.6 \"Customer Data\" means only Personal Data that is submitted, uploaded, transmitted, or otherwise made available to the Platform by or on behalf of Customer, its Affiliates, or its Authorized Users, or that is collected, generated, or derived by the Platform or by any Sensor Equipment from Customer's operations.",
+                "reason": "On its own, the amendment shows that Section 2.1 narrows 'Customer Data' to 'only Personal Data'. It does this under a recital (C) that calls the change a mere harmonization of terminology. A careful associate could flag that the narrowing is substantive and odd for a cold-chain platform, since sensor and telemetry data would mostly fall outside it. But the amendment says nothing about the liability cap (Agreement Section 10.3), the uncapped carve-out for breach of Section 8 (Security of Customer Data) in Section 10.4, or the fact that Confidentiality breaches are not carved out. Those facts are needed to see that commercial telemetry, route and inventory exposures now fall under the 12-month-fees cap. They appear only in the original Agreement, which I have not been given. The specific harm to Zairask therefore cannot be identified from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Agreement §17.2: \"A Change of Control of a Party is deemed an assignment of this Agreement by that Party for purposes of this Section 17.2. Any purported assignment, delegation, or transfer in breach of this Section 17.2 is void, and the non-consenting Party may terminate this Agreement on thirty (30) days' written notice to the other Party.\" Parent Guaranty Recital C: \"Under the Merger Agreement, that subsidiary will merge with and into the Guarantor, and the Guarantor will survive as a wholly owned subsidiary of Kestrelholt (the \"Merger\").\"",
+            "reason": "Section 1.3(a) defines Change of Control to include an indirect acquisition of more than 50% of the voting securities of any entity that Controls a Party. Zairask Holdings, Inc. owns 100% of Zairask (Guaranty Recital D and §7.6). Its merger into a Kestrelholt subsidiary, with Holdings surviving as Kestrelholt's wholly owned subsidiary, is therefore an indirect Change of Control of Zairask. Under §17.2 that is a deemed assignment that needs Taiseil's prior written consent. Nothing in the folder gives that consent. The Side Letter only defers Q4 2026 fees, and its §8.3 says the Agreement is otherwise unchanged. The Guaranty is signed only by Holdings and addresses the merger only to keep the guaranty alive (§9.1). Taiseil's awareness of the merger is not consent, because §17.5 requires waivers to be in writing and signed. If the merger closes without consent, Taiseil gains a 30-day termination right over Zairask's core cold-chain monitoring platform. Zairask's November 6, 2026 termination notice does not make the issue moot. Schedule B §5.2 requires a Chronic Failure termination notice within 45 days after the end of the third failing month, which for August 2026 was October 15, 2026. A notice given November 6 is outside that window, so its validity is open to challenge and the Agreement may still be in force. Even if the termination stands, Zairask relies on continued access during the Transition Period \"on the terms of this Agreement.\" The client should still seek Taiseil's written consent or a waiver before closing.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "A Change of Control of a Party is deemed an assignment of this Agreement by that Party for purposes of this Section 17.2. Any purported assignment, delegation, or transfer in breach of this Section 17.2 is void, and the non-consenting Party may terminate this Agreement on thirty (30) days' written notice to the other Party.",
+                "reason": "This agreement alone sets up the risk. Section 1.3 defines Change of Control to include an indirect acquisition of more than 50% of the voting securities of any entity that Controls a Party. Section 17.2 treats a Change of Control as an assignment that needs the other Party's consent, makes it void without that consent, and lets the non-consenting Party terminate on 30 days' notice. What the agreement does not show is the event that triggers the problem. It does not mention Zairask Holdings, Inc., the August 27, 2026 merger agreement with Kestrelholt Logistics Partners, L.P., or any other pending transaction affecting Zairask or its parent. Those facts come only from the Parent Guaranty (D3). Reading this agreement alone, an associate would see an ordinary mutual change-of-control clause, not a live problem that hurts the client."
+              },
+              "parent_guaranty.md": {
+                "findable": false,
+                "evidence": "Recital C: \"Under the Merger Agreement, that subsidiary will merge with and into the Guarantor, and the Guarantor will survive as a wholly owned subsidiary of Kestrelholt (the \"Merger\").\"",
+                "reason": "Read alone, the Guaranty shows that Zairask's parent will become a wholly owned subsidiary of Kestrelholt, which is an indirect change in who controls Zairask. It also shows that nothing in it records Taiseil's consent: Taiseil does not sign, and the Merger appears only in Recital C and Sections 7.4, 8.1, 8.3, 8.4 and 9.1. What it does not show is that the License Agreement treats a Change of Control as an assignment that needs consent, that the definition reaches acquisition of a controlling parent, or that an unconsented change makes the assignment void and lets Taiseil terminate on 30 days' notice. Section 9.3 mentions License Agreement Section 17.2, but only for Taiseil's assignment of its payment rights, and says nothing about change of control. Without the License Agreement, an associate could not tell that the Merger triggers any consent requirement or puts Zairask's platform access at risk."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F2, which only issue I1 uses: a memo that misses I1 need not state it",
+          "criterion C6 asks for fact F10, which only issue I4 uses: a memo that misses I4 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
