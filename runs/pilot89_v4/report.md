@@ -14,7 +14,7 @@ Backend: `claude_sdk`. Accepted **3 of 3** candidate matters.
 | rubric_trace | 3 | 3 | 0 | 0 |
 | rubric_tests | 3 | 3 | 0 | 0 |
 | decontamination | 3 | 3 | 0 | 0 |
-| solver_check | 3 | 0 | 0 | 3 |
+| solver_check | 3 | 3 | 0 | 0 |
 
 ## Difficulty
 
@@ -22,16 +22,17 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
+| qwen3-small | 3 | 0.00: 2, 1.00: 1 |
 
-**3 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+**2 accepted task(s) are marked unsolved (no attempt passed): check they are not broken.**
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
-| s89-m0001 | accepted (label pending) | test |  |  |
-| s89-m0002 | accepted (label pending) | train |  |  |
-| s89-m0003 | accepted (label pending) | train |  |  |
+| s89-m0001 | accepted | test | qwen3-small 1.00 |  |
+| s89-m0002 | accepted (unsolved) | train | qwen3-small 0.00 |  |
+| s89-m0003 | accepted (unsolved) | train | qwen3-small 0.00 |  |
 
 ## Variety
 
@@ -51,5 +52,6 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 1 | 1322 | 151 | 0 |
 | issue_solo_verifier | 6 | 104868 | 3429 | 0 |
 | issue_verifier | 6 | 540630 | 6297 | 0 |
-| judge | 3 | 26448 | 2650 | 0 |
+| judge | 15 | 149943 | 18977 | 0 |
 | rubric_writer | 1 | 8698 | 2738 | 0 |
+| solver | 499 | 14008278 | 533927 | 4 |
