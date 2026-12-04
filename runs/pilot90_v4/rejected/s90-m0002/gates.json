@@ -1,0 +1,108 @@
+{
+  "matter_id": "s90-m0002",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I5\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I5"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 9.1: \"The Holder may assign, pledge, sell or otherwise transfer this Note, in whole or in part, and any of its rights under this Note, to any Person without the consent of the Maker.\" Section 6.3 requires, every month, \"monthly backlog and pipeline reports for the Maker and its Subsidiaries, setting forth ... the sales pipeline of identified opportunities, showing for each opportunity with an expected value in excess of $1,000,000 the customer, the product line, the expected contract value, the expected award date and the estimated probability of award.\" Section 9.2: \"each holder of an interest in it shall be entitled to the rights of the Holder under Section 6.\" SPA Section 11.4: \"the assignment and transfer of each Ancillary Agreement shall be governed by the terms of that Ancillary Agreement.\"",
+            "reason": "The problem is present and hurts Pritus, the Maker. Pritus owes the Section 6 reporting duties. Section 9.1 lets Raseisk transfer the Note to anyone, with no consent right for Pritus and no list of excluded transferees such as competitors. Section 9.2 goes further: any holder of even a partial interest gets the Section 6 information rights. The Note has no confidentiality or use restriction on the information Pritus delivers. A chiller or cooling competitor could therefore buy all or part of the Note and receive Pritus's customer-level backlog and pipeline data every month. A majority holder would also control the Section 8 declarations, including acceleration. Nothing in the folder cures this. SPA Section 11.4 expressly defers to each Ancillary Agreement's own assignment terms. SPA Section 6.6 confidentiality binds only Seller and its Affiliates, not a transferee. Section 10's subordination terms do not address transfers. The issue is still actionable. The Note is an agreed-form, unexecuted Closing Date document, and the signing notes allow changes before Closing with sign-off from both lead partners. Nothing shows that Closing has occurred or that Pritus accepted the risk."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "KEA Section 1.1: \"'Business' has the meaning given to it in the Purchase Agreement.\" KEA Section 7.1: \"During the Restricted Period, the Executive shall not, directly or indirectly, anywhere in the Restricted Territory, engage in the Business...\" KEA Recital A: \"she ... leads the Company's coolant distribution unit product line.\" SPA Section 1.1: \"'Business' means the design, manufacture and servicing of computer room air handlers and rear-door heat exchangers.\"",
+            "reason": "The problem is present and actionable for the client. The Key Employee Agreement does not define 'Business' itself. It expressly imports the SPA definition, so this is a deliberate cross-reference and not a definition scoped to one document being stretched. The SPA definition covers only CRAHs and rear-door heat exchangers. It omits direct-to-chip coolant distribution units and liquid cooling generally. Recital A of the KEA says Dr. Okonkwo-Varga leads exactly that CDU line. The other documents confirm CDUs are a core and growing product line: the IP Assignment Agreement's 'Company Products', the Bill of Sale test equipment, and the Strandvik Exhibit 1 CDU volumes rising from 240 to 600 units. Buyer (Pritus) is a party to the KEA and an intended beneficiary of Section 7 under Section 12.2, which it may enforce directly. A non-compete that does not reach CDUs therefore harms Buyer. Under Delaware's narrow construction of restrictive covenants, she could join a CDU or liquid-cooling competitor immediately after leaving. Section 7.8 only allows a court to reduce an overbroad covenant, not expand a narrow one. The confidentiality provisions (Section 8) and the customer and employee non-solicits (Sections 7.2 and 7.3) give partial protection but do not cure the gap. Nothing in the folder shows the gap was intended or accepted. The KEA can still be amended by a writing signed by the Executive, the Company and Buyer (Section 12.5), so the issue can still be fixed.",
+            "alone": {
+              "key_employee_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business\" has the meaning given to it in the Purchase Agreement.",
+                "reason": "This agreement shows that the non-compete in Section 7.1 depends on 'Business', that the term is imported from the Purchase Agreement, and (Recital A) that the Executive leads the coolant distribution unit product line. It does not define 'Business' or say what it covers. The fact that the SPA definition is limited to computer room air handlers and rear-door heat exchangers and leaves out CDUs is in the SPA, not here. Read alone, the cross-reference is ordinary drafting, and nothing suggests the non-compete misses the CTO's product line."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business\" means the design, manufacture and servicing of computer room air handlers and rear-door heat exchangers.",
+                "reason": "The SPA alone shows only a narrow 'Business' definition (computer room air handlers and rear-door heat exchangers), set against Recital A's broader description of the Company as making 'cooling equipment for data center operators.' It names Dr. Okonkwo-Varga and the Key Employee Agreement but does not reproduce its terms. Nothing in the SPA says that agreement's non-compete adopts the SPA's 'Business' definition. Nothing in it mentions coolant distribution units or liquid cooling, or says she leads a CDU product line. An associate reading only the SPA could not tell that the key employee's restrictive covenant leaves out the very product line she runs. That depends on Section 1, Section 7.1 and Recital A of the Key Employee Agreement."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §9.1: \"the representations and warranties contained herein, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date (as defined in the Escrow Agreement)... The parties specifically intend that the survival periods set forth in this Section 9.1 shall replace any statute of limitations that would otherwise be applicable.\" Escrow Agreement §1.1: \"'Escrow Release Date' means the fifth Business Day after the Closing Statement becomes final.\"",
+            "reason": "The problem is present and real for Pritus. Read together, the two documents tie general rep survival to the purchase-price-adjustment timetable, not to a negotiated indemnity period. SPA §2.4 gives Buyer 60 days to deliver the Closing Statement, and the statement becomes final after Seller's 30-day Review Period if no objection is made. The non-fundamental reps therefore lapse roughly 90–95 days after Closing. That includes the IP (§4.10), product warranty (§4.13), material contracts (§4.8), customers (§4.12) and consents (§4.4) reps. Buyer is the indemnified party under §9.2(a), so it bears the loss. §9.1 expressly replaces the statute of limitations, and Delaware enforces shortened survival periods. Escrow §5.1 compounds this: Claim Notices may only be given before the Escrow Release Date, and the escrow is then released to Seller under §4.5. Buyer controls when it delivers the Closing Statement, so it could slow the clock somewhat, but nothing in the folder fixes the short period. The meeting notes treat these documents as agreed form, to be executed at a Closing targeted for April 2026. The notes are expressly non-amending. Nothing in the folder records a negotiated longer survival period, and nothing shows Buyer accepted this result knowingly. The issue remains actionable: the SPA can be amended, the definition can be revised before Closing, or Buyer can manage the Closing Statement timing and give timely claim notices.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Subject to the limitations and other provisions of this Agreement, the representations and warranties contained herein, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date (as defined in the Escrow Agreement).",
+                "reason": "The SPA alone shows that general reps survive only until the 'Escrow Release Date.' It also shows that this term is defined in the Escrow Agreement, not here. Nothing in the SPA ties the release date to finalization of the Closing Statement or sets any length of time. An escrow release date tied to indemnity is commonly 12–18 months after Closing, so a careful associate reading only the SPA would see a dependency to check, not a problem. The three-month survival period that hurts the client comes entirely from the Escrow Agreement's definition (fifth Business Day after the Closing Statement becomes final). Only once that definition is supplied does the 60/30-day timeline in Section 2.4 become relevant. Without the Escrow Agreement, the short survival period cannot be seen."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Escrow Release Date\" means the fifth Business Day after the Closing Statement becomes final. ... 5.1 Claim Notices. Before the Escrow Release Date, Buyer may deliver to Seller and the Escrow Agent a written notice (a \"Claim Notice\")...",
+                "reason": "Read alone, the Escrow Agreement shows only that Pritus's window to make claims against the escrow fund ends shortly after the Closing Statement becomes final. That release trigger reads like an ordinary purchase-price-adjustment release. Nothing here limits how long the representations survive or bars indemnity claims in general. Section 4.7 even sends any shortfall to recovery \"as provided in the Purchase Agreement,\" which suggests remedies outside the escrow. Several parts of the problem come only from the SPA. Section 9.1 of the SPA adopts this definition as the survival cutoff for all non-Fundamental reps. Section 2.4 of the SPA sets the 60-day delivery and 30-day objection timeline that puts the cutoff about three months after Closing. Without the SPA, an associate could at most notice a short escrow claim window. They could not see that the general reps, and so Pritus's indemnity claims, expire with it."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 9.3(b): Buyer shall indemnify the Seller Indemnitees against \"any claim, demand or payment made against or by Seller or any of its Affiliates under the Seller Support Obligations, whether arising before or after the Closing\"; Section 9.5(a): \"The aggregate amount of all Losses for which an Indemnifying Party shall be liable for indemnification under Sections 9.2(a) and 9.3(a) shall not exceed $14,850,000 (the \"Cap Amount\").\"",
+            "reason": "Pritus (Buyer) is the Indemnifying Party under Section 9.3(b), so the exposure falls on the client.\n\n**No limit applies to this indemnity.**\n- The Cap Amount in 9.5(a) reaches only 9.2(a) and 9.3(a).\n- The Deductible in 9.4(a) likewise covers only 9.3(a).\n- The overall ceiling in 9.5(b) limits only Seller's liabilities.\n- Pritus's guarantee indemnity in 9.3(b) is therefore uncapped and has no deductible.\n\n**It reaches pre-Closing defaults.** It expressly covers claims \"whether arising before or after the Closing.\" Pre-Closing defaults occurred under Raseisk's ownership and economically belong to Seller.\n\n**The exposure is real.**\n- The Seller Support Obligations include parent credit support for the Company's customer supply Contracts.\n- The Strandvik letter agreement requires refund of Unapplied Prepayments of roughly $21.75M in capacity payments, plus up to $4M in deposits, with 1% monthly interest.\n- That refund is triggered if the Company becomes controlled by a \"Competitor,\" meaning a maker of chillers for data centers. That describes Pritus.\n- A demand on any Raseisk guarantee of that obligation would pass through 9.3(b) to Pritus without limit.\n\n**Nothing cures or limits it.**\n- Section 9.11's exclusive-remedy clause does not cap 9.3(b).\n- No other document in the folder limits it.\n\n**It is still actionable.** The indemnity is a continuing post-Closing obligation, not a lapsed window. Pritus can address it by seeking an amendment, a carve-out for pre-Closing defaults, or a cap, and in managing the guarantee release process under 6.9."
+          },
+          {
+            "issue": "I5",
+            "present": false,
+            "evidence": "Side letter §1.2: \"'Competitor' means any Person that, directly or through any of its Affiliates, manufactures or sells chillers, cooling towers or other heat-rejection equipment for data centers.\" §3.1: \"The Company shall not, without the prior written consent of Strandvik, enter into or consummate any transaction ... as a result of which the Company becomes controlled by a Competitor.\" §3.3–3.4: Strandvik may then \"terminate (a) the MSA, (b) this Letter Agreement and (c) any or all Open Purchase Orders\" and recover \"all Unapplied Prepayments\" at 1% per month interest, \"not subject to any limitation of liability in the MSA.\" SPA Recital B: \"Buyer designs and manufactures air-cooled and water-cooled chillers and related thermal management equipment for data center ... customers.\" SPA Schedule 7.2(d) lists only Coldmere Park Properties LLC (landlord).",
+            "reason": "findable from customer_side_letter.md alone, so it does not need two documents",
+            "alone": {
+              "customer_side_letter.md": {
+                "findable": true,
+                "evidence": "\"Competitor\" means any Person that, directly or through any of its Affiliates, manufactures or sells chillers, cooling towers or other heat-rejection equipment for data centers. ... (§3.1) The Company shall not, without the prior written consent of Strandvik, enter into or consummate any transaction ... as a result of which the Company becomes controlled by a Competitor.",
+                "reason": "The side letter never names Pritus. But the associate already knows their own client: Pritus is the Buyer and designs and manufactures data center chillers. That alone makes Pritus a 'Competitor' under §1.2. So from this document plus knowledge of the client, the associate can see what follows. Pritus's acquisition of Lumenfrost needs Strandvik's prior written consent, which Strandvik may withhold in its sole discretion (§3.1). Without consent, Strandvik may terminate the MSA, the Letter Agreement and all Open Purchase Orders without liability (§3.3). Lumenfrost must then repay all Unapplied Prepayments within 30 days, with 1% monthly interest and no liability cap (§3.4), and Strandvik can seek an injunction (§9.6). That directly hurts Pritus as the acquirer of the business. What this document does not show is whether the SPA obtains or deals with the consent. The fact that Schedule 7.2(d) lists only the landlord's consent comes from the SPA. Still, the core problem and its harm to the client are visible here."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Recital B: \"Buyer designs and manufactures air-cooled and water-cooled chillers and related thermal management equipment for data center and commercial customers.\" Schedule 7.2(d) lists only Coldmere Park Properties LLC (landlord consent).",
+                "reason": "The SPA alone shows that Buyer makes data center chillers. It also shows that the only required third-party consent is the landlord's. It does not mention Strandvik Hyperscale Data, any customer side letter, a 'Competitor' definition, or a change-of-control consent and termination right held by a customer. Section 4.8 does make customer side letters Material Contracts, and Section 4.4 represents that no Material Contract consent is needed. Those are general provisions, though, and they do not point to any undisclosed consent. A careful associate reading only the SPA could not see that a sale to a chiller maker gives a major customer the right to terminate and recover prepayments. That trigger exists only in the side letter."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}

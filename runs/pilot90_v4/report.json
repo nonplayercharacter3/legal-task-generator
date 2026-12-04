@@ -1,0 +1,188 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 1,
+  "errors": 0,
+  "resumed": 0,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 2,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 1,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s90-m0001",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s90-m0002",
+      "accepted": false,
+      "failed_gate": "issue_check",
+      "reason": "missing: [\"I5\"]",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    },
+    {
+      "matter_id": "s90-m0003",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F7\", \"key\": \"Order of precedence\", \"filename\": \"distribution_agreement.md\", \"ledger\": \"Amendments, Distribution Agreement, Data Processing Addendum, Quality Agreement, Service Level Schedule\", \"document\": \"(a) Amendments; (b) this Distribution Agreement; (c) the Data Processing Addendum; ",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    }
+  ],
+  "model_calls": {
+    "ledger_writer": {
+      "calls": 4,
+      "input_tokens": 20988,
+      "output_tokens": 56760,
+      "errors": 0
+    },
+    "drafter": {
+      "calls": 24,
+      "input_tokens": 1405010,
+      "output_tokens": 308006,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 3,
+      "input_tokens": 309705,
+      "output_tokens": 10154,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 4,
+      "input_tokens": 6510,
+      "output_tokens": 1472,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 9,
+      "input_tokens": 925985,
+      "output_tokens": 8591,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 14,
+      "input_tokens": 271747,
+      "output_tokens": 6274,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 1,
+      "input_tokens": 1306,
+      "output_tokens": 139,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 1,
+      "input_tokens": 6703,
+      "output_tokens": 2344,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 2,
+      "input_tokens": 146942,
+      "output_tokens": 15074,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 3,
+      "input_tokens": 21478,
+      "output_tokens": 2245,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "battery recycling": 1,
+      "data center cooling": 1,
+      "veterinary diagnostics": 1
+    },
+    "agreement_types": {
+      "software license agreement": 1,
+      "stock purchase agreement": 1,
+      "distribution agreement": 1
+    },
+    "issue_types": {
+      "change_of_control_consent": 2,
+      "governing_law_mismatch": 2,
+      "uncapped_indemnity": 2,
+      "defined_term_inconsistency": 2,
+      "liability_cap_carveout": 1,
+      "expired_notice_window": 1,
+      "missing_assignment_restriction": 1,
+      "survival_gap": 1,
+      "auto_renewal": 1,
+      "exclusivity_scope": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}

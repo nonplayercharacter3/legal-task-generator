@@ -1,0 +1,170 @@
+{
+  "matter_id": "s90-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 5,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Agreement §11.3(c): \"The exclusions and limitations in Sections 11.1 and 11.2 do not apply to: ... (c) Licensor's liability arising from any Security Breach (as defined in the Service Level Schedule).\" Amended and Restated Schedule B §1.1: \"'Security Breach' means any unauthorized access to Licensee Data caused by Licensor's failure to install a Critical Security Patch within the Patch Window.\"",
+            "reason": "The Agreement does not define Security Breach. It borrows the definition from Schedule B. The March 2026 restatement, signed under §17.6, narrowed that definition to breaches caused by a missed Critical Security Patch. So the uncapped carve-out for Licensor's data-breach liability now covers only patch-failure breaches. Every other compromise of Lareith's Licensee Data falls back under the 12-month-fees cap in §11.2. That includes insider misuse or exfiltration by Foumaiv personnel, misconfiguration, and intrusions not tied to a missed patch. The data at risk is Lareith's chain-of-custody, customer and hazardous-materials records. The other carve-outs do not fill the gap: the §10.1 IP indemnity is irrelevant to data breaches, and gross negligence or wilful misconduct sets a much higher bar. Nothing in the folder cures this. §1.3 gives the Schedule priority only on Service Levels and Service Credits, but §11.3(c) itself adopts the Schedule definition. The cap bears on the Licensor's liability to Lareith, so the narrowing hurts the client. The problem is still actionable. The Agreement runs to 31 December 2026, and Lareith has asked for a Transition Period of up to 180 days into 2027. Foumaiv will keep hosting Lareith's data throughout, so any breach in that period is subject to the narrowed carve-out. The exposure is also relevant to the pending Ostrel acquisition diligence.",
+            "alone": {
+              "lareith_foumaiv_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.3(c): \"The exclusions and limitations in Sections 11.1 and 11.2 do not apply to: ... (c) Licensor's liability arising from any Security Breach (as defined in the Service Level Schedule).\"",
+                "reason": "This document shows the 12-month-fees cap in Section 11.2 and a carve-out for 'Security Breach' that points to the Service Level Schedule for its meaning. It never defines the term. Schedule B is not attached, and Section 1.1 and Schedule B say that schedule can be amended or amended and restated. A careful associate would flag the cross-reference and ask for the schedule. Read alone, though, the carve-out looks like broad uncapped protection for data breaches, which favors Lareith. The actual problem is that the March 2026 restated schedule limits 'Security Breach' to breaches caused by missed Critical Security Patches. That leaves credential misuse, misconfiguration and third-party intrusion under the cap. That narrowing appears only in the Service Level Schedule, so the harm to the client cannot be seen from this document alone."
+              },
+              "schedule_b_sla_amended_restated.md": {
+                "findable": false,
+                "evidence": "\"Security Breach\" means any unauthorized access to Licensee Data caused by Licensor's failure to install a Critical Security Patch within the Patch Window.",
+                "reason": "Read alone, the Schedule defines Security Breach narrowly, as patch-failure-caused access only. It uses the term just for operational duties in Sections 5.6 and 8.2. Nothing in the Schedule ties this definition to the Agreement's limitation of liability. Section 7.7 points only to Section 11.4, about the nature of service credits. It does not mention the Section 11.2 cap or the Section 11.3(c) carve-out. Only the Agreement shows that the uncapped carve-out depends on this definition. That link is what turns the narrow wording into a problem: every non-patch compromise of Lareith's data falls back under the 12-month-fees cap. Without D1, an associate would see only a narrow but ordinary patching definition, not the harm to the client."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Schedule B §9.1–9.2: \"This Schedule, and any dispute, claim or controversy arising out of or relating to the Service Levels or Service Credits, shall be governed by and construed in accordance with the laws of the State of New York ... Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York.\" SLA §16.1–16.2 choose Delaware law and \"the exclusive jurisdiction of the state or federal courts located in Wilmington, Delaware.\" SLA §1.3: \"the Service Level Schedule shall prevail with respect to Service Levels and Service Credits; in all other respects, this Agreement shall prevail.\"",
+            "reason": "The amended and restated Schedule B was signed under §17.6 and forms part of the Agreement. It sets New York law and exclusive New York County jurisdiction for anything relating to Service Levels or Service Credits. The Agreement body sets Delaware law and exclusive Wilmington courts for all disputes. The precedence clause in §1.3 does not resolve the clash. It gives Schedule B priority on Service Levels and Service Credits, so New York governs those claims. Delaware governs everything else, including damages for the same failure. Section 11.4 expressly preserves Lareith's right to recover damages for the same failure, reduced by credits, and §11.3(c) uncaps liability for a Security Breach. So a single outage or patching failure could split Lareith's credit claim and its damages claim between two mutually exclusive forums under different laws. That creates a risk of parallel proceedings, inconsistent results and dispute over which forum applies. The issue is still actionable. The Agreement runs to 31 December 2026, and Lareith has requested a Transition Period of up to 180 days in which the Service Levels continue. Lareith has also asked for a statement of accrued Service Credits. Nothing in the folder cures or waives the conflict, and the split forum is a point for the Ostrel diligence and for any credit or breach claim.",
+            "alone": {
+              "schedule_b_sla_amended_restated.md": {
+                "findable": false,
+                "evidence": "This Schedule, and any dispute, claim or controversy arising out of or relating to the Service Levels or Service Credits, shall be governed by and construed in accordance with the laws of the State of New York... Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York...",
+                "reason": "The Schedule shows that it picks New York law and exclusive New York County jurisdiction for Service Level and Service Credit claims. It also shows these claims are tied to provisions of the main Agreement, such as Section 11.4 on the nature of credits, Section 13.3 on termination, and Section 6.7 on payment. A careful reader might find a separate governing-law clause inside a schedule unusual. However, the Schedule never says what law or forum the Agreement itself chooses, and it does not mention any precedence clause. The problem depends on the Agreement choosing Delaware law and Wilmington courts (D1 §§16.1–16.2) and on D1 §1.3 giving the Schedule priority for Service Levels and Credits. Only those terms create the split between two exclusive forums and the risk of parallel proceedings. Neither the conflict nor its harm to Lareith can be confirmed from this document alone."
+              },
+              "lareith_foumaiv_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "In the event of any conflict or inconsistency between the body of this Agreement and the Service Level Schedule, the Service Level Schedule shall prevail with respect to Service Levels and Service Credits; in all other respects, this Agreement shall prevail.",
+                "reason": "This document picks Delaware law (Section 16.1) and makes the Wilmington, Delaware courts the exclusive forum (Section 16.2). Section 1.3 lets the Service Level Schedule override the Agreement on Service Levels and Service Credits, and Schedule B is attached as a separate document that was not provided. A careful associate could see that this precedence clause leaves an opening for the Schedule to displace the Agreement's terms. Nothing in this document, however, shows that the Schedule contains a governing-law or forum clause at all, much less one choosing New York law and New York County courts. The conflict, and the split forum and parallel-proceedings risk to Lareith, therefore depend entirely on the content of D2."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Agreement Section 13.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive renewal terms of one (1) year each (each, a \"Renewal Term\"), unless either Party gives the other Party written notice of non-renewal at least ninety (90) days prior to the expiration of the then-current Term.\" Section 13.1 sets the Initial Term to end on 31 December 2026. Letter dated 14 October 2026, paragraph 1.1: \"This letter is formal written notice to Foumaiv, under Section 13.2 of the Agreement, that Lareith elects not to renew the Agreement. The Agreement will therefore expire at the end of the Initial Term on 31 December 2026.\"",
+            "reason": "The problem is present and still actionable for Lareith. Ninety days before 31 December 2026 is 2 October 2026. Lareith's notice is dated 14 October 2026 and was sent by overnight courier, so under Section 17.2 it took effect one Business Day after dispatch. Either way it falls about two weeks after the window closed. On the contract's terms, the Agreement auto-renews to 31 December 2027, and the $480,000 Annual License Fee for 2027 becomes payable; Section 6.2(a) has it invoiced 30 days before the contract year starts. Neither document shows the lapse on its own: the Agreement carries no letter date, and the letter does not mention the 90-day period. Nothing in the folder shows that Lareith has accepted the renewal or paid any renewal fee. Its letter says it intends to exit, tells Foumaiv not to issue any 2027 invoice, and reserves all rights. The latest date in the folder is 2 November 2026, before the Renewal Term begins, so Lareith can still seek a negotiated termination or waiver from Foumaiv, or pursue other exit routes. The issue also matters for the Ostrel acquisition, since a 2027 fee obligation would affect indebtedness, disclosures and the price calculation.",
+            "alone": {
+              "lareith_foumaiv_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Section 13.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive renewal terms of one (1) year each (each, a \"Renewal Term\"), unless either Party gives the other Party written notice of non-renewal at least ninety (90) days prior to the expiration of the then-current Term.\"",
+                "reason": "This document by itself shows the Initial Term ending 31 December 2026 (Section 13.1), the automatic one-year renewal, and the 90-day non-renewal notice requirement. From these, the notice deadline of about 2 October 2026 can be worked out. It does not show that Lareith gave non-renewal notice at all, let alone that it gave it late. The 14 October 2026 letter and Lareith's decision to exit appear only in the other document. Without that letter, an associate would see only an upcoming deadline and possibly a missed one, not a late notice that triggered a renewal Lareith did not want and left it owing 2027 fees. The harm depends on facts outside this document."
+              },
+              "lareith_letter_to_foumaiv_oct_2026.md": {
+                "findable": false,
+                "evidence": "This letter is formal written notice to Foumaiv, under Section 13.2 of the Agreement, that Lareith elects not to renew the Agreement. The Agreement will therefore expire at the end of the Initial Term on 31 December 2026, and it will not continue into any Renewal Term.",
+                "reason": "The letter shows that it is dated 14 October 2026, that the non-renewal notice is given under Section 13.2, and that the Initial Term ends 31 December 2026. It also mentions a 'Renewal Term', which suggests automatic renewal. It does not state the length of the notice period required by Section 13.2. Without the ninety-day requirement from the Agreement, an associate cannot work out the 2 October 2026 deadline or tell that the notice came late. The missing fact sits in the other document, so the problem is not findable from this letter alone."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Agreement §15.2: \"Any Change of Control of Licensee shall be deemed an assignment requiring Licensor's prior written consent under Section 15.1... A Change of Control of Licensee that occurs without Licensor's prior written consent constitutes a material breach of this Agreement that is not capable of cure. In that event, Licensor may terminate this Agreement by written notice to Licensee, and all Fees for the remainder of the then-current Term shall become immediately due and payable.\" Term sheet §2.1: \"Buyer will purchase from the Sellers 100% of the issued and outstanding capital stock of the Company\"; §5.2 target Closing \"26 February 2027\"; §11.4(b): \"Third-Party Consents: None identified.\"",
+            "reason": "Ostrel's purchase of 100% of Lareith's stock is a Change of Control under §15.2: more than 50% of the voting securities, acquired by a non-Affiliate. The alternative reverse triangular merger structure is also caught, because §15.2 covers acquisitions \"by purchase, merger\". The agreement will very likely still be in force at the 26 February 2027 closing. §13.2 required non-renewal notice at least 90 days before 31 December 2026, which means by about 2 October 2026. Lareith's notice is dated 14 October 2026, so it appears untimely, and the agreement auto-renews through 31 December 2027. Even if non-renewal were effective, the requested Transition Period continues the agreement's terms into 2027. The term sheet lists no third-party consents, and Foumaiv's consent is neither a closing condition nor otherwise addressed. Closing without consent would be an incurable material breach. Foumaiv could then terminate Lareith's mission-critical plant-control and chain-of-custody software and accelerate the remaining renewal-year fees (about $480,000 per year). The issue is still actionable as of the folder's latest date (2 November 2026, with closing not yet occurred): Lareith can seek Foumaiv's consent, which §15.1 says may not be unreasonably withheld, and add it to the deal's closing conditions and consents schedule.",
+            "alone": {
+              "lareith_foumaiv_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Any Change of Control of Licensee shall be deemed an assignment requiring Licensor's prior written consent under Section 15.1. ... A Change of Control of Licensee that occurs without Licensor's prior written consent constitutes a material breach of this Agreement that is not capable of cure. In that event, Licensor may terminate this Agreement by written notice to Licensee, and all Fees for the remainder of the then-current Term shall become immediately due and payable.",
+                "reason": "On its own, the license shows a harsh change-of-control clause that works against Lareith. Section 15.2 makes an acquisition of more than 50% of Lareith's voting securities without Foumaiv's prior written consent an incurable material breach. Foumaiv can then terminate and accelerate all fees for the rest of the term. Sections 13.1–13.2 show the term runs to 31 Dec 2026 and then auto-renews year to year. The client description says Lareith is the target of a proposed acquisition, so an associate would flag this clause as a risk in general. But the agreement does not show the actual problem. It does not show that the deal is a purchase of 100% of Lareith's stock, as opposed to an asset deal or a minority investment. It does not show the 26 February 2027 target closing that falls in the renewed term and sets the size of the accelerated fees. Most importantly, it does not show that the deal documents list no third-party consents and so fail to obtain or address Foumaiv's consent. Those facts come only from the Ostrel term sheet. Without it, the consent gap that hurts the client cannot be confirmed."
+              },
+              "ostrel_lareith_term_sheet.md": {
+                "findable": false,
+                "evidence": "(b) Third-Party Consents: None identified.",
+                "reason": "On its own, the term sheet shows a 100% stock purchase of Lareith by Ostrel with a target closing of 26 February 2027, and it says no third-party consents were identified. It does not mention the Foumaiv license, any change-of-control clause in a license, any consent right, or any termination and fee-acceleration remedy. It also says nothing about the license term or its renewal. A careful associate could note that the 'none identified' statement should be checked against the Company's material contracts. However, the actual problem cannot be seen from this document alone: that a specific license treats a change of control as an assignment needing consent, that a breach allows termination and accelerated fees, and that the closing falls within a renewed term. All of that comes from the license and the renewal documents."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F2, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.065,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

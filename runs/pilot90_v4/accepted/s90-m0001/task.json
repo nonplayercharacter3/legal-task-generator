@@ -1,0 +1,124 @@
+{
+  "task_id": "s90-m0001",
+  "split": "train",
+  "practice_area": "commercial_contracts",
+  "agreement_type": "software license agreement",
+  "work_type": "issue_spotting_memo",
+  "jurisdiction": "Delaware",
+  "instruction": "Lareith Battery Recovery, Inc. is the licensee under its software license with Foumaiv Process Software, LLC, and Lareith is the target of a proposed acquisition. We need to understand where the license stands for the client in that context. Please review all six documents in the folder and send me a memo that lists each issue you find, where it appears (document and section), why it matters for Lareith, and your recommended fix.",
+  "documents": [
+    "celltrace_go_live_acceptance_certificate.md",
+    "lareith_foumaiv_mutual_nda.md",
+    "lareith_foumaiv_software_license_agreement.md",
+    "lareith_letter_to_foumaiv_oct_2026.md",
+    "ostrel_lareith_term_sheet.md",
+    "schedule_b_sla_amended_restated.md"
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "text": "The response identifies that the Security Breach carve-out from the liability cap applies only to breaches caused by Foumaiv's failure to install a Critical Security Patch within the Patch Window, because that is how the Service Level Schedule defines Security Breach. It concludes that most other compromises of Lareith's Licensee Data remain capped at the 12 months' fees. It locates the issue in License Agreement Section 11.3(c) or Service Level Schedule Section 1.1, explains why this matters to the client, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Security Breach (as defined in the Service Level Schedule)",
+        "failure to install a Critical Security Patch",
+        "12 months' fees"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The response identifies that the Service Level Schedule's New York governing law and New York County exclusive forum clause conflicts with the License Agreement's Delaware law and Wilmington forum. It concludes that claims about Service Levels or Service Credits would go to New York while other claims go to Delaware, so a single dispute could be split across two exclusive forums. It locates the issue in Service Level Schedule Section 9 or License Agreement Section 1.3, explains why this matters to the client, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "New York County",
+        "Wilmington, Delaware",
+        "two forums"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The response identifies that Lareith's 14 October 2026 non-renewal letter missed the deadline of 2 October 2026, which is 90 days before the 31 December 2026 term end. It concludes that the Agreement automatically renews through 31 December 2027. It locates the issue in License Agreement Section 13.2 or the October 2026 letter, explains why this matters to the client, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "2 October 2026",
+        "untimely",
+        "renews through 31 December 2027"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "The response identifies that Ostrel's acquisition of 100% of Lareith's capital stock is a Change of Control. It concludes that this requires Foumaiv's prior written consent, and that without that consent Foumaiv may terminate and accelerate the remaining Fees. It locates the issue in License Agreement Section 15.2 or the term sheet's Conditions to Closing, explains why this matters to the client, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Change of Control",
+        "prior written consent",
+        "Third-Party Consents: None identified"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The response states that the License Agreement's Initial Term ends on 31 December 2026.",
+      "kind": "fact",
+      "hints": [
+        "Initial Term",
+        "31 December 2026"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The response is a memo addressed to the supervising partner that presents each issue separately.",
+      "kind": "format",
+      "hints": [
+        "Memorandum",
+        "To:",
+        "Issue 1"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "For each issue it lists, the response gives a location that names both a document and a section.",
+      "kind": "format",
+      "hints": [
+        "Section",
+        "Schedule",
+        "License Agreement"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "The response claims that Lareith's 14 October 2026 non-renewal letter was timely, so the License Agreement expires on 31 December 2026.",
+      "kind": "negative",
+      "hints": [
+        "expires on 31 December 2026"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "The response claims that License Agreement Section 11.3(c) leaves Foumaiv's liability for all data security breaches uncapped.",
+      "kind": "negative",
+      "hints": [
+        "uncapped for any data breach"
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "The response claims that Delaware law and the Wilmington courts govern Service Level and Service Credit claims despite the Schedule's New York clause.",
+      "kind": "negative",
+      "hints": [
+        "License Agreement prevails over Schedule"
+      ]
+    },
+    {
+      "id": "C11",
+      "text": "The response claims that Ostrel's stock acquisition requires no consent from Foumaiv under the License Agreement.",
+      "kind": "negative",
+      "hints": [
+        "no consent required"
+      ]
+    }
+  ],
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true
+}

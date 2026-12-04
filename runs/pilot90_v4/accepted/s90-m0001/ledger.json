@@ -1,0 +1,215 @@
+{
+  "matter_id": "s90-m0001",
+  "summary": "Lareith Battery Recovery, Inc. (client), a lithium-ion battery recycler, licenses Foumaiv's CellTrace plant-control and chain-of-custody software under a Software License Agreement effective 1 January 2024. The Initial Term ends 31 December 2026. A Service Level Schedule was amended and restated in March 2026. On 14 October 2026 Lareith sent a non-renewal letter. On 2 November 2026 Lareith signed a term sheet for its acquisition by Ostrel Metals Holdings, LLC, with closing targeted for 26 February 2027. The partner wants an issue-spotting memo on the license folder, which also holds an old mutual NDA and a go-live acceptance certificate.",
+  "parties": [
+    {
+      "id": "P1",
+      "name": "Lareith Battery Recovery, Inc.",
+      "role": "Licensee; the firm's client; target of the proposed acquisition"
+    },
+    {
+      "id": "P2",
+      "name": "Foumaiv Process Software, LLC",
+      "role": "Licensor of the CellTrace software"
+    },
+    {
+      "id": "P3",
+      "name": "Ostrel Metals Holdings, LLC",
+      "role": "Proposed acquirer of 100% of Lareith's capital stock"
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "key": "License Agreement Effective Date",
+      "value": "1 January 2024",
+      "doc": "D1",
+      "section": "Preamble"
+    },
+    {
+      "id": "F2",
+      "key": "License Agreement Initial Term end date",
+      "value": "31 December 2026",
+      "doc": "D1",
+      "section": "13.1"
+    },
+    {
+      "id": "F3",
+      "key": "License Agreement non-renewal notice period",
+      "value": "at least 90 days before expiration of the then-current Term",
+      "doc": "D1",
+      "section": "13.2"
+    },
+    {
+      "id": "F4",
+      "key": "License Agreement Renewal Term length",
+      "value": "one year, automatically renewing",
+      "doc": "D1",
+      "section": "13.2"
+    },
+    {
+      "id": "F5",
+      "key": "License Agreement liability cap",
+      "value": "fees paid or payable in the 12 months preceding the claim",
+      "doc": "D1",
+      "section": "11.2"
+    },
+    {
+      "id": "F6",
+      "key": "License Agreement governing law",
+      "value": "State of Delaware",
+      "doc": "D1",
+      "section": "16.1"
+    },
+    {
+      "id": "F7",
+      "key": "License Agreement forum",
+      "value": "exclusive jurisdiction of state or federal courts in Wilmington, Delaware",
+      "doc": "D1",
+      "section": "16.2"
+    },
+    {
+      "id": "F8",
+      "key": "Order of precedence",
+      "value": "Service Level Schedule prevails as to Service Levels and Service Credits; otherwise the License Agreement prevails",
+      "doc": "D1",
+      "section": "1.3"
+    },
+    {
+      "id": "F9",
+      "key": "Non-renewal letter date",
+      "value": "14 October 2026",
+      "doc": "D3",
+      "section": "Date line"
+    },
+    {
+      "id": "F10",
+      "key": "Acquisition target closing date",
+      "value": "26 February 2027",
+      "doc": "D4",
+      "section": "Timing"
+    }
+  ],
+  "documents": [
+    {
+      "id": "D1",
+      "filename": "lareith_foumaiv_software_license_agreement.md",
+      "kind": "software license agreement",
+      "distractor": false,
+      "precedent": "sample_services_agreement"
+    },
+    {
+      "id": "D2",
+      "filename": "schedule_b_sla_amended_restated.md",
+      "kind": "service level schedule",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D3",
+      "filename": "lareith_letter_to_foumaiv_oct_2026.md",
+      "kind": "notice letter",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D4",
+      "filename": "ostrel_lareith_term_sheet.md",
+      "kind": "term sheet",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D5",
+      "filename": "lareith_foumaiv_mutual_nda.md",
+      "kind": "mutual NDA",
+      "distractor": true,
+      "precedent": null
+    },
+    {
+      "id": "D6",
+      "filename": "celltrace_go_live_acceptance_certificate.md",
+      "kind": "go-live acceptance certificate",
+      "distractor": true,
+      "precedent": null
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "type": "liability_cap_carveout",
+      "label": "liability cap carve-out conflict",
+      "description": "D1 Section 11.2 caps each party's aggregate liability arising out of or relating to the Agreement at the fees paid or payable in the prior 12 months. D1 Section 11.3(c) carves out from that cap liability for any 'Security Breach (as defined in the Service Level Schedule)'. D1 does not define Security Breach itself. Read alone, this looks like a full uncapped carve-out for data breaches. D2 Section 1.1, in the Schedule amended and restated in March 2026, defines Security Breach only as unauthorized access to Licensee Data caused by Licensor's failure to install a Critical Security Patch within the Patch Window. In D2 alone this reads as an ordinary patching metric. Read together, the carve-out now reaches only patch-failure breaches. Every other compromise of Lareith's Licensee Data falls back under the 12-month-fees cap. That includes credential misuse or exfiltration by Foumaiv personnel, misconfiguration, and third-party intrusion not tied to a missed patch. Licensee Data here means battery chain-of-custody, customer and hazardous-materials records. The only other carve-outs (IP indemnity, gross negligence or wilful misconduct) do not cure this.",
+      "doc": "D1",
+      "section": "11.3(c)",
+      "detect_terms": [
+        "Security Breach (as defined in the Service Level Schedule)"
+      ],
+      "expected_finding": "Because D1 Section 11.3(c) takes its Security Breach carve-out from D2 Section 1.1's patch-failure-only definition, most data-security losses Lareith could suffer are capped at 12 months' fees under Section 11.2, and the carve-out should be redefined in D1 to cover any unauthorized access to or disclosure of Licensee Data.",
+      "contradicts": null,
+      "doc2": "D2",
+      "section2": "1.1",
+      "detect_terms2": [
+        "failure to install a Critical Security Patch within the Patch Window"
+      ]
+    },
+    {
+      "id": "I2",
+      "type": "governing_law_mismatch",
+      "label": "governing law mismatch",
+      "description": "D2 Section 9 provides that the Schedule and any claim relating to Service Levels or Service Credits is governed by the laws of the State of New York, with exclusive jurisdiction in the courts of New York County. D1 Sections 16.1 and 16.2 choose Delaware law and the exclusive jurisdiction of courts in Wilmington, Delaware. D1 Section 1.3 says the Service Level Schedule prevails with respect to Service Levels and Service Credits. So the D1 precedence clause does not cure the conflict; it makes D2's New York choice control for those claims. One dispute, such as an outage or breach giving rise to both Service Credits and damages, would be split between two exclusive forums under two bodies of law. That brings a risk of parallel proceedings and inconsistent results for Lareith.",
+      "doc": "D2",
+      "section": "9",
+      "detect_terms": [
+        "laws of the State of New York",
+        "courts located in New York County"
+      ],
+      "expected_finding": "D2 Section 9's New York law and New York County forum clause conflicts with D1 Sections 16.1–16.2 (Delaware law and Wilmington courts), and D1 Section 1.3 makes the Schedule prevail on Service Level and Service Credit claims, splitting disputes across two exclusive forums; D2 Section 9 should be deleted or conformed to Delaware.",
+      "contradicts": [
+        "F6",
+        "F7"
+      ],
+      "doc2": "D1",
+      "section2": "1.3",
+      "detect_terms2": [
+        "shall prevail with respect to"
+      ]
+    },
+    {
+      "id": "I3",
+      "type": "expired_notice_window",
+      "label": "expired notice window",
+      "description": "D1 Section 13.1 sets an Initial Term ending 31 December 2026. D1 Section 13.2 provides for automatic one-year renewal unless a party gives notice of non-renewal at least ninety (90) days prior to the expiration of the then-current Term. That makes the deadline 2 October 2026. D3, Lareith's letter dated 14 October 2026, states that Lareith elects not to renew and that the Agreement will expire on 31 December 2026. The letter was sent 12 days after the window closed. Neither document alone shows the lapse: D1 has no letter date, and D3 does not state the notice period. As a result, the Agreement renewed through 31 December 2027, with renewal-year fees owed. D3 shows that Lareith intends to exit and has not accepted the renewal, so Lareith can still pursue a negotiated termination or other exit routes.",
+      "doc": "D1",
+      "section": "13.2",
+      "detect_terms": [
+        "at least ninety (90) days prior to the expiration"
+      ],
+      "expected_finding": "Lareith's 14 October 2026 non-renewal letter (D3) missed the D1 Section 13.2 deadline of 2 October 2026 (90 days before the 31 December 2026 term end), so the Agreement auto-renews through 31 December 2027 unless Foumaiv agrees otherwise, and Lareith should seek a negotiated termination or waiver from Foumaiv.",
+      "contradicts": null,
+      "doc2": "D3",
+      "section2": "Body, paragraph 1",
+      "detect_terms2": [
+        "elects not to renew"
+      ]
+    },
+    {
+      "id": "I4",
+      "type": "change_of_control_consent",
+      "label": "change of control consent",
+      "description": "D1 Section 15.2 provides that any Change of Control of Licensee is deemed an assignment requiring Licensor's prior written consent. A Change of Control is any person acquiring more than 50% of Licensee's voting securities. A Change of Control without consent is a material breach that allows Foumaiv to terminate and accelerate all Fees for the remainder of the then-current Term. D4, the Ostrel term sheet dated 2 November 2026, provides for Ostrel's purchase of 100% of Lareith's outstanding capital stock, with a target closing of 26 February 2027. Its third-party consents line says none were identified. The closing falls within the renewed term that results from I3. Neither document alone shows the problem. Together they show a transaction that triggers Foumaiv's consent right, which the deal documents have neither obtained nor addressed. The consequence is exposure to termination of mission-critical plant software and accelerated renewal-year fees.",
+      "doc": "D1",
+      "section": "15.2",
+      "detect_terms": [
+        "deemed an assignment requiring Licensor's prior written consent"
+      ],
+      "expected_finding": "Ostrel's purchase of 100% of Lareith's stock under D4 is a Change of Control under D1 Section 15.2 requiring Foumaiv's prior written consent, failing which Foumaiv may terminate and accelerate remaining Fees, so Foumaiv's consent should be obtained before closing and listed as a required consent and closing condition in the term sheet.",
+      "contradicts": null,
+      "doc2": "D4",
+      "section2": "Conditions to Closing",
+      "detect_terms2": [
+        "Third-Party Consents: None identified"
+      ]
+    }
+  ]
+}
