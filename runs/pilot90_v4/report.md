@@ -13,7 +13,7 @@ Backend: `claude_sdk`. Accepted **1 of 3** candidate matters.
 | rubric_trace | 1 | 1 | 0 | 0 |
 | rubric_tests | 1 | 1 | 0 | 0 |
 | decontamination | 1 | 1 | 0 | 0 |
-| solver_check | 1 | 0 | 0 | 1 |
+| solver_check | 1 | 1 | 0 | 0 |
 
 ## Difficulty
 
@@ -21,14 +21,15 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
+| qwen3-small | 1 | 0.00: 1 |
 
-**1 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+**1 accepted task(s) are marked unsolved (no attempt passed): check they are not broken.**
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
-| s90-m0001 | accepted (label pending) | train |  |  |
+| s90-m0001 | accepted (unsolved) | train | qwen3-small 0.00 |  |
 | s90-m0002 | rejected at issue_check |  |  | missing: ["I5"] |
 | s90-m0003 | rejected at consistency |  |  | mismatches: [{"fact": "F7", "key": "Order of precedence", "filename": "distribution_agreement.md", "ledger": "Amendments, Distribution Agreement, Data Processin |
 
@@ -51,6 +52,7 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 1 | 1306 | 139 | 0 |
 | issue_solo_verifier | 14 | 271747 | 6274 | 0 |
 | issue_verifier | 9 | 925985 | 8591 | 0 |
-| judge | 3 | 21478 | 2245 | 0 |
+| judge | 7 | 66940 | 7103 | 0 |
 | ledger_writer | 4 | 20988 | 56760 | 0 |
 | rubric_writer | 1 | 6703 | 2344 | 0 |
+| solver | 143 | 2597387 | 105311 | 11 |
