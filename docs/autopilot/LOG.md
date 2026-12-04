@@ -414,3 +414,9 @@ Dated, append-only. One entry per iteration.
 - Reviewed and merged PR #65 (referee step retries and waits out a usage limit; 172 passed, CI green).
 - Started v4 batch seeds 89-96, PID 50793, log `runs/batch_v4_89_96.log` (old referee code in memory).
 - Lab mate: #36 open, assigned, no activity since 2026-11-23, no open PRs. No ltg pods or jobs in ecepxie.
+
+## 2026-12-04 14:20, iteration 55
+- v4 batch 89-96 (PID 50793) alive. Seed 89 done (3 of 3, labels, referee clean); seed 90 1 of 3 (s90-m0002 issue_check,
+  s90-m0003 consistency), committed 81c3d4a. Its labelling stalled: clamshell sleep on battery 2026-12-03 21:25 to
+  2026-12-04 14:01 (pmset log), solver attempt 1 took 14 h. Opened needs-sirui #66 (lid open, AC). No open PRs,
+  lab mate issue #36 unchanged since 2026-11-23, no ltg pods or jobs. Wait file set on the batch PID.
