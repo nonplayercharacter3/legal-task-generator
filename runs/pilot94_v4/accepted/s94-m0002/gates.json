@@ -1,0 +1,158 @@
+{
+  "matter_id": "s94-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "DPA Section 9.1: \"Distributor's obligation under this Section 9.1 constitutes an indemnification obligation under Section 11 of the Agreement.\" Distribution Agreement Section 12.3: \"The limitations and exclusions in Sections 12.1 and 12.2 shall not apply to a party's indemnification obligations under Section 11, to a Party's breach of Section 10, or to damages arising from a Party's gross negligence, fraud or willful misconduct.\"",
+            "reason": "The problem is present and actionable for Deisis.\n\n- **Who bears it.** Deisis is the indemnitor under DPA 9.1. It covers all losses from Security Incidents affecting Device Data in its possession or control, including fines, penalties, notification and credit-monitoring costs, forensic costs and claims by patients and Governmental Authorities.\n- **How the two documents combine.** DPA 9.1 expressly makes this obligation an indemnification obligation under Section 11 of the Agreement. DA 12.3 lifts both the 12-month-fees cap in 12.1 and the consequential-damages exclusion in 12.2 for Section 11 indemnities. Together they leave Deisis with uncapped exposure for HIPAA-type breach losses.\n- **The exposure is one-sided.** Lopith's reciprocal data indemnity in DPA 9.2 has no matching incorporation language. Lopith's data-incident liability therefore stays within the 12.1 cap, while Deisis's does not.\n- **No cure in the folder.**\n  - The order-of-precedence clause (DA 1.3) does not help, because there is no conflict: the Agreement itself removes the cap for Section 11 obligations.\n  - Deisis's $5M cyber insurance under DA 13.2 does not limit liability; 13.3 says so expressly.\n  - The October 14, 2025 letter confirms the DPA is in force, unamended.\n- **Still actionable.** The DPA remains in effect. Deisis could raise the point through an amendment under DA 20.1, for example in connection with the pending change-of-control consent.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Distributor's obligation under this Section 9.1 constitutes an indemnification obligation under Section 11 of the Agreement.",
+                "reason": "The DPA alone shows a broad Distributor indemnity for Security Incidents involving Device Data in Deisis's possession or control, and it shows that this indemnity is folded into Section 11 of the Agreement. The DPA has no cap on liability, does not mention Section 12 of the Agreement, and says nothing about what follows from being 'under Section 11'. The indemnity also looks reciprocal (Section 9.2) and fault-based. The harm is that the indemnity becomes uncapped because Agreement Section 12.3 excludes Section 11 obligations from the Section 12.1 cap. That fact appears only in the Distribution Agreement. Reading the DPA by itself, an associate could not tell that the incorporation clause removes the liability cap."
+              },
+              "deisis_lopith_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "\"The limitations and exclusions in Sections 12.1 and 12.2 shall not apply to a party's indemnification obligations under Section 11, to a Party's breach of Section 10, or to damages arising from a Party's gross negligence, fraud or willful misconduct.\" (Section 12.3)",
+                "reason": "On its own, the Distribution Agreement shows that Section 11 indemnities are carved out of the cap. But the only Section 11 indemnities it contains are the usual mutual IP and product-liability ones (11.1–11.5), and the uncapped product-liability indemnity actually protects Deisis. Section 8.8 points data obligations to the DPA, and Section 10.7 removes PHI from Section 10. Nothing in this Agreement creates a data-incident indemnity by Deisis or brings one into Section 11. The actual problem comes from DPA Section 9.1, which this document does not show. That clause makes Deisis indemnify Lopith for Security Incidents involving Device Data and declares it an indemnification obligation under Section 11. Without the DPA, an associate would see only a standard carve-out and could not tell that Deisis faces unlimited data-breach exposure."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SLS §3.1: \"Distributor shall meet the Response Times and the Uptime Commitment for the Installed Base in each Measurement Period. For each failure to meet the Uptime Commitment or a Response Time, Distributor shall pay Service Credits to Supplier...\" DA §1.1: \"'Installed Base' means all CT and MRI imaging systems manufactured by or for Supplier, including the Products and all prior and discontinued models, that are located in the Territory from time to time, whether or not sold by Distributor.\" DA §1.2: \"The definitions in Section 1.1 apply in this Agreement and in every Schedule, Addendum and Order Form ... including the Service Level Schedule.\"",
+            "reason": "The Schedule does not define 'Installed Base', and nothing in it narrows the term to systems Deisis sold or has contracted to service. Its §1.3 imports only DA §1.4. Through DA §1.2, the Agreement's broad definition governs Schedule §3.1. That exposes Deisis, as the party bearing the performance and Service Credit obligation, to Response Time and Uptime credits on every Lopith CT and MRI unit in four states. This includes units sold directly by Lopith or by earlier distributors. Under DA §6.4, Lopith must refer all Installed Base service requests to Deisis. Those referrals count as logged Service Requests under SLS §8.2, so the Response Time and Downtime clocks can start on systems Deisis has no contract or access to service. None of the Excluded Downtime categories covers this, and the 98% per-system commitment is not averaged. The term works in Deisis's favor in the Agreement's referral clause but against it in the SLA. The Schedule is in force and continues through the Term. Nothing in the folder shows Deisis has accepted this reading, so the issue remains a live and actionable risk.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "Distributor shall meet the Response Times and the Uptime Commitment for the Installed Base in each Measurement Period. For each failure to meet the Uptime Commitment or a Response Time, Distributor shall pay Service Credits to Supplier in the amounts set out in Sections 3.2 and 3.3.",
+                "reason": "The Schedule alone shows that Section 3.1 ties Deisis's uptime and response-time obligations, and the Service Credits, to the 'Installed Base', and that the term is not defined in the Schedule's Section 1.2. An associate could flag it as an undefined term. Nothing in the Schedule suggests it reaches beyond the systems Deisis sells and services. The Schedule's own terms point the other way: it measures 'each CT system and each MRI system', works from Distributor's Service Desk, and counts Available Hours from acceptance. The harm depends on the Distribution Agreement, which is not provided. Section 1.1 there defines 'Installed Base' as all Lopith systems in the Territory 'whether or not sold by Distributor', and Section 1.2 applies that definition to Schedules. Only with that definition does the term make Deisis liable for scanners it has no contract to service and no access to."
+              },
+              "deisis_lopith_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "\"Installed Base\" means all CT and MRI imaging systems manufactured by or for Supplier, including the Products and all prior and discontinued models, that are located in the Territory from time to time, whether or not sold by Distributor.\" / \"The definitions in Section 1.1 apply in this Agreement and in every Schedule, Addendum and Order Form entered into under or in connection with this Agreement, including the Service Level Schedule and the Data Processing Addendum.\"",
+                "reason": "The Agreement alone shows that 'Installed Base' is defined broadly to cover every Lopith CT and MRI system in the four-state Territory, whether or not Deisis sold it. Section 1.2 carries that definition into the Service Level Schedule. Section 6.5 says the Schedule sets uptime commitments and service credits for Deisis's Services. Within the Agreement, though, the term appears only in Section 6.4, where Lopith must refer service requests to Deisis, and that use benefits the client. Nothing in this document shows that the Service Level Schedule ties the Response Times, the 98% Uptime Commitment or the Service Credits to the 'Installed Base' rather than to Products that Deisis sells or services. That link is what makes the definition harmful to Deisis, and it exists only in the Schedule, which I was not given. An associate reading the Agreement alone could at most note a general risk that defined terms carry over. They could not see the actual exposure to Service Credits for systems Deisis does not service."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 3.3: \"During the Term and for a period of two (2) years after the expiration or termination of this Agreement for any reason, Distributor shall not, and shall cause its Affiliates not to, directly or indirectly, market, sell, lease, distribute or service any diagnostic or therapeutic medical device manufactured or supplied by any person other than Supplier, anywhere in North America, or act as agent, representative or consultant for any person doing so.\"",
+            "reason": "The covenant binds Deisis, the client. It covers every diagnostic or therapeutic medical device, applies across all of North America, and runs for two years after termination for any reason. The exclusive appointment in Section 3.1 is much narrower: it covers only the Products, which Exhibit A limits to Lopith CT and MRI systems and related items, and only the Territory of DE, MD, NJ and PA. Nothing in the folder narrows the covenant. Section 15.8 expressly makes Section 3.3 survive termination, and Section 20.3 severability only invites a court to enforce it as far as permitted. The breadth also creates a new risk now. Section 3.3 binds Deisis's Affiliates. After the pending Fenwright acquisition, Fenwright and its portfolio companies in health care services could become Affiliates of Deisis, which could put them in breach. The agreement is in force and the covenant is still open to renegotiation, so the problem is real and actionable for the client."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Letter ¶2.1: \"That agreement provides for the sale of 100% of the membership interests in Deisis by Holdings to Fenwright (the \"Transaction\").\" ¶2.3: \"This notice is provided for your information.\" Distribution Agreement §16.2: \"Any Change of Control of Distributor shall be deemed an assignment of this Agreement by Distributor and requires Supplier's prior written consent... If a Change of Control occurs without Supplier's prior written consent, Supplier may terminate this Agreement by giving Distributor ten (10) days' written notice at any time within one hundred twenty (120) days after Supplier becomes aware of the Change of Control.\"",
+            "reason": "Fenwright's purchase of 100% of Deisis's membership interests is a Change of Control under §16.2(a). Under §16.2, that is deemed an assignment and needs Lopith's prior written consent. The letter only informs Lopith 'for your information' and never asks for consent. Paragraph 16.1 preserves the parties' rights and waives nothing, so it does not cure the gap. Nothing in the folder shows consent was sought or given. The latest date stated in the folder is the October 14, 2025 letter, and closing is expected on January 30, 2026, so Deisis can still ask for consent. If the deal closes without consent, Lopith can terminate on 10 days' notice, which would end Deisis's exclusive appointment and the $7.2M Order Form relationship. That is a real and still-actionable risk for the client.",
+            "alone": {
+              "deisis_notice_letter_to_lopith_2025-10-14.md": {
+                "findable": false,
+                "evidence": "\"This notice is provided for your information.\" (Para. 2.3); \"That agreement provides for the sale of 100% of the membership interests in Deisis by Holdings to Fenwright (the \"Transaction\").\" (Para. 2.1)",
+                "reason": "The letter alone shows a pending sale of 100% of Deisis's membership interests to Fenwright, with closing expected January 30, 2026. It is framed as an informational notice and asks for no consent. It never cites Section 16.2 or any change-of-control or assignment clause. Under Para. 16.1 it does not waive anyone's rights, and Para. 4 stresses that the same legal entity continues. Nothing in the letter shows that a Change of Control needs Lopith's prior written consent, that an indirect change of control is covered, or that Lopith could terminate on 10 days' notice and end the exclusive appointment. A careful associate might suspect a change-of-control clause exists, but the consent requirement and the harm to Deisis come only from Section 16.2 of the Distribution Agreement, which is not in this document."
+              },
+              "deisis_lopith_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "Any Change of Control of Distributor shall be deemed an assignment of this Agreement by Distributor and requires Supplier's prior written consent. ... If a Change of Control occurs without Supplier's prior written consent, Supplier may terminate this Agreement by giving Distributor ten (10) days' written notice at any time within one hundred twenty (120) days after Supplier becomes aware of the Change of Control.",
+                "reason": "On its own, the agreement shows only the general risk. Under Section 16.2, any Change of Control of Deisis, including one at an entity that controls Deisis, needs Lopith's prior written consent, and if it closes without consent Lopith can terminate on 10 days' notice. The agreement does not show that any transaction is actually happening. It does not mention the sale of Deisis's membership interests by Deisis Holdings to Fenwright Capital, the January 30, 2026 closing date, or the fact that Deisis sent only an informational notice without asking for consent. Those facts come from the October 14, 2025 notice letter, which I was not given. Without the letter, an associate would see a standard change-of-control clause but no actual breach or exposure for the client."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F3, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.068,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

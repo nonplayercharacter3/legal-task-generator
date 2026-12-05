@@ -1,0 +1,42 @@
+{
+  "matter_id": "s94-m0003",
+  "accepted": false,
+  "failed_gate": "consistency",
+  "reason": "mismatches: [{\"fact\": \"F5\", \"key\": \"Stock Purchase Agreement dispute forum\", \"filename\": \"stock_purchase_agreement.md\", \"ledger\": \"Delaware Court of Chancery, exclusive\", \"document\": \"the Court of Chancery of the State of Delaware (or, solely if such court lacks subject matter jurisdiction, the Superior Court o",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": false,
+      "details": {
+        "mismatches": [
+          {
+            "fact": "F5",
+            "key": "Stock Purchase Agreement dispute forum",
+            "filename": "stock_purchase_agreement.md",
+            "ledger": "Delaware Court of Chancery, exclusive",
+            "document": "the Court of Chancery of the State of Delaware (or, solely if such court lacks subject matter jurisdiction, the Superior Court of the State of Delaware or the United States District Court for the District of Delaware)",
+            "matcher": [
+              "The answer key names the Delaware Court of Chancery as the exclusive forum. The document adds the Delaware Superior Court and the U.S. District Court for the District of Delaware as fallback forums if Chancery lacks subject matter jurisdiction, so the document's forum is broader.",
+              "The answer key gives the Delaware Court of Chancery as the exclusive forum. The document adds fallback forums, the Delaware Superior Court and the U.S. District Court for the District of Delaware, if Chancery lacks subject matter jurisdiction. That is a broader forum provision than the answer key records."
+            ]
+          }
+        ],
+        "reworded": 1,
+        "checked": 90
+      }
+    }
+  ]
+}
