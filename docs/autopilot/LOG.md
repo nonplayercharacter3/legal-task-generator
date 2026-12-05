@@ -420,3 +420,9 @@ Dated, append-only. One entry per iteration.
   s90-m0003 consistency), committed 81c3d4a. Its labelling stalled: clamshell sleep on battery 2026-12-03 21:25 to
   2026-12-04 14:01 (pmset log), solver attempt 1 took 14 h. Opened needs-sirui #66 (lid open, AC). No open PRs,
   lab mate issue #36 unchanged since 2026-11-23, no ltg pods or jobs. Wait file set on the batch PID.
+
+## 2026-12-05 12:55, iteration 56
+- v4 batch (PID 50793) alive. Seeds 89-93 generated and committed (93: 3 of 3, da31d0c); seed 93 labels 2 of 3, the
+  third hit a connection reset at 07:20 and the batch went into its 30-minute error wait. The laptop has been in
+  clamshell sleep on battery (66%) since; the gap 23:26 to 07:20 between labels is also sleep. Commented on #66.
+- Lab mate: #36 open, assigned, no activity since 2026-11-23. No open PRs.

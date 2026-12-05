@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-04 14:20, autopilot iteration 55.
+Last updated: 2026-12-05 12:55, autopilot iteration 56.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -32,12 +32,15 @@ agent. Full definition of done: PROMPT.md.
 
 ## Running jobs
 - v4 batch seeds 89-96: PID 50793, log `runs/batch_v4_89_96.log`, started 2026-12-03 12:04; generates, labels,
-  referees and commits each seed to main by itself. Seed 89: 3 of 3, labelled, referee clean. Seed 90: 1 of 3
-  (s90-m0002 issue_check, s90-m0003 consistency: read both at batch end), labelling stalled 16.5 h by clamshell sleep
-  on battery (21:25 to 14:01, issue #66), resumed 14:01. Seeds 91-96 left: expected end about 23:00 to 02:00 if awake.
-  It started before PR #65 merged, so its referee step has the old code: if the log says "referee failed", rerun
+  referees and commits each seed to main by itself. Seeds 89-92 done (89: 3 of 3, 90: 1 of 3, 91: 3 of 3, 92: 2 of 3),
+  labelled, referee clean, on main. Seed 93: 3 of 3 accepted (da31d0c), 2 labelled; s93-m0003's label hit a
+  connection reset at 07:20 on 2026-12-05 and the batch is in its 30-minute error wait, but the laptop is in clamshell
+  sleep on battery (66%), so it barely advances (#66 commented). Seeds 94-96 left. The uncommitted
+  `runs/pilot93_v4` files are the batch's own work in progress; leave them.
+  Its referee step has the old code: if the log says "referee failed", rerun
   `scripts/referee_audit.py configs/pilot_generate_v4.toml runs/.referee/pilot<seed>_v4 runs/pilot<seed>_v4 --drop`
-  and commit the drops (as f585f0e).
+  and commit the drops (as f585f0e). Rejections to read at batch end: s90-m0002 issue_check, s90-m0003 consistency,
+  s92's one rejection.
 
 ## M4 hardening cycle 2: v4 (decided 2026-12-03, PR #64)
 - v3 result: level 2 pass (folder words median 32k, documents 7); checklist median 10 (soft miss).
