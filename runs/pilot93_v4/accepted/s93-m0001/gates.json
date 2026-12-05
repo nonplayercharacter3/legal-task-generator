@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "train",
-  "solver_pass_rate": null,
+  "solver_pass_rate": 0.333,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 1,
+      "pass_rate": 0.333
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -154,8 +168,68 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 0.333,
+        "unsolved": false,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 1,
+            "pass_rate": 0.333
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C1",
+                "C5"
+              ],
+              "steps": 43,
+              "files_opened": [
+                "asset_purchase_agreement.md",
+                "bill_of_sale.md",
+                "indemnity_escrow_agreement.md",
+                "inventory_appraisal_report.md",
+                "linen_cleaning_services_agreement.md",
+                "ostby_employment_agreement.md",
+                "seller_promissory_note.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C1"
+              ],
+              "steps": 43,
+              "files_opened": [
+                "asset_purchase_agreement.md",
+                "bill_of_sale.md",
+                "indemnity_escrow_agreement.md",
+                "inventory_appraisal_report.md",
+                "linen_cleaning_services_agreement.md",
+                "ostby_employment_agreement.md",
+                "seller_promissory_note.md"
+              ]
+            },
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 44,
+              "files_opened": [
+                "asset_purchase_agreement.md",
+                "bill_of_sale.md",
+                "indemnity_escrow_agreement.md",
+                "inventory_appraisal_report.md",
+                "linen_cleaning_services_agreement.md",
+                "ostby_employment_agreement.md",
+                "seller_promissory_note.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
