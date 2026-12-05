@@ -1,0 +1,130 @@
+{
+  "task_id": "s93-m0001",
+  "split": "train",
+  "practice_area": "mergers_acquisitions",
+  "agreement_type": "asset purchase agreement",
+  "work_type": "issue_spotting_memo",
+  "jurisdiction": "New York",
+  "instruction": "We represent Gedun Event Rentals, LLC, the buyer in its asset purchase from Moseil Tent & Furniture Co., Inc. Gedun is also the maker of the seller note. Please review all seven documents in the folder and send me a memo. For each issue you find, note the document and section where it appears, explain why it matters for Gedun, and recommend a fix. Gedun needs this to understand its position before it moves forward on the deal.",
+  "documents": [
+    "asset_purchase_agreement.md",
+    "bill_of_sale.md",
+    "indemnity_escrow_agreement.md",
+    "inventory_appraisal_report.md",
+    "linen_cleaning_services_agreement.md",
+    "ostby_employment_agreement.md",
+    "seller_promissory_note.md"
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "text": "The response finds that the Seller Note lets Moseil (the Holder) assign or transfer the Note and its rights to any person without Gedun's consent, including a Gedun competitor that would then receive Gedun's monthly booking reports and financial information. It locates this in the Seller Note, Section 9 (Assignment), explains why this matters to Gedun, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "without the consent of Maker",
+        "competitor",
+        "booking reports"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The response finds that the Indemnity Escrow Agreement's choice of Delaware law and exclusive Delaware Court of Chancery jurisdiction conflicts with the APA's choice of New York law and exclusive New York County courts. It locates this in the Indemnity Escrow Agreement, Section 11 (Governing Law; Jurisdiction), explains why this matters to Gedun, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Delaware",
+        "Court of Chancery",
+        "New York"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The response finds that the asset sale is a Change of Control under Renata Ostby's employment agreement requiring her prior written consent, and that the APA's Required Consents do not include or address her consent. It locates this in either APA Section 7.3 (Required Consents) or Ostby Employment Agreement Section 9 (Change of Control). It explains why this matters to Gedun and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Change of Control",
+        "Ostby",
+        "Required Consents"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "The response concludes that the Indemnity Escrow Agreement's narrower definition of Fundamental Representations (limited to Sections 4.1 and 4.2) means breaches of the title (Section 4.7) and tax (Section 4.13) representations are subject to the $1,440,000 indemnity cap. It locates this in either Indemnity Escrow Agreement Section 1.1 (Fundamental Representations definition) or APA Section 10.5(b) (Exclusions from Cap). It explains why this matters to Gedun and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Fundamental Representations",
+        "Sections 4.1 and 4.2",
+        "title and tax"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The response finds that because the APA ties survival of Seller's general representations to the Seller Note's Maturity Date, which is 150 days after Closing, Gedun's window to bring claims for breach of those representations closes only about 150 days after Closing (around April 2027). It locates this in either APA Section 10.1 (Survival) or Seller Note Section 2 (Maturity; Payments). It explains why this matters to Gedun and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Note Maturity Date",
+        "150 days after the Closing Date",
+        "April 2027"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The response states that, under the APA's order of precedence, the Indemnity Escrow Agreement prevails over the APA in the event of a conflict.",
+      "kind": "fact",
+      "hints": [
+        "Escrow Agreement prevails",
+        "order of precedence",
+        "Section 12.4"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "The response is a memo that presents the issues separately. For each issue it identifies the document and section, why it matters for Gedun, and a recommended fix.",
+      "kind": "format",
+      "hints": [
+        "Memo",
+        "Recommended fix",
+        "Why it matters"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "The response claims that the APA's New York governing law and forum provisions override the Indemnity Escrow Agreement's Delaware provisions.",
+      "kind": "negative",
+      "hints": [
+        "APA controls",
+        "New York law prevails"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "The response claims that, after the Indemnity Escrow Agreement, Losses from breaches of the title or tax representations remain excluded from the $1,440,000 cap.",
+      "kind": "negative",
+      "hints": [
+        "title and tax uncapped",
+        "remain Fundamental Representations"
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "The response claims that Renata Ostby's consent is already included among the APA's Required Consents.",
+      "kind": "negative",
+      "hints": [
+        "Ostby consent included",
+        "Required Consents cover"
+      ]
+    },
+    {
+      "id": "C11",
+      "text": "The response claims that the Seller Note requires Gedun's consent before Moseil may assign or transfer the Note.",
+      "kind": "negative",
+      "hints": [
+        "Maker consent required",
+        "assignment restricted"
+      ]
+    }
+  ],
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true
+}
