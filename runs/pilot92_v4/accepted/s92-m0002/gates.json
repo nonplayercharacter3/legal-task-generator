@@ -1,0 +1,164 @@
+{
+  "matter_id": "s92-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SOW 6.1: \"Upon expiration of the Initial Term, this Statement of Work and the Supply Agreement shall each renew automatically for successive five (5) year renewal terms, unless either Party gives the other Party written notice of non-renewal during the thirty (30) day window that ends one hundred eighty (180) days before the expiration of the then-current term. Any notice of non-renewal given outside that window is of no effect for the then-current term.\" Supply Agreement 2.2: \"Renewal of this Agreement shall be governed by the Statement of Work.\"",
+            "reason": "Supply Agreement 2.2 hands renewal to the SOW, so SOW 6.1 controls without any conflict under the order-of-precedence clause. Under 6.1, the Supply Agreement and SOW roll over automatically into five-year renewal terms after a three-year Initial Term (expiring March 2, 2029). Drogain can only stop this by giving notice in a single 30-day window, roughly early August to September 2, 2028. Notice given outside that window is expressly ineffective. If Drogain misses the window, it is bound for five more years, including the Section 4.1 obligation to buy 100% of its requirements from the Supplier. Fees also carry forward, subject only to supplier-proposed increases. Nothing in the folder cures, limits or waives this, and no fixed expiry or termination-for-convenience right offsets it. The latest date in the folder is October 2026, so the window has not opened yet. The issue is therefore still actionable: Drogain can negotiate a fix through an amendment or a clearer exit right, or diarize the window."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Supply Agreement §10.2: \"Customer shall defend, indemnify and hold harmless Supplier, its Affiliates and their respective directors, officers, employees and agents (the \"Supplier Indemnitees\") from and against all Losses arising out of any Third-Party Claim arising out of or relating to Customer Materials.\" §11.3(a): \"The exclusions and limitations in Sections 11.1 and 11.2 do not apply to: (a) a Party's indemnification obligations under Section 10\". SOW §1.3: \"'Customer Materials' means all materials, information and data furnished or made available by or on behalf of Customer ... including ... (d) Guest Personalization Data,\" which covers \"guest names, room assignments, arrival and departure dates ... allergy and sensitivity notations, loyalty program membership numbers and tier status.\"",
+            "reason": "The problem is present and it hurts Drogain. Drogain is the indemnifying party under §10.2. The Supply Agreement defines Customer Materials by reference to the SOW, and SOW §1.3 expressly includes Guest Personalization Data. That data is sensitive guest information fed daily into Degaisk's systems under Annex D. The indemnity reaches any third-party claim \"arising out of or relating to\" that data. It has no carve-out for Supplier's negligence, breach or security failures, so a guest privacy or data-breach claim caused in Degaisk's own systems falls on Drogain. §11.3(a) removes the cap and the consequential-damages exclusion from all Section 10 indemnities, so this liability is uncapped. Nothing elsewhere cures it. The executed agreement dropped the draft v2 guest-information safeguards and breach-notice clause (§13.4) and narrowed the Customer indemnity, which v2 limited to IP infringement claims and capped under §11.2. This is a cross-document reading, not a definition scoped to one document, because the Supply Agreement adopts the SOW definition in §1.1 and §1.3. The order-of-precedence clause does not help, since the documents do not conflict. The issue is still actionable. The agreement is in its first year, and the pending assignment to Ostrel, which will receive this guest data, gives Drogain a natural point to seek an amendment adding a Supplier-fault carve-out and data-security obligations.",
+            "alone": {
+              "supply_agreement_drogain_degaisk.md": {
+                "findable": false,
+                "evidence": "\"Customer shall defend, indemnify and hold harmless Supplier... from and against all Losses arising out of any Third-Party Claim arising out of or relating to Customer Materials.\" (§10.2); \"The exclusions and limitations in Sections 11.1 and 11.2 do not apply to: (a) a Party's indemnification obligations under Section 10\" (§11.3(a)); \"'Customer Materials' has the meaning given in the Statement of Work.\" (§1.1)",
+                "reason": "Read alone, the Supply Agreement shows that Drogain owes Degaisk an uncapped indemnity for third-party claims relating to Customer Materials. It does not say what Customer Materials are; that definition sits in the Statement of Work. The only context in this document points to brand assets: §9.2 refers to trademarks, logos and trade dress, §9.1 to a license to use the materials for labeling and personalization, and §14.6 to artwork files. With that context, the clause reads as a routine brand or IP indemnity. Nothing in this document shows that Customer Materials include guest names, room assignments, preferences or loyalty data. §3.2 mentions 'monogramming or personalization instructions', but that does not show guest personal data is a Customer Material. So the harmful part of the problem cannot be seen without SOW §1.3: Drogain carrying uncapped liability for guest privacy or data-breach claims, including breaches in Degaisk's own systems."
+              },
+              "statement_of_work_amenities_linens.md": {
+                "findable": false,
+                "evidence": "\"Customer Materials\" means all materials, information and data furnished or made available by or on behalf of Customer or any Covered Property to Supplier in connection with the Supply Agreement, including: ... (d) Guest Personalization Data.",
+                "reason": "The SOW by itself shows that Customer Materials is defined broadly. It includes Guest Personalization Data such as guest names, room assignments, allergy notations and loyalty data, and Annex D shows that data flowing into Supplier's systems. The SOW does not contain the indemnity. Nothing in it says Drogain must indemnify Degaisk for claims relating to Customer Materials (Supply Agreement §10.2), or that Section 10 indemnities are carved out of the liability cap (§11.3(a)). The SOW does say §10 survives termination, but that is SOW Section 10 (Approved Subcontractors), not an indemnity. Reading only this document, an associate would see a broad definition but no obligation tied to it, so no uncapped exposure for data claims would be visible. The harm depends on the Supply Agreement's indemnity and cap carve-out."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Supply Agreement §1.1: \"'Product Defect' has the meaning given in the Quality Agreement.\" §11.3(b): \"The exclusions and limitations in Sections 11.1 and 11.2 do not apply to: ... (b) Supplier's liability for losses arising from Product Defects\". §10.1(a) has Supplier indemnify for Third-Party Claims \"to the extent arising from: (a) Product Defects\". Quality Agreement §2.4: \"'Product Defect' means any failure of a Batch of Product to conform to the Specifications or to the release criteria set out in Schedule 1 that is detected during Supplier's release testing of that Batch and recorded on the Certificate of Analysis for that Batch.\" Quality Agreement §6.4: \"A Batch exhibiting a Product Defect shall not be Released.\"",
+            "reason": "The problem is present and hurts Drogain. The Supply Agreement defines Product Defect only by reference to the Quality Agreement. The Quality Agreement, signed April 15, 2026, limits the term to nonconformities caught in Supplier's own release testing and recorded on the Certificate of Analysis. Batches with that kind of defect must be quarantined and never shipped (QA §6.4), so the definition almost never covers a delivered product. Latent defects that pass release testing fall outside the definition. Contaminated shampoo found only after it injures guests is the clearest example. Several Drogain protections depend on the term: the Supplier indemnity in §10.1(a), the uncapped carve-out in §11.3(b), recall-cost shifting in §7.6, and termination for quality failure in §14.3(b). For latent defects, these protections are largely empty. Supplier's liability for those defects stays under the §11.2 cap of 12 months' fees and under the consequential-damages exclusion. Drogain also stays exposed to guest injury claims. The §16.4 order-of-precedence clause does not help, because there is no conflict between the documents. The Supply Agreement itself adopts the Quality Agreement definition, and its §1.2(e) picks up the document 'as amended, supplemented or replaced from time to time.' The remaining carve-outs, for fraud, gross negligence or willful misconduct, do not reach ordinary latent contamination. The matter is still actionable. The agreement is in its first year, and the folder's latest date is October 20, 2026. The pending assignment to Ostrel also gives Drogain a natural point to seek an amendment, for example restoring a broad definition covering latent defects, as the prior draft's 'Nonconforming Product' term did.",
+            "alone": {
+              "supply_agreement_drogain_degaisk.md": {
+                "findable": false,
+                "evidence": "\"Product Defect\" has the meaning given in the Quality Agreement.",
+                "reason": "On its face the Supply Agreement protects Drogain. Section 10.1(a) has Supplier indemnify for Product Defects, and Section 11.3(b) removes Product Defect losses from the 12-month-fees cap. This document does define Product Defect only by referring to the Quality Agreement. A careful associate would therefore see that the scope of both protections depends on an outside definition. But nothing here shows that the definition is narrow. In particular, it does not show that the term is limited to nonconformities found in Supplier's release testing and recorded on the certificate of analysis, which would leave latent defects found after delivery outside both the carve-out and the indemnity. That limiting language is in Quality Agreement Section 2.4, which I was not given. Without it, the gap that hurts Drogain cannot be seen. At most an associate would flag the cross-reference as something to check."
+              },
+              "quality_agreement_amenities.md": {
+                "findable": false,
+                "evidence": "2.4 \"Product Defect\" means any failure of a Batch of Product to conform to the Specifications or to the release criteria set out in Schedule 1 that is detected during Supplier's release testing of that Batch and recorded on the Certificate of Analysis for that Batch.",
+                "reason": "This document shows that 'Product Defect' is defined narrowly. It covers only nonconformities caught in Supplier's release testing and recorded on the CoA. Inside this document, the term is used only in Section 6.4, to stop a defective Batch from being Released, and there it does the client no harm. Post-delivery problems such as contamination are handled under the separate 'Complaint' and 'Critical Complaint' definitions. Section 1.4 says the agreement addresses quality matters only. Nothing here mentions a liability cap, a cap carve-out or an indemnity. Nothing here shows that the Supply Agreement adopts this definition for those provisions. The harm to Drogain is that latent defects, like contaminated shampoo injuring guests, fall outside the indemnity and the uncapped carve-out. That harm comes entirely from Supply Agreement Sections 1.1, 10.1 and 11.3(b), which are not in this document. An associate reading only this agreement would see a narrow quality-release definition, not a problem that hurts the client."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SOW 2.1: \"'Covered Properties' means each hotel, resort, inn and other lodging property that is owned, operated, managed or franchised by Customer or any of its Affiliates, whether as of the SOW Effective Date or at any time afterwards during the Term, and wherever located, in any country...\" Supply Agreement 4.1: \"During the Term, Customer shall purchase one hundred percent (100%) of its requirements of Products for the Covered Properties from Supplier...\"",
+            "reason": "Read together, the two clauses make Drogain's 100% requirements obligation cover managed and franchised hotels owned by third parties, and every future property worldwide. Drogain cannot bind those owners, so it is exposed to breach claims it has no means to prevent. That scope goes well beyond the fourteen Customer-owned U.S. hotels in Recital B. The only carve-outs (Sections 4.3, 4.4, 10.3 and 16.7) cover supply failure, opening inventory, infringement and force majeure; none narrows the property scope. The Supply Agreement adopts the SOW definition directly, so this is not a misapplied scoped definition. The issue remains actionable: the Term runs to March 2029, and the pending assignment to Ostrel, a competing hotel operator that will become the exclusive supplier, gives Drogain a reason and an opening to renegotiate.",
+            "alone": {
+              "statement_of_work_amenities_linens.md": {
+                "findable": false,
+                "evidence": "\"Covered Properties\" means each hotel, resort, inn and other lodging property that is owned, operated, managed or franchised by Customer or any of its Affiliates, whether as of the SOW Effective Date or at any time afterwards during the Term, and wherever located, in any country, together with the restaurants, spas, fitness facilities and other guest-facing outlets located at those properties.",
+                "reason": "The SOW by itself shows how broad the Covered Properties definition is: it reaches managed and franchised hotels, future properties, and hotels in any country. It also states that the 14 Initial Rollout Properties are Customer-owned U.S. hotels. But nothing in the SOW requires Drogain to buy its requirements for those properties only from Degaisk. Its purchase obligations are narrow: Section 4.5 caps the Custom-Branded inventory commitment by Forecast coverage and Annex B quantities, and Section 4.6 covers end-of-term inventory. Read alone, the broad definition simply widens the footprint where Supplier must serve Drogain, which helps Drogain. It only becomes an exclusivity problem that harms Drogain when combined with Supply Agreement Section 4.1's 100% requirements obligation, and that clause is not in this document. An associate reading only the SOW could not see that Drogain is exposed to breach claims over properties it cannot bind."
+              },
+              "supply_agreement_drogain_degaisk.md": {
+                "findable": false,
+                "evidence": "\"Covered Properties\" has the meaning given in the Statement of Work. … 4.1 Requirements. During the Term, Customer shall purchase one hundred percent (100%) of its requirements of Products for the Covered Properties from Supplier",
+                "reason": "On its own, the Supply Agreement shows a 100% requirements obligation tied to 'Covered Properties'. Recital B describes an initial rollout to fourteen Customer-owned U.S. hotels. Nothing in the agreement makes that obligation overbroad. The term 'Covered Properties' is defined only by cross-reference to the Statement of Work. This document never says the term covers managed or franchised hotels, Affiliates' hotels, future hotels, or hotels outside the U.S. An associate could note that the scope of exclusivity depends on an outside definition. But the actual problem cannot be seen without the SOW: the exclusivity reaching hotels whose third-party owners Drogain cannot bind, and every future hotel worldwide."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 1.1: \"'Permitted Assignee' means, with respect to a Party, (a) any Affiliate of that Party; or (b) any person that acquires all or substantially all of the assets used by that Party in performing this Agreement...\" Section 15.2: \"Either Party may assign this Agreement in its entirety, without the consent of the other Party, to a Permitted Assignee, provided that (a) the assigning Party gives the other Party written notice of the assignment within thirty (30) days after it takes effect, and (b) the Permitted Assignee agrees in writing to be bound by the terms of this Agreement.\" Notice letter §3.2: \"The assignment to Ostrel will therefore take effect on the Closing Date under Section 15.2, without Drogain's consent.\"",
+            "reason": "The problem is present and still actionable. The Permitted Assignee definition covers any buyer of substantially all of the assets used to perform the Agreement. It has no exclusion for competitors. Neither the Supply Agreement, the SOW nor the Quality Agreement gives Drogain a termination or objection right on that kind of assignment; Section 14 has no change-of-control trigger. The October 20, 2026 letter says Ostrel, which owns and operates competing boutique and lifestyle hotels, will take the Agreement without Drogain's consent. Under letter §9.3, Ostrel would receive Drogain's Fees, Forecasts, Purchase Order volumes and property opening plans. Under letter §4.7, it would also receive the Guest Personalization Data (names, preferences, loyalty tiers). The confidentiality clause in Section 13 limits only how Ostrel may use that information. It does not stop a competitor from receiving it. Ostrel would also lock in the 100% requirements commitment and the five-year auto-renewal. The Parent Guaranty survives an assignment under Guaranty §3.2(f), but that protects payment and performance only, not competitive harm. Closing is expected on or about January 29, 2027, after the latest date in the folder, so Drogain can still negotiate, object or seek protections before the assignment takes effect."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F4, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.058,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
