@@ -101,6 +101,10 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-05 (Sirui She): the v3 0.4-point items miss is NOT a pass; EVALUATION.md level 3 bars stay as written and
+  v4 decides M4. The pooled items comparison is noise-limited at 20 tasks (pulled up by LAB's 40-90 criterion
+  rubrics): report the per-task mean beside it as a second view, never as a replacement bar. If v4 lands just outside
+  on pooled items, grow the LAB and ours samples rather than waive the bar.
 - 2026-12-03: v3 fails M4 (level 1 at 5 of 8 clean; level 3 items 0.4 points out). Cycle 2 = v4: more negative
   criteria (grows the checklist without new fact criteria) plus the referee drop step in every batch. The 0.4-point
   miss is inside the noise, but the bar is the bar; not relaxing EVALUATION.md alone.
