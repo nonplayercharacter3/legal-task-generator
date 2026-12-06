@@ -39,16 +39,32 @@ def _plain(s) -> str:
     return _norm(str(s or "").translate(_PLAIN))
 
 
+def _stem(w: str) -> str:
+    """Crude singular/third-person stem, so "does" matches "do" and "applies" matches "apply"."""
+    if len(w) > 4 and w.endswith("ies"):
+        return w[:-3] + "y"
+    if len(w) > 3 and w.endswith("es"):
+        w = w[:-2]
+    elif len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+        w = w[:-1]
+    return w[:-1] if len(w) > 3 and w.endswith("e") else w
+
+
+def _stems(s: str) -> str:
+    return " ".join(_stem(w) for w in re.findall(r"\w+", s))
+
+
 def has_term(term: str, text: str) -> bool:
-    """`term` is in `text` verbatim (as `_plain` sees it), or its words appear in order with at most 4 words
-    inserted between two of them: the drafter writes "received the September Notice on September 3, 2026" for the
-    term "received on September 3, 2026" (s65-m0002, s502-m0002). The verifier still judges whether the issue is there."""
+    """`term` is in `text` verbatim (as `_plain` sees it), or its words, up to plural and verb endings, appear in
+    order with at most 4 words inserted between two of them: the drafter writes "received the September Notice on
+    September 3, 2026" for the term "received on September 3, 2026" (s65-m0002, s502-m0002), or "Sections 11.1 and
+    11.2 do not apply to" for "does not apply to" (s92-m0003). The verifier still judges whether the issue is there."""
     t, x = _plain(term), _plain(text)
     if t in x:
         return True
-    words = re.findall(r"\w+", t)
-    gap = r"\W+(?:\w+\W+){0,4}?"
-    return bool(words) and re.search(r"\b" + gap.join(map(re.escape, words)) + r"\b", x) is not None
+    words = _stems(t).split()
+    gap = r" (?:\w+ ){0,4}?"
+    return bool(words) and re.search(r"\b" + gap.join(map(re.escape, words)) + r"\b", _stems(x)) is not None
 
 
 # A name stem that is an ordinary word ("First National Bank") would match almost any text, so such a party is
