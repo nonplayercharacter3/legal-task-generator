@@ -115,6 +115,13 @@ def test_detect_term_allows_a_few_inserted_words_in_order():
     assert not gates.has_term("received on September 3, 2026", far)
 
 
+def test_detect_term_allows_plural_and_verb_endings():
+    doc = "**11.3 Exclusions.** Sections 11.1 and 11.2 do not apply to:"
+    assert gates.has_term("does not apply to", doc)  # s92-m0003
+    assert gates.has_term("the cap applies to", "The Caps apply to all claims.")
+    assert not gates.has_term("does not apply to", "Sections 11.1 and 11.2 apply to:")
+
+
 def test_issue_check_finds_terms_through_markdown_bold():
     from ltg.schema import DocumentPlan, Issue, Ledger, Party
 
