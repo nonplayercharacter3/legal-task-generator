@@ -42,7 +42,7 @@ agent. Full definition of done: PROMPT.md.
   knowing the client; correct, known class), s90-m0003 and s94-m0003 consistency (drafter added a qualifier: a
   Quality Agreement proviso in the precedence order, a fallback court; correct, known class, now 5 in about 90
   matters: fix only if it passes about 10%), s92-m0003 issue_check (FALSE: detect term "does not apply to" vs the
-  document's "do not apply to"; fixed by PR #67, stems in has_term). Still to read: s95, s96 rejections.
+  document's "do not apply to"; fixed by PR #67 (merged), stems in has_term; seeds 95-96 still run the old code). Still to read: s95, s96 rejections.
 
 ## M4 hardening cycle 2: v4 (decided 2026-12-03, PR #64)
 - v3 result: level 2 pass (folder words median 32k, documents 7); checklist median 10 (soft miss).
@@ -87,7 +87,7 @@ agent. Full definition of done: PROMPT.md.
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
 ## Next
-1. Merge PR #67 once CI is green (if not done). When the v4 batch 89-96 ends (wait file): read the s95/s96 rejections, check every seed's referee step ran (grep
+1. When the v4 batch 89-96 ends (wait file): read the s95/s96 rejections, check every seed's referee step ran (grep
    "referee" in the log) and its results are on main.
 2. Then: level 2 stats (`scripts/dataset_stats.py`), level 1 (strong-model check on unsolved + referee audit of 4),
    level 3 (draw 20 v4 tasks, seed 88-96, through the LAB harness, as `runs/lab_sample/chain_v3.sh`). Decide M4.
