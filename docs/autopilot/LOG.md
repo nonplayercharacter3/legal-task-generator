@@ -434,3 +434,9 @@ Dated, append-only. One entry per iteration.
   term "does not apply to" vs "do not apply to" in Section 11.3. PR #67: has_term's in-order fallback compares crude
   stems (plural and third-person endings). 174 tests green locally, fake demo gate counts unchanged.
 - Lab mate: pinged #36 (no activity since 2026-11-23); order unchanged.
+
+## 2026-12-06 11:45, iteration 58
+- v4 batch (PID 50793) stalled: clamshell sleep on battery since 2026-12-05 17:31 (pmset log). Seed 94 labels: both
+  attempts died with ConnectionResetError during sleep (04:30, 09:00); batch is in its 30-minute error wait, frozen by sleep.
+  Seeds 95-96 not started. Commented on #66 asking for AC and an open lid. NRP answers (200).
+- Lab mate: #36 open, assigned, no reply since the 2026-12-05 check-in; no open PRs.

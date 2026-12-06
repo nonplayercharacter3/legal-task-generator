@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-05 16:40, autopilot iteration 57.
+Last updated: 2026-12-06 11:45, autopilot iteration 58.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -34,7 +34,9 @@ agent. Full definition of done: PROMPT.md.
 - v4 batch seeds 89-96: PID 50793, log `runs/batch_v4_89_96.log`, started 2026-12-03 12:04; generates, labels,
   referees and commits each seed to main by itself. Seeds 89-94 generated and on main (89: 3/3, 90: 1/3, 91: 3/3,
   92: 2/3, 93: 3/3, 94: 2/3 at 3323595); referee ran clean on 89-93; seed 94 labelling since 15:38 on 2026-12-05.
-  Laptop on AC (100%) now. Seeds 95-96 left, expected end about 2026-12-06 06:00.
+  STALLED: the laptop went into clamshell sleep on battery at 2026-12-05 17:31; seed 94's two labels hit
+  connection resets during sleep (04:30, 09:00) and the batch waits to retry. Commented on #66 (11:40). Seeds 95-96
+  left; about 12 hours of awake time after the lid opens.
   Its referee step has the old code: if the log says "referee failed", rerun
   `scripts/referee_audit.py configs/pilot_generate_v4.toml runs/.referee/pilot<seed>_v4 runs/pilot<seed>_v4 --drop`
   and commit the drops (as f585f0e).
@@ -95,7 +97,7 @@ agent. Full definition of done: PROMPT.md.
    his next order is a v4 batch on seeds 508-515 with `--referee-config` (needs his Claude plan for the referee).
 
 ## Needs Sirui
-- #66 (2026-12-04): keep the laptop on AC with the lid open until the v4 batch ends; close #66 when it ends.
+- #66 (2026-12-04, re-asked 2026-12-06 after a clamshell stall): keep the laptop on AC with the lid open until the v4 batch ends; close #66 when it ends.
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - #56 closed 2026-12-03: batches now resume by themselves after the laptop sleeps (PR #60); lid open still saves hours.
 - #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.
