@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-05 12:55, autopilot iteration 56.
+Last updated: 2026-12-05 16:40, autopilot iteration 57.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -32,15 +32,17 @@ agent. Full definition of done: PROMPT.md.
 
 ## Running jobs
 - v4 batch seeds 89-96: PID 50793, log `runs/batch_v4_89_96.log`, started 2026-12-03 12:04; generates, labels,
-  referees and commits each seed to main by itself. Seeds 89-92 done (89: 3 of 3, 90: 1 of 3, 91: 3 of 3, 92: 2 of 3),
-  labelled, referee clean, on main. Seed 93: 3 of 3 accepted (da31d0c), 2 labelled; s93-m0003's label hit a
-  connection reset at 07:20 on 2026-12-05 and the batch is in its 30-minute error wait, but the laptop is in clamshell
-  sleep on battery (66%), so it barely advances (#66 commented). Seeds 94-96 left. The uncommitted
-  `runs/pilot93_v4` files are the batch's own work in progress; leave them.
+  referees and commits each seed to main by itself. Seeds 89-94 generated and on main (89: 3/3, 90: 1/3, 91: 3/3,
+  92: 2/3, 93: 3/3, 94: 2/3 at 3323595); referee ran clean on 89-93; seed 94 labelling since 15:38 on 2026-12-05.
+  Laptop on AC (100%) now. Seeds 95-96 left, expected end about 2026-12-06 06:00.
   Its referee step has the old code: if the log says "referee failed", rerun
   `scripts/referee_audit.py configs/pilot_generate_v4.toml runs/.referee/pilot<seed>_v4 runs/pilot<seed>_v4 --drop`
-  and commit the drops (as f585f0e). Rejections to read at batch end: s90-m0002 issue_check, s90-m0003 consistency,
-  s92's one rejection.
+  and commit the drops (as f585f0e).
+- Rejections read so far (2026-12-05): s90-m0002 issue_check (two-document issue findable from the side letter plus
+  knowing the client; correct, known class), s90-m0003 and s94-m0003 consistency (drafter added a qualifier: a
+  Quality Agreement proviso in the precedence order, a fallback court; correct, known class, now 5 in about 90
+  matters: fix only if it passes about 10%), s92-m0003 issue_check (FALSE: detect term "does not apply to" vs the
+  document's "do not apply to"; fixed by PR #67, stems in has_term). Still to read: s95, s96 rejections.
 
 ## M4 hardening cycle 2: v4 (decided 2026-12-03, PR #64)
 - v3 result: level 2 pass (folder words median 32k, documents 7); checklist median 10 (soft miss).
@@ -85,11 +87,11 @@ agent. Full definition of done: PROMPT.md.
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
 ## Next
-1. When the v4 batch 89-96 ends (wait file): read every rejection, check every seed's referee step ran (grep
+1. Merge PR #67 once CI is green (if not done). When the v4 batch 89-96 ends (wait file): read the s95/s96 rejections, check every seed's referee step ran (grep
    "referee" in the log) and its results are on main.
 2. Then: level 2 stats (`scripts/dataset_stats.py`), level 1 (strong-model check on unsolved + referee audit of 4),
    level 3 (draw 20 v4 tasks, seed 88-96, through the LAB harness, as `runs/lab_sample/chain_v3.sh`). Decide M4.
-3. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23); do not label them here. If v4 passes,
+3. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05); do not label them here. If v4 passes,
    his next order is a v4 batch on seeds 508-515 with `--referee-config` (needs his Claude plan for the referee).
 
 ## Needs Sirui

@@ -426,3 +426,11 @@ Dated, append-only. One entry per iteration.
   third hit a connection reset at 07:20 and the batch went into its 30-minute error wait. The laptop has been in
   clamshell sleep on battery (66%) since; the gap 23:26 to 07:20 between labels is also sleep. Commented on #66.
 - Lab mate: #36 open, assigned, no activity since 2026-11-23. No open PRs.
+
+## 2026-12-05 16:40, iteration 57
+- v4 batch (PID 50793) alive, on AC now. Seed 93 labels finished, seed 94 generated 2 of 3 (3323595), labelling.
+  Referee ran clean on seeds 89-93 (log lines "referee: n of n clean").
+- Read rejections s90-m0002, s90-m0003, s92-m0003, s94-m0003. Three correct (known classes). s92-m0003 false: detect
+  term "does not apply to" vs "do not apply to" in Section 11.3. PR #67: has_term's in-order fallback compares crude
+  stems (plural and third-person endings). 174 tests green locally, fake demo gate counts unchanged.
+- Lab mate: pinged #36 (no activity since 2026-11-23); order unchanged.
