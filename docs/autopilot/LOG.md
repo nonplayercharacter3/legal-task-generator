@@ -454,3 +454,4 @@ Dated, append-only. One entry per iteration.
   wait was frozen by laptop sleep 21:46 to 11:26 today; resumed at issue_check.
 - Wrote `runs/lab_sample/chain_v4.sh` (copy of chain_v3 for set ours_v4; local only) for level 3 after the batch.
 - Lab mate: #36 open and assigned, no reply since 2026-11-23; no open PRs.
+- s96-m0003 rejected at issue_check: I4 (Specified Matter carve-out narrowed by Schedule 9.2(d)) findable from the schedule alone; correct, known class. Seed 96 labels started 11:28 (2 tasks). Batch commit a8ef66d's push raced this iteration's; pushed it by hand.

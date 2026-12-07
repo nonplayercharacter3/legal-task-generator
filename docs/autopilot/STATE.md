@@ -36,7 +36,8 @@ agent. Full definition of done: PROMPT.md.
   92: 2/3, 93: 3/3, 94: 2/3 at 3323595); referee ran clean on 89-93; seed 94 labelling since 15:38 on 2026-12-05.
   Was stalled by clamshell sleep 2026-12-05 17:31 to 2026-12-06 18:15; the laptop is awake on AC again since 18:15
   Seeds 94-95 done (95: 3/3, labels 624e95c, referee clean on 95, 1 of 2 on 94). Seed 96: 2 of 3 accepted, m0003 hit
-  a usage limit 2026-12-06 21:16; the laptop then slept 21:46 to 2026-12-07 11:26; resumed, m0003 at issue_check.
+  a usage limit 2026-12-06 21:16; the laptop then slept 21:46 to 2026-12-07 11:26; resumed, m0003 rejected
+  (a8ef66d); seed 96 labels started 11:28.
   Expected end about 13:30 (labels plus referee). Then run `runs/lab_sample/chain_v4.sh` (written, not started)
   after `scripts/lab_sample.py draw-v4`.
   Interim level 2 on v4 seeds 88-94 (17 tasks, no model calls): documents median 7, folder words median 37,043
@@ -48,7 +49,7 @@ agent. Full definition of done: PROMPT.md.
   knowing the client; correct, known class), s90-m0003 and s94-m0003 consistency (drafter added a qualifier: a
   Quality Agreement proviso in the precedence order, a fallback court; correct, known class, now 5 in about 90
   matters: fix only if it passes about 10%), s92-m0003 issue_check (FALSE: detect term "does not apply to" vs the
-  document's "do not apply to"; fixed by PR #67 (merged), stems in has_term; seeds 95-96 still run the old code). Still to read: s95, s96 rejections.
+  document's "do not apply to"; fixed by PR #67 (merged), stems in has_term; seeds 95-96 still run the old code). s95 had none; s96-m0003 issue_check (two-document issue I4 findable from the Disclosure Schedule alone; correct, known class).
 
 ## M4 hardening cycle 2: v4 (decided 2026-12-03, PR #64)
 - v3 result: level 2 pass (folder words median 32k, documents 7); checklist median 10 (soft miss).
@@ -93,7 +94,7 @@ agent. Full definition of done: PROMPT.md.
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
 ## Next
-1. When the v4 batch 89-96 ends (wait file): read the s95/s96 rejections, check every seed's referee step ran (grep
+1. When the v4 batch 89-96 ends (wait file): check every seed's referee step ran (grep
    "referee" in the log) and its results are on main.
 2. Then: level 2 stats (`scripts/dataset_stats.py`), level 1 (strong-model check on unsolved + referee audit of 4),
    level 3 (draw 20 v4 tasks, seed 88-96, through the LAB harness, as `runs/lab_sample/chain_v3.sh`). Decide M4.
