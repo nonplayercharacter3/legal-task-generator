@@ -480,3 +480,7 @@ Dated, append-only. One entry per iteration.
 - Strong check had labelled 0 (copies lacked task.json); restored task.json, stages_done.json, rubric.json from the
   referee'd sources with label_pending, restarted as PID 32128.
 - Decision: v4 fails M4; cycle 3 = v5 (format criterion without an addressee).
+- PR #68 (v5: `spec.format_addressee`, rubric writer forbids an addressee in format criteria when false; new
+  `configs/pilot_generate_v5.toml`), CI green, merged 715b8b5; worktree and branch removed.
+- Chained the v5 round of 3 on seed 97 after the strong check (`runs/chain_v5_s97.sh`, PID 37337). Laptop on AC.
+- Lab mate: #36 open and assigned, no reply since the 2026-12-05 ping; order (label 500-507) unchanged.

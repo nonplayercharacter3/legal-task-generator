@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-07 13:10, autopilot iteration 62.
+Last updated: 2026-12-07 13:25, autopilot iteration 62.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -24,7 +24,7 @@ agent. Full definition of done: PROMPT.md.
 - [x] M1 `ltg batch` command: PR #39 (tests in `tests/test_batch.py`, README section); lab mate told on #36
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
-- [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63, #64, #65): seed 88 3 of 3, batch 89-96 running
+- [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): seed 97 next
 - [ ] M5 250 tasks on the passing version, test split at least 30
 - [ ] M6 Usefulness pilot fine-tune: plan written (`docs/autopilot/pilot_finetune.md`); arm B (v1 control) first, after the batch
 - [ ] M7 Handoff package and notes for Pengtao
@@ -34,6 +34,8 @@ agent. Full definition of done: PROMPT.md.
 - Level 1 strong-model check (Opus solves once, 50 steps) on s88-m0003, s89-m0003, s90-m0001, s92-m0002 in
   `runs/strong_v4_s88-96`: restarted 12:45 as PID 32128 (log `chain.log` there). The first try labelled 0: the copies
   lacked `task.json`, now restored from the referee'd source with `label_pending`.
+- v5 round of 3, seed 97 (`runs/pilot97_v5`, labels and referee step): `runs/chain_v5_s97.sh`, PID 37337, log
+  `runs/chain_v5_s97.log`; waits for PID 32128, then `ltg batch` commits results itself. Ends with `chain done`.
 
 ## M4 v4 result (2026-12-07): FAIL, cycle 3 (v5) next
 - Level 3 (LAB harness, 20 v4 tasks, 0 grading errors, 243 judge calls): all-pass 3 of 20 (15%) vs LAB 3 of 30 (10%)
@@ -98,9 +100,10 @@ agent. Full definition of done: PROMPT.md.
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
 ## Next
-1. v5 PR (rubric writer: no addressee in the format criterion, behind a config key), `configs/pilot_generate_v5.toml`.
+1. v5 merged (PR #68, 715b8b5): `spec.format_addressee = false` in `configs/pilot_generate_v5.toml`.
 2. When PID 32128 ends: read the strong check (Opus fails the same item as Qwen 3 of 3: referee it, drop if unfair).
-3. v5 round of 3 (seed 97), read every result, then batch of 8 (98-105), level 1 to 3 again.
+3. When PID 37337 ends: read every seed-97 result (format criteria carry no addressee? rejections' causes), then
+   batch of 8 v5 seeds 98-105, then level 1 to 3 again (level 3 on 20 v5 tasks).
 3. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).
 
 ## Needs Sirui
