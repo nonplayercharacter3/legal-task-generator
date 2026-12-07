@@ -249,7 +249,9 @@ You receive the facts ledger, the task instruction and the deliverable. Write cr
   precedence. Only a fact the memo's advice needs: never background no issue turns on, such as the governing law
   when no issue concerns law or forum, or a cap's measure when the issue is a carve-out from the cap. Code warns
   when only one issue uses a criterion's fact, and when a fact criterion asks for a ranking.
-- kind "format": 1 to 2 criteria about the deliverable's form (source = null).
+- kind "format": 1 to 2 criteria about the deliverable's form (source = null). If the input has `no_addressee`,
+  never require an addressee or recipient: a memo to the partner, to the client or to no one passes alike; ask only
+  for the form the instruction gives (for example a memo giving each issue's location, why it matters and a fix).
 - kind "negative": 1 to 2 criteria a response fails by reaching a specific wrong conclusion that the ledger
   refutes (for example calling a late notice timely; source = the fact or issue id that refutes it), or by
   attributing to a document text or authority it does not contain (source = null). State the one wrong claim

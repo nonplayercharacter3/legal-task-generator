@@ -816,3 +816,13 @@ def test_negative_criteria_key_reaches_the_rubric_writer(tmp_path):
     fake = RecordingFake(seed=5)
     Pipeline(load_config(None, {"run": {"out_dir": str(tmp_path / "b"), "n_matters": 1, "seed": 5}}), client=fake).run()
     assert "negative_criteria" not in fake.payloads["rubric_writer"][0]
+
+
+def test_format_addressee_key_reaches_the_rubric_writer(tmp_path):
+    over = {"run": {"out_dir": str(tmp_path / "a"), "n_matters": 1, "seed": 5}, "spec": {"format_addressee": False}}
+    fake = RecordingFake(seed=5)
+    Pipeline(load_config(None, over), client=fake).run()
+    assert fake.payloads["rubric_writer"][0]["no_addressee"] is True
+    fake = RecordingFake(seed=5)
+    Pipeline(load_config(None, {"run": {"out_dir": str(tmp_path / "b"), "n_matters": 1, "seed": 5}}), client=fake).run()
+    assert "no_addressee" not in fake.payloads["rubric_writer"][0]

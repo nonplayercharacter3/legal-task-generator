@@ -196,7 +196,7 @@ class Pipeline:
                                 lambda v: _write(work / "instruction.md", v), lambda: (work / "instruction.md").read_text(encoding="utf-8"))
             check(gates.leak_check(instruction, ledger, docs, cfg.instruction.name_files, cfg.instruction.max_words))
 
-            rubric, repair = stage("rubric", lambda: stages.write_rubric(self.client, spec, ledger, instruction, cfg.gates.check_bundling, cfg.spec.negative_criteria),
+            rubric, repair = stage("rubric", lambda: stages.write_rubric(self.client, spec, ledger, instruction, cfg.gates.check_bundling, cfg.spec.negative_criteria, cfg.spec.format_addressee),
                                    save_rubric, lambda: (Rubric.from_dict(_read(work / "rubric.json")), made["rubric_repair"]))
             answers = stage("answers", lambda: stages.write_answers(self.client, ledger, instruction, rubric, docs, omit=rng.choice(ledger.issues).id),
                             lambda v: _write(work / "answers.json", v.to_dict()), lambda: Answers(**_read(work / "answers.json")))
