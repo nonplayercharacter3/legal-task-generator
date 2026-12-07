@@ -447,3 +447,10 @@ Dated, append-only. One entry per iteration.
   median 37,043, checklist median 12 (11 to 14), instruction median 71 words, naming every file 0%. Labels on 15
   tasks: all-pass 0.33, single criteria 89.6% (546 grades).
 - Lab mate: #36 open and assigned, order unchanged (label 500-507), no reply since 2026-11-23; no new ping (pinged 12-05).
+
+## 2026-12-07 11:35, iteration 60
+- v4 batch (PID 50793) alive. Seed 95: 3 of 3 accepted, labelled (624e95c), referee 3 of 3 clean. Seed 94 referee 1 of 2
+  clean (drops fe851ee). Seed 96: 2 of 3 accepted, s96-m0003 hit a usage limit at 21:16 on 2026-12-06; the 75-minute
+  wait was frozen by laptop sleep 21:46 to 11:26 today; resumed at issue_check.
+- Wrote `runs/lab_sample/chain_v4.sh` (copy of chain_v3 for set ours_v4; local only) for level 3 after the batch.
+- Lab mate: #36 open and assigned, no reply since 2026-11-23; no open PRs.

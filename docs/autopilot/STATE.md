@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-06 18:20, autopilot iteration 59.
+Last updated: 2026-12-07 11:35, autopilot iteration 60.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -35,7 +35,10 @@ agent. Full definition of done: PROMPT.md.
   referees and commits each seed to main by itself. Seeds 89-94 generated and on main (89: 3/3, 90: 1/3, 91: 3/3,
   92: 2/3, 93: 3/3, 94: 2/3 at 3323595); referee ran clean on 89-93; seed 94 labelling since 15:38 on 2026-12-05.
   Was stalled by clamshell sleep 2026-12-05 17:31 to 2026-12-06 18:15; the laptop is awake on AC again since 18:15
-  and seed 94's labels (try 2) are at solver attempt 1. Seeds 95-96 left; about 12 hours of awake time.
+  Seeds 94-95 done (95: 3/3, labels 624e95c, referee clean on 95, 1 of 2 on 94). Seed 96: 2 of 3 accepted, m0003 hit
+  a usage limit 2026-12-06 21:16; the laptop then slept 21:46 to 2026-12-07 11:26; resumed, m0003 at issue_check.
+  Expected end about 13:30 (labels plus referee). Then run `runs/lab_sample/chain_v4.sh` (written, not started)
+  after `scripts/lab_sample.py draw-v4`.
   Interim level 2 on v4 seeds 88-94 (17 tasks, no model calls): documents median 7, folder words median 37,043
   (pass), checklist median 12, instruction 71 words, naming every file 0%; labels (15 tasks) all-pass 0.33, items 89.6%.
   Its referee step has the old code: if the log says "referee failed", rerun
