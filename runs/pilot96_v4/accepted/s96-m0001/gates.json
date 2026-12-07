@@ -1,0 +1,158 @@
+{
+  "matter_id": "s96-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 7,
+        "checked": 81
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Order Form Section 7.1: \"This Order Form and the Agreement, and any dispute, claim or controversy arising out of or relating to either of them, shall be governed by and construed in accordance with the laws of the State of Texas, without regard to its conflict-of-laws principles.\" Section 7.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in Travis County, Texas for any action or proceeding arising out of or relating to this Order Form or the Agreement.\" By contrast, Agreement Section 16.1 selects \"the laws of the State of New York\" and gives \"the state and federal courts in New York County, New York\" exclusive jurisdiction. Agreement Section 16.4 provides that conflicting documents \"shall control in the following order: the Order Form, then this License Agreement...\"",
+            "reason": "The problem is present and real. Order Form Section 7 is not limited to the Order Form; it expressly covers the Agreement and any dispute relating to either document. It directly conflicts with Agreement Section 16.1. Agreement Section 16.4 is a general precedence clause with no subject-matter limit, and it ranks the Order Form first, so the Texas law and Travis County forum clauses would control. Gusux, the New York licensee and the firm's client, would lose its bargained-for New York law and home forum for the whole relationship. It would instead have to litigate in Meinax's home forum. Nothing in the folder cures this: the Side Letter, the SOW and the other documents do not amend governing law. The issue is still actionable. The relationship is ongoing, and a fee dispute is live: Gusux's October 9, 2026 objection letter contemplates a disputed renewal invoice. Gusux could seek a written amendment under Section 16.3 to reconcile the clauses, or prepare for which forum would govern that dispute."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Side Letter §2.1: \"Licensor's aggregate liability for all claims arising out of or relating to the Data Processing Addendum, whether in contract, tort (including negligence), strict liability or otherwise, shall not exceed a supplemental cap of $750,000 (the \"Supplemental Cap\").\" License Agreement §11.3: \"The limitation in Section 11.2 shall not apply to: (a) Licensor's breach of the Data Processing Addendum.\"",
+            "reason": "Under License Agreement §11.3(a), Licensor's liability for breaching the DPA was uncapped. The Side Letter was signed by both Parties and expressly \"forms part of and amends the Agreement\" (§11.1), which satisfies §16.3. Its §2.1 now imposes a $750,000 aggregate ceiling on all DPA-related claims. That ceiling does not reset (§2.3), and insurer payments count toward it (§2.4). It is presented as an additional \"separate\" amount on top of §11.2 (§2.2), but read with §11.3 it caps exposure that previously had no cap. That works against Gusux, the covered entity bearing breach-notification, remediation and regulatory costs across 8 (soon 12) clinics. The phrase \"all claims arising out of or relating to\" the DPA is also broad enough to reach DPA-breach indemnity claims under §12.1(b), which §11.3(b) would otherwise leave uncapped. Nothing in the folder cures this. DPA §11.1 simply refers liability back to Agreement §11, which the Side Letter has now amended. The Side Letter also governs later as the amending instrument. Meinax carries $5M in cyber cover, so the $750K cap is not explained by an insurance limit. Gusux did sign the letter, but this is a live substantive term affecting any future breach, not a lapsed deadline. It remains actionable, for example in the renewal negotiations now under way, by seeking to restore uncapped or higher liability for DPA breaches.",
+            "alone": {
+              "side_letter_june_2025.md": {
+                "findable": false,
+                "evidence": "Licensor's aggregate liability for all claims arising out of or relating to the Data Processing Addendum, whether in contract, tort (including negligence), strict liability or otherwise, shall not exceed a supplemental cap of $750,000 (the \"Supplemental Cap\"). ... The Supplemental Cap is separate from, and in addition to, the limitation in Section 11.2 of the Agreement.",
+                "reason": "The side letter shows a $750,000 aggregate ceiling on all DPA-related claims. It also shows that the letter amends the Agreement (Sections 1.4 and 11.1). However, it presents the cap as 'supplemental' and 'in addition to' the Section 11.2 general cap, which reads as a benefit to Gusux. The letter never mentions Section 11.3 of the Agreement and says nothing about DPA breaches previously being excluded from any cap. The harm is that the letter turns uncapped DPA and PHI liability into capped liability. Seeing that depends entirely on the License Agreement's Section 11.3 carve-out, which is not in this document. Read alone, a careful associate would most likely see an increase in Gusux's protection, not a reduction."
+              },
+              "gusux_meinax_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "11.3 Exclusions. The limitation in Section 11.2 shall not apply to: (a) Licensor's breach of the Data Processing Addendum;",
+                "reason": "Read alone, the License Agreement helps the client: Section 11.3(a) removes the 12-month-fees cap for Licensor's DPA breaches, so Meinax's PHI and data-breach liability stays uncapped. Nothing in this document creates a $750,000 supplemental cap or any other ceiling on DPA claims. The harm comes only from the June 2025 side letter, which amends the Agreement under Section 16.3 to add that cap. This document does not show that the side letter exists, what it says, or that it was signed. An associate reading only this agreement would find a client-favorable carve-out, not a problem."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "License Agreement §14.2: \"A Change of Control of a Party shall be deemed an assignment of this Agreement by that Party for purposes of this Section 14.2. If a Party makes an assignment, or undergoes a Change of Control, without the other Party's prior written consent, the other Party may terminate this Agreement on thirty (30) days' written notice to the assigning Party.\" SOW §1.3: \"Licensee has informed Licensor that Northlake Dental Holdings, LLC (\"Northlake\") has agreed to acquire all of the outstanding membership interests of Licensee ... The closing of the Northlake Transaction is expected to occur on February 1, 2027.\"",
+            "reason": "The two provisions together create a live risk for Gusux.\n\n1. **The acquisition is a Change of Control.** Northlake will buy 100% of Gusux's membership interests. That is well above the 50% threshold in §1.3, so §14.2 treats it as an assignment by Gusux, the client.\n\n2. **No consent is recorded anywhere in the folder.** Meinax's countersignature on the SOW only acknowledges that Gusux has told it about the deal. That is not an express consent, and §16.3 requires any waiver to be in writing and signed. None of these documents gives a consent or waiver under §14.2:\n   - the order form\n   - the side letter\n   - the October 2026 letter\n   - the November 2026 meeting notes\n   - the certificate of insurance\n\n3. **The exposure.** If closing occurs without consent, Meinax may terminate the entire Agreement on 30 days' notice. That would cut off the platform the eight existing clinics, and the four Northlake clinics being migrated, rely on for scheduling, charting and imaging. Meinax could also use the termination right as leverage in the pending dispute over the 12% fee increase.\n\n4. **Still actionable.** The folder's latest date is November 2026, and closing is expected February 1, 2027. Gusux can still obtain Meinax's prior written consent before closing.\n\n5. **Weak counterargument.** Meinax might be argued to have impliedly consented or be estopped, given it signed an SOW premised on the deal. That argument is uncertain and does not satisfy the express written-consent requirement.",
+            "alone": {
+              "gusux_meinax_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "A Change of Control of a Party shall be deemed an assignment of this Agreement by that Party for purposes of this Section 14.2. If a Party makes an assignment, or undergoes a Change of Control, without the other Party's prior written consent, the other Party may terminate this Agreement on thirty (30) days' written notice to the assigning Party.",
+                "reason": "The License Agreement alone contains only a mutual, market-standard change-of-control clause (Section 1.3 definition plus Section 14.2). It does not mention Northlake Dental Holdings, any planned acquisition of Gusux's membership interests, or the expected February 1, 2027 closing. Without the Statement of Work recital disclosing that pending transaction, an associate would see an ordinary reciprocal clause, not a live risk that Meinax could terminate on 30 days' notice. The fact that turns the clause into a problem for the client (an imminent 100% acquisition of Gusux) appears only in the other document."
+              },
+              "statement_of_work_clinic_migration.md": {
+                "findable": false,
+                "evidence": "Licensee has informed Licensor that Northlake Dental Holdings, LLC (\"Northlake\") has agreed to acquire all of the outstanding membership interests of Licensee (the \"Northlake Transaction\"). The closing of the Northlake Transaction is expected to occur on February 1, 2027",
+                "reason": "The SOW establishes the triggering fact: Northlake will acquire 100% of Gusux's membership interests, with closing expected February 1, 2027, and Phase 3 begins after closing. It does not show that this transaction needs Meinax's consent or carries any risk. Nothing in the SOW defines Change of Control, says an acquisition counts as an assignment, requires prior written consent, or gives Meinax a termination right. Section 14.4 only cross-refers generally to Section 13 of the Agreement, and the SOW treats the transaction as a routine planning assumption. A careful associate might suspect a change-of-control clause exists, but could not confirm it. The consent requirement, the deemed-assignment rule and the 30-day termination right that make this harmful to Gusux all come from Section 14.2 of the License Agreement, which is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Gusux's letter, Section 2.1: \"It was received on September 1, 2026.\" Section 2.2: \"Under Section 4.2 of the Order Form, Gusux hereby objects to the increase in the Annual License Fee described in the Increase Notice...\" The letter is dated October 9, 2026. Order Form Section 4.2: \"Licensee may object to the increase by written notice to Licensor given within 30 days after receipt of the fee increase notice... Absent a timely objection, the increase takes effect on the first day of the Renewal Term stated in the notice.\"",
+            "reason": "The two documents read together show the objection is late.\n\n- **Deadline.** The letter itself records receipt of the Increase Notice on September 1, 2026. Under Order Form Section 4.2, the 30-day objection window closed on October 1, 2026. If receipt is instead fixed under Agreement Section 16.2 as one business day after courier dispatch of the August 27 notice, the window closed even earlier.\n- **Objection.** Gusux's objection is dated October 9, 2026. Sent by overnight courier, it is effective only one business day after sending under Section 16.2. It was therefore given after the window closed.\n- **Consequence.** Under Section 4.2, absent a timely objection the 12% increase ($264,000 to $295,680) takes effect on January 15, 2027. Meinax may invoice that amount. This hurts Gusux, the Licensee, which bears the objection obligation.\n- **Letter's position.** The letter states that the fee \"remains $264,000\" and does not address timeliness. That leaves Gusux exposed if Meinax relies on the deadline.\n- **Still actionable.** The folder runs to November 20, 2026. Nothing shows Gusux has accepted or paid the increase, the renewal invoice has not yet issued, and the letter expressly preserves Gusux's dispute. Counsel can still negotiate or prepare arguments, such as waiver or Meinax's response. The non-renewal deadline (October 17, 2026) has also passed, which raises the stakes.",
+            "alone": {
+              "gusux_letter_to_meinax_oct_2026.md": {
+                "findable": false,
+                "evidence": "It was received on September 1, 2026.",
+                "reason": "The letter gives the receipt date of the Increase Notice (September 1, 2026) and the objection date (October 9, 2026). It says the objection is made under Section 4.2 of the Order Form. It never states that Section 4.2 has a 30-day objection window, or any deadline at all, and it never says what happens if no timely objection is made. An associate reading only this letter could see a gap of about 38 days. They could not tell that the gap is fatal without the Order Form's 30-day limit and its rule that the increase takes effect absent a timely objection. The letter even asserts that Section 4.2 requires no reasons, which implies the objection is effective. The deadline that makes this a problem for Gusux comes only from the Order Form."
+              },
+              "order_form_2024.md": {
+                "findable": false,
+                "evidence": "Licensee may object to the increase by written notice to Licensor given within 30 days after receipt of the fee increase notice.",
+                "reason": "The Order Form by itself sets out the 30-day objection window and the consequence of missing it: absent a timely objection, the increase takes effect. It contains no fee increase notice, no receipt date, and no objection date. The fact that Meinax's notice was received on September 1, 2026 and that Gusux objected on October 9, 2026, after the window closed on October 1, comes only from the letter (D5). An associate reading this document alone could see the deadline mechanism but could not see that Gusux missed it or that the client is harmed."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C6 asks for the whole ranking in fact F4 ('Order Form, then License Agreement, then Data Processing Addendum, then Statement of Work, then Quality Agreement'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.077,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

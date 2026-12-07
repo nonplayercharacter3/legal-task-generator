@@ -1,0 +1,114 @@
+{
+  "matter_id": "s96-m0003",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I4\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 6,
+        "checked": 54
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I4"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 9.3(c): Buyer shall indemnify the Seller Indemnitees for \"any and all Losses arising out of or relating to the Seller Guarantees, whether arising before or after the Closing.\" Section 9.5(c): \"The aggregate amount of all Losses for which Buyer shall be liable for claims under Section 9.3(a) shall not exceed the Cap.\" Section 1.1 defines \"Seller Guarantees\" to include \"Seller's guarantee of the Company's obligations under the Northvale Supply Agreement and Seller's guarantee of the Company's obligations under the Reno Lease.\"",
+            "reason": "The problem is present and still actionable for Rimin.\n\n- **Who bears it:** Rimin, as Buyer, is the indemnifying party under Section 9.3(c). The indemnity covers every guarantee call by Northvale or the Reno landlord.\n- **Pre-Closing exposure:** the words \"whether arising before or after the Closing\" sweep in calls caused by Company defaults during Goumeil's ownership.\n- **No cap:** the only Buyer cap, Section 9.5(c), applies to Section 9.3(a) claims only. Section 9.3(c) is therefore uncapped.\n- **Not cured by Seller's indemnity:** Section 9.2 has no Seller-side indemnity for guarantee exposure, so nothing shifts pre-Closing guarantee losses back to Seller. A Buyer claim might still be framed under Section 9.2(a), for example a rep breach about pre-Closing Company defaults, but that recovery would be subject to the Cap and Basket.\n- **Not cured by the other documents:** nothing in the Disclosure Schedule or the Ancillary Agreements cures or limits it.\n- **Shift from the prior draft:** in the August 2026 draft, Seller covered pre-Closing guarantee obligations (draft 9.2(e)). Buyer's exposure was limited to post-Closing obligations (draft 9.3(c)) and was capped (draft 9.5(c)). The executed terms moved materially against Buyer.\n- **Still live:** Closing occurred November 2, 2026. The guarantees stay in place pending release under Section 6.10, so the uncapped exposure is a continuing liability Rimin can still manage. It can pursue releases, seek an amendment, or reserve its position on any claim."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 9.1: \"the representations and warranties contained in this Agreement (other than the Fundamental Representations) shall survive the Closing until the Survival Date.\" Section 1.1: \"'Survival Date' means the date that is sixty (60) days after delivery of the Closing Statement.\" Section 2.4(a): \"Buyer shall prepare and deliver to Seller, within 30 days after the Closing Date, a written statement (the 'Closing Statement')...\" Section 9.4: \"Any claim for indemnification under Section 9.2(a) ... for which written notice is delivered after the expiration of the survival period ... shall be barred.\"",
+            "reason": "The general survival period is tied to delivery of the Closing Statement, which Buyer must deliver within 30 days after Closing. That puts the cut-off at roughly 90 days after Closing at the latest, and earlier if Buyer delivers sooner. Fundamental Representations cover only Sections 3.1–3.3; the August draft had extended survival for IP and Tax and also counted Brokers as fundamental, but the executed SPA dropped both. As a result, the representations on product warranty, product liability (3.11), tax (3.15), IP (3.8), litigation (3.9) and environmental matters lapse very quickly. Section 9.4 bars any claim noticed after that period. This hurts Rimin as the indemnified Buyer. Schedule 9.2(d) makes Arcturus judgment and settlement amounts recoverable only as Section 9.2(a) Losses, so those claims are caught by this short window. Nothing in the documents cures the gap: the Bill of Sale and the IP Assignment Agreement both incorporate the SPA representations \"subject to the limitations set forth in the Purchase Agreement.\" Closing occurred November 2, 2026, so the window has not closed as of the latest date in the folder. Rimin can still act, either by giving protective claim notices before the Survival Date or by negotiating an amendment."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 7.3: \"Goumeil may assign this Agreement, including the License and any of its other rights and obligations hereunder, in whole or in part, to any Person without the consent of the Company. The Company may not assign this Agreement or any of its rights or obligations hereunder without the prior written consent of Goumeil, which consent shall not be unreasonably withheld, conditioned or delayed.\"",
+            "reason": "The problem is present and still actionable for Rimin. Section 4.1 grants Goumeil a perpetual, irrevocable, royalty-free license-back under the patents and marks Fennick acquires. Section 4.3 deliberately limits sublicensing to Goumeil's Affiliates and to contract manufacturers. Section 7.3 undoes that limit by letting Goumeil assign the License, in whole or in part, to any Person without Fennick's consent. That includes a direct competitor of Rimin, and it is not tied to a sale of Goumeil's industrial business. The field restriction in Section 4.2 confines use to the Industrial Process Field, but a liquid-cooling competitor would still hold rights under Fennick's core cooling patents and know-how adjacent to the data center market. Fennick's only remedy would be to police field compliance against that third party. Fennick, which Rimin now owns, gets the opposite treatment: it cannot assign without Goumeil's consent, which restricts Rimin's own reorganizations, financings and any later sale of the IP. Nothing in the SPA or the other documents cures this. SPA Section 6.11 binds only Seller and its Affiliates, not unrelated assignees. The matter date (December 2026) is after the November 2, 2026 closing, but Rimin can still seek an amendment, which Section 7.5 makes subject to Buyer's written consent. Nothing in the folder shows Rimin accepted this term after flagging it."
+          },
+          {
+            "issue": "I4",
+            "present": false,
+            "evidence": "SPA §1.1: \"'Specified Matters' means the matters set forth on Schedule 9.2(d) of the Disclosure Schedule, to the extent described therein.\" SPA §9.5(b): \"The Cap and the Basket shall not apply to Losses arising from Fraud, from any inaccuracy in or breach of any Fundamental Representation, or from any Specified Matter.\" Disclosure Schedule 9.2(d): \"The Arcturus Litigation constitutes a Specified Matter solely for reasonable defense costs and expenses ... The Specified Matter shall not include any judgment, settlement or damages amount ... Any such amount shall constitute Losses under Section 9.2(a) of the Agreement, subject to the limitations set forth in Section 9.5(a) of the Agreement.\"",
+            "reason": "findable from disclosure_schedule.md alone, so it does not need two documents",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Specified Matters\" means the matters set forth on Schedule 9.2(d) of the Disclosure Schedule, to the extent described therein.",
+                "reason": "Reading the SPA alone, an associate sees that the Specified Matters carve-out is only as broad as Schedule 9.2(d) makes it (\"to the extent described therein\"), and that Section 9.5(b) takes Specified Matters outside the $18,450,000 Cap. On its face that structure helps Rimin. The SPA does not identify the Arcturus Data Centers matter. It also does not say that judgments, settlements or damages are excluded from the carve-out and pushed back under the Cap. That limit, and the fact that it covers the largest litigation exposure, appears only in Schedule 9.2(d). At most an associate could note a general drafting risk: the carve-out's scope depends on a schedule the SPA does not contain. The specific harm to Rimin cannot be seen without the Disclosure Schedule."
+              },
+              "disclosure_schedule.md": {
+                "findable": true,
+                "evidence": "\"The Specified Matter shall not include any judgment, settlement or damages amount paid or payable to Arcturus Data Centers, LLC or any of its tenants, insurers or assigns in connection with the Arcturus Litigation. Any such amount shall constitute Losses under Section 9.2(a) of the Agreement, subject to the limitations set forth in Section 9.5(a) of the Agreement.\"",
+                "reason": "The schedule alone shows the problem and the harm to Rimin. It limits the Arcturus Specified Matter to defense costs. It then expressly moves any judgment, settlement or damages into ordinary Section 9.2(a) Losses 'subject to the limitations set forth in Section 9.5(a).' Schedule 3.9 shows that Arcturus seeks at least $27,000,000, and the insurer has reserved rights. The schedule's own framing sets Specified Matter treatment against Losses that are subject to the 9.5(a) limitations. The Desert Mechanical item, by contrast, covers 'All Losses.' So an associate can see that Rimin's largest known exposure is being pushed out of the Specified Matter protection and into the capped general indemnity. What this document does not show: the actual Cap amount ($18,450,000), that Section 9.5(b) excludes Specified Matters from the Cap, the Section 1.1 definition deferring to the schedule's scope, and why the Section 11.12 precedence clause does not help. Those details sharpen the size of the problem, but they are not needed to see it."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "SPA §6.8: \"The IP Assignment Agreement shall be the exclusive instrument of conveyance of the Transferred IP, and Seller's obligations under this Section 6.8 shall be fully satisfied upon the execution and delivery of the IP Assignment Agreement by Seller at the Closing.\" IP Assignment Agreement §1.1: \"'Transferred IP' means the Patents and Marks listed on Schedule A, together with all rights to sue for and collect damages...\"",
+            "reason": "The problem is present and still actionable for Rimin (Buyer). The SPA definition of Transferred IP expressly covers the CoolSense firmware (source and object code), prior versions, build tools, related copyrights and unregistered know-how. The IP Assignment Agreement executed at the November 2, 2026 Closing defines Transferred IP, for its own purposes, as only the Schedule A patents and marks, so it conveys nothing else. This does not depend on the IP Assignment's scoped definition rewriting the SPA. The SPA itself makes that narrower instrument the exclusive conveyance and deems Seller's §6.8 covenant fully performed once it is delivered. As a result, the firmware, copyrights and know-how stay with Goumeil, even though Disclosure Schedule Part D confirms Goumeil holds the firmware in its own repository. The further-assurance provisions do not fill the gap. SPA §6.15 reaches only title to the Shares, and IP Assignment §3.4 reaches only the narrowly defined Transferred IP. The §11.12 precedence clause does not help, because there is no conflict to resolve: the SPA chose the narrower instrument. Buyer is left with a rep claim under §3.8(b), which is subject to the $18.45M Cap and Basket and survives only until 60 days after the Closing Statement is delivered. That claim is not a substitute for ownership of core firmware. Nothing in the folder shows Buyer has accepted this outcome, and the survival window has not yet run, so the issue remains open to raise.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"The IP Assignment Agreement shall be the exclusive instrument of conveyance of the Transferred IP, and Seller's obligations under this Section 6.8 shall be fully satisfied upon the execution and delivery of the IP Assignment Agreement by Seller at the Closing.\" (Section 6.8)",
+                "reason": "The SPA alone shows the structural risk. Section 1.1 defines Transferred IP broadly, expressly including the CoolSense firmware, source code and know-how. Section 6.8 makes the IP Assignment Agreement the exclusive conveyance instrument and deems Seller's covenant fully satisfied once that agreement is delivered. Section 6.15's further-assurances covenant reaches only title to the Shares. A careful associate could therefore flag that Buyer depends entirely on the scope of Exhibit B. What the SPA does not show is that the IP Assignment Agreement actually defines Transferred IP narrowly, as only the Patents and Marks on its Schedule A. Exhibit B's form is not attached here. On its face, the SPA assumes the instrument conveys the full Transferred IP as defined in Section 1.1. The actual gap, where the firmware and know-how never pass to the Company while the covenant is deemed performed, appears only by reading the IP Assignment Agreement. So the problem cannot be identified from this document alone."
+              },
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "\"Transferred IP\" means the Patents and Marks listed on Schedule A, together with all rights to sue for and collect damages and other remedies for past, present and future infringement, dilution or other violation of any of them, and all income, royalties and payments now or hereafter due or payable in respect of any of them.",
+                "reason": "This document shows that its own definition of Transferred IP covers only the Schedule A patents and marks. It assigns no firmware, source code, software or know-how, and Recital B mentions only \"patents and trademarks.\" A careful associate could notice that software and know-how are absent. Nothing here shows that this absence hurts the Buyer. This document does not show that the SPA's definition of Transferred IP expressly includes the CoolSense firmware, source code and know-how. It does not show that SPA Section 6.8 makes this instrument the exclusive conveyance and deems the Seller's covenant fully satisfied once it is delivered. It also does not show that the SPA lacks any further-assurances obligation that could reach that IP. Read alone, the narrow definition is consistent with a deal in which only patents and marks were meant to move, or in which other IP passes some other way. Section 3.4 further assurances here are limited to IP already defined in this agreement. The conflict and the harm to the Buyer only appear once the SPA is read alongside this document."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "SPA Section 7.2(c): \"the Required Consents listed on Annex B shall have been obtained in form and substance reasonably satisfactory to Buyer\". Annex B lists only (1) the Reno Lease landlord consent and (2) the Company Credit Agreement lender consent. Article III preamble: \"Any disclosure in any section of the Disclosure Schedule shall qualify the corresponding Section of this Article III and each other Section of this Article III to which the relevance of that disclosure is reasonably apparent on its face.\" Disclosure Schedule 3.10(a)(4), Item 1: \"Section 18.4 (Change of Control) provides that Customer may terminate the agreement, in whole or with respect to any statement of work, on ninety (90) days' written notice to Supplier upon a Change of Control of Supplier effected without the prior written consent of Customer.\" Schedule 3.5, Item 4: \"See also the Contracts listed in Schedule 3.10(a)(4).\"",
+            "reason": "Rimin, as Buyer, carries the risk. Northvale is the Company's largest customer in both periods listed on Schedule 3.16(a). Its consent is not a Required Consent, so Rimin had no walk right if Northvale's consent was not obtained. The August draft's Annex B Item 3 required that consent, and the executed SPA dropped it. Seller's only obligation is to use commercially reasonable efforts on the Annex B consents. The Northvale termination right is disclosed in Schedule 3.10(a)(4), and Schedule 3.5 expressly cross-references that schedule. That disclosure qualifies the Section 3.5(c) no-consents representation and the Section 3.10 representation, so Rimin has no Section 9.2(a) indemnity claim if Northvale terminates. No other provision cures this: there is no special indemnity, no closing condition, and no post-closing covenant covering Northvale. Even if the closing documents dated November 2, 2026 mean the deal has closed, the exposure is still live. Northvale can terminate on 90 days' notice after a change of control made without its consent, and nothing in the folder shows Northvale consented or waived that right. The issue therefore remains a real, actionable risk for Rimin, for example by pursuing a Northvale consent or waiver, or by seeking protection from Seller.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Required Consents\" means the consents listed on Annex B. ... ANNEX B — REQUIRED CONSENTS 1. The written consent of the landlord under the Reno Lease ... 2. The written consent of the administrative agent and the requisite lenders under the Company Credit Agreement",
+                "reason": "The SPA alone shows several relevant pieces. Section 7.2(c) conditions closing only on the Annex B consents, which cover the Reno landlord and the lenders. The Article III preamble lets a disclosure qualify any representation where its relevance is reasonably apparent. The Northvale Supply Agreement is a defined term and is backed by a Seller Guarantee. Section 3.5(c) is a no-consents representation qualified by the Disclosure Schedule. What the SPA does not show is that the Northvale contract lets Northvale terminate on a change of control of the supplier. It also does not show that Schedule 3.10(a)(4) discloses that right, which would defeat a Section 3.5 indemnity claim, or that Northvale is the Company's largest customer. Those facts come only from the Disclosure Schedule and the Northvale contract. Read alone, the SPA gives no reason to think a Northvale consent was needed and left out, so a reader cannot see the harm to Rimin."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Section 18.4 (*Change of Control*) provides that Customer may terminate the agreement, in whole or with respect to any statement of work, on ninety (90) days' written notice to Supplier upon a Change of Control of Supplier effected without the prior written consent of Customer.",
+                "reason": "This schedule alone shows a good deal. Northvale can terminate on a Change of Control made without its consent, with no termination charge. The stock sale plainly meets the >50% voting-equity definition. Northvale is the Company's #1 customer in both periods (Schedule 3.16(a)). Section 1.3 and the 'See also' cross-reference in Schedule 3.5, Item 4 suggest the disclosure would qualify the no-consents representation, which undercuts any indemnity claim. What the schedule does not show is the central gap: that Section 7.2(c) and Annex B make only the Reno landlord and lender consents Required Consents for closing, leaving Northvale's consent out. The schedule says nothing about closing conditions, so whether Buyer could refuse to close without Northvale's consent can only be determined from the SPA."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}

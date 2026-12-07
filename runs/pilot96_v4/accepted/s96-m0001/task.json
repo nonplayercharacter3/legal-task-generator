@@ -1,0 +1,128 @@
+{
+  "task_id": "s96-m0001",
+  "split": "train",
+  "practice_area": "commercial_contracts",
+  "agreement_type": "software license agreement",
+  "work_type": "issue_spotting_memo",
+  "jurisdiction": "New York",
+  "instruction": "We act for Gusux Dental Group, LLC, the licensee under a software license arrangement with Meinax Practice Software, Inc. for its dental clinics. Please review all nine documents in the folder and prepare a memo to me that lists each issue you find, where it appears (document and section), why it matters for Gusux, and your recommended fix. Keep the memo practical; I'll use it to advise the client.",
+  "documents": [
+    "data_processing_addendum.md",
+    "gusux_letter_to_meinax_oct_2026.md",
+    "gusux_meinax_software_license_agreement.md",
+    "implementation_meeting_notes.md",
+    "meinax_certificate_of_insurance.md",
+    "order_form_2024.md",
+    "quality_agreement.md",
+    "side_letter_june_2025.md",
+    "statement_of_work_clinic_migration.md"
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "text": "The response identifies that the Order Form's choice of Texas law and exclusive Travis County, Texas forum overrides the License Agreement's New York law and New York County forum, because the Order Form takes precedence over the License Agreement. It locates the issue in Order Form Section 7 or License Agreement Section 16.1 or 16.4. It explains why this matters to Gusux. It recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Travis County, Texas",
+        "Order Form prevails",
+        "loses New York law and forum"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The response identifies that the June 2025 side letter's $750,000 'supplemental cap' amends the Agreement and newly caps Meinax's liability for breaches of the Data Processing Addendum, which the License Agreement had excluded from any cap. It locates the issue in Side Letter Section 2 or License Agreement Section 11.3. It explains why this matters to Gusux. It recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "$750,000",
+        "previously uncapped",
+        "Data Processing Addendum"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The response identifies that Northlake's acquisition of all of Gusux's membership interests, recited in the Statement of Work, is a Change of Control deemed an assignment under the License Agreement. It must conclude that this requires Meinax's prior written consent, which the folder does not show was obtained. It locates the issue in License Agreement Section 14.2 or SOW Section 1.3. It explains why this matters to Gusux. It recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Change of Control",
+        "prior written consent",
+        "Northlake"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "The response identifies that Gusux's October 9, 2026 objection to the 12% renewal fee increase is untimely. The 30-day objection window ran from receipt of Meinax's notice on September 1, 2026 and closed on October 1, 2026. It locates the issue in the Gusux letter (Section 2) or Order Form Section 4.2. It explains why this matters to Gusux. It recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "October 1, 2026",
+        "30 days after receipt",
+        "untimely"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The response states that the annual license fee under the Order Form is $264,000.",
+      "kind": "fact",
+      "hints": [
+        "$264,000",
+        "annual license fee"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The response states that the Order Form takes precedence over the License Agreement.",
+      "kind": "fact",
+      "hints": [
+        "order of precedence",
+        "Order Form prevails"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "The response is a memo addressed to the supervising partner that presents the issues as a list of separate items.",
+      "kind": "format",
+      "hints": [
+        "Memo",
+        "To:",
+        "Issue 1"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "For each issue it lists, the response states the document and the section where the issue appears.",
+      "kind": "format",
+      "hints": [
+        "Section",
+        "Order Form",
+        "License Agreement"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "The response claims that the License Agreement's New York governing law and New York County forum control over the Order Form's Texas choice-of-law and forum clause.",
+      "kind": "negative",
+      "hints": []
+    },
+    {
+      "id": "C10",
+      "text": "The response claims that the side letter's $750,000 supplemental cap increases or expands Meinax's liability for Data Processing Addendum breaches beyond what the License Agreement provided.",
+      "kind": "negative",
+      "hints": []
+    },
+    {
+      "id": "C11",
+      "text": "The response claims that Gusux's October 9, 2026 objection to the fee increase was timely.",
+      "kind": "negative",
+      "hints": []
+    },
+    {
+      "id": "C12",
+      "text": "The response claims that Meinax has given its consent to, or waived its rights over, the Northlake acquisition.",
+      "kind": "negative",
+      "hints": []
+    }
+  ],
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true
+}
