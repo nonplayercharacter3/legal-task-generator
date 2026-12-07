@@ -440,3 +440,10 @@ Dated, append-only. One entry per iteration.
   attempts died with ConnectionResetError during sleep (04:30, 09:00); batch is in its 30-minute error wait, frozen by sleep.
   Seeds 95-96 not started. Commented on #66 asking for AC and an open lid. NRP answers (200).
 - Lab mate: #36 open, assigned, no reply since the 2026-12-05 check-in; no open PRs.
+
+## 2026-12-06 18:20, iteration 59
+- Laptop woke on AC at 18:15 (user activity); batch PID 50793 resumed seed 94 labels (try 2, attempt 1 at 17:32).
+- Interim level 2 stats on v4 seeds 88-94 (`scripts/dataset_stats.py`, 17 tasks): documents median 7, folder words
+  median 37,043, checklist median 12 (11 to 14), instruction median 71 words, naming every file 0%. Labels on 15
+  tasks: all-pass 0.33, single criteria 89.6% (546 grades).
+- Lab mate: #36 open and assigned, order unchanged (label 500-507), no reply since 2026-11-23; no new ping (pinged 12-05).

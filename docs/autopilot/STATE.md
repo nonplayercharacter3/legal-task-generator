@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-06 11:45, autopilot iteration 58.
+Last updated: 2026-12-06 18:20, autopilot iteration 59.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -34,9 +34,10 @@ agent. Full definition of done: PROMPT.md.
 - v4 batch seeds 89-96: PID 50793, log `runs/batch_v4_89_96.log`, started 2026-12-03 12:04; generates, labels,
   referees and commits each seed to main by itself. Seeds 89-94 generated and on main (89: 3/3, 90: 1/3, 91: 3/3,
   92: 2/3, 93: 3/3, 94: 2/3 at 3323595); referee ran clean on 89-93; seed 94 labelling since 15:38 on 2026-12-05.
-  STALLED: the laptop went into clamshell sleep on battery at 2026-12-05 17:31; seed 94's two labels hit
-  connection resets during sleep (04:30, 09:00) and the batch waits to retry. Commented on #66 (11:40). Seeds 95-96
-  left; about 12 hours of awake time after the lid opens.
+  Was stalled by clamshell sleep 2026-12-05 17:31 to 2026-12-06 18:15; the laptop is awake on AC again since 18:15
+  and seed 94's labels (try 2) are at solver attempt 1. Seeds 95-96 left; about 12 hours of awake time.
+  Interim level 2 on v4 seeds 88-94 (17 tasks, no model calls): documents median 7, folder words median 37,043
+  (pass), checklist median 12, instruction 71 words, naming every file 0%; labels (15 tasks) all-pass 0.33, items 89.6%.
   Its referee step has the old code: if the log says "referee failed", rerun
   `scripts/referee_audit.py configs/pilot_generate_v4.toml runs/.referee/pilot<seed>_v4 runs/pilot<seed>_v4 --drop`
   and commit the drops (as f585f0e).
