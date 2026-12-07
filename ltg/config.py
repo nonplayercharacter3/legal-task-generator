@@ -60,6 +60,9 @@ class SpecCfg:
     # [lo, hi] negative criteria the rubric writer is asked for; empty: the prompt's own 1 to 2. v4 asks for more, to
     # grow the checklist toward LAB's with items that punish only a wrong conclusion.
     negative_criteria: list[int] = field(default_factory=list)
+    # false: format criteria never require an addressee. In LAB's harness Qwen often addressed the memo to the client,
+    # and "addressed to the supervising partner" was all 11 of v4's failed format criteria there (v5).
+    format_addressee: bool = True
 
 
 @dataclass
