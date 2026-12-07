@@ -1,0 +1,180 @@
+{
+  "matter_id": "s97-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA Section 9.1: \"the representations and warranties contained herein, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date.\" SPA Section 1.1: \"'Escrow Release Date' has the meaning set forth in the Escrow Agreement.\" Escrow Agreement Section 4.2: \"The 'Escrow Release Date' is the date that is 120 days after the Closing Date.\"",
+            "reason": "Read together, the two documents cut off survival of all non-Fundamental representations about 120 days after Closing. That covers the financial statements (4.8), chain of title (4.12) and participations and residuals (4.13), which bear directly on Buyer, the client. Several facts make breaches unlikely to surface in that window. Disclosure Schedule 4.8 says the ultimate-revenue reassessment happens only at the year-end audit. Disclosure Schedule 4.13 says participation statements are rendered semi-annually, within 90 days after period end. Kestrelhaven statements stay open to objection for 36 months. Nothing in the folder cures the gap. The 9.1 carve-out only preserves claims noticed before expiry. Escrow Agreement 4.3(a) also requires Claim Notices before the Escrow Release Date. The Seller Note set-off in Section 4.1 depends on amounts owed under Article IX, so it falls away once the reps expire. Closing has not occurred: the Escrow Agreement is undated and the latest date in the folder is October 14, 2026. Buyer can therefore still negotiate a longer survival period or a longer escrow term, so the issue is actionable.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"the representations and warranties contained herein, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date.\" (Section 9.1); \"'Escrow Release Date' has the meaning set forth in the Escrow Agreement.\" (Section 1.1)",
+                "reason": "The SPA shows that the general representations (including 4.8, 4.12 and 4.13) survive only until the Escrow Release Date. It also shows that this date is defined entirely by reference to the Escrow Agreement. Nothing in the SPA states how long after Closing that date falls, and Section 2.3 refers only to release 'at the times specified in the Escrow Agreement.' An associate reading the SPA alone could note that survival depends on an external definition and should be checked. They could not tell that the period is only 120 days, or that it ends before a year-end audit or participation reporting cycle. The harm to Buyer, a survival window too short to make Section 9.2(a) claims usable, depends on Escrow Agreement Section 4.2, which is not provided."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "4.2 Escrow Release Date. The \"Escrow Release Date\" is the date that is 120 days after the Closing Date.",
+                "reason": "This document sets the Escrow Release Date at 120 days after Closing and lets Buyer deliver Claim Notices only before that date. Read alone, that caps the window for claims against the $4.5M escrow fund, but it does not limit Buyer's indemnity rights generally. Recovery from Seller under the Purchase Agreement could still be available after release; Section 4.3(d) even points shortfalls back to the Purchase Agreement. The problem is that the general representations, including financial statements, chain of title and participations, expire at the Escrow Release Date, which makes Buyer's Section 9.2(a) claims practically unusable. That depends on SPA Section 9.1 tying survival to this term and SPA Section 1.1 importing this definition, and neither is in this document. An associate reading only the escrow agreement would see a short escrow claim period, not the expiry of the representations."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA §1.1: \"'Business' means the business of the Company as described in Section 4.1 of the Disclosure Schedule.\" SPA §6.6(a): \"Seller shall not, and shall not permit any of its Affiliates to, directly or indirectly, (i) engage in the Business anywhere in the world; (ii) have an interest in any Person that engages in the Business...\" Disclosure Schedule §4.1(a): \"The Company is engaged in the theatrical distribution of independent feature films in the United States and Canada.\"",
+            "reason": "The problem is present and hurts Buyer. Recital B describes the Company's business as theatrical, home entertainment and digital/streaming distribution (TVOD, SVOD, AVOD/FAST, television). But the defined term 'Business', which is the only thing the Seller non-compete restricts, is fixed by cross-reference to Disclosure Schedule §4.1(a). That section limits it to theatrical distribution only. Seller and its Affiliates may therefore compete in SVOD, TVOD/EST, AVOD/FAST, physical home entertainment and TV licensing. Under DS §4.22 those are the Company's largest revenue lines: Stillbrook SVOD and Corvane TVOD are ranked #1 and #2, and DS §4.10(a) item 3 lists the SVOD and other license agreements. The narrowing is not cured elsewhere. §6.6(a)(iii)'s non-interference clause covers only inducing the Company's own relations to terminate or modify their relationships; it does not bar Seller from competing. §6.6(d) reformation only narrows, never broadens. Nothing makes the narrowing intentional or harmless. Because the Disclosure Schedule is integral to the SPA (§1.2(d)), the definition binds. The latest date in the folder is the October 14, 2026 signing, and Closing has not yet occurred, so Buyer can still raise the point and amend the definition or the non-compete (for example, define Business by reference to Recital B).",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business\" means the business of the Company as described in Section 4.1 of the Disclosure Schedule.",
+                "reason": "The SPA alone shows that the non-compete in Section 6.6 covers only 'the Business', and that 'Business' is defined by reference to Section 4.1 of the Disclosure Schedule. Recital B gives a broad description of the Company's activities: theatrical, home entertainment, TVOD, SVOD, AVOD and television licensing. Nothing in the SPA describes the business more narrowly, so there is no visible inconsistency. The SPA does not show that Schedule 4.1 limits the business to theatrical distribution in the US and Canada. That fact, and the resulting carve-out of streaming and home entertainment from the non-compete, comes only from the Disclosure Schedule. A careful associate might note that defining the term by cross-reference is a drafting risk, but could not identify the actual gap or its harm to the client from this document alone."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "The Company is engaged in the theatrical distribution of independent feature films in the United States and Canada.",
+                "reason": "Read alone, the schedule shows a mismatch. Section 4.1(a) describes the business only as theatrical distribution in the U.S. and Canada, while Section 4.10(a) lists SVOD, AVOD/FAST, TVOD/EST, home entertainment and television licenses. Section 4.22 also ranks streaming licensees Stillbrook and Corvane as the top revenue sources. An associate could therefore see that the description understates the business. What the schedule does not show is why that matters to Buyer. Nothing in it says that SPA Section 1.1 defines 'Business' by reference to Section 4.1, or that the Seller non-compete in Section 6.6 covers only 'the Business'. Standing alone, the narrow wording is a descriptive disclosure that does not obviously hurt Buyer. The harm, a non-compete too narrow to stop Seller competing in streaming and home entertainment, comes only from SPA terms that are not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Seller Note Section 10.2: \"Any legal suit, action or proceeding arising out of or relating to this Note, including its payment, enforcement, any set-off or withholding against it, and any Event of Default, must be brought exclusively in the Court of Chancery of the State of Delaware.\" Section 10.1 chooses Delaware law. SPA Section 11.12: \"provided, however, that the Seller Note shall control as to the payment, enforcement of, and any dispute relating to, the Seller Note.\" SPA Sections 11.8 and 11.9 choose New York law and the exclusive jurisdiction of New York County courts for actions arising out of the SPA and the Ancillary Agreements.",
+            "reason": "The mismatch is real and the documents do not cure it. SPA 11.12 gives the Note's Delaware law and Delaware Chancery forum control over any dispute relating to the Note, and Note 10.2 expressly sends set-off and withholding disputes there. Under Note 4.1, Buyer's set-off depends on Article IX indemnity Losses that are either agreed or 'finally determined by a final, non-appealable order of a court of competent jurisdiction.' Those underlying indemnity claims arise under the SPA and must be brought in New York under New York law (SPA 11.8 and 11.9). The Escrow Agreement and the Guaranty Side Letter also use New York forums. As a result, the Buyer, which is the Maker and our client, can face a Delaware suit by Seller for note payment or for challenging a Section 4.2 withholding while its indemnity claim is pending in New York. That creates a risk of parallel proceedings, inconsistent rulings and delay before set-off becomes available. The documents are still unsigned forms (the Issue Date is blank), so the problem remains actionable for the client.",
+            "alone": {
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "Any legal suit, action or proceeding arising out of or relating to this Note, including its payment, enforcement, any set-off or withholding against it, and any Event of Default, must be brought exclusively in the Court of Chancery of the State of Delaware.",
+                "reason": "The note alone shows three things: it picks Delaware law and exclusive Delaware Chancery jurisdiction, including for set-off disputes (Section 10); it ties set-off to Article IX indemnity Losses under the Purchase Agreement (Section 4.1); and it allows set-off of disputed amounts only after a final, non-appealable court order. It does not say what law or forum the Purchase Agreement chooses for the underlying indemnity claims. The mismatch only exists if the SPA picks New York law and New York County courts. Nothing in this document reveals that, and the SPA Section 11.12 precedence clause is also not shown. Without the SPA, an associate would see a consistent Delaware choice, not a split forum that risks parallel proceedings and inconsistent results for the client."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.12: \"provided, however, that the Seller Note shall control as to the payment, enforcement of, and any dispute relating to, the Seller Note.\" Section 11.8 selects New York law. Section 11.9 gives exclusive jurisdiction to courts in New York County. Section 9.6(a)(ii) allows set-off \"against amounts payable under the Seller Note, in accordance with the terms of the Seller Note.\"",
+                "reason": "The SPA alone shows three things: New York law and forum, a carve-out giving the Seller Note control over disputes about the note, and Buyer's right to set off indemnity claims against the note under the note's own terms. Together these show that disputes about the note could follow different rules from the SPA. They do not show that the note actually picks a different law or forum. The Delaware law choice and the exclusive Delaware Court of Chancery jurisdiction appear only in Seller Note Section 10, and the set-off mechanics are in Seller Note Section 4. Neither document is in hand. If the note also chose New York law and courts, there would be no split. So the core of the problem, the risk of parallel Delaware and New York proceedings and inconsistent results, cannot be seen from the SPA alone."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 9.1: \"Holder may sell, assign, pledge or otherwise transfer this Note, in whole or in part, to any Person without the consent of Maker, subject only to compliance with applicable securities Laws and to the requirements of Section 9.2. Each transferee becomes a Holder for all purposes of this Note and takes it subject to Sections 4 and 6.\" Section 7.2(c) requires delivery to Holder of \"a title-by-title report for each Company Film showing ... domestic theatrical box office receipts and film rentals; ... transactional, subscription and advertising-supported video-on-demand licensing revenues, by licensee and platform; ... minimum guarantees and advances paid and recouped; prints-and-advertising expenditure; and Participations accrued and paid.\"",
+            "reason": "Daboth, as Maker, owes the reporting under Section 7.2, and 'Holder' includes successors and assigns. Section 9.1 lets Seller transfer the Note to any Person without Maker's consent. There is no carve-out for competitors, and the only other requirements are securities-law compliance and 5 Business Days' prior notice under Section 9.2. Maker cannot block the transfer. A transferee 'becomes a Holder for all purposes', so it would receive title-level, licensee-level performance and pricing data for the 36-month term. Nothing in the folder cures this. The Note has no confidentiality covenant binding Holder. SPA Section 6.5 binds only Seller and its Affiliates, and an unaffiliated transferee is neither. The Mutual Confidentiality Agreement's obligations on Company information run against Daboth and end at consummation; its clean-team concept does not reach note transferees. SPA Section 11.12 makes the Note control on its own enforcement. The Note is an unsigned closing form and the Closing Date is blank, so the issue can still be negotiated (for example, a competitor exclusion, a consent right, or confidentiality undertakings from transferees). The problem is real and actionable for Daboth."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Side Letter ¶2: \"Subject to the limitations of Article IX of the Purchase Agreement, from and after the Closing, Buyer shall indemnify, defend and hold harmless each of the Seller Guaranty Indemnitees ... in each case in respect of any of the Facility Obligations.\" Side Letter ¶3: \"Any Guaranty Payment made by Buyer under paragraph 2 shall be treated as an increase in the Purchase Price for all purposes of the Purchase Agreement.\" SPA §9.5(c): \"...the limitations set forth in this Section 9.5 shall not apply to any obligation of Buyer to pay the Purchase Price.\"",
+            "reason": "The problem is present and it hurts the client. Daboth (Buyer) is the indemnitor here. ¶2 makes Buyer indemnify Seller for all Losses under the Pellwick Guaranty, which covers all present and future Facility Obligations. That facility has a $20M commitment and about $11.3M drawn. The phrase \"subject to the limitations of Article IX\" suggests the SPA's $4,650,000 Cap and survival limits apply. But ¶3 recharacterizes every Guaranty Payment as an increase in the Purchase Price \"for all purposes of the Purchase Agreement\". SPA §9.5(c) then switches off all §9.5 limitations for any Buyer obligation to pay the Purchase Price. Separately, the §9.5(b) cap reaches only §9.3 indemnification, not a side-letter indemnity. Nothing in the folder fixes this. SPA §11.12 makes the SPA prevail in a conflict, which only reinforces §9.5(c). The duration clause (¶10.2) runs until a Guaranty Release that the Lender has not agreed to give. The result is an uncapped, open-ended exposure for Buyer that looks capped on the face of each document. The SPA is dated October 14, 2026 and the Closing had not occurred as of the folder's latest date. Nothing shows Buyer accepting this result after the fact, so it remains actionable, for example through an amendment that sets an express cap and term.",
+            "alone": {
+              "guaranty_side_letter.md": {
+                "findable": false,
+                "evidence": "Subject to the limitations of Article IX of the Purchase Agreement, from and after the Closing, Buyer shall indemnify, defend and hold harmless each of the Seller Guaranty Indemnitees ... Any Guaranty Payment made by Buyer under paragraph 2 shall be treated as an increase in the Purchase Price for all purposes of the Purchase Agreement.",
+                "reason": "The side letter shows that Buyer indemnifies Seller for all Losses under a continuing guaranty of all present and future Facility Obligations. It also shows that each Guaranty Payment is treated as an increase in the Purchase Price. On its face, however, paragraph 2 says the indemnity is subject to Article IX's limitations, so the letter alone suggests the exposure is capped. Nothing in this letter says the Article IX cap or survival limits do not apply to Purchase Price obligations. That carve-out is in SPA Section 9.5(c), which is not provided. Without it, an associate could at most see a drafting oddity in the Purchase Price characterization, not that the cap and time limit are actually defeated to Buyer's detriment."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.5(c): \"...and the limitations set forth in this Section 9.5 shall not apply to any obligation of Buyer to pay the Purchase Price.\" Section 6.7: \"The respective rights and obligations of Buyer and Seller with respect to the Pellwick Guaranty following the Closing are set forth in the Guaranty Side Letter.\"",
+                "reason": "The SPA shows three relevant things. Section 9.5(c) carves Buyer's obligation to pay the Purchase Price out of all Section 9.5 limitations, including Buyer's Cap in 9.5(b). Section 6.7 sends the post-Closing Pellwick Guaranty arrangements to the Guaranty Side Letter. Section 9.1 ties survival of representations to the Escrow Release Date. Read alone, the 9.5(c) carve-out looks routine: the Purchase Price is a fixed $46,500,000 paid at Closing through cash, escrow and the Seller Note. Nothing in the SPA says Buyer must indemnify Seller for Losses under the Pellwick Guaranty. Nothing says such payments are recharacterized as increases to the Purchase Price. Those two points come only from Side Letter paragraphs 2 and 3, which I have not been given. Without them, an associate cannot see that the carve-out turns a seemingly capped guaranty indemnity into an uncapped, open-ended obligation of the client."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 8.2: \"Assignee shall not undergo a Change of Control without the prior written consent of Assignor. ... If a Change of Control occurs without the prior written consent of Assignor, Assignor may terminate this Agreement by written notice to Assignee given at any time within one hundred eighty (180) days after Assignor first receives written notice of, or otherwise becomes aware of, the Change of Control. Upon such termination, all Assigned Rights shall revert to Assignor automatically...\" Disclosure Schedule Section 4.5 lists only: \"Consent of Stillbrook Streaming, Inc. under Section 18.3 (Assignment; Change in Control)...\"",
+            "reason": "The problem is present and still actionable. The 'Change of Control' definition in Section 1 covers any transfer of more than 50% of Assignee's voting stock. The SPA has Seller selling 100% of Copperwick's stock to Daboth, so the deal triggers Section 8.2. The prohibition and the termination right sit with Kestrelhaven, as Assignor, against the Company. An unconsented closing would let Kestrelhaven terminate and take back all North American rights in the 23 library titles. The SPA board consent and press release treat that library as a core asset Daboth is paying for. The folder does not cure the gap. Disclosure Schedule 4.5 lists only Stillbrook's consent. SPA 6.3 obliges Seller to seek only the listed consents. SPA 7.2(d) conditions Closing only on those listed consents. No Kestrelhaven consent or waiver appears anywhere. Daboth does have some indemnity protection: the omission likely breaches the SPA 4.4/4.5 representations, and SPA 9.2 indemnification applies. That protection is limited by the Basket and Cap and by survival only to the 120-day Escrow Release Date. Kestrelhaven's 180-day window runs from when it learns of the deal, so the reversion risk could outlast both. The folder is dated October 2026 and the deal has not closed, so Daboth can still require Kestrelhaven's consent as a closing deliverable or condition. The issue is live and harmful to the client."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.083,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
