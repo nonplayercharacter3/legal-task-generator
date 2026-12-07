@@ -468,3 +468,15 @@ Dated, append-only. One entry per iteration.
 - Started level 3: `draw-v4` (20 tasks: 11 dev/test-first then train, 246 criteria) and `chain_v4.sh` (PID 1884).
   Started a post-drop referee audit of 4 random v4 tasks (PID 2479) and queued the Opus strong-model check on 4 of
   the 11 unsolved v4 tasks (random seed 4: s88-m0003, s89-m0003, s90-m0001, s92-m0002) after the chain (PID 2478).
+
+## 2026-12-07 13:10, iteration 62
+- LAB chain for v4 done 12:35 (0 grading errors). Level 3 on 20 v4 tasks: all-pass 3 of 20 vs LAB 3 of 30; items
+  189 of 243 (77.8%) vs 86.1% (8.4 points, miss; bootstrap -19.1 to +2.9); per-task means 78.2% vs 81.8%; solved
+  once 11 of 22. Two v4 memos missing (no_tool_calls: s89-m0003, s93-m0003).
+- By kind, written v4 memos: issue 66/87, fact 22/24, format 24/35, negative 69/72. All 11 format fails: memo addressed
+  to the client, criterion says "addressed to the supervising partner" (instruction says "memo to me"). v3: 6 of the
+  same. With them passing: 200/243 = 82.3%.
+- Referee audit of 4 post-drop v4 tasks: 3 clean; s91-m0001 C6 C7 background facts (one_route); C4 genuine miss.
+- Strong check had labelled 0 (copies lacked task.json); restored task.json, stages_done.json, rubric.json from the
+  referee'd sources with label_pending, restarted as PID 32128.
+- Decision: v4 fails M4; cycle 3 = v5 (format criterion without an addressee).

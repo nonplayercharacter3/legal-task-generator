@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-07 12:15, autopilot iteration 61.
+Last updated: 2026-12-07 13:10, autopilot iteration 62.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -31,17 +31,24 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- v4 batch 89-96 ENDED 2026-12-07 11:53 (exit 0): 19 of 24 kept, every seed referee'd and on main (c0f9351).
-  v4 pool seeds 88-96: 22 tasks; labels 0.00: 11, 0.33: 2, 0.67: 4, 1.00: 5.
-- M4 level 3 for v4: `runs/lab_sample/chain_v4.sh`, PID 1884, log `runs/lab_sample/chain_v4.log`, started 12:05
-  (draw-v4: 20 tasks, set ours_v4, 246 criteria). Ends when `chain done` is in the log.
-- Level 1 referee audit, 4 random v4 tasks after drops (same referee as the batch's drop step): PID 2479,
-  `runs/audit_v4_s88-96`, log `runs/audit_v4_s88-96.log`.
-- Level 1 strong-model check (Opus solves once, 50 steps): s88-m0003, s89-m0003, s90-m0001, s92-m0002, in
-  `runs/strong_v4_s88-96`; `chain.sh` PID 2478 waits for PID 1884, then runs `ltg label`; log `chain.log` there.
-- Level 2 on v4 seeds 88-96 (22 tasks, `/tmp/v4stats`): documents median 8, folder words median 37,271 (pass),
-  checklist median 12 (soft miss, 20), instruction 71 words, naming every file 0%; stored labels all-pass 0.38 of 66
-  attempts, items 89.2% (issue 78.8%, fact 88.9%, negative 97.0%).
+- Level 1 strong-model check (Opus solves once, 50 steps) on s88-m0003, s89-m0003, s90-m0001, s92-m0002 in
+  `runs/strong_v4_s88-96`: restarted 12:45 as PID 32128 (log `chain.log` there). The first try labelled 0: the copies
+  lacked `task.json`, now restored from the referee'd source with `label_pending`.
+
+## M4 v4 result (2026-12-07): FAIL, cycle 3 (v5) next
+- Level 3 (LAB harness, 20 v4 tasks, 0 grading errors, 243 judge calls): all-pass 3 of 20 (15%) vs LAB 3 of 30 (10%)
+  pass; items 189 of 243 (77.8%) vs 86.1%: 8.4 points, MISS (bootstrap -19.1 to +2.9; per-task means 78.2% vs 81.8%);
+  solved once 11 of 22 (pass). 2 v4 tasks wrote no memo (Qwen stopped calling tools; LAB 3 of 30); without them on
+  both sides 83.0% vs 91.2%, still out.
+- Cause: format criteria pass 24 of 35 in written memos; all 11 fails are "addressed to the supervising partner"
+  (Qwen in LAB's harness addresses the client; v3 had 6 of the same). Our labeller passes format 99%. With those
+  11 passing, items 200 of 243 (82.3%), inside the bar. By kind (written memos): issue 75.9%, fact 91.7%, negative 95.8%.
+- Level 1: post-drop referee audit 3 of 4 clean (`runs/audit_v4_s88-96`); s91-m0001 C6, C7 are background-fact
+  criteria (recite a term, a closing date). Batch referee before drops 17 of 19.
+- Level 2: pass except checklist median 12 (soft).
+- Cycle 3 = v5 (the last before a `needs-sirui` issue): the rubric writer's format criterion asks for the memo
+  structure the instruction gives, never a named addressee. Then round of 3, batch of 8, evaluate.
+
 - Rejections read so far (2026-12-05): s90-m0002 issue_check (two-document issue findable from the side letter plus
   knowing the client; correct, known class), s90-m0003 and s94-m0003 consistency (drafter added a qualifier: a
   Quality Agreement proviso in the precedence order, a fallback court; correct, known class, now 5 in about 90
@@ -91,12 +98,9 @@ agent. Full definition of done: PROMPT.md.
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
 ## Next
-1. When PID 2478 ends (wait file): read `runs/lab_sample/chain_v4.log` (0 grading errors?), level 3 numbers from
-   `runs/lab_sample/summary.json` set ours_v4 vs lab (pooled and per-task mean, bootstrap as for v3), the audit's
-   `runs/audit_v4_s88-96/summary.json`, and the strong check (Opus fails the same item as Qwen 3 of 3: referee it,
-   drop if unfair). Decide M4 per the 2026-12-05 decision; commit summary.json and the audit summary.
-2. If v4 passes: post the lab mate a v4 batch order (508-515, `--referee-config`), start M5 batches (ours from 97).
-   If it fails: cycle 3 (the last before a `needs-sirui` issue).
+1. v5 PR (rubric writer: no addressee in the format criterion, behind a config key), `configs/pilot_generate_v5.toml`.
+2. When PID 32128 ends: read the strong check (Opus fails the same item as Qwen 3 of 3: referee it, drop if unfair).
+3. v5 round of 3 (seed 97), read every result, then batch of 8 (98-105), level 1 to 3 again.
 3. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).
 
 ## Needs Sirui
@@ -107,6 +111,8 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-07: v4 fails M4 (level 3 items 8.4 points out). Cycle 3 = v5 targets the one criterion class behind
+  the miss (format criteria demanding the addressee). Not editing v4 rubrics after the fact: v5 is measured fresh.
 - 2026-12-05 (Sirui She): the v3 0.4-point items miss is NOT a pass; EVALUATION.md level 3 bars stay as written and
   v4 decides M4. The pooled items comparison is noise-limited at 20 tasks (pulled up by LAB's 40-90 criterion
   rubrics): report the per-task mean beside it as a second view, never as a replacement bar. If v4 lands just outside
