@@ -1,0 +1,144 @@
+{
+  "matter_id": "s95-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 81
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Side Letter Section 2.1: \"Licensee shall not, and shall cause each of its Affiliates not to, directly or indirectly license, subscribe to, procure, develop, deploy or use any product lifecycle management, merchandise planning, supply-chain or retail analytics software, whether installed, hosted or provided as a service, from or by any person other than Licensor, anywhere in the world. This commitment applies during the Term and for a period of two (2) years after the expiration or termination of the Agreement for any reason (together, the \"Exclusivity Period\").\"",
+            "reason": "The covenant binds Leikoth, the firm's client, and it goes well beyond the deal recorded in the term sheet. Term Sheet Section 7 limits exclusivity to PLM software for North American design operations for 24 months. It expressly carves out non-North American Affiliates, merchandise planning, supply-chain, retail, e-commerce and analytics systems, legacy use, and replacement procurement before expiry. It also ends the exclusivity on termination for cause. The Side Letter instead covers all Affiliates worldwide, four software categories plus internal development (Section 2.3), and the full Term plus two years after any termination, including Leikoth's own termination for cause. That would block Leikoth from buying a replacement system when the license ends. Section 7.5 of the term sheet says no exclusivity binds Baivin, so the restriction is one-sided against the client. Nothing in the folder cuts it back. Agreement Section 1.4 ranks the Side Letter above the License Agreement. Amendment No. 1 Section 7.5 leaves the Side Letter unchanged. The term sheet is non-binding, so it cannot be relied on to limit the covenant. Section 10.7 adds injunctive relief, and the Side Letter is governed by New York law. The covenant is ongoing, and the latest dated document is March 2026, so the client can still raise it. It is a real and actionable problem for Leikoth."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Quality Agreement s.1.1: \"'Severity 1 Defect' means a Defect where the entire Platform is unavailable to all Authorized Users.\" It also says \"'Severity 2 Defect' means a Defect, other than a Severity 1 Defect, that renders any Core Module inoperable...\" License Agreement s.1.1: \"'Severity 1 Defect' means any Defect that renders any Core Module inoperable.\" License Agreement s.1.4: \"where the Quality Agreement and any other Transaction Document each address the classification of a Defect or the content of a Service Level, the Quality Agreement prevails as to defect classification and service levels.\" License Agreement s.13.3: \"Licensee may terminate this Agreement for cause ... if three (3) or more Severity 1 Defects affecting any Core Module occur in any rolling ninety (90) day period and are not resolved within the applicable Resolution Time.\"",
+            "reason": "The two documents define Severity 1 differently, and the License Agreement's precedence clause (s.1.4) makes the Quality Agreement's narrower whole-Platform-outage definition control defect classification. Under that definition, an outage of a single Core Module is a Severity 2 Defect. Leikoth is the Licensee and the only party holding the s.13.3 no-cure termination right. Repeated failures of one module, such as Merchandise Planning during a seasonal line build, would therefore not count toward the trigger. The clause's own wording ('Severity 1 Defects affecting any Core Module') assumes module-level outages would qualify, so the conflict empties Leikoth's main exit right for chronic module failures. The Term Sheet shows the parties intended this right for unresolved Severity 1 Defects. No other document cures the conflict: Amendment No. 1 changes neither the Severity definitions nor s.1.4, and s.7.5 of the Amendment expressly leaves the Quality Agreement unchanged. The problem remains actionable: it is a live drafting conflict that Leikoth can raise and fix by amendment, and no lapsed deadline or acceptance applies.",
+            "alone": {
+              "support_quality_agreement.md": {
+                "findable": false,
+                "evidence": "\"Severity 1 Defect\" means a Defect where the entire Platform is unavailable to all Authorized Users.",
+                "reason": "This document alone shows only that Severity 1 is defined narrowly as a total outage, with Core Module failures placed in Severity 2. Read by itself, that looks like ordinary support tiering. Recital B and Section 1.1 refer back to the License Agreement but do not show what that agreement says. The document does not reveal: (1) the License Agreement's broader Severity 1 definition covering any inoperable Core Module; (2) the Section 13.3 right to terminate for cause after three unresolved Severity 1 Defects in a rolling 90-day period; or (3) the Section 1.4 rule that the Quality Agreement prevails on defect classification. Without these, an associate could not see that the narrow definition overrides a client-favourable one and weakens Leikoth's termination remedy."
+              },
+              "software_license_agreement_leikoth_baivin.md": {
+                "findable": false,
+                "evidence": "Section 1.4: \"Quality Agreement prevails on defect classification and service levels. Accordingly, where the Quality Agreement and any other Transaction Document each address the classification of a Defect or the content of a Service Level, the Quality Agreement prevails as to defect classification and service levels.\"",
+                "reason": "On its own, the License Agreement looks favourable to Leikoth. Section 1.1 defines 'Severity 1 Defect' as any Defect that renders any Core Module inoperable, and Section 13.3 lets Leikoth terminate for cause if three or more unresolved Severity 1 Defects occur in a rolling 90-day period. Section 1.4 does carve out defect classification for the Quality Agreement, so a careful associate would flag that a Quality Agreement definition could override the Section 1.1 definition and should be checked. What this document cannot show is whether the Quality Agreement actually defines Severity 1 differently. The harm depends on that document defining Severity 1 as a whole-Platform outage for all users and placing Core Module failures in Severity 2. Without seeing that, the narrowing of the Section 13.3 trigger and the loss of Leikoth's exit right are only a possible risk, not a problem visible from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 12.2: \"Upon expiration of the Initial Term and each Renewal Term, this Agreement shall automatically renew for successive Renewal Terms unless either party delivers written notice of non-renewal to the other party during the Non-Renewal Window.\" Section 1.1: \"'Non-Renewal Window' means the fifteen (15) day period ending ninety (90) days before the end of the then-current Term.\" and \"'Renewal Term' means thirty-six (36) months.\"",
+            "reason": "The problem is present and it falls on Leikoth. Section 12.2 sets up automatic renewal, but the lengths sit only in the Section 1.1 definitions. The Initial Term runs three years from April 1, 2025, so it ends March 31, 2028. The only opt-out is a 15-day window ending about January 1, 2028, which means roughly mid-December 2027 to the turn of the year. If Leikoth misses that window, it is locked into a 36-month renewal at about US$684,000 a year or more, since Section 12.3 carries fees forward subject to indexation. The term sheet (Section 5.3–5.4 and Annex A) recorded 12-month renewal terms and a right to give notice at any time up to 90 days before expiry. The executed Agreement departs from that against Leikoth. The term sheet is non-binding and does not cure the problem. Amendment No. 1 does not change these definitions, and nothing else in the folder does either. The latest date in the folder is March 2026, so the window has not opened yet. Leikoth can still act, by seeking an amendment or by calendaring the window."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Amendment Section 2.1: \"the definition of 'Data Protection Obligations' in Section 1.1 of the Agreement is deleted in its entirety and replaced with the following: 'Data Protection Obligations' means Licensor's obligations under Section 4 (Processing on Instructions) of the DPA.\" Agreement Section 11.3: \"The limitations and exclusions in Sections 11.1 and 11.2 shall not apply to: ... (c) Licensor's breach of its Data Protection Obligations.\" Agreement Section 9.1: \"Confidential Information does not include Licensee Data, which is governed by Section 8 and the DPA.\"",
+            "reason": "The problem is present and hurts Leikoth. Under the original Section 1.1, 'Data Protection Obligations' covered all of Baivin's DPA obligations, expressly including the security and breach-notification duties in DPA Section 6. Those were therefore uncapped under Section 11.3(c). Amendment Section 2.1 presents this as a routine definition update and never mentions the cap, but it narrows the term to DPA Section 4 (processing on instructions) only. Section 2.2 applies the new definition to every reference in the Agreement, and Amendments rank first in the order of precedence under Section 1.4. Section 9.1 removes Licensee Data from Confidential Information, so a data breach cannot be treated as an uncapped confidentiality breach instead. The result is that Baivin's ordinary negligent security failures and late breach notices now fall under the 12-month fee cap in Section 11.2 and the consequential-damages exclusion in Section 11.1. Only gross negligence or wilful misconduct escapes the cap. This contradicts the term sheet, which agreed that Baivin's DPA breaches, including security and breach notification, would be uncapped. Nothing in the folder cures this. Section 7.5 leaves the DPA unamended, and Baivin's US$10M cyber insurance does not change the contractual cap. The Amendment's signature blocks are blank, so Leikoth can still reject or revise Section 2. Even if it has been signed, Leikoth can still seek a correction, so the point remains actionable.",
+            "alone": {
+              "amendment_no_1_license_agreement.md": {
+                "findable": false,
+                "evidence": "\"Data Protection Obligations\" means Licensor's obligations under Section 4 (Processing on Instructions) of the DPA.",
+                "reason": "On its own, the amendment shows only that the definition of 'Data Protection Obligations' is replaced with a narrow one limited to DPA Section 4, and that every reference in the Agreement now uses the new meaning (Section 2.2). It does not state the old definition, so a reader cannot tell that the term was narrowed or that DPA security and breach-notification duties were dropped. It also never mentions the liability cap, Section 11.3, or that the term marks out an uncapped carve-out. Nor does it show that Licensee Data is excluded from Confidential Information. Without the License Agreement, an associate would see a reworded definition but not that it moves data-breach liability under the 12-month fee cap to Leikoth's detriment."
+              },
+              "software_license_agreement_leikoth_baivin.md": {
+                "findable": false,
+                "evidence": "\"Data Protection Obligations\" means all of Licensor's obligations under the DPA, including the security and breach-notification obligations set out in Section 6 of the DPA.",
+                "reason": "Reading only the License Agreement, the carve-out looks favorable to Leikoth. Section 11.3(c) removes Licensor's breach of its Data Protection Obligations from the 12-month fee cap, and Section 1.1 defines those obligations broadly as all DPA obligations, expressly including the security and breach-notification duties in DPA Section 6. A security breach exposing Licensee Data is therefore uncapped on this document's face. The document does show Section 1.4 (Amendments rank first in precedence) and Section 9.1 (Licensee Data is not Confidential Information). Neither is harmful unless an amendment changes the definition. The harmful step is Amendment No. 1, which narrows the definition to DPA Section 4 (Processing on Instructions) only. That amendment appears only in the other document. Without it, an associate would see no gap putting security failures under the cap."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.072,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
