@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "train",
-  "solver_pass_rate": null,
+  "solver_pass_rate": 0.667,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 2,
+      "pass_rate": 0.667
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -139,8 +153,65 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 0.667,
+        "unsolved": false,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 2,
+            "pass_rate": 0.667
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 39,
+              "files_opened": [
+                "amendment_no1_license_agreement.md",
+                "fapun_lamir_software_license_agreement.md",
+                "lamir_certificate_of_insurance.md",
+                "quality_agreement_gdp_temperature_control.md",
+                "service_level_schedule.md",
+                "statement_of_work_no1_thermatrack_deployment.md",
+                "steering_committee_meeting_notes_2026-09.md"
+              ]
+            },
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 39,
+              "files_opened": [
+                "amendment_no1_license_agreement.md",
+                "fapun_lamir_software_license_agreement.md",
+                "lamir_certificate_of_insurance.md",
+                "quality_agreement_gdp_temperature_control.md",
+                "service_level_schedule.md",
+                "statement_of_work_no1_thermatrack_deployment.md",
+                "steering_committee_meeting_notes_2026-09.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C5"
+              ],
+              "steps": 39,
+              "files_opened": [
+                "amendment_no1_license_agreement.md",
+                "fapun_lamir_software_license_agreement.md",
+                "lamir_certificate_of_insurance.md",
+                "quality_agreement_gdp_temperature_control.md",
+                "service_level_schedule.md",
+                "statement_of_work_no1_thermatrack_deployment.md",
+                "steering_committee_meeting_notes_2026-09.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
