@@ -455,3 +455,16 @@ Dated, append-only. One entry per iteration.
 - Wrote `runs/lab_sample/chain_v4.sh` (copy of chain_v3 for set ours_v4; local only) for level 3 after the batch.
 - Lab mate: #36 open and assigned, no reply since 2026-11-23; no open PRs.
 - s96-m0003 rejected at issue_check: I4 (Specified Matter carve-out narrowed by Schedule 9.2(d)) findable from the schedule alone; correct, known class. Seed 96 labels started 11:28 (2 tasks). Batch commit a8ef66d's push raced this iteration's; pushed it by hand.
+
+## 2026-12-07 12:15, iteration 61
+- v4 batch 89-96 ended 11:53, exit 0: 19 of 24 kept (seed 96: 2 of 3, labels 1.00 and 0.67, referee dropped one
+  unfair criterion on one task, c0f9351). Closed #66 (laptop awake until the batch ended).
+- Level 2 on v4 seeds 88-96, 22 tasks (`scripts/dataset_stats.py`, no model calls): documents median 8 (6 to 10),
+  folder words median 37,271 (27,246 to 52,182), criteria median 12 (11 to 14), instruction median 71 words, naming
+  every file 0%, issues median 5, 10 issue types. Stored labels: all-pass 25 of 66 attempts (0.38), items 804 grades
+  at 89.2% (issue 78.8%, fact 88.9%, negative 97.0%, format 99.2%).
+- Batch referee (drop step, every v4 seed 89-96): 17 of 19 clean before drops; always-failed criteria 11 genuine
+  misses, 1 too strict, 0 broken.
+- Started level 3: `draw-v4` (20 tasks: 11 dev/test-first then train, 246 criteria) and `chain_v4.sh` (PID 1884).
+  Started a post-drop referee audit of 4 random v4 tasks (PID 2479) and queued the Opus strong-model check on 4 of
+  the 11 unsolved v4 tasks (random seed 4: s88-m0003, s89-m0003, s90-m0001, s92-m0002) after the chain (PID 2478).

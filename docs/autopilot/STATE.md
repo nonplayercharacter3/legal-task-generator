@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-07 11:35, autopilot iteration 60.
+Last updated: 2026-12-07 12:15, autopilot iteration 61.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -31,20 +31,17 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- v4 batch seeds 89-96: PID 50793, log `runs/batch_v4_89_96.log`, started 2026-12-03 12:04; generates, labels,
-  referees and commits each seed to main by itself. Seeds 89-94 generated and on main (89: 3/3, 90: 1/3, 91: 3/3,
-  92: 2/3, 93: 3/3, 94: 2/3 at 3323595); referee ran clean on 89-93; seed 94 labelling since 15:38 on 2026-12-05.
-  Was stalled by clamshell sleep 2026-12-05 17:31 to 2026-12-06 18:15; the laptop is awake on AC again since 18:15
-  Seeds 94-95 done (95: 3/3, labels 624e95c, referee clean on 95, 1 of 2 on 94). Seed 96: 2 of 3 accepted, m0003 hit
-  a usage limit 2026-12-06 21:16; the laptop then slept 21:46 to 2026-12-07 11:26; resumed, m0003 rejected
-  (a8ef66d); seed 96 labels started 11:28.
-  Expected end about 13:30 (labels plus referee). Then run `runs/lab_sample/chain_v4.sh` (written, not started)
-  after `scripts/lab_sample.py draw-v4`.
-  Interim level 2 on v4 seeds 88-94 (17 tasks, no model calls): documents median 7, folder words median 37,043
-  (pass), checklist median 12, instruction 71 words, naming every file 0%; labels (15 tasks) all-pass 0.33, items 89.6%.
-  Its referee step has the old code: if the log says "referee failed", rerun
-  `scripts/referee_audit.py configs/pilot_generate_v4.toml runs/.referee/pilot<seed>_v4 runs/pilot<seed>_v4 --drop`
-  and commit the drops (as f585f0e).
+- v4 batch 89-96 ENDED 2026-12-07 11:53 (exit 0): 19 of 24 kept, every seed referee'd and on main (c0f9351).
+  v4 pool seeds 88-96: 22 tasks; labels 0.00: 11, 0.33: 2, 0.67: 4, 1.00: 5.
+- M4 level 3 for v4: `runs/lab_sample/chain_v4.sh`, PID 1884, log `runs/lab_sample/chain_v4.log`, started 12:05
+  (draw-v4: 20 tasks, set ours_v4, 246 criteria). Ends when `chain done` is in the log.
+- Level 1 referee audit, 4 random v4 tasks after drops (same referee as the batch's drop step): PID 2479,
+  `runs/audit_v4_s88-96`, log `runs/audit_v4_s88-96.log`.
+- Level 1 strong-model check (Opus solves once, 50 steps): s88-m0003, s89-m0003, s90-m0001, s92-m0002, in
+  `runs/strong_v4_s88-96`; `chain.sh` PID 2478 waits for PID 1884, then runs `ltg label`; log `chain.log` there.
+- Level 2 on v4 seeds 88-96 (22 tasks, `/tmp/v4stats`): documents median 8, folder words median 37,271 (pass),
+  checklist median 12 (soft miss, 20), instruction 71 words, naming every file 0%; stored labels all-pass 0.38 of 66
+  attempts, items 89.2% (issue 78.8%, fact 88.9%, negative 97.0%).
 - Rejections read so far (2026-12-05): s90-m0002 issue_check (two-document issue findable from the side letter plus
   knowing the client; correct, known class), s90-m0003 and s94-m0003 consistency (drafter added a qualifier: a
   Quality Agreement proviso in the precedence order, a fallback court; correct, known class, now 5 in about 90
@@ -94,15 +91,15 @@ agent. Full definition of done: PROMPT.md.
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
 ## Next
-1. When the v4 batch 89-96 ends (wait file): check every seed's referee step ran (grep
-   "referee" in the log) and its results are on main.
-2. Then: level 2 stats (`scripts/dataset_stats.py`), level 1 (strong-model check on unsolved + referee audit of 4),
-   level 3 (draw 20 v4 tasks, seed 88-96, through the LAB harness, as `runs/lab_sample/chain_v3.sh`). Decide M4.
-3. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05); do not label them here. If v4 passes,
-   his next order is a v4 batch on seeds 508-515 with `--referee-config` (needs his Claude plan for the referee).
+1. When PID 2478 ends (wait file): read `runs/lab_sample/chain_v4.log` (0 grading errors?), level 3 numbers from
+   `runs/lab_sample/summary.json` set ours_v4 vs lab (pooled and per-task mean, bootstrap as for v3), the audit's
+   `runs/audit_v4_s88-96/summary.json`, and the strong check (Opus fails the same item as Qwen 3 of 3: referee it,
+   drop if unfair). Decide M4 per the 2026-12-05 decision; commit summary.json and the audit summary.
+2. If v4 passes: post the lab mate a v4 batch order (508-515, `--referee-config`), start M5 batches (ours from 97).
+   If it fails: cycle 3 (the last before a `needs-sirui` issue).
+3. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).
 
 ## Needs Sirui
-- #66 (2026-12-04, re-asked 2026-12-06 after a clamshell stall): keep the laptop on AC with the lid open until the v4 batch ends; close #66 when it ends.
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - #56 closed 2026-12-03: batches now resume by themselves after the laptop sleeps (PR #60); lid open still saves hours.
 - #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.
