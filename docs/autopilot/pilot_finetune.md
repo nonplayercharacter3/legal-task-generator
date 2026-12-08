@@ -1,14 +1,19 @@
 # M6 plan: usefulness pilot fine-tune (EVALUATION.md level 4)
 
-Written 2026-11-27 by the autopilot, before anything runs. Nothing here has run yet.
+Written 2026-11-27 by the autopilot, before anything runs; model changed to Qwen 27B on 2026-12-07 (Sirui She: the lab
+trains Qwen 27B, so the pilot should measure that model). Nothing here has run yet.
 
 ## Question
-Does supervised fine-tuning on our tasks move a small open model's LAB score, and does the hardened generator (v3,
+Does supervised fine-tuning on our tasks move Qwen 27B's LAB score (the model the lab will train), and does the hardened generator (v3,
 or whichever version passes M4) help more than v1?
 
 ## Model
-Qwen3-4B (instruct, thinking off), the size the post-training agent's examples use. Measured before training with the
-same settings as after.
+Qwen3.8-27B, the same model as `qwen3-small` (our labeller and the M3 baseline), trained from its bf16 weights.
+Measured before training with the same serving and settings as after: base and adapter on the same vLLM pod, same
+`reasoning_effort` as M3 ("low"). M3's NRP numbers are a cross-check for the base model, not the "before" score,
+because NRP's hosted copy may differ in quantization or settings.
+
+**Fallback:** Qwen3-4B (instruct, thinking off) as a proxy, only if 27B is blocked as below. Record which ran and why.
 
 ## Data
 - **Arm A (hardened):** the train split of the passing version, at least 150 tasks, from `build_handoff.py`'s
@@ -20,30 +25,38 @@ same settings as after.
 - Dev split for early stopping; our test split and the LAB sample are never trained on.
 
 ## Context length (the main technical risk)
-v3 user turns are 31,600 to 43,800 words, about 45k to 62k tokens at 1.4 tokens per word, plus a memo of a few
-thousand. Qwen3-4B is 32k native, 128k with YaRN rope scaling. So:
+v3 and later user turns are 31,600 to 43,800 words, about 45k to 62k tokens at 1.4 tokens per word, plus a memo of a
+few thousand. Check the 27B model card's native context first; if it is under 64k, use YaRN as below (Qwen3-4B, the
+fallback, is 32k native, 128k with YaRN). So:
 - train with YaRN factor 4 (`rope_scaling = {type: yarn, factor: 4, original_max_position_embeddings: 32768}`) and a
   64k sequence cap, gradient checkpointing and flash attention; serve with the same rope setting;
 - v1 tasks (about 22k tokens) fit natively, so arm B also tells whether YaRN itself costs score (compare arm B's
   base model with and without YaRN on our test split, one extra cheap eval).
-- If 64k LoRA does not fit on one A100 80GB at batch 1, record it as blocked; do not shorten the documents (that
-  changes the task). Sequence parallelism over 2 GPUs is the fallback, only after a measured run.
+- Memory at 64k on 27B: base weights in 4-bit (QLoRA, about 15 GB), gradient checkpointing, flash attention, and
+  logits only for the assistant turn (or a fused linear cross-entropy such as Liger's): full-sequence logits alone are
+  about 64k x 152k vocabulary, tens of GB.
+- Fit order, each step only after a measured run of the one before: (1) QLoRA on 1 A100 80GB at batch 1;
+  (2) QLoRA sharded over 2 A100s (FSDP) or sequence parallelism; (3) the Qwen3-4B fallback. Never shorten the
+  documents (that changes the task).
 
 ## Method
-LoRA SFT (rank 16, alpha 32, all linear layers), loss on the assistant turn only, learning rate 1e-4, 3 epochs,
+QLoRA SFT (4-bit NF4 base, bf16 compute; rank 16, alpha 32, all linear layers), loss on the assistant turn only, learning rate 1e-4, 3 epochs,
 batch 1 with gradient accumulation 8, keep the checkpoint with the lowest dev loss. `transformers` + `peft` + `trl`,
-pinned versions, installed in the Job's start command.
+`bitsandbytes`; pinned versions, installed in the Job's start command.
 
 ## Compute (NRP rules in PROMPT.md)
 - Read https://nrp.ai/llms.txt before writing any YAML, and follow it.
-- Training: one Kubernetes **Job**, 1 A100 80GB, requests from a first measured run (start: 8 CPU, 48Gi), limits
+- Training: one Kubernetes **Job**, 1 A100 80GB (2 if the fit order says so), requests from a first measured run
+  (start: 8 CPU, 64Gi; the 27B bf16 weights, about 54 GB, are quantized on load), limits
   within 20% of requests, no `sleep` anywhere, the script ends when training ends. Base weights and outputs on PVC
-  `ltg-hf-cache`. Check GPU use stays above 40% (`nvidia-smi` in the pod) in the first 10 minutes; if it does not,
+  `ltg-hf-cache`; save a checkpoint to the PVC every 30 minutes so a preempted Job resumes. Check GPU use stays above 40% (`nvidia-smi` in the pod) in the first 10 minutes; if it does not,
   stop and fix before going on.
 - Evaluation: the vLLM pod from `deploy/nautilus/vllm-qwen.yaml` with the base model and `--enable-lora`, serving base
   and adapter at once, deleted as soon as the evals end (and after 30 idle minutes at most).
-- Expected: training about 1.5 to 2 hours per arm (150 tasks x about 50k tokens x 3 epochs, about 22M tokens);
-  evaluation about 3 hours per model (see below). Total about 2 days of wall time with queueing, 3 models.
+- Expected (27B, rough, to be replaced by the first measured run): arm A about 12 to 20 hours (150 tasks x about 50k
+  tokens x 3 epochs, about 22M tokens, QLoRA on one A100); arm B (87 v1 tasks x about 22k tokens) about 3 to 6 hours.
+  Evaluation about 3 to 5 hours per model (27B is slower to serve than 4B). Total about 3 to 4 days of wall time with
+  queueing, 3 models (base, B, A).
 
 ## Measures (before and after, same settings)
 - (a) our test split through `grade/evaluate.py` (frozen grader, greedy, 12k new tokens): all-pass and item rate.
@@ -62,6 +75,8 @@ under about 10 all-pass points is noise: report item rates and bootstrap interva
 ## Order
 1. Arm B now-ish (after the current generation batch, so the judge does not compete): base-model evals (a, b, c),
    train on v1, re-eval. This proves the pipeline.
+   Before training, a 10-minute fit test: one 64k-token step on the Job's GPU, peak memory recorded here; walk the fit
+   order above until one fits.
 2. Arm A once M5 has 150 train tasks of the passing version: train, eval.
 3. Write the result into `docs/research/` and STATE.md; if the cluster cannot schedule the Job within two days of
    trying, record that and open a `needs-sirui` issue.
