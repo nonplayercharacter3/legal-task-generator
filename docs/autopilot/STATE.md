@@ -88,8 +88,8 @@ agent. Full definition of done: PROMPT.md.
   all-pass -13 to +25 points, items -11.8 to +6.4.
 
 ## Next
-1. When PID 57619 ends: read every seed 98-105 rejection, then level 1 (referee audit of 4, strong check on 4
-   unsolved), level 2 (`scripts/dataset_stats.py`), level 3 (20 v5 tasks through LAB's harness, dev and test first).
+1. When PID 57619 ends: read every seed 98-105 rejection, then level 1 (post-drop referee audit of at least
+   10 v5 tasks, strong check on 4 unsolved; see Decisions 2026-12-08), level 2 (`scripts/dataset_stats.py`), level 3 (20 v5 tasks through LAB's harness, dev and test first).
    One heavy Opus job at a time: level 3 and the strong check after the batch.
 2. If v5 fails M4: open a `needs-sirui` issue with the numbers (third failed cycle), keep working on M6 prep and M7.
 3. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).
@@ -104,6 +104,11 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-08 (Sirui She): level 1 for v5 audits at least 10 random accepted v5 tasks after the batch's drops (still
+  within EVALUATION.md's "10%, at least 3"; the 90% bar is unchanged): 4 tasks let one item decide it. The M4
+  write-up also reports the batch referee's drop rate per seed (tasks with a drop, items dropped, by problem kind).
+  Seed 99 had a drop in 3 of 3 tasks (5 items: background-fact and one-route), which v5 does not target; if the
+  audit fails on that class again, it is the next defect class to fix.
 - 2026-12-08: run the M6 fit test now, during the batch: it uses the GPU only, no Claude usage. Model facts from its
   HF config: `qwen3_5`, hybrid linear and full attention, native context 262k (no YaRN), vocab 248k (loss on the memo only).
 - 2026-12-07 (Sirui She): the lab plans to train Qwen 27B, the labelling model; no second labeller is needed. The
