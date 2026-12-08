@@ -484,3 +484,13 @@ Dated, append-only. One entry per iteration.
   `configs/pilot_generate_v5.toml`), CI green, merged 715b8b5; worktree and branch removed.
 - Chained the v5 round of 3 on seed 97 after the strong check (`runs/chain_v5_s97.sh`, PID 37337). Laptop on AC.
 - Lab mate: #36 open and assigned, no reply since the 2026-12-05 ping; order (label 500-507) unchanged.
+
+## 2026-12-07 16:35, iteration 63
+- Strong check (Opus, 1 attempt, 50 steps) on 4 unsolved v4 tasks: s90-m0001 1.00, s92-m0002 1.00, s88-m0003 0.00
+  (fails C6, a background fact Qwen failed 1 of 3), s89-m0003 0.00 (fails C5, an issue Qwen passed). Qwen's
+  always-failed items (s88 C3, s89 C1) Opus passed, so none goes to the referee.
+- v5 round seed 97 ended 16:26 (results, labels, referee drops committed by `ltg batch`: 0b98200, bd86e67, 2994da7):
+  2 of 3 accepted, labels 0.00 and 0.00, format criteria without an addressee. s97-m0001 rejected at rubric_trace
+  (negative C10 names two distractors; correct, first in about 120 rejections).
+- Started v5 batch seeds 98-105 (PID 57619, `runs/batch_v5_s98-105.log`). Laptop on AC, 100%.
+- Lab mate: #36 open and assigned, no reply; order unchanged.

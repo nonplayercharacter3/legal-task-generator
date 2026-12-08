@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-07 13:25, autopilot iteration 62.
+Last updated: 2026-12-07 16:35, autopilot iteration 63.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -14,7 +14,8 @@ agent. Full definition of done: PROMPT.md.
 
 ## Where things are (2026-12-03)
 - Pool: v1 87 tasks (too easy, too small), v2 33 ours + 20 lab mate's (unlabelled), v3 about 79 (seeds 62-87).
-- v3 failed M4 narrowly (see below); v4 is hardening cycle 2. Round seed 88: 3 of 3 accepted, sound; batch 89-96 runs now.
+- v3 and v4 failed M4 (see below); v5 is hardening cycle 3 (the last before `needs-sirui`). Round seed 97: 2 of 3
+  accepted, format criteria carry no addressee; batch 98-105 runs now.
 - LAB baseline done (M3). `ltg batch` has a referee step (`--referee-config`, PR #64).
 - Handoff code exists (`scripts/build_handoff.py`, `scripts/handoff_evaluate.py`). M6 plan in `docs/autopilot/pilot_finetune.md`.
 - kubectl works again since 2026-11-27; no ltg pods or jobs in `ecepxie`.
@@ -24,18 +25,23 @@ agent. Full definition of done: PROMPT.md.
 - [x] M1 `ltg batch` command: PR #39 (tests in `tests/test_batch.py`, README section); lab mate told on #36
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
-- [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): seed 97 next
+- [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): seed 97 2 of 3, batch 98-105 running
 - [ ] M5 250 tasks on the passing version, test split at least 30
 - [ ] M6 Usefulness pilot fine-tune: plan written (`docs/autopilot/pilot_finetune.md`); arm B (v1 control) first, after the batch
 - [ ] M7 Handoff package and notes for Pengtao
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- Level 1 strong-model check (Opus solves once, 50 steps) on s88-m0003, s89-m0003, s90-m0001, s92-m0002 in
-  `runs/strong_v4_s88-96`: restarted 12:45 as PID 32128 (log `chain.log` there). The first try labelled 0: the copies
-  lacked `task.json`, now restored from the referee'd source with `label_pending`.
-- v5 round of 3, seed 97 (`runs/pilot97_v5`, labels and referee step): `runs/chain_v5_s97.sh`, PID 37337, log
-  `runs/chain_v5_s97.log`; waits for PID 32128, then `ltg batch` commits results itself. Ends with `chain done`.
+- v5 batch seeds 98-105 (`runs/pilot{seed}_v5`, labels and referee step, commits each seed itself): PID 57619, log
+  `runs/batch_v5_s98-105.log`, started 16:28. v4's batch of 8 took about 20 hours; expect the end around 2026-12-08 noon.
+
+## v5 round, seed 97 (2026-12-07)
+- 2 of 3 accepted (s97-m0002 test, s97-m0003 train), both labelled 0.00 by Qwen; 0 model errors. Rubrics 11 and 12
+  criteria, 4 negatives each; format criteria ask for the memo structure, no addressee (v5 works as meant).
+- Referee: always-failed criteria 2 genuine misses, 1 too strict (dropped, s97-m0003, 2994da7).
+- s97-m0001 rejected at rubric_trace: negative C10 names distractors (the de-icing agreement, the cart lease have a
+  change-of-control trigger). Correct by the rule since 2026-10-18; first of about 120 rejections. With 3-4
+  negatives per rubric it may grow: if it recurs, drop that criterion in code instead of rejecting the matter.
 
 ## M4 v4 result (2026-12-07): FAIL, cycle 3 (v5) next
 - Level 3 (LAB harness, 20 v4 tasks, 0 grading errors, 243 judge calls): all-pass 3 of 20 (15%) vs LAB 3 of 30 (10%)
@@ -45,6 +51,9 @@ agent. Full definition of done: PROMPT.md.
 - Cause: format criteria pass 24 of 35 in written memos; all 11 fails are "addressed to the supervising partner"
   (Qwen in LAB's harness addresses the client; v3 had 6 of the same). Our labeller passes format 99%. With those
   11 passing, items 200 of 243 (82.3%), inside the bar. By kind (written memos): issue 75.9%, fact 91.7%, negative 95.8%.
+- Level 1 strong check (Opus solves once, 4 unsolved v4 tasks): passes s90-m0001 and s92-m0002; fails s88-m0003
+  on C6 (background fact, Qwen 1 of 3) and s89-m0003 on C5 (an issue Qwen found). Qwen's always-failed items (s88 C3,
+  s89 C1) Opus passed: nothing to send to the referee.
 - Level 1: post-drop referee audit 3 of 4 clean (`runs/audit_v4_s88-96`); s91-m0001 C6, C7 are background-fact
   criteria (recite a term, a closing date). Batch referee before drops 17 of 19.
 - Level 2: pass except checklist median 12 (soft).
@@ -100,10 +109,10 @@ agent. Full definition of done: PROMPT.md.
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
 
 ## Next
-1. v5 merged (PR #68, 715b8b5): `spec.format_addressee = false` in `configs/pilot_generate_v5.toml`.
-2. When PID 32128 ends: read the strong check (Opus fails the same item as Qwen 3 of 3: referee it, drop if unfair).
-3. When PID 37337 ends: read every seed-97 result (format criteria carry no addressee? rejections' causes), then
-   batch of 8 v5 seeds 98-105, then level 1 to 3 again (level 3 on 20 v5 tasks).
+1. When PID 57619 ends: read every seed 98-105 rejection, then level 1 (referee audit of 4, strong check on 4
+   unsolved), level 2 (`scripts/dataset_stats.py`), level 3 (20 v5 tasks through LAB's harness, dev and test first).
+   One heavy Opus job at a time: level 3 and the strong check after the batch.
+2. If v5 fails M4: open a `needs-sirui` issue with the numbers (third failed cycle), keep working on M6 prep and M7.
 3. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).
 
 ## Needs Sirui
