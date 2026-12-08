@@ -13,7 +13,7 @@ Backend: `claude_sdk`. Accepted **1 of 3** candidate matters.
 | rubric_trace | 1 | 1 | 0 | 0 |
 | rubric_tests | 1 | 1 | 0 | 0 |
 | decontamination | 1 | 1 | 0 | 0 |
-| solver_check | 1 | 0 | 0 | 1 |
+| solver_check | 1 | 1 | 0 | 0 |
 
 ## Difficulty
 
@@ -21,14 +21,15 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
+| qwen3-small | 1 | 0.00: 1 |
 
-**1 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+**1 accepted task(s) are marked unsolved (no attempt passed): check they are not broken.**
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
-| s98-m0001 | accepted (label pending) | train |  |  |
+| s98-m0001 | accepted (unsolved) | train | qwen3-small 0.00 |  |
 | s98-m0002 | rejected at ledger_schema |  |  | errors: ["issue I4 contradicts F10 inside D1, the document that states it; a contradiction needs the fact stated in a different document, otherwise leave it out |
 | s98-m0003 | rejected at consistency |  |  | mismatches: [{"fact": "F8", "key": "Order of precedence", "filename": "stock_purchase_agreement.md", "ledger": "SPA prevails over the TSA and Disclosure Schedul |
 
@@ -51,6 +52,7 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 1 | 1320 | 172 | 0 |
 | issue_solo_verifier | 6 | 102763 | 3427 | 0 |
 | issue_verifier | 5 | 615209 | 4260 | 0 |
-| judge | 3 | 20623 | 2384 | 0 |
+| judge | 7 | 70225 | 6192 | 0 |
 | ledger_writer | 4 | 21066 | 64506 | 0 |
 | rubric_writer | 1 | 7741 | 2465 | 0 |
+| solver | 161 | 5180858 | 69368 | 0 |
