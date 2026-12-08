@@ -1,0 +1,144 @@
+{
+  "matter_id": "s101-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Escrow Agreement §9.2: \"This Agreement, and all claims, disputes and causes of action arising out of or relating to this Agreement, including any dispute concerning the holding, investment or release of the Escrow Funds, are governed by and shall be construed in accordance with the laws of the State of New York ... Each party irrevocably submits to the exclusive jurisdiction of the state courts of the State of New York sitting in the Borough of Manhattan ... and the United States District Court for the Southern District of New York.\" APA §11.3: \"If there is any conflict or inconsistency between this Agreement and any Ancillary Agreement, this Agreement prevails. However, the Escrow Agreement controls with respect to the holding, investment and release of the Escrow Funds.\"",
+            "reason": "The problem is present and still actionable.\n\n**The conflict.**\n- APA §11.8 picks Delaware law.\n- APA §11.9 makes the Delaware Court of Chancery the exclusive forum for all disputes, \"including any claim for indemnification under Article IX.\"\n- Escrow Agreement §9.2 picks New York law and makes the Manhattan state and federal courts the exclusive forum, expressly including disputes over \"release of the Escrow Funds.\"\n- APA §11.3 would normally let the APA prevail over an Ancillary Agreement. Here it carves out the Escrow Agreement for \"holding, investment and release of the Escrow Funds,\" so the New York clause governs release fights rather than being overridden.\n\n**Why this hurts Buyer.**\n- Buyer is the claimant. If Seller delivers an Objection Notice under §4.2(b), the disputed amount stays in escrow until there are Joint Written Instructions or a Final Order (§4.2(d), §4.3).\n- Buyer must therefore win on the merits of its indemnity claim in Delaware. It may then still face a separate New York proceeding over release of the funds.\n- The Escrow Agent can also interplead under §6.6 \"in any court described in Section 9.2,\" which means New York.\n- The result is a risk of parallel proceedings, inconsistent rulings and delay in reaching the $4.85M escrow. That escrow is Buyer's primary security, since APA §9.6 requires indemnity amounts to be satisfied first from the Escrow Funds.\n\n**Nothing in the folder cures it.**\n- §9.2 is not limited to claims against the Escrow Agent.\n- The Escrow Agreement has no deference to Delaware for merits determinations.\n\n**Still actionable.**\n- The Escrow Agreement is an undated, unsigned draft to be executed at Closing.\n- The Board approved it only \"substantially in the form presented,\" with changes allowed.\n- Buyer's counsel can still align the forum and governing law or narrow §9.2 to Escrow Agent matters.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "9.2 Governing Law; Jurisdiction. This Agreement, and all claims, disputes and causes of action arising out of or relating to this Agreement, including any dispute concerning the holding, investment or release of the Escrow Funds, are governed by and shall be construed in accordance with the laws of the State of New York ... Each party irrevocably submits to the exclusive jurisdiction of the state courts of the State of New York sitting in the Borough of Manhattan ... and the United States District Court for the Southern District of New York",
+                "reason": "The Escrow Agreement shows only its own choices: New York law, exclusive New York courts, and the Escrow Agent's right to interplead in those courts (Section 6.6). It ties claims to Article IX of the Purchase Agreement but never says what law or forum governs the Purchase Agreement. Nothing here shows that the APA picks Delaware law and the Delaware Court of Chancery as the exclusive forum. Nothing here shows the APA Section 11.3 precedence carve-out that leaves escrow release under this clause. Without those APA terms, a New York clause in an escrow agreement looks routine. The split-forum risk to Buyer, with parallel proceedings, inconsistent rulings and delayed access to the escrow, can only be seen with the APA in hand."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.3: \"However, the Escrow Agreement controls with respect to the holding, investment and release of the Escrow Funds.\" Section 11.9: \"Any legal suit, action or proceeding arising out of or relating to this Agreement ... including any claim for indemnification under Article IX, shall be instituted exclusively in the Court of Chancery of the State of Delaware.\"",
+                "reason": "The APA alone shows three things. It selects Delaware law (11.8). It makes the Court of Chancery the exclusive forum, including for indemnification claims (11.9). And it cedes control of escrow release to the Escrow Agreement (11.3). A careful associate would see that escrow release has been handed to a separate document. They might flag the general risk that its forum and law clauses could differ. But the APA does not say what law or forum the Escrow Agreement uses. Nothing here shows that it selects New York law or Manhattan courts. The APA only describes the Escrow Agreement as 'substantially in the form agreed by the Parties.' The actual conflict, with parallel Delaware and New York proceedings and possible interpleader in New York, depends on Escrow Agreement Section 9.2, which is not in this document. The problem therefore cannot be confirmed from the APA alone."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "APA §5.9(b): Buyer may deliver an Environmental Objection Notice \"within thirty (30) days after Seller delivers the Phase I Environmental Site Assessment to Buyer (the \"Environmental Review Period\").\" APA §5.9(d): \"If Buyer does not deliver an Environmental Objection Notice before the expiration of the Environmental Review Period, Buyer shall be deemed to have accepted the environmental condition of the Real Property. In that case, all Pre-Closing Environmental Liabilities relating to the Real Property shall constitute Assumed Liabilities ... and shall not be subject to indemnification under Section 9.2.\" Board Consent §1.6: the Elkton Phase I \"was delivered by Seller on March 3, 2026\". Resolution 3, §4.2, dated April 14, 2026: officers are \"authorized and directed ... to prepare and deliver to Seller an Environmental Objection Notice under Section 5.9(b).\"",
+            "reason": "Read together, the documents show the problem. The Phase I was delivered March 3, 2026, so the 30-day Environmental Review Period closed on April 2, 2026. The board did not direct an objection notice until April 14, and nothing in the folder shows a notice was delivered within the window. Under §5.9(d), Buyer, the firm's client, is therefore deemed to have accepted the identified contamination. That acceptance has three effects: (1) the contamination liabilities become Assumed Liabilities; (2) they are carved out of Seller's §9.2 indemnity; and (3) Seller's liability for breach of the §4.12 environmental representation is limited. This is the opposite of the board's determination that the conditions are unacceptable. The board's planned negotiation under §5.9(c) and its termination right under §10.1(e) both depend on a timely notice, so neither appears to be available. The problem is still actionable. The latest date in the folder is May 6, 2026, and Closing has not occurred (the Outside Date is July 31, 2026). Buyer has signed nothing and paid nothing accepting the deemed result, and the board consent records its objection. Buyer can still seek a written amendment or waiver from Seller extending the window or carving these conditions out before Closing, or decide its position on the deal accordingly.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver an Environmental Objection Notice before the expiration of the Environmental Review Period, Buyer shall be deemed to have accepted the environmental condition of the Real Property. In that case, all Pre-Closing Environmental Liabilities relating to the Real Property shall constitute Assumed Liabilities, shall not constitute Excluded Liabilities, and shall not be subject to indemnification under Section 9.2.",
+                "reason": "On its own the APA shows a harsh deemed-acceptance mechanism in Section 5.9(b) and (d). The 30-day objection window runs from Seller's delivery of the Phase I, and if it is missed, Pre-Closing Environmental Liabilities for the Real Property shift to Buyer as Assumed Liabilities. An associate could flag that as a risky term in general. The APA does not show that the window has actually expired. It does not give the Phase I delivery date (March 3, 2026), does not say the Phase I found recognized environmental conditions, and does not say when Buyer acted or tried to object (the April 14, 2026 board consent). Those facts come only from the board consent. Without them, nothing in this document shows that Buyer missed the deadline and is already deemed to have accepted the contamination liabilities."
+              },
+              "buyer_board_consent.md": {
+                "findable": false,
+                "evidence": "The Phase I Environmental Site Assessment of the Elkton Facility ... was delivered by Seller on March 3, 2026 (the \"Elkton Phase I\").",
+                "reason": "Read alone, the consent shows that the Phase I was delivered on March 3, 2026, that the board acted on April 14, 2026 (42 days later), and that the board directs officers to deliver an Environmental Objection Notice under APA Section 5.9(b). It does not state the thirty-day deadline for that notice. It also does not say that missing the deadline means the Buyer is deemed to have accepted the environmental condition, or that Pre-Closing Environmental Liabilities then become Assumed Liabilities. Those terms appear only in the APA. Without them, an associate could see the dates but could not tell that the notice window had already closed or that the client would be harmed by assuming the contamination liabilities."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Schedule 4.7(b) lists the Caddell Master Consignment Agreement: \"The prior written consent of Caddell is required for any assignment of the agreement... Without that consent, Caddell may terminate on thirty (30) days' notice.\" Section 7.2(c) conditions closing only on \"the consents listed on Schedule 7.2(c) (the \"Required Consents\")\", and Schedule 7.2(c) lists only: \"Written consent of the Landlord to the assignment of the Real Property Lease to Buyer...\" Section 2.8 adds: \"for a period of up to ninety (90) days after the Closing Date, Seller shall hold the Assigned Contract for the benefit of Buyer... The Purchase Price shall not be adjusted on account of any Assigned Contract that is not assigned at the Closing or during that period.\"",
+            "reason": "Caddell's consent is not a closing condition, so Buyer (the client) must close at the full $48.5M if Caddell refuses. Under Section 2.8, the back-to-back arrangement lasts at most 90 days, Seller need not pay for or sue to obtain consent, and there is no price adjustment. Caddell can also terminate on 30 days' notice without consent, so the pass-through may give little real protection. Nothing elsewhere cures this. Sections 4.8 and 4.17(c) look only at termination notices and volume drops before signing or Closing, and the MAE condition is unlikely to be triggered by losing one consignor after Closing. The latest folder date is May 6, 2026. Closing has not occurred, the Outside Date is July 31, 2026, and Buyer's board is still approving terms. The client can therefore still act, for example by negotiating to add Caddell to Schedule 7.2(c), a price adjustment, or a specific indemnity."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 8.4: \"Seller may assign this Agreement, including the License-Back, in whole or in part, to any person without the consent of Buyer.\" Buyer's own right to assign is conditioned: \"provided that any such assignee takes the Assigned IP subject to the License-Back.\"",
+            "reason": "The problem is present and hurts the client. Buyer is the licensor of a perpetual, irrevocable, royalty-free License-Back (Section 3.4). Under Section 8.4, Seller may transfer that license \"to any person\" without Buyer's consent. Nothing excludes competitors, and nothing ends the license on a change of control of Seller. The license comes with the full source code of LaneCall and the Trade Secrets, including bidding and increment logic and proxy and pre-bid rules (Sections 1.1 and 4.3).\n\nThe Licensed Field limits use to salvage auctions, and Section 6 adds confidentiality. Neither stops a rival wholesale or online auction operator that also runs salvage operations from acquiring Buyer's core simulcast technology and know-how. Selling the License-Back in part would also multiply the number of licensees. The APA's non-compete (Section 5.7) binds only Seller and its Affiliates, not an unaffiliated assignee. APA Section 11.5's consent requirement covers assignment of the APA, not of this Agreement.\n\nNothing in the folder cures or limits the point. The IP Assignment Agreement is still an undated, unsigned draft to be delivered at Closing, and the Board approved it \"substantially in the form presented,\" with changes allowed. The provision can therefore still be negotiated, for example by requiring Buyer's consent, barring transfer to competitors, or allowing transfer only together with the Retained Salvage Business."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.075,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
