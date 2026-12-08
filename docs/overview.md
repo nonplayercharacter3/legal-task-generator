@@ -82,6 +82,7 @@ The shape of the machine is settled; these choices hold unless Sirui She reopens
 | Quality checks | Eight automatic checks, cheapest first: consistency, problems findable, no hints, checklist traces to the key, checklist unit-tested, LAB overlap, then the test-taker | Broken assignments are dropped early and cheaply |
 | Author model | Claude Opus, through the Max subscription (Agent SDK), never pay-per-token API calls | Pengtao's direction; fixed, reimbursed cost |
 | Difficulty | A label, not a filter: test models (Qwen 27B for now) try each assignment 3 times and their pass rates are stored with it; never-passed assignments are flagged for review | The generator serves any trainer; each picks the band that fits its model, and no sound assignment is thrown away |
+| Model the lab trains | Qwen 27B (Qwen3.8-27B, the same model as `qwen3-small`), confirmed 2026-12-07; it stays the only labelling model, so the labels are already on the model being trained | Pengtao, relayed by Sirui She |
 | Compute | Nautilus A100 GPUs, running Qwen with vLLM; the university's hosted Qwen as the faster option | Free for research; we control it |
 | Format | Plain files (Markdown, JSON) at every stage; standard-library Python | Anyone can inspect any stage by hand |
 | Final form | A batch tool we run to build a dataset, not a prompt-driven agent or a tool other agents call | Pengtao, November 5 |
@@ -95,7 +96,6 @@ Most open questions are about training, and most wait on Pengtao.
 | Question | Options | Who decides |
 | --- | --- | --- |
 | How do we train? | Leaning: the lab's AIBuildAI post-training agent (`aibuildai-inc/aibuildai-llm-posttrain-agent`). It takes a task folder (task statement, training data, a grader script) and chooses the method itself. Open: which machine runs it (it needs a Linux GPU box with systemd and bubblewrap, which a Nautilus pod may not provide) | Pengtao |
-| Which model will the lab train first? | Labels stay with Qwen 27B for now (Sirui She, November 10). If the lab names a much smaller model, add it as a second labelling model and run its attempts over the whole pool at once | Pengtao (heads-up, not a blocker) |
 | How many LAB tasks to grade? | Decided: our own Claude judge through the SDK, per Pengtao's no-API rule (scores comparable only to our own runs; the judge is about 40 lines of code). Open: grading 50 tasks is roughly 2,900 judge calls, a large share of a day's Max limit, so how big a sample | Sirui She |
 | How many assignments do we need? | Depends on the training method; at least hundreds | Pengtao and Sirui She |
 | How do we make assignments harder if needed? | Longer folders, more problems that only show across two documents | Sirui She, after the next rounds |

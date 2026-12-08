@@ -116,6 +116,8 @@ agent. Full definition of done: PROMPT.md.
 3. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).
 
 ## Needs Sirui
+- M6 model: keep Qwen3-4B as the pilot proxy, or fine-tune Qwen 27B itself (LoRA at 64k context likely needs QLoRA
+  or 2+ A100s). Asked 2026-12-07.
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - #56 closed 2026-12-03: batches now resume by themselves after the laptop sleeps (PR #60); lid open still saves hours.
 - #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.
@@ -123,6 +125,8 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-07 (Sirui She): the lab plans to train Qwen 27B, the labelling model; no second labeller is needed. The
+  handoff targets Qwen 27B. The M6 plan (`pilot_finetune.md`) still uses Qwen3-4B as a cheap proxy: open, see Needs Sirui.
 - 2026-12-07: v4 fails M4 (level 3 items 8.4 points out). Cycle 3 = v5 targets the one criterion class behind
   the miss (format criteria demanding the addressee). Not editing v4 rubrics after the fact: v5 is measured fresh.
 - 2026-12-05 (Sirui She): the v3 0.4-point items miss is NOT a pass; EVALUATION.md level 3 bars stay as written and
