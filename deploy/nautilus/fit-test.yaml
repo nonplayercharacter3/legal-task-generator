@@ -1,0 +1,102 @@
+# M6 fit test (docs/autopilot/pilot_finetune.md, "Order" step 1): can QLoRA on Qwen3.8-27B take one training step
+# at 64k tokens on one 80 GB A100? Synthetic token ids (memory does not depend on content), loss on the last 4,096
+# tokens only (the memo), so the 248k-vocabulary logits are never built for the whole sequence. Two optimizer steps
+# per length (32k, then 64k), peak GPU memory and step time printed and saved to /cache/fit_test/result.json.
+#
+# A Job whose command ends on its own (NRP rule: no sleep anywhere). Weights download once to PVC ltg-hf-cache.
+#   kubectl apply -n ecepxie -f deploy/nautilus/fit-test.yaml
+#   kubectl logs -n ecepxie -f job/ltg-fit-test          # the last line is the result JSON
+#   kubectl delete -n ecepxie -f deploy/nautilus/fit-test.yaml   # when read
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ltg-fit-test
+data:
+  fit_test.py: |
+    import json, os, time, torch, torch.nn.functional as F, transformers, peft, bitsandbytes
+    from peft import LoraConfig, get_peft_model
+    MODEL, MEMO = os.environ["MODEL"], int(os.environ["MEMO"])
+    print("versions", torch.__version__, transformers.__version__, peft.__version__, bitsandbytes.__version__, flush=True)
+    q = transformers.BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
+                                        bnb_4bit_compute_dtype=torch.bfloat16, llm_int8_skip_modules=["lm_head", "visual"])
+    Auto = getattr(transformers, "AutoModelForMultimodalLM", None) or transformers.AutoModelForImageTextToText
+    t0 = time.time()
+    model = Auto.from_pretrained(MODEL, quantization_config=q, dtype=torch.bfloat16, device_map={"": 0}, attn_implementation="sdpa")
+    print(f"loaded in {time.time() - t0:.0f}s, {torch.cuda.memory_allocated() / 2**30:.1f} GiB", flush=True)
+    model.config.use_cache = False
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    # LoRA on every linear layer of the language model, none in the vision tower or lm_head.
+    targets = [n for n, m in model.named_modules() if isinstance(m, (torch.nn.Linear, bitsandbytes.nn.Linear4bit))
+               and "visual" not in n and "vision" not in n and not n.endswith("lm_head")]
+    print(len(targets), "LoRA targets, e.g.", targets[:3], flush=True)
+    model = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.0, target_modules=targets))
+    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=1e-4)
+    vocab = model.config.get_text_config().vocab_size
+    result = {"model": MODEL, "memo_tokens": MEMO, "gpu": torch.cuda.get_device_name(0), "runs": []}
+    for seq in [int(s) for s in os.environ["SEQS"].split(",")]:
+        torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
+        run = {"seq": seq}
+        try:
+            for step in range(2):
+                t = time.time()
+                ids = torch.randint(1000, vocab - 1000, (1, seq), device="cuda")
+                logits = model(input_ids=ids, logits_to_keep=MEMO + 1, use_cache=False).logits[:, :-1].float()
+                loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), ids[:, -MEMO:].reshape(-1))
+                loss.backward(); opt.step(); opt.zero_grad(set_to_none=True); torch.cuda.synchronize()
+                run[f"step{step}_seconds"] = round(time.time() - t, 1)
+            run["ok"] = True
+        except torch.OutOfMemoryError as e:
+            run["ok"], run["error"] = False, str(e)[:300]
+            opt.zero_grad(set_to_none=True)
+        run["peak_gib"] = round(torch.cuda.max_memory_allocated() / 2**30, 1)
+        print(json.dumps(run), flush=True)
+        result["runs"].append(run)
+    os.makedirs("/cache/fit_test", exist_ok=True)
+    json.dump(result, open("/cache/fit_test/result.json", "w"), indent=1)
+    print("RESULT", json.dumps(result), flush=True)
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ltg-fit-test
+spec:
+  backoffLimit: 0                  # an out-of-memory failure would only repeat
+  activeDeadlineSeconds: 7200      # download (~56 GB) plus four steps; ends a stuck run
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: nvidia.com/gpu.product
+                    operator: In
+                    values: [NVIDIA-A100-SXM4-80GB, NVIDIA-A100-80GB-PCIe]
+                  - key: topology.kubernetes.io/region   # near the PVC's Ceph pool (see vllm-qwen.yaml)
+                    operator: In
+                    values: [us-west]
+      containers:
+        - name: fit
+          image: pytorch/pytorch:2.14.1-cuda13.0-cudnn9-devel
+          command: ["bash", "-c"]
+          args:
+            - pip install -q "transformers==5.27.0" peft bitsandbytes accelerate flash-linear-attention
+              && python /code/fit_test.py
+          env:
+            - {name: MODEL, value: Qwen/Qwen3.8-27B}
+            - {name: SEQS, value: "32768,65536"}
+            - {name: MEMO, value: "4096"}
+            - {name: HF_HOME, value: /cache/huggingface}
+          resources:
+            requests: {nvidia.com/a100: 1, cpu: "8", memory: 64Gi, ephemeral-storage: 30Gi}
+            limits: {nvidia.com/a100: 1, cpu: "8", memory: 64Gi, ephemeral-storage: 30Gi}
+          volumeMounts:
+            - {name: cache, mountPath: /cache}
+            - {name: code, mountPath: /code}
+      volumes:
+        - name: cache
+          persistentVolumeClaim: {claimName: ltg-hf-cache}
+        - name: code
+          configMap: {name: ltg-fit-test}
