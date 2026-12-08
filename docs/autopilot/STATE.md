@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-07 16:35, autopilot iteration 63.
+Last updated: 2026-12-08 10:45, autopilot iteration 64.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -27,13 +27,19 @@ agent. Full definition of done: PROMPT.md.
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): seed 97 2 of 3, batch 98-105 running
 - [ ] M5 250 tasks on the passing version, test split at least 30
-- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA since 2026-12-07); fit test, then arm B (v1 control), after the batch
+- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA since 2026-12-07); fit test Job queued (PR #69), then arm B (v1 control), after the batch
 - [ ] M7 Handoff package and notes for Pengtao
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
 - v5 batch seeds 98-105 (`runs/pilot{seed}_v5`, labels and referee step, commits each seed itself): PID 57619, log
-  `runs/batch_v5_s98-105.log`, started 16:28. v4's batch of 8 took about 20 hours; expect the end around 2026-12-08 noon.
+  `runs/batch_v5_s98-105.log`, started 2026-12-07 16:28. Seeds 98, 99 done; the laptop slept 21:29 to 10:26 (lid
+  closed, then on battery; #71), seed 100 resumed 10:29. Expect the end around 2026-12-09 01:00 if it stays awake.
+  Runs pre-#70 code in-process (seeds 101-105 too); not restarted for it.
+- M6 fit test, Job `ltg-fit-test` in `ecepxie` (PR #69, `deploy/nautilus/fit-test.yaml`): applied 10:33, Pending (no
+  free A100 80GB in us-west). One QLoRA step at 32k and 64k tokens on Qwen/Qwen3.8-27B; read with
+  `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT"`; result also in PVC `/cache/fit_test/result.json`.
+  The 2 h `activeDeadlineSeconds` counts queue time: if it expires, re-apply. Delete the Job and ConfigMap once read.
 
 ## v5 round, seed 97 (2026-12-07)
 - 2 of 3 accepted (s97-m0002 test, s97-m0003 train), both labelled 0.00 by Qwen; 0 model errors. Rubrics 11 and 12
@@ -42,6 +48,13 @@ agent. Full definition of done: PROMPT.md.
 - s97-m0001 rejected at rubric_trace: negative C10 names distractors (the de-icing agreement, the cart lease have a
   change-of-control trigger). Correct by the rule since 2026-10-18; first of about 120 rejections. With 3-4
   negatives per rubric it may grow: if it recurs, drop that criterion in code instead of rejecting the matter.
+
+## v5 batch rejections read (2026-12-08)
+- s98-m0002 ledger_schema (contradiction inside its own document, all issues in one document; correct, known class).
+- s98-m0003 consistency, FALSE: the SPA states the whole two-sentence precedence fact on one line; the extractor kept
+  the first sentence and the ledger paraphrases, so the verbatim rule missed it. Fixed by PR #70 (merged 75d3a54):
+  the matcher sees the whole paragraph of a value in its own document.
+- s100-m0003: error (laptop asleep mid-call), retried by the batch.
 
 ## M4 v4 result (2026-12-07): FAIL, cycle 3 (v5) next
 - Level 3 (LAB harness, 20 v4 tasks, 0 grading errors, 243 judge calls): all-pass 3 of 20 (15%) vs LAB 3 of 30 (10%)
@@ -116,6 +129,8 @@ agent. Full definition of done: PROMPT.md.
 3. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).
 
 ## Needs Sirui
+- #71 (2026-12-08): laptop slept 12 hours overnight with the lid closed on battery; `SleepDisabled` is 0 again.
+  Asked: lid open and charger in, or `sudo pmset -a disablesleep 1`. Close after a night without sleep.
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - #56 closed 2026-12-03: batches now resume by themselves after the laptop sleeps (PR #60); lid open still saves hours.
 - #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.
@@ -123,6 +138,8 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-08: run the M6 fit test now, during the batch: it uses the GPU only, no Claude usage. Model facts from its
+  HF config: `qwen3_5`, hybrid linear and full attention, native context 262k (no YaRN), vocab 248k (loss on the memo only).
 - 2026-12-07 (Sirui She): the lab plans to train Qwen 27B, the labelling model; no second labeller is needed. The
   handoff targets Qwen 27B. M6 pilot trains Qwen 27B itself (QLoRA, 64k; fit order in
   `pilot_finetune.md`), with Qwen3-4B only as the fallback if 27B does not fit.

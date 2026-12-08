@@ -494,3 +494,17 @@ Dated, append-only. One entry per iteration.
   (negative C10 names two distractors; correct, first in about 120 rejections).
 - Started v5 batch seeds 98-105 (PID 57619, `runs/batch_v5_s98-105.log`). Laptop on AC, 100%.
 - Lab mate: #36 open and assigned, no reply; order unchanged.
+
+## 2026-12-08 10:45, iteration 64
+- Batch PID 57619 alive but idle since 22:07: the lid was closed at 21:29 on AC, then the charger came off, and the
+  laptop slept until 10:26 (a drafter call failed "computer went to sleep", s100-m0003). The wall-clock wait resumed
+  seed 100 at 10:29. `SleepDisabled` is 0; opened #71 (needs-sirui).
+- Rejections read: s98-m0002 ledger_schema (correct, known); s98-m0003 consistency FALSE (extractor kept one sentence
+  of a paraphrased two-sentence fact). PR #70: the matcher sees the whole paragraph in the fact's own document; test
+  added and mutation-checked; CI green; merged 75d3a54. The running batch keeps the old code in-process.
+- M6: read nrp.ai/llms.txt (Job that ends on its own, requests equal limits incl. ephemeral storage, no sleep, short
+  inline scripts only). Qwen/Qwen3.8-27B HF config: `qwen3_5` multimodal wrapper, hybrid linear/full attention, native
+  262k context, vocab 248,320, bf16 about 56 GB. PR #69 `deploy/nautilus/fit-test.yaml` (ConfigMap script plus Job,
+  1 A100 80GB us-west, QLoRA r16, loss on last 4,096 tokens via `logits_to_keep`, 32k and 64k, 2 steps each); server
+  dry run ok; CI green; merged. Applied 10:33; Pending (no free A100 80GB in us-west).
+- Lab mate: #36 open and assigned, no reply since the 2026-12-05 ping; order (label 500-507) unchanged.
