@@ -1,0 +1,182 @@
+{
+  "matter_id": "s99-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 81
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "License Agreement §10.3(b): the limitations 'shall not apply to any Losses arising from Licensor's breach of Section 7.3'. Amendment No. 1 §2.1: 'Existing Sections 7.3, 7.4, 7.5 and 7.6 of the Agreement are renumbered as Sections 7.4 through 7.7, respectively, with their headings and text otherwise unchanged'. §2.2(a): 'Section 7.4 (Data Security)'.",
+            "reason": "In the signed Agreement, the §10.3(b) carve-out from the 12-month-fees cap and the consequential-damages exclusion pointed to Licensor's data-security covenant (§7.3). Amendment No. 1 inserts a new §7.3 (Data Backup and Restoration) and moves data security to §7.4. It does not update §10.3(b) or any other cross-reference. Its §7.1 says the Agreement is otherwise unchanged, and Agreement §15.3 gives signed amendments priority. Read literally, the carve-out now covers only the backup covenant. The Side Letter confirms the parties use the new numbering ('Restoration Requests under Section 7.3(e) of the Agreement'). The confidentiality carve-out in §10.3(d) expressly excludes Customer Data, so it does not fill the gap. As a result, Licensor's liability to Gleikas, the Licensee, for breaching the encryption and PCI DSS security obligations is now capped, including exposure of customer payment and event-address data. Nothing in the folder cures this. The Agreement remains in force, and Gleikas can still negotiate a corrective amendment. The issue is therefore real and actionable.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "10.3 ... (b) shall not apply to any Losses arising from Licensor's breach of Section 7.3;",
+                "reason": "Read alone, the License Agreement's Section 10.3(b) points correctly to Section 7.3. In this document Section 7.3 is Licensor's data-security covenant (encryption, PCI DSS, MFA, SOC 2). That makes the carve-out favourable to Gleikas: uncapped liability for data-security breaches. Section 1.4(e) and Section 15.3 show that later amendments could change the agreement, but nothing here shows a renumbering or a broken cross-reference. The problem only appears once Amendment No. 1 inserts a new Section 7.3 (backup) without updating 10.3(b). That moves the security covenant under the cap, and this document does not show it."
+              },
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "Existing Sections 7.3, 7.4, 7.5 and 7.6 of the Agreement are renumbered as Sections 7.4 through 7.7, respectively, with their headings and text otherwise unchanged",
+                "reason": "The amendment by itself shows that a new Section 7.3 (Data Backup and Restoration) is inserted, that the old 7.3 becomes 7.4 (Data Security) under Section 2.2, and that no cross-references elsewhere in the Agreement are updated. A careful reader could flag a general risk of stale cross-references. What the amendment does not show is that Section 10.3(b) of the Agreement carves out of the liability cap losses from 'Licensor's breach of Section 7.3'. It also does not show the Agreement's order-of-precedence clause. Without those, the reader cannot tell that the cap carve-out has moved from the data-security covenant to the backup covenant, so security-breach losses would now fall under the cap. The specific harm to the client depends on the License Agreement, which was not provided."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 9.2: \"Licensee shall defend, indemnify and hold harmless Licensor ... from and against any and all Losses arising out of any Third-Party Claim arising out of or relating to Licensee's rental operations, events or use of the Software, including any Third-Party Claim for bodily injury, death, or damage to real or tangible personal property...\" Section 10.3(a): the limitations in Sections 10.1 and 10.2 \"(a) shall not apply to either party's obligations under Section 9\".",
+            "reason": "Gleikas, the client, is the indemnitor under Section 9.2. That indemnity is not tied to the software. It covers any third-party claim 'relating to' its rental operations or events, including bodily-injury and property claims from tent or staging failures. Section 10.3(a) removes both the 12-month fee cap and the exclusion of consequential damages for all Section 9 obligations. Brureil's reciprocal indemnity in Section 9.1 covers only IP infringement, so the carve-out looks mutual but in practice exposes Gleikas to unlimited liability for its whole operating business. Nothing elsewhere in the folder fixes this. Amendment No. 1 and the invoicing Side Letter do not touch Sections 9 or 10. The Parent Guaranty covers payment obligations only. The prior Brureil draft had a narrow Licensee indemnity limited to Customer Data and use-restriction breaches, and the term sheet left both the indemnity scope and its treatment under the cap open. The expansion therefore appears in the signed version without any record that it was negotiated as a deliberate trade. The agreement is in its Initial Term and can be amended under Section 15.6, and the Equity Purchase Agreement and change-of-control consent give Gleikas a practical opening to renegotiate. The exposure continues and is still actionable."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SOW §5.2: \"If Licensee determines that the Milestone contains a Nonconformity, Licensee shall deliver to Licensor a written rejection notice within fifteen (15) days after receipt of the Delivery Notice... If Licensee does not deliver a written rejection notice within that period, the Milestone is deemed accepted on the last day of that period, and the Milestone Fee for that Milestone becomes due and is non-refundable.\" Gleikas letter ¶1.2: \"Brureil's Delivery Notice dated September 8, 2026 for Milestone 3... Our Project Manager, Renata Voss, received it by email on that date.\" The letter is dated September 29, 2026 and ¶3.1 states: \"Gleikas therefore will not pay the Milestone 3 Fee of $84,000.\"",
+            "reason": "Under Agreement §1.4(f), days are calendar days, so the 15-day window ran from receipt on September 8 and closed on September 23, 2026. The September 29 rejection was therefore six days late. Under SOW §5.2, Milestone 3 was deemed accepted on September 23, and the $84,000 Milestone Fee became due and non-refundable. Nothing in the folder cures the lateness. Agreement §5.3 defers acceptance mechanics to the SOW. Raising findings orally at the September 15 and 22 status meetings, or in Brureil's status reports, is not the formal written rejection notice that SOW §13.1 requires. No change order or written extension appears in the folder. Gleikas's letter treats Milestone 3 as unaccepted and says it will withhold payment and dispute any invoice. That position rests on a rejection Brureil can call untimely, so Gleikas faces late-payment interest and possible suspension under §3.6, and the Parent Guaranty covers the fee. The issue is live: nothing shows Gleikas paid or accepted the result, and its letter expressly objects. Its remaining protection is mainly the warranty claims preserved by SOW §5.7.",
+            "alone": {
+              "statement_of_work_implementation.md": {
+                "findable": false,
+                "evidence": "If Licensee does not deliver a written rejection notice within that period, the Milestone is deemed accepted on the last day of that period, and the Milestone Fee for that Milestone becomes due and is non-refundable.",
+                "reason": "On its own, the SOW sets up the mechanism. Section 5.2 gives a 15-day rejection window that runs from receipt of the Delivery Notice. If no rejection arrives in time, the Milestone is deemed accepted and the fee becomes non-refundable. Section 4.1 sets the Milestone 3 fee at $84,000 with a target date of August 28, 2026. The SOW does not show when Brureil's Delivery Notice for Milestone 3 was received (September 8, 2026), when Gleikas sent its rejection (September 29, 2026), or that Gleikas has refused to pay. Those dates come only from the client's letter (D9), and they are what show the window was missed and the rejection was six days late. An associate reading only the SOW would see a short deadline as a general risk but could not tell that it was actually missed."
+              },
+              "gleikas_letter_to_brureil.md": {
+                "findable": false,
+                "evidence": "1.2 Mr. Hargreave sent us Brureil's Delivery Notice dated September 8, 2026 for Milestone 3 ... Our Project Manager, Renata Voss, received it by email on that date.\" and \"2.1 ... This letter is Gleikas's written rejection notice under Section 5.2 of the SOW.\" (letter dated September 29, 2026)",
+                "reason": "The letter shows the timing facts: the Delivery Notice was received September 8, 2026, and the rejection is dated September 29, 2026, which is 21 days later. It also shows that Gleikas relies on Section 5.2 of the SOW and refuses to pay the $84,000 Milestone 3 Fee. It does not state how long Section 5.2 allows for a rejection, and it does not say that a late rejection makes the Milestone deemed accepted or the fee due and non-refundable. The letter quotes other SOW periods, such as Brureil's 20-day correction period under Section 5.3, but it is silent on the rejection deadline. An associate reading only this letter could not tell that the rejection was late or that it hurts the client. The 15-day window and the deemed-acceptance consequence appear only in the SOW."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "License Agreement §14.2: \"Licensee shall not assign, delegate or otherwise transfer this Agreement ... including by way of a Change of Control, without Licensor's prior written consent. Any purported assignment, delegation or transfer in violation of this Section 14.2 is void. If a Change of Control occurs without Licensor's prior written consent, Licensor may ... terminate this Agreement by written notice to Licensee given at any time within one hundred eighty (180) days after Licensor first becomes aware of the Change of Control.\" Parent Guaranty Recital C: \"Guarantor has entered into an Equity Purchase Agreement dated October 14, 2026 ... with Ostrander Peak Partners, L.P. ... under which Buyer will acquire all of the outstanding equity interests of Guarantor ... expected to occur on or about January 29, 2027.\"",
+            "reason": "The problem is present and still actionable for Gleikas.\n\n- **The closing is a Change of Control.** Recital B of the Guaranty says Gleikas Holdings is Gleikas's sole member and owns 100% of it. Section 1.2 of the License Agreement defines Change of Control to include anyone acquiring more than 50% of the voting equity of any entity that directly or indirectly controls Licensee. Ostrander's purchase of all of Holdings' equity is squarely covered.\n- **Gleikas bears the risk.** Under §14.2, Gleikas as Licensee must obtain consent. Brureil, as Licensor, holds the remedies: the transfer is treated as void, and Brureil may terminate within 180 days of learning of it.\n- **The termination right is a serious threat.** It would hit mid-implementation, after Gleikas has committed to a $310,000 implementation and plans to retire its legacy systems.\n- **Brureil's consent is discretionary.** The signed §14.2 drops the \"not unreasonably withheld\" qualifier that appeared in the prior draft.\n- **No consent appears anywhere in the folder.** Brureil's acceptance of the Guaranty, which discloses the deal, is not consent:\n  - Guaranty §13.5 says it does not amend or waive any provision of the Agreement.\n  - Agreement §15.5 requires any waiver to be in writing and specific.\n  - Brureil's knowledge of the deal as of November 2, 2026 is the kind of awareness that starts its 180-day termination window, not something that waives it.\n- **The issue is still open.** Closing is expected about January 29, 2027, after the latest date in the folder. Gleikas can still request Brureil's prior written consent before closing.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "If a Change of Control occurs without Licensor's prior written consent, Licensor may, in addition to any other rights and remedies it may have, terminate this Agreement by written notice to Licensee given at any time within one hundred eighty (180) days after Licensor first becomes aware of the Change of Control.",
+                "reason": "The license agreement by itself sets up the risk. Section 1.2 defines Change of Control to include a sale of more than 50% of any entity that controls Licensee. Section 14.2 requires Brureil's prior written consent, voids any transfer made without it, and gives Brureil a 180-day termination right. The agreement does not show that any such transaction exists. It does not identify Gleikas's parent, and it says nothing about the Equity Purchase Agreement, the sale to Ostrander Peak Partners, or the expected January 2027 closing. Those facts come only from the Parent Guaranty. Reading this document alone, an associate would see a standard change-of-control restriction but would have no transaction to apply it to, and so could not identify an actual consent problem that harms the client."
+              },
+              "parent_guaranty.md": {
+                "findable": false,
+                "evidence": "Recital C: \"Guarantor has entered into an Equity Purchase Agreement dated October 14, 2026 ... with Ostrander Peak Partners, L.P. ... under which Buyer will acquire all of the outstanding equity interests of Guarantor. The closing ... is expected to occur on or about January 29, 2027.\"",
+                "reason": "The guaranty shows the pending sale of all of the parent's equity to Ostrander Peak and the expected closing date. It also shows that Guarantor is Licensee's sole member, so Licensee's ownership will change indirectly. It does not show that this transaction needs Brureil's consent or carries any consequence. The guaranty never mentions a change-of-control restriction, a consent requirement, voidness, or a termination right. Section 13.1 cites only Section 14.1 of the Agreement, and only for Licensor's own assignments. The key points all come from the License Agreement: that Change of Control reaches indirect acquisitions through an entity controlling Licensee, that Section 14.2 treats it as a prohibited assignment without prior written consent, that a non-consented transfer is void and gives Licensor a termination right, and that a no-waiver clause stops the guaranty from counting as consent. An associate could suspect a consent issue from general practice, but could not see from this document alone that the closing is restricted or how it harms the client."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 4.4: \"During the Term and for twelve (12) months thereafter, Licensee shall not, and shall cause its Affiliates not to, license, subscribe to, develop, have developed or use, anywhere in the world, any Competing Software. \"Competing Software\" means any software, application, platform or hosted service, other than the Software, that provides or is capable of providing inventory, reservation, scheduling, dispatch, customer relationship management, invoicing or accounting functions, whether as a standalone product or as part of a broader suite.\"",
+            "reason": "The obligation in Section 4.4 falls on Gleikas, the Licensee, and also requires it to cause its Affiliates (including Gleikas Holdings) to comply. As drafted it is much broader than the deal. Term Sheet Section 5 limited exclusivity to third-party software whose primary function is rental inventory management or rental reservations, for use in event rental operations, during the Initial Term only. Section 5.3 of the Term Sheet expressly carved out Gleikas's accounting, CRM, payroll and productivity systems, and Brureil's own February 16 draft tracked that narrow scope. The executed clause is different in three ways: (1) it covers any software merely \"capable of providing\" invoicing, accounting, CRM or scheduling functions, which catches Gleikas's existing accounting and general ledger software, CRM tools and many office suites; (2) it runs for the full Term, including renewals, plus 12 months after exit; and (3) it bans development and use worldwide. None of the later documents narrows it: Amendment No. 1 and the Side Letter leave Section 4.4 unchanged and ratify the Agreement. The Term Sheet is non-binding and is superseded on signing, so it does not cure the clause. Gleikas is therefore technically in breach from day one by continuing to use its accounting and CRM tools. That exposure is significant given Brureil's Section 12.3 termination right. The clause would also block a replacement system for a year after exit. The issue remains actionable: it is an ongoing covenant, the Agreement is in its first year, and it should be raised with Brureil, including in light of the pending Ostrander Peak acquisition, which may bring in a buyer's affiliates with their own systems."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Side Letter Section 2: \"Section 1.3 of the Agreement is amended and restated in its entirety to read as follows: > **1.3 Business Day.** \"**Business Day**\" means any day other than a Saturday, Sunday or a day on which commercial banks in New York, New York are authorized or required by law to close.\" Service Level Schedule Section 3.2: \"Without limiting the table above, Licensor shall Restore each Severity 1 Incident within one (1) Business Day after Notification.\" Schedule Section 1.2: \"Capitalized terms used but not defined in this Schedule have the meanings given to them in the Agreement.\"",
+            "reason": "The problem is present and works against Gleikas, the Licensee. Section 2 of the Side Letter does not just define Business Day for the Side Letter itself. It amends and restates Agreement Section 1.3 for all purposes. The Service Level Schedule does not define Business Day; under its Section 1.2 it takes that definition from the Agreement. Agreement Section 15.3 gives signed side letters precedence. As a result, Licensor's Severity 1 restoration obligation under Schedule Section 3.2 now excludes weekends and bank holidays. The Section 6.2 restoration credits, which accrue per Business Day, are affected in the same way. Under the original definition (every day except January 1, Thanksgiving and December 25), a Saturday outage had to be restored by the end of Saturday. Now it need not be restored until the end of Monday, and no credit accrues over the weekend. Weekends are exactly when Gleikas's wedding and event operations peak (Amendment No. 1 Recital B; Term Sheet Section 7.2). The longer payment period helps Gleikas on invoices, but it does not offset this. Schedule Section 9.2 forbids lengthening any Restoration Time without Licensee's written agreement, and Section 9.1 requires an instrument that refers to the Schedule. That gives Gleikas an argument, but it is not a clean cure: Gleikas signed the Side Letter, and Licensor could treat that signature as written agreement. The Agreement and Schedule remain in force, so the point is still live. Gleikas can still act on it, for example by seeking a clarifying amendment that keeps the original Business Day definition for the Schedule.",
+            "alone": {
+              "side_letter_invoicing.md": {
+                "findable": false,
+                "evidence": "Section 2: \"Section 1.3 of the Agreement is amended and restated in its entirety to read as follows: > 1.3 Business Day. \"Business Day\" means any day other than a Saturday, Sunday or a day on which commercial banks in New York, New York are authorized or required by law to close.\"",
+                "reason": "On its own, this letter shows that it replaces the Agreement-wide definition of Business Day with one that excludes weekends and New York bank holidays. The amendment is presented as an invoicing change, and inside this letter it mostly lengthens periods that run in Licensee's favour, such as the 5-Business-Day return window and the call-back timing. The letter does not show the original Section 1.3 definition, which counted weekends. It also does not show that the Service Level Schedule measures Severity 1 restoration and service credits in Business Days, or that Section 15.3 makes side letters prevail. The only operational hook here is a passing reference to Restoration Requests under Section 7.3(e), and that concerns billing, not restoration deadlines. An associate could note that a global definition change may have knock-on effects. But seeing that it pushes a Saturday outage fix to Monday, with no credits in between, to the client's harm requires the Agreement and the SLA Schedule."
+              },
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "Licensor shall Restore each Severity 1 Incident within one (1) Business Day after Notification.",
+                "reason": "The Schedule ties Severity 1 Restoration Times and the related credits to 'Business Day'. It does not define that term. Section 1.2 imports it from the Agreement. This document shows that the restoration clock and the credits depend on a definition it does not contain. It does not show that 'Business Day' excludes Saturdays, Sundays or bank holidays, so it does not show that a weekend outage could go unrestored and uncredited until Monday. That result depends on the Side Letter's July 2026 restatement of Agreement Section 1.3 and on the Agreement's precedence clause, and neither appears here. The Schedule's own 'Standard Support Hours' covers every day except three holidays, which suggests weekend coverage was intended rather than signalling a weekday-only clock. An associate reading only this document could not see the harm to the client."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F5 ('signed amendments and side letters; then Agreement; then Service Level Schedule; then Statements of Work'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.095,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
