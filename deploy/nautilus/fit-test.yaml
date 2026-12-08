@@ -61,7 +61,7 @@ metadata:
   name: ltg-fit-test
 spec:
   backoffLimit: 0                  # an out-of-memory failure would only repeat
-  activeDeadlineSeconds: 7200      # download (~56 GB) plus four steps; ends a stuck run
+  activeDeadlineSeconds: 21600     # counts queue time too (A100s in us-west are often all busy); ends a stuck run
   ttlSecondsAfterFinished: 86400
   template:
     spec:
