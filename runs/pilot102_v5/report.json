@@ -1,0 +1,175 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 1,
+  "errors": 0,
+  "resumed": 1,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 2,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 1,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s102-m0001",
+      "accepted": false,
+      "failed_gate": "rubric_trace",
+      "reason": "errors: [\"negative criterion C11 is about distractor D7; grade only wrong conclusions\"]",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    },
+    {
+      "matter_id": "s102-m0002",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s102-m0003",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F7\", \"key\": \"Change of Control threshold\", \"filename\": \"pidel_beilaix_distribution_agreement.md\", \"ledger\": \"acquisition of more than 50% of Brewer's voting equity, or merger of Brewer\", \"document\": \"more than 50% of Brewer's voting equity\", \"matcher\": [\"The document's threshold covers on",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    }
+  ],
+  "model_calls": {
+    "fact_extractor": {
+      "calls": 2,
+      "input_tokens": 196570,
+      "output_tokens": 7622,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 3,
+      "input_tokens": 4745,
+      "output_tokens": 651,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 6,
+      "input_tokens": 630577,
+      "output_tokens": 5976,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 8,
+      "input_tokens": 148402,
+      "output_tokens": 3887,
+      "errors": 0
+    },
+    "drafter": {
+      "calls": 7,
+      "input_tokens": 305016,
+      "output_tokens": 88299,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 1,
+      "input_tokens": 1306,
+      "output_tokens": 137,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 1,
+      "input_tokens": 9182,
+      "output_tokens": 2946,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 2,
+      "input_tokens": 226024,
+      "output_tokens": 14300,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "elevator maintenance": 1,
+      "organic dairy": 1,
+      "craft brewing": 1
+    },
+    "agreement_types": {
+      "distribution agreement": 2,
+      "asset purchase agreement": 1
+    },
+    "issue_types": {
+      "change_of_control_consent": 2,
+      "governing_law_mismatch": 2,
+      "uncapped_indemnity": 2,
+      "expired_notice_window": 2,
+      "survival_gap": 1,
+      "liability_cap_carveout": 1,
+      "defined_term_inconsistency": 1,
+      "exclusivity_scope": 1,
+      "missing_assignment_restriction": 1,
+      "auto_renewal": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}
