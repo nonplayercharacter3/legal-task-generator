@@ -546,3 +546,9 @@ Dated, append-only. One entry per iteration.
 - EVALUATION level 2 (`scripts/dataset_stats.py`, 30 tasks): documents median 8 (pass), instruction 71.5 words
   (pass), naming every file 0% (pass), two-document problems 64% (pass), industries 23 (pass), folder words median
   15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
+
+### 2026-12-08 12:25, iteration 65
+- Batch PID 57619 alive, seed 100 labelling (s100-m0001 0.00, s100-m0002 0.33), laptop on AC.
+- Fit test Job Pending 104 min (8 nodes short of nvidia.com/a100 in us-west); its 2 h deadline counts queue time.
+  Patched the live Job to 21600 s; PR #72 changes `deploy/nautilus/fit-test.yaml` to match.
+- Lab mate: #36 open, assigned, no new activity since 2026-12-06.

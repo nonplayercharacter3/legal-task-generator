@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-08 10:45, autopilot iteration 64.
+Last updated: 2026-12-08 12:25, autopilot iteration 65.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -34,12 +34,14 @@ agent. Full definition of done: PROMPT.md.
 ## Running jobs
 - v5 batch seeds 98-105 (`runs/pilot{seed}_v5`, labels and referee step, commits each seed itself): PID 57619, log
   `runs/batch_v5_s98-105.log`, started 2026-12-07 16:28. Seeds 98, 99 done; the laptop slept 21:29 to 10:26 (lid
-  closed, then on battery; #71), seed 100 resumed 10:29. Expect the end around 2026-12-09 01:00 if it stays awake.
+  closed, then on battery; #71), seed 100 resumed 10:29 and is labelling (12:20, on AC power). Expect the end around 2026-12-09 01:00 if it stays awake.
   Runs pre-#70 code in-process (seeds 101-105 too); not restarted for it.
 - M6 fit test, Job `ltg-fit-test` in `ecepxie` (PR #69, `deploy/nautilus/fit-test.yaml`): applied 10:33, Pending (no
   free A100 80GB in us-west). One QLoRA step at 32k and 64k tokens on Qwen/Qwen3.8-27B; read with
   `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT"`; result also in PVC `/cache/fit_test/result.json`.
-  The 2 h `activeDeadlineSeconds` counts queue time: if it expires, re-apply. Delete the Job and ConfigMap once read.
+  Still Pending at 12:20 (all A100s in us-west busy). The deadline counts queue time, so it was patched live to 6 h
+  (expires 16:33 PST); PR #72 makes the YAML match. If it expires unscheduled, re-apply at night. Delete the Job and
+  ConfigMap once read.
 
 ## v5 round, seed 97 (2026-12-07)
 - 2 of 3 accepted (s97-m0002 test, s97-m0003 train), both labelled 0.00 by Qwen; 0 model errors. Rubrics 11 and 12
