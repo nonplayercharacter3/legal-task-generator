@@ -1,0 +1,164 @@
+{
+  "matter_id": "s100-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA §9.3(c): Buyer shall indemnify Seller Indemnitees against \"any and all Losses arising under the Seller Guarantees, whether arising before, on or after the Closing Date, including any amount paid or required to be paid by any Seller Indemnitee upon any demand or call made under any Seller Guarantee.\" SPA §9.5(b): \"Losses under Section 9.3(c) shall be indemnified in full and without regard to the Buyer Cap.\" Disclosure Schedule 1.1(b), Item 2: \"Seller unconditionally guarantees the prompt payment when due of all amounts owing to Brisco ... purchased on credit under the Brisco Credit Agreement by Seller and each of its Subsidiaries ... subject to an aggregate credit limit of $9,000,000.\"",
+            "reason": "The problem is present and real for Buyer (Gibeil). \"Seller Guarantees\" is defined in SPA §1.1 by reference to Schedule 1.1(b). The schedule says it constitutes the Seller Guarantees \"for purposes of the Agreement\", so it supplies the definition's content and does not conflict with the SPA. Item 2, the Brisco Guaranty, covers purchases by Seller and all of its Subsidiaries, including Seller's retained commercial installation businesses. The outstanding balance was $6,184,320 as of August 31, 2026. Disclosure Schedule 4.5, Item 3 confirms that after Closing the Company can no longer buy under the Brisco Credit Agreement. Any Brisco call on Seller after Closing would therefore come mostly or entirely from debt of businesses Buyer does not own, yet Buyer must indemnify it in full, uncapped, with no carve-out for non-Company obligations. Nothing in the folder cures this. Schedule 4.8, Item 8 (\"to the extent they support obligations of the Company\") only describes what is listed as a Material Contract; it does not narrow the definition used in §9.3(c). The precedence clause in §11.12 does not apply, because there is no conflict between the documents. The guaranty is continuing until Seller revokes it, so the exposure is open-ended. The indemnity remains live after Closing, so Buyer can still act on it, for example by seeking an amendment limiting §9.3(c) to Company obligations and requiring Seller to revoke or release the Brisco Guaranty.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.3(c): Buyer shall indemnify Seller for \"any and all Losses arising under the Seller Guarantees, whether arising before, on or after the Closing Date\"; Section 9.5(b): \"Losses under Section 9.3(c) shall be indemnified in full and without regard to the Buyer Cap.\"",
+                "reason": "The SPA alone shows that Buyer gives an uncapped indemnity for whatever guarantees appear on Schedule 1.1(b). Section 1.1 defines 'Seller Guarantees' only by reference to that schedule. Nothing in the definition limits it to guarantees of the Company's own obligations. A careful associate could flag that drafting gap. Read alone, though, the provision looks like the usual buyer backstop of parent credit support for the target. The real harm comes only from Schedule 1.1(b), which is not provided. That schedule lists a $9,000,000 Brisco Panel Supply guaranty covering purchases by Seller and all its subsidiaries, including the retained commercial businesses Buyer is not acquiring. The SPA does not show that any listed guarantee covers non-Company debt, or how large the exposure is."
+              },
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Under the Brisco Guaranty, Seller unconditionally guarantees the prompt payment when due of all amounts owing to Brisco for solar modules, racking, mounting hardware and balance-of-system components purchased on credit under the Brisco Credit Agreement by Seller and each of its Subsidiaries ... Purchases under the Brisco Credit Agreement are subject to an aggregate credit limit of $9,000,000.",
+                "reason": "The schedule shows that the Brisco Guaranty is listed as a 'Seller Guarantee' for purposes of the Agreement. It also shows that the guaranty covers purchases by Seller and all its Subsidiaries, not just the Company, up to a $9,000,000 credit limit with $6,184,320 outstanding. Schedule 4.21 mentions Seller's retained commercial installation subsidiaries. The schedule does not show that Buyer has any obligation in respect of the Seller Guarantees. The harm comes from SPA Section 9.3(c), under which Buyer indemnifies Seller for all Losses under the Seller Guarantees, and SPA Section 9.5(b), which excludes those claims from the Escrow Amount cap. Neither provision appears here. Read alone, this is ordinary disclosure of Seller's own credit support. An associate could not tell from this document that Buyer bears uncapped exposure for supplier debt of businesses it is not acquiring."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 12.3: \"Provider may assign this Agreement, in whole or in part, or delegate or subcontract the performance of any Service, to any Person without the consent of Recipient. Recipient may not assign this Agreement or any of its rights or obligations under this Agreement without the prior written consent of Provider.\"",
+            "reason": "The clause is one-sided against the Company, which Buyer now owns. Seller may assign the TSA, or delegate any Service, to any Person without the Company's consent. Those Services include hosting the Billing Platform, the CRM System and the Permitting Records. The Company cannot assign without Seller's consent.\n\nNothing elsewhere in the folder cures this:\n- SPA Section 11.6 covers only 'this Agreement' (the SPA).\n- SPA Section 11.12 resolves conflicts in the SPA's favour, but the SPA has no term on TSA assignment, so there is no conflict to resolve.\n- TSA Section 2.6 only requires commercially reasonable efforts to keep the existing personnel.\n- TSA Section 7.2 makes Provider responsible for breaches by people it discloses information to. That gives an after-the-fact remedy. It does not let the Company vet or block an assignee, including a competing installer, from receiving customer and pipeline data.\n\nThe Service Terms run to March and June 2027 and can be extended, so the TSA is still in force on the folder's latest date (December 2026). The risk is therefore live, and Buyer can still raise it, for example by seeking an amendment under Section 12.5."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA 9.1: \"The representations and warranties of Seller in Article IV, other than the Fundamental Representations, shall survive the Closing until 11:59 p.m. (New York City time) on the date that is eighteen (18) months after the Closing Date.\" SPA 9.6: \"Any Losses payable to a Buyer Indemnitee under Section 9.2(a) shall be satisfied solely from the Escrow Funds then remaining, which shall be the sole and exclusive source of recovery for any and all claims under Section 9.2(a), whether by direct payment, setoff or otherwise, and no Buyer Indemnitee shall have any recourse against Seller or any of its Affiliates for such Losses in excess of, or other than from, the Escrow Funds.\" Escrow Agreement 4.2: \"On the date that is twelve (12) months after the Closing Date (the \"Release Date\"), the Escrow Agent shall release to Seller all remaining Escrow Funds, less the Unresolved Claim Amount as of the Release Date.\"",
+            "reason": "Buyer (our client) is the indemnified party for general rep breaches. SPA 9.1 keeps those reps alive until 18 months after the October 1, 2026 Closing. SPA 9.6 makes the Escrow Funds the only source of recovery for 9.2(a) claims, and expressly bars direct recourse against Seller and setoff. SPA 9.8 setoff against the Seller Note covers only 9.2(b)–(d) claims. Escrow Agreement 4.2 releases all remaining funds to Seller at 12 months (October 1, 2027), holding back only for open claims. Section 4.3(a) adds that Claim Notices can be given only \"on or before the Release Date.\" SPA 11.12 says the Escrow Agreement controls its own subject matter, so the SPA does not override the 12-month release. The result is that a general rep breach found between months 13 and 18 survives on paper but has nothing to recover from. This is a real loss of indemnity protection for Buyer. It is still actionable: the folder is dated around October 1, 2026, and the Release Date is October 1, 2027. Buyer can seek an amendment to align the escrow term with the survival period, and can deliver protective Claim Notices before the Release Date.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "The representations and warranties of Seller in Article IV, other than the Fundamental Representations, shall survive the Closing until 11:59 p.m. (New York City time) on the date that is eighteen (18) months after the Closing Date ... Any Losses payable to a Buyer Indemnitee under Section 9.2(a) shall be satisfied solely from the Escrow Funds then remaining, which shall be the sole and exclusive source of recovery ... Payments from the Escrow Funds shall be made, and the Escrow Funds shall be released, in accordance with the Escrow Agreement ... The Seller Note and the Escrow Agreement shall each control with respect to its own subject matter.",
+                "reason": "From the SPA alone, a reader can see three things. First, general reps survive 18 months after the October 1, 2026 Closing (Section 9.1). Second, recovery for general rep breaches comes only from the 'Escrow Funds then remaining' (Section 9.6), with no setoff against the Seller Note (Section 9.8 covers only 9.2(b)-(d)). Third, release timing is left entirely to the Escrow Agreement, which controls its own subject matter (Sections 9.6 and 11.12). A careful associate would flag that the SPA does not tie escrow release to the 18-month survival period. However, the SPA nowhere states or implies that the escrow is released before 18 months. The actual harm depends on Escrow Agreement Section 4.2's 12-month release date, which is not in this document. Without it, there is only an open question to check, not an identified gap that hurts the Buyer."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "On the date that is twelve (12) months after the Closing Date (the \"Release Date\"), the Escrow Agent shall release to Seller all remaining Escrow Funds, less the Unresolved Claim Amount as of the Release Date.",
+                "reason": "The escrow agreement by itself shows a 12-month release date and allows Claim Notices only on or before the Release Date. It does not show the 18-month survival period for general reps. It also does not show that the escrow is the sole and exclusive source of recovery for Section 9.2(a) claims, or that setoff against the Seller Note is unavailable for those claims. Without those Purchase Agreement terms, a reader sees only an ordinary 12-month escrow. Nothing here shows that rep claims made in months 13 to 18 would be left with no source of recovery. The mismatch and the harm to Buyer require the SPA."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SPA §7.2(d): \"The consent of Calloway Park Industrial LLC, as landlord under the Warehouse Lease, to the change in ownership of the Company contemplated by this Agreement shall have been obtained...\"; SPA §6.4: \"Seller shall... use commercially reasonable efforts to give all notices to, and obtain all consents from, the third parties listed in Section 7.2(d)\"; Schedule 4.5, Item 1: \"Under Section 8.1(k) of the MRLFA, a change of control of the Company without the prior written consent of Ostrander is an 'Event of Default'... The consummation of the transactions contemplated by the Agreement will constitute a change of control of the Company for purposes of the MRLFA.\"",
+            "reason": "The problem is present and still hurts Buyer (the client). Schedule 4.5 discloses that the deal itself triggers an Event of Default under the Ostrander MRLFA. Ostrander could then end its $22.6M remaining funding commitment, buy the residual interest in the lease portfolio, remove the Company as servicer and demand the Recapture Indemnity Amount. Yet the SPA's only consent closing condition (§7.2(d)) and Seller's only consent-seeking covenant (§6.4) cover the Calloway landlord consent. Because the Ostrander default is disclosed, it is carved out of the §4.5 no-conflicts representation and the §4.8 no-default representation ('except as described in Schedule 4.5'). So there is no §9.2(a) indemnity claim, no covenant breach under §9.2(c), and no setoff right under §9.8. The MAE definition also does not help, since §7.2(c) covers only events after signing and the trigger was known at signing. The folder treats October 1, 2026 as the Closing Date (Escrow Agreement, Seller Note, Secretary's Certificate), so the walk-away right may already be history. The loss-allocation gap is not history, though: nothing in the folder shows Ostrander's consent was obtained or waived, or that Buyer was compensated or agreed to bear this risk. That exposure remains live and actionable for Buyer, for example by seeking Ostrander's consent or waiver, or a negotiated remedy from Seller.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 7.2(d): \"The consent of Calloway Park Industrial LLC, as landlord under the Warehouse Lease, to the change in ownership of the Company contemplated by this Agreement shall have been obtained...\"",
+                "reason": "The SPA alone shows that the Calloway Park warehouse consent is the only third-party consent required as a closing condition (Section 7.2(d)). It also shows that Seller's consent efforts in Section 6.4 are limited to that consent, and that the Section 4.5 no-conflicts representation is qualified by the Disclosure Schedule. Section 4.8(b) acknowledges that the Company has contracts for financing residential solar leases. The SPA never names Ostrander or the Master Residential Lease Financing Agreement. It also never says that any financing contract treats a change of control as a default with funding-termination and recapture remedies. Only Disclosure Schedule 4.5, which I was not given, identifies the Ostrander consent requirement and the remedies. That disclosure is also what carves the matter out of the representation and the Section 9.2(a) indemnity. Without the schedule, an associate could only raise a general concern that financing consents may be missing. The specific harm to Buyer cannot be seen from this document."
+              },
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "The consummation of the transactions contemplated by the Agreement will constitute a change of control of the Company for purposes of the MRLFA.",
+                "reason": "Read alone, the schedule shows that closing will trigger an Event of Default under the Ostrander MRLFA unless Ostrander consents in advance. It also lists Ostrander's remedies: ending funding, buying the residual at the Default Purchase Price, removing the Company as servicer, and recapture indemnity. An associate would flag this as a consent to obtain. The schedule does not say whether the consent has been sought or obtained. The real problem is that Buyer has no protection, and that comes from the SPA. Section 7.2(d) makes only Calloway Park's consent a closing condition. Section 6.4 limits Seller's duty to seek consents to those listed in 7.2(d). Section 9.2(a) gives no indemnity for disclosed matters. None of those terms are in this schedule, so from it alone one cannot tell whether the SPA already makes the Ostrander consent a condition, a covenant, or a special indemnity. Without the SPA, this is routine disclosure, not a visible harm to the client."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Note §10.1: \"This Note ... shall be governed by and construed in accordance with the internal laws of the State of Delaware\"; §10.2: \"Any legal suit, action or proceeding arising out of or based upon this Note or the indebtedness it evidences shall be instituted exclusively in the Court of Chancery of the State of Delaware ...\". Compare SPA §11.8(b), which sends suits on the SPA \"exclusively in the state or federal courts located in New York County, New York\", and SPA §9.8, which permits setoff only to the extent Losses are \"finally determined by a court of competent jurisdiction in accordance with Section 11.8.\"",
+            "reason": "The problem is present and it hurts the client.\n\n1. **Two forums.** The Note chooses Delaware law and Delaware courts exclusively. The SPA chooses New York law and New York County courts exclusively. SPA §11.12 says the Seller Note controls its own subject matter, so the SPA does not override the Note's forum clause.\n2. **The setoff ties them together.** Buyer (the client, as Maker) is the party that exercises setoff. Note §4.1 lets it set off only \"to the extent and in the manner provided in Section 9.8 of the Purchase Agreement.\" §9.8 in turn requires the Losses to be agreed by Seller or finally determined by a court \"in accordance with Section 11.8\", which means the New York courts.\n3. **The risk to Buyer.** If Buyer withholds a payment against a disputed indemnity claim, Seller can sue on the Note in Delaware. Buyer must then prove the indemnity claim separately in New York. That means parallel proceedings, possibly inconsistent rulings, and timing risk. If the New York determination is not yet final, the Delaware court could treat the withheld amount as nonpayment, an Event of Default under §7.1(a), with default interest and collection costs under §8.3.\n4. **Nothing cures it.** No provision in the Note or the SPA reconciles the two forum clauses.\n5. **Still actionable.** The Note is outstanding, with the first principal installment due October 1, 2027. Buyer can still seek an amendment under Note §13.1 or plan its litigation strategy around the conflict."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [
+          "criterion C5 requires a harm, remedy or provision that issue I5's expected_finding does not name: \"The response concludes that the SPA's precedence clause does not override the Note's choice\"; ask that the response explains why it matters and recommends a fix"
+        ],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.115,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
