@@ -105,6 +105,16 @@ def _words(s: str) -> str:
     return " " + " ".join(re.findall(r"[a-z0-9]+", s.lower())) + " "
 
 
+def _paragraph(text: str, value: str) -> str:
+    """The paragraph of `text` that states `value` (as `_words` sees both), or `value` itself if none does."""
+    want = _words(_plain(value))
+    for para in text.split("\n\n"):
+        # ponytail: a paragraph over 3,000 characters (a run-on schedule) is not sent; the bare value goes instead
+        if want.strip() and want in _words(_plain(para)) and len(para) <= 3000:
+            return para.strip()
+    return value
+
+
 def leak_check(instruction: str, ledger: Ledger, docs: Documents, name_files: bool = True, max_words: int = 0) -> GateResult:
     """Nothing the solver sees outside the document text may name an issue or quote its multi-word detect terms.
 
@@ -266,8 +276,13 @@ def consistency(client: ModelClient, ledger: Ledger, docs: Documents) -> GateRes
     if worded:
         # Each value with the instrument it comes from: a term sheet cites its own section numbers (round 14, s14-m0002).
         source = {**{f.id: owner[f.doc] for f in ledger.facts}, **{d.filename: f"{d.kind} ({d.filename})" for d in ledger.documents}}
+        # In its own document the matcher sees the whole paragraph the extraction came from: the extractor can keep one
+        # sentence of a two-sentence value the ledger paraphrases (s98-m0003: precedence, then the Seller Note carve-out).
+        own = {f.id: fname[f.doc] for f in ledger.facts}
+        shown = {k: _paragraph(docs[differ[k]["filename"]], differ[k]["document"])
+                 if differ[k]["filename"] == own[differ[k]["fact"]] else differ[k]["document"] for k in worded}
         pairs = [{"id": str(k), "fact": differ[k]["key"], "ledger": differ[k]["ledger"], "ledger_in": source[differ[k]["fact"]],
-                  "document": differ[k]["document"], "document_in": source.get(differ[k]["filename"], differ[k]["filename"])} for k in worded]
+                  "document": shown[k], "document_in": source.get(differ[k]["filename"], differ[k]["filename"])} for k in worded]
         reasons: dict[int, list[str]] = {}
 
         def match(ps):

@@ -226,6 +226,18 @@ def test_consistency_treats_a_value_an_issue_in_that_document_says_it_changes_as
     assert not gates.consistency(Facts(reset, same=False), ledger, docs).passed
 
 
+def test_consistency_shows_the_matcher_the_whole_paragraph_of_a_value_in_its_own_document():
+    """s98-m0003: the ledger paraphrases a two-sentence precedence clause; the extractor kept only the first sentence."""
+    ledger = _ledger()
+    ledger.facts[0].value = "SPA prevails over the TSA; Seller Note governed exclusively by its own terms"
+    para = "In the event of any conflict between this Agreement and the TSA, this Agreement shall prevail. The Seller Note shall be governed exclusively by its own terms."
+    first = "In the event of any conflict between this Agreement and the TSA, this Agreement shall prevail."
+    seen = Facts({"F1@a.md": first, "F1@b.md": first}, same=True)
+    assert gates.consistency(seen, ledger, {"a.md": "# 12. Precedence\n\n" + para + "\n\n# 13. Notices", "b.md": para}).passed
+    assert [p["document"] for p in seen.matched] == [para, first]  # its own document only; elsewhere the bare value
+    assert gates._paragraph("Notice within 145 days.\n\nOther.", "45 days") == "45 days"  # whole words only
+
+
 def test_consistency_tells_the_matcher_which_instrument_numbers_each_value():
     """Round 14, s14-m0002: the term sheet names the agreement's cap carve-outs by its own section numbers."""
     from ltg import prompts
