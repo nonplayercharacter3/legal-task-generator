@@ -508,3 +508,41 @@ Dated, append-only. One entry per iteration.
   1 A100 80GB us-west, QLoRA r16, loss on last 4,096 tokens via `logits_to_keep`, 32k and 64k, 2 steps each); server
   dry run ok; CI green; merged. Applied 10:33; Pending (no free A100 80GB in us-west).
 - Lab mate: #36 open and assigned, no reply since the 2026-12-05 ping; order (label 500-507) unchanged.
+
+## 2026-12-08, moved from STATE.md (finished detail)
+
+### M4 hardening cycle 2: v4 (decided 2026-12-03, PR #64)
+- v3 result: level 2 pass (folder words median 32k, documents 7); checklist median 10 (soft miss).
+  Level 3 (LAB harness, 20 v3 tasks, 0 grading errors): all-pass 4 of 20 (20%) vs LAB 3 of 30 (10%) pass; items 163 of
+  202 (80.7%) vs 86.1%: 5.4 points, a miss by 0.4 (bootstrap -13.3 to +3.9; per-task means 81.3% vs 81.8%); solved
+  once 22 of 57 (pass). After referee drops on the 20 drawn: 157 of 195 (80.5%), drops do not close it.
+  Level 1: post-#55 audits 5 of 8 clean (bar 90%); every miss a too-strict background fact or route-bound criterion.
+- Referee drop pass, 31 v3 tasks (24 with an always-failed criterion, 7 of the LAB-drawn 20): 21 of 31 clean.
+  Dropped: always-failed 2 (s69-m0003 C7, s86-m0001 C6); unfair but sometimes passed (PR #63) 10: s66-m0002 C7,
+  s68-m0002 C5, s68-m0003 C6 C7, s63-m0002 C7, s65-m0001 C3 C6 C8, s66-m0003 C1, s81-m0003 C7, s84-m0001 C10.
+  All drops committed (abaca5a, 93f3c66, c0f1a2f).
+- Seed 88 (v4, 3 matters): 3 of 3 accepted, 0 errors; rubrics 11, 12, 12 criteria with 4 negatives each; labels 0.67,
+  0.00, 0.00; referee 3 of 3 clean (2 always-failed criteria judged genuine misses). Checklist median 12 (v3: 10).
+- v4 = v3 + `spec.negative_criteria = [3, 4]` (checklist +2 items at about 94% pass: projected items about 82.6%)
+  + `ltg batch --referee-config` (referee drop after each seed's labels). Measure on seed 88 (3 matters), then a batch of
+  8: level 1 audit (independent of the drop: use the strong-model check, Opus solving, on unsolved tasks, plus a
+  referee audit; say the audit uses the same referee), level 2 checklist size, level 3 on 20 v4 tasks.
+- Cycle count: 1 = v3, 2 = v4. After a third failed cycle, open a `needs-sirui` issue (PROMPT.md M4).
+
+### v2 numbers (seeds 45-61, ours; lab mate 500-507)
+- Lab mate's seeds 500-507: 20 of 24 accepted, on main (PR #45, #46), not labelled yet. Rejections, read 2026-11-21:
+  s501-m0003 consistency (drafter's lookback runs from the event, ledger says the claim; correct, same as s59-m0001),
+  s503-m0001 issue_check (two-document issue findable from the schedule alone; correct), s507-m0001 ledger_schema
+  (a 21-word fact; correct), s502-m0002 issue_check (detect term "delivered on August 3, 2026" not verbatim in SOW
+  No. 2; likely false, the drafter wrote "delivered the ... Module on August 3, 2026"; documents are on his machine
+  only). Paraphrased detect terms: 1 in about 70 v2 matters, fix only if it recurs.
+- Ours: 33 accepted, labels 0.00: 15, 0.33: 7, 0.67: 9, 1.00: 2, mean 0.31.
+- Seeds 45-60: 30 accepted of 46 matters; seeds 54-60 (after PR #40): 16 of 21. Rejections 54-60, all read: s54-m0001 and
+  s59-m0001 consistency (drafter added a qualifier that changes the fact: a governing-law proviso, a lookback from
+  the event not the claim; correct), s56-m0003 issue_check (two-document issue findable from one; correct),
+  s59-m0003 ledger_schema (all issues in one document; correct), s60-m0002 issue_check (false: the verifier used the
+  real date; fixed in PR #42). issue_check losses 8 of 24 before PR #40, 2 of 21 after.
+- Labels (24): 0.00: 10, 0.33: 6, 0.67: 7, 1.00: 1, mean 0.32; items passed 90.7%.
+- EVALUATION level 2 (`scripts/dataset_stats.py`, 30 tasks): documents median 8 (pass), instruction 71.5 words
+  (pass), naming every file 0% (pass), two-document problems 64% (pass), industries 23 (pass), folder words median
+  15,704 (MISS, needs 20,000), checklist median 10 (soft miss, needs 20).
