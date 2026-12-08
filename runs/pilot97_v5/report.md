@@ -13,7 +13,7 @@ Backend: `claude_sdk`. Accepted **2 of 3** candidate matters.
 | rubric_trace | 3 | 2 | 1 | 0 |
 | rubric_tests | 2 | 2 | 0 | 0 |
 | decontamination | 2 | 2 | 0 | 0 |
-| solver_check | 2 | 0 | 0 | 2 |
+| solver_check | 2 | 2 | 0 | 0 |
 
 ## Difficulty
 
@@ -21,16 +21,17 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
+| qwen3-small | 2 | 0.00: 2 |
 
-**2 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+**2 accepted task(s) are marked unsolved (no attempt passed): check they are not broken.**
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
 | s97-m0001 | rejected at rubric_trace |  |  | errors: ["negative criterion C10 is about distractor D7; grade only wrong conclusions"] |
-| s97-m0002 | accepted (label pending) | test |  |  |
-| s97-m0003 | accepted (label pending) | train |  |  |
+| s97-m0002 | accepted (unsolved) | test | qwen3-small 0.00 |  |
+| s97-m0003 | accepted (unsolved) | train | qwen3-small 0.00 |  |
 
 ## Variety
 
@@ -51,6 +52,7 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 3 | 3935 | 444 | 0 |
 | issue_solo_verifier | 20 | 374281 | 9339 | 0 |
 | issue_verifier | 18 | 1951060 | 15755 | 0 |
-| judge | 6 | 52687 | 5817 | 0 |
+| judge | 14 | 147957 | 16788 | 0 |
 | ledger_writer | 1 | 5352 | 22818 | 0 |
 | rubric_writer | 3 | 25444 | 8797 | 0 |
+| solver | 348 | 10499674 | 361539 | 0 |
