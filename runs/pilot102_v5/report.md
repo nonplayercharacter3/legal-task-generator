@@ -14,7 +14,7 @@ Backend: `claude_sdk`. Accepted **1 of 3** candidate matters.
 | rubric_trace | 2 | 1 | 1 | 0 |
 | rubric_tests | 1 | 1 | 0 | 0 |
 | decontamination | 1 | 1 | 0 | 0 |
-| solver_check | 1 | 0 | 0 | 1 |
+| solver_check | 1 | 1 | 0 | 0 |
 
 ## Difficulty
 
@@ -22,15 +22,14 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
-
-**1 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+| qwen3-small | 1 | 1.00: 1 |
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
 | s102-m0001 | rejected at rubric_trace |  |  | errors: ["negative criterion C11 is about distractor D7; grade only wrong conclusions"] |
-| s102-m0002 | accepted (label pending) | train |  |  |
+| s102-m0002 | accepted | train | qwen3-small 1.00 |  |
 | s102-m0003 | rejected at consistency |  |  | mismatches: [{"fact": "F7", "key": "Change of Control threshold", "filename": "pidel_beilaix_distribution_agreement.md", "ledger": "acquisition of more than 50% |
 
 ## Variety
@@ -52,4 +51,6 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 1 | 1306 | 137 | 0 |
 | issue_solo_verifier | 8 | 148402 | 3887 | 0 |
 | issue_verifier | 6 | 630577 | 5976 | 0 |
+| judge | 4 | 48105 | 3240 | 0 |
 | rubric_writer | 1 | 9182 | 2946 | 0 |
+| solver | 147 | 3371368 | 123479 | 1 |
