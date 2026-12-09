@@ -1,0 +1,185 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 2,
+  "errors": 0,
+  "resumed": 0,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 2,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 2,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s105-m0001",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s105-m0002",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s105-m0003",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F7\", \"key\": \"Order of precedence among transaction documents\", \"filename\": \"asset_purchase_agreement.md\", \"ledger\": \"APA prevails, except Seller Note governs indemnity amount/satisfaction and TSA governs receivables collection/remittance\", \"document\": \"In the event of any conflict or inco",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    }
+  ],
+  "model_calls": {
+    "drafter": {
+      "calls": 25,
+      "input_tokens": 1514443,
+      "output_tokens": 334207,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 3,
+      "input_tokens": 338033,
+      "output_tokens": 11117,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 4,
+      "input_tokens": 5597,
+      "output_tokens": 1037,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 9,
+      "input_tokens": 1052415,
+      "output_tokens": 8445,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 12,
+      "input_tokens": 254090,
+      "output_tokens": 6196,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 2,
+      "input_tokens": 2646,
+      "output_tokens": 286,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 2,
+      "input_tokens": 15463,
+      "output_tokens": 4761,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 4,
+      "input_tokens": 488310,
+      "output_tokens": 30451,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 6,
+      "input_tokens": 45505,
+      "output_tokens": 4773,
+      "errors": 0
+    },
+    "ledger_writer": {
+      "calls": 2,
+      "input_tokens": 10344,
+      "output_tokens": 41599,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "orthopedic implants": 1,
+      "veterinary diagnostics": 1,
+      "dental clinics": 1
+    },
+    "agreement_types": {
+      "stock purchase agreement": 2,
+      "asset purchase agreement": 1
+    },
+    "issue_types": {
+      "change_of_control_consent": 2,
+      "defined_term_inconsistency": 2,
+      "survival_gap": 2,
+      "expired_notice_window": 2,
+      "liability_cap_carveout": 2,
+      "missing_assignment_restriction": 1,
+      "uncapped_indemnity": 1,
+      "governing_law_mismatch": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}

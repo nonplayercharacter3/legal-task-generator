@@ -1,0 +1,42 @@
+{
+  "matter_id": "s105-m0003",
+  "accepted": false,
+  "failed_gate": "consistency",
+  "reason": "mismatches: [{\"fact\": \"F7\", \"key\": \"Order of precedence among transaction documents\", \"filename\": \"asset_purchase_agreement.md\", \"ledger\": \"APA prevails, except Seller Note governs indemnity amount/satisfaction and TSA governs receivables collection/remittance\", \"document\": \"In the event of any conflict or inco",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": false,
+      "details": {
+        "mismatches": [
+          {
+            "fact": "F7",
+            "key": "Order of precedence among transaction documents",
+            "filename": "asset_purchase_agreement.md",
+            "ledger": "APA prevails, except Seller Note governs indemnity amount/satisfaction and TSA governs receivables collection/remittance",
+            "document": "In the event of any conflict or inconsistency between the terms of this Agreement and the terms of any other Transaction Document, the terms of this Agreement shall prevail, except that: (a) the Seller Note shall govern with respect to the amount and satisfaction of indemnification obligations; and (b) the Transition Services Agreement shall govern with respect to the billing, collection and remittance of receivables.",
+            "matcher": [
+              "The document's TSA carve-out is broader than the answer key's. The key says the TSA governs only receivables collection and remittance. The document also gives the TSA control over billing of receivables. Under the key, a billing conflict would be governed by the APA; under the document, by the TSA.",
+              "Both make the APA prevail, with the Seller Note governing the amount and satisfaction of indemnification. They differ on the TSA carve-out. The answer key has the TSA governing receivables collection and remittance only. The document also gives it billing of receivables, a separate activity, so the TSA exception is broader in the document."
+            ]
+          }
+        ],
+        "reworded": 0,
+        "checked": 70
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "matter_id": "s105-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 9.3(b): Buyer shall indemnify the Seller Indemnitees from and against all Losses arising out of or resulting from \"(b) any Product Liability Claims.\" Section 1.1 defines \"Product Liability Claims\" as any claim \"relating to any implant manufactured or sold by the Company, whether before or after the Closing Date.\" Section 1.1 defines \"Excluded Claims\" as \"(a) claims based on Fraud and (b) claims under Section 9.3(b).\" Section 9.5(c): \"The Buyer Cap shall not apply to Excluded Claims.\"",
+            "reason": "The problem is present, and it hurts Buyer, which is the client. Buyer is the indemnifying party under Section 9.3(b). That section covers product liability claims on implants sold before Closing, and it protects Seller and its Affiliates even when the claim is brought against them. The Section 9.5(c) carve-out removes the $20.6M Buyer Cap for these claims, so Buyer's liability has no limit. Seller gives no matching indemnity. Section 9.2 covers only representations, covenants and Pre-Closing Taxes, and Seller's recovery for rep breaches is capped at the Escrow Amount. The rep in Section 4.10 is not an answer. Any recovery Buyer might get under it is capped at the escrow and expires after 18 months. Even that path is in doubt, because Buyer's uncapped obligation to Seller for the same claims could offset it. Nothing else in the folder fixes this. The Transitional Services Letter's indemnity is limited to Seller's own gross negligence, misconduct or environmental violations. The Thessvik indemnity runs in favor of Thessvik, not Buyer. The prior draft did not contain Section 9.3(b) or this carve-out, which suggests the language was inserted late. The deal has not yet closed and indemnification starts only from Closing, so the issue can still be renegotiated or raised before Closing."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Key Employee Agreement §6.1: the Executive \"hereby assigns to the Company all of her right, title and interest in and to, every Invention that she conceives, reduces to practice, develops or makes during the Employment Period ... that relates to the Products\". §1.3: \"Capitalized terms used but not defined in this Agreement have the meanings given in the Stock Purchase Agreement.\" SPA §1.1: \"'Products' means the orthopedic implant products the Company commercially distributes as of the Closing Date.\"",
+            "reason": "The Key Employee Agreement never defines \"Products\", so §1.3 imports the SPA definition. Under that definition, the §6.1 assignment reaches only inventions relating to products already commercially distributed at Closing. That leaves out development-stage work, even though §1.2(b) puts Dr. Varnholt in charge of exactly that work, including the Arcveil cervical cage. It also leaves out any product launched after Closing. Nothing in the folder fills the gap. The 2019 invention assignment agreement in §6.3 covers only inventions made before Closing. §6.4 is an exclusion, not an extension. The SPA's order-of-precedence clause does not apply because the two documents do not conflict. The board consent identifies Arcveil as a principal driver of the $412M valuation, so the gap goes to core value for Buyer. Buyer is our client and an express third-party beneficiary of Section 6. The issue is still actionable: the agreement takes effect only at Closing (Outside Date April 14, 2027), and it can be amended, with Buyer's consent required after Closing, to define \"Products\" broadly or to assign all inventions relating to the Company's business, including products under development.",
+            "alone": {
+              "varnholt_key_employee_agreement.md": {
+                "findable": false,
+                "evidence": "Section 6.1: \"...every Invention that she conceives, reduces to practice, develops or makes during the Employment Period... that relates to the Products (each, a \"Company Invention\").\" Section 1.3: \"Capitalized terms used but not defined in this Agreement have the meanings given in the Stock Purchase Agreement.\"",
+                "reason": "This document alone shows that the invention assignment is limited to Inventions that 'relate to the Products'. It shows that 'Products' is not defined here and is imported from the SPA. It also shows that Dr. Varnholt leads the development-stage Arcveil cervical interbody cage program (Section 1.2(b)). It does not show what 'Products' means. Nothing in this agreement indicates that the SPA definition is limited to products commercially distributed as of the Closing Date. That limit is what excludes Arcveil and products launched after Closing. A careful associate could note that the scope depends on an outside definition and should be checked. The associate could not tell from this document whether there is any gap, or whether it hurts Buyer. The SPA definition would supply that, and the board consent would show that Arcveil drives the valuation."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Products\" means the orthopedic implant products the Company commercially distributes as of the Closing Date.",
+                "reason": "The SPA alone shows only a narrow 'Products' definition. It is a reasonable scope for the SPA's own representations (4.9, 4.10), and it does not hurt Buyer within this document. The SPA does mention the Key Employee Agreement with Dr. Varnholt, but nothing in it shows the parts that create the problem. It does not show that the KEA's invention-assignment clause is keyed to 'Products'. It does not show that the KEA imports SPA definitions. It does not mention the Arcveil development program or that Buyer values that program. Those facts come from the Key Employee Agreement and Buyer's board consent, so an associate reading only the SPA could not see the gap in the invention assignment or that it harms Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "IP Assignment Agreement §8.3: \"The Company shall not undergo, and shall not enter into any agreement providing for, a Competitor Change of Control without the prior written consent of Assignor... If a Competitor Change of Control occurs without Assignor's prior written consent, Assignor may... require reassignment of the Assigned Patents to Assignor.\" §1.1 defines \"Spinal Competitor\" as any Person that, \"directly or through one or more of its Affiliates, markets spinal fusion or fixation implants in the United States.\" SPA Recital C: \"Buyer, through its Subsidiaries, designs, manufactures and markets spinal fusion and fixation implants in the United States.\" SPA Schedule 4.4 lists only Corvanne, Harrowgate, Meridel, Vantrow and Bellmark. Section 7.2(c) conditions closing only on \"each of the Required Consents.\"",
+            "reason": "Leirouv's own SPA recital makes it a Spinal Competitor. Its purchase of 100% of Pellcourt's stock is therefore a Competitor Change of Control, which needs Thessvik's prior written consent. Without that consent, Thessvik may claw back the porous titanium coating patents for 12 months after it learns of the closing. Nothing would be refunded to the Company, and the Company could no longer practice the patents. The board consent identifies the coating platform and the Arcveil program as core value drivers, so this loss would go to the heart of the deal. Even so, Thessvik's consent is not a Required Consent, and Section 7.2(c) does not protect Leirouv. Seller's §4.4 rep, read with Required Consents, does not fix this. A rep-breach claim would arise only after closing, it is capped at the $41.2M escrow, and it cannot undo a patent reassignment. The SPA was signed on October 14, 2026, and closing has not occurred: the escrow agreement is still undated for 2027 and the outside date is April 14, 2027. Leirouv can still act before closing. It can require Thessvik's consent, add Thessvik to Schedule 4.4 and the closing conditions, or negotiate a waiver. The problem is present and actionable.",
+            "alone": {
+              "thessvik_ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "\"The Company shall not undergo, and shall not enter into any agreement providing for, a Competitor Change of Control without the prior written consent of Assignor.\" (Section 8.3); \"'Spinal Competitor' means any Person, other than the Company, that, directly or through one or more of its Affiliates, markets spinal fusion or fixation implants in the United States.\"",
+                "reason": "On its own, the assignment agreement shows only a generic consent requirement and a reassignment remedy for a Competitor Change of Control. It never mentions Leirouv or any proposed acquisition. It also does not say that the buyer markets spinal fusion or fixation implants, so it cannot show that this deal triggers Section 8.3. The client profile suggests the buyer would fit the definition, but the problem also depends on the SPA. The SPA recitals are what tie the buyer to the transaction as acquirer of the Company. Section 4.4, Schedule 4.4 and the closing condition in Section 7.2(c) are what show Thessvik's consent is missing from the required consents. Those facts appear only in the SPA, not in this document. Read alone, the clause looks like a routine protective provision, not a triggered and unaddressed consent that threatens the client's coating patents."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "C. Buyer, through its Subsidiaries, designs, manufactures and markets spinal fusion and fixation implants in the United States, and wishes to acquire the Company to expand its orthopedic implant portfolio.",
+                "reason": "The SPA alone shows that Buyer markets spinal fusion and fixation implants in the US. It also lists the Required Consents in Schedule 4.4 (Corvanne, Harrowgate, Meridel, Vantrow, Bellmark), and Section 7.2(c) conditions closing only on those consents. Nothing in the SPA mentions Thessvik, the March 3, 2021 IP Assignment Agreement, a 'Competitor Change of Control' consent right, or any risk that the porous titanium coating patents could be reassigned. Section 4.4 represents that, except for the Required Consents, no consent is needed under any Material Contract, so a reader of this document alone would see no gap. The trigger (the Spinal Competitor definition and Thessvik's consent and reassignment right) appears only in the IP Assignment Agreement. Without it, an associate could not see that Buyer's purchase requires an unlisted consent or that the client risks losing the core coating patents."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 7: \"Seller may assign this letter agreement, or any of its rights or obligations under it, in whole or in part, to any Person without the consent of Buyer or the Company. Neither Buyer nor the Company may assign this letter agreement ... without the prior written consent of Seller, except that the Company may assign its rights under this letter agreement to Buyer or any Affiliate of Buyer.\"",
+            "reason": "The problem is present and still actionable for Buyer.\n\n- **The clause itself.** Section 7 lets Seller freely assign the services role, in whole or in part, to any Person. That role carries access under Section 3.1 to the Company's design history files, sterilization and packaging validation data, device master records and supplier pricing. Buyer and the Company, by contrast, need Seller's consent to assign.\n- **Other documents do not cure it.**\n  - SPA Section 11.6 restricts assignment of \"this Agreement\" (the SPA) only.\n  - SPA Section 11.12 (precedence) has nothing to resolve, because the SPA says nothing on assigning the side letter.\n  - SPA Sections 6.5 and 6.6 (confidentiality and non-compete) bind only Seller and its controlled Affiliates, not an unaffiliated assignee.\n  - Section 6.2's ban on unapproved subcontracting is easily avoided by assigning instead of subcontracting.\n  - The Company's right to terminate on 60 days' notice (Section 8.1) does not stop an assignee from getting access in the meantime. Terminating would also cut off the critical sterilization supply before replacement capacity is qualified.\n- **The risk.** Seller could transfer the role, and the confidential-information access, to an orthopedic or spinal competitor of Buyer, or to an unqualified processor, without any check by Buyer.\n- **Still open.** The letter is dated October 14, 2026, so the issue can still be raised and renegotiated."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.117,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
