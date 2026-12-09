@@ -40,9 +40,8 @@ agent. Full definition of done: PROMPT.md.
   2026-12-08, still Pending at 17:00 (all A100 80GB nodes full). Deadline 6 h from 16:33 (queue time counts); if it
   expires, re-apply at night from main. Read with `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT"`
   (result only in the log, TTL 1 day). Delete the Job and ConfigMap once read.
-- PR #74 (`fix/drop-distractor-negatives`, worktree `../ltg-wt/fix/drop-distractor-negatives`): the rubric writer
-  stage drops negative criteria naming a distractor instead of rejecting the matter. Merge once CI is green, then
-  remove worktree and branch. The running batch keeps the old code.
+- PR #74 merged (2026-12-08 17:10): the rubric writer
+  stage drops negative criteria naming a distractor instead of rejecting the matter, from the next batch on.
 
 ## v5 round, seed 97 (2026-12-07)
 - 2 of 3 accepted (s97-m0002 test, s97-m0003 train), both labelled 0.00 by Qwen; 0 model errors. Rubrics 11 and 12
