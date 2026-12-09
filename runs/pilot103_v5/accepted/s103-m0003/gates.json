@@ -1,0 +1,158 @@
+{
+  "matter_id": "s103-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 6,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Supply Agreement §12.4(a): \"The limitations in Sections 12.1, 12.2 and 12.3 do not apply to: (a) Supplier's obligations under Section 11.1, to the extent arising from a Critical Defect (as defined in the Quality Agreement)\". Quality Agreement §2.3(a): \"\\\"Critical Defect\\\" means a Nonconformity that results in the death of any person or in a recall ordered by a governmental authority.\"",
+            "reason": "Supplier gives the §11.1 product indemnity to Customer (Braidin) for bodily injury, death or property damage caused by Products. Section 12.3 caps all Supplier liability, including indemnities, at fees paid in the prior 12 months. The §12.4(a) carve-out applies only to a 'Critical Defect', and §12.4(a) expressly imports that term's definition from the Quality Agreement. That definition was written for defect triage and covers only deaths or government-ordered recalls. Entrapments, door-strike injuries, falls and property damage are therefore Major Defects at most, and the indemnity for them stays capped. This leaves Braidin under-protected for the most common elevator-accident claims. The precedence clause does not help, because the two documents do not conflict: the Supply Agreement adopts the Quality Agreement definition by reference. QA §1.3 ('nothing limits Supplier's indemnities') does not change this either, since the limit comes from the Supply Agreement itself. The Agreement runs through 2030, the cap applies to future claims, and the client could raise this in the Quality Agreement annual review or seek an amendment, so the problem is still actionable.",
+            "alone": {
+              "supply_agreement_braidin_sutoth.md": {
+                "findable": false,
+                "evidence": "12.4(a) Supplier's obligations under Section 11.1, to the extent arising from a Critical Defect (as defined in the Quality Agreement);",
+                "reason": "From this document alone, an associate can see three things. Section 11.1 gives Customer a product-injury indemnity. Section 12.3 caps all Supplier liability, including under Section 11, at fees paid in the prior 12 months. Section 12.4(a) lifts that cap for the 11.1 indemnity only to the extent the claim arises from a 'Critical Defect'. That term is defined only in the Quality Agreement, which is not provided. Whether this hurts Customer depends entirely on that definition. A broad definition (for example, any safety-related Nonconformity) would make the carve-out cover ordinary injury and property claims. The problem only appears from Quality Agreement Section 2.3, which limits Critical Defect to death or a government-ordered recall and so leaves entrapment, door-strike and fall injuries under the cap. A careful associate could flag the external dependency and that the carve-out is limited to 11.1. But this document cannot show that the carve-out is narrow enough to leave most accident claims capped."
+              },
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "\"Critical Defect\" means a Nonconformity that results in the death of any person or in a recall ordered by a governmental authority.",
+                "reason": "The Quality Agreement alone defines Critical Defect narrowly, but only 'for the purposes of defect triage, reporting and response under this Quality Agreement.' Inside this document the definition sets response times and CAPA obligations. A narrow top tier for triage is ordinary, and it does not obviously hurt the client. Section 1.3 says nothing here limits Supplier's warranties or indemnities. Nothing in this document shows that the Supply Agreement's liability cap carve-out (Section 12.4(a)) depends on this definition. The harm, that injury and property-damage indemnity claims stay under the cap unless someone dies or a regulator orders a recall, comes only from Supply Agreement Sections 11.1, 12.3 and 12.4(a), which are not provided."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Supply Agreement §1.3: \"'Change of Control' means, with respect to Customer, any transaction ... that results in the direct or indirect acquisition of more than 50% of Customer's voting equity by any person or group of persons acting in concert who did not hold such equity on the Effective Date.\" §17.2: \"A Change of Control of Customer shall be deemed an assignment of this Agreement by Customer requiring the prior written consent of Supplier. If a Change of Control of Customer occurs without the prior written consent of Supplier, Supplier may terminate this Agreement by giving Customer ten (10) days' written notice, and may invoice Customer for ... the unpaid balance of the Minimum Purchase Commitment for the Contract Year in which termination takes effect and for each Contract Year remaining in the Initial Term.\" Letter of October 9, 2026, ¶4.1: \"on September 28, 2026 our parent company, Braidin Holdings, LLC, signed a definitive agreement under which it will be acquired by Pellworth Infrastructure Partners. Closing is expected in January 2027.\"",
+            "reason": "The problem is present and still actionable for Braidin. Pellworth's acquisition of Braidin Holdings, LLC is an indirect acquisition of more than 50% of Braidin's voting equity by a party that held none on the Effective Date. That is a Change of Control under §1.3. Under §17.2 it is deemed an assignment that needs Sutoth's prior written consent. Braidin's October 9 letter only mentions the deal while updating contacts. It does not ask for consent. No document in the folder records Sutoth's consent or any waiver, and §20.4 requires any waiver to be in writing. If closing occurs without consent, Sutoth may terminate on 10 days' notice. It may also accelerate the unpaid Minimum Purchase Commitment of $2,400,000 per Contract Year for the rest of the five-year Initial Term, which runs to March 2030. That is millions of dollars, payable within 30 days, and the payment obligation survives termination (§16.4, §16.5). The exposure is also not capped: §12.4(e) excludes Customer's payment obligations from the §12.2 cap. Closing is expected in January 2027, after the latest date the folder shows (October 2026). Braidin can therefore still seek Sutoth's written consent before closing.",
+            "alone": {
+              "supply_agreement_braidin_sutoth.md": {
+                "findable": false,
+                "evidence": "A Change of Control of Customer shall be deemed an assignment of this Agreement by Customer requiring the prior written consent of Supplier. If a Change of Control of Customer occurs without the prior written consent of Supplier, Supplier may terminate this Agreement by giving Customer ten (10) days' written notice, and may invoice Customer for ... the unpaid balance of the Minimum Purchase Commitment for the Contract Year in which termination takes effect and for each Contract Year remaining in the Initial Term.",
+                "reason": "On its own, the Supply Agreement shows a one-sided change-of-control clause. Section 1.3 covers direct or indirect acquisitions of more than 50% of Customer's voting equity, which reaches a parent-level deal. Section 17.2 gives Supplier a consent right, a 10-day termination right and acceleration of the Minimum Purchase Commitment for the rest of the Initial Term. An associate could flag this as an unfavorable contingent risk for Braidin. The agreement does not show that a change of control is actually happening. Nothing in it mentions Braidin Holdings, LLC, the September 28, 2026 definitive agreement with Pellworth Infrastructure Partners, or the expected January 2027 closing. It also does not show that consent was never requested or obtained. Those facts come only from the October 9, 2026 letter (D7). Without them, this is an ordinary contingent clause, not a live problem that will trigger Sutoth's termination and acceleration remedies."
+              },
+              "braidin_letter_to_sutoth_2026-10-09.md": {
+                "findable": false,
+                "evidence": "As some of your team may already be aware, on September 28, 2026 our parent company, Braidin Holdings, LLC, signed a definitive agreement under which it will be acquired by Pellworth Infrastructure Partners. Closing is expected in January 2027.",
+                "reason": "The letter by itself shows that Braidin's parent has signed an agreement to be acquired, with closing expected in January 2027. It also shows that the letter only updates contacts and does not ask Sutoth for consent. However, the letter never mentions a change-of-control provision, a consent requirement, a deemed-assignment clause, or any termination or Minimum Purchase Commitment acceleration remedy tied to the acquisition. It does refer to a $2,400,000 per Contract Year Minimum Purchase Commitment, but only in the context of purchase volumes. Many supply agreements have no change-of-control clause, and an indirect acquisition at the parent level often does not count as an assignment. So a careful associate could flag this as something to check against the Supply Agreement, but could not see from this letter alone that the deal triggers Sutoth's consent right or exposes Braidin to termination and acceleration. That depends on Sections 1.3 and 17.2 of the Supply Agreement, which are not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 3.1: \"During the Term, Customer shall purchase from Supplier, and from no other source, one hundred percent (100%) of Customer's requirements for elevator, escalator and moving walkway components, parts and assemblies of every kind, for installation, repair, maintenance, modernization or replacement work performed by or for Customer anywhere in the United States and Canada. Customer shall not, and shall cause its Affiliates not to, solicit or accept quotations for, or purchase, any such components, parts or assemblies from any third party during the Term.\"",
+            "reason": "The obligation falls on Braidin, the Customer and our client. The term sheet (Section 4.1-4.3) limited exclusivity to door operators and controller boards for service contracts in the New York Metropolitan Area. It also left Braidin free to buy other products, and to buy outside that territory, from any source, including OEMs. It promised exceptions for supply failure, owner-specified components and regulatory events (4.5). The executed Section 3.1 instead covers all parts of every kind across the U.S. and Canada, and it reaches Affiliates. None of the 4.5 exceptions appear. Only partial relief exists elsewhere: Section 20.1 lets Braidin cancel orders after 30 days of force majeure, and Section 12.1(b) treats replacement procurement costs as direct damages. Neither creates a carve-out from exclusivity, so OEM-specified or third-party purchases put Braidin in breach. This exposes Braidin to termination under Section 15.1. The pending Pellworth acquisition (closing January 2027) makes the Affiliate restriction an active concern. The Agreement runs until 2030, so the issue is still actionable through amendment or negotiation."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Order Form §5.4: \"Customer may object to the adjustment by written notice to Supplier within twenty (20) days after receipt of the Price Adjustment Notice. If Customer does not object within that period, the adjustment is deemed accepted, and the adjusted Unit Prices take effect on the date stated in the Price Adjustment Notice.\" Braidin letter §2.1: \"Braidin received Sutoth's Price Adjustment Notice, reference SLC-PAN-2026-01 and dated August 31, 2026 (the \"Notice\"), on September 3, 2026.\" Letter §2.6: \"Braidin is continuing to pay Sutoth's invoices at the prior Unit Prices, under protest.\"",
+            "reason": "The 20-day objection window under §5.4 runs from receipt on September 3, 2026, so it closed on September 23, 2026. Braidin's objection is dated October 9, 2026, sixteen days late. On the face of §5.4, the 9% increase is deemed accepted. That means Braidin's continued payment at the prior Unit Prices risks being treated as underpayment, with late-payment interest under SA §5.5 and possible suspension rights under SA §18.4. §5.5's freeze on the old prices applies only after a timely objection, so it does not protect Braidin. The burden falls on Braidin as Customer, the party that had to object. The issue is still actionable. Braidin has not accepted the increase: its letter disputes it and it is paying the old prices under protest. Counsel should therefore assess the deemed-acceptance exposure and any remaining arguments. These include whether the Notice was validly given under §5.3, which requires a copy to the purchasing contact in §14.1, and whether the Notice met the content requirements of §5.2. They also include Braidin's continuing audit and information rights under §5.7 and SA §5.8, and any waiver or estoppel arguments based on Sutoth's conduct. Neither document cures the lapse.",
+            "alone": {
+              "order_form_2025.md": {
+                "findable": false,
+                "evidence": "5.4 Objection. Customer may object to the adjustment by written notice to Supplier within twenty (20) days after receipt of the Price Adjustment Notice. If Customer does not object within that period, the adjustment is deemed accepted, and the adjusted Unit Prices take effect on the date stated in the Price Adjustment Notice.",
+                "reason": "The Order Form by itself sets out the 20-day objection window and the deemed-acceptance consequence. It does not show that any Price Adjustment Notice was given, when Braidin received it (September 3, 2026), that the increase was 9%, or that Braidin's objection came on October 9, 2026, after the window closed. Those facts are only in the letter (D7). From this document alone, an associate can see a general risk built into the contract, but not an actual missed deadline that hurts Braidin."
+              },
+              "braidin_letter_to_sutoth_2026-10-09.md": {
+                "findable": false,
+                "evidence": "Braidin received Sutoth's Price Adjustment Notice, reference SLC-PAN-2026-01 and dated August 31, 2026 (the \"Notice\"), on September 3, 2026. ... Braidin objects to the adjustment proposed in the Notice in its entirety, under Section 5 of the Order Form.",
+                "reason": "The letter gives the receipt date (September 3, 2026) and its own date (October 9, 2026), so an associate can see that 36 days passed before Braidin objected. It also says Braidin is paying the prior Unit Prices under protest. It never states how long Braidin had to object, and it never says that silence counts as acceptance. Both terms are in Order Form Section 5: the 20-day objection window and the deemed-acceptance rule. That document was not provided. Without it, nothing in the letter shows the objection was late or that Braidin may be bound by the 9% increase. The letter treats its objection as valid. The harm to the client can only be seen once the letter is read with the Order Form."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F4, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.058,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

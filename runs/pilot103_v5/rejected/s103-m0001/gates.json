@@ -1,0 +1,42 @@
+{
+  "matter_id": "s103-m0001",
+  "accepted": false,
+  "failed_gate": "consistency",
+  "reason": "mismatches: [{\"fact\": \"F2\", \"key\": \"MSA governing law\", \"filename\": \"term_sheet.md\", \"ledger\": \"State of New York\", \"document\": \"the laws of the State of New York and, where applicable, the general maritime law of the United States\", \"matcher\": [\"The document adds the general maritime law of the United States a",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": false,
+      "details": {
+        "mismatches": [
+          {
+            "fact": "F2",
+            "key": "MSA governing law",
+            "filename": "term_sheet.md",
+            "ledger": "State of New York",
+            "document": "the laws of the State of New York and, where applicable, the general maritime law of the United States",
+            "matcher": [
+              "The document adds the general maritime law of the United States as a governing law where applicable. That is broader than New York law alone.",
+              "The answer key gives New York law alone. The term sheet adds the general maritime law of the United States where applicable. That is a second, different body of governing law, so the document's governing-law scope is broader than the answer key's."
+            ]
+          }
+        ],
+        "reworded": 2,
+        "checked": 80
+      }
+    }
+  ]
+}
