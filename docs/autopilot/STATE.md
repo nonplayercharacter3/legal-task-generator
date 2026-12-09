@@ -36,12 +36,13 @@ agent. Full definition of done: PROMPT.md.
   `runs/batch_v5_s98-105.log`, started 2026-12-07 16:28. Seeds 98, 99 done; the laptop slept 21:29 to 10:26 (lid
   closed, then on battery; #71), seed 100 resumed 10:29 and is labelling (12:20, on AC power). Expect the end around 2026-12-09 01:00 if it stays awake.
   Runs pre-#70 code in-process (seeds 101-105 too); not restarted for it.
-- M6 fit test, Job `ltg-fit-test` in `ecepxie` (PR #69, `deploy/nautilus/fit-test.yaml`): applied 10:33, Pending (no
-  free A100 80GB in us-west). One QLoRA step at 32k and 64k tokens on Qwen/Qwen3.8-27B; read with
-  `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT"`; result also in PVC `/cache/fit_test/result.json`.
-  Still Pending at 12:20 (all A100s in us-west busy). The deadline counts queue time, so it was patched live to 6 h
-  (expires 16:33 PST); PR #72 makes the YAML match. If it expires unscheduled, re-apply at night. Delete the Job and
-  ConfigMap once read.
+- M6 fit test, Job `ltg-fit-test` in `ecepxie`: the us-west version (PR #69, #72) waited 6 h unscheduled and was
+  replaced at 16:33 on 2026-12-08 by PR #73 (open, branch `fix/fit-test-any-region`, worktree
+  `../ltg-wt/fix/fit-test-any-region`; review, merge, then remove both): any region, weights on the pod's own disk,
+  no PVC. Applied from that branch; Pending at first because all 28 A100 80GB nodes (us-west 13, us-central 14,
+  us-east 1) were full. Deadline 6 h from 16:33 (queue time counts); if it expires, re-apply at night. Read with
+  `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT"` (the result is only in the log now, TTL
+  1 day). Delete the Job and ConfigMap once read.
 
 ## v5 round, seed 97 (2026-12-07)
 - 2 of 3 accepted (s97-m0002 test, s97-m0003 train), both labelled 0.00 by Qwen; 0 model errors. Rubrics 11 and 12
