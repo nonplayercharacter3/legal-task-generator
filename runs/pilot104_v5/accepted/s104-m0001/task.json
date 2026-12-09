@@ -1,0 +1,143 @@
+{
+  "task_id": "s104-m0001",
+  "split": "train",
+  "practice_area": "commercial_contracts",
+  "agreement_type": "supply agreement",
+  "work_type": "issue_spotting_memo",
+  "jurisdiction": "New York",
+  "instruction": "We act for Gileind Bakehouse, Inc., which supplies Faisor Burger Co., LLC under a supply agreement. The client wants to understand where it stands under the arrangement. Please review all ten documents in the folder and prepare a memo to me that lists each issue you identify, where it appears (document and section), why it matters for Gileind, and your recommended fix. Keep it practical and prioritized so we can advise the client promptly.",
+  "documents": [
+    "data_processing_addendum.md",
+    "email_thread_holiday_delivery_schedule.md",
+    "faisor_parent_guaranty.md",
+    "gileind_certificate_of_insurance.md",
+    "gileind_faisor_quality_agreement.md",
+    "gileind_faisor_supply_agreement.md",
+    "gileind_price_adjustment_letter.md",
+    "order_form_2026.md",
+    "pellacorte_acquisition_term_sheet.md",
+    "sow_brioche_line.md"
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "text": "The response identifies that Supply Agreement Section 18.2 lets Faisor assign the Supply Agreement to anyone, including a Gileind competitor, without Gileind's consent (on notice only). It locates this in Supply Agreement Section 18.2, explains why this matters to Gileind, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Section 18.2",
+        "without Gileind's consent",
+        "competitor"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The response identifies that Gileind's November 20, 2026 price-adjustment notice came less than 60 days before the January 1, 2027 Pricing Period, so the adjustment cannot apply from January 1, 2027 and cannot take effect before the July 1, 2027 Pricing Period. It locates this in Supply Agreement Section 5.4 or the price-adjustment letter (or both), explains why this matters to Gileind, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "60 days",
+        "November 20, 2026",
+        "July 1, 2027"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The response identifies that the controlling Order Form definition makes Committed Volume vary with the number of Participating Restaurants, which Faisor can remove. This conflicts with the fixed 30,000,000-buns-per-year volume on which the SOW's $3,200,000 brioche line investment is premised, so Faisor can shrink its Shortfall Fee and capacity-cost recovery exposure by removing restaurants. It locates this in Order Form Section 2 or SOW Section 3 (or both), explains why this matters to Gileind, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "per Participating Restaurant",
+        "30,000,000 buns",
+        "Shortfall Fee"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "The response identifies that the DPA's replacement of Section 12.3 drops the carve-out for Faisor's payment obligations. As a result, Faisor's liability for Unit Prices, Shortfall Fees and Unamortized Capacity Costs (up to $3,200,000) is now subject to the $750,000 liability cap. It locates this in DPA Section 8.2, explains why this matters to Gileind, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "DPA Section 8.2",
+        "$750,000 cap",
+        "Unamortized Capacity Costs"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The response identifies that Pellacorte's purchase of 100% of Gileind's shares is a Change of Control requiring Faisor's prior written consent, failing which Faisor may terminate, and that this consent has not been obtained or addressed. It locates this in Supply Agreement Section 18.4 or the Pellacorte term sheet (or both), explains why this matters to Gileind, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Change of Control",
+        "prior written consent of Faisor",
+        "no customer consents"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The response states that Gileind's investment in the dedicated brioche line is $3,200,000.",
+      "kind": "fact",
+      "hints": [
+        "$3,200,000",
+        "$3.2 million",
+        "brioche line"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "The response is a memo that, for each issue it lists, gives where the issue appears (document and section), why it matters for Gileind, and a recommended fix.",
+      "kind": "format",
+      "hints": [
+        "Location",
+        "Why it matters",
+        "Recommended fix"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "The response prioritizes the issues, for example by ranking or ordering them by urgency or severity, or by labeling their priority.",
+      "kind": "format",
+      "hints": [
+        "priority",
+        "high",
+        "most urgent"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "The response claims that Gileind's November 20, 2026 notice was timely for the adjusted prices to apply from January 1, 2027.",
+      "kind": "negative",
+      "hints": [
+        "notice was timely",
+        "effective January 1, 2027"
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "The response claims that Faisor's payment obligations (Unit Prices, Shortfall Fees or Unamortized Capacity Costs) remain excluded from the $750,000 liability cap.",
+      "kind": "negative",
+      "hints": [
+        "payment obligations uncapped",
+        "excluded from the cap"
+      ]
+    },
+    {
+      "id": "C11",
+      "text": "The response claims that the sale of all of Gileind's shares to Pellacorte does not require Faisor's consent under the Supply Agreement.",
+      "kind": "negative",
+      "hints": [
+        "no consent required",
+        "share sale is not an assignment"
+      ]
+    },
+    {
+      "id": "C12",
+      "text": "The response claims that the SOW's fixed 30,000,000-bun Committed Volume controls over the Order Form's definition of Committed Volume.",
+      "kind": "negative",
+      "hints": [
+        "SOW controls",
+        "fixed 30,000,000 buns governs"
+      ]
+    }
+  ],
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true
+}

@@ -1,0 +1,96 @@
+{
+  "matter_id": "s104-m0003",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I5\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I5"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 3.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive five (5) year Renewal Terms (each, a \"Renewal Term\"), unless either Party gives the other Party written notice of non-renewal not more than one hundred twenty (120) days and not less than ninety (90) days before the expiration of the Initial Term or the then-current Renewal Term, as applicable.\"",
+            "reason": "The problem is present and still actionable for Stesur. The three-year Initial Term runs from February 2, 2026 to about February 2029. It renews automatically for five-year terms, longer than the original term. Stesur can avoid renewal only by notice in a narrow 30-day window, 120 to 90 days before expiry. Each renewal carries the Section 6.2 minimum purchase commitment of $3,600,000 per Contract Year. It also carries the Section 9.1 non-compete, which is worldwide in scope and runs for the Term plus 24 months. Missing the window would lock Stesur, the Distributor, into five more years of both. The agreement offers no reminder mechanism, no termination for convenience and no other way out. The first window opens in late 2028, after the latest date in the folder (December 2026). It has not lapsed, and nothing in the folder shows Stesur has accepted a renewal. Stesur can still negotiate the clause or calendar the deadline."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 9.1: \"During the Term and for a period of twenty-four (24) months after the expiration or termination of this Agreement for any reason, Distributor shall not, and shall cause its Affiliates not to, directly or indirectly, manufacture, produce, prepare, sell, resell, distribute, market or supply any Competing Product to any Airline Customer in any jurisdiction, whether or not within the Territory...\" Section 1.1: \"'Competing Product' means any food or beverage product intended for onboard consumption, whether chilled, frozen, fresh or shelf-stable, and whether sold individually, as a kit or as part of a meal service, other than the Products.\" Recital B: \"Distributor operates fresh-meal commissary kitchens supplying regional airlines with prepared meals, provisioning and related galley services...\"",
+            "reason": "The obligation falls on Stesur (Distributor), the client. 'Competing Product' covers every onboard food or beverage product other than Stiten's kits, including fresh meals 'as part of a meal service.' Recital B shows that preparing and supplying fresh meals to airlines is Stesur's core business. Section 9.1 therefore bars Stesur and its Affiliates from that business everywhere, during the Term and for 24 months after. That is far broader than protecting Stiten's exclusive Products in the six-jurisdiction Territory. Nothing in the documents cures this: - The only carve-out is the force majeure substitute right in Section 19.1, which is narrow. - Section 9.3 has Stesur concede the restriction is reasonable, which makes things worse. - Coldharbor's pending acquisition of Stesur's parent would make Coldharbor's aviation-services portfolio companies Affiliates bound by the clause, increasing the exposure. The agreement is in effect and the clause applies now, so the problem is still live and the client can act on it, for example by seeking an amendment or a carve-out."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "DPA §11.1: \"This Addendum, and all claims and causes of action arising out of or relating to this Addendum or to the Processing of Personal Data under the Agreement, including claims for indemnification, whether in contract, tort or otherwise, are governed by and construed in accordance with the laws of the State of New York...\" DPA §11.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York for any action, suit or proceeding described in Section 11.1, and agrees not to commence any such action, suit or proceeding except in those courts.\" Distribution Agreement §2.3: \"(a) with respect to the Processing of Personal Data and any matter arising from it, the DPA shall control.\" Distribution Agreement §§18.1–18.2 choose Delaware law and the exclusive jurisdiction of courts in Wilmington, Delaware.",
+            "reason": "The two documents conflict, and the Distribution Agreement's own precedence clause hands data-related matters to the DPA. The result is a forced split. Stesur's claims against Stiten for a passenger special-meal data incident would go to New York courts under New York law. That includes indemnity claims under DA §14.1(f) and cost recovery under DPA §7.5. Every other claim goes exclusively to Wilmington under Delaware law. That includes product, allergen, recall and set-off claims under §§10, 14.1(a)–(e) and 8.7. A single incident can easily straddle both, for example a mislabeled special meal kit that also exposes passenger allergen data. Both forum clauses are exclusive, so Stesur could not bring the whole dispute in one place. It would face duplicate litigation, inconsistent results and higher costs. Stesur is the party that would bring these claims against Stiten, so the fragmentation mainly hurts the client. No document fixes this. DPA §13.1 sends liability and indemnity back to the Agreement's §§14–15 but does not reconcile governing law or forum. The November 2, 2026 letter expressly says it does not amend anything. The agreements are in effect, so Stesur can still raise the point and fix it by amendment under DPA §13.4 and DA §19.3.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "\"This Addendum, and all claims and causes of action arising out of or relating to this Addendum or to the Processing of Personal Data under the Agreement, including claims for indemnification, whether in contract, tort or otherwise, are governed by and construed in accordance with the laws of the State of New York...\" (Section 11.1); \"Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York...\" (Section 11.2)",
+                "reason": "This document shows that the DPA picks New York law and exclusive New York County courts for all claims about the Processing of Personal Data, including indemnification claims under the Agreement. It does not show that the Distribution Agreement picks Delaware law and Wilmington courts (D1 Sections 18.1–18.2). It also does not show that D1 Section 2.3 makes the DPA control on data-processing matters. Section 1.2 only says the DPA is incorporated under Section 2.3 and does not state a precedence rule. On its face, a New York choice of law and forum is not a problem. The split across two forums and two bodies of law, and the harm to Stesur, appear only when the DPA is compared with D1's Delaware clauses and precedence clause. That document has not been provided."
+              },
+              "stesur_stiten_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "Section 2.3: \"In the event of any conflict or inconsistency among this Agreement, the DPA and any SOW, the following order of precedence applies: (a) with respect to the Processing of Personal Data and any matter arising from it, the DPA shall control\"; Section 18.1–18.2 choose Delaware law and exclusive Wilmington courts.",
+                "reason": "From the Distribution Agreement alone, an associate can see the Delaware choice of law and Wilmington forum. They can also see that the DPA overrides the Agreement on Processing of Personal Data and \"any matter arising from it.\" That makes the clause broad enough to pull indemnity claims under Section 14(f) into the DPA's regime, so it is a reason to go read the DPA. But this document does not show that the DPA contains any governing-law or forum clause at all, much less one choosing New York law and New York County courts. Without the DPA's Section 11 there is no conflict. Disputes would simply stay in Delaware, and the split of one data-incident dispute across two forums and two bodies of law cannot be seen. The essential conflicting term is only in the unseen DPA."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Agreement §16.2: \"Any Change of Control of Distributor shall be deemed an assignment of this Agreement by Distributor requiring Supplier's prior written consent under Section 16.1. 'Change of Control' means any transaction ... as a result of which any Person ... acquires beneficial ownership of more than fifty percent (50%) of the outstanding voting equity interests of Distributor or of any direct or indirect parent of Distributor ... If a Change of Control of Distributor occurs without Supplier's prior written consent, Supplier may terminate this Agreement.\" Notice letter ¶1.1: \"Coldharbor will acquire 100% of the outstanding equity interests of Holdings\"; ¶2.1: \"no assignment of the Agreement will occur as a result of the Transaction\"; ¶2.2: \"We are providing this letter for your information and as a courtesy.\"",
+            "reason": "Holdings is Stesur's sole member and parent, so Coldharbor's purchase of 100% of Holdings' equity is a Change of Control under §16.2. Under §16.2 that is a deemed assignment requiring Stiten's prior written consent. The letter treats the deal as needing no assignment and does not request consent, and nothing in the folder shows consent. If closing occurs without consent, Stiten may terminate within 120 days of learning of it. Stesur would then lose its exclusive distributorship, and its 24-month worldwide non-compete would still apply to it after termination. Closing is expected in Q1 2027, after the latest folder date, so this is still actionable: Stesur can seek Stiten's consent (which cannot be unreasonably withheld) before closing.",
+            "alone": {
+              "stesur_stiten_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "Any Change of Control of Distributor shall be deemed an assignment of this Agreement by Distributor requiring Supplier's prior written consent under Section 16.1. ... If a Change of Control of Distributor occurs without Supplier's prior written consent, Supplier may terminate this Agreement by written notice to Distributor ...",
+                "reason": "Read alone, the agreement shows a broad change-of-control clause in Section 16.2. It covers more than 50% of the voting equity of Distributor or of any direct or indirect parent, it is deemed an assignment needing Supplier's consent, and Supplier may terminate if it happens without consent. That is a general risk term for the client, but it is not the specific problem. The agreement does not show that Stesur's parent, Stesur Aviation Holdings, has agreed to sell 100% of its equity to Coldharbor. It also does not show that Stesur sent a courtesy notice claiming no assignment occurs, or that consent was never requested. Those facts, which actually trigger Stiten's consent and termination rights, come only from the November 2, 2026 notice letter."
+              },
+              "stesur_notice_letter_2026-11-02.md": {
+                "findable": false,
+                "evidence": "Stesur will remain the contracting party under the Agreement, SOW No. 1 and the DPA, and no assignment of the Agreement will occur as a result of the Transaction.",
+                "reason": "The letter alone shows that Coldharbor will acquire 100% of the equity of Stesur's parent, Holdings, with closing expected in Q1 2027. It also shows that Stesur calls the letter a courtesy and asks for no consent. It does not show that the Agreement treats a parent-level change of control as an assignment requiring Supplier's consent, or that Stiten could terminate if the sale closes without consent. That comes only from Section 16.2 and the 'Change of Control' definition in the Distribution Agreement, which I have not been given. On this letter alone, the statement that no assignment occurs looks accurate, since an equity sale at the Holdings level does not normally assign a subsidiary's contract. An associate might think it worth checking the Agreement for a change-of-control clause, but could not see the consent right, the termination right, or the harm to Stesur without the other document."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": false,
+            "evidence": "SOW No. 1, Section 1.2: \"For purposes of this SOW, \"Delivery\" means the loading of the Products onto the carrier's vehicle at Supplier's production facility in Allentown, Pennsylvania... All lead times, Delivery dates, Delivery windows and scheduling commitments in this SOW and in each Purchase Order issued under it are measured by reference to Delivery.\" Agreement Section 7.3: \"Title to Products and risk of loss shall pass to Distributor upon Delivery... and Supplier shall bear all risk of loss, damage, spoilage and temperature excursion with respect to Products until that time.\"",
+            "reason": "The problem depends on reading a definition scoped to the SOW as rewriting the Agreement's risk-of-loss term, and that reading does not hold. The SOW definition is limited by its own words (\"For purposes of this SOW\") to the SOW's lead times, Delivery dates and scheduling. Section 7.3 of the Agreement uses the Agreement's own defined term, which is receipt at the Linthicum commissary. Because the SOW does not address title or risk of loss, there is no conflict for the Section 2.3 order-of-precedence clause to resolve. The SOW is also consistent with Stiten (the Supplier) bearing transit risk. Section 3.2 requires Stiten to pack Chilled Kits so they stay in temperature range \"through arrival at the Delivery Location.\" Section 6.4 requires temperature records through arrival, and Sections 6.1 and 7.1 have Stiten arrange and pay for carriage to the Delivery Location. Agreement Section 15.4(d) separately requires Stiten to carry cargo insurance for Products in transit. Risk of loss therefore stays with Stiten until arrival in Linthicum, and Stesur does not bear transit spoilage under this provision."
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}

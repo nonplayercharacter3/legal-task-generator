@@ -1,0 +1,162 @@
+{
+  "matter_id": "s104-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 18.2: \"Faisor may assign this Agreement, in whole or in part, to any person without the consent of Gileind, upon written notice to Gileind.\" Compare Section 18.1: \"Gileind may not assign, delegate or otherwise transfer this Agreement or any of its rights or obligations under it, whether voluntarily, by operation of law or otherwise, without the prior written consent of Faisor.\"",
+            "reason": "The assignment rights are one-sided against Gileind, the firm's client. Faisor may assign to anyone, including a competing bakery or a creditworthy-in-name-only entity, and may assign in part. It needs no consent and faces no competitor carve-out, no creditworthiness test and no requirement that Faisor remain liable.\n\nNothing in the folder cures this:\n- **No release protection.** The Agreement does not say Faisor stays bound after an assignment.\n- **Guaranty gap.** The Guaranty covers the obligations of the \"Obligor\" (Faisor and its successors). It is unclear that a third-party assignee's obligations, such as Shortfall Fees and Unamortized Capacity Costs on the $3.2M Brioche Line, would remain guaranteed.\n- **Exposure to a competitor.** An assignee would obtain Gileind's pricing and the Brioche Specifications as Confidential Information. It would also gain the dedicated line, the exclusivity of Section 15.3 and audit access.\n\nSections 15.1 and 14 do limit direct transfer of the Gileind Formulation, so the formulation point is somewhat overstated. The core risks remain real: an assignee chosen without Gileind's input, competitive exposure and credit risk.\n\nThe issue is still actionable. Gileind can seek a consent or competitor restriction, a requirement that Faisor remain liable, and confirmation that the Guaranty extends to assignees, for example by amendment under Section 20.3. Diligence on the pending Pellacorte transaction makes this timely."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Supply Agreement §5.4: \"Gileind shall give Faisor written notice of the adjustment not less than 60 days before the first day of the Pricing Period to which the adjustment applies.\" Letter: \"Gileind is giving this notice on November 20, 2026... The adjusted Unit Prices set out in this letter apply to the Pricing Period beginning January 1, 2027... Gileind will invoice all Products delivered on and after January 1, 2027 at the adjusted Unit Prices.\"",
+            "reason": "Order Form §3.1 makes Pricing Periods calendar half-years, so the next one begins January 1, 2027. A notice for that period had to be given by November 2, 2026. Gileind's notice was delivered November 20, 2026, only 42 days before January 1. Under §5.4 an adjustment takes effect only if notice is given in accordance with that section, and §5.6 bars any other price change without a signed amendment. Nothing in the folder shows that Faisor agreed. Amendment No. 1 (the DPA) changed only §12.3 and left §5.4 untouched. The adjustment therefore cannot apply before the July 1, 2027 Pricing Period. Gileind, our client, says it will invoice at the higher prices from January 1. That exposes it to overbilling and breach claims, including Faisor's disputed-invoice rights under §6.3. The folder runs to December 2026, before any adjusted invoice has gone out, so this is still actionable. Gileind can withdraw or re-date the notice for the July 1, 2027 period, whose deadline of May 2, 2027 is still open, and can hold back the EDI 832 price catalog it planned to send by December 15.",
+            "alone": {
+              "gileind_faisor_supply_agreement.md": {
+                "findable": false,
+                "evidence": "To do so, Gileind shall give Faisor written notice of the adjustment not less than 60 days before the first day of the Pricing Period to which the adjustment applies.",
+                "reason": "The Supply Agreement alone sets the rule: Section 5.4 requires written notice at least 60 days before the first day of the Pricing Period, the adjustment takes effect only at the start of a Pricing Period, and Section 5.6 allows no other unilateral price changes. It does not show the facts that create the problem. It does not show the date of Gileind's price-adjustment letter (November 20, 2026), which Pricing Period the letter targets, or that Gileind plans to invoice the higher prices from January 1, 2027. The Pricing Period dates (January 1 / July 1) are also not here, because Pricing Periods are defined in the Order Form. Without the letter, an associate could note the 60-day notice requirement but could not see that notice was late or that Gileind is exposed to a breach or overbilling claim."
+              },
+              "gileind_price_adjustment_letter.md": {
+                "findable": false,
+                "evidence": "Gileind is giving this notice on November 20, 2026. It is delivered to Faisor today by hand and by email in accordance with Section 22.1 of the Supply Agreement. The adjusted Unit Prices set out in this letter apply to the Pricing Period beginning January 1, 2027, and remain in effect for the full Pricing Period.",
+                "reason": "The letter alone shows three things: the notice date of November 20, 2026; that the adjusted prices are meant to start with the January 1, 2027 Pricing Period, with invoicing from that date; and, from Schedule 3, that Pricing Periods run in six-month blocks. It never states how much notice Section 5.4 requires. It does not mention the 60-day requirement, and it asserts the notice complies with Section 5.4. A reader of this letter alone would see only 42 days between notice and effective date, with no basis for treating that as too short. The 60-day minimum notice period comes from the Supply Agreement, so the defect, and the resulting breach and overbilling exposure, cannot be identified without that document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Order Form §2.2: \"'Committed Volume' means, for each Contract Year, the quantity of Brioche Buns equal to 24,000 Brioche Buns per Participating Restaurant multiplied by the number of Participating Restaurants.\" Order Form §2.4: \"Faisor ... may remove any restaurant from the Restaurant List, by written notice to Gileind's account manager.\" SOW §3.2: \"The Capacity Investment, the design capacity of the Brioche Line and the Unit Prices for Brioche Buns are premised on Faisor purchasing a Committed Volume of 30,000,000 buns per Contract Year for each Contract Year of the Initial Term.\"",
+            "reason": "The problem is present and still actionable for Gileind. Supply Agreement §1.1 says 'Committed Volume' has the meaning given in the Order Form, and §20.2 ranks the Order Form above the SOW. So the variable per-restaurant formula controls over the SOW's fixed 30,000,000-bun premise. 24,000 × 1,250 restaurants equals 30,000,000 only at signing. Faisor can remove any restaurant on 30 days' notice, with no floor, cap or consent requirement, and closures also drop restaurants automatically under §2.6. Supply Agreement §4.6 exclusivity also applies only to Participating Restaurants. Every removal therefore reduces the Committed Volume. That in turn reduces the Shortfall Fee (§8.4) and the remaining-volume numerator of Unamortized Capacity Costs (§1.1, §17.6). This erodes the fixed-volume protection behind Gileind's $3.2M investment. Nothing in the folder cures this or records an acceptance of reduced protection. The agreement is ongoing as of December 2026, so Gileind can still seek an amendment, such as a minimum Committed Volume or limits on removals.",
+            "alone": {
+              "order_form_2026.md": {
+                "findable": false,
+                "evidence": "\"Committed Volume\" means, for each Contract Year, the quantity of Brioche Buns equal to 24,000 Brioche Buns per Participating Restaurant multiplied by the number of Participating Restaurants.\" ... \"Faisor may add restaurants to the Restaurant List, and may remove any restaurant from the Restaurant List, by written notice to Gileind's account manager.\"",
+                "reason": "On its own, the Order Form shows that Committed Volume scales with the number of Participating Restaurants and that Faisor can remove restaurants freely on notice. It also shows the Shortfall Rate applies per Brioche Bun against that volume. An associate could therefore see that Faisor can shrink its own volume commitment and its Shortfall Fee exposure. That much looks unfavorable to Gileind. But the issue is an inconsistency between two documents, and three parts of it cannot be seen here. First, the SOW Section 3 treats Committed Volume as a fixed 30,000,000 buns per Contract Year. Second, the SOW says the $3,200,000 Brioche Line investment depends on that fixed volume. Third, the Supply Agreement measures recovery of Unamortized Capacity Costs against Committed Volume, and its Section 20.2 ranks the Order Form above the SOW. None of the 30M figure, the $3.2M investment or capacity-cost recovery appears in this document. Without them, a reader cannot tell that a conflicting definition exists or that the Order Form's version controls and undercuts the investment's protection. The Order Form only mentions the Brioche Line and the Statement of Work in passing."
+              },
+              "sow_brioche_line.md": {
+                "findable": false,
+                "evidence": "Capitalized terms used but not defined in this SOW have the meanings given in the Supply Agreement. ... The Capacity Investment, the design capacity of the Brioche Line and the Unit Prices for Brioche Buns are premised on Faisor purchasing a Committed Volume of 30,000,000 buns per Contract Year for each Contract Year of the Initial Term.",
+                "reason": "The SOW alone treats Committed Volume as a fixed 30,000,000 buns per Contract Year and builds the amortization schedule on that number. It does incorporate Supply Agreement definitions by reference, so it signals that the term may be defined elsewhere. What it does not show is the problem itself: that the Order Form defines Committed Volume per Participating Restaurant, that Faisor can remove restaurants on notice, and that the Order Form outranks the SOW. Those facts, and the resulting shrinkage of the Shortfall Fee and Unamortized Capacity Cost recovery, appear only in the other documents. Reading the SOW by itself, an associate would see no conflict and no harm to Gileind."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "DPA Section 8.2: \"Section 12.3 of the Agreement is deleted and replaced in its entirety with the following: > 12.3 Exclusions. The limitations in Sections 12.1 and 12.2 do not apply to: (a) a Party's obligations under Section 11 (Indemnification); or (b) a Party's breach of Section 14 (Confidentiality) or of the DPA.\" Recital D adds: \"This DPA is a signed amendment citing Section 20.2 of the Agreement ... and constitutes Amendment No. 1 to the Agreement.\"",
+            "reason": "As signed, Supply Agreement Section 12.3(c) kept Faisor's obligations to pay Unit Prices, Shortfall Fees and Unamortized Capacity Costs outside the $750,000 cap in Section 12.2 and the consequential-damages exclusion in Section 12.1. The DPA is a signed amendment citing Section 20.2, so under Section 20.2 it controls over the Supply Agreement. DPA Section 8.2 replaces Section 12.3 in its entirety and does not carry clause (c) forward. Section 8.3 confirms the Agreement is otherwise unchanged, so the deletion is effective and not cured elsewhere. Only Faisor owes these payments, so the change cuts only against Gileind. The exposure is large: Unamortized Capacity Costs alone run to $3,200,000 under SOW Section 3.3, plus Shortfall Fees and unpaid prices, all now subject to an aggregate $750,000 cap. The Guaranty does not cure this. Guaranty Section 2.4 lets the Guarantor raise Faisor's contractual defenses, and Section 3.3 binds it to amendments. Nothing in the folder suggests the omission was intended, since the DPA's stated purpose is data processing. The issue is still actionable. Gileind can seek a corrective amendment under Section 20.3 now, before any termination or shortfall claim arises. It is also relevant to the pending Pellacorte diligence on volume commitments and capacity costs."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Supply Agreement §18.4: \"Gileind shall not undergo, and shall not enter into any agreement providing for, a Change of Control of Gileind without the prior written consent of Faisor... If a Change of Control of Gileind occurs without the prior written consent of Faisor, Faisor may terminate this Agreement by giving Gileind thirty (30) days' written notice...\" The §1.1 definition of Change of Control includes \"(a) the acquisition by any person ... of beneficial ownership of more than 50% of the voting securities of that Party.\" Term Sheet §3.1: \"Buyer will purchase from the Sellers 100% of the issued and outstanding shares of capital stock of the Company\"; §8.1: \"The Company has advised Buyer that no customer consents are required in connection with the Transaction.\"",
+            "reason": "Pellacorte would buy 100% of Gileind's shares. That squarely triggers clause (a) of the Change of Control definition. Under §18.4 Gileind needs Faisor's prior written consent even to sign a purchase agreement, and it must give Faisor 60 days' notice before closing. The term sheet's view that a stock purchase avoids any assignment misses the point, because §18.4 is a separate change-of-control restriction. If the deal closes without consent, Faisor may terminate on 30 days' notice. Termination under §18.4/§17.5 falls outside §17.6, so Gileind would not recover Unamortized Capacity Costs on its $3.2M brioche line, and Faisor's Shortfall Fee exposure would end. Signing the Purchase Agreement without consent would also itself breach §18.4. The term sheet's statement to Pellacorte is inaccurate, which creates representation and indemnity exposure for the Sellers. The issue is still actionable: the term sheet is dated December 1, 2026, it is non-binding, and signing is targeted for February 2027. Nothing in the folder shows that Faisor has consented or that the issue has been addressed.",
+            "alone": {
+              "gileind_faisor_supply_agreement.md": {
+                "findable": false,
+                "evidence": "Gileind shall not undergo, and shall not enter into any agreement providing for, a Change of Control of Gileind without the prior written consent of Faisor. ... If a Change of Control of Gileind occurs without the prior written consent of Faisor, Faisor may terminate this Agreement by giving Gileind thirty (30) days' written notice ...",
+                "reason": "Read alone, the Supply Agreement shows that Faisor holds a consent right over any Change of Control of Gileind. Under Section 1.1, that includes any acquisition of more than 50% of Gileind's voting securities. If a change of control happens without consent, Faisor can terminate on 30 days' notice. In its abstract form this is a risk to Gileind. The agreement does not show that any change of control is planned or underway. It does not mention Pellacorte, a proposed 100% share sale, or a term sheet stating that no customer consents are needed. The actual problem is that a pending sale triggers Faisor's consent right, the consent has not been obtained, and the term sheet's consent statement is wrong. All of that depends on the Pellacorte term sheet. Without it, an associate would see only a standard change-of-control clause, not a live issue that harms the client."
+              },
+              "pellacorte_acquisition_term_sheet.md": {
+                "findable": false,
+                "evidence": "The Company has advised Buyer that no customer consents are required in connection with the Transaction. The Company has further advised that, because the Transaction is structured as a purchase of the Shares and the Company will remain the contracting party under each of its customer contracts, the Transaction does not result in any assignment of those contracts.",
+                "reason": "The term sheet shows a purchase of 100% of Gileind's shares (Section 3.1) and records Gileind's statement that no customer consents are required (Section 8.1). It does not mention Faisor or any supply agreement. It contains no change-of-control clause in any customer contract, no consent requirement, and no termination right. The only change-of-control consent it identifies is the Keystone equipment lease, which it addresses. A careful associate might note that the no-consent statement relies on anti-assignment reasoning and ignores change-of-control provisions, and would want to diligence that point. But the actual problem depends on the Faisor Supply Agreement's Section 18.4 consent requirement, its Section 1.1 definition of Change of Control, and the 30-day termination right. Only that other document makes the statement inaccurate and shows the harm to Gileind."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.07,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
