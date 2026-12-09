@@ -330,6 +330,29 @@ def split_issue_errors(rubric: Rubric, ledger: Ledger) -> list[str]:
             for i in ledger.issues if n[i.id] > 1]
 
 
+def distractor_negatives(rubric: Rubric, ledger: Ledger) -> list[tuple[str, str]]:
+    """(criterion id, document id) for each negative criterion that names a distractor document.
+
+    Such a criterion punishes thoroughness: real documents always hold points a careful reviewer may raise, and the
+    ledger cannot say they are wrong (the 2026-10-18 pilot lost two tasks this way)."""
+    out = []
+    for c in rubric.criteria:
+        if c.kind != "negative":
+            continue
+        for d in ledger.documents:
+            names = {_words(d.filename.rsplit(".", 1)[0]), _words(d.kind.split("(")[0])}
+            if d.distractor and any(n.strip() and n in _words(c.text) for n in names):
+                out.append((c.id, d.id))
+    return out
+
+
+def drop_distractor_negatives(rubric: Rubric, ledger: Ledger) -> tuple[Rubric, list[str]]:
+    """The rubric without negative criteria that name a distractor, and the dropped ids (s97-m0001, s102-m0001:
+    with 3 to 4 negatives per rubric, one such criterion rejected an otherwise sound matter)."""
+    bad = {cid for cid, _ in distractor_negatives(rubric, ledger)}
+    return Rubric([c for c in rubric.criteria if c.id not in bad]), sorted(bad)
+
+
 def validate_rubric(rubric: Rubric, ledger: Ledger, bundling: bool = True) -> list[str]:
     """Every criterion must trace back to the ledger, and every issue must be graded.
 
@@ -348,15 +371,8 @@ def validate_rubric(rubric: Rubric, ledger: Ledger, bundling: bool = True) -> li
             errs.append(f"criterion {c.id} cites {c.source!r}, which is not a ledger issue")
         elif c.kind == "fact" and c.source not in fact_ids:
             errs.append(f"criterion {c.id} cites {c.source!r}, which is not a ledger fact")
-    # A negative criterion about a distractor punishes thoroughness: real documents always hold points a careful
-    # reviewer may raise, and the ledger cannot say they are wrong (the 2026-10-18 pilot lost two tasks this way).
-    for c in rubric.criteria:
-        if c.kind != "negative":
-            continue
-        for d in ledger.documents:
-            names = {_words(d.filename.rsplit(".", 1)[0]), _words(d.kind.split("(")[0])}
-            if d.distractor and any(n.strip() and n in _words(c.text) for n in names):
-                errs.append(f"negative criterion {c.id} is about distractor {d.id}; grade only wrong conclusions")
+    for cid, did in distractor_negatives(rubric, ledger):
+        errs.append(f"negative criterion {cid} is about distractor {did}; grade only wrong conclusions")
     graded = {c.source for c in rubric.criteria if c.kind == "issue"}
     for missing in sorted(issue_ids - graded):
         errs.append(f"issue {missing} has no criterion")

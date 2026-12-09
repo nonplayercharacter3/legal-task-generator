@@ -14,7 +14,7 @@ import random
 from . import prompts
 from .config import SpecCfg
 from .models import ModelClient, call_json, call_text, render_input
-from .schema import Answers, Ledger, MatterSpec, Rubric, bundling_errors, split_issue_errors, validate_instruction, validate_ledger, validate_rubric
+from .schema import Answers, Ledger, MatterSpec, Rubric, bundling_errors, drop_distractor_negatives, split_issue_errors, validate_instruction, validate_ledger, validate_rubric
 from .sources import Precedent
 from .taxonomy import (
     DISTRACTOR_KINDS,
@@ -175,7 +175,7 @@ def write_rubric(client: ModelClient, spec: MatterSpec, ledger: Ledger, instruct
         payload["negative_criteria"] = f"{negative[0]} to {negative[-1]}"
     if not addressee:
         payload["no_addressee"] = True
-    rubric = Rubric.from_dict(call_json(client, "rubric_writer", prompts.RUBRIC_WRITER, render_input(payload)))
+    rubric, dropped = drop_distractor_negatives(Rubric.from_dict(call_json(client, "rubric_writer", prompts.RUBRIC_WRITER, render_input(payload))), ledger)
     repair: dict = {"ran": False}
     split = split_issue_errors(rubric, ledger)
     flagged = split + (bundling_errors(rubric, ledger) if bundling == "repair" else [])
@@ -185,8 +185,10 @@ def write_rubric(client: ModelClient, spec: MatterSpec, ledger: Ledger, instruct
                          "where it is, and ask that the response explains why the issue matters and recommends a fix, without "
                          "naming the harm, the remedy or a supporting provision. An issue with several criteria gets ONE: merge its parts "
                          "(finding, where, why it matters, fix) into a single criterion. Return the whole corrected rubric."}
-        rubric = Rubric.from_dict(call_json(client, "rubric_writer", prompts.RUBRIC_WRITER, render_input(again)))
+        rubric, dropped = drop_distractor_negatives(Rubric.from_dict(call_json(client, "rubric_writer", prompts.RUBRIC_WRITER, render_input(again))), ledger)
         repair = {"ran": True, "flagged": flagged, "cleared": not split_issue_errors(rubric, ledger) and not (bundling_errors(rubric, ledger) if bundling == "repair" else [])}
+    if dropped:
+        repair["dropped_distractor_negatives"] = dropped
     return rubric, repair
 
 
