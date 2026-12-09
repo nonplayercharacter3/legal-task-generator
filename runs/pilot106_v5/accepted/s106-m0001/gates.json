@@ -1,0 +1,162 @@
+{
+  "matter_id": "s106-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 3.1: \"During the Term, Supplier shall not, and shall cause its Affiliates not to, directly or indirectly, sell, offer for sale, supply or otherwise make available any battery-derived material to any Person located in the United States, Canada or Mexico, other than through Distributor.\" Compare Section 2.1: \"Distributor's appointment extends only to the Products and the Territory stated in the Order Form.\" Order Form Items 1 and 2 limit these to battery-grade nickel sulfate and cobalt sulfate in the United States.",
+            "reason": "Givaisk (Supplier) gives the Section 3.1 covenant, so it bears the burden. The covenant is not tied to the defined terms \"Products\" or \"Territory.\" It covers \"any battery-derived material,\" which reaches lithium carbonate, black mass and other recovered outputs, and it extends to Canada and Mexico. Distributor's appointment, by contrast, covers only nickel sulfate and cobalt sulfate in the U.S.\n\nNothing in the documents narrows Section 3.1:\n- Section 1.3 makes the Agreement prevail over the Order Form.\n- The Side Letter changes only nickel sulfate pricing (Section 9.1).\n\nThe covenant also binds Affiliates. After the pending Ostrander merger, that could reach the acquirer group.\n\nThe Term runs to 2029 with no record of waiver, so the restriction is ongoing and still actionable. Givaisk can seek an amendment limiting Section 3.1 to Products in the Territory. It also needs to watch Change of Control consent and leverage issues."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Guaranty §9.1: \"This Guaranty, and all claims and causes of action arising out of or relating to this Guaranty or the Guaranteed Obligations ... are governed by and construed in accordance with the laws of the State of Delaware\"; §9.2: \"Guarantor and Beneficiary each irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ... Each of them agrees that all such actions and proceedings will be brought only in those courts.\" Distribution Agreement §19.1 chooses \"the laws of the State of New York\" and §19.2 requires \"the exclusive jurisdiction of the state and federal courts located in New York County, New York.\"",
+            "reason": "The mismatch is real and it hurts Givaisk. Givaisk is the Beneficiary and the party that would have to enforce. Both documents use exclusive forum clauses pointing to different states. The Guaranty is not a Transaction Document, and Prususk Holdings is not a party to the Distribution Agreement, so nothing in either document reconciles the two clauses. Under Guaranty §2.5, the Guarantor may raise any defense Distributor has under the Underlying Agreements. A Delaware court would therefore have to decide the underlying breach under a New York-law contract, while Givaisk sues Distributor in New York. That creates parallel proceedings and a risk of inconsistent results. §9.1 makes things worse by applying Delaware law to claims 'relating to ... the Guaranteed Obligations,' which conflicts with the New York choice in DA §19.1. No provision cures or limits the problem. The Guaranty remains in force, and §10.3 allows it to be amended, so the issue can still be acted on."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Distribution Agreement §1.1: \"'Order' means any purchase order, release, rolling forecast or call-off submitted by Distributor to Supplier ... that identifies Products, quantities and requested delivery dates.\" §1.2: \"The definitions in this Section 1 apply to and govern the interpretation of every Schedule, Statement of Work and Order Form ...\" Service Level Schedule §2.1: \"Supplier shall ship each Order within ten (10) Business Days after its issue date.\"",
+            "reason": "The problem is present and actionable for Givaisk. The Schedule does not define \"Order\". Under Schedule §1.2 and Agreement §1.2 it therefore takes the Agreement's definition, which expressly includes rolling forecasts and call-offs. The monthly twelve-month forecast under Agreement §4.1 identifies Products, quantities and monthly delivery timing, so it fits that definition. Read literally, every forecast becomes an Order that Givaisk must ship within ten Business Days of its issue date. The Schedule then measures shipment from issue date, not requested delivery date. As a result, all forecast volumes fall into the On-Time Shipment and Fill Rate denominators (§3.2), trigger monthly and per-Order late credits (§§3.3–3.4) and count toward a Chronic Failure, which the Schedule treats as an incurable material breach and a termination right (§3.6). Nothing in the folder cures this. The Excused Events in §4.1 do not cover forecasts. Agreement §1.3 makes the Agreement's broad definition prevail. Order Form §8.2 governs requested delivery dates and acknowledgment deferral, but it does not change the issue-date measurement in Schedule §2.1. The argument that forecasts are planning tools (Agreement §4.1) relies on context and is not an express carve-out. The burden falls on Givaisk as Supplier, the Agreement is in force, and the provision can still be amended. A careful associate would flag it.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "Supplier shall ship each Order within ten (10) Business Days after its issue date.",
+                "reason": "This Schedule measures the ten-Business-Day shipping duty, the service credits and the Chronic Failure termination right against 'Orders'. It does not define 'Order'; Section 1.2 sends capitalized terms back to the Agreement. Nothing here says an Order includes rolling forecasts or call-offs. The Schedule's mention of 'Distributor's forecasts delivered under Section 4.1 of the Agreement' (Section 8.3) actually suggests forecasts are separate from Orders. The harm to Givaisk, being in breach and owing credits for failing to ship non-binding forecast volumes, only appears once you see the Agreement's Section 1.1 definition of 'Order' and its Section 1.2 rule applying that definition to Schedules. Neither is in this document."
+              },
+              "givaisk_prususk_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "\"Order\" means any purchase order, release, rolling forecast or call-off submitted by Distributor to Supplier... (Section 1.1); \"Supplier shall ship Products in accordance with the Service Level Schedule. The service credits and other remedies stated in the Service Level Schedule apply to any failure by Supplier to meet the shipping commitments in that Schedule.\" (Section 6.5)",
+                "reason": "On its own, the Agreement shows that 'Order' is defined broadly enough to include rolling forecasts. Section 1.2 carries that definition into every Schedule, and Sections 6.5 and 5.8 confirm that the Service Level Schedule contains shipping commitments backed by service credits. Inside the Agreement, though, the broad definition works for Givaisk. Section 5.4 makes Prususk pay for Products shipped against any Order, and Section 4.3 lets Givaisk reject Orders that run more than 20% over forecast. Nothing in this document says what the Schedule's shipping commitments are, and nothing says they are measured per Order. The ten-Business-Day shipment obligation, the credits keyed to Orders and the chronic-failure termination right appear only in the Service Level Schedule. An associate reading this document alone could not see that Givaisk would be in breach for not shipping forecast volumes."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SOW Section 7.2: \"DISTRIBUTOR'S TOTAL AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THE SERVICES OR THIS SOW, WHETHER IN CONTRACT, TORT, INDEMNITY OR OTHERWISE, WILL NOT EXCEED THE TOTAL SERVICE FEES PAID UNDER THIS SOW IN THE TWELVE (12) MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM. Section 12.1 of the Agreement applies to the Services.\" Agreement Section 1.3: \"this Agreement prevails over the other Transaction Documents, except that a Statement of Work prevails with respect to the Services described in that Statement of Work.\" Agreement Section 12.3(b): the limitations do not apply to \"Distributor's obligations under Section 11.2 (Environmental Indemnity) and Section 11.6.\"",
+            "reason": "The problem is present and actionable, and it falls on Givaisk. Prususk is the indemnitor under Agreement Section 11.2 (Environmental Indemnity) and Section 11.6 (environmental response). Givaisk is the indemnitee. The Agreement deliberately leaves those obligations uncapped in Section 12.3(b). The SOW's Section 7.2, however, caps all of Distributor's liability relating to the Services, expressly including indemnity, at 12 months of Service Fees. That is at most about $222,000, and less in the SOW's early months. The Services are spent lithium-ion battery collection, storage in transit and transport. Because Section 1.3 makes the SOW prevail as to the Services it describes, the SOW cap displaces the carve-out for exactly the core hazmat exposure. Nothing in the folder cures this. SOW Section 7.1 only incorporates Section 11 and preserves no carve-out; Section 7.2 cross-refers only to Section 12.1, not Section 12.3. The Parent Guaranty lets the Guarantor raise Distributor's contractual defenses (Section 2.5), so the cap carries through to it. Givaisk's additional-insured status on the $5M pollution policy gives some independent coverage. It does not restore Prususk's uncapped contractual indemnity or response obligations. The SOW Term is ongoing, so Givaisk can still raise the point and seek a change order clarifying the carve-out.",
+            "alone": {
+              "sow_spent_battery_collection_transport.md": {
+                "findable": false,
+                "evidence": "DISTRIBUTOR'S TOTAL AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THE SERVICES OR THIS SOW, WHETHER IN CONTRACT, TORT, INDEMNITY OR OTHERWISE, WILL NOT EXCEED THE TOTAL SERVICE FEES PAID UNDER THIS SOW IN THE TWELVE (12) MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM. Section 12.1 of the Agreement applies to the Services.",
+                "reason": "On its own, the SOW shows a low cap: about $222,000 at $18,500 per month. The cap covers indemnity claims on hazmat spent-battery collection and transport, and Section 7.1 pulls in the Agreement's Section 11 indemnities. An associate could flag that as commercially thin. But the issue as described is that this cap overrides an uncapped environmental indemnity, and the SOW does not show that. It does not show that Section 12.3 of the Agreement excludes the Section 11.2 Environmental Indemnity from the cap. It does not show that Section 11.2 covers spent-battery transport. It does not show that Section 1.3 makes the SOW prevail over the Agreement. The SOW cites only Section 12.1 and is silent on any carve-out, so the reader cannot tell whether environmental liability was ever uncapped. The reader also cannot tell whether the SOW cap actually displaces the Agreement's terms or is itself subject to them. The loss of an uncapped environmental indemnity, which is what hurts Givaisk, can only be seen with the Agreement."
+              },
+              "givaisk_prususk_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "1.3 Order of Precedence. In the event of any conflict or inconsistency among the Transaction Documents, this Agreement prevails over the other Transaction Documents, except that a Statement of Work prevails with respect to the Services described in that Statement of Work.",
+                "reason": "On its own, this Agreement favors Givaisk. Section 12.3(b) removes Prususk's Section 11.2 Environmental Indemnity and Section 11.6 response obligations from the Section 12.2 cap, so spent-battery environmental exposure is uncapped. Section 1.3 does let a Statement of Work prevail for the Services it describes, so a careful associate could note that a later SOW might override this. But that is only a possible risk, not an actual problem. The Agreement contains no SOW, no Service Fees, and no SOW clause capping Prususk's liability 'whether in contract, tort, indemnity or otherwise.' The figure of about $222,000 at $18,500 per month also appears nowhere in it. The conflict that hurts Givaisk depends entirely on SOW Section 7.2, which is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Recital B of the side letter: \"Supplier's sole stockholder, Givaisk Holdings, Inc. (\"Holdings\"), has entered into an Agreement and Plan of Merger dated as of June 8, 2026 with Ostrander Metals Group, Inc. ... upon the closing of the transactions it contemplates, Holdings will become a wholly owned subsidiary of Ostrander Metals Group, Inc.\" Distribution Agreement §1.1 defines Change of Control to include an acquisition, \"directly or indirectly ... of beneficial ownership of more than fifty percent (50%) of the outstanding voting securities of that Party or of any entity that Controls that Party.\" §16.2: \"A Change of Control of a Party is deemed an assignment of this Agreement by that Party and requires the prior written consent of the other Party.\" §20.4: \"No consent or waiver under this Agreement is effective unless it is in writing, signed ... and expressly references the Section of this Agreement under which the consent or waiver is given.\"",
+            "reason": "The problem is present and still actionable for Givaisk.\n\n- **It is a Change of Control.** Holdings is Givaisk's sole stockholder, so it Controls Givaisk. Ostrander will acquire 100% of Holdings, which is an indirect acquisition of more than 50% of the voting securities of an entity that Controls Givaisk. That falls within clause (a) of the §1.1 definition. Under §16.2 it is deemed an assignment that needs Prususk's prior written consent.\n\n- **No document gives that consent.** The side letter is countersigned by Prususk, but it only discloses the merger in a recital and keeps it confidential (§7.2). Its operative terms cover interim nickel pricing only. Section 9.1 states that the Agreement otherwise remains unchanged. Nothing in it references §16.1 or §16.2, as §20.4 requires for a consent to be effective. No other document in the folder gives consent.\n\n- **The exposure falls on Givaisk.** If the merger closes without consent, §16.3 lets Prususk terminate on 30 days' notice at any time afterward. Givaisk would then have to repurchase all of Prususk's inventory at Landed Cost. The disclosure in the side letter does not count as consent, and may arguably satisfy only the separate notice duty in §16.2.\n\n- **The window is still open.** The latest date in the folder is June 22, 2026, and the merger had been signed but not closed at that point. Givaisk can still request a §20.4-compliant written consent from Prususk before closing.",
+            "alone": {
+              "side_letter_interim_pricing_2026-06-22.md": {
+                "findable": false,
+                "evidence": "Supplier's sole stockholder, Givaisk Holdings, Inc. (\"Holdings\"), has entered into an Agreement and Plan of Merger dated as of June 8, 2026 with Ostrander Metals Group, Inc. ... upon the closing of the transactions it contemplates, Holdings will become a wholly owned subsidiary of Ostrander Metals Group, Inc.",
+                "reason": "On its own terms, the side letter discloses the pending indirect acquisition of Givaisk through its parent. It also shows that the letter deals only with interim nickel pricing and gives no consent to anything (Section 9.1: everything else in the Agreement stays unchanged). What it does not show is that this transaction has any legal consequence under the Distribution Agreement. Nothing in the letter says that an indirect acquisition of a controlling entity is a 'Change of Control' (Section 1.1). Nothing says a Change of Control is deemed an assignment requiring Prususk's prior written consent (Section 16.2). Nothing says that an unconsented Supplier Change of Control lets Prususk terminate and force Givaisk to repurchase inventory at landed cost (Section 16.3). Nothing says consent must be written and must expressly reference the provision (Section 20.4). Without those terms, an associate reading only the side letter could not tell that consent is needed, that the recital fails to supply it, or that the client faces termination and repurchase exposure. The parts that make this a problem and harmful to the client all come from the Distribution Agreement."
+              },
+              "givaisk_prususk_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "\"A Change of Control of a Party is deemed an assignment of this Agreement by that Party and requires the prior written consent of the other Party under Section 16.1.\" (Section 16.2); see also Section 16.3: \"If a Change of Control of Supplier occurs without Distributor's prior written consent, Distributor may terminate this Agreement upon thirty (30) days' written notice ... Supplier shall repurchase all of Distributor's inventory of Products at Distributor's Landed Cost.\"",
+                "reason": "The agreement alone shows the risk framework. The Change of Control definition reaches indirect acquisitions of an entity that Controls a Party. Section 16.2 requires prior written consent. Section 16.3 gives Prususk a termination right and a landed-cost repurchase remedy against Givaisk. Section 20.4 imposes strict formalities for any consent. It does not show that any Change of Control is actually happening. Nothing in it mentions Givaisk Holdings, the Ostrander Metals Group merger, or any pending transaction, and nothing shows whether consent has been given. The facts that turn these generic provisions into a live problem for the client come only from the June 22, 2026 side letter: that a parent entity has signed a merger agreement and that the letter addresses only pricing, not consent. Without that document, an associate would see only a standard clause, not an actual problem."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.072,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "matter_id": "s106-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Seller Note §9.1: \"This Note, and all claims or causes of action ... including the payment, enforcement and collection of any amount owing under this Note and any exercise of set-off against it, shall be governed by ... the laws of the State of New York\"; §9.2: \"any dispute concerning any exercise of set-off against amounts owing under this Note, shall be instituted exclusively in the courts of the State of New York sitting in the Borough of Manhattan or the United States District Court for the Southern District of New York\". SPA §11.3: \"provided that the Seller Note shall govern with respect to the payment, enforcement and set-off of amounts owing thereunder\"; SPA §11.8 (Delaware law) and §11.9 (exclusive Court of Chancery).",
+            "reason": "The problem is present and still live for Kadux, the Buyer and maker of the Note.\n\n- **The conflict.** The SPA puts all claims arising out of the Agreement, including the Article IX indemnity and the §2.7 set-off right, under Delaware law and in the exclusive jurisdiction of the Court of Chancery. The Note sends any dispute over payment, enforcement or set-off to Manhattan courts under New York law.\n- **Precedence favours the Note.** SPA §11.3 resolves conflicts on set-off in favour of the Note. So a fight over whether Buyer validly withheld Note payments goes to New York. Because the set-off depends on indemnity entitlements, Delaware-law questions get pulled into that forum.\n- **Seller can bypass Chancery.** Seller can sue on the Note in New York, for example by expedited CPLR 3213 motion. Meanwhile Buyer's indemnity claims (Specified Regulatory Matter, Remediation Costs) must go to Chancery. That exposes Buyer to parallel proceedings and inconsistent rulings.\n- **Set-off is Buyer's main protection.** The set-off against the $18M Note is Buyer's principal practical security for indemnity recoveries, so this hurts Buyer. Nothing in the folder cures it.\n- **The side letter does not help.** It incorporates SPA §§11.8–11.10 only for the letter itself. It does not amend the Note or the §11.3 proviso.\n- **Still actionable.** The Note is outstanding until 2030. Disputes over the Closing Statement and Remediation Costs are live, with Seller disputing the $2.34M adjustment that Buyer may set off. Kadux can still act on this, through amendment or litigation planning.",
+            "alone": {
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "Any legal suit, action or proceeding arising out of or relating to this Note, including any action for payment or enforcement of this Note and any dispute concerning any exercise of set-off against amounts owing under this Note, shall be instituted exclusively in the courts of the State of New York sitting in the Borough of Manhattan or the United States District Court for the Southern District of New York sitting in the Borough of Manhattan",
+                "reason": "On its own, the Note shows that it chooses New York law (Section 9.1) and exclusive Manhattan courts (Section 9.2). It expressly covers disputes over set-off. Section 5.1 ties the set-off right to indemnity amounts 'finally determined in accordance with Article IX of the Purchase Agreement.' An associate reading only the Note sees an ordinary New York law and forum clause. The Note does not say which law or forum governs the Purchase Agreement. Nothing in it shows a Delaware governing-law clause, a Court of Chancery exclusive forum, an SPA Section 2.7 set-off right, or an SPA Section 11.3 precedence proviso giving the Note control over set-off. Without those SPA terms there is no visible mismatch. Nor can one see that Buyer's Delaware-law indemnity claims would be pulled into New York, or that split proceedings could result. The harm to the client depends on the SPA provisions, which are not in this document."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.3: \"...provided that the Seller Note shall govern with respect to the payment, enforcement and set-off of amounts owing thereunder.\"",
+                "reason": "The SPA alone shows several of the pieces. It chooses Delaware law (11.8) and the Court of Chancery as exclusive forum (11.9). It gives Buyer a set-off right against Seller Note payments for indemnifiable Losses (2.7). And its precedence proviso (11.3) defers to the Seller Note on payment, enforcement and set-off. A careful associate could flag that the proviso hands control of set-off to whatever the Note says. But the SPA never says the Note picks New York law or a Manhattan forum. Exhibit A is only listed, not reproduced. Without the Note's Section 9, nothing in this document shows a conflicting governing-law or forum clause. So the split-forum harm, the CPLR 3213 risk, and the loss of set-off as security cannot be seen. The core mismatch depends on the document not provided."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA §9.1: \"the representations and warranties contained herein (other than the Fundamental Representations), and claims under Section 9.2(d), shall survive the Closing and shall remain in full force and effect until the date that is 12 months after the Closing Date.\" Disclosure Schedule §3.18(c)(ii): \"The Company anticipates that all corrective actions committed to the FDA under the Remediation Plan will be completed, and that the Company will be in a position to request FDA reinspection of the Lakemont Facility, no earlier than the second quarter of 2028.\"",
+            "reason": "Section 9.2(d) is Seller's special indemnity to Buyer (our client) for the Specified Regulatory Matter, including Remediation Costs. Under §9.1 it lapses 12 months after Closing. The side letter confirms Closing on August 14, 2027 minus one year, i.e. August 14, 2026, so the indemnity lapses on August 14, 2027. The Disclosure Schedule says remediation will not finish, and reinspection cannot be requested, until Q2 2028 at the earliest. Further enforcement, a failed reinspection, or a recall arising from the Warning Letter would therefore most likely surface after the indemnity has expired. The Q4 2027 and 2028 remediation spend under Workstreams 2 and 3 also falls after expiry. The §9.1 tolling only saves claims noticed with reasonable specificity before expiry, which does not cover losses that are not yet known. Nothing in the folder cures this: the October 30, 2026 side letter narrows Remediation Costs but leaves survival unchanged, and §11.1 keeps the SPA otherwise in force. The latest folder date is November 16, 2026, so the survival period has not run. Buyer can still act, either by negotiating an extension by letter agreement (which takes precedence under §11.3) or by serving protective claim notices before August 14, 2027. The problem is real and actionable for the client.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.1: \"the representations and warranties contained herein (other than the Fundamental Representations), and claims under Section 9.2(d), shall survive the Closing and shall remain in full force and effect until the date that is 12 months after the Closing Date.\"",
+                "reason": "The SPA alone shows that the special indemnity for the Specified Regulatory Matter in Section 9.2(d) survives only 12 months after Closing. It also shows that Seller must cover all Remediation Costs. It does not show how long remediation will take or when FDA could reinspect. Section 3.18(c) only points to the Disclosure Schedule for the 'anticipated timetable for completion' and does not state it. An associate might think 12 months is short for an FDA Warning Letter. But the actual gap needs the Disclosure Schedule's statement that corrective actions finish, and reinspection is requested, no earlier than Q2 2028. Only that statement shows the indemnity expires before the regulatory outcome can be known, which is what hurts Buyer. That fact comes from the document not provided."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "The Company anticipates that all corrective actions committed to the FDA under the Remediation Plan will be completed, and that the Company will be in a position to request FDA reinspection of the Lakemont Facility, no earlier than the second quarter of 2028.",
+                "reason": "From the schedule alone an associate can see four things: the Specified Regulatory Matter covers the Warning Letter, remediation runs to at least Q2 2028, FDA timing for reinspection and close-out is outside the Company's control, and there is an open recall and a held application. The schedule says nothing about how long the special indemnity under Section 9.2(d) survives, or how long any representation survives. The 12-month survival period is in SPA Section 9.1, and the Closing Date is not in this document either. Without those terms, the reader cannot tell that the indemnity ends before reinspection, so the harm to Buyer cannot be seen from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 9.3(c): Buyer shall indemnify the Seller Indemnitees for \"any demand, claim or payment made under, or any other obligation or liability of any Seller Indemnitee under or in respect of, the Seller Support Obligations, whether arising before or after the Closing.\" Section 9.4(b): \"Buyer's aggregate liability under Section 9.3(a) shall not exceed $14,200,000, and Buyer shall not be liable to the Seller Indemnitees for indemnification under Section 9.3(a) until the aggregate amount of all Losses in respect thereof exceeds $1,420,000.\"",
+            "reason": "The client is Buyer, and Buyer is the party giving this indemnity. Section 9.3(c) covers every Loss under Seller's guaranties of the Corvane CMSA and the Lakemont Lease, expressly including Losses arising before Closing while Seller owned the Company. The only limits on Buyer's indemnity sit in Section 9.4(b), and they apply only to Section 9.3(a). Section 9.4(c) caps liability at the Purchase Price only for Fundamental Representation and fraud claims. No cap, basket or survival limit reaches 9.3(c), and covenant-type obligations survive indefinitely under Section 9.1. Section 6.5 does not require Buyer to pay for Seller's release, so the exposure can run through the Corvane CMSA term (2029) and the lease term (2032, plus renewals). Nothing in the side letter, the Seller Note or the other documents limits or cures this. As a result, Buyer bears unlimited exposure, including guaranty calls caused by pre-closing defaults that are economically Seller's responsibility. This is a live and actionable exposure for Buyer: it could seek an amendment, rely on its Seller-side remedies for pre-closing defaults, or press for release of the guaranties."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 3.12(a): \"Pellmont may terminate the agreement upon a Change of Control of Licensee unless Pellmont has given its prior written consent to that Change of Control (Section 15.3(c)). ... It includes any transaction or series of related transactions in which a Person acquires, directly or indirectly, more than 50% of the outstanding voting securities of Licensee.\" Section 3.4: \"No consent of any third party under any Material Contract is required in connection with the execution, delivery and performance by Seller of the Agreement ... or the consummation of the transactions contemplated by the Agreement.\"",
+            "reason": "The problem is present and still actionable for Buyer.\n\n- **The trigger.** Buyer acquired 100% of the Company's stock at the August 14, 2026 Closing. That is a Change of Control under the Pellmont Agreement. It gave Pellmont a termination right over the licence for TAVEXA ER, the lead product (about 58% of 2025 net revenue), unless Pellmont gave prior written consent.\n- **The inconsistency.** Schedule 3.4 nonetheless says no third-party consent under any Material Contract is required, and lists only HSR filings. As a result, Seller had no Section 6.4 obligation to seek Pellmont's consent, and the Closing conditions did not address it.\n- **Nothing in the folder fixes it.** No document shows that Pellmont consented, waived its right, or was notified. The side letter, the Seller Note and the insurance letter are all silent on it.\n- **The risk falls on Buyer.** Buyer now owns the Company, so it bears the risk that Pellmont terminates. On termination the licensed rights revert to Pellmont, leaving only a 180-day sell-off.\n- **Seller's likely defence is not decisive.** Seller may argue that the cross-disclosure rule in Preliminary Statement 3 lets the 3.12(a) description qualify the Section 3.4 rep. But Schedule 3.4 affirmatively states that no consent is needed, and Section 9.8 preserves claims despite Buyer's knowledge. So the point is at least contestable, not cured.\n- **Buyer can still act.** The Section 9.1 survival period runs until August 2027, after the latest folder date (November 16, 2026). Buyer can still:\n  - seek Pellmont's consent or waiver;\n  - give notice of an indemnity claim under Section 9.2(a);\n  - preserve its set-off rights against the Seller Note."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "SPA §2.5(a): \"If Buyer fails to deliver the Closing Statement within 60 days after the Closing Date, the Estimated Closing Statement shall be final and binding on the parties, and the Estimated Purchase Price shall constitute the Final Purchase Price for all purposes of this Agreement.\" Letter Agreement Recital A: \"The Closing under the Purchase Agreement occurred on August 14, 2026\"; §3.1: \"Buyer delivered its Closing Statement to Seller under Section 2.5(a) of the Purchase Agreement on October 23, 2026... It reflects a downward adjustment of $2,340,000\"; §3.3: \"Buyer disputes Seller's position and reserves all rights.\"",
+            "reason": "Closing was August 14, 2026, so the 60-day deadline under SPA §2.5(a) was October 13, 2026. Buyer, our client, delivered its Closing Statement on October 23, 2026, ten days late. Under the SPA's self-executing fallback, Seller's Estimated Closing Statement becomes final and binding. That would cost Buyer the $2,340,000 downward working-capital adjustment it claims, and with it any right to recover that amount under §2.6 or set it off against the Seller Note under §2.7(b). Nothing in the Letter Agreement waives the deadline or confirms that the late statement is effective. It only records that Seller does not accept the statement. The SPA's no-waiver clause (§11.7) requires any waiver to be in writing. Buyer has not accepted the result: it expressly disputes Seller's position and reserves all rights. So this is a live, actionable exposure that Buyer must address, for example by seeking a written waiver or extension from Seller or by preparing its arguments against application of the bar.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer fails to deliver the Closing Statement within 60 days after the Closing Date, the Estimated Closing Statement shall be final and binding on the parties, and the Estimated Purchase Price shall constitute the Final Purchase Price for all purposes of this Agreement.",
+                "reason": "The SPA alone shows the 60-day delivery deadline in Section 2.5(a). It also shows that missing the deadline makes Seller's Estimated Closing Statement final and binding, which is harmful to Buyer. However, the SPA does not give the Closing Date, which turns on when the closing conditions were satisfied. It also does not say when Buyer delivered its Closing Statement, or that the statement showed a $2,340,000 downward adjustment in Buyer's favor. Those facts appear only in the Letter Agreement: Closing on August 14, 2026, delivery on October 23, 2026, and the disputed adjustment. Without them, an associate cannot tell from the SPA alone that the deadline was missed or that Buyer lost a favorable adjustment. The SPA shows only the general risk, not the actual problem."
+              },
+              "post_closing_side_letter.md": {
+                "findable": false,
+                "evidence": "The Closing under the Purchase Agreement occurred on August 14, 2026 ... Buyer delivered its Closing Statement to Seller under Section 2.5(a) of the Purchase Agreement on October 23, 2026.",
+                "reason": "This document gives both dates: Closing on August 14, 2026 and delivery of the Closing Statement on October 23, 2026, which is 70 days later. It also shows that Seller rejects the Closing Statement and that Buyer reserves its rights, including on the $2,340,000 downward adjustment. What it does not state is the delivery deadline under SPA Section 2.5(a), which is 60 days after Closing. It also does not state the consequence of missing that deadline, which is that Seller's Estimated Closing Statement becomes final and binding. Those terms appear only in the SPA. Reading this letter alone, an associate could not tell whether the delivery was late or that lateness would cost the client the adjustment. The letter even describes the delivery as made 'under Section 2.5(a)' without suggesting it was untimely."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Letter Agreement §2.1: \"For purposes of Section 9.2(d) of the Purchase Agreement, \"Remediation Costs\" means only the out-of-pocket fees of third-party consultants engaged under the Remediation Plan.\" SPA §11.3: \"In the event of any conflict or inconsistency among ... the body of this Agreement ... and any letter agreement entered into between Buyer and Seller after the date hereof that references this Agreement, the following order of precedence shall govern: (a) first, such later letter agreements between Buyer and Seller; (b) second, this Agreement\"",
+            "reason": "The problem is present and hurts the client. Under SPA §9.2(d), Seller indemnifies Buyer for the Specified Regulatory Matter, including all Remediation Costs, up to $20M. SPA §1.1 defines Remediation Costs broadly: capital expenditures, batch destruction, recall costs, lost production and profits, validation, consultant, auditor and laboratory fees, and attorneys' fees. Letter Agreement §2.1 expressly redefines the term 'for purposes of Section 9.2(d)' as consultant fees only. This is not a definition limited to the letter itself, because it targets the SPA indemnity directly. SPA §11.3 makes a later Buyer-Seller letter agreement that references the SPA prevail over the SPA, and the Letter Agreement does reference the SPA. Letter §11.1 does not cure this, since it preserves the SPA only 'except as expressly set forth.' The scale of the shift is large. The Disclosure Schedule estimates $17.8M of remediation cost, of which only about $4.7M is consultant, validation and laboratory fees. That leaves Kadux bearing about $9.6M of capex, $3.5M of internal and batch-destruction costs, the recall costs and lost production, which would otherwise be indemnifiable and could be set off against the $18M Seller Note. Nothing in the folder shows Buyer has accepted this result or that a window has closed. The letter is a Kadux-drafted document with blank signature blocks, and §9.2(d) claims survive until 12 months after the August 14, 2026 Closing. The issue therefore remains actionable: Kadux can revise §2.1 before execution, or address it now.",
+            "alone": {
+              "post_closing_side_letter.md": {
+                "findable": false,
+                "evidence": "For purposes of Section 9.2(d) of the Purchase Agreement, \"Remediation Costs\" means only the out-of-pocket fees of third-party consultants engaged under the Remediation Plan.",
+                "reason": "This document alone shows Section 2.1 narrowing 'Remediation Costs' to consultant fees, and its 'only' wording looks restrictive. But it does not show that the narrowing harms the client. Recital C describes Section 9.2(d) as covering 'Losses arising from the Specified Regulatory Matter, including Remediation Costs.' On this document alone, capex, recall, destroyed-batch and lost-production losses could still be recoverable as general Losses, so redefining the 'including' term may change nothing. The letter does not give the SPA's broader definition of Remediation Costs, the actual wording of SPA 9.2(d), or SPA Section 11.3, which makes a later letter agreement prevail over the SPA. Section 11.1 ('Except as expressly set forth in this Letter Agreement, the Purchase Agreement remains in full force') hints at modification but does not settle precedence. Seeing that the clause actually cuts Seller's special indemnity down to consultant fees requires the SPA."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.3: \"In the event of any conflict or inconsistency among the statements in the body of this Agreement, the Disclosure Schedule and any letter agreement entered into between Buyer and Seller after the date hereof that references this Agreement, the following order of precedence shall govern: (a) first, such later letter agreements between Buyer and Seller; (b) second, this Agreement...\"",
+                "reason": "The SPA alone shows two things. First, it defines Remediation Costs broadly (capex, batch destruction, recalls, lost production, consultant fees) and indemnifies Buyer for them under Section 9.2(d), up to $20M. Second, Section 11.3 lets any later Buyer-Seller letter agreement that references the SPA prevail over it. An associate could flag that precedence clause as a general risk. Read alone, though, the SPA is favorable to Buyer on remediation indemnity and contains no narrowing of Remediation Costs. The actual harm, cutting the indemnity down to third-party consultant fees, comes entirely from Section 2 of the October 30, 2026 Letter Agreement, which is not in this document. Without it, there is no conflicting definition and no reduction of Buyer's protection."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
