@@ -3,7 +3,7 @@ import copy
 from ltg.config import SpecCfg
 from ltg.fake import FakeModel
 from ltg.models import render_input
-from ltg.schema import Criterion, Ledger, Rubric, validate_ledger, validate_rubric
+from ltg.schema import Criterion, Ledger, Rubric, drop_distractor_negatives, validate_ledger, validate_rubric
 from ltg.stages import sample_specs
 
 
@@ -93,6 +93,9 @@ def test_negative_criteria_may_not_target_a_distractor():
     name = distractor.filename.rsplit(".", 1)[0].replace("_", " ")
     bad = Rubric.from_dict({"criteria": crits + [{"id": "N1", "text": f"Fails if it flags the {name} as a problem.", "kind": "negative"}]})
     assert any("distractor" in e for e in validate_rubric(bad, ledger))
+    kept, dropped = drop_distractor_negatives(bad, ledger)
+    assert dropped == ["N1"] and validate_rubric(kept, ledger) == []
+    assert drop_distractor_negatives(ok, ledger) == (ok, [])
 
 
 def test_contradicts_may_list_several_facts():
