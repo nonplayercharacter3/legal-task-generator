@@ -558,3 +558,11 @@ Dated, append-only. One entry per iteration.
 - Read the seed 99-103 rejections (seeds 99-101 had none): 4 correct (s102-m0003 drafter dropped a merger trigger; s103-m0001 drafter added maritime law; s103-m0002 two-document issue findable alone), 1 defect class recurring (s102-m0001, a negative criterion naming a distractor, after s97-m0001).
 - PR #74: `stages.write_rubric` drops such criteria and records them under `repair.dropped_distractor_negatives`; 175 tests pass, fake demo unchanged.
 - Batch PID 57619 on seed 104.
+
+## 2026-12-08 20:45, iteration 67
+- Batch 98-105 ended 20:38 (exit 0): 16 accepted, pass rates 0.00: 7, 0.33: 5, 0.67: 2, 1.00: 2. v5 now 18 tasks.
+- Read s104-m0003 (issue_check, I5 defused: SOW definition scoped "for purposes of this SOW"; correct) and s105-m0003
+  (consistency, drafter added "billing" to the TSA carve-out; correct, qualifier class now 7).
+- Level 2 on 18 v5 tasks: pass (docs 8.5, words 43,027, instruction 74.5, naming 0%, two-document 61%, 15 industries;
+  checklist 11 soft miss).
+- Started batch seeds 106-108 (PID 34043) so level 3 has 20+ v5 tasks. Fit test Job still Pending (4 h 13 min).

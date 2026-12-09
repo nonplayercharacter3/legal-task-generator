@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-08 17:05, autopilot iteration 66.
+Last updated: 2026-12-08 20:45, autopilot iteration 67.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -32,10 +32,9 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- v5 batch seeds 98-105 (`runs/pilot{seed}_v5`, labels and referee step, commits each seed itself): PID 57619, log
-  `runs/batch_v5_s98-105.log`, started 2026-12-07 16:28. Seeds 98, 99 done; the laptop slept 21:29 to 10:26 (lid
-  closed, then on battery; #71), seed 100 resumed 10:29 and is labelling (12:20, on AC power). Expect the end around 2026-12-09 01:00 if it stays awake.
-  Runs pre-#70 code in-process (seeds 101-105 too); not restarted for it.
+- v5 batch seeds 106-108 (to reach 20+ v5 tasks for level 3; labels and referee, commits each seed): PID 34043, log
+  `runs/batch_v5_s106-108.log`, started 2026-12-08 20:40, expect the end around 03:00 on 2026-12-09.
+- Batch 98-105 ended 2026-12-08 20:38 (exit 0): 16 accepted in 8 folders; with s97, 18 v5 tasks (labels 0.00: 9).
 - M6 fit test, Job `ltg-fit-test` in `ecepxie`: any-region version (PR #73, merged 79d297a), applied 16:33 on
   2026-12-08, still Pending at 17:00 (all A100 80GB nodes full). Deadline 6 h from 16:33 (queue time counts); if it
   expires, re-apply at night from main. Read with `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT"`
@@ -58,10 +57,17 @@ agent. Full definition of done: PROMPT.md.
   the matcher sees the whole paragraph of a value in its own document.
 - s100-m0003: error (laptop asleep mid-call), retried by the batch.
 - Seeds 99-101: no rejections (9 of 9 accepted). s102-m0001 rubric_trace: negative C11 names distractor D7, the
-  second in v5 after s97-m0001; fixed by PR #74 (drop the criterion, keep the matter). s102-m0003 consistency: drafter
+  second in v5 after s97-m0001; fixed by PR #74 (drop the criterion, keep the matter). s104-m0003 issue_check: the
+  drafter scoped the SOW's Delivery definition "for purposes of this SOW", defusing I5 (correct, known class).
+  s105-m0003 consistency: drafter added "billing" to the TSA carve-out (correct, qualifier class, now 7). s102-m0003 consistency: drafter
   left out the merger trigger of the change-of-control fact (correct). s103-m0001 consistency: drafter added "general
   maritime law" to New York governing law (correct, known qualifier class, now 6). s103-m0002 issue_check: two-document
   issue I3 findable from the amendment alone (correct, known class).
+
+## M4 v5 so far (2026-12-08)
+- Level 2 (18 tasks, `runs/stats_v5_s97-105`): PASS. Docs median 8.5, words median 43,027, instruction median 74.5,
+  0% name every file, two-document issues 54 of 89 (61%), 15 industries; checklist median 11 (soft miss).
+  Labeller grades: all-pass 15 of 54 attempts, items 88.7% (issue 78.7%, fact 96.3%, negative 96.2%, format 97.0%).
 
 ## M4 v4 result (2026-12-07): FAIL, cycle 3 (v5) next
 - Level 3 (LAB harness, 20 v4 tasks, 0 grading errors, 243 judge calls): all-pass 3 of 20 (15%) vs LAB 3 of 30 (10%)
@@ -93,8 +99,8 @@ agent. Full definition of done: PROMPT.md.
   all-pass -13 to +25 points, items -11.8 to +6.4.
 
 ## Next
-1. When PID 57619 ends: read every seed 98-105 rejection, then level 1 (post-drop referee audit of at least
-   10 v5 tasks, strong check on 4 unsolved; see Decisions 2026-12-08), level 2 (`scripts/dataset_stats.py`), level 3 (20 v5 tasks through LAB's harness, dev and test first).
+1. When PID 34043 ends: read seeds 106-108 rejections, then level 1 (post-drop referee audit of at least
+   10 v5 tasks, strong check on 4 unsolved; see Decisions 2026-12-08), level 2 again with 106-108, level 3 (20+ v5 tasks through LAB's harness, dev and test first).
    One heavy Opus job at a time: level 3 and the strong check after the batch.
 2. If v5 fails M4, see Decisions 2026-12-08 (v6 rule): one more cycle only for a level 1 miss on background-fact or
    one-route items with level 3 passing; otherwise a `needs-sirui` issue with the numbers. Keep working on M6 and M7.
