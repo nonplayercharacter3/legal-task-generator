@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-08 12:25, autopilot iteration 65.
+Last updated: 2026-12-08 17:05, autopilot iteration 66.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -36,13 +36,13 @@ agent. Full definition of done: PROMPT.md.
   `runs/batch_v5_s98-105.log`, started 2026-12-07 16:28. Seeds 98, 99 done; the laptop slept 21:29 to 10:26 (lid
   closed, then on battery; #71), seed 100 resumed 10:29 and is labelling (12:20, on AC power). Expect the end around 2026-12-09 01:00 if it stays awake.
   Runs pre-#70 code in-process (seeds 101-105 too); not restarted for it.
-- M6 fit test, Job `ltg-fit-test` in `ecepxie`: the us-west version (PR #69, #72) waited 6 h unscheduled and was
-  replaced at 16:33 on 2026-12-08 by PR #73 (open, branch `fix/fit-test-any-region`, worktree
-  `../ltg-wt/fix/fit-test-any-region`; review, merge, then remove both): any region, weights on the pod's own disk,
-  no PVC. Applied from that branch; Pending at first because all 28 A100 80GB nodes (us-west 13, us-central 14,
-  us-east 1) were full. Deadline 6 h from 16:33 (queue time counts); if it expires, re-apply at night. Read with
-  `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT"` (the result is only in the log now, TTL
-  1 day). Delete the Job and ConfigMap once read.
+- M6 fit test, Job `ltg-fit-test` in `ecepxie`: any-region version (PR #73, merged 79d297a), applied 16:33 on
+  2026-12-08, still Pending at 17:00 (all A100 80GB nodes full). Deadline 6 h from 16:33 (queue time counts); if it
+  expires, re-apply at night from main. Read with `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT"`
+  (result only in the log, TTL 1 day). Delete the Job and ConfigMap once read.
+- PR #74 (`fix/drop-distractor-negatives`, worktree `../ltg-wt/fix/drop-distractor-negatives`): the rubric writer
+  stage drops negative criteria naming a distractor instead of rejecting the matter. Merge once CI is green, then
+  remove worktree and branch. The running batch keeps the old code.
 
 ## v5 round, seed 97 (2026-12-07)
 - 2 of 3 accepted (s97-m0002 test, s97-m0003 train), both labelled 0.00 by Qwen; 0 model errors. Rubrics 11 and 12
@@ -58,6 +58,11 @@ agent. Full definition of done: PROMPT.md.
   the first sentence and the ledger paraphrases, so the verbatim rule missed it. Fixed by PR #70 (merged 75d3a54):
   the matcher sees the whole paragraph of a value in its own document.
 - s100-m0003: error (laptop asleep mid-call), retried by the batch.
+- Seeds 99-101: no rejections (9 of 9 accepted). s102-m0001 rubric_trace: negative C11 names distractor D7, the
+  second in v5 after s97-m0001; fixed by PR #74 (drop the criterion, keep the matter). s102-m0003 consistency: drafter
+  left out the merger trigger of the change-of-control fact (correct). s103-m0001 consistency: drafter added "general
+  maritime law" to New York governing law (correct, known qualifier class, now 6). s103-m0002 issue_check: two-document
+  issue I3 findable from the amendment alone (correct, known class).
 
 ## M4 v4 result (2026-12-07): FAIL, cycle 3 (v5) next
 - Level 3 (LAB harness, 20 v4 tasks, 0 grading errors, 243 judge calls): all-pass 3 of 20 (15%) vs LAB 3 of 30 (10%)

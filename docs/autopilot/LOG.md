@@ -552,3 +552,9 @@ Dated, append-only. One entry per iteration.
 - Fit test Job Pending 104 min (8 nodes short of nvidia.com/a100 in us-west); its 2 h deadline counts queue time.
   Patched the live Job to 21600 s; PR #72 changes `deploy/nautilus/fit-test.yaml` to match.
 - Lab mate: #36 open, assigned, no new activity since 2026-12-06.
+
+## 2026-12-08 17:05, iteration 66
+- Merged PR #73 (fit test on any region; it was already applied from the branch); worktree and branch removed. Job still Pending (A100 80GB nodes full).
+- Read the seed 99-103 rejections (seeds 99-101 had none): 4 correct (s102-m0003 drafter dropped a merger trigger; s103-m0001 drafter added maritime law; s103-m0002 two-document issue findable alone), 1 defect class recurring (s102-m0001, a negative criterion naming a distractor, after s97-m0001).
+- PR #74: `stages.write_rubric` drops such criteria and records them under `repair.dropped_distractor_negatives`; 175 tests pass, fake demo unchanged.
+- Batch PID 57619 on seed 104.
