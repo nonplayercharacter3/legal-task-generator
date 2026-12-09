@@ -91,7 +91,8 @@ agent. Full definition of done: PROMPT.md.
 1. When PID 57619 ends: read every seed 98-105 rejection, then level 1 (post-drop referee audit of at least
    10 v5 tasks, strong check on 4 unsolved; see Decisions 2026-12-08), level 2 (`scripts/dataset_stats.py`), level 3 (20 v5 tasks through LAB's harness, dev and test first).
    One heavy Opus job at a time: level 3 and the strong check after the batch.
-2. If v5 fails M4: open a `needs-sirui` issue with the numbers (third failed cycle), keep working on M6 prep and M7.
+2. If v5 fails M4, see Decisions 2026-12-08 (v6 rule): one more cycle only for a level 1 miss on background-fact or
+   one-route items with level 3 passing; otherwise a `needs-sirui` issue with the numbers. Keep working on M6 and M7.
 3. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).
 
 ## Needs Sirui
@@ -104,6 +105,10 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-08 (Sirui She), v6 rule: if v5 passes level 3 but misses level 1 on items that demand a background fact or
+  one route, run one more cycle (v6) aimed at that class (the rubric writer and/or the batch referee dropping such
+  items), measured fresh like v5, without waiting for her. If v5 misses level 3 again (a third time), open a
+  `needs-sirui` issue and do not start v6: the comparison itself needs rethinking (e.g. a larger LAB sample).
 - 2026-12-08 (Sirui She): level 1 for v5 audits at least 10 random accepted v5 tasks after the batch's drops (still
   within EVALUATION.md's "10%, at least 3"; the 90% bar is unchanged): 4 tasks let one item decide it. The M4
   write-up also reports the batch referee's drop rate per seed (tasks with a drop, items dropped, by problem kind).
