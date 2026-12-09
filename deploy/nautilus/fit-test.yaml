@@ -1,9 +1,11 @@
 # M6 fit test (docs/autopilot/pilot_finetune.md, "Order" step 1): can QLoRA on Qwen3.8-27B take one training step
 # at 64k tokens on one 80 GB A100? Synthetic token ids (memory does not depend on content), loss on the last 4,096
 # tokens only (the memo), so the 248k-vocabulary logits are never built for the whole sequence. Two optimizer steps
-# per length (32k, then 64k), peak GPU memory and step time printed and saved to /cache/fit_test/result.json.
+# per length (32k, then 64k), peak GPU memory and step time printed; the last log line is the result JSON.
 #
-# A Job whose command ends on its own (NRP rule: no sleep anywhere). Weights download once to PVC ltg-hf-cache.
+# A Job whose command ends on its own (NRP rule: no sleep anywhere). Weights (about 54 GB) download to the pod's own
+# disk, not PVC ltg-hf-cache, so the Job can run on an A100 80GB in any region (the PVC pinned it to us-west, where
+# all A100s were busy for 6 hours on 2026-12-08). Read the result from the logs before the Job's TTL (1 day) ends.
 #   kubectl apply -n ecepxie -f deploy/nautilus/fit-test.yaml
 #   kubectl logs -n ecepxie -f job/ltg-fit-test          # the last line is the result JSON
 #   kubectl delete -n ecepxie -f deploy/nautilus/fit-test.yaml   # when read
@@ -51,8 +53,6 @@ data:
         run["peak_gib"] = round(torch.cuda.max_memory_allocated() / 2**30, 1)
         print(json.dumps(run), flush=True)
         result["runs"].append(run)
-    os.makedirs("/cache/fit_test", exist_ok=True)
-    json.dump(result, open("/cache/fit_test/result.json", "w"), indent=1)
     print("RESULT", json.dumps(result), flush=True)
 ---
 apiVersion: batch/v1
@@ -61,7 +61,7 @@ metadata:
   name: ltg-fit-test
 spec:
   backoffLimit: 0                  # an out-of-memory failure would only repeat
-  activeDeadlineSeconds: 21600     # counts queue time too (A100s in us-west are often all busy); ends a stuck run
+  activeDeadlineSeconds: 21600     # counts queue time too; ends a stuck run
   ttlSecondsAfterFinished: 86400
   template:
     spec:
@@ -74,9 +74,6 @@ spec:
                   - key: nvidia.com/gpu.product
                     operator: In
                     values: [NVIDIA-A100-SXM4-80GB, NVIDIA-A100-80GB-PCIe]
-                  - key: topology.kubernetes.io/region   # near the PVC's Ceph pool (see vllm-qwen.yaml)
-                    operator: In
-                    values: [us-west]
       containers:
         - name: fit
           image: pytorch/pytorch:2.14.1-cuda13.0-cudnn9-devel
@@ -88,15 +85,15 @@ spec:
             - {name: MODEL, value: Qwen/Qwen3.8-27B}
             - {name: SEQS, value: "32768,65536"}
             - {name: MEMO, value: "4096"}
-            - {name: HF_HOME, value: /cache/huggingface}
+            - {name: HF_HOME, value: /work/huggingface}
           resources:
-            requests: {nvidia.com/a100: 1, cpu: "8", memory: 64Gi, ephemeral-storage: 30Gi}
-            limits: {nvidia.com/a100: 1, cpu: "8", memory: 64Gi, ephemeral-storage: 30Gi}
+            requests: {nvidia.com/a100: 1, cpu: "8", memory: 64Gi, ephemeral-storage: 100Gi}
+            limits: {nvidia.com/a100: 1, cpu: "8", memory: 64Gi, ephemeral-storage: 100Gi}
           volumeMounts:
-            - {name: cache, mountPath: /cache}
+            - {name: work, mountPath: /work}
             - {name: code, mountPath: /code}
       volumes:
-        - name: cache
-          persistentVolumeClaim: {claimName: ltg-hf-cache}
+        - name: work
+          emptyDir: {sizeLimit: 90Gi}
         - name: code
           configMap: {name: ltg-fit-test}
