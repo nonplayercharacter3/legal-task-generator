@@ -13,7 +13,7 @@ Backend: `claude_sdk`. Accepted **1 of 3** candidate matters.
 | rubric_trace | 1 | 1 | 0 | 0 |
 | rubric_tests | 1 | 1 | 0 | 0 |
 | decontamination | 1 | 1 | 0 | 0 |
-| solver_check | 1 | 0 | 0 | 1 |
+| solver_check | 1 | 1 | 0 | 0 |
 
 ## Difficulty
 
@@ -21,8 +21,7 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
-
-**1 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+| qwen3-small | 1 | 0.67: 1 |
 
 ## Matters
 
@@ -30,7 +29,7 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | --- | --- | --- | --- | --- |
 | s103-m0001 | rejected at consistency |  |  | mismatches: [{"fact": "F2", "key": "MSA governing law", "filename": "term_sheet.md", "ledger": "State of New York", "document": "the laws of the State of New Yo |
 | s103-m0002 | rejected at issue_check |  |  | missing: ["I3"] |
-| s103-m0003 | accepted (label pending) | train |  |  |
+| s103-m0003 | accepted | train | qwen3-small 0.67 |  |
 
 ## Variety
 
@@ -51,6 +50,7 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 1 | 1306 | 136 | 0 |
 | issue_solo_verifier | 14 | 199425 | 6350 | 0 |
 | issue_verifier | 9 | 741547 | 7020 | 0 |
-| judge | 3 | 22298 | 2281 | 0 |
+| judge | 7 | 64971 | 6558 | 0 |
 | ledger_writer | 5 | 26187 | 66283 | 0 |
 | rubric_writer | 1 | 7257 | 2393 | 0 |
+| solver | 183 | 5059268 | 141986 | 0 |
