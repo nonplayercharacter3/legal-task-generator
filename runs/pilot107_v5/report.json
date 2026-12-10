@@ -1,0 +1,164 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 2,
+  "errors": 0,
+  "resumed": 2,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 2,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 2,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s107-m0001",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F6\", \"key\": \"MSA Change of Control threshold\", \"filename\": \"master_services_agreement.md\", \"ledger\": \"Direct or indirect acquisition of more than 50% of voting equity\", \"document\": \"more than 50% of the voting equity\", \"matcher\": [\"The document passage is the Affiliate definition, not a C",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    },
+    {
+      "matter_id": "s107-m0002",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "test",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s107-m0003",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "dev",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    }
+  ],
+  "model_calls": {
+    "fact_extractor": {
+      "calls": 1,
+      "input_tokens": 651438,
+      "output_tokens": 4279,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 1,
+      "input_tokens": 1480,
+      "output_tokens": 368,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 6,
+      "input_tokens": 734695,
+      "output_tokens": 5205,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 6,
+      "input_tokens": 124275,
+      "output_tokens": 3004,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 2,
+      "input_tokens": 260434,
+      "output_tokens": 15136,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 3,
+      "input_tokens": 24110,
+      "output_tokens": 2873,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "medical imaging equipment": 1,
+      "architectural glass": 1,
+      "seed genetics": 1
+    },
+    "agreement_types": {
+      "master services agreement": 1,
+      "asset purchase agreement": 1,
+      "software license agreement": 1
+    },
+    "issue_types": {
+      "change_of_control_consent": 3,
+      "liability_cap_carveout": 2,
+      "auto_renewal": 2,
+      "governing_law_mismatch": 1,
+      "uncapped_indemnity": 1,
+      "missing_assignment_restriction": 1,
+      "defined_term_inconsistency": 1,
+      "survival_gap": 1,
+      "expired_notice_window": 1,
+      "exclusivity_scope": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}
