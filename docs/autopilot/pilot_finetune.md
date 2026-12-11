@@ -59,6 +59,9 @@ batch 1 with gradient accumulation 8, keep the checkpoint with the lowest dev lo
   stop and fix before going on.
 - Evaluation: the vLLM pod from `deploy/nautilus/vllm-qwen.yaml` with the base model and `--enable-lora`, serving base
   and adapter at once, deleted as soon as the evals end (and after 30 idle minutes at most).
+  Ready since PR #82 (2026-12-11): the pod loads an adapter from the PVC at run time (vLLM 0.30 supports LoRA on
+  Qwen3.5's linear-attention projections, so no merge step); `handoff_evaluate.py --endpoint` generates (a)'s memos
+  there. Adapters train on the bf16 base and are served on the FP8 base, the same base the base-model eval uses.
 - Expected (27B, rough, to be replaced by the first measured run): arm A about 12 to 20 hours (150 tasks x about 50k
   tokens x 3 epochs, about 22M tokens, QLoRA on one A100); arm B (87 v1 tasks x about 22k tokens) about 3 to 6 hours.
   Evaluation about 3 to 5 hours per model (27B is slower to serve than 4B). Total about 3 to 4 days of wall time with

@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-11 01:50, autopilot iteration 74.
+Last updated: 2026-12-11 03:20, autopilot iteration 75.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -79,8 +79,12 @@ audit 3 of 4 clean (background-fact criteria). Detail and earlier rejections in 
 2. Then decide M4 with #77's answer: A and level 1 pass -> M5 (batches on v5 with `ltg batch`); level 1 miss on
    background-fact or one-route items -> v6 per the 12-08 rule, but only after #77 is answered. No answer yet: keep
    v5 batches off; do M6 and M7 preparation.
-3. Arm B training (see Running jobs). Next M6 step after it: base-model and arm B evals on the vLLM pod with
-   `--enable-lora` (serve the adapter from the PVC); write the eval Job/pod changes while training runs.
+3. Arm B training (see Running jobs). Eval tooling is ready (PR #82): `vllm-qwen.yaml` serves the FP8 base with
+   `--enable-lora`; load `/cache/ltg-sft/arm-b-v1/epoch3` at run time as `arm-b-v1` (curl in the yaml header).
+   (a) `scripts/handoff_evaluate.py --endpoint http://localhost:8000/v1 --endpoint-model qwen3.8-27b|arm-b-v1` on
+   the arm B export's test split (memos saved as `.responses.jsonl`); (b)+(c) `scripts/lab_run.py` with
+   `LAB_BASE_URL=http://localhost:8000/v1 LAB_MODEL_NAME=...` and distinct `--tag` (m6base, m6b). Base-model evals
+   can run before training ends, but only in daytime judge chunks, one heavy Opus job at a time.
 4. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).
 
 ## Needs Sirui

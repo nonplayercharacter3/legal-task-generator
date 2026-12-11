@@ -648,3 +648,12 @@ Dated, append-only. One entry per iteration.
   tarball at `REF`, runs `ltg export` (download and export checked locally: 63/5/9), trains with memo-only loss, saves
   adapters per epoch on PVC `ltg-hf-cache`. Arm B applied 01:34, Pending: 17 nodes short of A100, the rest busy or
   not matching. Deadline 12 h including queue.
+
+## 2026-12-11 03:20, iteration 75
+- Arm B Job `ltg-train-sft` still Pending at 72 min (17 nodes short of nvidia.com/a100; no quota error).
+- #77 unanswered; #36 no reply from the lab mate since 2026-11-23.
+- M6 eval tooling, PR #82 merged (12fc518): `handoff_evaluate.py --endpoint/--endpoint-model/--concurrency` (greedy,
+  cut-off memos graded as they stand, memos saved as `.responses.jsonl`); `vllm-qwen.yaml` `--enable-lora`,
+  rank 16, runtime adapter loading. Checked vLLM v0.30.0 `qwen3_5.py`: `Qwen3_5ForConditionalGeneration` supports
+  LoRA, packed GDN projections included, so adapters are served directly, no merge. `lab_run.py` keeps base and
+  arm B apart by `--tag`.
