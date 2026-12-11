@@ -79,7 +79,7 @@ spec:
           image: pytorch/pytorch:2.14.1-cuda13.0-cudnn9-devel
           command: ["bash", "-c"]
           args:
-            - pip install -q "transformers==5.27.0" peft bitsandbytes accelerate flash-linear-attention
+            - pip install -q --break-system-packages "transformers==5.27.0" peft bitsandbytes accelerate flash-linear-attention
               && python /code/fit_test.py
           env:
             - {name: MODEL, value: Qwen/Qwen3.8-27B}
