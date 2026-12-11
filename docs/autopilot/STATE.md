@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-10 16:20, autopilot iteration 68.
+Last updated: 2026-12-10 19:00, autopilot iteration 69.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -32,17 +32,14 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- v5 batch seeds 106-108 (to reach 20+ v5 tasks for level 3; labels and referee, commits each seed): PID 34043, log
-  `runs/batch_v5_s106-108.log`, started 2026-12-08 20:40. Seed 106 done (2 of 3, labelled, referee); seed 107 2 of 3
-  (ced103e), labelling at 16:10 on 2026-12-10; seed 108 still to run. Stalled 2026-12-09 07:00 to 2026-12-10 12:16:
-  weekly Claude limit (reset 2026-12-09 20:00), then the laptop slept (#71). Expect the end around 21:00-22:00 on 2026-12-10.
-- Batch 98-105 ended 2026-12-08 20:38 (exit 0): 16 accepted in 8 folders; with s97, 18 v5 tasks (labels 0.00: 9).
-- M6 fit test, Job `ltg-fit-test` in `ecepxie`: the 2026-12-08 run expired unscheduled and its TTL removed it (no
-  result kept). Re-applied 16:15 on 2026-12-10 (Pending at once). Deadline 6 h from 16:15. Read with
-  `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT"` (result only in the log, TTL 1 day).
-  Delete the Job and ConfigMap once read; if it expires again, re-apply at night.
-- PR #74 merged (2026-12-08 17:10): the rubric writer
-  stage drops negative criteria naming a distractor instead of rejecting the matter, from the next batch on.
+- M4 level 3 for v5: `runs/lab_sample/chain_v5.sh` (20 v5 tasks drawn by `draw-v5`, 11 dev/test first, set
+  ours_v5), PID 11796, log `runs/lab_sample/chain_v5.log`, started 18:44 on 2026-12-10, expect about 19:45.
+  Result: `runs/lab_sample/summary.json` set ours_v5 vs lab (86.1% items, 10% all-pass).
+- M6 fit test, Job `ltg-fit-test` in `ecepxie`: the 16:15 run was scheduled but failed at once (pip refused: the
+  image's Python is externally managed). Fixed by PR #75 (`--break-system-packages`), re-applied 18:42 (Pending).
+  Apply with `kubectl apply -n ecepxie -f deploy/nautilus/fit-test.yaml` (the file has no namespace). Read with
+  `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT"`; delete Job and ConfigMap once read.
+- Batch 106-108 ended 18:29 on 2026-12-10 (exit 0): 7 of 9 accepted; v5 now 25 tasks (s97-s108).
 
 ## v5 round, seed 97 (2026-12-07)
 - 2 of 3 accepted (s97-m0002 test, s97-m0003 train), both labelled 0.00 by Qwen; 0 model errors. Rubrics 11 and 12
@@ -66,10 +63,15 @@ agent. Full definition of done: PROMPT.md.
   maritime law" to New York governing law (correct, known qualifier class, now 6). s103-m0002 issue_check: two-document
   issue I3 findable from the amendment alone (correct, known class).
 
-## M4 v5 so far (2026-12-08)
-- Level 2 (18 tasks, `runs/stats_v5_s97-105`): PASS. Docs median 8.5, words median 43,027, instruction median 74.5,
-  0% name every file, two-document issues 54 of 89 (61%), 15 industries; checklist median 11 (soft miss).
-  Labeller grades: all-pass 15 of 54 attempts, items 88.7% (issue 78.7%, fact 96.3%, negative 96.2%, format 97.0%).
+## M4 v5 so far (2026-12-10)
+- Level 2 (25 tasks, `runs/stats_v5_s97-108`): PASS. Docs median 8, words median 40,851, instruction median 74,
+  0% name every file, issues median 5, 10 issue types; criteria median 11 (soft miss). Labeller grades: all-pass
+  20 of 75 attempts, items 89.2% (issue 79.6%, fact 95.1%, negative 97.0%, format 96.7%).
+- Seeds 106-108 rejections, both FALSE, one class (the extractor returned a neighbouring provision): s106-m0002 (a
+  letter restates 17.3's 60-180 day effective range, not the 30-day notice window; leaving it out is issue I2) and
+  s107-m0001 (Affiliate definition instead of the MSA's Change of Control definition, which states the value but
+  for one "the"). Fixed by PR #76 (merged 58ef258): matcher `other_provision` counts as silence outside the fact's
+  own document; the own-document verbatim rule ignores articles.
 
 ## M4 v4 result (2026-12-07): FAIL, cycle 3 (v5) next
 - Level 3 (LAB harness, 20 v4 tasks, 0 grading errors, 243 judge calls): all-pass 3 of 20 (15%) vs LAB 3 of 30 (10%)
@@ -101,12 +103,13 @@ agent. Full definition of done: PROMPT.md.
   all-pass -13 to +25 points, items -11.8 to +6.4.
 
 ## Next
-1. When PID 34043 ends: read seeds 106-108 rejections, then level 1 (post-drop referee audit of at least
-   10 v5 tasks, strong check on 4 unsolved; see Decisions 2026-12-08), level 2 again with 106-108, level 3 (20+ v5 tasks through LAB's harness, dev and test first).
-   One heavy Opus job at a time: level 3 and the strong check after the batch.
-2. If v5 fails M4, see Decisions 2026-12-08 (v6 rule): one more cycle only for a level 1 miss on background-fact or
-   one-route items with level 3 passing; otherwise a `needs-sirui` issue with the numbers. Keep working on M6 and M7.
-3. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).
+1. When PID 11796 ends: read level 3 (ours_v5 vs LAB; bar: all-pass within 15 points, items within 5 points), check
+   0 grading errors, commit `runs/lab_sample/summary.json`, add the numbers to `docs/research/lab_harness.md`.
+2. Then level 1 (one heavy Opus job at a time): post-drop referee audit of at least 10 random v5 tasks, and the
+   Opus strong check on 4 unsolved v5 tasks (procedure as for v4, LOG.md iteration 61-62). Then decide M4 per
+   Decisions 2026-12-08 (v6 rule, or `needs-sirui` if level 3 misses a third time).
+3. Fit test: read the result when it ends; then arm B of M6 per `docs/autopilot/pilot_finetune.md`.
+4. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).
 
 ## Needs Sirui
 - #71 (2026-12-08): laptop slept 12 hours overnight with the lid closed on battery; `SleepDisabled` is 0 again.

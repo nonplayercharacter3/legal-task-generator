@@ -572,3 +572,17 @@ Dated, append-only. One entry per iteration.
   on 2026-12-10. Batch 106-108 (PID 34043) resumed by itself: seed 107 2 of 3 accepted (ced103e), labels running.
 - Fit-test Job from 2026-12-08 gone (expired Pending, TTL removed it; no result). Re-applied 16:15, Pending.
 - #71: laptop slept again and is on battery (86%); commented with the times. Lab mate: no news on #36.
+
+## 2026-12-10 19:00, iteration 69
+- Batch 106-108 ended 18:29 (exit 0): 7 of 9 accepted (s106 2, s107 2, s108 3); labels 0.00: 4, 0.33: 2, 1.00: 1;
+  referee 3 of 3 clean on s108. v5 now 25 tasks.
+- Both rejections FALSE, one class: the extractor returned a neighbouring provision (s106-m0002 letter: the 60-180
+  day effective range of 17.3, not the 30-day notice window; s107-m0001: the Affiliate definition, while the MSA's
+  Change of Control definition states the value but for one "the"). PR #76 merged (58ef258): matcher
+  `other_provision` is silence outside the fact's own document; own-document 4+ word rule ignores articles. Two
+  tests, each mutation-checked; fake demo unchanged (consistency 3, issue_check 1, leak 2, trace 1, tests 1).
+- Fit test Job had been scheduled 16:15 but failed at once: pip refused (PEP 668, externally managed Python in the
+  pytorch image). PR #75 merged (ccad6ea, `--break-system-packages`); re-applied 18:42 with `-n ecepxie`, Pending.
+- Level 2 on 25 v5 tasks (`runs/stats_v5_s97-108`): pass (docs median 8, words median 40,851, 0% naming every file).
+- Started level 3: `draw-v5` (20 tasks, 11 dev/test first) and `runs/lab_sample/chain_v5.sh` (PID 11796).
+- Lab mate: #36 open and assigned, no new activity; no open PRs.
