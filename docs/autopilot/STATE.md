@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-11 07:37, autopilot iteration 77.
+Last updated: 2026-12-11 08:10, autopilot iteration 78.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -27,15 +27,16 @@ agent. Full definition of done: PROMPT.md.
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); only #77 left
 - [ ] M5 250 tasks on the passing version, test split at least 30
-- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) running
+- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
 - [ ] M7 Handoff package and notes for Pengtao
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- M6 measure (a), `runs/m6/eval_a.sh` (PID 70471, log `runs/m6/eval_a.log`, started 07:05; pod ready and adapter loaded 07:34, base generating from 07:35; expected end about 09:15):
-  waits for pod `ltg-vllm-qwen`, port-forwards, loads `arm-b-v1` (epoch3), grades base `qwen3.8-27b` then `arm-b-v1`
-  on arm B's 9 test tasks (`runs/m6/armb_test.jsonl`, 122 criteria, so 244 Opus judge calls), thinking off
-  (`--no-think`, PR #84), results `runs/m6/a_<model>.json` plus `.responses.jsonl`, then deletes the pod itself.
+- M6 (b) chunk 1, `runs/m6/eval_b.sh 8` (PID 9411, log `runs/m6/eval_b1.log`, started 08:05, expected end about 11:00):
+  applies pod `ltg-vllm-qwen` (weights load about 26 min), loads `arm-b-v1` epoch 3, runs the 8 smallest LAB contracts
+  and corporate-ma tasks (376 criteria) through `lab_run.py` with tag `m6b` (`runs/m6/lab_chunk.py`), deletes the pod.
+  Then chunks 2 and 3 the same way (`runs/m6/eval_b.sh 8`; skips tasks with `scores.json`): 12 more (b), then 10 (c).
+  Before a rerun, delete any `results/<task>/qwen3-small-low/m6b/scores.json` with `n_grading_errors > 0`.
   If it died: `kubectl delete pod -n ecepxie ltg-vllm-qwen` (6 h deadline ends it anyway).
 
 ## M4 v5 level 1 (2026-12-10)
@@ -78,9 +79,9 @@ audit 3 of 4 clean (background-fact criteria). Detail and earlier rejections in 
 2. Then decide M4 with #77's answer: A and level 1 pass -> M5 (batches on v5 with `ltg batch`); level 1 miss on
    background-fact or one-route items -> v6 per the 12-08 rule, but only after #77 is answered. No answer yet: keep
    v5 batches off; do M6 and M7 preparation.
-3. M6 arm B: read measure (a) (see Running jobs), write it into `pilot_finetune.md`. Then (b)+(c) `scripts/lab_run.py` with
-   `LAB_BASE_URL=http://localhost:8000/v1 LAB_MODEL_NAME=...` and distinct `--tag` (m6base, m6b). Base-model evals
-   can run before training ends, but only in daytime judge chunks, one heavy Opus job at a time.
+3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
+   compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
+   v5 train tasks, so after M5).
 4. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).
 
 ## Needs Sirui
@@ -95,6 +96,9 @@ audit 3 of 4 clean (background-fact criteria). Detail and earlier rejections in 
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-11: M6 (b)+(c) base = M3's tag `s1` LAB scores (NRP qwen3-small is the pod's checkpoint; same harness,
+  reasoning low, judge); only the adapter is run, saving about 1,750 Opus calls. Re-run the base on the pod only if
+  the adapter's change is borderline.
 - 2026-12-08 (Sirui She), v6 rule: if v5 passes level 3 but misses level 1 on items that demand a background fact or
   one route, run one more cycle (v6) aimed at that class (the rubric writer and/or the batch referee dropping such
   items), measured fresh like v5, without waiting for her. If v5 misses level 3 again (a third time), open a

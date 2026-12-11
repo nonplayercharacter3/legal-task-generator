@@ -76,6 +76,25 @@ batch 1 with gradient accumulation 8, keep the checkpoint with the lowest dev lo
 - (b) plus (c) cost about 1,750 judge calls per model (M3's last pass), so 3 models are about 5,300 Opus calls: grade
   in daytime chunks of about 8 tasks, never alongside a generation batch (one heavy Opus job at a time).
 
+## Arm B result, measure (a) (2026-12-11)
+Arm B test split (9 v1 tasks, 122 criteria), same vLLM pod, greedy, 12k new tokens, thinking off for both
+(`--no-think`), Opus judge, 244 calls, 0 grading errors (`runs/m6/a_<model>.json`, not committed):
+
+| model | all-pass | items | memo words (median) |
+|---|---|---|---|
+| base `qwen3.8-27b` | 0 of 9 | 90 of 122 (73.8%) | about 2,000 |
+| `arm-b-v1` (epoch 3) | 4 of 9 (44%, stderr 17) | 115 of 122 (94.3%) | about 3,000 |
+
+The adapter did not get worse on any task's item count and gained on 6 of 9. Caveat: in this one-shot, thinking-off
+format the base is handicapped. The same 9 tasks' stored labels (agentic solver, reasoning "low", 3 attempts each) have
+a mean pass rate of 0.52, so the base model, used the way the labeller uses it, solves about 4.7 of 9. Measure (a) shows
+the pipeline works end to end (Job, adapter, serving, grader) and that the adapter learned the memo format; whether it
+learned skill is for (b), LAB's agentic harness, where both models run the same way.
+
+Base for (b)+(c): M3's tag `s1` scores (NRP `qwen3-small`, the same checkpoint as the pod's base, same harness,
+reasoning "low", same judge), so only the adapter is run (tag `m6b`, `runs/m6/eval_b.sh`, chunks of 8). This saves
+about 1,750 Opus calls; if the adapter's change is borderline, re-run the base on the pod to rule out a serving gap.
+
 ## Reading the result
 As in EVALUATION.md level 4: (a) and (b) up with (c) not down more than 2 points means useful; (a) up and (b) flat
 means the model learned our format, not LAB's skill; (a) flat means check training first. With 20 LAB tasks a change

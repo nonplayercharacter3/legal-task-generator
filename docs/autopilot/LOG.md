@@ -683,3 +683,13 @@ Dated, append-only. One entry per iteration.
 - Started `runs/m6/eval_a.sh` (PID 70471): vLLM pod, base then `arm-b-v1`, 244 Opus judge calls, pod deleted at end.
 - #77 still unanswered; lab mate silent on #36.
 - Pod weights loaded in about 26 min (66 shards at ~22 s each, slow Ceph read); adapter `arm-b-v1` loaded OK 07:34.
+
+## 2026-12-11 08:10, iteration 78
+- M6 measure (a) finished 07:46 (pod deleted by the script): 9 arm B test tasks, 122 criteria, thinking off, 244 Opus
+  calls, 0 errors. Base 0/9 all-pass, 90/122 items (73.8%), memos about 2,000 words; `arm-b-v1` 4/9, 115/122 (94.3%),
+  about 3,000 words; no task lost items, 6 gained. Caveat written into `pilot_finetune.md`: the stored agentic labels
+  on the same tasks average 0.52, so the base solves about 4.7/9 the labeller's way; (a) proves the pipeline and the
+  format, (b) decides skill.
+- Decision: (b)+(c) base = M3 `s1`; only the adapter runs. Started `runs/m6/eval_b.sh 8` (PID 9411): pod, adapter,
+  8 smallest LAB slice tasks (376 criteria), tag `m6b`.
+- #77 unanswered; lab mate silent on #36.
