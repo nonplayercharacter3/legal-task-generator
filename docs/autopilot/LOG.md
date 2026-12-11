@@ -658,11 +658,14 @@ Dated, append-only. One entry per iteration.
   LoRA, packed GDN projections included, so adapters are served directly, no merge. `lab_run.py` keeps base and
   arm B apart by `--tag`.
 
-## 2026-12-11 04:40, iteration 76
+## 2026-12-11 04:35, iteration 76
 - Arm B Job had failed, not queued: both pods (01:34 and about 03:00) got A100s and died in seconds at
   `assert ids[:len(p)] == p`. Reproduced locally with the real Qwen3.8-27B tokenizer on the arm B export: all 64
   train rows failed; the generation prompt ends `<think>\n`, the rendered assistant turn starts `\n</think>\n\n`, and
   the two newlines merge into one token when the whole conversation is tokenized. PR #83 (merged af695db) tokenizes
   prompt and memo apart; every train and dev row then decodes back to the full conversation.
-- Re-applied the Job 04:35 (needs `-n ecepxie`); a pod was scheduled at once.
+- Re-applied the Job 04:24 (needs `-n ecepxie`); scheduled at once. Data: train 63 kept of 63 (12.4k to 27.3k tokens,
+  memo at most 7.2k), dev 5; model loaded in 79 s (16.7 GiB); GPU 0% for the first minute, then 99-100%. First step
+  (8 rows): loss 0.888, 475 tokens/s (slower than fit test 3's 39 s per 32k step, which counted loss on 4k tokens),
+  peak 48.2 GiB. Expected end about 06:45.
 - #77 unanswered; lab mate silent on #36.
