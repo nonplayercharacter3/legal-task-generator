@@ -75,3 +75,11 @@ def test_drop_also_removes_unfair_criteria_the_solver_sometimes_passed(tmp_path)
     assert s["dropped"]["run/s1-m0001"]["criteria"] == ["C1", "C2"]
     task = json.loads((t / "task.json").read_text())
     assert [c["id"] for c in task["rubric"]] == ["C3"] and task["difficulty"][0]["passes"] == 2
+
+
+def test_always_failed_skips_criteria_already_dropped(tmp_path):
+    t = _task(tmp_path)
+    (t / "rubric.json").write_text(json.dumps({"criteria": [{"id": "C1"}]}))  # C2 dropped after labelling
+    stub = Stub()
+    audit_main(["unused.toml", str(tmp_path / "out"), str(tmp_path / "run")], client=stub)
+    assert stub.seen[0][1]["always_failed"] == []
