@@ -41,27 +41,9 @@ agent. Full definition of done: PROMPT.md.
   `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT"`; delete Job and ConfigMap once read.
 - Batch 106-108 ended 18:29 on 2026-12-10 (exit 0): 7 of 9 accepted; v5 now 25 tasks (s97-s108).
 
-## v5 round, seed 97 (2026-12-07)
-- 2 of 3 accepted (s97-m0002 test, s97-m0003 train), both labelled 0.00 by Qwen; 0 model errors. Rubrics 11 and 12
-  criteria, 4 negatives each; format criteria ask for the memo structure, no addressee (v5 works as meant).
-- Referee: always-failed criteria 2 genuine misses, 1 too strict (dropped, s97-m0003, 2994da7).
-- s97-m0001 rejected at rubric_trace: negative C10 names distractors (the de-icing agreement, the cart lease have a
-  change-of-control trigger). Correct by the rule since 2026-10-18; first of about 120 rejections. With 3-4
-  negatives per rubric it may grow: if it recurs, drop that criterion in code instead of rejecting the matter.
-
-## v5 batch rejections read (2026-12-08)
-- s98-m0002 ledger_schema (contradiction inside its own document, all issues in one document; correct, known class).
-- s98-m0003 consistency, FALSE: the SPA states the whole two-sentence precedence fact on one line; the extractor kept
-  the first sentence and the ledger paraphrases, so the verbatim rule missed it. Fixed by PR #70 (merged 75d3a54):
-  the matcher sees the whole paragraph of a value in its own document.
-- s100-m0003: error (laptop asleep mid-call), retried by the batch.
-- Seeds 99-101: no rejections (9 of 9 accepted). s102-m0001 rubric_trace: negative C11 names distractor D7, the
-  second in v5 after s97-m0001; fixed by PR #74 (drop the criterion, keep the matter). s104-m0003 issue_check: the
-  drafter scoped the SOW's Delivery definition "for purposes of this SOW", defusing I5 (correct, known class).
-  s105-m0003 consistency: drafter added "billing" to the TSA carve-out (correct, qualifier class, now 7). s102-m0003 consistency: drafter
-  left out the merger trigger of the change-of-control fact (correct). s103-m0001 consistency: drafter added "general
-  maritime law" to New York governing law (correct, known qualifier class, now 6). s103-m0002 issue_check: two-document
-  issue I3 findable from the amendment alone (correct, known class).
+## v5 rejections before seed 106
+Read and written up in LOG.md (2026-12-07 to 12-08). False ones fixed by PR #70 and #74; the rest correct, known classes
+(drafter qualifier 7 times in about 120 matters, two-document issue findable from one document).
 
 ## M4 v5 so far (2026-12-10)
 - Level 2 (25 tasks, `runs/stats_v5_s97-108`): PASS. Docs median 8, words median 40,851, instruction median 74,
