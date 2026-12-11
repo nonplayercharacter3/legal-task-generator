@@ -701,3 +701,13 @@ Dated, append-only. One entry per iteration.
   XML); CI green, merged. The 8 partial `m6b` result folders (transcript and config only) moved to
   `runs/_trash/2026-12-11/m6b_chunk1_400/`. Chunk 1 restarted 09:00 (PID 37239, `runs/m6/eval_b1b.log`).
 - #77 still unanswered; lab mate silent (#36 open, assigned).
+
+## 2026-12-11 13:00, iteration 80
+- M6 (b) chunk 1 second try had hung since 09:00: pod `ltg-vllm-qwen` on node-2-2.sdsc.optiputer.net exited at 08:54
+  with "Unexpected error from cudaGetDeviceCount() ... Error 919" (a bad GPU node; the tool-parser flags parsed fine),
+  and `eval_b.sh` waited for ready with no exit on failure. Network also dropped around 12:18 (kubectl DNS errors).
+  Killed PID 37239, deleted the pod. No m6b results were written.
+- `runs/m6/eval_b.sh` (local): node-2-2 excluded through a `kubernetes.io/hostname NotIn` term in a /tmp copy of the
+  yaml (server dry run accepted the spec), exit on a terminated container, `apply` retried every 10 min for 8 h.
+- Restart at 12:52 (PID 55523, `runs/m6/eval_b1c.log`): A100 quota full, 12 of 12 used by other pods; retrying.
+- #77 unanswered; lab mate silent (#36 open, assigned, body current).

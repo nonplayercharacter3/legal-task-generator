@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-11 09:00, autopilot iteration 79.
+Last updated: 2026-12-11 13:00, autopilot iteration 80.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -32,11 +32,14 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- M6 (b) chunk 1 retry, `runs/m6/eval_b.sh 8` (PID 37239, log `runs/m6/eval_b1b.log`, started 09:00, expected end about 12:00).
-  First try (08:05) failed on all 8 tasks in a minute: vLLM 400, no native tool calls; fixed by PR #85 (qwen3_coder parser).
-  If this one also ends within minutes, read `runs/lab_sample/logs/<task>.log` tails.
-  applies pod `ltg-vllm-qwen` (weights load about 26 min), loads `arm-b-v1` epoch 3, runs the 8 smallest LAB contracts
-  and corporate-ma tasks (376 criteria) through `lab_run.py` with tag `m6b` (`runs/m6/lab_chunk.py`), deletes the pod.
+- M6 (b) chunk 1, third try, `runs/m6/eval_b.sh 8` (PID 55523, log `runs/m6/eval_b1c.log`, started 12:52).
+  Second try (09:00) hung 4 h: the pod landed on node-2-2.sdsc, which failed CUDA init (error 919, a bad GPU node,
+  not our config), and the script waited for "ready" forever. The script (local, `runs/m6/`) now keeps the pod off
+  that node, exits if the pod terminates, and retries `apply` every 10 min for up to 8 h: at 12:52 the namespace's
+  A100 quota was full (12 of 12, other users). After apply: weights load about 26 min, then about 3 h of LAB tasks.
+  If it ends with "gave up", the quota stayed full all day: try again at night.
+  The script loads `arm-b-v1` epoch 3, runs the 8 smallest LAB contracts and corporate-ma tasks (376 criteria)
+  through `lab_run.py` with tag `m6b` (`runs/m6/lab_chunk.py`), deletes the pod.
   Then chunks 2 and 3 the same way (`runs/m6/eval_b.sh 8`; skips tasks with `scores.json`): 12 more (b), then 10 (c).
   Before a rerun, delete any `results/<task>/qwen3-small-low/m6b/scores.json` with `n_grading_errors > 0`.
   If it died: `kubectl delete pod -n ecepxie ltg-vllm-qwen` (6 h deadline ends it anyway).
