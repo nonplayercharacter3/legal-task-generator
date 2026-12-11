@@ -657,3 +657,12 @@ Dated, append-only. One entry per iteration.
   rank 16, runtime adapter loading. Checked vLLM v0.30.0 `qwen3_5.py`: `Qwen3_5ForConditionalGeneration` supports
   LoRA, packed GDN projections included, so adapters are served directly, no merge. `lab_run.py` keeps base and
   arm B apart by `--tag`.
+
+## 2026-12-11 04:40, iteration 76
+- Arm B Job had failed, not queued: both pods (01:34 and about 03:00) got A100s and died in seconds at
+  `assert ids[:len(p)] == p`. Reproduced locally with the real Qwen3.8-27B tokenizer on the arm B export: all 64
+  train rows failed; the generation prompt ends `<think>\n`, the rendered assistant turn starts `\n</think>\n\n`, and
+  the two newlines merge into one token when the whole conversation is tokenized. PR #83 (merged af695db) tokenizes
+  prompt and memo apart; every train and dev row then decodes back to the full conversation.
+- Re-applied the Job 04:35 (needs `-n ecepxie`); a pod was scheduled at once.
+- #77 unanswered; lab mate silent on #36.

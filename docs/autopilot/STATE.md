@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-11 03:20, autopilot iteration 75.
+Last updated: 2026-12-11 04:40, autopilot iteration 76.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -27,17 +27,18 @@ agent. Full definition of done: PROMPT.md.
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); only #77 left
 - [ ] M5 250 tasks on the passing version, test split at least 30
-- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) queued 01:34
+- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev): first try failed on a tokenizer check (fixed PR #83), re-applied 04:35
 - [ ] M7 Handoff package and notes for Pengtao
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- M6 arm B training, Job `ltg-train-sft` in `ecepxie`, applied 2026-12-11 01:34, Pending (all A100s busy;
-  `activeDeadlineSeconds` 12 h counts queue time). Once running: about 10 min setup, then about 25 min per epoch,
-  3 epochs. Read with `kubectl logs -n ecepxie job/ltg-train-sft | grep event`; adapters and `log.jsonl` land on PVC
-  `ltg-hf-cache` under `/cache/ltg-sft/arm-b-v1/`. Check GPU use above 40% in the first 10 minutes of training
-  (`kubectl exec ... nvidia-smi`). Delete the Job when `done` is logged (adapters stay on the PVC). If it hits the
-  deadline still Pending, re-apply and note the queue time; two days of failing to schedule = `needs-sirui`.
+- M6 arm B training, Job `ltg-train-sft` in `ecepxie`, re-applied 2026-12-11 04:35 after PR #83 and scheduled at
+  once. (The 01:34 try got a GPU but both pods died in seconds at the token-prefix assert: the prompt's `<think>\n`
+  and the memo's `\n</think>` merged into one token.) About 10 min setup, then about 25 min per epoch, 3 epochs, so
+  done about 06:15. Read with `kubectl logs -n ecepxie job/ltg-train-sft | grep event`; adapters and `log.jsonl` on
+  PVC `ltg-hf-cache` under `/cache/ltg-sft/arm-b-v1/`. Check GPU use above 40% in the first 10 minutes of training
+  (`kubectl exec ... nvidia-smi`). Delete the Job when `done` is logged (adapters stay on the PVC).
+  Always pass `-n ecepxie` to `kubectl apply` (the yaml has no namespace).
 
 ## M4 v5 level 1 (2026-12-10)
 - Referee audit, 10 random post-drop v5 tasks (`--seed 5`, `docs/research/referee_audit_v5_s97-108.json`): 9 of 10
