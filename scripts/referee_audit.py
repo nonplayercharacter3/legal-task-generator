@@ -69,13 +69,15 @@ def always_failed(gates: dict) -> list[str]:
 
 def payload(folder: Path) -> dict:
     gates = json.loads((folder / "gates.json").read_text())
+    rubric = json.loads((folder / "rubric.json").read_text())["criteria"]
+    ids = {c["id"] for c in rubric}  # labels predate a referee drop: skip criteria no longer in the rubric
     return {
         "instruction": (folder / "instruction.md").read_text(),
         "documents": {p.name: p.read_text() for p in sorted((folder / "docs").glob("*"))},
         "ledger": json.loads((folder / "ledger.json").read_text()),
-        "rubric": json.loads((folder / "rubric.json").read_text())["criteria"],
+        "rubric": rubric,
         "memos": {p.stem: p.read_text() for p in sorted((folder / "solver").glob("attempt_*.md"))},
-        "always_failed": always_failed(gates),
+        "always_failed": [i for i in always_failed(gates) if i in ids],
     }
 
 
