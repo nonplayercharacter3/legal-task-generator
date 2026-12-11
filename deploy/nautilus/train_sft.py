@@ -1,0 +1,111 @@
+"""M6 training (docs/autopilot/pilot_finetune.md): QLoRA SFT of a Qwen 27B base on an `ltg export` folder.
+
+Runs inside the Job in deploy/nautilus/train-sft.yaml. Reads $DATA/train.jsonl and $DATA/dev.jsonl (never test.jsonl),
+trains with loss on the assistant turn (the gold memo) only, and after each epoch saves the LoRA adapter to
+$OUT/epoch<n>/ and the mean dev loss to $OUT/log.jsonl. A restarted Job resumes after the last saved epoch.
+Setup measured by fit test 3 (2026-12-11): 4-bit NF4 base, LoRA r16 on every language-model linear layer, gradient
+checkpointing, batch 1; plain mode fits 32k tokens on one A100 80GB, OFFLOAD=1 (TRL activation offloading) fits 64k.
+"""
+
+import contextlib, glob, json, os, random, time
+import bitsandbytes, torch, torch.nn.functional as F, transformers
+from peft import LoraConfig, PeftModel, get_peft_model
+
+MODEL, DATA, OUT = os.environ["MODEL"], os.environ["DATA"], os.environ["OUT"]
+SEQ, EPOCHS, ACCUM, LR = int(os.environ["SEQ"]), int(os.environ["EPOCHS"]), int(os.environ["ACCUM"]), float(os.environ["LR"])
+OFFLOAD = os.environ.get("OFFLOAD") == "1"
+os.makedirs(OUT, exist_ok=True)
+
+
+def log(**row):
+    print(json.dumps(row), flush=True)
+    with open(f"{OUT}/log.jsonl", "a") as f:
+        f.write(json.dumps(row) + "\n")
+
+
+# Tokenize first, so a chat-template surprise fails in seconds, before the 54 GB download.
+tok = transformers.AutoTokenizer.from_pretrained(MODEL)
+
+
+def encode(row):
+    msgs = row["messages"]
+    assert msgs[-1]["role"] == "assistant"
+    prompt = tok.apply_chat_template(msgs[:-1], tokenize=False, add_generation_prompt=True)
+    full = tok.apply_chat_template(msgs, tokenize=False)
+    assert full.startswith(prompt), (prompt[-200:], full[len(prompt) - 200:len(prompt) + 50])
+    p, ids = tok(prompt, add_special_tokens=False)["input_ids"], tok(full, add_special_tokens=False)["input_ids"]
+    assert ids[:len(p)] == p, "prompt tokens are not a prefix of the full conversation"
+    return {"id": row["eval"]["task_id"], "ids": ids, "memo": len(ids) - len(p)}
+
+
+def load(name):
+    rows = [encode(json.loads(line)) for line in open(f"{DATA}/{name}.jsonl")]
+    kept = [r for r in rows if len(r["ids"]) <= SEQ]  # never truncate: cutting documents changes the task
+    lens = sorted(len(r["ids"]) for r in rows)
+    log(event="data", split=name, rows=len(rows), kept=len(kept), tokens_min=lens[0], tokens_max=lens[-1],
+        memo_max=max(r["memo"] for r in rows), total_tokens=sum(lens))
+    return kept
+
+
+train, dev = load("train"), load("dev")
+
+q = transformers.BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
+                                    bnb_4bit_compute_dtype=torch.bfloat16, llm_int8_skip_modules=["lm_head", "visual"])
+Auto = getattr(transformers, "AutoModelForMultimodalLM", None) or transformers.AutoModelForImageTextToText
+t0 = time.time()
+model = Auto.from_pretrained(MODEL, quantization_config=q, dtype=torch.bfloat16, device_map={"": 0}, attn_implementation="sdpa")
+log(event="loaded", seconds=round(time.time() - t0), gib=round(torch.cuda.memory_allocated() / 2**30, 1))
+model.config.use_cache = False
+model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+
+done = sorted(int(d.rsplit("epoch", 1)[1]) for d in glob.glob(f"{OUT}/epoch*") if os.path.exists(f"{d}/adapter_config.json"))
+start = done[-1] if done else 0
+if start:
+    # ponytail: resumes at epoch granularity and starts a fresh optimizer; save mid-epoch if epochs pass ~2 hours (arm A)
+    model = PeftModel.from_pretrained(model, f"{OUT}/epoch{start}", is_trainable=True)
+else:
+    targets = [n for n, m in model.named_modules() if isinstance(m, (torch.nn.Linear, bitsandbytes.nn.Linear4bit))
+               and "visual" not in n and "vision" not in n and not n.endswith("lm_head")]
+    model = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.0, target_modules=targets))
+model.train()  # from_pretrained returns eval mode, where gradient checkpointing is silently skipped
+log(event="model", resumed_after_epoch=start, training=model.training, checkpointing=model.is_gradient_checkpointing)
+opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=LR)
+
+
+def memo_loss(r):
+    ids = torch.tensor([r["ids"]], device="cuda")
+    logits = model(input_ids=ids, logits_to_keep=r["memo"] + 1, use_cache=False).logits[:, :-1].float()
+    return F.cross_entropy(logits.reshape(-1, logits.size(-1)), ids[:, -r["memo"]:].reshape(-1))
+
+
+def offload():
+    if not OFFLOAD:
+        return contextlib.nullcontext()
+    from trl.models.activation_offloading import get_act_offloading_ctx_manager
+    return get_act_offloading_ctx_manager(model)
+
+
+for epoch in range(start + 1, EPOCHS + 1):
+    order = train[:]
+    random.Random(epoch).shuffle(order)
+    t, tokens, losses = time.time(), 0, []
+    for i, r in enumerate(order, 1):
+        with offload():
+            loss = memo_loss(r)
+            (loss / ACCUM).backward()
+        losses.append(loss.item())
+        tokens += len(r["ids"])
+        if i % ACCUM == 0 or i == len(order):
+            opt.step()
+            opt.zero_grad(set_to_none=True)
+            log(event="step", epoch=epoch, rows=i, train_loss=round(sum(losses[-ACCUM:]) / len(losses[-ACCUM:]), 4),
+                tokens_per_s=round(tokens / (time.time() - t)), peak_gib=round(torch.cuda.max_memory_allocated() / 2**30, 1))
+    with torch.no_grad():
+        dev_loss = sum(memo_loss(r).item() for r in dev) / len(dev)
+    model.save_pretrained(f"{OUT}/epoch{epoch}")
+    log(event="epoch", epoch=epoch, train_loss=round(sum(losses) / len(losses), 4), dev_loss=round(dev_loss, 4),
+        minutes=round((time.time() - t) / 60, 1))
+
+epochs = [json.loads(line) for line in open(f"{OUT}/log.jsonl") if '"event": "epoch"' in line]
+best = min(epochs, key=lambda e: e["dev_loss"])
+log(event="done", best_epoch=best["epoch"], best_dev_loss=best["dev_loss"])
