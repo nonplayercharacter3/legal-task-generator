@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-10 19:00, autopilot iteration 69.
+Last updated: 2026-12-10 19:45, autopilot iteration 70.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -14,8 +14,8 @@ agent. Full definition of done: PROMPT.md.
 
 ## Where things are (2026-12-03)
 - Pool: v1 87 tasks (too easy, too small), v2 33 ours + 20 lab mate's (unlabelled), v3 about 79 (seeds 62-87).
-- v3 and v4 failed M4 (see below); v5 is hardening cycle 3 (the last before `needs-sirui`). Round seed 97: 2 of 3
-  accepted, format criteria carry no addressee; batch 98-105 runs now.
+- v3 and v4 failed M4 (see below); v5 (cycle 3, 25 tasks s97-s108) passes level 2 and level 3 items but misses
+  level 3 all-pass (35% vs 10%), a length effect: asked Sirui She in #77 (recommend length-matched all-pass). No v6.
 - LAB baseline done (M3). `ltg batch` has a referee step (`--referee-config`, PR #64).
 - Handoff code exists (`scripts/build_handoff.py`, `scripts/handoff_evaluate.py`). M6 plan in `docs/autopilot/pilot_finetune.md`.
 - kubectl works again since 2026-11-27; no ltg pods or jobs in `ecepxie`.
@@ -25,27 +25,32 @@ agent. Full definition of done: PROMPT.md.
 - [x] M1 `ltg batch` command: PR #39 (tests in `tests/test_batch.py`, README section); lab mate told on #36
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
-- [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): seed 97 2 of 3, batch 98-105 running
+- [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%), #77 asks Sirui; level 1 running
 - [ ] M5 250 tasks on the passing version, test split at least 30
-- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA since 2026-12-07); fit test Job queued (PR #69), then arm B (v1 control), after the batch
+- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA since 2026-12-07); fit test 1 OOM at 32k and 64k (peak 77.5 GiB, activations); fit test 2 with activation offloading (PR #78) queued
 - [ ] M7 Handoff package and notes for Pengtao
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- M4 level 3 for v5: `runs/lab_sample/chain_v5.sh` (20 v5 tasks drawn by `draw-v5`, 11 dev/test first, set
-  ours_v5), PID 11796, log `runs/lab_sample/chain_v5.log`, started 18:44 on 2026-12-10, expect about 19:45.
-  Result: `runs/lab_sample/summary.json` set ours_v5 vs lab (86.1% items, 10% all-pass).
-- M6 fit test, Job `ltg-fit-test` in `ecepxie`: the 16:15 run was scheduled but failed at once (pip refused: the
-  image's Python is externally managed). Fixed by PR #75 (`--break-system-packages`), re-applied 18:42 (Pending).
-  Apply with `kubectl apply -n ecepxie -f deploy/nautilus/fit-test.yaml` (the file has no namespace). Read with
-  `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT"`; delete Job and ConfigMap once read.
-- Batch 106-108 ended 18:29 on 2026-12-10 (exit 0): 7 of 9 accepted; v5 now 25 tasks (s97-s108).
+- M4 level 1 for v5: `runs/strong_v5_s97-108/chain.sh`, PID 44054, started 19:30 on 2026-12-10, log
+  `runs/strong_v5_s97-108/chain.log`. Step 1: referee audit of 10 random post-drop v5 tasks (`--seed 5`, out
+  `runs/audit_v5_s97-108`, log `runs/audit_v5_s97-108.log`, about 1 hour). Step 2: Opus solves once (50 steps) 4
+  unsolved v5 tasks (s105-m0001, s105-m0002, s108-m0002, s108-m0003; copies under `runs/strong_v5_s97-108/accepted`),
+  about 1.5 hours. Expect the end about 22:30.
+- M6 fit test 2, Job `ltg-fit-test` in `ecepxie`, applied 19:40 (RUNS plain 8k, 16k; offload 16k, 32k, 64k; 112Gi
+  RAM). Read with `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT|offload"`; then
+  `kubectl delete -n ecepxie -f deploy/nautilus/fit-test.yaml`. Fit test 1 (16:15/18:42): 4-bit model 16.7 GiB,
+  plain OOM at 32k (peak 77.5 GiB) and 64k; the 64k failure was one fp32 MLP activation, so activations fill the GPU.
 
 ## v5 rejections before seed 106
 Read and written up in LOG.md (2026-12-07 to 12-08). False ones fixed by PR #70 and #74; the rest correct, known classes
 (drafter qualifier 7 times in about 120 matters, two-document issue findable from one document).
 
 ## M4 v5 so far (2026-12-10)
+- Level 3 (20 v5 tasks, 221 judge calls, 0 grading errors, 0 missing memos): items 190 of 221 (86.0%) vs LAB 86.1%,
+  PASS; all-pass 7 of 20 (35%) vs 3 of 30 (10%), MISS by 10 points (bootstrap +1.7 to +48.3). LAB rubrics cut to our
+  sizes (random subsets of real verdicts): LAB all-pass 38.9%. Per-task mean 85.5% vs 81.8%. Issue #77 asks Sirui She
+  A (length-matched all-pass, recommended), B (v6 longer checklists) or C (bigger LAB sample). Committed 2f838e9.
 - Level 2 (25 tasks, `runs/stats_v5_s97-108`): PASS. Docs median 8, words median 40,851, instruction median 74,
   0% name every file, issues median 5, 10 issue types; criteria median 11 (soft miss). Labeller grades: all-pass
   20 of 75 attempts, items 89.2% (issue 79.6%, fact 95.1%, negative 97.0%, format 96.7%).
@@ -85,15 +90,18 @@ Read and written up in LOG.md (2026-12-07 to 12-08). False ones fixed by PR #70 
   all-pass -13 to +25 points, items -11.8 to +6.4.
 
 ## Next
-1. When PID 11796 ends: read level 3 (ours_v5 vs LAB; bar: all-pass within 15 points, items within 5 points), check
-   0 grading errors, commit `runs/lab_sample/summary.json`, add the numbers to `docs/research/lab_harness.md`.
-2. Then level 1 (one heavy Opus job at a time): post-drop referee audit of at least 10 random v5 tasks, and the
-   Opus strong check on 4 unsolved v5 tasks (procedure as for v4, LOG.md iteration 61-62). Then decide M4 per
-   Decisions 2026-12-08 (v6 rule, or `needs-sirui` if level 3 misses a third time).
-3. Fit test: read the result when it ends; then arm B of M6 per `docs/autopilot/pilot_finetune.md`.
+1. When PID 44054 ends: read the audit (`runs/audit_v5_s97-108.log`, bar 90% clean) and the strong check
+   (`runs/strong_v5_s97-108/report.md`; an item Opus also fails goes to the referee). Commit the audit summary as
+   `docs/research/referee_audit_v5_s97-108.json`. Also report the batch referee's drop rate per seed (Decisions 12-08).
+2. Then decide M4 with #77's answer: A and level 1 pass -> M5 (batches on v5 with `ltg batch`); level 1 miss on
+   background-fact or one-route items -> v6 per the 12-08 rule, but only after #77 is answered. No answer yet: keep
+   v5 batches off; do M6 and M7 preparation.
+3. Fit test 2: read it; if offload fits 64k, write arm B's training Job (v1 control) per `pilot_finetune.md`.
 4. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).
 
 ## Needs Sirui
+- #77 (2026-12-10): level 3 all-pass bar for v5 (A length-matched, recommended; B v6 longer checklists; C larger
+  LAB sample). M4 waits on it.
 - #71 (2026-12-08): laptop slept 12 hours overnight with the lid closed on battery; `SleepDisabled` is 0 again.
   Asked: lid open and charger in, or `sudo pmset -a disablesleep 1`. Close after a night without sleep.
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.

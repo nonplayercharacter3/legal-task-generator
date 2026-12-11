@@ -586,3 +586,17 @@ Dated, append-only. One entry per iteration.
 - Level 2 on 25 v5 tasks (`runs/stats_v5_s97-108`): pass (docs median 8, words median 40,851, 0% naming every file).
 - Started level 3: `draw-v5` (20 tasks, 11 dev/test first) and `runs/lab_sample/chain_v5.sh` (PID 11796).
 - Lab mate: #36 open and assigned, no new activity; no open PRs.
+
+## 2026-12-10 19:45, iteration 70
+- LAB chain for v5 done 19:26 (0 grading errors, 221 judge calls, 0 missing memos). Level 3: items 190/221 (86.0%) vs
+  LAB 86.1%, pass; all-pass 7/20 (35%) vs 3/30 (10%), miss (bootstrap +1.7 to +48.3). Length-matched LAB all-pass
+  (random subsets of each LAB task's real verdicts, sized like our 20 rubrics, 20,000 draws): 38.9%. Committed
+  `runs/lab_sample/summary.json` and the v4/v5 section of `docs/research/lab_harness.md` (2f838e9).
+- Third level 3 miss: per the 2026-12-08 rule opened `needs-sirui` #77 (options A length-matched, B v6 longer
+  checklists, C larger LAB sample; recommend A). No v6 started.
+- Fit test 1 read: model loaded 16.7 GiB; plain OOM at 32k (peak 77.5 GiB) and 64k (failed allocation 4.25 GiB =
+  65,536 x 17,408 x 4 bytes, an fp32 MLP activation). Job deleted (pod logs gone with it). PR #78 (merged 6567f2e):
+  RUNS mode:length pairs, activation offloading (TRL, else save_on_cpu), 112Gi RAM. Re-applied 19:40.
+- Started M4 level 1 for v5 (PID 44054): referee audit of 10 random post-drop v5 tasks, then Opus strong check on 4
+  unsolved (s105-m0001, s105-m0002, s108-m0002, s108-m0003; random seed 5 of 14 unsolved).
+- Lab mate: #36 open and assigned, no new activity; no open PRs.
