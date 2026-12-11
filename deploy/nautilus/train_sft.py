@@ -33,8 +33,10 @@ def encode(row):
     prompt = tok.apply_chat_template(msgs[:-1], tokenize=False, add_generation_prompt=True)
     full = tok.apply_chat_template(msgs, tokenize=False)
     assert full.startswith(prompt), (prompt[-200:], full[len(prompt) - 200:len(prompt) + 50])
-    p, ids = tok(prompt, add_special_tokens=False)["input_ids"], tok(full, add_special_tokens=False)["input_ids"]
-    assert ids[:len(p)] == p, "prompt tokens are not a prefix of the full conversation"
+    # Tokenize the two parts apart: the prompt ends "<think>\n" and the memo starts "\n</think>", which merge into one
+    # token if tokenized together. Apart, the prompt tokens are exactly what the model sees at inference.
+    p = tok(prompt, add_special_tokens=False)["input_ids"]
+    ids = p + tok(full[len(prompt):], add_special_tokens=False)["input_ids"]
     return {"id": row["eval"]["task_id"], "ids": ids, "memo": len(ids) - len(p)}
 
 
