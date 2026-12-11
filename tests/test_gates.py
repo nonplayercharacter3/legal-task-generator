@@ -63,15 +63,15 @@ def test_solver_check_rejects_only_a_task_solvable_without_documents():
 class Facts:
     """Extractor that returns fixed document values, and a matcher with fixed verdicts; records matcher calls."""
 
-    def __init__(self, values, same):
-        self.values, self.same, self.matched = values, same, []
+    def __init__(self, values, same, other=False):
+        self.values, self.same, self.other, self.matched = values, same, other, []
 
     def complete(self, role, system, user):
         p = extract_input(user)
         if role == "fact_extractor":
             return json.dumps({"facts": [{"id": q["id"], "value": self.values.get(q["id"])} for q in p["queries"]]})
         self.matched += p["pairs"]
-        return json.dumps({"results": [{"id": x["id"], "same": self.same} for x in p["pairs"]]})
+        return json.dumps({"results": [{"id": x["id"], "same": self.same, "other_provision": self.other} for x in p["pairs"]]})
 
 
 def _ledger():
@@ -439,3 +439,22 @@ def test_consistency_rejects_a_reworded_value_only_if_a_second_matcher_look_agre
 def test_issue_verifier_ignores_real_date():
     # s60-m0002: the verifier called a 2025 survival window lapsed against the real date and rejected a sound issue
     assert "Never measure a deadline against today's real date" in prompts.ISSUE_VERIFIER
+
+
+def test_consistency_ignores_articles_when_its_own_document_states_the_value():
+    """s107-m0001: the extractor returned the Affiliate definition; the Change of Control definition states the value."""
+    ledger = _ledger()
+    ledger.facts[0].value = "Direct or indirect acquisition of more than 50% of voting equity"
+    doc = '"Change of Control" means the direct or indirect acquisition of more than 50% of the voting equity of that party.'
+    wrong = Facts({"F1@a.md": "more than 50% of the voting equity"}, same=False)
+    assert gates.consistency(wrong, ledger, {"a.md": doc, "b.md": "..."}).passed
+    assert not gates.consistency(wrong, ledger, {"a.md": "more than 50% of the voting equity of an Affiliate", "b.md": "..."}).passed
+
+
+def test_consistency_treats_another_provision_elsewhere_as_silence_but_not_in_its_own_document():
+    """s106-m0002: a letter restates the section's effective date range, not the notice window the fact names."""
+    values = {"F1@a.md": "State of New York", "F1@b.md": "60 to 180 days after the notice"}
+    assert gates.consistency(Facts(values, same=False, other=True), _ledger(), {"a.md": "...", "b.md": "..."}).passed
+    assert not gates.consistency(Facts(values, same=False), _ledger(), {"a.md": "...", "b.md": "..."}).passed
+    own = {"F1@a.md": "Delaware"}  # its own document must state the fact: another provision there still rejects
+    assert not gates.consistency(Facts(own, same=False, other=True), _ledger(), {"a.md": "...", "b.md": "..."}).passed

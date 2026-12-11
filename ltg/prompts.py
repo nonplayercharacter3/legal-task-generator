@@ -167,7 +167,11 @@ Each pair says which instrument each value comes from (`ledger_in`, `document_in
 belong to each instrument's own numbering: a term sheet's "Section 10.1" and the agreement's "Section 11.1" can be
 the same provision. Judge whether the same obligations, amounts and parties are meant, not whether the numbers match.
 
-Reply with ONLY a JSON object: {"results": [{"id": str, "same": bool, "reason": str}]}"""
+Set `other_provision` true when the document value is about a different term than the fact names, even in the same
+section or definition: the effective date range of a termination when the fact is the window to give the notice, an
+Affiliate definition's control test when the fact is the Change of Control threshold. Otherwise set it false.
+
+Reply with ONLY a JSON object: {"results": [{"id": str, "same": bool, "other_provision": bool, "reason": str}]}"""
 
 ISSUE_VERIFIER = """You check whether a specific legal problem is present in a document.
 You receive the firm's client (name and role), one document, the other documents in the matter folder, and a
