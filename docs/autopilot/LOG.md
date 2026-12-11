@@ -636,3 +636,11 @@ Dated, append-only. One entry per iteration.
 - Wrote v5 levels 1 and 2 into `docs/research/lab_harness.md` with the batch referee drop rate (13 items in 11 of 25
   tasks; always-failed rulings 13 genuine, 4 too strict, 0 broken). Commented on #77.
 - Fit test 3 running (`training True checkpointing True`), first step at 16k in progress.
+
+## 2026-12-11 01:30, iteration 74
+- Fit test 3 done (Qwen3.8-27B QLoRA r16, 1 A100-SXM4-80GB, memo loss 4,096 tokens): plain 16k peak 43.5 GiB, 18 s
+  per step; plain 32k 58.5 GiB, 39 s; plain 64k OOM (67.7 GiB allocated); TRL activation offload 64k 59.4 GiB, 91 s.
+  So 27B fits on one GPU: plain up to 32k, offload at 64k. Job deleted. The 27B fallback (Qwen3-4B) is not needed.
+- v1 data in a clean clone (`ltg export` over pilot7-27 _nrp, pilot12_vllm, pilot29-44 _gen, all labels): 63 train,
+  5 dev, 9 test; user plus memo 7,788 to 18,079 words (about 25k tokens at most), so arm B runs in plain mode at 32k.
+- #77 still unanswered; no open PRs; lab mate silent on #36.

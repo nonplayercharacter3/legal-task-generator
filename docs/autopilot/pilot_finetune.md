@@ -39,6 +39,12 @@ fallback, is 32k native, 128k with YaRN). So:
   (2) QLoRA sharded over 2 A100s (FSDP) or sequence parallelism; (3) the Qwen3-4B fallback. Never shorten the
   documents (that changes the task).
 
+**Measured 2026-12-11 (fit test 3, `deploy/nautilus/fit-test.yaml`):** QLoRA r16 on Qwen3.8-27B, one A100 80GB,
+batch 1, gradient checkpointing, loss on the last 4,096 tokens: 16k 43.5 GiB (18 s per step), 32k 58.5 GiB (39 s),
+64k out of memory in plain mode, 64k with TRL activation offloading 59.4 GiB (91 s, 112Gi pod RAM). Step 1 of the fit
+order holds: one GPU, plain at 32k (arm B, v1 tasks up to about 25k tokens), offload at 64k (arm A). Native context is
+262k, so no YaRN.
+
 ## Method
 QLoRA SFT (4-bit NF4 base, bf16 compute; rank 16, alpha 32, all linear layers), loss on the assistant turn only, learning rate 1e-4, 3 epochs,
 batch 1 with gradient accumulation 8, keep the checkpoint with the lowest dev loss. `transformers` + `peft` + `trl`,
