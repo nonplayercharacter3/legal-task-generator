@@ -670,7 +670,7 @@ Dated, append-only. One entry per iteration.
   peak 48.2 GiB. Expected end about 06:45.
 - #77 unanswered; lab mate silent on #36.
 
-## 2026-12-11 07:25, iteration 77
+## 2026-12-11 07:37, iteration 77
 - Arm B training finished (Job 76 min incl. load): 3 epochs over 63 v1 tasks, about 24 min each at 880 tokens/s,
   peak 54.9 GiB; train loss 0.851, 0.769, 0.702; dev loss 0.781, 0.748, 0.736 (best epoch 3). Job deleted; adapters
   on PVC `ltg-hf-cache` under `/cache/ltg-sft/arm-b-v1/`.
@@ -682,3 +682,4 @@ Dated, append-only. One entry per iteration.
   both models (same settings before and after).
 - Started `runs/m6/eval_a.sh` (PID 70471): vLLM pod, base then `arm-b-v1`, 244 Opus judge calls, pod deleted at end.
 - #77 still unanswered; lab mate silent on #36.
+- Pod weights loaded in about 26 min (66 shards at ~22 s each, slow Ceph read); adapter `arm-b-v1` loaded OK 07:34.

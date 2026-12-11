@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-11 07:25, autopilot iteration 77.
+Last updated: 2026-12-11 07:37, autopilot iteration 77.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -32,7 +32,7 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- M6 measure (a), `runs/m6/eval_a.sh` (PID 70471, log `runs/m6/eval_a.log`, started 07:20, expected end about 09:00):
+- M6 measure (a), `runs/m6/eval_a.sh` (PID 70471, log `runs/m6/eval_a.log`, started 07:05; pod ready and adapter loaded 07:34, base generating from 07:35; expected end about 09:15):
   waits for pod `ltg-vllm-qwen`, port-forwards, loads `arm-b-v1` (epoch3), grades base `qwen3.8-27b` then `arm-b-v1`
   on arm B's 9 test tasks (`runs/m6/armb_test.jsonl`, 122 criteria, so 244 Opus judge calls), thinking off
   (`--no-think`, PR #84), results `runs/m6/a_<model>.json` plus `.responses.jsonl`, then deletes the pod itself.
