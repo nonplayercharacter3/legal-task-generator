@@ -156,3 +156,8 @@ Bootstrap (10,000 resamples), ours minus LAB, 95% interval: all-pass +1.7 to +48
 is far more often passed whole, so the all-pass bar mostly measures checklist length once item rates match.
 Qwen agent time on v5: 142 minutes, median 11 turns. All-pass v5 tasks: s99-m0001, s99-m0002, s100-m0002,
 s102-m0002, s105-m0002, s107-m0003, s108-m0003.
+
+Length-matched view (no new calls): drawing, 20,000 times, one of the 30 graded LAB tasks and a checklist size from
+our 20 v5 rubrics, and keeping a random subset of that LAB task's real verdicts of that size, the LAB all-pass rate
+is 38.9% (ours 35%). The 25-point gap is the checklist length, not difficulty. This is a second view for Sirui She's
+decision (issue #77), not a replacement bar.

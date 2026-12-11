@@ -60,28 +60,9 @@ Read and written up in LOG.md (2026-12-07 to 12-08). False ones fixed by PR #70 
   for one "the"). Fixed by PR #76 (merged 58ef258): matcher `other_provision` counts as silence outside the fact's
   own document; the own-document verbatim rule ignores articles.
 
-## M4 v4 result (2026-12-07): FAIL, cycle 3 (v5) next
-- Level 3 (LAB harness, 20 v4 tasks, 0 grading errors, 243 judge calls): all-pass 3 of 20 (15%) vs LAB 3 of 30 (10%)
-  pass; items 189 of 243 (77.8%) vs 86.1%: 8.4 points, MISS (bootstrap -19.1 to +2.9; per-task means 78.2% vs 81.8%);
-  solved once 11 of 22 (pass). 2 v4 tasks wrote no memo (Qwen stopped calling tools; LAB 3 of 30); without them on
-  both sides 83.0% vs 91.2%, still out.
-- Cause: format criteria pass 24 of 35 in written memos; all 11 fails are "addressed to the supervising partner"
-  (Qwen in LAB's harness addresses the client; v3 had 6 of the same). Our labeller passes format 99%. With those
-  11 passing, items 200 of 243 (82.3%), inside the bar. By kind (written memos): issue 75.9%, fact 91.7%, negative 95.8%.
-- Level 1 strong check (Opus solves once, 4 unsolved v4 tasks): passes s90-m0001 and s92-m0002; fails s88-m0003
-  on C6 (background fact, Qwen 1 of 3) and s89-m0003 on C5 (an issue Qwen found). Qwen's always-failed items (s88 C3,
-  s89 C1) Opus passed: nothing to send to the referee.
-- Level 1: post-drop referee audit 3 of 4 clean (`runs/audit_v4_s88-96`); s91-m0001 C6, C7 are background-fact
-  criteria (recite a term, a closing date). Batch referee before drops 17 of 19.
-- Level 2: pass except checklist median 12 (soft).
-- Cycle 3 = v5 (the last before a `needs-sirui` issue): the rubric writer's format criterion asks for the memo
-  structure the instruction gives, never a named addressee. Then round of 3, batch of 8, evaluate.
-
-- Rejections read so far (2026-12-05): s90-m0002 issue_check (two-document issue findable from the side letter plus
-  knowing the client; correct, known class), s90-m0003 and s94-m0003 consistency (drafter added a qualifier: a
-  Quality Agreement proviso in the precedence order, a fallback court; correct, known class, now 5 in about 90
-  matters: fix only if it passes about 10%), s92-m0003 issue_check (FALSE: detect term "does not apply to" vs the
-  document's "do not apply to"; fixed by PR #67 (merged), stems in has_term; seeds 95-96 still run the old code). s95 had none; s96-m0003 issue_check (two-document issue I4 findable from the Disclosure Schedule alone; correct, known class).
+## M4 v4 result (2026-12-07): FAIL
+Level 3 items 77.8% vs 86.1% (8.4 points; all 11 format fails were "addressed to the supervising partner"). Level 1
+audit 3 of 4 clean (background-fact criteria). Detail and earlier rejections in LOG.md iterations 61 to 63.
 
 ## M3 result (LAB harness, same model and judge, tag s1, 0 grading errors)
 - LAB 30: all-pass 3 (10%), criteria 1,660 of 1,927 (86.1%), median 60.5 criteria, 1,747 judge calls (last pass).
