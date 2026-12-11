@@ -79,10 +79,11 @@ def test_handoff_folder_and_grader(tmp_path):
         url = f"http://127.0.0.1:{srv.server_port}/v1"
         res = tmp_path / "cand.out.json"
         subprocess.run([sys.executable, str(out / "grade/evaluate.py"), "--endpoint", url, "--endpoint-model", "cand",
-                        "--max-new-tokens", "77", "--judge", "openai", "--judge-url", url, "--judge-model", "fake",
+                        "--max-new-tokens", "77", "--no-think", "--judge", "openai", "--judge-url", url, "--judge-model", "fake",
                         "--json-output-file", str(res)], check=True, capture_output=True, cwd=tmp_path)
         assert len(_Judge.cand) == len(grade)
-        assert all(b["temperature"] == 0.0 and b["max_tokens"] == 77 and len(b["messages"]) == 2 for b in _Judge.cand)
+        assert all(b["temperature"] == 0.0 and b["max_tokens"] == 77 and len(b["messages"]) == 2
+                   and b["chat_template_kwargs"] == {"enable_thinking": False} for b in _Judge.cand)
         assert json.loads(res.read_text())["n"] == len(grade)
         saved = [json.loads(l) for l in res.with_suffix(".responses.jsonl").read_text().splitlines()]
         assert sorted(r["task_id"] for r in saved) == sorted(matters) and {r["response"] for r in saved} == {"Memo"}

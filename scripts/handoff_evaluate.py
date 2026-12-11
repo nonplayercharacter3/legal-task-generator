@@ -52,6 +52,8 @@ def parse_args(argv=None) -> argparse.Namespace:
     src.add_argument("--endpoint", help="base URL ending in /v1 of an OpenAI-compatible server; memos are generated there")
     p.add_argument("--endpoint-model", help="--endpoint: the served model or LoRA adapter name")
     p.add_argument("--concurrency", type=int, default=4, help="--endpoint: memos generated at once")
+    p.add_argument("--no-think", action="store_true",
+                   help="--endpoint: send chat_template_kwargs enable_thinking=false (Qwen3), the format train_sft.py trains on")
     p.add_argument("--data", default=str(HERE / "dev.jsonl"), help="the grader's tasks")
     p.add_argument("--limit", type=int, default=-1, help="tasks to grade from the front of the file; -1 grades all")
     p.add_argument("--json-output-file", default=None)
@@ -91,9 +93,11 @@ def generate(model_path: str, tasks: list[dict], max_new_tokens: int, dtype: str
     return out
 
 
-def generate_endpoint(url: str, model: str, tasks: list[dict], max_new_tokens: int, concurrency: int) -> dict[str, str]:
+def generate_endpoint(url: str, model: str, tasks: list[dict], max_new_tokens: int, concurrency: int, no_think: bool = False) -> dict[str, str]:
+    extra = {"chat_template_kwargs": {"enable_thinking": False}} if no_think else {}
+
     def one(t):
-        body = json.dumps({"model": model, "messages": t["messages"], "temperature": 0.0, "max_tokens": max_new_tokens}).encode()
+        body = json.dumps({"model": model, "messages": t["messages"], "temperature": 0.0, "max_tokens": max_new_tokens, **extra}).encode()
         req = urllib.request.Request(url.rstrip("/") + "/chat/completions", data=body, headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=3600) as r:
             # a memo cut off at max_new_tokens is graded as it stands, as in local generation
@@ -134,7 +138,7 @@ def main(argv=None) -> int:
     elif a.endpoint:
         if not a.endpoint_model:
             raise SystemExit("--endpoint needs --endpoint-model")
-        responses = generate_endpoint(a.endpoint, a.endpoint_model, tasks, a.max_new_tokens, a.concurrency)
+        responses = generate_endpoint(a.endpoint, a.endpoint_model, tasks, a.max_new_tokens, a.concurrency, a.no_think)
     else:
         responses = generate(a.model_path, tasks, a.max_new_tokens, a.dtype)
     if a.json_output_file and not a.responses:  # keep the memos, so a judge failure costs no regeneration
