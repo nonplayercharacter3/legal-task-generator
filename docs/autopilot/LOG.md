@@ -613,3 +613,19 @@ Dated, append-only. One entry per iteration.
   `runs/strong_v5_s97-108b` (PID 55747); `ltg label` only takes tasks with `label_pending`, so set it in the copies.
 - Commented on #77: only the all-pass bar is left for M4. No answer yet; v5 batches stay off.
 - Fit test 2 Job Pending (no free A100). Lab mate: #36 open and assigned, no activity since 12-06; no open PRs.
+
+## 2026-12-11 00:50, iteration 72
+- Strong check PID 55747 stopped at 19:55 on a Claude session limit (reset 00:30), then crashed in `refresh_report`
+  (no settings.json in the hand-made folder). Results before the stop: s105-m0001 Opus 1.00, s105-m0002 Opus 0.00.
+  Copied settings.json from `runs/strong_v5_s97-108`, moved s108-m0003's label_error.txt to `runs/_trash/2026-12-11/`,
+  restarted at 00:31 (PID 31501).
+- s105-m0002: Opus failed only C6 (fact, "Purchase Price is $48,000,000"; its memo never states the price). Qwen's
+  three attempts failed C3+C5, C4+C11, C5+C7: no always-failed item. No item fails for both: not broken.
+- Batch referee drop rate, v5 seeds 97-108: 11 of 25 tasks had a drop, 13 items (97:2, 99:5, 101:1 (audit drop),
+  104:1, 105:2, 106:1, 107:1; others 0). Drop kinds are not stored in task folders.
+- Fit test 2 (Job applied 12-10 19:40, ran 05:44 UTC): plain 8k OOM (peak 77.6 GiB), plain 16k OOM (76.9), then the
+  pod was OOMKilled on CPU RAM (112Gi) in the offload run. About 7.5 MB per token = no activation checkpointing:
+  `from_pretrained` returns eval mode and transformers checkpoints only when `model.training`. PR #80 adds
+  `model.train()` and a log line; merged c4c2538. Fit test 3 applied 00:45 (plain 16k, 32k, 64k, offload 64k), Pending.
+  Fit test 1's "OOM at 32k" had the same cause.
+- #77 unanswered; lab mate silent on #36 since 2026-11-23 (issue open, assigned); no open PRs.
