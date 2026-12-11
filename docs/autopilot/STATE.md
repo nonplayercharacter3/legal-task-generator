@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-10 19:45, autopilot iteration 70.
+Last updated: 2026-12-10 20:05, autopilot iteration 71.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -25,22 +25,28 @@ agent. Full definition of done: PROMPT.md.
 - [x] M1 `ltg batch` command: PR #39 (tests in `tests/test_batch.py`, README section); lab mate told on #36
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
-- [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%), #77 asks Sirui; level 1 running
+- [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); only #77 left; strong check running
 - [ ] M5 250 tasks on the passing version, test split at least 30
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA since 2026-12-07); fit test 1 OOM at 32k and 64k (peak 77.5 GiB, activations); fit test 2 with activation offloading (PR #78) queued
 - [ ] M7 Handoff package and notes for Pengtao
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- M4 level 1 for v5: `runs/strong_v5_s97-108/chain.sh`, PID 44054, started 19:30 on 2026-12-10, log
-  `runs/strong_v5_s97-108/chain.log`. Step 1: referee audit of 10 random post-drop v5 tasks (`--seed 5`, out
-  `runs/audit_v5_s97-108`, log `runs/audit_v5_s97-108.log`, about 1 hour). Step 2: Opus solves once (50 steps) 4
-  unsolved v5 tasks (s105-m0001, s105-m0002, s108-m0002, s108-m0003; copies under `runs/strong_v5_s97-108/accepted`),
-  about 1.5 hours. Expect the end about 22:30.
-- M6 fit test 2, Job `ltg-fit-test` in `ecepxie`, applied 19:40 (RUNS plain 8k, 16k; offload 16k, 32k, 64k; 112Gi
-  RAM). Read with `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT|offload"`; then
-  `kubectl delete -n ecepxie -f deploy/nautilus/fit-test.yaml`. Fit test 1 (16:15/18:42): 4-bit model 16.7 GiB,
-  plain OOM at 32k (peak 77.5 GiB) and 64k; the 64k failure was one fp32 MLP activation, so activations fill the GPU.
+- Strong check (EVALUATION.md level 1) on 3 unsolved v5 tasks: PID 55747, started 19:46, log
+  `runs/strong_v5_s97-108b.log`, folder `runs/strong_v5_s97-108b` (copies of s105-m0001, s105-m0002, s108-m0003,
+  `label_pending` set by hand so `ltg label` picks them up), Opus once, 50 steps; about 7 to 20 minutes per task.
+  The 4th, s108-m0002, is done: Opus 1.00 (`runs/strong_v5_s97-108/report.md`), so hard for Qwen, not broken.
+- M6 fit test 2, Job `ltg-fit-test` in `ecepxie`, applied 19:40, Pending (no free A100: 18 nodes short of
+  nvidia.com/a100, 8 of memory). Do not resubmit. Read with `kubectl logs -n ecepxie job/ltg-fit-test | grep -E
+  "loaded|seq|RESULT|offload"`; then `kubectl delete -n ecepxie -f deploy/nautilus/fit-test.yaml`. Fit test 1: 4-bit
+  model 16.7 GiB, plain OOM at 32k (peak 77.5 GiB) and 64k (activations).
+
+## M4 v5 level 1 (2026-12-10)
+- Referee audit, 10 random post-drop v5 tasks (`--seed 5`, `docs/research/referee_audit_v5_s97-108.json`): 9 of 10
+  clean, PASS (bar 90%). The first read said 7 of 10: s97-m0002 and s107-m0002 were flagged only for criteria the
+  batch referee had already dropped (audit bug, PR #79 merged). The one finding: s101-m0003 C2 too strict (demands
+  a disputed conclusion on per-component billing), dropped with `scripts/drop_criteria.py` (label 2/3 unchanged).
+  Always-failed criteria: 5 genuine misses, 0 too strict, 0 broken.
 
 ## v5 rejections before seed 106
 Read and written up in LOG.md (2026-12-07 to 12-08). False ones fixed by PR #70 and #74; the rest correct, known classes
@@ -71,9 +77,10 @@ audit 3 of 4 clean (background-fact criteria). Detail and earlier rejections in 
   all-pass -13 to +25 points, items -11.8 to +6.4.
 
 ## Next
-1. When PID 44054 ends: read the audit (`runs/audit_v5_s97-108.log`, bar 90% clean) and the strong check
-   (`runs/strong_v5_s97-108/report.md`; an item Opus also fails goes to the referee). Commit the audit summary as
-   `docs/research/referee_audit_v5_s97-108.json`. Also report the batch referee's drop rate per seed (Decisions 12-08).
+1. When PID 55747 ends: read `runs/strong_v5_s97-108b/report.md`; for a task Opus fails, compare its failed items
+   with Qwen's always-failed ones (gates.json of the original task); an item both fail goes to the referee
+   (`scripts/referee_audit.py` on that task) and is dropped if ruled unfair. Also report the batch referee's drop rate
+   per seed (Decisions 12-08).
 2. Then decide M4 with #77's answer: A and level 1 pass -> M5 (batches on v5 with `ltg batch`); level 1 miss on
    background-fact or one-route items -> v6 per the 12-08 rule, but only after #77 is answered. No answer yet: keep
    v5 batches off; do M6 and M7 preparation.
@@ -82,7 +89,7 @@ audit 3 of 4 clean (background-fact criteria). Detail and earlier rejections in 
 
 ## Needs Sirui
 - #77 (2026-12-10): level 3 all-pass bar for v5 (A length-matched, recommended; B v6 longer checklists; C larger
-  LAB sample). M4 waits on it.
+  LAB sample). M4 waits on it. Commented 20:00 that levels 1 and 2 and level 3 items now pass.
 - #71 (2026-12-08): laptop slept 12 hours overnight with the lid closed on battery; `SleepDisabled` is 0 again.
   Asked: lid open and charger in, or `sudo pmset -a disablesleep 1`. Close after a night without sleep.
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.

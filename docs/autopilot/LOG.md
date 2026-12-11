@@ -600,3 +600,16 @@ Dated, append-only. One entry per iteration.
 - Started M4 level 1 for v5 (PID 44054): referee audit of 10 random post-drop v5 tasks, then Opus strong check on 4
   unsolved (s105-m0001, s105-m0002, s108-m0002, s108-m0003; random seed 5 of 14 unsolved).
 - Lab mate: #36 open and assigned, no new activity; no open PRs.
+
+## 2026-12-10 20:05, iteration 71
+- Level 1 chain (PID 44054) ended 19:41, far sooner than expected: the audit reused cached rulings (3.5 min) and
+  the strong check folder held only s108-m0002 of the 4 planned copies. Opus solved s108-m0002 (1.00, 53 solver calls).
+- Audit first read 7 of 10 clean; two flags were an audit bug: `always_failed` came from labels that predate the
+  batch referee's drop, so the referee ruled the dropped C5 (s97-m0002) and C8 (s107-m0002) "broken". PR #79 merged
+  (audit keeps only IDs still in the rubric; one test, fails without the fix). Moved the two cached rulings and the
+  old summary to `runs/_trash/2026-12-10/audit_v5/`, reran: 9 of 10 clean, PASS. Remaining finding s101-m0003 C2
+  (too strict) dropped with drop_criteria.py (qwen3-small 2/3 unchanged).
+- Strong check on the other 3 unsolved (s105-m0001, s105-m0002, s108-m0003) started 19:46 in
+  `runs/strong_v5_s97-108b` (PID 55747); `ltg label` only takes tasks with `label_pending`, so set it in the copies.
+- Commented on #77: only the all-pass bar is left for M4. No answer yet; v5 batches stay off.
+- Fit test 2 Job Pending (no free A100). Lab mate: #36 open and assigned, no activity since 12-06; no open PRs.
