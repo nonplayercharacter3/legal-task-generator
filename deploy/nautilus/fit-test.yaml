@@ -2,9 +2,10 @@
 # at 64k tokens on one 80 GB A100? Synthetic token ids (memory does not depend on content), loss on the last 4,096
 # tokens only (the memo), so the 248k-vocabulary logits are never built for the whole sequence. Two optimizer steps
 # per run, peak GPU memory and step time printed; the last log line is the result JSON.
-# RUNS lists mode:length pairs. "plain" ran out of memory at 32k on 2026-12-10 (peak 77.5 GiB; the failed 64k
-# allocation was one fp32 MLP activation), so "offload" keeps saved activations in CPU RAM (TRL's activation
-# offloading, else torch's save_on_cpu); the short plain runs give the per-token slope.
+# RUNS lists mode:length pairs. Fit tests 1 and 2 (2026-12-10) ran out of memory even at 8k (about 7.5 MB per token)
+# because the model stayed in eval mode after from_pretrained, and transformers skips gradient checkpointing unless
+# model.training is set; the script now calls model.train(). "offload" keeps saved activations in CPU RAM (TRL's
+# activation offloading, else torch's save_on_cpu), a fallback if plain 64k still does not fit.
 #
 # A Job whose command ends on its own (NRP rule: no sleep anywhere). Weights (about 54 GB) download to the pod's own
 # disk, not PVC ltg-hf-cache, so the Job can run on an A100 80GB in any region (the PVC pinned it to us-west, where
@@ -35,6 +36,8 @@ data:
                and "visual" not in n and "vision" not in n and not n.endswith("lm_head")]
     print(len(targets), "LoRA targets, e.g.", targets[:3], flush=True)
     model = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.0, target_modules=targets))
+    model.train()  # from_pretrained returns eval mode, where gradient checkpointing is silently skipped
+    print("training", model.training, "checkpointing", model.is_gradient_checkpointing, flush=True)
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=1e-4)
     vocab = model.config.get_text_config().vocab_size
     result = {"model": MODEL, "memo_tokens": MEMO, "gpu": torch.cuda.get_device_name(0), "runs": []}
@@ -98,7 +101,7 @@ spec:
               && python /code/fit_test.py
           env:
             - {name: MODEL, value: Qwen/Qwen3.8-27B}
-            - {name: RUNS, value: "plain:8192,plain:16384,offload:16384,offload:32768,offload:65536"}
+            - {name: RUNS, value: "plain:16384,plain:32768,plain:65536,offload:65536"}
             - {name: MEMO, value: "4096"}
             - {name: HF_HOME, value: /work/huggingface}
           resources:
