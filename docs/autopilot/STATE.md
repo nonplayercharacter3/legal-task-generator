@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-11 04:35, autopilot iteration 76.
+Last updated: 2026-12-11 07:25, autopilot iteration 77.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -27,17 +27,16 @@ agent. Full definition of done: PROMPT.md.
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); only #77 left
 - [ ] M5 250 tasks on the passing version, test split at least 30
-- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev): first try failed on a tokenizer check (fixed PR #83), re-applied 04:24, training
+- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) running
 - [ ] M7 Handoff package and notes for Pengtao
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- M6 arm B training, Job `ltg-train-sft` in `ecepxie`, re-applied 2026-12-11 04:24 after PR #83, scheduled at
-  once, training since 04:29 (GPU 99-100%, first step loss 0.89, 475 tokens/s, peak 48.2 GiB). (The 01:34 try got a GPU but both pods died in seconds at the token-prefix assert: the prompt's `<think>\n`
-  and the memo's `\n</think>` merged into one token.) At 475 tokens/s an epoch (1.21M tokens) takes about 43 min,
-  so 3 epochs plus dev loss end about 06:45. Read with `kubectl logs -n ecepxie job/ltg-train-sft | grep event`; adapters and `log.jsonl` on
-  PVC `ltg-hf-cache` under `/cache/ltg-sft/arm-b-v1/`. GPU use checked (100%). Delete the Job when `done` is logged (adapters stay on the PVC).
-  Always pass `-n ecepxie` to `kubectl apply` (the yaml has no namespace).
+- M6 measure (a), `runs/m6/eval_a.sh` (PID 70471, log `runs/m6/eval_a.log`, started 07:20, expected end about 09:00):
+  waits for pod `ltg-vllm-qwen`, port-forwards, loads `arm-b-v1` (epoch3), grades base `qwen3.8-27b` then `arm-b-v1`
+  on arm B's 9 test tasks (`runs/m6/armb_test.jsonl`, 122 criteria, so 244 Opus judge calls), thinking off
+  (`--no-think`, PR #84), results `runs/m6/a_<model>.json` plus `.responses.jsonl`, then deletes the pod itself.
+  If it died: `kubectl delete pod -n ecepxie ltg-vllm-qwen` (6 h deadline ends it anyway).
 
 ## M4 v5 level 1 (2026-12-10)
 - Referee audit, 10 random post-drop v5 tasks (`--seed 5`, `docs/research/referee_audit_v5_s97-108.json`): 9 of 10
@@ -79,10 +78,7 @@ audit 3 of 4 clean (background-fact criteria). Detail and earlier rejections in 
 2. Then decide M4 with #77's answer: A and level 1 pass -> M5 (batches on v5 with `ltg batch`); level 1 miss on
    background-fact or one-route items -> v6 per the 12-08 rule, but only after #77 is answered. No answer yet: keep
    v5 batches off; do M6 and M7 preparation.
-3. Arm B training (see Running jobs). Eval tooling is ready (PR #82): `vllm-qwen.yaml` serves the FP8 base with
-   `--enable-lora`; load `/cache/ltg-sft/arm-b-v1/epoch3` at run time as `arm-b-v1` (curl in the yaml header).
-   (a) `scripts/handoff_evaluate.py --endpoint http://localhost:8000/v1 --endpoint-model qwen3.8-27b|arm-b-v1` on
-   the arm B export's test split (memos saved as `.responses.jsonl`); (b)+(c) `scripts/lab_run.py` with
+3. M6 arm B: read measure (a) (see Running jobs), write it into `pilot_finetune.md`. Then (b)+(c) `scripts/lab_run.py` with
    `LAB_BASE_URL=http://localhost:8000/v1 LAB_MODEL_NAME=...` and distinct `--tag` (m6base, m6b). Base-model evals
    can run before training ends, but only in daytime judge chunks, one heavy Opus job at a time.
 4. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).

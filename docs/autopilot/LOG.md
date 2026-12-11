@@ -669,3 +669,16 @@ Dated, append-only. One entry per iteration.
   (8 rows): loss 0.888, 475 tokens/s (slower than fit test 3's 39 s per 32k step, which counted loss on 4k tokens),
   peak 48.2 GiB. Expected end about 06:45.
 - #77 unanswered; lab mate silent on #36.
+
+## 2026-12-11 07:25, iteration 77
+- Arm B training finished (Job 76 min incl. load): 3 epochs over 63 v1 tasks, about 24 min each at 880 tokens/s,
+  peak 54.9 GiB; train loss 0.851, 0.769, 0.702; dev loss 0.781, 0.748, 0.736 (best epoch 3). Job deleted; adapters
+  on PVC `ltg-hf-cache` under `/cache/ltg-sft/arm-b-v1/`.
+- Arm B test split rebuilt from a clean `git archive main` with the Job's export flags: 63/5/9 as in training;
+  9 test tasks, 122 criteria, grader format in `runs/m6/armb_test.jsonl`.
+- PR #84 (merged 942eaa0): `handoff_evaluate.py --no-think` sends `enable_thinking=false`. The adapter learned memos
+  after an empty think block, while the served base thinks by default and its reasoning counts against the 12k
+  budget, so measure (a) runs both models with thinking off. LAB (b)+(c) keeps `lab_run.py`'s reasoning "low" for
+  both models (same settings before and after).
+- Started `runs/m6/eval_a.sh` (PID 70471): vLLM pod, base then `arm-b-v1`, 244 Opus judge calls, pod deleted at end.
+- #77 still unanswered; lab mate silent on #36.
