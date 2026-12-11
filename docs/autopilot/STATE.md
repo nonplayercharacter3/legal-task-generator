@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-08 20:45, autopilot iteration 67.
+Last updated: 2026-12-10 16:20, autopilot iteration 68.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -33,12 +33,14 @@ agent. Full definition of done: PROMPT.md.
 
 ## Running jobs
 - v5 batch seeds 106-108 (to reach 20+ v5 tasks for level 3; labels and referee, commits each seed): PID 34043, log
-  `runs/batch_v5_s106-108.log`, started 2026-12-08 20:40, expect the end around 03:00 on 2026-12-09.
+  `runs/batch_v5_s106-108.log`, started 2026-12-08 20:40. Seed 106 done (2 of 3, labelled, referee); seed 107 2 of 3
+  (ced103e), labelling at 16:10 on 2026-12-10; seed 108 still to run. Stalled 2026-12-09 07:00 to 2026-12-10 12:16:
+  weekly Claude limit (reset 2026-12-09 20:00), then the laptop slept (#71). Expect the end around 21:00-22:00 on 2026-12-10.
 - Batch 98-105 ended 2026-12-08 20:38 (exit 0): 16 accepted in 8 folders; with s97, 18 v5 tasks (labels 0.00: 9).
-- M6 fit test, Job `ltg-fit-test` in `ecepxie`: any-region version (PR #73, merged 79d297a), applied 16:33 on
-  2026-12-08, still Pending at 17:00 (all A100 80GB nodes full). Deadline 6 h from 16:33 (queue time counts); if it
-  expires, re-apply at night from main. Read with `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT"`
-  (result only in the log, TTL 1 day). Delete the Job and ConfigMap once read.
+- M6 fit test, Job `ltg-fit-test` in `ecepxie`: the 2026-12-08 run expired unscheduled and its TTL removed it (no
+  result kept). Re-applied 16:15 on 2026-12-10 (Pending at once). Deadline 6 h from 16:15. Read with
+  `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loaded|seq|RESULT"` (result only in the log, TTL 1 day).
+  Delete the Job and ConfigMap once read; if it expires again, re-apply at night.
 - PR #74 merged (2026-12-08 17:10): the rubric writer
   stage drops negative criteria naming a distractor instead of rejecting the matter, from the next batch on.
 

@@ -566,3 +566,9 @@ Dated, append-only. One entry per iteration.
 - Level 2 on 18 v5 tasks: pass (docs 8.5, words 43,027, instruction 74.5, naming 0%, two-document 61%, 15 industries;
   checklist 11 soft miss).
 - Started batch seeds 106-108 (PID 34043) so level 3 has 20+ v5 tasks. Fit test Job still Pending (4 h 13 min).
+
+## 2026-12-10 16:20, iteration 68
+- Weekly Claude limit hit 2026-12-09 morning (reset 20:00); the loop slept, then the laptop slept until about 12:16
+  on 2026-12-10. Batch 106-108 (PID 34043) resumed by itself: seed 107 2 of 3 accepted (ced103e), labels running.
+- Fit-test Job from 2026-12-08 gone (expired Pending, TTL removed it; no result). Re-applied 16:15, Pending.
+- #71: laptop slept again and is on battery (86%); commented with the times. Lab mate: no news on #36.
