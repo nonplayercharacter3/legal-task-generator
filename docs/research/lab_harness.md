@@ -136,3 +136,23 @@ EVALUATION.md level 3 on v3: all-pass within 15 points (20% vs 10%, pass); item 
 5.4 points, a miss by 0.4 points, well inside the noise); solved at least once in 3 labelling tries (22 of 57
 labelled v3 tasks, 39%, pass). The per-task means (81.3% vs 81.8%) are within a point: LAB's pooled rate is
 pulled up by its 40- to 90-criterion tasks, where most criteria are easy items.
+
+## Our v4 and v5 tasks through the same harness (M4 cycles 2 and 3, 2026-12-07 and 2026-12-10)
+
+Same model, harness, judge and tag; 20 tasks each, dev and test split first, 0 grading errors.
+
+| Set | Tasks | All-pass | Criteria passed (pooled) | Per-task mean | No memo | Judge calls |
+|---|---|---|---|---|---|---|
+| LAB, 30 | 30 | 3 (10%) | 1,660 of 1,927 (86.1%) | 81.8% | 3 | 1,747 |
+| ours, v4 (s88-s96) | 20 | 3 (15%) | 189 of 243 (77.8%) | 78.2% | 2 | 243 |
+| ours, v5 (s97-s108) | 20 | 7 (35%) | 190 of 221 (86.0%) | 85.5% | 0 | 221 |
+
+v4: item pass 8.4 points under LAB, a miss; all 11 failed format criteria asked for a memo addressed to the
+supervising partner (Qwen in LAB's harness addresses the client). v5 removed the named addressee.
+
+v5: item pass matches LAB (86.0% vs 86.1%, pass). All-pass 35% vs 10%, 25 points apart, a miss (bar: 15).
+Bootstrap (10,000 resamples), ours minus LAB, 95% interval: all-pass +1.7 to +48.3 points; pooled items -8.8 to
++9.7 points. Median 11 criteria on ours against 60.5 on LAB: at the same item pass rate a checklist a sixth as long
+is far more often passed whole, so the all-pass bar mostly measures checklist length once item rates match.
+Qwen agent time on v5: 142 minutes, median 11 turns. All-pass v5 tasks: s99-m0001, s99-m0002, s100-m0002,
+s102-m0002, s105-m0002, s107-m0003, s108-m0003.
