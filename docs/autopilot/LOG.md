@@ -629,3 +629,10 @@ Dated, append-only. One entry per iteration.
   `model.train()` and a log line; merged c4c2538. Fit test 3 applied 00:45 (plain 16k, 32k, 64k, offload 64k), Pending.
   Fit test 1's "OOM at 32k" had the same cause.
 - #77 unanswered; lab mate silent on #36 since 2026-11-23 (issue open, assigned); no open PRs.
+
+## 2026-12-11 01:05, iteration 73
+- Strong check ended: s108-m0003 Opus 1.00. Totals on the 4 Qwen-unsolved v5 tasks: 3 passed whole, s105-m0002 failed
+  only C6 (Qwen passes it 3 of 3). No item failed by both: nothing for the referee. v5 level 1 complete.
+- Wrote v5 levels 1 and 2 into `docs/research/lab_harness.md` with the batch referee drop rate (13 items in 11 of 25
+  tasks; always-failed rulings 13 genuine, 4 too strict, 0 broken). Commented on #77.
+- Fit test 3 running (`training True checkpointing True`), first step at 16k in progress.

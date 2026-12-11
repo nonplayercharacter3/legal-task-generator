@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-11 00:50, autopilot iteration 72.
+Last updated: 2026-12-11 01:05, autopilot iteration 73.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -25,20 +25,14 @@ agent. Full definition of done: PROMPT.md.
 - [x] M1 `ltg batch` command: PR #39 (tests in `tests/test_batch.py`, README section); lab mate told on #36
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
-- [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); only #77 left; strong check running
+- [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); only #77 left
 - [ ] M5 250 tasks on the passing version, test split at least 30
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA since 2026-12-07); fit tests 1 and 2 ran out of memory (even 8k) because the script left the model in eval mode, so gradient checkpointing never ran; fixed by PR #80 (`model.train()`), fit test 3 queued
 - [ ] M7 Handoff package and notes for Pengtao
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- Strong check, last task (s108-m0003): PID 31501, restarted 00:31 after a Claude session limit, log
-  `runs/strong_v5_s97-108b.log` (first part `.1.log`), folder `runs/strong_v5_s97-108b` (settings.json copied from
-  `runs/strong_v5_s97-108`; the crash was `refresh_report` needing it). About 10 to 20 minutes.
-  Done so far: s108-m0002 Opus 1.00, s105-m0001 Opus 1.00, s105-m0002 Opus 0.00 (failed only C6, "Purchase Price
-  is $48,000,000": Opus's memo never states the price; Qwen passed C6 3 of 3 and has no always-failed item). So no
-  item fails for both models: hard for Qwen, not broken; nothing for the referee.
-- M6 fit test 3, Job `ltg-fit-test` in `ecepxie`, applied 00:45 (PR #80 merged c4c2538), Pending. Runs plain 16k,
+- M6 fit test 3, Job `ltg-fit-test` in `ecepxie`, applied 00:45 (PR #80 merged c4c2538), running since about 00:34 pod time; 01:05 log shows `training True checkpointing True`, first step (16k) in progress. Runs plain 16k,
   32k, 64k, then offload 64k. Read with `kubectl logs -n ecepxie job/ltg-fit-test | grep -E
   "loaded|training|seq|RESULT"` (the `training True checkpointing True` line confirms the fix); then
   `kubectl delete -n ecepxie -f deploy/nautilus/fit-test.yaml`. Fit test 2 log (OOM at 8k, peak 77.6 GiB, then the
@@ -80,11 +74,7 @@ audit 3 of 4 clean (background-fact criteria). Detail and earlier rejections in 
   all-pass -13 to +25 points, items -11.8 to +6.4.
 
 ## Next
-1. When PID 31501 ends: read s108-m0003's Opus label; if it fails, compare its failed items with Qwen's
-   always-failed ones (`always_failed()` in `scripts/referee_audit.py`); an item both fail goes to the referee and is
-   dropped if ruled unfair. Then write the level 1 strong-check line into `docs/research/` M4 write-up with the drop
-   rate: batch referee dropped items in 11 of 25 v5 tasks, 13 items (by seed 97-108: 2,0,5,0,1,0,0,1,2,1,1,0 items;
-   seed 101's one is the audit drop of C2).
+1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
 2. Then decide M4 with #77's answer: A and level 1 pass -> M5 (batches on v5 with `ltg batch`); level 1 miss on
    background-fact or one-route items -> v6 per the 12-08 rule, but only after #77 is answered. No answer yet: keep
    v5 batches off; do M6 and M7 preparation.

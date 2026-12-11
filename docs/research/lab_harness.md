@@ -161,3 +161,21 @@ Length-matched view (no new calls): drawing, 20,000 times, one of the 30 graded 
 our 20 v5 rubrics, and keeping a random subset of that LAB task's real verdicts of that size, the LAB all-pass rate
 is 38.9% (ours 35%). The 25-point gap is the checklist length, not difficulty. This is a second view for Sirui She's
 decision (issue #77), not a replacement bar.
+
+## v5 levels 1 and 2 beside level 3 (M4 cycle 3, 2026-12-11)
+
+Level 1, referee audit: 10 random accepted v5 tasks after the batch's drops (`docs/research/referee_audit_v5_s97-108.json`),
+9 clean (bar 90%, pass). The one finding (s101-m0003 C2, too strict) was dropped; its label stayed 2 of 3.
+
+Level 1, strong-model check (Opus solving once, 50 steps, on the 4 tasks Qwen never solved): s108-m0002, s105-m0001
+and s108-m0003 passed whole. s105-m0002 failed only C6 (the purchase price; Opus's memo never states it), which Qwen
+passed in 3 of 3 attempts. No item failed for both models, so nothing went to the referee: the unsolved v5 tasks are
+hard for Qwen, not broken.
+
+Batch referee drops (after labelling, before export): 13 items in 11 of 25 tasks. By seed 97 to 108 (tasks with a
+drop / items): 2/2, 0/0, 3/5, 0/0, 1/1, 0/0, 0/0, 1/1, 2/2, 1/1, 1/1, 0/0; seed 101's one is the audit drop above.
+Always-failed criteria the referee ruled on: 13 genuine misses (kept), 4 too strict (dropped), 0 broken; the other
+drops are unfair criteria Qwen sometimes passed (PR #63). Seed 99's 5 were background-fact and one-route items.
+
+Level 2 (25 tasks, `runs/stats_v5_s97-108`): pass. So v5 passes levels 1 and 2 and level 3 item pass; only the level 3
+all-pass bar is open, waiting on issue #77.
