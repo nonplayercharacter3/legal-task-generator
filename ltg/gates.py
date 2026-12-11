@@ -105,6 +105,11 @@ def _words(s: str) -> str:
     return " " + " ".join(re.findall(r"[a-z0-9]+", s.lower())) + " "
 
 
+def _bare(s) -> str:
+    """`_words` of the plain text without articles, so "of the voting equity" matches "of voting equity"."""
+    return re.sub(r" (?:the|a|an)(?= )", "", _words(_plain(s)))
+
+
 def _paragraph(text: str, value: str) -> str:
     """The paragraph of `text` that states `value` (as `_words` sees both), or `value` itself if none does."""
     want = _words(_plain(value))
@@ -264,7 +269,8 @@ def consistency(client: ModelClient, ledger: Ledger, docs: Documents) -> GateRes
                 continue  # the extractor trimmed it ("exclusive jurisdiction of" dropped, round 7); the text has it all
             # The extractor can drop a qualifier the document states ("exclusively" in a forum clause, 2026-11-02 pilot).
             # ponytail: 4+ words only, so a short value ("45 days") stated for something else in the document cannot pass
-            if n == fname[f.doc] and len(_words(_plain(f.value)).split()) >= 4 and _words(_plain(f.value)) in _words(_plain(docs[n])):
+            # Articles do not count: "more than 50% of voting equity" is stated by "more than 50% of the voting equity" (s107-m0001).
+            if n == fname[f.doc] and len(_words(_plain(f.value)).split()) >= 4 and _bare(f.value) in _bare(docs[n]):
                 continue
             if n != fname[f.doc] and (not _norm(v) or (f.id, n) in planted):
                 continue  # silent elsewhere, or a deliberate contradiction
@@ -290,7 +296,10 @@ def consistency(client: ModelClient, ledger: Ledger, docs: Documents) -> GateRes
             rs = [r for r in out.get("results", []) if str(r.get("id", "")).isdigit()]
             for r in rs:
                 reasons.setdefault(int(r["id"]), []).append(str(r.get("reason", "")))
-            return {int(r["id"]) for r in rs if r.get("same") is True}
+            # Outside the fact's own document, a value about a different term (the same section's effective date when
+            # the fact is its notice window, s106-m0002) means that document is silent on the fact, not inconsistent.
+            return {int(r["id"]) for r in rs if r.get("same") is True
+                    or (r.get("other_provision") is True and differ[int(r["id"])]["filename"] != own[differ[int(r["id"])]["fact"]])}
 
         same = match(pairs)
         # One verdict over many pairs is noisy: in seeds 46 and 49 the matcher called a forum clause and a survival
