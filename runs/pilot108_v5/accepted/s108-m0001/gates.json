@@ -1,0 +1,170 @@
+{
+  "matter_id": "s108-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 0,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Amendment No. 1, Section 3.1: \"Section 11.3 (Exclusions from Cap) of the Agreement is deleted in its entirety and replaced with the following: 11.3 Exclusions from Cap. The limitation set out in Section 11.1 shall not apply to liability arising from: (a) breach of Section 8 (Confidentiality); or (b) a party's gross negligence, fraud or willful misconduct.\" The original SLA Section 11.3 read: \"(a) breach of Section 7 (Data Security); (b) breach of Section 8 (Confidentiality); or (c) a party's gross negligence, fraud or willful misconduct.\" SLA Section 8.1 says: \"Customer Data is governed exclusively by Section 7 and is not Confidential Information for purposes of Section 8.\"",
+            "reason": "Read together, the documents show the replacement Section 11.3 silently drops the uncapped carve-out for breach of Section 7 (Data Security). Licensor bears the Section 7 duties, so this hurts Fousert. Those duties cover the security program, Security Incident notice, and reimbursement of notification and credit-monitoring costs under Section 7.7, and they protect homeowner PII, utility account data and imagery. The remaining confidentiality carve-out cannot catch these breaches, because Section 8.1 excludes Customer Data from Confidential Information. Under Section 2.3 of the SLA, amendments take precedence over the Agreement, so the narrower list controls. As a result, Licensor's ordinary data-security breaches (short of gross negligence) are now capped at 12 months' fees. Nothing in the folder cures this. Section 11.4 only uncaps Section 10 indemnities, and Section 10 has no data-breach indemnity. Amendment Section 2.3 makes the problem worse by adding Portal Credentials and permit data to Customer Data, which now falls under the capped Section 7. The risk is ongoing rather than a lapsed deadline. It is also timely: the November 2026 notice assigns the Agreement to Solmerra Digital, an affiliate of a competing installer, so Fousert can still seek a corrective amendment.",
+            "alone": {
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "Section 11.3 (Exclusions from Cap) of the Agreement is deleted in its entirety and replaced with the following: > 11.3 Exclusions from Cap. The limitation set out in Section 11.1 shall not apply to liability arising from: (a) breach of Section 8 (Confidentiality); or (b) a party's gross negligence, fraud or willful misconduct.",
+                "reason": "The Amendment shows that Section 11.3 is replaced with a two-item carve-out list. It also shows that Portal Credentials and permit data become Customer Data (Section 2.3) and that new Section 7.11 imposes credential-security duties. But it does not show the two facts that make this a problem. First, it does not show that the original Section 11.3 included a carve-out for breach of Section 7 (Data Security), so nothing here reveals that a protection was removed. Second, it does not show that Section 8 of the Agreement excludes Customer Data from Confidential Information, so the confidentiality carve-out could plausibly appear to cover data breaches. Read alone, the replacement looks like an ordinary carve-out list. Seeing that Fousert has silently lost uncapped recovery for data-security breaches requires the original Agreement's Sections 8 and 11.3 and its precedence clause."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "11.3 Exclusions from Cap. The limitation set out in Section 11.1 shall not apply to liability arising from: (a) breach of Section 7 (Data Security); (b) breach of Section 8 (Confidentiality); or (c) a party's gross negligence, fraud or willful misconduct.",
+                "reason": "Read alone, the license agreement favours Fousert on this point. Section 11.3(a) expressly lifts the 12-month fee cap for breach of Section 7 (Data Security). The rest of the mechanism is also here: Section 8.1 excludes Customer Data from Confidential Information, and Section 2.3 makes amendments control. But nothing in this document deletes or narrows the data-security carve-out. The harm (Laikoun's Section 7 breaches being capped at 12 months' fees) comes only from Amendment No. 1, Section 3, which replaces Section 11.3 without clause (a). An associate with only this agreement would see an uncapped data-security remedy, not a problem."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Side Letter §2.4: \"Customer's obligations under Sections 2.2 and 2.3 shall constitute an indemnification obligation under Section 10 of the Agreement as if set out in Section 10 in full.\" Agreement §11.4: \"The limitations and exclusions in Sections 11.1 and 11.2 shall not apply to amounts payable under Section 10.\"",
+            "reason": "The problem is present and still live for Fousert. Under Side Letter §2.2, Fousert is the indemnifying party: it must defend Laikoun against all Installation Claims and pay the resulting Losses. Those claims include roof damage, electrical fires, bodily injury or death, and code violations, all arising from Fousert's core installation business. Side Letter §2.4 places this indemnity in Section 10 of the Agreement. Agreement §11.4 then removes both the 12-month fees cap and the consequential-damages exclusion for Section 10 amounts. Amendment No. 1 replaced only §11.3 and left §11.4 unchanged. Nothing in the side letter supplies its own cap. Side Letter §3.4 actually confirms the cap regime still applies by addressing \"fees paid or payable\" under §11.1, but it does not limit the indemnity. The result is that Fousert has exchanged a $15,000 credit for unlimited liability exposure. Only Fousert's customary CGL and workers' compensation insurance under §14.3 sits behind it, and Side Letter §2.7 states that this insurance does not limit the obligation. The indemnity covers all Installation Work during the Term and, under §9.2(b), survives termination. The Laikoun November 2026 letter shows the side letter is in effect, and it is being assigned to Solmerra Digital, an affiliate of a competing installer. No claim has crystallized, and the folder shows nothing that bars Fousert from seeking an amendment to cap or narrow the indemnity. It therefore remains actionable.",
+            "alone": {
+              "side_letter_march_2026.md": {
+                "findable": false,
+                "evidence": "Customer's obligations under Sections 2.2 and 2.3 shall constitute an indemnification obligation under Section 10 of the Agreement as if set out in Section 10 in full.",
+                "reason": "On its own, the side letter shows a broad installer-risk indemnity given in exchange for a $15,000 credit. That indemnity covers roof damage, fires, bodily injury and death, and the letter folds it into Section 10 of the Agreement. The letter sets no cap of its own and says insurance does not limit the obligation. But Section 3.4 refers to a Section 11.1 \"fees paid or payable\" limit, which suggests the Agreement has a liability cap that would ordinarily apply to Agreement obligations, including this indemnity. Nothing in this document says that Section 10 amounts are excluded from the Section 11.1/11.2 limitations. That exclusion is in D1 Section 11.4. Without it, an associate would see a typical allocation of installer risk, likely subject to the Agreement's general cap. The associate might suspect why the letter so deliberately ties the indemnity to Section 10, but could not see that the obligation is actually uncapped. The fact that turns this into unlimited exposure for Fousert comes from the other document."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "11.4 Indemnity Amounts. The limitations and exclusions in Sections 11.1 and 11.2 shall not apply to amounts payable under Section 10.",
+                "reason": "This document shows that every Section 10 indemnity is carved out of the liability cap and the consequential-damages exclusion. It also shows that Fousert's own indemnity under Section 10.4 is limited to Customer Data and consent claims, and to use of the Platform in violation of law or Section 3.3. Nothing here makes Fousert indemnify Laikoun for homeowner, subcontractor or utility claims arising from its installation work. That obligation, and its folding into Section 10, comes only from the side letter. Read alone, the Agreement shows a narrow, uncapped Customer indemnity, which is ordinary for a SaaS contract. It does not show unlimited exposure for the client's core installation business."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Order Form §1.2: \"'Project' means a residential solar installation for which Customer has executed a homeowner installation contract.\" Order Form §3.1: \"Customer shall pay a Platform Fee of $42.00 per Project... Platform Fees shall accrue and be invoiced monthly in arrears in accordance with Section 4.2 of the Agreement.\" Agreement §1.14: \"'Project' means each solar site design file created in the Platform by or on behalf of Customer, including each design revision saved as a separate version.\" Agreement §2.2: \"capitalized terms that are defined in this Agreement have the meanings given in this Agreement when used in any Order Form or Statement of Work.\" Agreement §2.3: \"...amendments, then the Agreement, then Order Forms...\"",
+            "reason": "The problem is present and it hurts Fousert. The Order Form defines a Project as a contracted installation, and Fousert priced the fee against about 2,400 installations a year. The Agreement defines a Project as every design file and every saved revision. Agreement §4.2 makes Platform Fees accrue per Project and lets Licensor count Projects from its own system records. Order Form §3.1 expressly routes accrual and invoicing through Agreement §4.2. Agreement §2.2 says Agreement-defined terms keep their Agreement meaning in any Order Form, and §2.3 ranks the Agreement above Order Forms. So Laikoun has a strong textual basis to bill $42 for every draft and revision. The Order Form's scoping language (\"for purposes of this Order Form\") does not resolve the conflict, because the Agreement's precedence clause overrides it. Nothing in the folder cures this. Amendment No. 1 leaves the definition and §4.2 unchanged and keeps Platform Fees billed per Project, and the Nov. 2026 assignment letter says all terms continue unchanged. Platform Fees are billed monthly in arrears and the subscription is ongoing. Nothing shows Fousert has accepted design-file billing. The issue therefore remains actionable through an amendment, invoice disputes under Agreement §4.6, and the coming renewal negotiation.",
+            "alone": {
+              "order_form_2026.md": {
+                "findable": false,
+                "evidence": "1.2 \"Project\" means a residential solar installation for which Customer has executed a homeowner installation contract.",
+                "reason": "On its own, the Order Form defines \"Project\" narrowly and in Fousert's favour, as a contracted installation, and prices the Platform Fee at $42.00 per Project against about 2,400 installations a year. Section 1.1 sends only undefined terms to the Agreement, and \"Project\" is defined here. The Order Form does say it is governed by the Agreement and that Platform Fees accrue under Agreement Section 4.2, but it does not show the problem itself. That depends on three things found only in the Agreement: its broader definition of \"Project\" (every design file and saved revision), its rule that Agreement definitions apply in Order Forms, and its precedence clause. Without the Agreement, an associate would see a favourable billing unit, not a risk of being billed for every draft and revision."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "1.14 \"Project\" means each solar site design file created in the Platform by or on behalf of Customer, including each design revision saved as a separate version. ... 4.2 Platform Fees accrue for each Project at the per-Project rate stated in the applicable Order Form.",
+                "reason": "On its own, this document sets the billing unit as every design file and revision. Through Sections 2.2 and 2.3, it also makes its own definitions control over any Order Form. An associate might note that per-revision billing is broad. But the document sets no rate, no volume estimate and no competing definition. A per-revision unit priced at a correspondingly low rate would not hurt Fousert. The actual problem has three parts that all come from the unseen Order Form: its narrower definition of \"Project\" as a contracted installation, the $42.00 price, and the estimate of 2,400 installations a year. Only those show that the Agreement's definition overrides what the parties priced and multiplies Fousert's fees. This document alone does not show that inconsistency or the harm."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Order Form §4.2: \"Upon expiration of the Initial Subscription Term, the Subscription Term shall automatically renew for successive thirty-six (36) month renewal terms (each, a \"Renewal Term\") unless either party gives the other written notice of non-renewal at least ninety (90) days before the end of the then-current Initial Subscription Term or Renewal Term.\" §4.1 sets a 12-month Initial Subscription Term. Agreement §13.2: \"The Subscription Term under each Order Form shall renew, if at all, in accordance with the renewal and non-renewal provisions set out in that Order Form.\"",
+            "reason": "The problem is present and still actionable. The Initial Subscription Term runs from April 1, 2026 to March 31, 2027. If Fousert does not give notice of non-renewal by about December 31, 2026, the subscription renews for 36 months rather than another 12. The Agreement defers to the Order Form on renewal (§13.2), so nothing overrides this. Amendment No. 1 makes Permit Automation coterminous with the Subscription Term, so that module is drawn into the three-year renewal as well. The renewal also extends the Term, and the §3.5 exclusivity runs for the Term plus 24 months. That bars Fousert from using any Competing Product in the US and Canada, which is significant now that Licensor is being acquired by Solmerra, the parent of a competing installer. The §3.5 fee cap limits price increases to 5% but does not cure the lock-in. The latest date in the folder is November 12, 2026, so the 90-day window is still open. Nothing shows that Fousert has given notice or accepted a renewal."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 3.5: \"Customer shall not, during the Term and for twenty-four (24) months thereafter, directly or indirectly, use, license, subscribe to, evaluate, pilot or develop, or engage any third party to develop, any Competing Product in the Territory.\" Section 1.4: \"'Competing Product' means any software, platform, application or service ... that provides any functionality offered by Licensor or any of its Affiliates in any product or service, now or in the future.\" Section 1.19: \"'Territory' means the United States and Canada.\" Section 2.3: \"amendments, then the Agreement, then Order Forms, then Statements of Work.\"",
+            "reason": "Fousert, as Customer, is the party bound by the covenant, so the risk falls on the client. Read together, the definitions make the covenant reach any functionality Licensor or its Affiliates offer, now or later. That covers CRM, proposal, financing and similar tools. It applies across the US and Canada and runs for 24 months after the Term ends (Section 13.7 confirms 3.5 survives). The negotiated deal in Order Form Section 5.1 is narrower: \"solar PV design and shade-analysis software in Delaware, Maryland and New Jersey.\" However, Section 2.3 ranks the Agreement above Order Forms, so the broader Agreement clause controls in any conflict. The Order Form does not cure the problem. Amendment No. 1 does not touch Section 3.5. The November 2026 assignment letter makes the problem worse. After the Merger, Laikoun's Affiliates will include Solmerra Digital (distributed-energy software and data services) and Solmerra Home Energy (a residential solar installer). That widens what counts as 'functionality offered by ... Affiliates.' The Agreement is in force and the covenant is ongoing. The client has accepted nothing that settles the point, so the problem is live and actionable."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 15.3: \"Licensor may assign or transfer this Agreement, in whole or in part, without the consent of Customer, to any Affiliate or to any person acquiring all or any portion of Licensor's business, assets or equity, whether by merger, sale of stock, sale of assets, reorganization or otherwise. Licensor shall give Customer written notice of any such assignment or transfer.\" Section 15.1 makes consent mutual \"except as permitted under Section 15.3.\"",
+            "reason": "The problem is present and still actionable for Fousert.\n\n- **What the clauses do:** Section 15.1 looks mutual, but Section 15.3 lets Licensor alone assign without consent to any Affiliate or acquirer. The only condition is notice. There is no competitor carve-out, no assignee data-protection undertaking, and no Customer termination or exit right on assignment.\n- **How it plays out here:** Laikoun's November 3, 2026 letter relies on Section 15.3 to assign the Agreement, Order Form, SOW, Side Letter and Amendment to Solmerra Digital. Solmerra Digital is an affiliate of Solmerra Home Energy, a residential installer competing with Fousert in Delaware, Maryland and New Jersey. The letter says no consent is required.\n- **Why it hurts Fousert:** The assignee would hold Fousert's Customer Data, including Homeowner, pipeline, proposal and pricing data, as \"Licensor.\" Fousert has no exit right in the meantime:\n  - Section 3.5 bars Fousert from using any Competing Product for the Term plus 24 months.\n  - Order Form Section 4.2 renews for 36-month terms.\n  - Amendment No. 1 removed data-security breaches from the liability cap exclusions.\n- **Nothing cures it:** Section 7's use restrictions bind the assignee, but they do not restore consent or an exit. No document records Fousert's consent, waiver or acceptance; the acknowledgment block is unsigned and would confirm receipt only.\n- **Still open:** Closing is expected about December 15, 2026, and the assignment would take effect January 1, 2027. Both dates are after the latest dates in the folder, so Fousert can still object, negotiate, or seek protections."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F4 ('amendments, then the Agreement, then Order Forms, then Statements of Work'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

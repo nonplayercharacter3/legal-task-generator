@@ -1,0 +1,148 @@
+{
+  "matter_id": "s108-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 63
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA §9.5(b): \"The Deductible and the limitation set forth in Section 9.5(a) shall not apply to Losses based upon, arising out of, with respect to or by reason of ... (iii) any Pre-Closing Pollution Liabilities.\" SPA §1.1: \"'Pre-Closing Pollution Liabilities' has the meaning set forth in the Side Letter.\" Side Letter §2.1: \"For the purposes of this Side Letter and the Purchase Agreement, 'Pre-Closing Pollution Liabilities' means solely the claims listed in Annex A.\" SPA §11.12: \"the following order of precedence shall apply: the Side Letter, then the Stock Purchase Agreement, then other Transaction Documents.\"",
+            "reason": "Vobair is the Buyer and the indemnified party, so it bears the harm. The uncapped carve-out in SPA §9.5(b) and the §9.2(c) indemnity both turn on a term the SPA hands off to the Side Letter. The Side Letter limits that term to the three Annex A claims (Kestrel Brae, Kestrel Fenwick and Kestrel Hollin). The narrowing is not limited to the Side Letter itself. Its definition says expressly that it applies 'for the purposes of ... the Purchase Agreement', and SPA §11.12 gives the Side Letter precedence. As a result, any unknown or undisclosed pre-Closing discharge, MARPOL or OPA claim against the nine tankers can only be recovered under §9.2(a) as a breach of the §4.17 representations. That route has three limits: the 0.75% Deductible, the 10% cap, and a survival period running only to the Escrow Release Date, which is 120 days after Closing. Prior draft v3 shows Buyer had bargained for broad 'Pre-Closing Environmental Matters ... whether or not disclosed', and that version was uncapped and survived for the statute of limitations. Nothing in the folder cures the narrowing. The folder also does not show that Closing has occurred or that the Buyer has accepted the result. The issue therefore remains a live and material problem for the client: it can be renegotiated before Closing or asserted in interpretation afterwards.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Pre-Closing Pollution Liabilities\" has the meaning set forth in the Side Letter.\" / \"'Side Letter' means the letter agreement ... relating to certain pollution claims affecting the Vessels.\" / Section 9.5(b): \"The Deductible and the limitation set forth in Section 9.5(a) shall not apply to Losses ... by reason of ... (iii) any Pre-Closing Pollution Liabilities.\" / Section 11.12: \"the Side Letter, then the Stock Purchase Agreement, then other Transaction Documents.\"",
+                "reason": "On its own, the SPA shows four things. The pollution carve-out from the 10% cap rests entirely on a term defined in the Side Letter. The Side Letter is described as covering only 'certain pollution claims'. The Side Letter prevails under Section 11.12. Unlisted pollution exposure would otherwise fall under the Section 4.17 representations, which are subject to the cap. A careful associate could therefore flag a drafting risk: the carve-out's scope cannot be confirmed from the SPA and may be narrow. However, read alone, the SPA's structure suggests the carve-out leaves pre-Closing pollution exposure uncapped, which favours Buyer. The actual problem, that the definition is limited to the three known claims in Annex A and leaves unknown discharges and MARPOL claims inside the cap, can only be seen in the Side Letter's Section 2 and Annex A. The SPA alone does not show that the definition is narrow or that Buyer is harmed."
+              },
+              "side_letter_pollution_claims.md": {
+                "findable": false,
+                "evidence": "\"For the purposes of this Side Letter and the Purchase Agreement, \"Pre-Closing Pollution Liabilities\" means solely the claims listed in Annex A (each, an \"Annex A Claim\").\"",
+                "reason": "The side letter alone shows that 'Pre-Closing Pollution Liabilities' is defined narrowly, as solely the three Annex A claims, and that this definition is meant to reach into the Purchase Agreement. A careful associate might ask why it says 'solely'. But the letter never mentions the 10% general cap, the Section 9.5(b) carve-out, or the precedence clause in SPA Section 11.12. Its only link between the term and Seller's payment obligations is a reference to Section 9.6 payment mechanics. Read alone, the definition looks like an ordinary scope clause for managing and indemnifying known claims, which on its face benefits Buyer. The harm, that unknown or unlisted pre-Closing pollution exposure falls back under the cap, only appears once you know the SPA uses this term to define an uncapped carve-out and that the side letter's definition controls. That comes from the SPA, which was not provided."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA Section 9.1: \"the representations and warranties of Seller contained in this Agreement, other than the Fundamental Representations, including the representations and warranties set forth in Section 4.10 (Material Contracts), Section 4.12 (Vessels), Section 4.13 (Classification and Condition of the Vessels) and Section 4.17 (Environmental Matters), shall survive the Closing until the Escrow Release Date.\" SPA Section 1.1: \"'Escrow Release Date' has the meaning set forth in the Escrow Agreement.\" Escrow Agreement Section 1.1: \"'Escrow Release Date' means the date that is 120 days after the Closing Date.\" SPA Section 9.4(d): \"Any claim for which such notice is not given before the expiration of the applicable survival period shall be irrevocably barred.\"",
+            "reason": "Read together, the two documents cut off Buyer's indemnity claims for all general reps about 120 days after Closing. That covers vessel condition and latent defects, class, port-state control, material contracts and unknown environmental matters. Missing the window bars the claim outright. Four months is too short for findings at the next drydock to surface; for example, the Kestrel Fenwick intermediate survey is scheduled for Q3 2026. The same applies to latent hull and machinery defects, charterer performance claims and new pollution claims. The documents do not cure this. Section 9.2(c) and the Side Letter extend survival only for the three listed Annex A pollution claims, and only Fundamental Reps, Tax reps and covenants survive longer. The prior draft left general survival as '[●] months', which suggests the 120-day cross-reference was not deliberately negotiated as a survival period. The point remains actionable: the folder shows no Closing has occurred, and the Escrow Agreement is still unexecuted (checklist status 'F', date [●]). Buyer can therefore still seek a fixed survival period in the SPA, for example 18–24 months, or a longer escrow term.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.1: \"the representations and warranties of Seller contained in this Agreement, other than the Fundamental Representations, including the representations and warranties set forth in Section 4.10 (Material Contracts), Section 4.12 (Vessels), Section 4.13 (Classification and Condition of the Vessels) and Section 4.17 (Environmental Matters), shall survive the Closing until the Escrow Release Date.\" Section 1.1: \"'Escrow Release Date' has the meaning set forth in the Escrow Agreement.\"",
+                "reason": "The SPA alone shows three things. Survival of the general representations, including the vessel, class, environmental and material contracts reps, is tied to the Escrow Release Date. That date is defined only by reference to the Escrow Agreement. Under Section 9.4(d), claims not noticed before survival ends are irrevocably barred. Tying survival to escrow release is a common structure. Nothing in the SPA states how long after Closing that date falls. The harm is that Buyer has only about four months, which is too short for latent hull and machinery defects, drydock class findings or port-state detentions to come to light. That depends on the 120-day definition in Escrow Agreement Section 1.1, which is not in this document. A careful associate might note that the survival period is set outside the SPA and should be checked. They could not tell from the SPA alone that it is too short or that it hurts Buyer."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Escrow Release Date\" means the date that is 120 days after the Closing Date; ... (a) Claim Notice. At any time before 5:00 p.m. Eastern Time on the Escrow Release Date, Buyer may deliver to Seller and the Escrow Agent a written notice ... that (i) states that Buyer ... claims an amount from the Escrow Fund under Article IX of the Purchase Agreement",
+                "reason": "This document alone shows that the Escrow Release Date is 120 days after Closing. It also shows that Buyer must deliver Claim Notices against the escrow fund before that date. A careful reader could see that Buyer's access to the escrow fund ends after about four months. Nothing here ties the survival of the Purchase Agreement representations to the Escrow Release Date, and nothing says that un-noticed indemnity claims are barred. Read alone, Buyer might still bring indemnity claims directly against Seller after the escrow is released. The harm described, that the general vessel, classification, environmental and contract representations expire at 120 days and late claims are barred, depends on SPA Sections 1.1, 9.1 and 9.4, which are not provided."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 8.3: \"Assignor may assign, delegate or otherwise transfer this Agreement or any of its rights or obligations under it, in whole or in part, including the license granted in Section 5.1, to any Person without the consent of Assignee.\"",
+            "reason": "Section 8.3 lets Reidour transfer the perpetual, irrevocable, royalty-free license back of the Software to any Person without Kestrel Bay's consent. Kestrel Bay is the Company Buyer is acquiring, so this hurts Buyer. Assignee's own assignment rights are, by contrast, limited and need consent outside defined cases. Nothing in the folder cures this. The Section 5.1 'internal business purposes of Assignor and its Affiliates' limit would attach to the transferee as the new licensee, so a competing tanker operator could use the Software and Source Code internally. The SPA Section 6.9 non-compete binds only Seller and its Affiliates for three years, not an unrelated transferee. The SPA Section 6.8 confidentiality covenant does not restrict who can take the license. The 'in part' language also lets the license be split from Assignor's confidentiality and responsibility obligations. The IP Assignment Agreement is unsigned (Effective Date [●]; checklist status 'F', closing not yet occurred), and Buyer has a contractual role in agreeing its form under the SPA definition. The point can therefore still be raised and negotiated."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Side Letter Section 6.1: \"This Side Letter, and any dispute, controversy or claim (whether contractual or non-contractual) arising out of or in connection with it, including any question regarding its existence, validity, interpretation, performance or termination, shall be governed by and construed in accordance with the laws of England and Wales.\" Section 6.2: \"Any dispute, controversy or claim arising out of or in connection with this Side Letter ... shall be referred to and finally resolved by arbitration in London in accordance with the Arbitration Act 1996 and the London Maritime Arbitrators Association Terms...\" SPA Section 11.8 applies Delaware law to \"all matters, claims or causes of action arising out of or relating to this Agreement, the Transaction Documents\". Section 11.9 requires these to be \"instituted exclusively in the Court of Chancery of the State of Delaware\". Section 11.12 provides: \"In the event of any conflict or inconsistency among the Transaction Documents, the following order of precedence shall apply: the Side Letter, then the Stock Purchase Agreement\".",
+            "reason": "The conflict is real. The SPA expressly lists the Side Letter as a Transaction Document and applies Delaware law and exclusive Chancery jurisdiction to it. The Side Letter, however, chooses English law and LMAA arbitration in London, and SPA Section 11.12 makes the Side Letter prevail. Nothing in the folder cures the conflict. The problem is not confined to the Side Letter's own terms. The Side Letter's definition of \"Pre-Closing Pollution Liabilities\" applies expressly \"for the purposes of this Side Letter and the Purchase Agreement\". That definition decides what falls within the uncapped Seller indemnity under SPA Sections 9.2(c) and 9.5(b)(iii). Disputes over the scope of the Annex A Claims (Section 2.2), Seller's payment obligations (Section 4.6) and recoveries would therefore go to London arbitration under English law. Related SPA indemnity, escrow and cap disputes would go to Delaware Chancery. This hurts Buyer, the firm's client. Buyer is the party claiming the pollution indemnity, so it faces parallel proceedings, possibly inconsistent results on the same liability, and a threshold fight over forum. The issue remains actionable: the matter is pre-Closing, the July 31, 2026 outside date applies, and the Side Letter can be amended by written agreement under Section 7.7. The folder shows no acceptance or waiver of the split forums."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F3, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": [
+          "criterion C5 asks for the whole ranking in fact F8 ('Side Letter, then the Stock Purchase Agreement, then other Transaction Documents'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.085,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
