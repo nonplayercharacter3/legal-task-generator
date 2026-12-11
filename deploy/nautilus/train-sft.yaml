@@ -1,0 +1,66 @@
+# M6 training Job (docs/autopilot/pilot_finetune.md): QLoRA SFT of Qwen3.8-27B on an `ltg export`, one A100 80GB.
+# The pod downloads this public repo at REF (code and the committed run folders, no ConfigMap), runs `ltg export`
+# over RUNS, then deploy/nautilus/train_sft.py. Adapters and log.jsonl go to PVC ltg-hf-cache under OUT, where the
+# vLLM eval pod (vllm-qwen.yaml) can serve them; base weights (about 54 GB) download to the pod's own disk.
+# Defaults are arm B (v1 control, 63 train and 5 dev tasks, at most about 25k tokens, so plain mode at 32k).
+# Arm A: set RUNS to the passing version's folders, OUT=/cache/ltg-sft/arm-a, SEQ=65536, OFFLOAD=1, memory 112Gi.
+#
+# A Job whose command ends on its own (NRP rule: no sleep anywhere). backoffLimit 1: a preempted pod retries and
+# resumes after the last saved epoch.
+#   kubectl apply -n ecepxie -f deploy/nautilus/train-sft.yaml
+#   kubectl logs -n ecepxie -f job/ltg-train-sft | grep event     # data, loaded, model, step, epoch, done
+#   kubectl delete -n ecepxie -f deploy/nautilus/train-sft.yaml   # when done (adapters stay on the PVC)
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ltg-train-sft
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 43200     # counts queue time too; arm B trains in about 1.5 hours
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: nvidia.com/gpu.product
+                    operator: In
+                    values: [NVIDIA-A100-SXM4-80GB, NVIDIA-A100-80GB-PCIe]
+      containers:
+        - name: train
+          image: pytorch/pytorch:2.14.1-cuda13.0-cudnn9-devel
+          command: ["bash", "-c"]
+          args:
+            - |
+              set -e
+              pip install -q --break-system-packages "transformers==5.27.0" peft trl bitsandbytes accelerate flash-linear-attention
+              mkdir -p /work/src
+              python -c "import io, sys, tarfile, urllib.request; tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen(sys.argv[1]).read())).extractall('/work/src')" "https://codeload.github.com/nonplayercharacter3/legal-task-generator/tar.gz/$REF"
+              cd /work/src/legal-task-generator-*
+              python -m ltg export --runs $RUNS --out /work/data --include-unsolved --include-held --include-pending
+              DATA=/work/data python deploy/nautilus/train_sft.py
+          env:
+            - {name: REF, value: main}
+            - {name: RUNS, value: "runs/pilot*_nrp runs/pilot12_vllm runs/pilot*_gen"}
+            - {name: MODEL, value: Qwen/Qwen3.8-27B}
+            - {name: OUT, value: /cache/ltg-sft/arm-b-v1}
+            - {name: SEQ, value: "32768"}
+            - {name: EPOCHS, value: "3"}
+            - {name: ACCUM, value: "8"}
+            - {name: LR, value: "1e-4"}
+            - {name: HF_HOME, value: /work/huggingface}
+          resources:
+            # 64Gi loaded the model in fit test 1; plain mode keeps activations on the GPU
+            requests: {nvidia.com/a100: 1, cpu: "8", memory: 64Gi, ephemeral-storage: 100Gi}
+            limits: {nvidia.com/a100: 1, cpu: "8", memory: 64Gi, ephemeral-storage: 100Gi}
+          volumeMounts:
+            - {name: work, mountPath: /work}
+            - {name: cache, mountPath: /cache}
+      volumes:
+        - name: work
+          emptyDir: {sizeLimit: 90Gi}
+        - name: cache
+          persistentVolumeClaim: {claimName: ltg-hf-cache}
