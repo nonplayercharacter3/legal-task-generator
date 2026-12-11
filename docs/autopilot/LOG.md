@@ -693,3 +693,11 @@ Dated, append-only. One entry per iteration.
 - Decision: (b)+(c) base = M3 `s1`; only the adapter runs. Started `runs/m6/eval_b.sh 8` (PID 9411): pod, adapter,
   8 smallest LAB slice tasks (376 criteria), tag `m6b`.
 - #77 unanswered; lab mate silent on #36.
+
+## 2026-12-11 09:00, iteration 79
+- M6 (b) chunk 1 ended at 08:35 having scored nothing: every LAB task died on vLLM's 400 "auto tool choice requires
+  --enable-auto-tool-choice and --tool-call-parser". The pod had never served LAB's harness (M3 used NRP). PR #85 adds
+  `--enable-auto-tool-choice --tool-call-parser=qwen3_coder` (the Qwen3.8 chat template writes `<tool_call><function=...>`
+  XML); CI green, merged. The 8 partial `m6b` result folders (transcript and config only) moved to
+  `runs/_trash/2026-12-11/m6b_chunk1_400/`. Chunk 1 restarted 09:00 (PID 37239, `runs/m6/eval_b1b.log`).
+- #77 still unanswered; lab mate silent (#36 open, assigned).
