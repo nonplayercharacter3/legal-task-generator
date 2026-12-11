@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-11 13:00, autopilot iteration 80.
+Last updated: 2026-12-11 14:10, autopilot iteration 81.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -32,12 +32,15 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- M6 (b) chunk 1, third try, `runs/m6/eval_b.sh 8` (PID 55523, log `runs/m6/eval_b1c.log`, started 12:52).
-  Second try (09:00) hung 4 h: the pod landed on node-2-2.sdsc, which failed CUDA init (error 919, a bad GPU node,
-  not our config), and the script waited for "ready" forever. The script (local, `runs/m6/`) now keeps the pod off
-  that node, exits if the pod terminates, and retries `apply` every 10 min for up to 8 h: at 12:52 the namespace's
-  A100 quota was full (12 of 12, other users). After apply: weights load about 26 min, then about 3 h of LAB tasks.
-  If it ends with "gave up", the quota stayed full all day: try again at night.
+- M6 (b) chunk 1, fifth try, `runs/m6/eval_b.sh 8` (PID 86643, log `runs/m6/eval_b1e.log`, started 13:57).
+  Tries 2 to 4 (09:00 to 13:41) all died at CUDA init with error 919 on SDSC A100 SXM nodes (node-2-2, node-1-3,
+  node-1-4; same driver 620.70.10 as every other A100 node, so a fault on SDSC's side today, not our config; crash
+  logs `runs/m6/vllm_crash_*.log`). The script now keeps the pod off all 7 SDSC nodes, so it can only land on the
+  us-west PCIe A100s (Fullerton gpu07/08, SDSU gpu-05 to 08); any node it crashes on is added to the exclusion list
+  and the pod retried (up to 6 crashes). At 14:05 it was Pending (those nodes full). Pending holds no GPU, but the
+  script waits for it with no time limit: if it is still Pending tonight, leave it; if Pending past 2026-12-12 09:00,
+  kill it, delete the pod, and try SDSC again (drop the SDSC names from `BAD`). After it starts: weights load
+  about 26 min (longer from Fullerton/SDSU), then about 3 h of LAB tasks.
   The script loads `arm-b-v1` epoch 3, runs the 8 smallest LAB contracts and corporate-ma tasks (376 criteria)
   through `lab_run.py` with tag `m6b` (`runs/m6/lab_chunk.py`), deletes the pod.
   Then chunks 2 and 3 the same way (`runs/m6/eval_b.sh 8`; skips tasks with `scores.json`): 12 more (b), then 10 (c).

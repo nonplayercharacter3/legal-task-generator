@@ -711,3 +711,14 @@ Dated, append-only. One entry per iteration.
   yaml (server dry run accepted the spec), exit on a terminated container, `apply` retried every 10 min for 8 h.
 - Restart at 12:52 (PID 55523, `runs/m6/eval_b1c.log`): A100 quota full, 12 of 12 used by other pods; retrying.
 - #77 unanswered; lab mate silent (#36 open, assigned, body current).
+
+## 2026-12-11 14:10, iteration 81
+- M6 (b) chunk 1, try 3 (12:52): the pod got an A100 at 13:30 on node-1-3.sdsc and its container died after 76 s; the
+  script deleted it before logs were kept. The script now saves `kubectl logs` on a crash. Try 4 (13:39) died the
+  same way on node-1-4.sdsc: `cudaGetDeviceCount()` error 919, as node-2-2 in the morning. All A100 nodes report
+  driver 620.70.10 / CUDA 13.5, so not a driver mismatch with the vLLM 0.30 image; 3 of 7 SDSC SXM nodes failing
+  points to a fault on SDSC's side. PR #85's tool-parser flags are still unverified on a running pod (no pod got
+  past CUDA init since).
+- Try 5 (13:57, PID 86643, `runs/m6/eval_b1e.log`): script keeps the pod off all SDSC nodes (us-west PCIe A100s
+  only, Fullerton and SDSU) and retries with the crashing node excluded. Pending at 14:05 (those nodes full).
+- #77 no answer; lab mate quiet on #36 since 2026-12-06.
