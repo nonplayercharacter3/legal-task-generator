@@ -18,12 +18,18 @@ from build_handoff import main as build_main  # noqa: E402
 
 
 class _Judge(BaseHTTPRequestHandler):
-    """An OpenAI-compatible endpoint that answers as the fake model's judge."""
+    """An OpenAI-compatible endpoint that answers as the fake model's judge, or as model "cand" with a fixed memo."""
+
+    cand: list = []
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         system, user = (m["content"] for m in body["messages"])
-        reply = json.dumps({"choices": [{"message": {"content": FakeModel().complete("judge", system, user)}, "finish_reason": "stop"}]})
+        if body["model"] == "cand":  # a candidate model served for --endpoint: a cut-off memo
+            _Judge.cand.append(body)
+            reply = json.dumps({"choices": [{"message": {"content": "Memo"}, "finish_reason": "length"}]})
+        else:
+            reply = json.dumps({"choices": [{"message": {"content": FakeModel().complete("judge", system, user)}, "finish_reason": "stop"}]})
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.end_headers()
@@ -69,6 +75,17 @@ def test_handoff_folder_and_grader(tmp_path):
                             "--judge-url", f"http://127.0.0.1:{srv.server_port}/v1", "--judge-model", "fake",
                             "--json-output-file", str(res)], check=True, capture_output=True, cwd=tmp_path)
             results[kind] = json.loads(res.read_text())
+        # --endpoint: memos generated on a served model, greedy, kept even when cut off, then graded and saved
+        url = f"http://127.0.0.1:{srv.server_port}/v1"
+        res = tmp_path / "cand.out.json"
+        subprocess.run([sys.executable, str(out / "grade/evaluate.py"), "--endpoint", url, "--endpoint-model", "cand",
+                        "--max-new-tokens", "77", "--judge", "openai", "--judge-url", url, "--judge-model", "fake",
+                        "--json-output-file", str(res)], check=True, capture_output=True, cwd=tmp_path)
+        assert len(_Judge.cand) == len(grade)
+        assert all(b["temperature"] == 0.0 and b["max_tokens"] == 77 and len(b["messages"]) == 2 for b in _Judge.cand)
+        assert json.loads(res.read_text())["n"] == len(grade)
+        saved = [json.loads(l) for l in res.with_suffix(".responses.jsonl").read_text().splitlines()]
+        assert sorted(r["task_id"] for r in saved) == sorted(matters) and {r["response"] for r in saved} == {"Memo"}
     finally:
         srv.shutdown()
     assert results["gold"]["accuracy"] == 1.0 and results["gold"]["n"] == len(grade)

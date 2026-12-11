@@ -14,6 +14,9 @@ of the generator's code: the judge prompt and grading rule are imported from it,
 
     python evaluate.py --model-path <dir> --json-output-file out.json
     python evaluate.py --responses memos.jsonl ...      grade memos written elsewhere ({"task_id", "response"} per line)
+    python evaluate.py --endpoint http://localhost:8000/v1 --endpoint-model <name> ...
+                                                        generate on an OpenAI-compatible server (vLLM, base model or a
+                                                        LoRA adapter by its served name), same greedy decoding
 
 Judge: `--judge sdk` (Claude through the Claude Agent SDK on this machine's Claude Code login, the generator's own
 judge) or `--judge openai --judge-url <base>/v1 --judge-model <id> [--judge-key-env VAR]` (any OpenAI-compatible
@@ -23,10 +26,12 @@ endpoint). Only the judge calls a model API; the candidate runs locally.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import re
 import sys
 import time
+import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -44,6 +49,9 @@ def parse_args(argv=None) -> argparse.Namespace:
     src = p.add_mutually_exclusive_group(required=True)
     src.add_argument("--model-path", help="model directory or hub id; memos are generated with transformers")
     src.add_argument("--responses", help="JSONL of {task_id, response}: grade these memos instead of generating")
+    src.add_argument("--endpoint", help="base URL ending in /v1 of an OpenAI-compatible server; memos are generated there")
+    p.add_argument("--endpoint-model", help="--endpoint: the served model or LoRA adapter name")
+    p.add_argument("--concurrency", type=int, default=4, help="--endpoint: memos generated at once")
     p.add_argument("--data", default=str(HERE / "dev.jsonl"), help="the grader's tasks")
     p.add_argument("--limit", type=int, default=-1, help="tasks to grade from the front of the file; -1 grades all")
     p.add_argument("--json-output-file", default=None)
@@ -83,6 +91,22 @@ def generate(model_path: str, tasks: list[dict], max_new_tokens: int, dtype: str
     return out
 
 
+def generate_endpoint(url: str, model: str, tasks: list[dict], max_new_tokens: int, concurrency: int) -> dict[str, str]:
+    def one(t):
+        body = json.dumps({"model": model, "messages": t["messages"], "temperature": 0.0, "max_tokens": max_new_tokens}).encode()
+        req = urllib.request.Request(url.rstrip("/") + "/chat/completions", data=body, headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=3600) as r:
+            # a memo cut off at max_new_tokens is graded as it stands, as in local generation
+            return t["task_id"], json.load(r)["choices"][0]["message"]["content"] or ""
+
+    out = {}
+    with concurrent.futures.ThreadPoolExecutor(concurrency) as ex:
+        for n, (tid, memo) in enumerate(ex.map(one, tasks), 1):
+            out[tid] = memo
+            print(f"  generated {n}/{len(tasks)}", flush=True)
+    return out
+
+
 def grade(tasks: list[dict], responses: dict[str, str], judge) -> dict:
     rows = []
     for t in tasks:
@@ -107,8 +131,16 @@ def main(argv=None) -> int:
     if a.responses:
         lines = Path(a.responses).read_text(encoding="utf-8").splitlines()
         responses = {r["task_id"]: r["response"] for r in map(json.loads, filter(str.strip, lines))}
+    elif a.endpoint:
+        if not a.endpoint_model:
+            raise SystemExit("--endpoint needs --endpoint-model")
+        responses = generate_endpoint(a.endpoint, a.endpoint_model, tasks, a.max_new_tokens, a.concurrency)
     else:
         responses = generate(a.model_path, tasks, a.max_new_tokens, a.dtype)
+    if a.json_output_file and not a.responses:  # keep the memos, so a judge failure costs no regeneration
+        saved = Path(a.json_output_file).with_suffix(".responses.jsonl")
+        saved.parent.mkdir(parents=True, exist_ok=True)
+        saved.write_text("".join(json.dumps({"task_id": k, "response": v}, ensure_ascii=False) + "\n" for k, v in responses.items()))
     metrics = grade(tasks, responses, judge)
     metrics["seconds"] = round(time.time() - t0)
     print(json.dumps({k: v for k, v in metrics.items() if k != "tasks"}, indent=2))
