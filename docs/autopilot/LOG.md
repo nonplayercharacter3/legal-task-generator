@@ -644,3 +644,7 @@ Dated, append-only. One entry per iteration.
 - v1 data in a clean clone (`ltg export` over pilot7-27 _nrp, pilot12_vllm, pilot29-44 _gen, all labels): 63 train,
   5 dev, 9 test; user plus memo 7,788 to 18,079 words (about 25k tokens at most), so arm B runs in plain mode at 32k.
 - #77 still unanswered; no open PRs; lab mate silent on #36.
+- PR #81 merged (225daca): `deploy/nautilus/train-sft.yaml` + `train_sft.py`, QLoRA SFT Job that downloads the repo
+  tarball at `REF`, runs `ltg export` (download and export checked locally: 63/5/9), trains with memo-only loss, saves
+  adapters per epoch on PVC `ltg-hf-cache`. Arm B applied 01:34, Pending: 17 nodes short of A100, the rest busy or
+  not matching. Deadline 12 h including queue.

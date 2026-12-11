@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-11 01:05, autopilot iteration 73.
+Last updated: 2026-12-11 01:50, autopilot iteration 74.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -27,16 +27,17 @@ agent. Full definition of done: PROMPT.md.
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); only #77 left
 - [ ] M5 250 tasks on the passing version, test split at least 30
-- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA since 2026-12-07); fit tests 1 and 2 ran out of memory (even 8k) because the script left the model in eval mode, so gradient checkpointing never ran; fixed by PR #80 (`model.train()`), fit test 3 queued
+- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) queued 01:34
 - [ ] M7 Handoff package and notes for Pengtao
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- M6 fit test 3, Job `ltg-fit-test` in `ecepxie`, applied 00:45 (PR #80 merged c4c2538), running since about 00:34 pod time; 01:05 log shows `training True checkpointing True`, first step (16k) in progress. Runs plain 16k,
-  32k, 64k, then offload 64k. Read with `kubectl logs -n ecepxie job/ltg-fit-test | grep -E
-  "loaded|training|seq|RESULT"` (the `training True checkpointing True` line confirms the fix); then
-  `kubectl delete -n ecepxie -f deploy/nautilus/fit-test.yaml`. Fit test 2 log (OOM at 8k, peak 77.6 GiB, then the
-  pod OOMKilled on CPU in the offload run) is in LOG.md.
+- M6 arm B training, Job `ltg-train-sft` in `ecepxie`, applied 2026-12-11 01:34, Pending (all A100s busy;
+  `activeDeadlineSeconds` 12 h counts queue time). Once running: about 10 min setup, then about 25 min per epoch,
+  3 epochs. Read with `kubectl logs -n ecepxie job/ltg-train-sft | grep event`; adapters and `log.jsonl` land on PVC
+  `ltg-hf-cache` under `/cache/ltg-sft/arm-b-v1/`. Check GPU use above 40% in the first 10 minutes of training
+  (`kubectl exec ... nvidia-smi`). Delete the Job when `done` is logged (adapters stay on the PVC). If it hits the
+  deadline still Pending, re-apply and note the queue time; two days of failing to schedule = `needs-sirui`.
 
 ## M4 v5 level 1 (2026-12-10)
 - Referee audit, 10 random post-drop v5 tasks (`--seed 5`, `docs/research/referee_audit_v5_s97-108.json`): 9 of 10
@@ -78,7 +79,8 @@ audit 3 of 4 clean (background-fact criteria). Detail and earlier rejections in 
 2. Then decide M4 with #77's answer: A and level 1 pass -> M5 (batches on v5 with `ltg batch`); level 1 miss on
    background-fact or one-route items -> v6 per the 12-08 rule, but only after #77 is answered. No answer yet: keep
    v5 batches off; do M6 and M7 preparation.
-3. Fit test 3: read it; if plain or offload fits 64k, write arm B's training Job (v1 control) per `pilot_finetune.md`.
+3. Arm B training (see Running jobs). Next M6 step after it: base-model and arm B evals on the vLLM pod with
+   `--enable-lora` (serve the adapter from the PVC); write the eval Job/pod changes while training runs.
 4. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).
 
 ## Needs Sirui
