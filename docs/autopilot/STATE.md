@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-11 17:00, autopilot iteration 82.
+Last updated: 2026-12-12 08:45, autopilot iteration 83.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -32,22 +32,18 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- M6 (b) chunk 1, fifth try, `runs/m6/eval_b.sh 8` (PID 86643, log `runs/m6/eval_b1e.log`, started 13:57).
-  Tries 2 to 4 (09:00 to 13:41) all died at CUDA init with error 919 on SDSC A100 SXM nodes (node-2-2, node-1-3,
-  node-1-4; same driver 620.70.10 as every other A100 node, so a fault on SDSC's side today, not our config; crash
-  logs `runs/m6/vllm_crash_*.log`). The script now keeps the pod off all 7 SDSC nodes, so it can only land on the
-  us-west PCIe A100s (Fullerton gpu07/08, SDSU gpu-05 to 08); any node it crashes on is added to the exclusion list
-  and the pod retried (up to 6 crashes). At 14:05 it was Pending (those nodes full). Pending holds no GPU, but the
-  script waits for it with no time limit: if it is still Pending tonight, leave it; if Pending past 2026-12-12 09:00,
-  kill it, delete the pod, and try SDSC again (drop the SDSC names from `BAD`). 17:00: still Pending (3 h 14 min),
-  namespace A100 quota 12/12 in use by other lab pods, only 2 nodes match and both are full; a network drop at 16:20
-  made kubectl fail for a few calls but the script kept waiting. After it starts: weights load
-  about 26 min (longer from Fullerton/SDSU), then about 3 h of LAB tasks.
-  The script loads `arm-b-v1` epoch 3, runs the 8 smallest LAB contracts and corporate-ma tasks (376 criteria)
-  through `lab_run.py` with tag `m6b` (`runs/m6/lab_chunk.py`), deletes the pod.
-  Then chunks 2 and 3 the same way (`runs/m6/eval_b.sh 8`; skips tasks with `scores.json`): 12 more (b), then 10 (c).
-  Before a rerun, delete any `results/<task>/qwen3-small-low/m6b/scores.json` with `n_grading_errors > 0`.
-  If it died: `kubectl delete pod -n ecepxie ltg-vllm-qwen` (6 h deadline ends it anyway).
+- M6 (b) chunk 1, sixth try, `runs/m6/eval_b.sh 8` (PID 31734, log `runs/m6/eval_b1f.log`, started 2026-12-12 08:43).
+  Try 5 got a pod at 22:36 and ran 8 LAB tasks 23:02 to 02:05, but every task died with `APIConnectionError` after
+  4 to 11 turns (kubectl port-forward dropping) and none was scored: 0 judge calls, no Claude usage. Both curl lines
+  (adapter load, model list) printed nothing, so there was no proof the adapter was served. Fixes: PR #86 (client
+  retries 30 times on the pod, about 4 min); the script now waits for `/v1/models`, loads the adapter and exits
+  (deleting the pod) unless `arm-b-v1` is listed. Partial `m6b` folders moved to `runs/_trash/2026-12-12/m6b_chunk1/`.
+  Node exclusion is now just the three SDSC nodes that crashed (node-1-3, node-1-4, node-2-2). A100 quota was 12/12
+  at 08:40, so expect Pending for hours. When ready: "adapter served" in the log, then about 3 h of LAB tasks plus
+  Opus judging (the only heavy Opus job running). Check: `grep -E 'adapter|ready|done|crash' runs/m6/eval_b1f.log`,
+  then `find runs/lab_root/results -path '*m6b/scores.json'`. If "adapter not served": read the load reply in the
+  log and fix before retrying. Before a rerun, delete any m6b `scores.json` with `n_grading_errors > 0`.
+  Then chunks 2 and 3 the same way (12 more (b), then 10 (c)).
 
 ## M4 v5 level 1 (2026-12-10)
 - Referee audit, 10 random post-drop v5 tasks (`--seed 5`, `docs/research/referee_audit_v5_s97-108.json`): 9 of 10

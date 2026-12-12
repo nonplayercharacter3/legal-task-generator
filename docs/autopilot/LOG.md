@@ -728,3 +728,13 @@ Dated, append-only. One entry per iteration.
   A100 nodes, both full; namespace A100 quota 12/12 (other lab members' pods). The laptop lost network at 16:20 for
   a few kubectl calls; the script survived. No action: per STATE, leave it until 2026-12-12 09:00.
 - #77 and #36: no new replies. Nothing else runnable (M4 waits on #77, M5 on M4, M7 on the final export).
+
+## 2026-12-12 08:45, iteration 83
+- M6 (b) chunk 1 try 5 (PID 86643) ended 02:05: pod ready 23:02, 8 LAB tasks ran but all died with `APIConnectionError`
+  (connect refused on localhost:8000, port-forward down) after 4 to 11 turns; no scores, 0 judge calls. Both curl
+  lines (adapter load and model list, 8 s after the port-forward started) printed nothing, so the adapter load is
+  unproven. Fixes: PR #86 merged (lab_run retries 30 times when `LAB_BASE_URL` is set); `runs/m6/eval_b.sh` waits for
+  the server, loads the adapter and refuses to run unless `arm-b-v1` is listed. Partial m6b folders moved to
+  `runs/_trash/2026-12-12/m6b_chunk1/`. SDSC allowed again except the 3 crashed nodes. Try 6 started 08:43
+  (PID 31734, log `runs/m6/eval_b1f.log`); A100 quota 12/12, so likely Pending.
+- No ltg pods before the start; no open PRs; #77 unanswered; lab mate silent on #36 since 2026-12-06.
