@@ -722,3 +722,9 @@ Dated, append-only. One entry per iteration.
 - Try 5 (13:57, PID 86643, `runs/m6/eval_b1e.log`): script keeps the pod off all SDSC nodes (us-west PCIe A100s
   only, Fullerton and SDSU) and retries with the crashing node excluded. Pending at 14:05 (those nodes full).
 - #77 no answer; lab mate quiet on #36 since 2026-12-06.
+
+## 2026-12-11 17:00, iteration 82
+- M6 (b) chunk 1 (PID 86643) still waiting: pod `ltg-vllm-qwen` Pending 3 h 14 min. Scheduler: 2 matching us-west
+  A100 nodes, both full; namespace A100 quota 12/12 (other lab members' pods). The laptop lost network at 16:20 for
+  a few kubectl calls; the script survived. No action: per STATE, leave it until 2026-12-12 09:00.
+- #77 and #36: no new replies. Nothing else runnable (M4 waits on #77, M5 on M4, M7 on the final export).

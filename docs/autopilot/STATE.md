@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-11 14:10, autopilot iteration 81.
+Last updated: 2026-12-11 17:00, autopilot iteration 82.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -39,7 +39,9 @@ agent. Full definition of done: PROMPT.md.
   us-west PCIe A100s (Fullerton gpu07/08, SDSU gpu-05 to 08); any node it crashes on is added to the exclusion list
   and the pod retried (up to 6 crashes). At 14:05 it was Pending (those nodes full). Pending holds no GPU, but the
   script waits for it with no time limit: if it is still Pending tonight, leave it; if Pending past 2026-12-12 09:00,
-  kill it, delete the pod, and try SDSC again (drop the SDSC names from `BAD`). After it starts: weights load
+  kill it, delete the pod, and try SDSC again (drop the SDSC names from `BAD`). 17:00: still Pending (3 h 14 min),
+  namespace A100 quota 12/12 in use by other lab pods, only 2 nodes match and both are full; a network drop at 16:20
+  made kubectl fail for a few calls but the script kept waiting. After it starts: weights load
   about 26 min (longer from Fullerton/SDSU), then about 3 h of LAB tasks.
   The script loads `arm-b-v1` epoch 3, runs the 8 smallest LAB contracts and corporate-ma tasks (376 criteria)
   through `lab_run.py` with tag `m6b` (`runs/m6/lab_chunk.py`), deletes the pod.
