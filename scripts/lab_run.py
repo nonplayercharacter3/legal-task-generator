@@ -48,7 +48,8 @@ class NRPAdapter(BasetenAdapter):
         super().__init__(**{**kw, "reasoning_effort": None, "max_tokens": MAX_TOKENS})
         self.model = os.environ.get("LAB_MODEL_NAME", self.model)
         self.client = openai.OpenAI(api_key=os.environ["BASETEN_API_KEY"], base_url=os.environ["BASETEN_BASE_URL"],
-                                    timeout=1200, max_retries=4)
+                                    timeout=1200, max_retries=30 if "LAB_BASE_URL" in os.environ else 4)
+        # 30 on our pod: kubectl port-forward drops for seconds at a time (M6 chunk 1, 2026-12-12, 8 of 8 tasks lost)
         create = self.client.chat.completions.create
         self.client.chat.completions.create = lambda **k: create(**k, extra_body={"reasoning_effort": "low"})
 
