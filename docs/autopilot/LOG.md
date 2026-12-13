@@ -746,3 +746,7 @@ Dated, append-only. One entry per iteration.
   Left waiting; two-day mark 2026-12-14 08:42.
 - Lab mate: #36 open, assigned, body matches STATE (label seeds 500-507); no activity since 2026-11-23, pinged 12-05.
 - #77 unanswered. M7: drafted `docs/autopilot/handoff_notes_draft.md` (contents and questions for Pengtao).
+
+## 2026-12-12 21:30, iteration 85
+- M6 (b) chunk 1 pod still Pending (13 h, us-west A100 80GB nodes full). Job PID 31734 left waiting. No reply on #77
+  or from the lab mate (#36). No PRs open. Nothing else unblocked; wait on the job until 2026-12-13 09:00.

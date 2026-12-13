@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-12 17:10, autopilot iteration 84.
+Last updated: 2026-12-12 21:35, autopilot iteration 85.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -38,7 +38,7 @@ agent. Full definition of done: PROMPT.md.
   (adapter load, model list) printed nothing, so there was no proof the adapter was served. Fixes: PR #86 (client
   retries 30 times on the pod, about 4 min); the script now waits for `/v1/models`, loads the adapter and exits
   (deleting the pod) unless `arm-b-v1` is listed. Partial `m6b` folders moved to `runs/_trash/2026-12-12/m6b_chunk1/`.
-  17:00 check: still Pending since 08:42 (8 h). Quota is not the block (10 of 12 A100s); all 10 allowed us-west
+  21:30 check: still Pending since 08:42 (13 h). Quota is not the block (10 of 12 A100s); all 10 allowed us-west
   A100 80GB nodes (Fullerton, SDSU, SDSC minus the 3 bad ones) are full (another group in `ecepxie` runs about 13
   eval pods). The script waits forever; leave it. If still Pending at 2026-12-14 08:42 (two days), record it, open
   a `needs-sirui` issue and stop it (PROMPT M6 rule). Do not widen to other regions: weights load ~2 h there.
