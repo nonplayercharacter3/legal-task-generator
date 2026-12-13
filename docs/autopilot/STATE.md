@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-12 08:45, autopilot iteration 83.
+Last updated: 2026-12-12 17:10, autopilot iteration 84.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -28,7 +28,7 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); only #77 left
 - [ ] M5 250 tasks on the passing version, test split at least 30
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
-- [ ] M7 Handoff package and notes for Pengtao
+- [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
@@ -38,6 +38,10 @@ agent. Full definition of done: PROMPT.md.
   (adapter load, model list) printed nothing, so there was no proof the adapter was served. Fixes: PR #86 (client
   retries 30 times on the pod, about 4 min); the script now waits for `/v1/models`, loads the adapter and exits
   (deleting the pod) unless `arm-b-v1` is listed. Partial `m6b` folders moved to `runs/_trash/2026-12-12/m6b_chunk1/`.
+  17:00 check: still Pending since 08:42 (8 h). Quota is not the block (10 of 12 A100s); all 10 allowed us-west
+  A100 80GB nodes (Fullerton, SDSU, SDSC minus the 3 bad ones) are full (another group in `ecepxie` runs about 13
+  eval pods). The script waits forever; leave it. If still Pending at 2026-12-14 08:42 (two days), record it, open
+  a `needs-sirui` issue and stop it (PROMPT M6 rule). Do not widen to other regions: weights load ~2 h there.
   Node exclusion is now just the three SDSC nodes that crashed (node-1-3, node-1-4, node-2-2). A100 quota was 12/12
   at 08:40, so expect Pending for hours. When ready: "adapter served" in the log, then about 3 h of LAB tasks plus
   Opus judging (the only heavy Opus job running). Check: `grep -E 'adapter|ready|done|crash' runs/m6/eval_b1f.log`,

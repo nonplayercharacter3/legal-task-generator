@@ -738,3 +738,11 @@ Dated, append-only. One entry per iteration.
   `runs/_trash/2026-12-12/m6b_chunk1/`. SDSC allowed again except the 3 crashed nodes. Try 6 started 08:43
   (PID 31734, log `runs/m6/eval_b1f.log`); A100 quota 12/12, so likely Pending.
 - No ltg pods before the start; no open PRs; #77 unanswered; lab mate silent on #36 since 2026-12-06.
+
+## 2026-12-12 17:10, iteration 84
+- M6 (b) chunk 1 sixth try (PID 31734): pod `ltg-vllm-qwen` Pending since 08:42. Quota 10 of 12 A100s, so not the
+  block; scheduler: 3 insufficient a100, rest affinity or taints. All 10 allowed us-west A100 80GB nodes are full
+  (another group's ~13 eval pods in the namespace). One transient kubectl OIDC error at 12:15 (network reset), harmless.
+  Left waiting; two-day mark 2026-12-14 08:42.
+- Lab mate: #36 open, assigned, body matches STATE (label seeds 500-507); no activity since 2026-11-23, pinged 12-05.
+- #77 unanswered. M7: drafted `docs/autopilot/handoff_notes_draft.md` (contents and questions for Pengtao).
