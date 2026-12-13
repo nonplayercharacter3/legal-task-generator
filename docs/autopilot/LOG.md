@@ -750,3 +750,9 @@ Dated, append-only. One entry per iteration.
 ## 2026-12-12 21:30, iteration 85
 - M6 (b) chunk 1 pod still Pending (13 h, us-west A100 80GB nodes full). Job PID 31734 left waiting. No reply on #77
   or from the lab mate (#36). No PRs open. Nothing else unblocked; wait on the job until 2026-12-13 09:00.
+
+## 2026-12-13 09:40, iteration 86
+- M6 (b) chunk 1 pod still Pending (25 h). Scheduler: 3 nodes short of A100, 4 short of CPU, 2 short of memory. Recreated
+  the pod by hand from `/tmp/vllm-qwen-m6.yaml` with 4 CPUs instead of 8 (deploy YAML unchanged): still Pending, 3
+  nodes still short of CPU, so those nodes are simply full. PID 31734 keeps waiting on the new pod (same name).
+  Deadline for the two-day rule: 2026-12-14 08:42. No reply on #77 or #36; no PRs open.
