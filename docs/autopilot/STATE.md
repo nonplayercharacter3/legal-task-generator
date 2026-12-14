@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-13 09:45, autopilot iteration 86.
+Last updated: 2026-12-14 11:25, autopilot iteration 87.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -14,8 +14,9 @@ agent. Full definition of done: PROMPT.md.
 
 ## Where things are (2026-12-03)
 - Pool: v1 87 tasks (too easy, too small), v2 33 ours + 20 lab mate's (unlabelled), v3 about 79 (seeds 62-87).
-- v3 and v4 failed M4 (see below); v5 (cycle 3, 25 tasks s97-s108) passes level 2 and level 3 items but misses
-  level 3 all-pass (35% vs 10%), a length effect: asked Sirui She in #77 (recommend length-matched all-pass). No v6.
+- **M4 done 2026-12-13:** Sirui She chose A on #77 (closed): level 3 all-pass is read length-matched
+  (`scripts/length_matched_allpass.py`, PR #87: LAB 39.7% vs ours 35% on v5), so v5 passes levels 1 to 3. No v6.
+  M5 runs on v5 (`configs/pilot_generate_v5.toml`).
 - LAB baseline done (M3). `ltg batch` has a referee step (`--referee-config`, PR #64).
 - Handoff code exists (`scripts/build_handoff.py`, `scripts/handoff_evaluate.py`). M6 plan in `docs/autopilot/pilot_finetune.md`.
 - kubectl works again since 2026-11-27; no ltg pods or jobs in `ecepxie`.
@@ -25,29 +26,25 @@ agent. Full definition of done: PROMPT.md.
 - [x] M1 `ltg batch` command: PR #39 (tests in `tests/test_batch.py`, README section); lab mate told on #36
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
-- [ ] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); only #77 left
-- [ ] M5 250 tasks on the passing version, test split at least 30
+- [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
+- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 25 tasks (s97-s108). First M5 batch s109-116 running
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- M6 (b) chunk 1, sixth try, `runs/m6/eval_b.sh 8` (PID 31734, log `runs/m6/eval_b1f.log`, started 2026-12-12 08:43).
-  Try 5 got a pod at 22:36 and ran 8 LAB tasks 23:02 to 02:05, but every task died with `APIConnectionError` after
-  4 to 11 turns (kubectl port-forward dropping) and none was scored: 0 judge calls, no Claude usage. Both curl lines
-  (adapter load, model list) printed nothing, so there was no proof the adapter was served. Fixes: PR #86 (client
-  retries 30 times on the pod, about 4 min); the script now waits for `/v1/models`, loads the adapter and exits
-  (deleting the pod) unless `arm-b-v1` is listed. Partial `m6b` folders moved to `runs/_trash/2026-12-12/m6b_chunk1/`.
-  2026-12-13 09:40: still Pending (25 h); pod recreated with 4 CPUs (no help, nodes full). 21:30 check: Pending since 08:42. Quota is not the block (10 of 12 A100s); all 10 allowed us-west
-  A100 80GB nodes (Fullerton, SDSU, SDSC minus the 3 bad ones) are full (another group in `ecepxie` runs about 13
-  eval pods). The script waits forever; leave it. If still Pending at 2026-12-14 08:42 (two days), record it, open
-  a `needs-sirui` issue and stop it (PROMPT M6 rule). Do not widen to other regions: weights load ~2 h there.
-  Node exclusion is now just the three SDSC nodes that crashed (node-1-3, node-1-4, node-2-2). A100 quota was 12/12
-  at 08:40, so expect Pending for hours. When ready: "adapter served" in the log, then about 3 h of LAB tasks plus
-  Opus judging (the only heavy Opus job running). Check: `grep -E 'adapter|ready|done|crash' runs/m6/eval_b1f.log`,
-  then `find runs/lab_root/results -path '*m6b/scores.json'`. If "adapter not served": read the load reply in the
-  log and fix before retrying. Before a rerun, delete any m6b `scores.json` with `n_grading_errors > 0`.
-  Then chunks 2 and 3 the same way (12 more (b), then 10 (c)).
+- **M5 v5 batch seeds 109-116** (PID 70492, log `runs/batch_v5_s109-116.log`, started 2026-12-14 07:17): generate,
+  label (qwen3-small), referee drops, commits to main per seed. The only heavy Opus job. Frozen since 07:18 because
+  the laptop sleeps on battery (#71 pinged 2026-12-14); it resumes by itself on wake. Expect about 1 to 2 h per
+  seed of awake time. Check: `grep "batch:" runs/batch_v5_s109-116.log | tail`. Read every rejection (M5 rule).
+- **M6 (b) stopped, not running.** Try 6 got an A100 at 2026-12-14 00:10 after about 40 h Pending (so the cluster can
+  schedule it; the two-day rule is not hit), but the laptop slept on battery right after, the script's model-list wait
+  ran out across the sleep, and it printed "adapter not served" at 01:11 and deleted the pod (log
+  `runs/m6/eval_b1f.log`). Cause is laptop sleep, not vLLM. Before the next try (after the batch, one heavy Opus job
+  at a time): make `runs/m6/eval_b.sh` wait for AC power (`pmset -g batt | grep -q "AC Power"`) before applying the
+  pod and again at "ready" (if on battery then, delete the pod and wait), and save `kubectl logs` when the adapter is
+  not served. Then chunks 1-3 as planned (8, 12 (b), 10 (c)). Before a rerun, delete any m6b `scores.json` with
+  `n_grading_errors > 0`.
 
 ## M4 v5 level 1 (2026-12-10)
 - Referee audit, 10 random post-drop v5 tasks (`--seed 5`, `docs/research/referee_audit_v5_s97-108.json`): 9 of 10
@@ -55,10 +52,6 @@ agent. Full definition of done: PROMPT.md.
   batch referee had already dropped (audit bug, PR #79 merged). The one finding: s101-m0003 C2 too strict (demands
   a disputed conclusion on per-component billing), dropped with `scripts/drop_criteria.py` (label 2/3 unchanged).
   Always-failed criteria: 5 genuine misses, 0 too strict, 0 broken.
-
-## v5 rejections before seed 106
-Read and written up in LOG.md (2026-12-07 to 12-08). False ones fixed by PR #70 and #74; the rest correct, known classes
-(drafter qualifier 7 times in about 120 matters, two-document issue findable from one document).
 
 ## M4 v5 so far (2026-12-10)
 - Level 3 (20 v5 tasks, 221 judge calls, 0 grading errors, 0 missing memos): items 190 of 221 (86.0%) vs LAB 86.1%,
@@ -74,10 +67,6 @@ Read and written up in LOG.md (2026-12-07 to 12-08). False ones fixed by PR #70 
   for one "the"). Fixed by PR #76 (merged 58ef258): matcher `other_provision` counts as silence outside the fact's
   own document; the own-document verbatim rule ignores articles.
 
-## M4 v4 result (2026-12-07): FAIL
-Level 3 items 77.8% vs 86.1% (8.4 points; all 11 format fails were "addressed to the supervising partner"). Level 1
-audit 3 of 4 clean (background-fact criteria). Detail and earlier rejections in LOG.md iterations 61 to 63.
-
 ## M3 result (LAB harness, same model and judge, tag s1, 0 grading errors)
 - LAB 30: all-pass 3 (10%), criteria 1,660 of 1,927 (86.1%), median 60.5 criteria, 1,747 judge calls (last pass).
 - Ours v2 20: all-pass 3 (15%), criteria 167 of 202 (82.7%), median 10 criteria, 202 judge calls.
@@ -86,17 +75,14 @@ audit 3 of 4 clean (background-fact criteria). Detail and earlier rejections in 
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. Then decide M4 with #77's answer: A and level 1 pass -> M5 (batches on v5 with `ltg batch`); level 1 miss on
-   background-fact or one-route items -> v6 per the 12-08 rule, but only after #77 is answered. No answer yet: keep
-   v5 batches off; do M6 and M7 preparation.
+2. M5: chain v5 batches of 8 seeds (next 117-124) with the command in `runs/batch_v5_s109-116.log`'s first line
+   (`--referee-config configs/pilot_generate_v5.toml`); level 1 audit and level 2 stats every 50 new v5 tasks.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
    v5 train tasks, so after M5).
-4. Lab mate labels his seeds 500-507 (issue #36, no reply since 2026-11-23, pinged 2026-12-05).
+4. Lab mate: v5 seeds 508-515 `--no-label` (#36, posted 2026-12-14); label and referee his tasks here after his PR.
 
 ## Needs Sirui
-- #77 (2026-12-10): level 3 all-pass bar for v5 (A length-matched, recommended; B v6 longer checklists; C larger
-  LAB sample). M4 waits on it. Commented 20:00 that levels 1 and 2 and level 3 items now pass.
 - #71 (2026-12-08): laptop slept 12 hours overnight with the lid closed on battery; `SleepDisabled` is 0 again.
   Asked: lid open and charger in, or `sudo pmset -a disablesleep 1`. Close after a night without sleep.
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
@@ -106,6 +92,10 @@ audit 3 of 4 clean (background-fact criteria). Detail and earlier rejections in 
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-14: lab mate's order changed from labelling v2 seeds 500-507 (no reply since 2026-11-23, and v2 tasks do
+  not count toward the 250) to a v5 batch, seeds 508-515, `--no-label`; we label and referee his tasks.
+- 2026-12-14: length-matched all-pass computed exactly (math.comb), not by 20,000 draws (which moved about a point by seed).
+- 2026-12-13 (Sirui She, #77 option A): level 3 all-pass is read length-matched; v5 passes M4; no v6.
 - 2026-12-11: M6 (b)+(c) base = M3's tag `s1` LAB scores (NRP qwen3-small is the pod's checkpoint; same harness,
   reasoning low, judge); only the adapter is run, saving about 1,750 Opus calls. Re-run the base on the pod only if
   the adapter's change is borderline.
@@ -158,5 +148,7 @@ audit 3 of 4 clean (background-fact criteria). Detail and earlier rejections in 
   `--no-label`, `--branch lm/v2-s500-507`); every command test-run on the fake backend in a scratch clone first.
 - Done: v2 batch seeds 500-507, 20 of 24 accepted (his comment on #36, 2026-11-21 02:41 PST). Seed 500 via PR #45;
   501-507 sat on his branch with no PR because `ltg batch` cached the first PR as open: autopilot opened and merged
-  PR #46, fixed the tool in PR #47, told him on #36. Current order (2026-11-21): label his seeds 500-507.
+  PR #46, fixed the tool in PR #47, told him on #36. Order of 2026-11-21 (label 500-507) never started.
+  Current order (2026-12-14 11:21, main ab4b66b): v5 batch seeds 508-515, `runs/lm_s{seed}_v5`, `--no-label`,
+  `--branch lm/v5-s508-515`; test-run on the fake backend in a scratch clone first.
   When he is done, post his next order in the same iteration (PROMPT.md "Never leave him idle").

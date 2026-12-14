@@ -66,6 +66,11 @@ assignments have passed every check so far, all screened against LAB's text.
   points outside the LAB bar. v4 (more "wrong conclusion" items, plus a referee step in `ltg batch` that drops items it
   rules unfair) is the second hardening try; its first round is seed 88. The LAB comparison itself is done
   (`docs/research/lab_harness.md`).
+- **v5 passed the evaluation (2026-12-13).** v4 missed because its format items asked for a named addressee; v5
+  dropped that and matches LAB's item pass rate (86.0% vs 86.1%). Its whole-checklist pass rate (35%) is higher than
+  LAB's (10%) only because our checklists are a sixth as long; Sirui She decided to compare it with LAB's checklists cut
+  to our sizes (39.7%, `scripts/length_matched_allpass.py`). Scaling to 250 v5 tasks started on 2026-12-14 (seeds 109
+  up on the laptop, 508 up for the lab mate).
 - **Waiting on a person:** a read-through of the round 9 assignments and s12-m0003, and someone with legal training to
   review the list of planted problems.
 

@@ -756,3 +756,19 @@ Dated, append-only. One entry per iteration.
   the pod by hand from `/tmp/vllm-qwen-m6.yaml` with 4 CPUs instead of 8 (deploy YAML unchanged): still Pending, 3
   nodes still short of CPU, so those nodes are simply full. PID 31734 keeps waiting on the new pod (same name).
   Deadline for the two-day rule: 2026-12-14 08:42. No reply on #77 or #36; no PRs open.
+
+## 2026-12-14, iteration 87
+- #77 answered by Sirui She (2026-12-13 16:52 PST): option A, length-matched all-pass, no v6. v5 passes levels 1 to 3:
+  **M4 done**. Kept the computation as `scripts/length_matched_allpass.py` (PR #87, merged ab4b66b): exact expectation
+  C(passed,k)/C(n,k) over the 30 LAB tasks and our sizes. LAB vs ours: v5 39.7% vs 35% (the 38.9% estimate moved
+  38.9 to 40.5 across seeds), v4 37.3% vs 15%, v3 42.1% vs 20%, v2 42.0% vs 15%. #77 closed.
+- M6 (b) try 6 ended: the pod got an A100 at 00:10 after about 40 h Pending, but the laptop (battery, lid closed) slept
+  between one-minute dark wakes, so the `/v1/models` wait ran out across the sleep; "adapter not served" at 01:11, pod
+  deleted (an idle A100 for about an hour). No LAB task ran, no judge calls. Cause: laptop sleep (pmset log), not vLLM.
+  Not restarted: the batch holds the heavy-Opus slot, and the script needs an AC-power guard first (STATE Running jobs).
+- M5 started: `ltg batch` v5 seeds 109-116 (PID 70492, `runs/batch_v5_s109-116.log`, 07:17), with labels and referee.
+  Frozen after 07:18 by laptop sleep. #71 commented.
+- Lab mate: order on #36 rewritten (11:21, main ab4b66b) from labelling v2 500-507 (never started, no reply since
+  2026-11-23) to a v5 batch, seeds 508-515, `--no-label`, `--branch lm/v5-s508-515`; tested on the fake backend in a
+  scratch clone (2 seeds, accepted, commits pushed to a local bare remote; PR step fails there only for lack of a GitHub
+  remote). Comment posted.
