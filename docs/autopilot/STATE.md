@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-14 23:15, autopilot iteration 89.
+Last updated: 2026-12-15 02:20, autopilot iteration 90.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -37,6 +37,8 @@ agent. Full definition of done: PROMPT.md.
   label (qwen3-small), referee drops, commits to main per seed. The only heavy Opus job. Seed 109 try 1 (07:17-17:15)
   lost all 3 matters to `ENOTFOUND` (laptop slept); try 2 and 3 (17:56-22:03): **3 of 3 accepted** (s109-m0002's
   content-filter error passed on try 3), committed 2709c24; labelling seed 109 since 22:03. Laptop on AC, 100% (23:10).
+  Seed 109 labelled (fc8e5e9; 1 label error retried once, referee 3 of 3 clean). Seed 110 (01:12-01:54): 2 of 3
+  accepted (5d1190b), labelling since 01:54. v5 tasks now 33.
   Check: `grep "batch:" runs/batch_v5_s109-116.log | tail`.
   Read every rejection (M5 rule). If the content filter blocks s109-m0002 on every try, leave it as an error (not a
   defect class unless it recurs on other seeds).
@@ -47,6 +49,12 @@ agent. Full definition of done: PROMPT.md.
   applying the pod and deletes it if on battery at "ready", and saves `kubectl logs` when the adapter is not served.
   Next try after the batch (one heavy Opus job at a time): chunks 1-3 as planned (8, 12 (b), 10 (c)). Before a rerun, delete any m6b `scores.json` with
   `n_grading_errors > 0`.
+
+## M5 rejections (watch list)
+- s110-m0001 `rubric_tests`, FALSE: gold failed format criterion C8 ("for each issue it raises, gives the location
+  (document and section)...") because the judge applied it to an "Other observations" aside with no section. First
+  gold failure on a format criterion in v3-v5; not fixed (one case). If it recurs: the rubric writer scopes format
+  criteria to the memo's issues, or the answer writer gives every aside a location.
 
 ## M4 v5 level 1 (2026-12-10)
 - Referee audit, 10 random post-drop v5 tasks (`--seed 5`, `docs/research/referee_audit_v5_s97-108.json`): 9 of 10

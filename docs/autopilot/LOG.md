@@ -785,3 +785,11 @@ Dated, append-only. One entry per iteration.
   committed 2709c24 by the batch; labels for seed 109 running since 22:03. No rejections to read.
 - Laptop on AC at 100%. Lab mate: no activity on #36 since the 11:21 order; no open PRs. No new work started (batch is
   the one heavy Opus job).
+
+## 2026-12-15 02:20, iteration 90
+- Batch s109-116 (PID 70492) healthy, laptop on AC. Seed 109 labels committed fc8e5e9 (one label error, retried after
+  the 30-minute wait, then fine); referee 3 of 3 clean. Seed 110: 2 of 3 accepted (5d1190b), labelling.
+- Read s110-m0001 (rubric_tests, gold fails C8, format): false rejection, the judge held a format criterion against an
+  aside in the gold memo that gave no section. First such case in v3-v5 (checked every rejected gates.json); put on a
+  watch list in STATE.md, no fix yet.
+- Lab mate: #36 open and assigned, no reply to the 2026-12-14 order yet; no open PRs.
