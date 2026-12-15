@@ -33,9 +33,11 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **Swap planned (2026-12-15, Sirui She's session):** a watcher stops the 112-124 batch once it logs "seed 114 try 1"
-  (seed 112 labelled, refereed, committed) and starts **seeds 113-124** on main's code (PR #89) with `--retry-wait 5
-  --label-parallel 2`, log `runs/batch_v5_s113-124.log`; it rewrites `runs/.autopilot/wait` with the new PID.
+- **HOLD (Sirui She, 2026-12-15 13:50): no Opus generation until she says go.** Do not start any batch that
+  generates (seeds 114 up) and do not run Opus-heavy work; labelling and the referee may run. A watcher (Sirui She's
+  session) lets the 112-124 batch finish seed 112, kills it the moment it logs "seed 114 try 1", then labels and
+  referees seed 113 only (`ltg batch --seeds 113`, log `runs/batch_v5_s113_label.log`). On "go": seeds 114-124 with
+  `--retry-wait 5 --label-parallel 2` (PR #89 code).
 - **M5 v5 batch seeds 112-124, pipelined** (PID 59988, log `runs/batch_v5_s112-124.log`, started 2026-12-15 11:54 by
   Sirui She's session): PR #88 merged (ad19938), `--retry-wait 5`. Seed 112 relabels s112-m0002 while seed 113
   generates. Replaced the 109-116 batch below, stopped at 11:53 during s112-m0002's first label attempt (SIGTERM
