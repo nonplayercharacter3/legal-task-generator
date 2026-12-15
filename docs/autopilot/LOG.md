@@ -812,3 +812,9 @@ Dated, append-only. One entry per iteration.
   the other two in their solver attempts. NRP timeouts of try 1 did not recur. Laptop on AC, 100%.
 - Lab mate: #36 open, assigned, body matches STATE (v5 seeds 508-515); no comment or PR from him since the 2026-12-14 order.
 - No other work started (batch is the one heavy Opus job). Wait file: pid 70492, until 11:20.
+
+## 2026-12-15 11:25, iteration 94
+- Seed 111 label try 3 finished 11:15 (3676955): s111-m0001 1.00, m0002 0.67, m0003 1.00. Referee (83681f6): 2 of 3
+  clean, one criterion dropped in s111-m0002, no always-failed criteria. Seed 112 try 1 started 11:17.
+- Lab mate: #36 open and assigned, no reply or branch since the 2026-12-14 order (only `lm/v2-s500-507` on origin).
+- Laptop on AC, 100%. No PRs open.

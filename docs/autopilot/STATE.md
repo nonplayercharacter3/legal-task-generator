@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-15 09:50, autopilot iteration 93.
+Last updated: 2026-12-15 11:25, autopilot iteration 94.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -27,7 +27,7 @@ agent. Full definition of done: PROMPT.md.
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
-- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 36 tasks (s97-s111). First M5 batch s109-116 running
+- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 36 tasks (s97-s111). First M5 batch s109-116 running (seed 112 since 11:17)
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
@@ -42,7 +42,8 @@ agent. Full definition of done: PROMPT.md.
   Claude usage limit; the batch waited 89 min and resumed: **3 of 3 accepted** (df2aff9), labelling since 06:14.
   Seed 111 label try 1 (06:14-08:06): all 3 tasks errored on solver read timeouts (NRP slow; endpoint answered
   in 0.5 s at 08:17); the batch waits 30 min and retries (about 08:37) by itself.
-  Label try 2 started 08:36 and is moving (s111-m0001 labelled 1.00 at 09:37; m0002, m0003 in progress).
+  Seed 111 labelled after 3 tries (3676955): m0001 1.00, m0002 0.67, m0003 1.00; referee 2 of 3 clean, one
+  sometimes-passed criterion dropped in s111-m0002 (83681f6). Seed 112 try 1 started 11:17.
   v5 tasks now 36.
   Check: `grep "batch:" runs/batch_v5_s109-116.log | tail`.
   Read every rejection (M5 rule). If the content filter blocks s109-m0002 on every try, leave it as an error (not a
