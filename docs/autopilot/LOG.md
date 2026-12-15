@@ -772,3 +772,10 @@ Dated, append-only. One entry per iteration.
   2026-11-23) to a v5 batch, seeds 508-515, `--no-label`, `--branch lm/v5-s508-515`; tested on the fake backend in a
   scratch clone (2 seeds, accepted, commits pushed to a local bare remote; PR step fails there only for lack of a GitHub
   remote). Comment posted.
+
+## 2026-12-14 21:15, iteration 88
+- Batch s109-116 (PID 70492) alive. Seed 109 try 1 lost all 3 matters to ENOTFOUND during laptop sleep; try 2:
+  s109-m0001 accepted, s109-m0002 drafter error "Output blocked by content filtering policy", s109-m0003 in gates.
+- Laptop on battery (42%, 21:08). No ltg pods or jobs in ecepxie. Lab mate: no activity on #36 since the 11:21 order.
+- `runs/m6/eval_b.sh` (local, gitignored): waits for AC power before applying the pod, deletes the pod if on battery
+  at "ready", saves `kubectl logs` when the adapter is not served.

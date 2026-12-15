@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-14 11:25, autopilot iteration 87.
+Last updated: 2026-12-14 21:15, autopilot iteration 88.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -34,16 +34,18 @@ agent. Full definition of done: PROMPT.md.
 
 ## Running jobs
 - **M5 v5 batch seeds 109-116** (PID 70492, log `runs/batch_v5_s109-116.log`, started 2026-12-14 07:17): generate,
-  label (qwen3-small), referee drops, commits to main per seed. The only heavy Opus job. Frozen since 07:18 because
-  the laptop sleeps on battery (#71 pinged 2026-12-14); it resumes by itself on wake. Expect about 1 to 2 h per
-  seed of awake time. Check: `grep "batch:" runs/batch_v5_s109-116.log | tail`. Read every rejection (M5 rule).
+  label (qwen3-small), referee drops, commits to main per seed. The only heavy Opus job. Seed 109 try 1 (07:17-17:15)
+  lost all 3 matters to `ENOTFOUND` (network gone while the laptop slept); try 2 (from 17:56): m0001 accepted 21:01,
+  m0002 error again ("Output blocked by content filtering policy" in the drafter; a later try retries it), m0003 at
+  issue_check 21:08. Laptop on battery at 42% at 21:08 (#71). Check: `grep "batch:" runs/batch_v5_s109-116.log | tail`.
+  Read every rejection (M5 rule). If the content filter blocks s109-m0002 on every try, leave it as an error (not a
+  defect class unless it recurs on other seeds).
 - **M6 (b) stopped, not running.** Try 6 got an A100 at 2026-12-14 00:10 after about 40 h Pending (so the cluster can
   schedule it; the two-day rule is not hit), but the laptop slept on battery right after, the script's model-list wait
   ran out across the sleep, and it printed "adapter not served" at 01:11 and deleted the pod (log
-  `runs/m6/eval_b1f.log`). Cause is laptop sleep, not vLLM. Before the next try (after the batch, one heavy Opus job
-  at a time): make `runs/m6/eval_b.sh` wait for AC power (`pmset -g batt | grep -q "AC Power"`) before applying the
-  pod and again at "ready" (if on battery then, delete the pod and wait), and save `kubectl logs` when the adapter is
-  not served. Then chunks 1-3 as planned (8, 12 (b), 10 (c)). Before a rerun, delete any m6b `scores.json` with
+  `runs/m6/eval_b1f.log`). Cause is laptop sleep, not vLLM. Done 2026-12-14 21:10: `runs/m6/eval_b.sh` now waits for AC power before
+  applying the pod and deletes it if on battery at "ready", and saves `kubectl logs` when the adapter is not served.
+  Next try after the batch (one heavy Opus job at a time): chunks 1-3 as planned (8, 12 (b), 10 (c)). Before a rerun, delete any m6b `scores.json` with
   `n_grading_errors > 0`.
 
 ## M4 v5 level 1 (2026-12-10)
