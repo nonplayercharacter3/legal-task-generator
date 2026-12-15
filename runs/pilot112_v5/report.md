@@ -13,7 +13,7 @@ Backend: `claude_sdk`. Accepted **1 of 3** candidate matters.
 | rubric_trace | 1 | 1 | 0 | 0 |
 | rubric_tests | 1 | 1 | 0 | 0 |
 | decontamination | 1 | 1 | 0 | 0 |
-| solver_check | 1 | 0 | 0 | 1 |
+| solver_check | 1 | 1 | 0 | 0 |
 
 ## Difficulty
 
@@ -21,15 +21,16 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
+| qwen3-small | 1 | 0.00: 1 |
 
-**1 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+**1 accepted task(s) are marked unsolved (no attempt passed): check they are not broken.**
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
 | s112-m0001 | rejected at consistency |  |  | mismatches: [{"fact": "F9", "key": "SPA definition of Business IP", "filename": "stock_purchase_agreement_executed.md", "ledger": "IP owned by Seller or its Aff |
-| s112-m0002 | accepted (label pending) | test |  |  |
+| s112-m0002 | accepted (unsolved) | test | qwen3-small 0.00 |  |
 | s112-m0003 | rejected at ledger_schema |  |  | errors: ["issue I1 contradicts F5 inside D1, the document that states it; a contradiction needs the fact stated in a different document, otherwise leave it out" |
 
 ## Variety
@@ -51,6 +52,7 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 1 | 1301 | 144 | 0 |
 | issue_solo_verifier | 4 | 65514 | 1723 | 0 |
 | issue_verifier | 4 | 453195 | 3109 | 0 |
-| judge | 3 | 19237 | 2287 | 0 |
+| judge | 9 | 78479 | 8113 | 0 |
 | ledger_writer | 5 | 26314 | 69021 | 0 |
 | rubric_writer | 1 | 7230 | 2192 | 0 |
+| solver | 316 | 8131571 | 239188 | 7 |
