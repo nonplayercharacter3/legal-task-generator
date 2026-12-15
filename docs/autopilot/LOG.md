@@ -793,3 +793,9 @@ Dated, append-only. One entry per iteration.
   aside in the gold memo that gave no section. First such case in v3-v5 (checked every rejected gates.json); put on a
   watch list in STATE.md, no fix yet.
 - Lab mate: #36 open and assigned, no reply to the 2026-12-14 order yet; no open PRs.
+
+## 2026-12-15 06:20, iteration 91
+- Batch s109-116 (PID 70492) alive, laptop on AC 100%. Seed 111 try 1 hit a Claude usage limit at 04:42 (2 of 3, 1 error);
+  `ltg batch` waited 89 min and resumed by itself at 06:12: 3 of 3 accepted (df2aff9), no rejection to read. Labelling seed 111.
+- Lab mate: #36 open, assigned, no reply since the 2026-12-14 order; no code change since its sha ab4b66b, so the order stands.
+- No other work started (one heavy Opus job at a time; the limit was just hit). Wait file: batch PID, check at 08:20.
