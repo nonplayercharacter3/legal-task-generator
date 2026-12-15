@@ -92,7 +92,8 @@ agent. Full definition of done: PROMPT.md.
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
 2. M5: chain v5 batches of 8 seeds (next 117-124) with the command in `runs/batch_v5_s109-116.log`'s first line
-   (`--referee-config configs/pilot_generate_v5.toml`); level 1 audit and level 2 stats every 50 new v5 tasks.
+   (`--referee-config configs/pilot_generate_v5.toml`), plus `--retry-wait 5`, and only after PR #88 (pipelined
+   labelling, default on) is merged and pulled; level 1 audit and level 2 stats every 50 new v5 tasks.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
    v5 train tasks, so after M5).
@@ -108,6 +109,10 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-15 (Sirui She): speed up M5. (1) PR #88: `ltg batch` labels a seed while the next one generates (labelling
+  took about 75% of a seed's time, Opus idle); still one heavy Opus job, since labelling runs Qwen. (2) Batches from
+  seed 117 pass `--retry-wait 5` (the 30-minute wait after NRP timeouts cost 30 to 90 min in 3 of seeds 109-112).
+  Expected: about 1 to 1.5 h per seed instead of 2.5 to 3, so M5 in about a week instead of two.
 - 2026-12-14: lab mate's order changed from labelling v2 seeds 500-507 (no reply since 2026-11-23, and v2 tasks do
   not count toward the 250) to a v5 batch, seeds 508-515, `--no-label`; we label and referee his tasks.
 - 2026-12-14: length-matched all-pass computed exactly (math.comb), not by 20,000 draws (which moved about a point by seed).
