@@ -1,0 +1,170 @@
+{
+  "matter_id": "s111-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SOW §4.1: \"Upon expiry of the Initial Term, this SOW shall renew automatically for successive Renewal Terms unless either Party gives the other Party written notice of non-renewal during the Opt-Out Window for the then-current term.\" SOW §1.1: \"'Renewal Term' means each successive period of thirty-six (36) months…\" and \"'Opt-Out Window' means… the fifteen (15) day period ending one hundred twenty (120) days before the last day of the then-current term.\"",
+            "reason": "The problem is present when §4.1 is read with the two §1.1 definitions. Banusk (Customer) can avoid renewal only by giving notice within a narrow 15-day window, which falls roughly mid-November to 1 December 2027 for the Initial Term ending 31 March 2028. If it misses that window, the SOW rolls over for a full 36 months. Nothing in the folder softens this. MSA §14 lets Customer terminate only for material breach, insolvency, regulatory cause or (under §17.1) force majeure; it has no termination-for-convenience right. SOW §4.2 confirms the SOW 'may be terminated only in accordance with Section 14 of the Agreement.' The lock-in is costly for Customer. SOW §5.2 charges storage fees for dedicated Pallet Positions 'whether or not occupied', and §5.4 allows annual rate increases. A missed window therefore commits Banusk to three more years of fixed hub fees. The provision is mutual, but in practice the risk falls on Customer as the party paying the fees. The issue is still actionable. The latest date in the folder is 1 October 2026 (the QA restatement), so the first Opt-Out Window has not yet opened. Banusk can still calendar the window, negotiate a longer window or shorter Renewal Term, or seek a convenience-termination right."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "MSA §15.2: \"Customer may not assign or transfer this Agreement or any Statement of Work, in whole or in part, whether by operation of law, change of control or otherwise, without Provider's prior written consent. Provider may assign this Agreement, in whole or in part, to any person upon written notice to Customer and without Customer's consent.\"",
+            "reason": "The problem is present and still actionable for Banusk. §15.2 lets Drourev assign the MSA to anyone, in whole or in part, on notice alone. The assignee need not be qualified, licensed or non-competing, while Banusk itself cannot assign without consent. Nothing else in the folder cures this. §15.3 and QA §15.1/§10.1(f) control subcontracting and changes to subcontractors, not outright assignment. QA §10.1(a) covers relocation of a Facility, not a change of counterparty. No termination right arises on a Provider assignment or change of control. §14.5 applies only after a licence is lost or regulators act, and §14.4 applies only on insolvency. The Parent Guaranty also creates a risk. It guarantees obligations of \"the Provider,\" and an assignee arguably falls outside it, so Banusk could lose the Drourev Holdings credit support for obligations moved to an assignee. Custody of Banusk's biologics and Customer Data could therefore pass to an unvetted or competing operator without Banusk's consent. The MSA remains in force (SOW No. 1 runs to March 2028), so Banusk can still seek a consent requirement, limits on who can be an assignee, or a termination right."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Guaranty §8.1: \"This Guaranty ... shall be governed by and construed in accordance with the laws of the State of New York\"; §8.2: \"The Guarantor and the Beneficiary each irrevocably and unconditionally submits to the exclusive jurisdiction of the courts of the State of New York sitting in the Borough of Manhattan ... Each of the Guarantor and the Beneficiary agrees not to commence any such action, suit or proceeding except in those courts.\" MSA §16.1–16.2: \"... shall be governed by and construed in accordance with the laws of the State of Delaware\" and \"Each Party irrevocably and unconditionally submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware.\"",
+            "reason": "Each document has its own exclusive forum clause, and each binds Banusk. Claims against Drourev Cold Chain under the MSA must go to the Delaware Court of Chancery under Delaware law. Claims against Drourev Holdings under the Guaranty must go to the Manhattan courts under New York law. The MSA's §2.3 precedence clause covers only the MSA, the Quality Agreement and SOWs, and nothing in the Guaranty adopts the MSA forum, so neither document resolves the conflict. Guaranty §2.6 lets the Guarantor raise any defense the Provider has under the Contract Documents. As a result, the underlying breach would be litigated twice, in two courts, under two bodies of law, with a risk of inconsistent results. Guaranty §3.5 allows separate actions but does not let Banusk join both defendants in one forum. This is a live problem for Banusk as Beneficiary: the excursion register shows an open, disputed Product Loss claim (DR-2026-014, 18,240 doses destroyed), so Banusk may soon need to enforce against both entities. Nothing in the folder shows Banusk has accepted or waived the split forum. It remains actionable, for example by seeking an amendment under Guaranty §10.3 or planning litigation strategy around it.",
+            "alone": {
+              "drourev_holdings_parent_guaranty.md": {
+                "findable": false,
+                "evidence": "This Guaranty, and any claim, controversy or dispute arising out of or relating to this Guaranty, whether in contract, tort or otherwise, shall be governed by and construed in accordance with the laws of the State of New York ... The Guarantor and the Beneficiary each irrevocably and unconditionally submits to the exclusive jurisdiction of the courts of the State of New York sitting in the Borough of Manhattan and of the United States District Court for the Southern District of New York",
+                "reason": "The Guaranty alone shows that New York law governs it and that the Manhattan courts have exclusive jurisdiction over Guaranty disputes. It also ties the Guarantor's defenses and liability cap to the MSA (§§1.2, 2.6, 3.6). Read alone, though, a New York governing-law and exclusive-forum clause is ordinary and creates no visible harm. The problem arises only because the MSA picks Delaware law and the exclusive jurisdiction of the Delaware Court of Chancery (MSA §16.1–16.2), and because the MSA's precedence clause (§2.3) does not reach the Guaranty. Neither fact appears in this document. Without the MSA, an associate could not tell that Banusk would be forced into two forums under two bodies of law, or that it could not join Drourev Holdings in a Delaware action against the Provider."
+              },
+              "banusk_drourev_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "15.1 Parent Support. Concurrently with the execution of this Agreement, Provider shall cause Drourev Holdings Corp. to execute and deliver to Customer a guaranty of Provider's obligations under this Agreement.",
+                "reason": "The MSA by itself shows three things: Delaware law and exclusive Delaware Court of Chancery jurisdiction (§16.1–16.2); a precedence clause (§2.3) limited to the MSA, the Quality Agreement and SOWs; and a §15.1 requirement for a parent guaranty that sets no governing law or forum and does not require consistency with the MSA. An associate might note that the guaranty's terms are not controlled and should be checked. But the actual problem is the New York law and exclusive Manhattan forum in Guaranty §8, and only the Guaranty shows that. Reading the MSA alone, the guaranty could just as well choose Delaware law and courts, which would cause no conflict or split litigation. The harm to Banusk therefore cannot be seen without the other document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "QA §2.4: \"'Temperature Excursion' means any deviation of Product temperature outside the Labeled Storage Range lasting more than sixty (60) consecutive minutes, as recorded by Provider's data logger.\" MSA §2.3(a): \"the Quality Agreement shall control as to the definition of any temperature-control term.\" MSA §1.1: \"'Temperature Excursion' means any deviation of Product temperature outside the Labeled Storage Range, for any duration.\" MSA §9.1: Provider is liable for \"any Product that suffers a Temperature Excursion while in Provider's Custody\" at full replacement cost.",
+            "reason": "The problem is present and hurts Banusk, the Customer. Under MSA §2.3(a), the Quality Agreement controls the definition of temperature-control terms. That lets QA §2.4 replace the MSA's 'any duration' definition. Drourev's automatic replacement-cost liability under §9.1 would then apply only to deviations longer than 60 minutes. The trigger would also turn on Drourev's own data logger. The same narrowed definition affects other Provider obligations. These include the one-hour notice and quarantine under QA §7.1–7.2, Excursion Reports under QA §7.3, and the §9.3 claim mechanism. Shorter deviations can still ruin 2–8°C vaccines and biologics. Banusk might argue that such product falls under the general 'Product Loss' definition, which covers product rendered unsaleable. But the express per-se excursion liability would be lost, and Banusk would carry the burden of proving damage without the excursion reporting record. Nothing in the folder cures or limits this. The restated QA is effective 1 October 2026, but its signature blocks are blank. Even read as executed, the 60-minute definition continues going forward. Banusk can still act: it can renegotiate or correct the definition and should resist any argument that it narrows §9.1.",
+            "alone": {
+              "amended_restated_quality_agreement.md": {
+                "findable": false,
+                "evidence": "\"Temperature Excursion\" means any deviation of Product temperature outside the Labeled Storage Range lasting more than sixty (60) consecutive minutes, as recorded by Provider's data logger.",
+                "reason": "On its own, the Quality Agreement shows a 60-minute threshold measured by Drourev's own logger. A careful reader might find that narrow for 2–8°C biologics and see it limits some notification and quarantine duties. It does not show the core problem: that the MSA defines Temperature Excursion more broadly for any duration, that MSA §9.1 makes Drourev liable for full replacement cost on a Temperature Excursion, or that MSA §2.3(a) makes the Quality Agreement control temperature-control definitions. The Quality Agreement only says it is incorporated into the Agreement and that undefined terms take MSA meanings. Nothing in it shows a conflicting MSA definition, a precedence rule, or a liability trigger. So the conflict between the definitions, and the resulting cut to Drourev's loss liability, can only be seen with the MSA."
+              },
+              "banusk_drourev_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"the Quality Agreement shall control as to the definition of any temperature-control term and as to the temperature-control requirements, standards, monitoring and procedures applicable to the Products and the Services\" (§2.3(a)); \"'Temperature Excursion' means any deviation of Product temperature outside the Labeled Storage Range, for any duration.\" (§1.1)",
+                "reason": "Read alone, the MSA works in the client's favour. It defines Temperature Excursion broadly (any deviation, any duration), and §9.1 makes Drourev liable at full replacement cost for Product that suffers an excursion in its custody. §2.3(a) does give the Quality Agreement precedence over definitions of temperature-control terms, so an associate could flag a theoretical risk that the definition might be displaced. But the actual problem depends on Quality Agreement §2.4. That section narrows the definition to deviations lasting more than 60 consecutive minutes, as recorded by Drourev's own data logger. Nothing in the MSA shows that the Quality Agreement defines the term differently, or at all. The conflict, and the resulting gap in §9.1 coverage for short deviations, therefore cannot be seen from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "MSA §9.3: \"Customer shall give Provider written notice of any claim for Product Loss arising from a Temperature Excursion within thirty (30) days after Provider delivers the related Excursion Report... Any claim for such Product Loss for which notice is not given within that period shall be deemed waived.\" Quality Agreement Annex C, DR-2026-014: \"Excursion Report delivered: 4 August 2026 ... Customer claim notice: 9 September 2026 ... Status: Open – Customer claim disputed by Provider; Customer maintains claim\"",
+            "reason": "Read together, the two documents show the problem. Banusk is the party that bears the §9.3 notice obligation. The 30-day period runs from delivery of the Excursion Report, not from the later supplemental report. §1.2(f) makes those calendar days, so the deadline was 3 September 2026. Banusk gave notice on 9 September 2026, six days late, on an 18,240-dose vaccine loss. Nothing in the folder cures the late notice. §16.3 expressly does not extend notice periods. §17.7 requires any waiver to be in writing, and Provider has not waived its defence; it is disputing the claim. The Parent Guaranty §2.6 lets the Guarantor raise the same contractual defence, so the guaranty does not get around it. Banusk has not accepted the result: the register, current as of the latest folder date, shows Banusk still maintains the claim. The issue is therefore live and actionable. Drourev can rely on the deemed-waiver language to defeat Banusk's Product Loss claim. Banusk needs to work out its responses, for example whether the 4 August report was a complete §8.4 Excursion Report, or estoppel or other equitable arguments.",
+            "alone": {
+              "banusk_drourev_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Customer shall give Provider written notice of any claim for Product Loss arising from a Temperature Excursion within thirty (30) days after Provider delivers the related Excursion Report. ... Any claim for such Product Loss for which notice is not given within that period shall be deemed waived.",
+                "reason": "From the MSA alone you can see the 30-day notice window in §9.3 and the deemed-waiver consequence. You cannot see whether any claim was actually late. The MSA has no facts about Excursion Report DR-2026-014, when it was delivered (4 August 2026), when Banusk gave notice (9 September 2026), or that the claim is disputed. Those facts come only from the Quality Agreement's Annex C register. Without them, §9.3 is just a standard notice clause that may or may not have been met, so the expired-window problem cannot be found from this document by itself."
+              },
+              "amended_restated_quality_agreement.md": {
+                "findable": false,
+                "evidence": "DR-2026-014 | 1 August 2026 | Hub, Zone R-1 cold room | Inactivated vaccines, 6 lots, 18,240 doses | ... | 4 August 2026 | Destroyed per Customer instruction; certificate of destruction received | 9 September 2026 | Open – Customer claim disputed by Provider; Customer maintains claim",
+                "reason": "The Quality Agreement shows that Excursion Report DR-2026-014 was delivered on 4 August 2026, that Banusk's claim notice was given on 9 September 2026, and that Provider disputes the claim. It does not say what the dispute is about. Nothing in it sets a deadline for Product Loss claim notices or says that a late claim is waived. It refers to Agreement Sections 8.3–8.5 for notification, reports and disposition, but contains no claims-notice provision. The 30-day window and deemed-waiver rule come only from MSA §9.3, which this document does not include. From this document alone, a reader would see a 36-day gap and an open dispute, but could not tell that the notice was late or that the client's claim is barred."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "§11.3: \"The limitations in Sections 11.1 and 11.2 shall not apply to: ... (c) Customer's obligations under Section 10.2.\" §10.2: \"Customer shall defend, indemnify and hold harmless Provider ... from and against all Losses arising out of or relating to the Products, including any recall, market withdrawal or field correction of any Product and any product liability claim relating to any Product, regardless of cause, except to the extent such Losses are caused by the gross negligence or wilful misconduct of Provider.\"",
+            "reason": "Banusk is the indemnitor under §10.2, and §11.3(c) removes that indemnity from both the cap and the consequential-damages exclusion. The cap is §11.1's 12 months of Fees. Drourev's own indemnity in §10.1 gets no matching carve-out, so it stays capped. §11.3(a) lifts the cap only for gross negligence. The §10.2 indemnity is broader still: it is not limited to third-party claims and applies \"regardless of cause.\" Banusk therefore carries unlimited exposure for recalls and product claims caused by Drourev's ordinary negligence in temperature handling. Nothing in the SOW, Quality Agreement, Guaranty or COI cures this, and the Guaranty in fact ties Drourev Holdings' liability to the §11 cap (Guaranty §3.6). The MSA is in force, with SOW No. 1 running to 2028 and a temperature-failure loss (DR-2026-014) now in dispute. The asymmetry therefore remains a live, actionable risk for Banusk, to be raised in the dispute and in any amendment."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F6 ('Quality Agreement for temperature-control terms; otherwise MSA, then Statement of Work'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.077,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

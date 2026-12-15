@@ -1,0 +1,164 @@
+{
+  "matter_id": "s111-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 5,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Recipient shall indemnify, defend and hold harmless Provider and its Affiliates and their respective Representatives from and against any and all Losses arising out of or relating to the Services, including Losses caused by Provider's negligence. The limitation of liability in Section 8.5 shall not apply to Recipient's obligations under this Section 8.2.",
+            "reason": "TSA Section 8.2 runs one way: Drasol, as Recipient, indemnifies Kumask, as Provider. The indemnity covers all Losses relating to the Services, expressly including Kumask's own negligence, and it is carved out of the Section 8.5 cap, so it is uncapped. Kumask gives no reciprocal indemnity. Its own liability is capped at Service Fees, except its duty to remit Receipts. The Services include Kumask collecting and holding the Company's receipts and dealing with licensees. Drasol therefore bears unlimited exposure for failures by the party it pays to perform. Nothing in the folder cures this. The SPA makes the TSA the exclusive source of Kumask's post-closing collection obligations (SPA 6.8), and SPA Article IX does not override it. Section 5.4(d) makes Section 8 survive termination, so the exposure continues and remains a live issue for the client."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Bill of Sale Section 3.4: \"The representations and warranties of Transferor in this Article 3 are made in lieu of, and supersede, the representations and warranties in Section 4.9 of the Purchase Agreement, insofar as those representations and warranties relate to the Conveyed Rights. ... Each such claim shall be treated for all purposes of the Purchase Agreement as a claim for breach of a representation and warranty that is not a Fundamental Representation.\" SPA Section 9.5(a): \"The aggregate amount of all Losses for which Seller is liable under Section 9.2(a) shall not exceed $6,400,000 ... other than Losses arising from a breach of any Fundamental Representation ...\"; SPA Section 1.1 lists \"Section 4.9 (Title to Film Rights)\" as a Fundamental Representation.",
+            "reason": "The problem is present and it hurts the client. Under the SPA alone, Seller's liability for breach of the Section 4.9 title representation is a Fundamental Representation claim. It sits outside the $6.4M General Cap and the Basket, and it survives until 60 days after the statute of limitations runs. Bill of Sale Section 3.4 expressly names SPA Section 4.9 and recharacterizes title claims on the Conveyed Rights as non-Fundamental. Drasol (Buyer) signed the Bill of Sale acknowledgment and agreed to be bound \"including Article 3\". That satisfies the second exception in SPA Section 11.10: an Ancillary Document executed by the Party against which it is enforced, expressly referring to and modifying a specific SPA Section, controls. As a result, title failures across the 41-title library are now capped at $6.4M and subject to the $480K Basket. Through Bill of Sale Section 3.5 and SPA Section 9.1, they also survive only 12 months, so the window closes March 3, 2027. Seller is the indemnitor and Buyer the indemnitee, so the loss of protection falls on Drasol. Nothing in the folder cures the change. The integration notes say they do not amend or interpret the transaction documents. The issue is still actionable: Buyer can seek an amendment under Bill of Sale Section 8.5 and SPA Section 11.5. Failing that, it can at least diligence and assert title claims before the shortened survival period expires.",
+            "alone": {
+              "bill_of_sale.md": {
+                "findable": false,
+                "evidence": "Any claim for breach of a representation or warranty in this Article 3 shall be asserted against Seller under Article IX of the Purchase Agreement. Each such claim shall be treated for all purposes of the Purchase Agreement as a claim for breach of a representation and warranty that is not a Fundamental Representation.",
+                "reason": "Section 3.4 of the Bill of Sale shows several things on its face. The Transferor's title representations replace SPA Section 4.9 for the Conveyed Rights. Claims for their breach are to be treated as claims for breach of a non-Fundamental Representation. Buyer signed an acknowledgment agreeing to be bound by Article 3. A careful associate would notice this wording and suspect that title protection may have been downgraded. The document does not show that this actually hurts Buyer. It never says that SPA Section 4.9 is a Fundamental Representation under SPA Section 1.1. It never says that SPA Section 9.5(a) caps non-Fundamental claims at the $6,400,000 General Cap while carving out Fundamental Representations. It never says that SPA Section 11.10 lets an Ancillary Document like this one override a specific SPA Section. Each of those terms is in the Purchase Agreement. If Section 4.9 were not already Fundamental, or if there were no carve-out, the 'not a Fundamental Representation' wording would change nothing. Whether there is real harm, and how large, therefore depends on the SPA."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Second, where an Ancillary Document, executed by the Party against which it is to be enforced, expressly refers to and modifies a specific Section of this Agreement, that Ancillary Document shall control to the extent of the modification.",
+                "reason": "On its own, the SPA works in Buyer's favour. Section 1.1 includes Section 4.9 (Title to Film Rights) in the Fundamental Representations, and Section 9.5(a) excludes Fundamental Representations from the $6,400,000 General Cap. Section 11.10 does allow an Ancillary Document signed by the party it is enforced against to override a specific Section. The SPA also notes that Buyer acknowledges the Bill of Sale. That only means an override is possible. Nothing in the SPA says the Bill of Sale actually changes Section 4.9, or that title claims on the Conveyed Rights are treated as non-Fundamental and so fall under the cap. That modification exists only in Bill of Sale Section 3.4, which was not provided. Without it, an associate reading the SPA would conclude that title failures are uncapped, so the harm to Buyer cannot be identified from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "TSA Section 1.1: \"'Company Titles' means the motion pictures listed on Exhibit A.\" Exhibit A lists only 14 titles (Dry Creek Requiem through Harrow Point). TSA Section 3.2 requires Provider to \"remit to the Company Account all Receipts for Company Titles received by Provider or its Affiliates during that month.\" SPA Section 1.1: \"'Company Titles' means the 41 motion pictures listed on Schedule 4.9.\" SPA Section 6.8: \"Seller's post-closing obligations to collect and remit Receipts for Company Titles shall be governed exclusively by the Transition Services Agreement.\" SPA Section 11.10: \"where this Agreement provides that a matter is governed exclusively by an Ancillary Document, that Ancillary Document shall control as to that matter.\"",
+            "reason": "The problem is present and it hurts Drasol. The SPA hands Seller's entire post-closing collection and remittance duty to the TSA, and Section 11.10 makes the TSA control on that matter. The TSA does not borrow the SPA's 41-title definition. Its fallback in Section 1.1 applies only to terms the TSA leaves undefined, and the TSA defines Company Titles itself as the 14 titles on Exhibit A. The TSA's definitions of Receipts and Licensee, and its remittance, statement and audit duties in Sections 3.1 to 3.4, all depend on that 14-title definition. As a result, Kumask (Provider/Seller) has no express contractual duty to deposit, remit, report or allow audit of receipts it collects on the other 27 library titles. Those titles are Conveyed Rights the Company now owns, including the right to receive their revenues. This is not a definition scoped to one document being stretched to change another. The SPA itself defers the matter exclusively to the TSA, so the TSA's own narrower definition governs. Nothing in the folder cures the gap. The integration notes record no amendment and expressly state they do not amend any document. Drasol has not accepted the result. The gap remains actionable: Drasol can seek an amendment to Exhibit A under TSA Section 2.4 or Section 9.8, and post-Term receipts are an ongoing exposure.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"Company Titles\" means the motion pictures listed on Exhibit A.",
+                "reason": "The TSA alone shows that Provider's remittance duty in Section 3.2 covers only \"Receipts for Company Titles,\" and that Company Titles means the 14 films on Exhibit A, replacing any Purchase Agreement definition. It does not show that the Company's library is larger: the 41 titles on SPA Schedule 4.9 appear only in the SPA. It also does not show that SPA Section 6.8, backed by Section 11.10, makes the TSA the exclusive source of Seller's collect-and-remit duty, which would remove any fallback obligation under the SPA. Reading the TSA alone, an associate would have no reason to think Exhibit A leaves out 27 titles or that receipts on those titles are uncovered. The gap only appears once the SPA's definition and exclusivity provisions are compared with the TSA."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Seller's post-closing obligations to collect and remit Receipts for Company Titles shall be governed exclusively by the Transition Services Agreement.",
+                "reason": "The SPA alone shows three things. It defines Company Titles as the 41 pictures on Schedule 4.9. Section 6.8 hands Seller's duty to collect and remit Receipts exclusively to the TSA. Section 11.10 lets that exclusive deferral control over the SPA. A careful reader could notice that this leaves the Buyer reliant on whatever the TSA says, which is a general risk worth checking. But the SPA does not show that the TSA uses a narrower definition of Company Titles (14 titles on TSA Exhibit A) or limits remittance to those titles. Without the TSA, nothing in this document reveals the 27-title gap or that Seller has no duty to remit receipts on those titles. The inconsistency and the harm come from the TSA, which has not been provided."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Escrow Agreement §4.3(c): \"Unless the Consent Holdback Funds have already been disbursed under Section 4.3(a), and unless Buyer has delivered a Termination Notice to the Escrow Agent on or before the ninetieth (90th) day following the Closing Date, the Escrow Agent shall disburse the Consent Holdback Funds to Seller on the ninetieth (90th) day following the Closing Date.\" A Termination Notice requires certifying \"that Ostrander has delivered to the Company written notice terminating the SVOD Output Agreement under Section 14.3.\" SPA §4.5(b): \"Ostrander may terminate the agreement upon written notice to the Company delivered within one hundred eighty (180) days after a change of control of the Company.\" SPA §6.5: \"Buyer's protection against termination of the SVOD Output Agreement by Ostrander ... is the Consent Holdback. The Consent Holdback shall be held and released in accordance with the Escrow Agreement.\"",
+            "reason": "Read together, the documents leave Buyer (the client) exposed. Under SPA §6.5 the Consent Holdback is Buyer's only protection against an Ostrander termination. Ostrander's termination right runs for 180 days after the March 3, 2026 closing, to about August 30, 2026. The escrow, however, releases the $2,000,000 to Seller automatically on day 90 (about June 1, 2026), with no Joint Written Instructions needed. Buyer can stop that release only with a Termination Notice, which requires that Ostrander has actually terminated. It cannot be based on a threat, or on the termination window still being open. A termination between day 91 and day 180 would therefore leave Buyer with no holdback. That would hit a contract worth about 22% of the Company's revenue. Nothing in the folder cures this. SPA §11.10 makes the SPA prevail over ancillary documents, but SPA §6.5 itself defers release to the Escrow Agreement. No Ostrander Consent has been obtained: per the March 10, 2026 meeting notes, there has been no communication from Ostrander. The latest date in the folder is March 10, 2026, so the day-90 release has not yet happened. Buyer can still act, for example by seeking an amendment under Escrow §11.1 to extend the release date to day 180 or later.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "Unless the Consent Holdback Funds have already been disbursed under Section 4.3(a), and unless Buyer has delivered a Termination Notice to the Escrow Agent on or before the ninetieth (90th) day following the Closing Date, the Escrow Agent shall disburse the Consent Holdback Funds to Seller on the ninetieth (90th) day following the Closing Date.",
+                "reason": "The escrow agreement alone shows three things. First, the $2,000,000 Consent Holdback is released automatically to Seller on day 90 after Closing. Second, Buyer can stop that release only by a Termination Notice certifying that Ostrander has actually terminated under Section 14.3 of the SVOD Output Agreement. Third, the funds cannot be used for any other claim (Section 4.3(d)). What the document does not show is how long Ostrander's termination right lasts after a change of control. It refers to Section 14.3 of the SVOD Output Agreement but never states the 180-day window. That window comes from SPA Section 4.5. Without it, a reader cannot tell that Ostrander can still terminate after the holdback has been paid out. The window might just as easily end on or before day 90. The 90-day gap that leaves Buyer unprotected therefore depends on a fact found only in the other document."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 14.3 of the SVOD Output Agreement provides that Ostrander may terminate the agreement upon written notice to the Company delivered within one hundred eighty (180) days after a change of control of the Company. ... Buyer's protection against termination of the SVOD Output Agreement by Ostrander on account of the transactions contemplated by this Agreement is the Consent Holdback. The Consent Holdback shall be held and released in accordance with the Escrow Agreement.",
+                "reason": "The SPA alone shows three things: Ostrander has a 180-day termination right after the change of control, the Ostrander Consent was not obtained at Closing, and the $2,000,000 Consent Holdback is Buyer's only protection. It does not say when or on what conditions the holdback is released. It hands that entirely to the Escrow Agreement. The harm is that the holdback goes to Seller on day 90, before the 180-day window closes. That depends on the 90-day release date and the 'actual termination' Termination Notice condition in Escrow Agreement Section 4.3, and neither appears in this document. A careful associate might ask whether the release terms cover the full window, but could not see from the SPA alone that there is a gap."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 9.1(a): \"The representations and warranties in this Agreement, including those in Section 4.11 (Participations and Royalties), shall survive the Closing until twelve (12) months after the Closing Date.\" Section 9.2(c): \"any Pre-Closing Participation Liabilities, whether or not disclosed in the Disclosure Schedule. The indemnification obligations under this Section 9.2(c) shall survive for the same period as the representations and warranties in Section 4.11.\" Section 4.11(c): \"Under the Participation Agreements, Participants and licensors have the right to audit the books and records of the Company relating to any Participation Statement within thirty-six (36) months after that Participation Statement is rendered.\"",
+            "reason": "The gap is real and works against Drasol, the Buyer and indemnified party. Seller gives the 9.2(c) special indemnity for Pre-Closing Participation Liabilities, and those liabilities are defined to include underpayments revealed by audits of pre-closing statements. But 9.2(c) is tied to the 12-month survival of Section 4.11, so it ends March 3, 2027. Participants can audit pre-closing statements for up to 36 months after they are rendered. Under 9.1(c), no claim may be asserted after its survival period ends, and the parties expressly intend that period to replace the statute of limitations. A participant audit begun in months 13 to 36 after Closing would therefore leave the Company bearing the cost with no recourse to Seller. Nothing else in the folder fixes this. 9.5(c) removes the Basket and General Cap but does not extend survival. The Escrow Agreement releases the indemnity escrow at 12 months. The Bill of Sale, TSA and Seller Note do not address it. Section 9.1(c) only preserves claims asserted in writing before expiry, and an audit not yet begun cannot be described with reasonable specificity. The issue is still actionable: the latest date the folder states is in March 2026, and the survival period runs until March 3, 2027. Buyer can still seek an amendment, or serve protective claim notices, and nothing shows it has accepted the gap."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F2, which only issue I4 uses: a memo that misses I4 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.095,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
