@@ -33,7 +33,12 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **M5 v5 batch seeds 109-116** (PID 70492, log `runs/batch_v5_s109-116.log`, started 2026-12-14 07:17): generate,
+- **M5 v5 batch seeds 112-124, pipelined** (PID 59988, log `runs/batch_v5_s112-124.log`, started 2026-12-15 11:54 by
+  Sirui She's session): PR #88 merged (ad19938), `--retry-wait 5`. Seed 112 relabels s112-m0002 while seed 113
+  generates. Replaced the 109-116 batch below, stopped at 11:53 during s112-m0002's first label attempt (SIGTERM
+  did not end it within 30 s, blocked in NRP calls; SIGKILL, lock folder removed by hand, nothing committed lost).
+  Check: `grep "batch:" runs/batch_v5_s112-124.log | tail`. Seed 112's two rejections are still to be read.
+- **(ended) M5 v5 batch seeds 109-116** (PID 70492, log `runs/batch_v5_s109-116.log`, started 2026-12-14 07:17): generate,
   label (qwen3-small), referee drops, commits to main per seed. The only heavy Opus job. Seed 109 try 1 (07:17-17:15)
   lost all 3 matters to `ENOTFOUND` (laptop slept); try 2 and 3 (17:56-22:03): **3 of 3 accepted** (s109-m0002's
   content-filter error passed on try 3), committed 2709c24; labelling seed 109 since 22:03. Laptop on AC, 100% (23:10).
@@ -91,9 +96,9 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. M5: chain v5 batches of 8 seeds (next 117-124) with the command in `runs/batch_v5_s109-116.log`'s first line
-   (`--referee-config configs/pilot_generate_v5.toml`), plus `--retry-wait 5`, and only after PR #88 (pipelined
-   labelling, default on) is merged and pulled; level 1 audit and level 2 stats every 50 new v5 tasks.
+2. M5: chain v5 batches (next 125-137) with the same command as the running 112-124 batch (`ps` or STATE above:
+   `--label-config configs/pilot_nrp_solver.toml --referee-config configs/pilot_generate_v5.toml --retry-wait 5`,
+   pipelined by default since PR #88); level 1 audit and level 2 stats every 50 new v5 tasks.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
    v5 train tasks, so after M5).
