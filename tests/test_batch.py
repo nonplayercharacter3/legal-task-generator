@@ -198,26 +198,33 @@ def test_batch_referee_waits_out_a_usage_limit(ws, monkeypatch):
     assert n.read_text() == "xxxxx" and slept  # retried after each limit, then refereed
 
 
-def test_pipeline_labels_a_seed_while_the_next_generates(ws, monkeypatch):
+def test_pipeline_never_waits_for_labels(ws, monkeypatch):
     import threading
 
-    second_started, seen = threading.Event(), []
+    third_started, seen, lock, live = threading.Event(), [], threading.Lock(), {"now": 0, "max": 0}
     gen, fin = batch._generate, batch._finish
 
     def generate(args, seed, *rest):
-        if seed == 8:
-            second_started.set()
+        if seed == 9:
+            third_started.set()
         return gen(args, seed, *rest)
 
     def finish(args, label_config, git, out, seed, *rest):
-        if seed == 7:  # seed 7's labelling waits until seed 8 has begun generating: only a pipeline gets there
-            seen.append(second_started.wait(10))
-        return fin(args, label_config, git, out, seed, *rest)
+        with lock:
+            live["now"] += 1
+            live["max"] = max(live["max"], live["now"])
+        if seed in (7, 8):  # both wait until seed 9 has begun generating: only a batch that never waits gets there
+            seen.append(third_started.wait(10))
+        try:
+            return fin(args, label_config, git, out, seed, *rest)
+        finally:
+            with lock:
+                live["now"] -= 1
 
     monkeypatch.setattr(batch, "_generate", generate)
     monkeypatch.setattr(batch, "_finish", finish)
-    assert main(args("--seeds", "7-8")) == 0
-    assert seen == [True]
-    for s in (7, 8):
+    assert main(args("--seeds", "7-9")) == 0
+    assert seen == [True, True] and live["max"] == 2  # --label-parallel 2 by default
+    for s in (7, 8, 9):
         assert all("label_pending" not in t and t["difficulty"] for t in tasks(ws / f"runs/b{s}"))
-    assert main(args("--seeds", "9", "--no-pipeline")) == 0
+    assert main(args("--seeds", "10", "--no-pipeline")) == 0

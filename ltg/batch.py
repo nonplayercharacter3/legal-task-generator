@@ -1,7 +1,7 @@
 """`ltg batch`: a whole batch in one command. For each seed: generate (`ltg run`, resumed until no matter ends in an
 error), label (`ltg label`, retried until no task errors), commit the seed's results by the run-output rule; then
-export every run folder of the batch and print the labels' spread. Labelling a seed runs beside the next seed's
-generation (`--no-pipeline` for one step at a time).
+export every run folder of the batch and print the labels' spread. Labelling runs beside generation, which never
+waits for it, `--label-parallel` seeds at a time (`--no-pipeline` for one step at a time).
 
     python -m ltg batch --config configs/pilot_generate_v2.toml --seeds 46-53 --out-pattern 'runs/pilot{seed}_v2'
 
@@ -257,18 +257,22 @@ def _batch(args, seeds: list[int], stop: Path, sleep) -> int:
     log(f"start: seeds {seeds}, config {args.config}, labels {label_config or 'deferred'}, "
         f"commits {'to ' + (args.branch or 'main') if git else 'off'}")
     outs, code, end = [], 0, None
-    # With --pipeline (the CLI default) a seed is labelled and refereed in a thread while the next seed generates:
-    # labelling runs Qwen on NRP and took about 75% of a seed's time, with Opus idle. One labelling at a time (the next
-    # seed's waits for it); commits already take GIT_LOCK. A daemon thread, so a SIGTERM still ends the process.
+    # With --pipeline (the CLI default) generation never waits for labels: each seed is labelled and refereed in its own
+    # thread, at most --label-parallel seeds at a time. Labelling (Qwen on NRP, about 50 min a task) is slower than
+    # generating a seed (about 45 min), so waiting for it left Opus idle (2026-12-15). Commits take GIT_LOCK. Daemon
+    # threads, so a SIGTERM still ends the process.
     pipe = getattr(args, "pipeline", False)  # tests build args by hand
-    bg: list[tuple[threading.Thread, list[str]]] = []
+    slots = threading.Semaphore(max(1, getattr(args, "label_parallel", 1)))
+    bg: list[threading.Thread] = []
+    results: list[str] = []  # each finished labelling's status
 
-    def join() -> str:
-        if not bg:
-            return "done"
-        thread, result = bg.pop()
-        thread.join()
-        return result[0] if result else "gave up"  # an exception in the thread: its tasks stay pending
+    def labelled(out: Path, seed: int) -> None:
+        status = "gave up"  # an exception in the thread: its tasks stay pending
+        try:
+            with slots:
+                status = "stopped" if stop.exists() else _finish(args, label_config, git, out, seed, stop, sleep)
+        finally:
+            results.append(status)
 
     def settle(status: str) -> str | None:
         """The status when the batch must end ('refused', 'stopped'), else None; anything but 'done' sets exit 1."""
@@ -277,6 +281,8 @@ def _batch(args, seeds: list[int], stop: Path, sleep) -> int:
         return status if status in ("refused", "stopped") else None
 
     for seed in seeds:
+        if end := next((r for r in results if r in ("refused", "stopped")), None):
+            break
         out = Path(args.out_pattern.format(seed=seed))
         outs.append(out)
         if stop.exists():
@@ -291,17 +297,15 @@ def _batch(args, seeds: list[int], stop: Path, sleep) -> int:
         if git and not _committed(out):
             git.commit(out, message(out, seed, f"{name}, " + ("labels next" if label_config else "labels deferred"), True))
         if label_config and pending(out):
-            if end := settle(join()):
-                break
             if pipe:
-                result: list[str] = []
-                t = threading.Thread(target=lambda o=out, s=seed, r=result: r.append(
-                    _finish(args, label_config, git, o, s, stop, sleep)), daemon=True)
+                bg.append(t := threading.Thread(target=labelled, args=(out, seed), daemon=True))
                 t.start()
-                bg.append((t, result))
             elif end := settle(_finish(args, label_config, git, out, seed, stop, sleep)):
                 break
-    end = settle(join()) or end
+    for t in bg:
+        t.join()
+    for r in results:
+        end = settle(r) or end
     if end == "refused":
         return 2
     _summary(outs, args.export_out)
@@ -465,6 +469,8 @@ def add_parser(sub) -> None:
                    "(scripts/referee_audit.py --drop, one Opus call per task); off by default")
     b.add_argument("--pipeline", action=argparse.BooleanOptionalAction, default=True,
                    help="label and referee a seed while the next one generates (default on)")
+    b.add_argument("--label-parallel", type=int, default=2, help="with --pipeline, seeds labelled at once, each at the "
+                   "label config's concurrency (default %(default)s; NRP allows 8 simultaneous qwen3-small requests)")
     b.add_argument("--max-tries", type=int, default=12, help="tries per seed, and per labelling (default %(default)s)")
     b.add_argument("--retry-wait", type=float, default=30, help="minutes between tries without a reset time (default %(default)s)")
     b.add_argument("--export-out", help="after the batch, export its run folders here (unsolved included)")
