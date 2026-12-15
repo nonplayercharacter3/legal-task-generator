@@ -1,0 +1,150 @@
+{
+  "matter_id": "s110-m0001",
+  "accepted": false,
+  "failed_gate": "rubric_tests",
+  "reason": "gold_fails: [\"C8\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 5,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Escrow Agreement §12.1: \"This Agreement, and all claims and disputes arising out of or relating to it or to the Escrow Fund, are governed by ... the internal laws of the State of Delaware.\" §12.2: \"Each Signatory irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ... including any dispute concerning a Claim Notice, an Objection Notice, or the entitlement of any Party to the release or disbursement of all or any part of the Escrow Fund.\" APA §11.8(a) chooses New York law. APA §11.8(b): \"Any legal suit, Action or proceeding arising out of or based upon this Agreement, the Ancillary Agreements or the transactions contemplated by them, including any claim for indemnification under Article IX, shall be instituted exclusively in the federal courts ... or the courts of the State of New York ... located in the Borough of Manhattan.\" APA §11.13: \"Each Ancillary Agreement governs its own subject matter; otherwise the Asset Purchase Agreement controls.\"",
+            "reason": "The two documents conflict directly. Under APA §9.7(b), Buyer's Article IX indemnity claims are satisfied first from the Escrow Fund. A contested Claim Notice is released only on a Joint Written Instruction or a Final Order (EA §5.4). EA §2.1 defines a Final Order as one from a court described in Section 12, which means the Delaware courts under Delaware law. The underlying indemnity claim, however, must be brought exclusively in Manhattan under New York law (APA §11.8). APA §11.13 makes the Escrow Agreement govern its own subject matter, the escrow and disputes over its release, so the APA does not cure the conflict. If Seller objects to a claim, Buyer, as the claimant and beneficiary of the escrow, faces two exclusive forums and two governing laws for one claim. That creates risks of parallel proceedings, inconsistent rulings and delay in reaching the escrow. The Release Date is nine months after the March 31, 2026 closing (December 31, 2026), so the escrow is still live. The forum clauses can still be harmonized by amendment, or the conflict planned around for any claim, so the issue remains actionable for Buyer.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement, and all claims and disputes arising out of or relating to it or to the Escrow Fund, are governed by and shall be construed in accordance with the internal laws of the State of Delaware ... Each Signatory irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ... including any dispute concerning a Claim Notice, an Objection Notice, or the entitlement of any Party to the release or disbursement of all or any part of the Escrow Fund.",
+                "reason": "On its own, the escrow agreement shows that Delaware law governs and that the Delaware Court of Chancery has exclusive jurisdiction over Escrow Fund and Claim Notice disputes. It also shows that indemnity claims arise under Article IX of the Purchase Agreement, and that both parties are New York corporations. It does not say which law or forum the APA chooses. Nothing here shows that APA Section 11.8 picks New York law and Manhattan courts, or that APA Section 11.13 makes each ancillary agreement govern its own subject matter. A Delaware choice for the escrow is not a problem by itself. The conflict, the risk of two exclusive forums for one indemnity claim, and the resulting harm to Buyer all depend on the APA's terms, which this document does not contain."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.8(b): \"Any legal suit, Action or proceeding arising out of or based upon this Agreement, the Ancillary Agreements or the transactions contemplated by them, including any claim for indemnification under Article IX, shall be instituted exclusively in the federal courts of the United States or the courts of the State of New York in each case located in the Borough of Manhattan...\" Section 11.13: \"Each Ancillary Agreement governs its own subject matter; otherwise the Asset Purchase Agreement controls.\"",
+                "reason": "On its own, the APA chooses New York law and exclusive Manhattan forums for all claims, including claims under the Ancillary Agreements and indemnification claims under Article IX. Those claims are paid first from the Escrow Fund (Sections 2.6 and 9.7(b)). Section 11.13 lets each Ancillary Agreement govern its own subject matter. Nothing in the APA, however, shows that the Escrow Agreement picks Delaware law or the Delaware Court of Chancery. If anything, the APA points the opposite way: Section 11.8(b) expressly extends New York jurisdiction to the Ancillary Agreements. An associate reading only this document would see a consistent New York framework. The two-forum, two-law split that hurts Buyer exists only once Escrow Agreement Section 12 is read, and that document has not been provided."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "APA §6.8: \"Seller shall, and shall cause its Affiliates to, cease all use of the Seller Marks within thirty (30) days after the Closing Date...\" APA §1.1: \"'Seller Marks' has the meaning given in the IP Assignment Agreement.\" IP Assignment Agreement §1.1: \"'Seller Marks' means the trademark and service mark registrations and applications listed in Schedule 1...\" Schedule 1 lists only SEATSCAPE and LUXE LOUNGE COLLECTION. APA Recital B: \"Seller operates the Business under the trade name 'Loukesk Tent & Table.'\"",
+            "reason": "The APA expressly adopts the IP Assignment Agreement definition of Seller Marks, so the definition properly carries across both documents. That definition covers only the two Schedule 1 marks. It does not cover the 'Loukesk Tent & Table' trade name or any related domain. Section 2.1(e) conveys only 'the Seller Marks and all goodwill associated therewith', and no other clause conveys the trade name or the general goodwill of the Business. The IP Assignment Agreement likewise limits 'Goodwill' to goodwill symbolized by the Seller Marks. As a result, the 30-day cease-use covenant in §6.8 and the ban on registering confusingly similar marks do not reach the name customers actually know. Section 6.6 bars only solicitation of customers, not trading under the name. This hurts Buyer, the client: it pays $14.6M for the Business but does not acquire its main customer-facing name. Seller may also keep using that name, which risks customer confusion and loss of goodwill. The point is still actionable. Buyer can seek a corrective assignment under the further-assurances clauses (APA §6.12; IPA §8.1), an amendment, or an indemnity claim within the survival period. Nothing in the folder shows Buyer accepted the omission.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Seller Marks\" has the meaning given in the IP Assignment Agreement.",
+                "reason": "The APA states that Seller trades as 'Loukesk Tent & Table' (Recital B). It conveys and bars use of only the 'Seller Marks' (Sections 2.1(e) and 6.8), and it has no separate conveyance of trade names or domains. However, the APA does not define 'Seller Marks' itself; it adopts the IP Assignment Agreement's definition. Read alone, the term could well include the trade name. The defect is that the definition covers only the scheduled registrations (SEATSCAPE and LUXE LOUNGE COLLECTION), which leaves out the trade name and its goodwill, and that appears only in the IP Assignment Agreement. An associate reading this document alone could at most flag a need to check the cross-reference, not identify the problem."
+              },
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "\"Seller Marks\" means the trademark and service mark registrations and applications listed in Schedule 1, together with all registrations issuing from those applications, and all renewals and extensions of any of them.",
+                "reason": "This document alone shows that 'Seller Marks' is defined narrowly, covering only the two scheduled filings (SEATSCAPE and LUXE LOUNGE COLLECTION). No trade name, unregistered mark or domain is assigned. It does not show that the Business trades under the name 'Loukesk Tent & Table'; that fact comes from the APA Recitals. Nor does it show that the APA's conveyance (2.1(e)) and cease-use covenant (6.8) borrow this narrow definition. Section 6.1 refers to Section 6.8 of the Purchase Agreement but not to its content. Without the APA, an associate could not tell that the main customer-facing name is left out, or that Seller remains free to keep trading under it. A narrow definition of registered marks is unremarkable on its own."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "TSA §9.1: \"Each Party's aggregate liability arising out of or relating to this Agreement, whether in contract, tort or otherwise, shall not exceed the total Service Fees paid by Recipient under this Agreement, except for Excluded Claims (as defined in the Purchase Agreement).\" APA §1.1: \"'Excluded Claims' means (a) claims arising from Fraud, (b) claims under Section 9.2(b) or Section 9.3(b), and (c) any obligation to indemnify for Third-Party Claims.\" TSA §8.2: \"Recipient shall indemnify, defend and hold harmless Provider ... from and against all Losses arising out of or relating to any Third-Party Claim arising out of or relating to the Services ... including any Third-Party Claim for bodily injury, death or property damage at any Customer Event, except to the extent that Third-Party Claim is caused by the gross negligence or willful misconduct of Provider or any Provider Personnel.\"",
+            "reason": "The problem is present and is a real risk for Munous.\n\n- **This is not a definition-scoping problem.** TSA §9.1 itself expressly imports the APA definition of Excluded Claims. TSA §1.1 also adopts Purchase Agreement meanings for undefined terms.\n- **The import lifts the cap on Munous's indemnity.** Clause (c) of the APA definition carves out from the cap \"any obligation to indemnify for Third-Party Claims.\" That covers Munous's TSA §8.2 indemnity of Provider.\n- **The §8.2 indemnity is very broad.** It covers every third-party claim arising from the Services, including event-site injury and property damage. The only exception is Provider's gross negligence or willful misconduct.\n- **Provider's own crews perform the Services.** Provider delivers, installs and anchors the tents and staging.\n- **The result is unlimited exposure for Munous.** It would bear uncapped liability for claims caused by Provider's own ordinary negligence. The cap gives Munous no protection on its largest exposure.\n- **Provider's matching indemnity is much narrower.** TSA §8.1 covers only material breach, gross negligence or willful misconduct, and employee claims. The uncapped carve-out therefore runs mainly against Munous.\n- **Nothing in the folder cures this.** APA §11.13 says each Ancillary Agreement governs its own subject matter, which reinforces the TSA cap provision.\n- **The issue is still actionable.** Sections 8 and 9 survive termination under TSA §11.4. Claims from events during the Service Term can still arise and be asserted. Munous can raise the point by amendment or rely on it in defending any claim.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.1: \"Each Party's aggregate liability arising out of or relating to this Agreement, whether in contract, tort or otherwise, shall not exceed the total Service Fees paid by Recipient under this Agreement, except for Excluded Claims (as defined in the Purchase Agreement).\"",
+                "reason": "On its own, the TSA shows that Recipient's indemnity under Section 8.2 is broad. It covers all Third-Party Claims arising out of the Services, including event-site injury and property damage, and the only exception is Provider's gross negligence or willful misconduct. That means Recipient also covers claims caused by Provider's ordinary negligence. Read alone, though, the TSA appears to cap that indemnity: Section 9.1 limits each party's aggregate liability under the Agreement to the Service Fees paid. The cap is lifted only for 'Excluded Claims', and that term is defined solely in the Purchase Agreement, which the TSA does not reproduce. The problem described is that the Section 8.2 indemnity is uncapped. That depends on the APA definition including 'any obligation to indemnify for Third-Party Claims', and that wording cannot be seen in this document. An associate could notice that an undefined carve-out needs checking, but could not tell from the TSA alone that it removes the cap on Recipient's indemnity."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Excluded Claims\" means (a) claims arising from Fraud, (b) claims under Section 9.2(b) or Section 9.3(b), and (c) any obligation to indemnify for Third-Party Claims.",
+                "reason": "The APA defines 'Excluded Claims' broadly, including any obligation to indemnify for Third-Party Claims. Within the APA, that definition only lifts the Cap and Basket in Section 9.6. There, Seller carries most of the third-party exposure for pre-Closing events and Excluded Liabilities, so the carve-out helps Buyer. The APA also says the TSA covers Seller's warehouse space and delivery/setup crews, and Section 11.13 says each Ancillary Agreement governs its own subject matter. What the APA does not show is the harm. It does not say the TSA borrows the APA's 'Excluded Claims' definition to carve out of its liability cap. It also does not say the TSA makes Buyer, as Recipient, indemnify Provider for all Third-Party Claims arising from the Services, including Provider's ordinary negligence. Both of those facts come only from the TSA. Reading the APA alone, an associate would see a buyer-favourable carve-out, not an uncapped indemnity running against the client."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "APA §9.1: \"the representations and warranties contained in this Agreement, and the indemnification obligations of Seller under Section 9.2, shall survive the Closing and shall remain in full force and effect until the date that is nine (9) months after the Closing Date; except that the Fundamental Representations (being, in the case of Seller, the representations and warranties in Sections 4.1, 4.2 and 4.4) shall survive until the date that is six (6) years after the Closing Date.\"",
+            "reason": "Section 9.1 puts all of Seller's §9.2 indemnification obligations on a nine-month survival period. That includes §9.2(b), the indemnity for Excluded Liabilities. The six-year carve-out covers only the Fundamental Representations, which §1.1 limits to §§4.1, 4.2 and 4.4. Title (§4.6) and Taxes (§4.12) are left out. The Excluded Liabilities expressly include pre-Closing New York sales and use taxes (§2.4(b)) and pre-Closing event bodily-injury and property claims (§2.4(e)). Both kinds of claim typically surface well after nine months. The 'Excluded Claims' definition in §9.6(c) removes only the cap and basket, not the survival limit. No other document in the folder extends survival: the Escrow Agreement releases at nine months, and the Side Letter, Bill of Sale and IP Assignment route claims back to Article IX. Seller gives the indemnity and Buyer, the client, bears the gap. The issue remains actionable. As of the folder's latest operative date (the March 30, 2026 closing checklist), the nine-month window (to December 31, 2026) has not closed. Buyer can still seek an amendment or deliver timely claim notices under the §9.1 tolling language."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 12.3: \"Provider may assign this Agreement, or delegate the performance of any Services, in whole or in part, to any Person without Recipient's consent. Recipient may not assign this Agreement without the prior written consent of Provider.\"",
+            "reason": "The clause is one-sided against Munous, the Recipient. Loukesk, the Provider, can assign the TSA or hand off any Services to anyone, including a competitor, without Munous's consent. Munous, by contrast, needs Loukesk's consent to assign.\n\nThe other documents do not cure this:\n- **Subcontracting (Section 3.7).** It covers only peak-period subcontracting of Crew Services and leaves Provider responsible. It does not limit Section 12.3.\n- **Confidentiality and data use (Sections 6.1 and 10.1).** These limits would bind an assignee. They do not stop a competitor from gaining access to Munous's customer data, booking schedules and customers in the first place.\n- **Non-solicitation (APA Section 6.6).** It binds only Seller and its Affiliates, not an unrelated assignee.\n- **APA assignment clause (Section 11.4).** It requires mutual consent, but APA Section 11.13 says each Ancillary Agreement governs its own subject matter, so the TSA's own clause controls.\n- **Termination for convenience (Section 11.2).** Munous's 30-day right is a poor remedy. Munous depends on Loukesk's warehouse and crews during its peak season.\n\nThe matter is set at the March 2026 closing, with the TSA in agreed form and the six-month term still running. The issue therefore remains actionable for Munous."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": false,
+      "details": {
+        "gold_fails": [
+          "C8"
+        ],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {
+            "C8": "All five main issues follow the Location / Why it matters / Recommended fix structure. However, the third 'Other observations' item (warehouse lease) gives TSA §4.3 for the TSA's dependence on the lease but no document or section for the lease-termination risk itself. Read strictly, not every issue raised gives a complete location, so the criterion is not fully met."
+          },
+          "flawed": {}
+        }
+      }
+    }
+  ]
+}
