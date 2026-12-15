@@ -179,3 +179,35 @@ drops are unfair criteria Qwen sometimes passed (PR #63). Seed 99's 5 were backg
 
 Level 2 (25 tasks, `runs/stats_v5_s97-108`): pass. So v5 passes levels 1 and 2 and level 3 item pass; only the level 3
 all-pass bar is open, waiting on issue #77.
+
+## Level 3 all-pass: the decision and a second way to cut (2026-12-13 and 12-15)
+
+Decision (Sirui She, issue #77, 2026-12-13): option A. Level 3 compares all-pass against LAB checklists cut to our
+length, with a random subset of each LAB task's real verdicts. `scripts/length_matched_allpass.py` (PR #87) computes
+it exactly: LAB 39.7% vs ours 35% on v5, so v5 passes level 3 and M4 is done.
+
+Recorded beside it so a reviewer sees that the way of cutting decides the result. A random subset ignores how our
+checklists are built: one item per planted problem, passed only if the memo gets everything about that problem
+right, plus fact, negative and format items. A cut shaped like that, on the same verdicts (no new calls):
+
+- LAB items carry no problem field, but 14 of the 30 graded LAB tasks title their items `ISSUE_<n>: ...` with at
+  least 5 problems; only those 14 can be cut this way. A problem counts as passed only if all its `ISSUE_<n>` items
+  passed; every other item is an "other" item. Untitled items that belong to a problem land among the others, so
+  LAB's problems look smaller here than they are (median 2 titled items per problem).
+- Each draw (20,000, seed 46) takes one of the 14 LAB tasks and one v5 rubric's shape (4 to 6 issue items, 4 to 8
+  others), keeps that many LAB problems and other items at random, and counts all-pass.
+
+| Cut of the LAB checklists | LAB all-pass | Ours (v5) |
+|---|---|---|
+| none (as graded, 30 tasks) | 10.0% | 35% |
+| random subset, 30 tasks (option A; sampled 39.3%, exact 39.7%) | 39.3% | 35% |
+| random subset, the 14 titled tasks | 35.2% | 35% |
+| problem-shaped, the 14 titled tasks | 19.4% | 35% |
+
+Problem-shaped, ours minus LAB is 15.6 points, just outside the 15-point bar; bootstrap (1,000 resamples of both
+sides) 95% interval -9.7 to +41.8, so inside the noise either way. The difference between the two cuts is in the
+problem items: our issue items pass 74.2% (97 graded), LAB's problems pass whole 68.1%, while other items pass
+alike (95.2% vs 94.6%). LAB grades a problem on more points (its effect on the client, a priority, a recommended
+fix as separate items), so a whole problem is harder to get right there. Splitting our issue item into finding and
+place, why it matters to the client, and the fix (about 20 items per task) would make the two cuts agree; not done,
+since option A was chosen.
