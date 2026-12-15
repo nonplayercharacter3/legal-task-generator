@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-15 11:25, autopilot iteration 94.
+Last updated: 2026-12-15 15:30, autopilot iteration 95.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -27,81 +27,47 @@ agent. Full definition of done: PROMPT.md.
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
-- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 36 tasks (s97-s111). First M5 batch s109-116 running (seed 112 since 11:17)
+- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 39 tasks (s97-s113). Generation on hold (Sirui She, 2026-12-15)
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
 - **HOLD (Sirui She, 2026-12-15 13:50): no Opus generation until she says go.** Do not start any batch that
-  generates (seeds 114 up) and do not run Opus-heavy work; labelling and the referee may run. A watcher (Sirui She's
-  session) lets the 112-124 batch finish seed 112, kills it the moment it logs "seed 114 try 1", then labels and
-  referees seed 113 only (`ltg batch --seeds 113`, log `runs/batch_v5_s113_label.log`). On "go": seeds 114-124 with
-  `--retry-wait 5 --label-parallel 2` (PR #89 code).
-- **M5 v5 batch seeds 112-124, pipelined** (PID 59988, log `runs/batch_v5_s112-124.log`, started 2026-12-15 11:54 by
-  Sirui She's session): PR #88 merged (ad19938), `--retry-wait 5`. Seed 112 relabels s112-m0002 while seed 113
-  generates. Replaced the 109-116 batch below, stopped at 11:53 during s112-m0002's first label attempt (SIGTERM
-  did not end it within 30 s, blocked in NRP calls; SIGKILL, lock folder removed by hand, nothing committed lost).
-  Check: `grep "batch:" runs/batch_v5_s112-124.log | tail`. Seed 112's two rejections are still to be read.
-- **(ended) M5 v5 batch seeds 109-116** (PID 70492, log `runs/batch_v5_s109-116.log`, started 2026-12-14 07:17): generate,
-  label (qwen3-small), referee drops, commits to main per seed. The only heavy Opus job. Seed 109 try 1 (07:17-17:15)
-  lost all 3 matters to `ENOTFOUND` (laptop slept); try 2 and 3 (17:56-22:03): **3 of 3 accepted** (s109-m0002's
-  content-filter error passed on try 3), committed 2709c24; labelling seed 109 since 22:03. Laptop on AC, 100% (23:10).
-  Seed 109 labelled (fc8e5e9; 1 label error retried once, referee 3 of 3 clean). Seed 110 (01:12-01:54): 2 of 3
-  accepted (5d1190b), labelled and refereed (82b3132, bc56f93). Seed 111 try 1 (03:58-04:42): 2 of 3, 1 error at a
-  Claude usage limit; the batch waited 89 min and resumed: **3 of 3 accepted** (df2aff9), labelling since 06:14.
-  Seed 111 label try 1 (06:14-08:06): all 3 tasks errored on solver read timeouts (NRP slow; endpoint answered
-  in 0.5 s at 08:17); the batch waits 30 min and retries (about 08:37) by itself.
-  Seed 111 labelled after 3 tries (3676955): m0001 1.00, m0002 0.67, m0003 1.00; referee 2 of 3 clean, one
-  sometimes-passed criterion dropped in s111-m0002 (83681f6). Seed 112 try 1 started 11:17.
-  v5 tasks now 36.
-  Check: `grep "batch:" runs/batch_v5_s109-116.log | tail`.
-  Read every rejection (M5 rule). If the content filter blocks s109-m0002 on every try, leave it as an error (not a
-  defect class unless it recurs on other seeds).
+  generates (seeds 114 up) and no Opus-heavy work; labelling and the referee may run. On "go": seeds 114-124 with
+  `--label-config configs/pilot_nrp_solver.toml --referee-config configs/pilot_generate_v5.toml --retry-wait 5
+  --label-parallel 2` (PR #89 code). No `runs/pilot114_v5` folder exists (killed before it was made).
+- **Seed 113 labels** (PID 81233, log `runs/batch_v5_s113_label.log`, started 15:24 by Sirui She's watcher):
+  `ltg batch --seeds 113` labels and referees s113-m0001 and s113-m0003, commits to main. Expect 1 to 3 h.
+  Check: `grep "batch:" runs/batch_v5_s113_label.log | tail`.
+- **(ended) Batch 112-124** (PID 59988): seed 112 relabelled (27f60b9: s112-m0002 accepted, unsolved 0.00; referee 1 of 1
+  clean, the always-failed criterion a genuine miss); seed 113 2 of 3 (a8fe08d); killed at seed 114 try 1 (hold).
+  v5 tasks: 36 + 1 (s112) + 2 (s113) = 39.
+- **Laptop on battery** (73%, discharging, 15:25) with `SleepDisabled` 0: labelling may stop if the lid closes.
 - **M6 (b) stopped, not running.** Try 6 got an A100 at 2026-12-14 00:10 after about 40 h Pending (so the cluster can
   schedule it; the two-day rule is not hit), but the laptop slept on battery right after, the script's model-list wait
   ran out across the sleep, and it printed "adapter not served" at 01:11 and deleted the pod (log
   `runs/m6/eval_b1f.log`). Cause is laptop sleep, not vLLM. Done 2026-12-14 21:10: `runs/m6/eval_b.sh` now waits for AC power before
   applying the pod and deletes it if on battery at "ready", and saves `kubectl logs` when the adapter is not served.
-  Next try after the batch (one heavy Opus job at a time): chunks 1-3 as planned (8, 12 (b), 10 (c)). Before a rerun, delete any m6b `scores.json` with
+  Next try after the generation hold lifts and between batches (LAB grading is Opus-heavy): chunks 1-3 as planned (8, 12 (b), 10 (c)). Before a rerun, delete any m6b `scores.json` with
   `n_grading_errors > 0`.
 
 ## M5 rejections (watch list)
+- s112-m0001 `consistency`, correct (2026-11-18 rule): the SPA's Business IP definition added "(other than the
+  Company)", which narrows the ledger's F9; one case of the meaning-changing-qualifier class.
+- s112-m0003 `ledger_schema`, correct: the ledger writer marked I1 and I2 as contradicting facts in their own document.
+  Same class as s98-m0002 (2 of about 50 v5 matters, cheap: no drafting yet). Fix (a repair round) only if it grows.
 - s110-m0001 `rubric_tests`, FALSE: gold failed format criterion C8 ("for each issue it raises, gives the location
   (document and section)...") because the judge applied it to an "Other observations" aside with no section. First
   gold failure on a format criterion in v3-v5; not fixed (one case). If it recurs: the rubric writer scopes format
   criteria to the memo's issues, or the answer writer gives every aside a location.
 
-## M4 v5 level 1 (2026-12-10)
-- Referee audit, 10 random post-drop v5 tasks (`--seed 5`, `docs/research/referee_audit_v5_s97-108.json`): 9 of 10
-  clean, PASS (bar 90%). The first read said 7 of 10: s97-m0002 and s107-m0002 were flagged only for criteria the
-  batch referee had already dropped (audit bug, PR #79 merged). The one finding: s101-m0003 C2 too strict (demands
-  a disputed conclusion on per-component billing), dropped with `scripts/drop_criteria.py` (label 2/3 unchanged).
-  Always-failed criteria: 5 genuine misses, 0 too strict, 0 broken.
-
-## M4 v5 so far (2026-12-10)
-- Level 3 (20 v5 tasks, 221 judge calls, 0 grading errors, 0 missing memos): items 190 of 221 (86.0%) vs LAB 86.1%,
-  PASS; all-pass 7 of 20 (35%) vs 3 of 30 (10%), MISS by 10 points (bootstrap +1.7 to +48.3). LAB rubrics cut to our
-  sizes (random subsets of real verdicts): LAB all-pass 38.9%. Per-task mean 85.5% vs 81.8%. Issue #77 asks Sirui She
-  A (length-matched all-pass, recommended), B (v6 longer checklists) or C (bigger LAB sample). Committed 2f838e9.
-- Level 2 (25 tasks, `runs/stats_v5_s97-108`): PASS. Docs median 8, words median 40,851, instruction median 74,
-  0% name every file, issues median 5, 10 issue types; criteria median 11 (soft miss). Labeller grades: all-pass
-  20 of 75 attempts, items 89.2% (issue 79.6%, fact 95.1%, negative 97.0%, format 96.7%).
-- Seeds 106-108 rejections, both FALSE, one class (the extractor returned a neighbouring provision): s106-m0002 (a
-  letter restates 17.3's 60-180 day effective range, not the 30-day notice window; leaving it out is issue I2) and
-  s107-m0001 (Affiliate definition instead of the MSA's Change of Control definition, which states the value but
-  for one "the"). Fixed by PR #76 (merged 58ef258): matcher `other_provision` counts as silence outside the fact's
-  own document; the own-document verbatim rule ignores articles.
-
-## M3 result (LAB harness, same model and judge, tag s1, 0 grading errors)
-- LAB 30: all-pass 3 (10%), criteria 1,660 of 1,927 (86.1%), median 60.5 criteria, 1,747 judge calls (last pass).
-- Ours v2 20: all-pass 3 (15%), criteria 167 of 202 (82.7%), median 10 criteria, 202 judge calls.
-- Level 3 passes on v2 (within 15 and 5 points; 18 of 33 labelled v2 tasks solved at least once). Bootstrap 95%:
-  all-pass -13 to +25 points, items -11.8 to +6.4.
+## M3/M4 numbers
+- In `docs/research/lab_harness.md` and LOG.md (moved out of STATE.md 2026-12-15 to keep it short).
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. M5: chain v5 batches (next 125-137) with the same command as the running 113-124 batch (`ps` or STATE above:
+2. M5 (on hold for generation until Sirui She says go): chain v5 batches (114-124, then 125-137) with the same command as the running 113-124 batch (`ps` or STATE above:
    `--label-config configs/pilot_nrp_solver.toml --referee-config configs/pilot_generate_v5.toml --retry-wait 5
    --label-parallel 2`, pipelined by default since PR #88, generation never waits since PR #89); level 1 audit and level 2 stats every 50 new v5 tasks.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),

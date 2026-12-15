@@ -818,3 +818,41 @@ Dated, append-only. One entry per iteration.
   clean, one criterion dropped in s111-m0002, no always-failed criteria. Seed 112 try 1 started 11:17.
 - Lab mate: #36 open and assigned, no reply or branch since the 2026-12-14 order (only `lm/v2-s500-507` on origin).
 - Laptop on AC, 100%. No PRs open.
+
+## 2026-12-15 15:30, iteration 95
+- Hold on Opus generation (Sirui She, 13:50) in force. Sirui She's watcher killed batch 112-124 at seed 114 try 1
+  (no pilot114 folder made) and started `ltg batch --seeds 113` (PID 81233) to label and referee s113-m0001/m0003.
+  Seed 112: s112-m0002 labelled 0.00 (unsolved; the referee calls its always-failed criterion a genuine miss), 27f60b9.
+- Read seed 112's rejections, both correct: s112-m0001 consistency (SPA Business IP definition adds "(other than the
+  Company)", narrowing F9; meaning-changing qualifier, the 2026-11-18 rule); s112-m0003 ledger_schema (I1, I2
+  contradict facts inside their own document; second v5 case after s98-m0002). Watch list in STATE.md.
+- Lab mate: no reply on #36 since the 2026-12-14 order. Re-tested his exact command on the fake backend after PR #88
+  and #89 (scratch clone, local bare origin): runs, commits per seed to his branch. Updated the body's first line to 27f60b9.
+- Laptop on battery (73%, discharging) at 15:25; noted in STATE.md.
+- STATE.md trimmed: the M4 v5 level 1, M4 v5 and M3 number sections moved here:
+  ## M4 v5 level 1 (2026-12-10)
+  - Referee audit, 10 random post-drop v5 tasks (`--seed 5`, `docs/research/referee_audit_v5_s97-108.json`): 9 of 10
+    clean, PASS (bar 90%). The first read said 7 of 10: s97-m0002 and s107-m0002 were flagged only for criteria the
+    batch referee had already dropped (audit bug, PR #79 merged). The one finding: s101-m0003 C2 too strict (demands
+    a disputed conclusion on per-component billing), dropped with `scripts/drop_criteria.py` (label 2/3 unchanged).
+    Always-failed criteria: 5 genuine misses, 0 too strict, 0 broken.
+  
+  ## M4 v5 so far (2026-12-10)
+  - Level 3 (20 v5 tasks, 221 judge calls, 0 grading errors, 0 missing memos): items 190 of 221 (86.0%) vs LAB 86.1%,
+    PASS; all-pass 7 of 20 (35%) vs 3 of 30 (10%), MISS by 10 points (bootstrap +1.7 to +48.3). LAB rubrics cut to our
+    sizes (random subsets of real verdicts): LAB all-pass 38.9%. Per-task mean 85.5% vs 81.8%. Issue #77 asks Sirui She
+    A (length-matched all-pass, recommended), B (v6 longer checklists) or C (bigger LAB sample). Committed 2f838e9.
+  - Level 2 (25 tasks, `runs/stats_v5_s97-108`): PASS. Docs median 8, words median 40,851, instruction median 74,
+    0% name every file, issues median 5, 10 issue types; criteria median 11 (soft miss). Labeller grades: all-pass
+    20 of 75 attempts, items 89.2% (issue 79.6%, fact 95.1%, negative 97.0%, format 96.7%).
+  - Seeds 106-108 rejections, both FALSE, one class (the extractor returned a neighbouring provision): s106-m0002 (a
+    letter restates 17.3's 60-180 day effective range, not the 30-day notice window; leaving it out is issue I2) and
+    s107-m0001 (Affiliate definition instead of the MSA's Change of Control definition, which states the value but
+    for one "the"). Fixed by PR #76 (merged 58ef258): matcher `other_provision` counts as silence outside the fact's
+    own document; the own-document verbatim rule ignores articles.
+  
+  ## M3 result (LAB harness, same model and judge, tag s1, 0 grading errors)
+  - LAB 30: all-pass 3 (10%), criteria 1,660 of 1,927 (86.1%), median 60.5 criteria, 1,747 judge calls (last pass).
+  - Ours v2 20: all-pass 3 (15%), criteria 167 of 202 (82.7%), median 10 criteria, 202 judge calls.
+  - Level 3 passes on v2 (within 15 and 5 points; 18 of 33 labelled v2 tasks solved at least once). Bootstrap 95%:
+    all-pass -13 to +25 points, items -11.8 to +6.4.
