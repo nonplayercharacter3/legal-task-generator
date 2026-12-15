@@ -799,3 +799,10 @@ Dated, append-only. One entry per iteration.
   `ltg batch` waited 89 min and resumed by itself at 06:12: 3 of 3 accepted (df2aff9), no rejection to read. Labelling seed 111.
 - Lab mate: #36 open, assigned, no reply since the 2026-12-14 order; no code change since its sha ab4b66b, so the order stands.
 - No other work started (one heavy Opus job at a time; the limit was just hit). Wait file: batch PID, check at 08:20.
+
+## 2026-12-15 08:20, iteration 92
+- Batch s109-116 (PID 70492) alive. Seed 111 labelling try 1 ended 08:06 with 3 of 3 label errors, all
+  `solver: TimeoutError: The read operation timed out` (one such error each on seeds 109 and 110 before, both passed
+  on retry). NRP up: `/v1/models` 200 in 0.13 s, a qwen3-small chat in 0.5 s. Batch retries at about 08:37; no action.
+- Laptop on AC, 100%. Lab mate: #36 open, assigned, no reply since the 2026-12-14 order; no code change since its
+  sha ab4b66b under ltg/, configs/, scripts/, so the order stays runnable. No open PRs.
