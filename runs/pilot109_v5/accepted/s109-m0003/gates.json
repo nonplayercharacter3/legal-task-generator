@@ -1,0 +1,176 @@
+{
+  "matter_id": "s109-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "TSA §8.2: \"Recipient shall indemnify, defend and hold harmless Provider ... from and against all Losses arising out of the provision of the Services, including Losses arising from any Product brewed, packaged or sold under this Agreement and any fine, penalty or assessment imposed by any Governmental Authority in connection with the Services, other than Losses caused by Provider's gross negligence or willful misconduct. The obligations of Recipient under this Section 8.2 are subject to the limitations set forth in Section 9.5 of the Purchase Agreement.\" APA §9.5(c): \"The limitations set forth in this Section 9.5 shall not apply to any Losses arising under any Ancillary Agreement. Those Losses are governed by the terms of the applicable Ancillary Agreement.\"",
+            "reason": "Peiten is the Recipient, so it gives this indemnity. The indemnity is very broad. It covers all Losses from the Services, including product liability and TTB/OLCC fines incurred under Fakisk's permits. It carves out only Provider's gross negligence or willful misconduct, so even Provider's ordinary negligence and breaches are covered. The only cap is imported by reference to APA §9.5, and that cap fails twice. First, APA §9.5(c) says the §9.5 limitations do not apply to Losses under any Ancillary Agreement, and the APA expressly defines the TSA as an Ancillary Agreement. It sends those Losses back to the Ancillary Agreement's own terms, which makes the reference circular. Second, the Buyer cap in §9.5(b) applies only to liability under APA §9.3, not to TSA claims. The TSA's own cap in §8.4 limits only Provider's liability, and no other document in the folder caps Recipient's exposure. The result is that Peiten's indemnity under the TSA is effectively unlimited, which is a real problem for the client. It is still actionable: §8 survives termination under TSA §10.5, and Services-related claims remain live, so Peiten should seek an amendment or clarification.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "The obligations of Recipient under this Section 8.2 are subject to the limitations set forth in Section 9.5 of the Purchase Agreement.",
+                "reason": "On its face, the TSA shows a broad Recipient indemnity covering all Losses from the Services, including regulatory fines and product claims. It also shows that Section 8.4 caps only Provider's liability. But Section 8.2 expressly subjects Recipient's indemnity to the Purchase Agreement's Section 9.5 limitations, so a reader of the TSA alone would reasonably conclude Peiten's exposure is capped. Seeing that the indemnity is actually unlimited requires the APA itself: Section 9.5(c) excludes Losses under Ancillary Agreements, the TSA is defined as an Ancillary Agreement, and the 9.5(b) Buyer cap reaches only Section 9.3 liability. None of that appears in this document."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"(c) Ancillary Agreements. The limitations set forth in this Section 9.5 shall not apply to any Losses arising under any Ancillary Agreement. Those Losses are governed by the terms of the applicable Ancillary Agreement.\"",
+                "reason": "On its own, the APA shows three things. The TSA is an Ancillary Agreement. Section 9.5(c) carves Ancillary Agreement Losses out of the Section 9.5 limitations. The Buyer cap in Section 9.5(b) reaches only Section 9.3 liability. So an associate could see that the APA caps do not protect Peiten for TSA Losses. The APA defers those Losses entirely to 'the terms of the applicable Ancillary Agreement,' though, and it says nothing about what the TSA provides. It does not show three facts the problem depends on. First, that TSA Section 8.2 makes Peiten, as Recipient, indemnify Fakisk for all Losses from the Services, including regulatory penalties and product liability under Fakisk's permits. Second, that Section 8.2 tries to import Section 9.5 as its cap. Third, that TSA Section 8.4 caps only Provider's liability. Without the TSA, nothing shows that Peiten bears a broad indemnity, or that its exposure is in fact unlimited rather than capped by the TSA's own terms."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Seller Note §11.1: \"This Note, and all claims and causes of action arising out of or relating to it, are governed by and construed in accordance with the laws of the State of Oregon...\" and §11.2: \"Each of Maker and Holder irrevocably submits to the exclusive jurisdiction of the state and federal courts sitting in Deschutes County, Oregon...\" APA §11.8: \"This Agreement, and all claims and causes of action arising out of or relating to this Agreement or any Ancillary Agreement ... are governed by ... the internal Laws of the State of Delaware ... Each Party irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware for any action ... arising out of or relating to this Agreement or any Ancillary Agreement.\" APA §1.1 lists \"the Seller Note\" as an Ancillary Agreement, and §11.11 provides: \"Each Ancillary Agreement controls as to its own subject matter; otherwise this Asset Purchase Agreement controls.\"",
+            "reason": "The two documents conflict on governing law and forum, and neither one cures the conflict. The Note is an Ancillary Agreement, so APA §11.8 sends disputes relating to it to Delaware law and the exclusive jurisdiction of the Court of Chancery. The Note itself chooses Oregon law and makes Deschutes County courts exclusive. Under §11.11 the Note controls its own subject matter, so suits on the Note go to Oregon. The Note is tied to the APA in two ways. It is part of the Purchase Price, and its principal is reduced through the APA §2.4(d)(ii) working capital adjustment. As a result, related disputes can split between forums. Seller, as Holder, could sue Buyer on the Note in Seller's home county under Oregon law. Buyer's related claims, such as indemnity, working capital disputes or offset-type defenses arising under the APA, would have to go to Delaware Chancery under Delaware law. Buyer is the Maker and the firm's client, and it bears the risk of parallel proceedings, inconsistent results and litigating payment and default disputes on Seller's home ground. Nothing in the folder shows the parties chose this split deliberately or accepted it. The Note runs to 2030, so the mismatch can still be addressed, for example by amendment under Note §9.1 or by a coordinated forum agreement.",
+            "alone": {
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "This Note, and all claims and causes of action arising out of or relating to it, are governed by and construed in accordance with the laws of the State of Oregon... Each of Maker and Holder irrevocably submits to the exclusive jurisdiction of the state and federal courts sitting in Deschutes County, Oregon",
+                "reason": "The Note alone shows that it chooses Oregon law and exclusive Deschutes County, Oregon courts. It also shows that the Note is the Seller Note under the Purchase Agreement, forms part of the Purchase Price, and has its principal reduced by the APA working-capital adjustment (Section 1.2). It does not show what law or forum the APA chooses. The problem only exists because APA Section 11.8 picks Delaware law and the Delaware Court of Chancery for disputes over the APA and Ancillary Agreements, and because APA Section 11.11 gives each Ancillary Agreement control over its own subject matter. Neither provision appears in this document. Read alone, an Oregon clause in a note issued by a Delaware LLC to an Oregon seller is unremarkable. The conflict, the risk of parallel proceedings and inconsistent results, and the resulting harm to the client cannot be seen without the APA."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "APA Section 11.8: \"This Agreement, and all claims and causes of action arising out of or relating to this Agreement or any Ancillary Agreement or the transactions contemplated by any of them, are governed by and construed in accordance with the internal Laws of the State of Delaware ... Each Party irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware for any action, suit or proceeding arising out of or relating to this Agreement or any Ancillary Agreement.\" APA Section 11.11: \"Each Ancillary Agreement controls as to its own subject matter; otherwise this Asset Purchase Agreement controls.\"",
+                "reason": "The APA alone shows several things. It applies Delaware law and an exclusive Delaware Chancery forum to all Ancillary Agreements. The Seller Note is an Ancillary Agreement. Section 11.11 lets each Ancillary Agreement control its own subject matter. Note principal is reduced through the Section 2.4(d)(ii) adjustment. None of this is a problem by itself; it is a single, consistent Delaware choice. The conflict exists only if the Seller Note contains a different governing-law and forum clause (Oregon law, Deschutes County courts). That clause is in Exhibit B / the Note itself, which is not provided; the APA only refers to the Note's form. An associate reading the APA alone might note that Section 11.11 could let a conflicting Ancillary Agreement clause override 11.8. But they could not see that an actual conflict exists, so they could not see the parallel-proceedings harm to Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Escrow Agreement §4.2: \"On the date that is nine (9) months after the Closing Date (the \"Release Date\"), the Escrow Agent shall release to Seller the entire remaining Escrow Fund, less the aggregate Disputed Amount under all Claim Notices delivered to the Escrow Agent on or before the Release Date.\" APA §9.1(a): general representations \"survive the Closing until the date that is eighteen (18) months after the Closing Date.\" APA §9.7(b): \"the Escrow Fund is the sole and exclusive source of recovery for any Losses of the Buyer Indemnitees under Section 9.2(a).\" APA §9.7(e) leaves release to the Escrow Agreement.",
+            "reason": "The client is Buyer, which holds the indemnity rights against Seller. Under the APA, general rep claims survive 18 months, can be recovered only from the Escrow Fund, and are capped at the Escrow Amount. The Escrow Agreement, which controls its own subject matter under APA §11.11, releases the whole unclaimed fund to Seller at nine months. Escrow §3.1 also allows Claim Notices only \"before the Release Date.\" A general rep breach first found between month 9 and month 18 therefore survives on paper but has nothing to recover from, so Buyer's practical protection is cut in half. Nothing in the folder cures, limits, or explains this gap. The latest date in the folder is the April 1, 2026 Closing, so the Release Date of January 1, 2027 has not yet arrived. Buyer can still act: it can seek an amendment extending the release to 18 months, and it can deliver protective Claim Notices before the Release Date.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "On the date that is nine (9) months after the Closing Date (the \"Release Date\"), the Escrow Agent shall release to Seller the entire remaining Escrow Fund, less the aggregate Disputed Amount under all Claim Notices delivered to the Escrow Agent on or before the Release Date.",
+                "reason": "This document shows that the Escrow Fund secures Seller's Article IX indemnification obligations (Recital B). It also shows that the fund is released to Seller at nine months, except for amounts under Claim Notices already delivered (Section 4.2), and that Claim Notices may be given only before the Release Date (Section 3.1). It does not show three things needed for the problem: (1) that general representations survive for 18 months under APA Section 9.1(a); (2) that the Escrow Fund is the sole and exclusive source of recovery for general rep claims under APA Section 9.7; and (3) that the Escrow Agreement controls under APA Section 11.11. Without these, a nine-month escrow is a common term and not visibly harmful. The associate would expect Buyer to still have direct recourse against Seller for claims after month nine, so the gap only appears when the APA is read alongside this document."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.7(e): \"The release of the Escrow Fund to Seller, and the retention of amounts subject to pending Claim Notices, are governed by the Escrow Agreement.\"",
+                "reason": "The APA alone shows several pieces. General reps survive 18 months (9.1(a)). The Escrow Fund is the sole and exclusive source of recovery for non-fundamental rep claims (9.7(b)). The release schedule is left to the Escrow Agreement (9.7(e)). Each Ancillary Agreement controls its own subject matter (11.11). A careful associate would see a dependency worth checking. But nothing in the APA states when the escrow is released. It contains no nine-month release date and no other release date shorter than 18 months. The mismatch between survival and escrow release, and the resulting loss of recourse to Buyer, only appears from Escrow Agreement Section 4.2, which is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "TSA Section 12.3: \"Provider may assign this Agreement or delegate any of the Services, in whole or in part, to any Person without the consent of Recipient. Recipient may not assign this Agreement or any of its rights or obligations under it without the prior written consent of Provider.\"",
+            "reason": "The problem is present and hurts Peiten. Section 12.3 lets Fakisk (Provider) assign the TSA or delegate any Service to any Person, including a competing brewery, without Peiten's consent. Peiten, by contrast, needs Fakisk's consent to assign. The Services include brewing under the Recipes, quality control and fulfilling Distributor Orders, so a delegate would get access to Peiten's Recipes, production data and distributor information. Nothing in the folder cures this. (1) APA Section 11.4's mutual consent requirement covers only \"this Agreement\", meaning the APA. (2) APA Section 11.11 says each Ancillary Agreement controls its own subject matter, so the TSA's assignment clause governs. (3) TSA Section 7.1 confidentiality limits disclosure to Representatives, but an assignment or delegation expressly permitted by Section 12.3 would carry the information with it. A permitted assignee would also become a \"permitted assign\" bound only by the TSA's own terms. (4) The APA Section 6.11 non-compete binds only Seller and its Affiliates, not an unaffiliated delegate. (5) The \"non-transferable\" wording of the Section 6.2 license sits uneasily with the express delegation right but does not clearly override it. The TSA remains in force during its Term and any extension, so the clause is still a live, actionable concern for Peiten as Recipient."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Seller Note §6.1(f): \"A Change of Control of Maker occurs, unless Holder has given its prior written consent to that Change of Control in a writing signed by Holder that expressly references this Section 6.1(f)\"; Side Letter §2.1: \"within ninety (90) days after the Closing, it will issue to the Investor newly created Class A Units of Buyer representing sixty percent (60%) of the voting interests of Buyer.\"",
+            "reason": "Under §1.3, a Change of Control occurs when any Person other than Maker's voting holders on the Issue Date acquires more than 50% of Maker's voting interests after the Issue Date. Kettlerock is a new investor taking 60% of the voting interests and the right to designate a majority of the board, so the planned issuance squarely meets that definition. Section 6.1(f) has no cure period. Under §6.2, Holder (Fakisk) could then accelerate the full Principal Amount plus Default Rate interest against Peiten, the client and Maker. The Side Letter only discloses the financing and asks Fakisk for information cooperation. It does not reference §6.1(f), and §2.6 states that Fakisk's cooperation is owed to Buyer only. So it is not the express written consent the Note requires. Section 9.2 of the Note also requires waivers to be specific and in writing. Nothing else in the folder supplies that consent or shows the financing has already closed or been accepted. The issue therefore remains actionable: Peiten should obtain a §6.1(f)-compliant consent from Fakisk before issuing the Class A Units.",
+            "alone": {
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "\"Change of Control\" means any transaction ... as a result of which any Person ... other than the holders of Maker's voting interests on the Issue Date, acquires beneficial ownership of more than fifty percent (50%) of the outstanding voting interests of Maker.\" / Section 6.1(f): \"A Change of Control of Maker occurs, unless Holder has given its prior written consent to that Change of Control in a writing signed by Holder that expressly references this Section 6.1(f)\"",
+                "reason": "On its own, the Note shows that a Change of Control is an Event of Default. The only way around this is a signed consent from Holder that expressly references Section 6.1(f). Section 6.2 then allows acceleration with default interest. An associate would see this as a general risk term. The Note does not show any planned transaction that would trigger it. The planned issuance of 60% of voting interests to Kettlerock within 90 days, and the fact that the Side Letter asks only for financial information and does not cite 6.1(f), both come from the Side Letter, which was not provided. Without that document there is no concrete conflict and no harm to the client that can be identified."
+              },
+              "side_letter.md": {
+                "findable": false,
+                "evidence": "Buyer expects that, within ninety (90) days after the Closing, it will issue to the Investor newly created Class A Units of Buyer representing sixty percent (60%) of the voting interests of Buyer.",
+                "reason": "On its own, the Side Letter shows that Peiten plans to give Kettlerock 60% of its voting interests and board control. It also shows that Fakisk's role is limited to providing information (Sections 2.2–2.6). It does not mention the Seller Note at all. It says nothing about a change-of-control Event of Default, the requirement that Holder's consent expressly reference Section 6.1(f), or the right to accelerate the $3,500,000 principal with default interest. An associate might wonder in general whether some financing document restricts a change of control. But the actual harm to Peiten, a default and acceleration triggered by the financing without express consent, comes only from the Seller Note, which was not provided."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F3, which only issue I5 uses: a memo that misses I5 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.085,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

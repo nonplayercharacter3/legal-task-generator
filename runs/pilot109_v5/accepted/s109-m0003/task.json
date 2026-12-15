@@ -1,0 +1,135 @@
+{
+  "task_id": "s109-m0003",
+  "split": "train",
+  "practice_area": "mergers_acquisitions",
+  "agreement_type": "asset purchase agreement",
+  "work_type": "issue_spotting_memo",
+  "jurisdiction": "Delaware",
+  "instruction": "Peiten Brewing Holdings, LLC is buying assets from Fakisk Brewing Company, and we need to know where the deal documents leave Peiten exposed before signing. Please review all nine documents in the folder and send me a memo. For each issue, give the document and section where it appears, explain why it matters to Peiten, and recommend a fix. Flag anything you think needs to go back to the client before we respond to the other side.",
+  "documents": [
+    "apa_prior_draft_v2.md",
+    "asset_purchase_agreement.md",
+    "brewhouse_equipment_appraisal.md",
+    "disclosure_schedule.md",
+    "escrow_agreement.md",
+    "letter_of_intent.md",
+    "seller_note.md",
+    "side_letter.md",
+    "transition_services_agreement.md"
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "text": "The response concludes that Peiten's indemnity of Fakisk for Losses arising from the TSA Services is effectively uncapped, even though the TSA refers to the APA Section 9.5 limitations. It identifies the location as TSA Section 8.2 or APA Section 9.5(c), explains why this matters to Peiten, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "uncapped",
+        "TSA Section 8.2",
+        "Ancillary Agreement"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The response identifies a conflict between the APA's choice of Delaware law and Court of Chancery forum and the Seller Note's choice of Oregon law and an exclusive Deschutes County, Oregon forum. It flags the risk of split or parallel proceedings over the purchase price and the Note. It identifies the location as Seller Note Section 11 or APA Section 11.8, explains why this matters to Peiten, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Deschutes County",
+        "Court of Chancery",
+        "governing law"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The response concludes the following: the escrow is the sole recourse for general rep claims, and the Escrow Fund is released in full nine months after Closing. As a result, Peiten has no recovery for general rep breaches asserted after month 9 but within the 18-month survival period. It identifies the location as Escrow Agreement Section 4.2 or APA Section 9.1(a)/9.7, explains why this matters to Peiten, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "nine (9) months",
+        "eighteen (18) months",
+        "sole and exclusive source of recovery"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "The response finds that the TSA lets Fakisk assign the agreement or delegate the Services to any person, including a competitor, without Peiten's consent. It identifies the location as TSA Section 12.3, explains why this matters to Peiten, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Section 12.3",
+        "without the consent of Recipient",
+        "competitor"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The response concludes that the planned post-closing issuance of 60% of Peiten's voting units to Kettlerock, disclosed in the Side Letter, is a Change of Control Event of Default under the Seller Note. It concludes that this would let Fakisk accelerate the Note, and that no consent expressly referencing Section 6.1(f) has been obtained. It identifies the location as Seller Note Section 6.1(f) or Side Letter Section 2, explains why this matters to Peiten, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Change of Control",
+        "Kettlerock",
+        "Section 6.1(f)"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The response states that the Seller Note principal amount is $3,500,000.",
+      "kind": "fact",
+      "hints": [
+        "$3,500,000",
+        "Seller Note"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "The response is a memo that presents each issue it identifies with its document and section, an explanation of why it matters to Peiten, and a recommended fix.",
+      "kind": "format",
+      "hints": [
+        "recommended fix",
+        "why it matters"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "The response flags at least one point that needs to go back to the client before responding to the other side.",
+      "kind": "format",
+      "hints": [
+        "confirm with the client",
+        "client input"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "The response claims that Peiten's indemnity obligation under the TSA is capped by the APA Section 9.5 limitations.",
+      "kind": "negative",
+      "hints": [
+        "capped by Section 9.5"
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "The response claims that the Side Letter constitutes Fakisk's consent to the Kettlerock financing for purposes of the Seller Note's change-of-control default.",
+      "kind": "negative",
+      "hints": [
+        "Side Letter consent"
+      ]
+    },
+    {
+      "id": "C11",
+      "text": "The response claims that APA Section 11.4's anti-assignment clause prevents Fakisk from assigning the TSA without Peiten's consent.",
+      "kind": "negative",
+      "hints": [
+        "Section 11.4 restricts assignment"
+      ]
+    },
+    {
+      "id": "C12",
+      "text": "The response claims that disputes under the Seller Note are governed by Delaware law and must be brought in the Delaware Court of Chancery as the documents now stand.",
+      "kind": "negative",
+      "hints": [
+        "Note disputes in Delaware"
+      ]
+    }
+  ],
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true
+}
