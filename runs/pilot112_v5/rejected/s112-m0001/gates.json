@@ -1,0 +1,42 @@
+{
+  "matter_id": "s112-m0001",
+  "accepted": false,
+  "failed_gate": "consistency",
+  "reason": "mismatches: [{\"fact\": \"F9\", \"key\": \"SPA definition of Business IP\", \"filename\": \"stock_purchase_agreement_executed.md\", \"ledger\": \"IP owned by Seller or its Affiliates used or held for use in the Business\", \"document\": \"all Intellectual Property owned by Seller or its Affiliates (other than the Company) that is",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": false,
+      "details": {
+        "mismatches": [
+          {
+            "fact": "F9",
+            "key": "SPA definition of Business IP",
+            "filename": "stock_purchase_agreement_executed.md",
+            "ledger": "IP owned by Seller or its Affiliates used or held for use in the Business",
+            "document": "all Intellectual Property owned by Seller or its Affiliates (other than the Company) that is used or held for use in the Business",
+            "matcher": [
+              "The document excludes the Company from the Seller Affiliates whose IP counts as Business IP. The answer key has no such carve-out, so the document's definition is narrower.",
+              "The document excludes the Company from the owners ('Seller or its Affiliates (other than the Company)'). The answer key covers IP owned by Seller or any of its Affiliates, so the document's definition is narrower. 'Intellectual Property' for 'IP' is only a wording difference."
+            ]
+          }
+        ],
+        "reworded": 5,
+        "checked": 60
+      }
+    }
+  ]
+}

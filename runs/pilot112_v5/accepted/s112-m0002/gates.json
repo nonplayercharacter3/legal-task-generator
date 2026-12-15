@@ -1,0 +1,146 @@
+{
+  "matter_id": "s112-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 5,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "11.2: \"Supplier shall defend, indemnify and hold harmless Distributor ... from and against all Losses arising from any Third-Party Claim arising out of or relating to the Products, their distribution or sale...\" 12.3: \"The exclusions and limitations in Sections 12.1 and 12.2 do not apply to: (a) Supplier's obligations under Section 11.2; (b) Distributor's breach of Section 9; (c) Distributor's obligation to pay for Products under Section 5; or (d) a Party's liability for fraud.\"",
+            "reason": "The problem is present and works against Lemev. Section 11.2 is Lemev's indemnity. It covers every third-party claim 'arising out of or relating to the Products, their distribution or sale'. It has no 'to the extent caused by Supplier' wording and no exception for Gaidour's own breach, negligence or mishandling. So it reaches claims caused by Gaidour's conduct, even though Section 11.3 separately covers that conduct, and only 'to the extent' Gaidour caused it. Section 12.3(a) then removes Lemev's 11.2 obligations from both the cap and the consequential-damages waiver. Gaidour's indemnity under 11.3 gets no matching carve-out, so it stays capped at 12 months of distributor payments. The only Gaidour-side exclusions are for breach of Section 9, payment and fraud. Nothing in the folder fixes this. The term sheet (Section 13.1) contemplated Lemev indemnities only for IP infringement and product defects, with exclusions to be agreed. The executed text is much broader. Amendment No. 1 did not touch Sections 11 or 12. The agreement is still running, so Lemev can still negotiate a fix by amendment under Section 21.4."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Quality Agreement §14.1–14.2: \"This Quality Agreement, and any dispute, claim or controversy arising out of or relating to it or to quality, product-safety or recall matters concerning the Products, including the allocation, reimbursement or recovery of Recall Costs, shall be governed by the laws of the State of New York ... Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York ...\" Distribution Agreement §20.3: \"In the event of any conflict or inconsistency between this Agreement and the Quality Agreement on quality, product-safety or recall matters, the Quality Agreement shall control.\"",
+            "reason": "The problem is present and actionable. The Distribution Agreement chooses Delaware law and the exclusive jurisdiction of the Delaware Court of Chancery (§§20.1–20.2), as the term sheet contemplated. The Quality Agreement chooses New York law and exclusive New York County courts. Its clause is not limited to the Quality Agreement itself: it reaches any dispute 'relating to ... quality, product-safety or recall matters,' expressly including Recall Costs. Because §20.3 of the Distribution Agreement makes the Quality Agreement control in any conflict on those matters, the New York choice overrides Delaware for that whole category. As a result, Lemev's recall-cost reimbursement claims, Recall Cost offsets and defect or warranty disputes (which §10.4 routes through Quality Agreement procedures) would go to a different law and forum from payment, indemnity and other claims under the Distribution Agreement. A single dispute, such as a Collector's Edition recall combined with payment claims, could be split between Delaware and New York, with arguments over which exclusive forum applies. No document in the folder reconciles the two clauses or limits the New York clause, and nothing shows the split was intended. Both agreements remain in effect, so Lemev can still raise this, for example by amending §14 of the Quality Agreement or §20.3 of the Distribution Agreement to keep a single law and forum.",
+            "alone": {
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "14.1 Governing Law. This Quality Agreement, and any dispute, claim or controversy arising out of or relating to it or to quality, product-safety or recall matters concerning the Products, including the allocation, reimbursement or recovery of Recall Costs, shall be governed by the laws of the State of New York... 14.2 Jurisdiction. Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York...",
+                "reason": "This document shows that New York law and exclusive New York County courts govern the Quality Agreement and all quality, product-safety and recall matters, including Recall Costs. The clause is broadly worded, but read alone it is an ordinary governing-law and forum clause. The document never states what law or forum the Distribution Agreement uses. It does not mention Delaware law or the Court of Chancery under DA Sections 20.1–20.2, and it does not contain the DA Section 20.3 rule that the Quality Agreement controls in a conflict. Both facts come from the Distribution Agreement. Without them, an associate cannot see that the two agreements conflict or that Lemev's recall-cost and payment claims would be split between two legal systems and two courts."
+              },
+              "lemev_gaidour_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "20.3 Order of Precedence. In the event of any conflict or inconsistency between this Agreement and the Quality Agreement on quality, product-safety or recall matters, the Quality Agreement shall control.",
+                "reason": "The Distribution Agreement chooses Delaware law and the Delaware Court of Chancery (Sections 20.1–20.2) and gives the Quality Agreement priority on quality, product-safety and recall matters (Section 20.3). It also leaves recall-cost allocation to the Quality Agreement (Section 10.7). From this document alone, a reader can only see a routine precedence rule. Nothing here shows that the Quality Agreement contains a different governing-law or forum clause, let alone a New York one. The conflict that would split recall and defect disputes across two court systems comes entirely from the content of the Quality Agreement, which is not provided."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 3.2: \"After the Initial Term, this Agreement shall renew automatically for successive three (3) year renewal terms ... unless either Party gives the other written notice of non-renewal during the period beginning sixty (60) days and ending thirty (30) days before the end of the then-current Initial Term or Renewal Term.\" Compare Term Sheet Section 4.2: \"the Definitive Agreement may be extended by one-year renewals only by mutual written agreement ... If the Parties do not sign a written renewal before the end of the then-current term, the Definitive Agreement will expire at the end of that term.\"",
+            "reason": "The problem is present and still actionable for Lemev. The signed agreement turns the term sheet's opt-in, one-year, mutual-consent renewal into an automatic three-year evergreen renewal. It can only be avoided by notice given in a narrow 30-day window. Lemev, as the party that granted exclusivity, is the one most exposed. If it misses that window, Section 2.1 bars it from appointing any other distributor in the US and Canada for three more years. Nothing in the folder restores the agreed mechanics. Amendment No. 1 changes only Section 9, conforming references, Exhibit A and Exhibit C, and ratifies the rest of the Agreement unchanged. The Order Form, FSLS, SOW and Street Date Notice do not address term. The Initial Term runs to March 2028, so the non-renewal window has not yet opened. Lemev can still negotiate an amendment or diarize the window."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Amendment No. 1, Section 2.1: \"Sections 9.4 (Pre-Release Build Security), 9.5 (Anti-Piracy), 9.6 (Leak Notification) and 9.7 (Security Audits) of the Agreement are hereby deleted from Section 9.\" Agreement Section 12.3(b): the cap exclusions do not apply to \"(b) Distributor's breach of Section 9\".",
+            "reason": "Before the Amendment, Gaidour's content-security duties sat in Sections 9.4–9.7, so Section 12.3(b) left Gaidour's liability for leaks of pre-release builds uncapped. That protected Lemev. The Amendment moves those duties out of Section 9 into a new Section 9A. Section 3 of the Amendment updates the references in Sections 6.5, 13.1, 13.7, 16.3(a) and 17.7 to cover 'Section 9A', and Annex 2 lists those as the conformed references. Section 12.3(b) is not on that list. Because the other references were updated expressly, leaving 12.3(b) unchanged invites the reading that it was deliberately left alone, so it now covers only Sections 9.1–9.3. The 'without substantive change' wording in Section 2.3 describes how the duties are restated; it does not reach the cap exclusion. On that reading, Gaidour's breaches of the content-security duties (build security, leak notification) fall under the Section 12.2 cap of twelve months of distributor payments. That hurts Lemev, the party relying on those duties. Nothing in the folder fixes the gap. It is still actionable: Lemev can seek a corrective amendment or rely on the Section 8.6 further-assurances clause, and Ashfall pre-release inventory is being held under Section 9A now.",
+            "alone": {
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "Section 13.7 ... the words \"this Section 13 or Section 9\" are deleted and replaced with \"this Section 13, Section 9 or Section 9A\". / Section 16.3(a) ... \"Distributor commits a material breach of Section 9 or Section 9A ...\"",
+                "reason": "The amendment shows that Sections 9.4–9.7 move out of Section 9 into a new Section 9A. It also shows that only some cross-references to Section 9 (6.5, 13.1, 13.7, 16.3(a), 17.7) were updated to include 9A. It never mentions Section 12, the Section 12.2 liability cap, or any carve-out for breach of Section 9. An associate might suspect that some other reference to Section 9 was missed. But the problem depends on facts only the original Agreement gives: that Section 12.3(b) excludes 'Distributor's breach of Section 9' from the cap, and what the cap amount is. Without those, this document alone does not show that content-security breaches have become capped to Lemev's detriment."
+              },
+              "lemev_gaidour_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "12.3 Exclusions. The exclusions and limitations in Sections 12.1 and 12.2 do not apply to: ... (b) Distributor's breach of Section 9;",
+                "reason": "Read alone, this agreement favours Lemev. Section 12.3(b) removes the liability cap for any breach of Section 9, and Section 9 contains the pre-release build security, anti-piracy, leak-notification and audit duties in Sections 9.4–9.7. A leak of a gold master would therefore be uncapped. Nothing in this document moves those duties out of Section 9 or otherwise takes them outside the carve-out. The harm comes only from Amendment No. 1, which deletes Sections 9.4–9.7 and restates them as Section 9A, and that document is not provided. An associate could not see the problem from this document alone."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F4, which only issue I4 uses: a memo that misses I4 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.05,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

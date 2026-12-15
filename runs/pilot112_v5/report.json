@@ -1,0 +1,187 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 1,
+  "errors": 0,
+  "resumed": 0,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 2,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 1,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s112-m0001",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F9\", \"key\": \"SPA definition of Business IP\", \"filename\": \"stock_purchase_agreement_executed.md\", \"ledger\": \"IP owned by Seller or its Affiliates used or held for use in the Business\", \"document\": \"all Intellectual Property owned by Seller or its Affiliates (other than the Company) that is",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    },
+    {
+      "matter_id": "s112-m0002",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "test",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s112-m0003",
+      "accepted": false,
+      "failed_gate": "ledger_schema",
+      "reason": "errors: [\"issue I1 contradicts F5 inside D1, the document that states it; a contradiction needs the fact stated in a different document, otherwise leave it out\", \"issue I2 contradicts F6 inside D1, the document that states it; a contradiction needs the fact stated in a different document, otherwise leave it",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    }
+  ],
+  "model_calls": {
+    "ledger_writer": {
+      "calls": 5,
+      "input_tokens": 26314,
+      "output_tokens": 69021,
+      "errors": 0
+    },
+    "drafter": {
+      "calls": 16,
+      "input_tokens": 871530,
+      "output_tokens": 213053,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 2,
+      "input_tokens": 208505,
+      "output_tokens": 7820,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 3,
+      "input_tokens": 5578,
+      "output_tokens": 1265,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 4,
+      "input_tokens": 453195,
+      "output_tokens": 3109,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 4,
+      "input_tokens": 65514,
+      "output_tokens": 1723,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 1,
+      "input_tokens": 1301,
+      "output_tokens": 144,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 1,
+      "input_tokens": 7230,
+      "output_tokens": 2192,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 2,
+      "input_tokens": 238084,
+      "output_tokens": 12050,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 3,
+      "input_tokens": 19237,
+      "output_tokens": 2287,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "data center cooling": 1,
+      "video game publishing": 1,
+      "outdoor apparel": 1
+    },
+    "agreement_types": {
+      "stock purchase agreement": 1,
+      "distribution agreement": 1,
+      "asset purchase agreement": 1
+    },
+    "issue_types": {
+      "change_of_control_consent": 2,
+      "expired_notice_window": 2,
+      "defined_term_inconsistency": 2,
+      "missing_assignment_restriction": 2,
+      "liability_cap_carveout": 2,
+      "survival_gap": 1,
+      "uncapped_indemnity": 1,
+      "governing_law_mismatch": 1,
+      "auto_renewal": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}
