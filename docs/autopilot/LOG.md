@@ -779,3 +779,9 @@ Dated, append-only. One entry per iteration.
 - Laptop on battery (42%, 21:08). No ltg pods or jobs in ecepxie. Lab mate: no activity on #36 since the 11:21 order.
 - `runs/m6/eval_b.sh` (local, gitignored): waits for AC power before applying the pod, deletes the pod if on battery
   at "ready", saves `kubectl logs` when the adapter is not served.
+
+## 2026-12-14 23:15, iteration 89
+- Seed 109 try 3 (21:43-22:03): 3 of 3 accepted, 0 errors (the content-filter error on s109-m0002 did not recur),
+  committed 2709c24 by the batch; labels for seed 109 running since 22:03. No rejections to read.
+- Laptop on AC at 100%. Lab mate: no activity on #36 since the 11:21 order; no open PRs. No new work started (batch is
+  the one heavy Opus job).
