@@ -196,3 +196,28 @@ def test_batch_referee_waits_out_a_usage_limit(ws, monkeypatch):
         stop_file="runs/.batch.stop", referee_config="ref.toml")
     assert batch.run_batch(a, sleep=slept.append) == 0
     assert n.read_text() == "xxxxx" and slept  # retried after each limit, then refereed
+
+
+def test_pipeline_labels_a_seed_while_the_next_generates(ws, monkeypatch):
+    import threading
+
+    second_started, seen = threading.Event(), []
+    gen, fin = batch._generate, batch._finish
+
+    def generate(args, seed, *rest):
+        if seed == 8:
+            second_started.set()
+        return gen(args, seed, *rest)
+
+    def finish(args, label_config, git, out, seed, *rest):
+        if seed == 7:  # seed 7's labelling waits until seed 8 has begun generating: only a pipeline gets there
+            seen.append(second_started.wait(10))
+        return fin(args, label_config, git, out, seed, *rest)
+
+    monkeypatch.setattr(batch, "_generate", generate)
+    monkeypatch.setattr(batch, "_finish", finish)
+    assert main(args("--seeds", "7-8")) == 0
+    assert seen == [True]
+    for s in (7, 8):
+        assert all("label_pending" not in t and t["difficulty"] for t in tasks(ws / f"runs/b{s}"))
+    assert main(args("--seeds", "9", "--no-pipeline")) == 0

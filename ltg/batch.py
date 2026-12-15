@@ -1,6 +1,7 @@
 """`ltg batch`: a whole batch in one command. For each seed: generate (`ltg run`, resumed until no matter ends in an
 error), label (`ltg label`, retried until no task errors), commit the seed's results by the run-output rule; then
-export every run folder of the batch and print the labels' spread.
+export every run folder of the batch and print the labels' spread. Labelling a seed runs beside the next seed's
+generation (`--no-pipeline` for one step at a time).
 
     python -m ltg batch --config configs/pilot_generate_v2.toml --seeds 46-53 --out-pattern 'runs/pilot{seed}_v2'
 
@@ -20,6 +21,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import threading
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -254,7 +256,26 @@ def _batch(args, seeds: list[int], stop: Path, sleep) -> int:
     name = Path(args.config).stem if args.config else "fake backend"
     log(f"start: seeds {seeds}, config {args.config}, labels {label_config or 'deferred'}, "
         f"commits {'to ' + (args.branch or 'main') if git else 'off'}")
-    outs, code = [], 0
+    outs, code, end = [], 0, None
+    # With --pipeline (the CLI default) a seed is labelled and refereed in a thread while the next seed generates:
+    # labelling runs Qwen on NRP and took about 75% of a seed's time, with Opus idle. One labelling at a time (the next
+    # seed's waits for it); commits already take GIT_LOCK. A daemon thread, so a SIGTERM still ends the process.
+    pipe = getattr(args, "pipeline", False)  # tests build args by hand
+    bg: list[tuple[threading.Thread, list[str]]] = []
+
+    def join() -> str:
+        if not bg:
+            return "done"
+        thread, result = bg.pop()
+        thread.join()
+        return result[0] if result else "gave up"  # an exception in the thread: its tasks stay pending
+
+    def settle(status: str) -> str | None:
+        """The status when the batch must end ('refused', 'stopped'), else None; anything but 'done' sets exit 1."""
+        nonlocal code
+        code = code if status == "done" else 1
+        return status if status in ("refused", "stopped") else None
+
     for seed in seeds:
         out = Path(args.out_pattern.format(seed=seed))
         outs.append(out)
@@ -263,37 +284,42 @@ def _batch(args, seeds: list[int], stop: Path, sleep) -> int:
             code = 1
             break
         status = _generate(args, seed, out, stop, sleep)
-        if status == "refused":
-            return 2
+        if end := settle(status):
+            break
         if status != "done":
-            code = 1
-            if status == "stopped":
-                break
             continue
-        committed = git is not None and _committed(out)
-        if git and not committed:
+        if git and not _committed(out):
             git.commit(out, message(out, seed, f"{name}, " + ("labels next" if label_config else "labels deferred"), True))
         if label_config and pending(out):
-            status = _label(args, label_config, out, stop, sleep)
-            if git:
-                git.commit(out, message(out, seed, Path(label_config).stem, False))
-            if status == "refused":
-                return 2
-            if status != "done":
-                code = 1
-                if status == "stopped":
-                    break
-            elif getattr(args, "referee_config", None):  # tests build args by hand
-                status = _referee(args, out, stop, sleep)
-                if git:
-                    git.commit(out, f"Referee drops for seed {seed} ({out})")
-                if status != "done":
-                    code = 1
-                    if status == "stopped":
-                        break
+            if end := settle(join()):
+                break
+            if pipe:
+                result: list[str] = []
+                t = threading.Thread(target=lambda o=out, s=seed, r=result: r.append(
+                    _finish(args, label_config, git, o, s, stop, sleep)), daemon=True)
+                t.start()
+                bg.append((t, result))
+            elif end := settle(_finish(args, label_config, git, out, seed, stop, sleep)):
+                break
+    end = settle(join()) or end
+    if end == "refused":
+        return 2
     _summary(outs, args.export_out)
     log(f"end (exit {code})")
     return code
+
+
+def _finish(args, label_config: str, git: Git | None, out: Path, seed: int, stop: Path, sleep) -> str:
+    """Label a seed's tasks, commit, then referee and commit again: the step that runs beside the next seed."""
+    status = _label(args, label_config, out, stop, sleep)
+    if git:
+        git.commit(out, message(out, seed, Path(label_config).stem, False))
+    if status != "done" or not getattr(args, "referee_config", None):  # tests build args by hand
+        return status
+    status = _referee(args, out, stop, sleep)
+    if git:
+        git.commit(out, f"Referee drops for seed {seed} ({out})")
+    return status
 
 
 REFEREE = Path(__file__).resolve().parent.parent / "scripts" / "referee_audit.py"
@@ -437,6 +463,8 @@ def add_parser(sub) -> None:
     b.add_argument("--branch", help="commit to this branch, push it and open a PR, instead of committing to main")
     b.add_argument("--referee-config", help="after labels, referee each task and drop criteria it rules unfair "
                    "(scripts/referee_audit.py --drop, one Opus call per task); off by default")
+    b.add_argument("--pipeline", action=argparse.BooleanOptionalAction, default=True,
+                   help="label and referee a seed while the next one generates (default on)")
     b.add_argument("--max-tries", type=int, default=12, help="tries per seed, and per labelling (default %(default)s)")
     b.add_argument("--retry-wait", type=float, default=30, help="minutes between tries without a reset time (default %(default)s)")
     b.add_argument("--export-out", help="after the batch, export its run folders here (unsolved included)")
