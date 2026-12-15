@@ -33,6 +33,9 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
+- **Swap planned (2026-12-15, Sirui She's session):** a watcher stops the 112-124 batch once it logs "seed 114 try 1"
+  (seed 112 labelled, refereed, committed) and starts **seeds 113-124** on main's code (PR #89) with `--retry-wait 5
+  --label-parallel 2`, log `runs/batch_v5_s113-124.log`; it rewrites `runs/.autopilot/wait` with the new PID.
 - **M5 v5 batch seeds 112-124, pipelined** (PID 59988, log `runs/batch_v5_s112-124.log`, started 2026-12-15 11:54 by
   Sirui She's session): PR #88 merged (ad19938), `--retry-wait 5`. Seed 112 relabels s112-m0002 while seed 113
   generates. Replaced the 109-116 batch below, stopped at 11:53 during s112-m0002's first label attempt (SIGTERM
@@ -96,9 +99,9 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. M5: chain v5 batches (next 125-137) with the same command as the running 112-124 batch (`ps` or STATE above:
-   `--label-config configs/pilot_nrp_solver.toml --referee-config configs/pilot_generate_v5.toml --retry-wait 5`,
-   pipelined by default since PR #88); level 1 audit and level 2 stats every 50 new v5 tasks.
+2. M5: chain v5 batches (next 125-137) with the same command as the running 113-124 batch (`ps` or STATE above:
+   `--label-config configs/pilot_nrp_solver.toml --referee-config configs/pilot_generate_v5.toml --retry-wait 5
+   --label-parallel 2`, pipelined by default since PR #88, generation never waits since PR #89); level 1 audit and level 2 stats every 50 new v5 tasks.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
    v5 train tasks, so after M5).
@@ -114,6 +117,9 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-15 (Sirui She): PR #89: generation never waits for labels, and `--label-parallel 2` labels two seeds at once
+  (2 x concurrency 2 = 4 tasks, under NRP's 8). After #88 alone, seed 114 waited an hour (12:37-13:39) on seed 112's
+  one-task relabel. Labelling also calls the Opus judge, but lightly; generation stays the one heavy Opus job.
 - 2026-12-15 (Sirui She): speed up M5. (1) PR #88: `ltg batch` labels a seed while the next one generates (labelling
   took about 75% of a seed's time, Opus idle); still one heavy Opus job, since labelling runs Qwen. (2) Batches from
   seed 117 pass `--retry-wait 5` (the 30-minute wait after NRP timeouts cost 30 to 90 min in 3 of seeds 109-112).
