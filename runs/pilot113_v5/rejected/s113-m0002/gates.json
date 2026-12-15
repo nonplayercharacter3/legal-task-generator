@@ -1,0 +1,126 @@
+{
+  "matter_id": "s113-m0002",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I6\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 18,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I6"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "DPA Section 9.2: \"The obligations of Licensee under Section 9.1 constitute indemnification obligations under Section 11 of the Agreement.\" Agreement Section 12.3(a): \"The limitations and exclusions in Sections 12.1 and 12.2 do not apply to: (a) amounts payable under Section 11;\"",
+            "reason": "The problem is present and actionable. Stososk is the indemnitor under DPA Section 9.1, which is very broad. It covers all Losses, fines, penalties and assessments from Third-Party Claims or Regulator actions arising from (a) Processing on Stososk's Instructions, or (b) Stososk's failure to give notices or obtain consents. Instructions are defined to include the Agreement, the DPA and Stososk's configuration and use of the Software, so the indemnity would capture almost any Processing. DPA Section 9.2 places that indemnity within Section 11 of the Agreement. Agreement Section 12.3(a) then removes all \"amounts payable under Section 11\" from both the Section 12.1 cap and the Section 12.2 exclusion of indirect damages. Read alone, Section 11 holds only Licensor's IP indemnity and Stososk's narrow Licensee Materials indemnity, so the carve-out looks balanced. Read together, the carve-out leaves Stososk with uncapped exposure for data-protection fines and claims. That exposure covers employee, customer-contact and individual-customer Personal Data under Annex A. Nothing in the folder cures this. Section 19.3 order of precedence applies only to conflicts, and there is no conflict here. Section 1.2 of the Agreement limits Schedule-defined terms to their Schedule, but Section 9.2 is an operative characterization of the obligation, not a defined term. Neither the Parent Guaranty nor the insurance protects Stososk as indemnitor. The documents were signed October 1, 2026 and the Initial Term runs to 2029. Stososk can still raise this, for example by seeking an amendment under Section 19.4, so it remains a live risk.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Section 9.2: \"The obligations of Licensee under Section 9.1 constitute indemnification obligations under Section 11 of the Agreement.\"",
+                "reason": "On its own, the DPA shows that Stososk takes on a broad indemnity. Under Section 9.1 it covers all Losses, fines, penalties and assessments from Third-Party Claims or Regulator actions about Processing on Stososk's Instructions, or about missing notices and consents. Section 9.2 then makes that indemnity part of Section 11 of the Agreement. The DPA does not say how Section 11 indemnities are treated under the Agreement's liability cap. The 12-month-fees cap in Section 12.1 and the carve-out in Section 12.3(a) for 'amounts payable under Section 11' are both in the Agreement, which I was not given. Without them, an associate can see that the indemnity is broad and one-sided. They cannot see that reclassifying it under Section 11 removes it from the cap and leaves Stososk with uncapped exposure. For all this document shows, Section 11 indemnities might be capped."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "12.3 Exceptions. The limitations and exclusions in Sections 12.1 and 12.2 do not apply to: (a) amounts payable under Section 11;",
+                "reason": "This document alone shows that the liability cap and the exclusion of indirect damages do not apply to amounts payable under Section 11. Within this document, Section 11 contains only Metix's IP infringement indemnity and a narrow Stososk indemnity for infringing Licensee Materials. On that basis the carve-out looks balanced or favourable to Stososk. Nothing here shows that the Data Processing Addendum makes Stososk's broad data-protection indemnity (fines, penalties, consent and notice failures) part of Section 11. That link comes only from DPA Section 9.2, which is not provided. So an associate could not see from this document that Stososk faces uncapped exposure for data-protection claims."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Guaranty §9.1: \"This Guaranty ... is governed by and shall be construed in accordance with the laws of the State of Texas\"; §9.2: \"The Guarantor and the Beneficiary each irrevocably submits to the exclusive jurisdiction of the state and federal courts located in Travis County, Texas ... and agrees that it shall not commence any such action, suit or proceeding other than in those courts.\" Agreement §17.1 chooses \"the laws of the State of New York\" and §17.2 \"the exclusive jurisdiction of the state and federal courts located in New York County, New York.\"",
+            "reason": "The mismatch is present and it hurts Stososk. The Guaranty covers Metix's payment and performance obligations under the Agreement. Those obligations are governed by New York law and must be litigated exclusively in New York County. Claims on the Guaranty, however, must be brought exclusively in Travis County under Texas law. The Guarantor can also raise Licensor's defenses under the Agreement (Guaranty §2.7), so a Texas court would have to decide disputes under the New York-law Agreement. Meanwhile any claim against Metix itself must go to New York. Stososk, as Beneficiary, therefore faces split proceedings, duplicated costs and possibly inconsistent results, and the guaranty is worth less as credit support. Nothing in the folder fixes this. The Agreement's order of precedence (§19.3) does not include the Guaranty. The Guaranty is a separate contract with a non-party. The November 20 notice letter expressly says it does not amend the Guaranty. The issue can still be acted on: the Guaranty can be amended by a signed writing under §13.1, and the conflict should be flagged now, before any claim arises.",
+            "alone": {
+              "parent_guaranty.md": {
+                "findable": false,
+                "evidence": "This Guaranty ... is governed by and shall be construed in accordance with the laws of the State of Texas ... The Guarantor and the Beneficiary each irrevocably submits to the exclusive jurisdiction of the state and federal courts located in Travis County, Texas ... (Sections 9.1 and 9.2)",
+                "reason": "On its own, the Guaranty shows that claims against Metix Holdings must be brought under Texas law, exclusively in Travis County courts. That is a forum far from the New Jersey client, but it is an ordinary choice for a Texas-based guarantor. Nothing in the Guaranty says which law or forum governs the underlying Agreement; it only cross-refers to Agreement sections for definitions, liability limits, confidentiality and assignment. The actual problem is that the client must sue the Licensor in New York under New York law but the guarantor in Texas under Texas law, risking duplicative proceedings and inconsistent results. That depends on D1 Sections 17.1 and 17.2 choosing New York, and on D1 Section 19.3 not listing the Guaranty. Neither appears in this document. A reader of the Guaranty alone cannot see the mismatch."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Section 19.11: \"Licensor shall cause Metix Holdings Corp. to execute and deliver to Licensee a guaranty of Licensor's payment and performance obligations under this Agreement, in the form agreed between Licensee and Metix Holdings Corp.\"",
+                "reason": "The Agreement by itself shows that it is governed by New York law with exclusive New York County jurisdiction (Sections 17.1–17.2). It also shows that a separate Parent Guaranty exists, made in a form agreed between Licensee and Metix Holdings Corp., and that the Guaranty is not listed in the Section 19.3 order of precedence. It does not show what law or forum the Guaranty chooses. The Texas law and Travis County forum clause appears only in the Guaranty. Without it, an associate could at most note that the Agreement does not align the Guaranty's dispute terms with its own. The associate could not see that the two actually conflict or that Stososk would have to sue the guarantor separately in Texas."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Agreement Section 16.1: \"Licensee shall not assign, delegate or otherwise transfer this Agreement or any of its rights or obligations under it, whether voluntarily, by merger, by operation of law or by Change of Control, without the prior written consent of Licensor. ... If a Change of Control occurs without the prior written consent of Licensor, Licensor may terminate this Agreement upon thirty (30) days' written notice to Licensee.\" Notice letter Paragraph 2.1: \"Under the Stock Purchase Agreement, Pellworth will acquire all of the outstanding shares of Stososk from its existing shareholders (the \"Transaction\").\" Paragraph 2.2: closing is expected \"on or about February 26, 2027.\"",
+            "reason": "Section 1.1 defines Change of Control as any person acquiring more than 50% of Licensee's voting securities. Pellworth's purchase of 100% of Stososk's shares is squarely a Change of Control, so it needs Metix's prior written consent under Section 16.1. The November 20, 2026 letter only informs Metix of the Transaction, changes the notice addressee and adds a copy recipient. It does not request consent or record it. Paragraph 12.2 confirms the letter does not amend the Agreement, and nothing else in the folder records consent. If closing occurs without consent, Metix gains a 30-day termination right over the license that runs Stososk's production planning at all three bakeries. That right would arise right after the CF-1 go-live and after Stososk has prepaid $412,000 and is committed to the implementation. The closing date (February 26, 2027) is after the latest date in the folder, so Stososk can still seek written consent before closing. The problem is real, adverse to the client and actionable.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "If a Change of Control occurs without the prior written consent of Licensor, Licensor may terminate this Agreement upon thirty (30) days' written notice to Licensee.",
+                "reason": "This document alone shows only a standard consent requirement in Section 16.1. Licensee cannot assign, including by Change of Control, without Licensor's prior written consent, and Licensor may terminate on 30 days' notice if a Change of Control happens without consent. It does not show that any acquisition of Stososk is pending (Pellworth's stock purchase agreement, the expected February 2027 closing), and it does not show that Stososk's only communication to Metix was a notice-address letter that neither requested nor recorded consent. Without those facts from the other document, an associate would see an ordinary restriction, not a live risk that closing without consent would let Metix terminate the license."
+              },
+              "notice_letter_licensee.md": {
+                "findable": false,
+                "evidence": "On November 12, 2026, the shareholders of Stososk entered into a stock purchase agreement (the \"Stock Purchase Agreement\") with Pellworth Foods Group, Inc. ... Under the Stock Purchase Agreement, Pellworth will acquire all of the outstanding shares of Stososk from its existing shareholders (the \"Transaction\").",
+                "reason": "The letter shows that Pellworth will buy all of Stososk's shares, with closing expected around February 26, 2027. It also shows that the letter asks Metix only to update notice and contact details, and that it neither requests nor records consent (para. 12.2 says it does not amend the Agreement). What the letter does not show is any term of the Agreement that requires Metix's prior written consent to a Change of Control. It does not mention Section 16.1, the definition of Change of Control in Section 1.1, or a termination right if a Change of Control occurs without consent. Without those terms in the Agreement, an associate could at most guess that such a clause might exist. They could not tell from this letter that the share sale needs consent or that closing without it would let Metix terminate the license. The problem only appears when the letter is read with the Agreement."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 16.3: \"Licensor may assign this Agreement or any of its rights or obligations under it, without Licensee's consent, to any person, including in connection with a merger, reorganization or sale of all or any part of its assets. Licensor shall give Licensee written notice of the assignment within thirty (30) days after it takes effect.\"",
+            "reason": "Section 16.3 lets Metix assign to anyone without Stososk's consent. It has no carve-out for Stososk's competitors or their affiliates, no requirement that the assignee assume the obligations in writing or show it can perform, and no termination right for Stososk. Stososk only learns of the assignment up to 30 days after it takes effect. Section 16.1, by contrast, bars Stososk's own assignment and even its change of control. None of the folder documents fixes this. The Parent Guaranty (Sections 3.2(e) and 12.3) keeps Metix Holdings liable after an assignment, which softens the financial-weakness concern. It does nothing about a competitor-affiliated assignee taking custody of Stososk's recipes, formulations, yield and production data. The confidentiality terms in Sections 7 and 9 would bind the assignee through Section 16.4, but that is only a contractual promise. Stososk would have no way to stop the transfer or to exit the agreement. The Agreement was signed October 1, 2026, and no assignment has happened yet, so this remains a live risk for Stososk to address."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 2.4: \"In consideration of the pricing and implementation commitments made by Licensor under this Agreement and the Order Form, during the Term and for twelve (12) months thereafter, Licensee shall not, and shall cause its Affiliates not to, license, develop or use any Competing Software at any Licensee Facility.\" Section 1.1 defines \"Competing Software\" as any software \"that provides production planning, recipe management, inventory management, procurement or warehouse management functionality\" and \"Licensee Facility\" as \"any bakery, production plant, warehouse, distribution center, office or other facility owned, leased or operated by Licensee or any Affiliate of Licensee anywhere in the United States or Canada.\"",
+            "reason": "The problem is present and it hurts the client. The restrictive covenant binds Stososk, the Licensee. Its scope is much wider than the deal. Under Order Form Section 1.1 and the Side Letter, Metix licenses only the Production Planning module, and Order Form Section 1.2 limits use to three Covered Facilities. Yet the covenant bars Stososk and all its Affiliates from using any inventory, procurement, warehouse or recipe software at every North American site, and it lasts for 12 months after the Agreement ends. Metix supplies none of that software. Section 14.7 confirms that Section 2.4 survives termination. No other document in the folder narrows or cures the covenant: the Side Letter, Order Form and SOW are silent on it, and the Order Form says it does not amend the Agreement. The problem is aggravated by the pending acquisition in the November 20, 2026 notice letter. Once Pellworth Foods Group closes, Pellworth and its manufacturing sites become Stososk's Affiliates. The covenant would then require Stososk to cause Pellworth not to use its existing ERP, inventory or warehouse systems at Pellworth's own facilities. That is a likely breach that Stososk cannot realistically prevent. The issue is still actionable: closing is expected around February 26, 2027, and the Change of Control requires Metix's consent under Section 16.1. That consent process gives Stososk a natural point to negotiate a narrower covenant."
+          },
+          {
+            "issue": "I6",
+            "present": false,
+            "evidence": "Service Level Schedule Section 3.1: \"Severity 1 Incident | The Production Planning module is unavailable at any Covered Facility, or Users at any Covered Facility cannot access or use the production schedules, batch instructions or capacity plans needed to run production.\" Agreement Section 1.1: \"'Severity 1 Incident' means an Incident in which the Software is unavailable at all Licensee Facilities simultaneously.\" Agreement Section 1.1 also defines \"'Licensee Facility' means any bakery, production plant, warehouse, distribution center, office or other facility owned, leased or operated by Licensee or any Affiliate of Licensee anywhere in the United States or Canada.\" Agreement Section 1.2: \"Capitalized terms defined in Section 1.1 have the same meanings when used in each Schedule.\" Agreement Section 19.3 ranks \"this Agreement\" first, ahead of \"the Service Level Schedule.\"",
+            "reason": "findable from software_license_agreement.md alone, so it does not need two documents",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "\"Capitalized terms used but not defined in this Schedule have the meanings given in Section 1.1 of the Agreement.\" / Section 3.1: \"Severity 1 Incident | The Production Planning module is unavailable at any Covered Facility...\"",
+                "reason": "On its own, the Schedule is favourable to Stososk. Section 3.1 treats an outage at any single Covered Facility as a Severity 1 Incident, which triggers the 30-minute response, the 4-hour restoration, the credits and the Chronic Failure termination right. Nothing in this document defines Severity 1 more narrowly. It also does not mention 'Licensee Facilities', an 'all facilities simultaneously' test, or an order of precedence that puts the Agreement above the Schedule. The problem depends on three things in the Agreement: the conflicting Section 1.1 definition, the broad meaning of 'Licensee Facility', and the precedence rule in Section 19.3. None of these can be seen here. A careful associate might note that the Schedule relies on Section 1.1 definitions and would want to check them. But they could not tell from this document that the definitions conflict or that the conflict guts the Severity 1 remedies."
+              },
+              "software_license_agreement.md": {
+                "findable": true,
+                "evidence": "\"Severity 1 Incident\" means an Incident in which the Software is unavailable at all Licensee Facilities simultaneously. ... \"Licensee Facility\" means any bakery, production plant, warehouse, distribution center, office or other facility owned, leased or operated by Licensee or any Affiliate of Licensee anywhere in the United States or Canada. ... Capitalized terms defined in Section 1.1 have the same meanings when used in each Schedule.",
+                "reason": "D1 alone shows the harmful narrowness. Section 1.1 ties 'Severity 1 Incident' to the Software being unavailable at all Licensee Facilities at once. 'Licensee Facility' covers every Stososk and Affiliate site in the US and Canada, including warehouses and offices. Yet the license in Section 2.1 runs only to the Covered Facilities, so many Licensee Facilities never use the Software. An outage at one bakery, or even at every Covered Facility, can never meet the definition. Section 1.2 says this definition governs in each Schedule, and Section 5.2 and Section 14.4 point to the Service Level Schedule for response and restoration commitments, credits and a termination right. Section 19.3 makes the Agreement prevail over that Schedule. A careful associate would see that the highest severity tier, and whatever protections hang on it, is effectively unreachable, to Stososk's detriment. What D1 does not show is the Schedule's own wording (Production Planning unavailable at any Covered Facility) or its specific 30-minute response and 4-hour restoration figures. So the direct textual conflict, and exactly which remedies are lost, need D7. The core harm, a Severity 1 definition that a realistic single-site outage can never trigger, is visible from this document alone."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}
