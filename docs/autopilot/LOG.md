@@ -806,3 +806,9 @@ Dated, append-only. One entry per iteration.
   on retry). NRP up: `/v1/models` 200 in 0.13 s, a qwen3-small chat in 0.5 s. Batch retries at about 08:37; no action.
 - Laptop on AC, 100%. Lab mate: #36 open, assigned, no reply since the 2026-12-14 order; no code change since its
   sha ab4b66b under ltg/, configs/, scripts/, so the order stays runnable. No open PRs.
+
+## 2026-12-15 09:50, iteration 93
+- Batch PID 70492 alive. Seed 111 label try 2 (from 08:36) is working: s111-m0001 labelled qwen3-small 1.00 at 09:37,
+  the other two in their solver attempts. NRP timeouts of try 1 did not recur. Laptop on AC, 100%.
+- Lab mate: #36 open, assigned, body matches STATE (v5 seeds 508-515); no comment or PR from him since the 2026-12-14 order.
+- No other work started (batch is the one heavy Opus job). Wait file: pid 70492, until 11:20.

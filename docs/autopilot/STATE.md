@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-15 08:20, autopilot iteration 92.
+Last updated: 2026-12-15 09:50, autopilot iteration 93.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -42,6 +42,7 @@ agent. Full definition of done: PROMPT.md.
   Claude usage limit; the batch waited 89 min and resumed: **3 of 3 accepted** (df2aff9), labelling since 06:14.
   Seed 111 label try 1 (06:14-08:06): all 3 tasks errored on solver read timeouts (NRP slow; endpoint answered
   in 0.5 s at 08:17); the batch waits 30 min and retries (about 08:37) by itself.
+  Label try 2 started 08:36 and is moving (s111-m0001 labelled 1.00 at 09:37; m0002, m0003 in progress).
   v5 tasks now 36.
   Check: `grep "batch:" runs/batch_v5_s109-116.log | tail`.
   Read every rejection (M5 rule). If the content filter blocks s109-m0002 on every try, leave it as an error (not a
