@@ -1,0 +1,188 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 1,
+  "errors": 0,
+  "resumed": 0,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 2,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 1,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s114-m0001",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s114-m0002",
+      "accepted": false,
+      "failed_gate": "issue_check",
+      "reason": "missing: [\"I5\"]",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    },
+    {
+      "matter_id": "s114-m0003",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F7\", \"key\": \"Letter of Intent Exclusivity Period\", \"filename\": \"asset_purchase_agreement_draft.md\", \"ledger\": \"60 days after the date of the Letter of Intent\", \"document\": \"extended for an additional thirty (30) days; continues through May 10, 2026\", \"matcher\": [\"The APA says exclusivity ",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    }
+  ],
+  "model_calls": {
+    "ledger_writer": {
+      "calls": 4,
+      "input_tokens": 21067,
+      "output_tokens": 75352,
+      "errors": 0
+    },
+    "drafter": {
+      "calls": 20,
+      "input_tokens": 914725,
+      "output_tokens": 263039,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 3,
+      "input_tokens": 261823,
+      "output_tokens": 10922,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 11,
+      "input_tokens": 783065,
+      "output_tokens": 10541,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 10,
+      "input_tokens": 149453,
+      "output_tokens": 4021,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 3,
+      "input_tokens": 7160,
+      "output_tokens": 2216,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 1,
+      "input_tokens": 1309,
+      "output_tokens": 156,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 1,
+      "input_tokens": 8116,
+      "output_tokens": 3049,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 2,
+      "input_tokens": 166126,
+      "output_tokens": 21131,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 3,
+      "input_tokens": 27819,
+      "output_tokens": 2833,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "medical imaging equipment": 1,
+      "craft brewing": 1,
+      "cold chain logistics": 1
+    },
+    "agreement_types": {
+      "master services agreement": 1,
+      "supply agreement": 1,
+      "asset purchase agreement": 1
+    },
+    "issue_types": {
+      "expired_notice_window": 3,
+      "defined_term_inconsistency": 2,
+      "auto_renewal": 2,
+      "change_of_control_consent": 2,
+      "liability_cap_carveout": 2,
+      "missing_assignment_restriction": 1,
+      "exclusivity_scope": 1,
+      "uncapped_indemnity": 1,
+      "governing_law_mismatch": 1,
+      "survival_gap": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}
