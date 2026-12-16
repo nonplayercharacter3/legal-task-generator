@@ -33,12 +33,11 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **HOLD (Sirui She, 2026-12-15 13:50): no Opus generation until she says go.** Do not start any batch that
-  generates (seeds 114 up) and no Opus-heavy work; labelling and the referee may run. On "go": seeds 114-124 with
-  `--label-config configs/pilot_nrp_solver.toml --referee-config configs/pilot_generate_v5.toml --retry-wait 5
-  --label-parallel 2` (PR #89 code). No `runs/pilot114_v5` folder exists (killed before it was made).
-- No job running (16:40). Seed 113 labelled and refereed (416d8f8, 10ce4ae): s113-m0001 unsolved 0.00;
-  s113-m0003 0.33 to 1.00 after the referee dropped C6 (escrow amount, a background fact).
+- **M5 v5 batch seeds 114-124** (PID 25475, log `runs/batch_v5_s114-124.log`, started 2026-12-15 17:33 after Sirui She
+  lifted the 13:50 hold): PR #89 code (generation never waits for labels), `--retry-wait 5 --label-parallel 2`.
+  Check: `grep "batch:" runs/batch_v5_s114-124.log | tail`. Seed 113 (labelled and refereed before it, 416d8f8,
+  10ce4ae): s113-m0001 unsolved 0.00; s113-m0003 0.33 to 1.00 after the referee dropped C6 (escrow amount, a
+  background fact). v5 tasks: 39.
 - **(ended) Batch 112-124** (PID 59988): seed 112 relabelled (27f60b9: s112-m0002 accepted, unsolved 0.00; referee 1 of 1
   clean, the always-failed criterion a genuine miss); seed 113 2 of 3 (a8fe08d); killed at seed 114 try 1 (hold).
   v5 tasks: 36 + 1 (s112) + 2 (s113) = 39.
