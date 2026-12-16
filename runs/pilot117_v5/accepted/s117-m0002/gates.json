@@ -1,0 +1,158 @@
+{
+  "matter_id": "s117-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 72
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA §9.3(b): Buyer shall indemnify the Seller Indemnitees for \"any Seller Support Obligation, including any demand, draw or claim made after the Closing against Seller or any of its Affiliates under any Seller Support Obligation.\" SPA §9.4(a): \"The Buyer Cap shall not apply to Losses based upon, arising out of, with respect to or by reason of any Seller Support Obligation under Section 9.3(b).\" SPA §1.1 defines Seller Support Obligations as the obligations \"listed in Section 1.1(c) of the Disclosure Schedule.\" Disclosure Schedule §1.1(c), Item 5: \"Guaranty and Suretyship Agreement | Meridian Equipment Leasing Trust, as lessor and agent | Brurein Fleet Finance LLC | Lessee obligations under the Master Fleet Lease Facility dated August 22, 2024 ... | Unlimited (guaranty of payment and performance); facility commitment $22,000,000\".",
+            "reason": "Read together, the two documents make Buyer (the client) the indemnitor, without any cap, for Seller's guaranty of the debt of Brurein Fleet Finance LLC. That entity is a Seller affiliate. It is not the Company, and Buyer is not acquiring it. The guaranty is unlimited and backs a $22,000,000 facility. The precedence clause in §11.12 does not help Buyer, because there is no conflict between the documents: the schedule simply fills in the SPA's own definition. Nothing elsewhere in the folder cures this. Disclosure Schedule §4.18(3) confirms that only Items 1–4 and 6 support Company obligations, which singles out Item 5 as unrelated to the Company. The Payoff Letter ends only the Item 6 comfort letter. Schedule 6.4 releases only the Item 1 lease guaranty. The indemnity runs after Closing and has no time limit, and the latest date in the folder is April 20, 2026, before the anticipated Closing. The exposure is therefore live and actionable: Buyer can seek to remove Item 5, cap the indemnity, or demand a release before Closing.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Seller Support Obligations\" means the guaranties, keep-well agreements, comfort letters, letters of credit, surety bonds and other credit support obligations of Seller listed in Section 1.1(c) of the Disclosure Schedule. ... (b) any Seller Support Obligation, including any demand, draw or claim made after the Closing against Seller or any of its Affiliates under any Seller Support Obligation. ... The Buyer Cap shall not apply to Losses based upon, arising out of, with respect to or by reason of any Seller Support Obligation under Section 9.3(b).",
+                "reason": "The SPA alone shows that Buyer gives Seller an indemnity for Seller Support Obligations under Section 9.3(b). It also shows that Section 9.4(a) carves this indemnity out of the $4,850,000 Buyer Cap. A careful associate could note that the definition is not expressly limited to credit support for the Company's own obligations. Read alone, though, this looks like a customary uncapped backstop for guaranties Seller gave for the Company being acquired. The SPA does not identify what is actually covered. The definition depends entirely on the list in Section 1.1(c) of the Disclosure Schedule, which is not provided. The core problem is that the list includes Seller's guaranty of Brurein Fleet Finance LLC's Master Fleet Lease Facility, so Buyer would have uncapped liability for debt of a Seller affiliate it is not acquiring. That fact appears only in the schedule."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Section 1.1(c), Item 5: \"Guaranty and Suretyship Agreement | Meridian Equipment Leasing Trust, as lessor and agent | Brurein Fleet Finance LLC | Lessee obligations under the Master Fleet Lease Facility ... | Unlimited (guaranty of payment and performance); facility commitment $22,000,000\"; compare Section 4.18, Item 3: \"The Seller Support Obligations listed in Section 1.1(c), Items 1 through 4 and 6, given by Seller in support of obligations of the Company.\"",
+                "reason": "The schedule alone shows that the Seller Support Obligations list includes an unlimited Seller guaranty of debt owed by Brurein Fleet Finance LLC. That entity is a Seller affiliate, not the Company, and Section 4.18 quietly leaves Item 5 out of the Company-support items. An associate could see that this item looks out of place. The schedule does not show any consequence of being on the list. Nothing in it says Buyer must indemnify Seller for Seller Support Obligations, and it does not mention the Buyer Cap or the carve-out from that cap. Those terms are in SPA Sections 9.3(b) and 9.4(a), which were not provided. Read alone, the list could be harmless, for example if the SPA only required Seller to seek releases, or if it capped or excluded affiliate items. The harm to the client, uncapped Buyer liability for a Seller affiliate's debt, depends on the SPA's indemnity terms."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Side Letter §3.1: \"Skyfurrow shall not permit any change in the ownership of fifty percent (50%) or more of the outstanding voting securities of Skyfurrow without the prior written consent of Prairieline.\" §3.3(a): \"Skyfurrow shall refund to Prairieline all Prepaid Service Fees, without set-off or deduction, within 15 Business Days after the date of the termination notice.\" Disclosure Schedule, Schedule 6.4 lists only: \"1. Landlord consent under the Ag-Lift Hangar Lease\" and \"2. Bank consent.\"",
+            "reason": "The problem is present and still actionable for Buyer.\n\n- **Trigger:** Buyer's purchase of 100% of Skyfurrow's shares is a change in ownership of 50% or more under Side Letter §3.1. Without Prairieline's prior written consent, Prairieline may terminate under §3.3. It can do so within 180 days after learning of the change. On termination it recovers all Prepaid Service Fees, and its minimum-acre commitments fall away.\n- **Who is exposed:** Prairieline is the Company's largest customer, with FY2025 revenue of $6.31M. The refund obligation sits with the Company, which Buyer will own after Closing, so Buyer bears the loss.\n- **The gap:** SPA §6.4 requires Seller to obtain the Required Consents, and §7.2(d) makes them a closing condition. Required Consents are defined solely by Schedule 6.4. That schedule lists only the Ag-Lift landlord consent and the Heartland bank consent. Nothing obliges Seller to obtain Prairieline's consent, and Buyer has no closing condition protecting it.\n- **No cure in the documents:** The Disclosure Schedule lists the Side Letter in §4.7(a) and cross-refers §4.3 to Schedule 6.4. That disclosure tends to qualify Seller's no-conflicts representation rather than protect Buyer. If anything, it weakens a later indemnity claim.\n- **Still actionable:** The latest date in the folder is April 20, 2026, the date of the payoff letter. That letter shows Closing as only anticipated for April 24, 2026. The SPA Outside Date is June 30, 2026. Closing has not occurred, so Buyer can still require that the Prairieline consent be added to Schedule 6.4.",
+            "alone": {
+              "prairieline_side_letter.md": {
+                "findable": false,
+                "evidence": "Skyfurrow shall not permit any change in the ownership of fifty percent (50%) or more of the outstanding voting securities of Skyfurrow without the prior written consent of Prairieline.",
+                "reason": "Read alone, the side letter shows a change-of-control consent right. If the right is breached, Prairieline may terminate and get a full refund of the Prepaid Service Fees (Section 3.3). That is a standard customer protection. The side letter does not mention Zibouth, the stock purchase, the SPA, Schedule 6.4, the Required Consents, or the closing conditions. An associate could see that a stock sale of Skyfurrow would trigger the consent requirement. But the actual problem is that the Prairieline consent is missing from Schedule 6.4 and is not a closing condition under SPA Sections 6.4 and 7.2(d). That gap can only be found in the SPA and Disclosure Schedule. Without them, nothing shows that the consent is unaddressed or that Buyer is left exposed."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Schedule 6.4 lists only: \"1. Landlord consent under the Ag-Lift Hangar Lease\" and \"2. Bank consent.\" Section 4.7(a)(v) describes the Prairieline side letter only as \"Side Letter dated September 14, 2024 between the Company and Prairieline Grain Cooperative, Section 8 (territory commitment and pricing review).\"",
+                "reason": "This document shows that Prairieline is the Company's largest customer ($6.31M in FY2025 revenue) and that a September 14, 2024 side letter exists. It also shows that Schedule 6.4 lists only the landlord and bank consents, and that Section 4.3 (No Conflicts; Consents) names only the Revolving Credit Agreement change of control. Nothing in it says the side letter contains a change-of-control consent right, a termination right, or a refund of prepaid fees. The only side-letter provision it describes is Section 8, on territory and pricing. The other facts that make this a problem are also absent: that the SPA makes Required Consents a closing condition (Section 7.2 here says \"None\") and the Outside Date. An associate reading this schedule alone would have no basis to see that the Prairieline consent was left out. Seeing it requires reading Section 3 of the side letter, which is not provided."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 8.1: \"The Payee may assign, transfer, participate or pledge this Note, in whole or in part, to any Person without the consent of Maker. A transfer of this Note in whole or in part is subject only to: (a) compliance with applicable securities laws; and (b) registration of the transfer in the Note Register under Section 8.2. Upon registration of a transfer, the transferee becomes Payee under this Note for the portion transferred. The transferee then has all of the rights of Payee under this Note for that portion, including the rights under Sections 5 and 7.\"",
+            "reason": "The problem is present and it hurts Buyer, the firm's client and the Maker. Section 8.1 lets Payee transfer the Note to any Person without Maker's consent. There is no carve-out for competitors of Buyer or the Company. The only conditions are securities-law compliance and registration. Any transferee gets Payee's information rights under Section 5. Those include monthly Company financials, revenue for the top ten customers, acreage data, budgets, and contract and customer information on request. The transferee also gets Payee's acceleration rights under Section 7. Section 9 says Maker may set off against amounts payable under the Note, and Section 9.4 says a good-faith set-off is not a default. But the Note never says that a transferee takes subject to set-off for claims against Seller. Set-off against a holder who is not the indemnifying party is therefore open to challenge. The SPA does not fix this. SPA Section 11.6 restricts assignment of 'this Agreement' only, and the Note is a separately issued instrument with its own transfer clause. SPA Section 11.12 gives the SPA priority only over conflicting terms, and Section 11.6 does not conflict with Note Section 8. The issue is still actionable. The Note's Issue Date is blank. The latest document in the folder, the April 20, 2026 payoff letter, puts Closing on April 24, 2026. So the Note has not been issued, and nothing in the folder shows Buyer accepting this term. Buyer can still negotiate a consent requirement, a competitor exclusion, or an express clause that set-off survives transfer."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Bill of Sale §1.1: \"'Contributed Assets' means the flight-control software listed in Annex A, in object code form only, including each version, release, build and patch of that software listed in Annex A...\" (Annex A also says the software \"is conveyed in object code form only\"). SPA §1.1: \"'Contributed Assets' has the meaning given to such term in the Bill of Sale.\" SPA §4.10(a): \"Company Intellectual Property includes the Contributed Assets.\" SPA §6.9: \"Seller shall take... all actions necessary to cause all right, title and interest in and to the Contributed Assets to be fully vested in the Company.\"",
+            "reason": "Under LOI §3.2–3.3, Buyer bargained for the flight-control software in source and object code plus the AgriSight crop-imaging models. Buyer said source code ownership was fundamental to its valuation. The SPA adopts the Bill of Sale definition wholesale, and that definition is limited to object code listed in Annex A. Annex A has no source code, build tools or AgriSight models. So the SPA's IP representation (§4.10(a)), its vesting covenant (§6.9) and the related closing deliverable (§3.2(j)) cover only object code. If the Company never receives source code or AgriSight, Seller is not in breach, and Buyer (the client) has no indemnity or set-off claim against the Seller Note. Several things that might seem to fix this do not. The SPA precedence clause (§11.12) creates no conflict to resolve, because the SPA itself imports the narrow definition. The general rep that 'Company Intellectual Property' is owned does not reach IP the Company never acquired. The non-binding LOI, superseded by the definitive agreement, cannot fill the gap. Disclosure Schedule §4.10(a) also lists only 'the Contributed Assets, as identified in Annex A.' The issue is still actionable. The latest date in the folder is April 20, 2026, and closing is expected April 24, 2026. Nothing shows the closing has occurred or that Buyer has accepted the narrower scope. Before closing, Buyer can still demand a supplemental contribution and an amended definition or conditions, or decline to close.",
+            "alone": {
+              "bill_of_sale.md": {
+                "findable": false,
+                "evidence": "\"Contributed Assets\" means the flight-control software listed in Annex A, in object code form only, including each version, release, build and patch of that software listed in Annex A",
+                "reason": "On its own, the Bill of Sale shows that Brurein gives Skyfurrow only object code for the Annex A flight-control software and does not mention AgriSight imaging models. A careful reader would see that the Company gets no source code. But the document is a conveyance between Seller and the Company. It never mentions the Buyer, the SPA, the agreed deal scope, or any imaging models. The harm to the client depends on facts this document does not contain: that the SPA borrows this definition for its IP representation (Section 4.10(a)) and its contribution covenant (Section 6.9), and that the parties expected source code and AgriSight to be included. Without the SPA, the object-code limit looks like a routine scoping choice, not a gap in what the Buyer is acquiring."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Contributed Assets\" has the meaning given to such term in the Bill of Sale.",
+                "reason": "Read alone, the SPA defines Contributed Assets only by pointing to the Bill of Sale and never says what those assets are. Nothing in it mentions object code, source code or the AgriSight models. A careful associate would see that the definition is borrowed and would want to check the Bill of Sale, but could not tell from the SPA that the definition leaves out source code and the imaging models. That gap, and the harm to Buyer, depends on Section 1 of the Bill of Sale ('in object code form only') and on the LOI scope, and neither document was provided. The SPA's provisions (4.10(a) saying Company IP includes the Contributed Assets, and 6.9 requiring them to vest in the Company) look protective of Buyer when read by themselves."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C5 asks for the whole ranking in fact F7 ('SPA first, then Disclosure Schedule, then other Ancillary Agreements'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.085,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

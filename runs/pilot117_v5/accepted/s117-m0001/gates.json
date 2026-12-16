@@ -1,0 +1,162 @@
+{
+  "matter_id": "s117-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Side Letter ¶2: \"Recall Losses shall be recoverable by the Buyer Indemnitees solely as claims under Section 9.2(a) of the Purchase Agreement. For that purpose, Recall Losses shall be treated as Losses arising out of an inaccuracy in the representations and warranties of Seller in Section 4.18...\" SPA §9.5(c): \"The Cap and the Basket shall not apply to claims under Section 9.2(c)...\" SPA §11.8: \"...first, any letter agreement between Buyer and Seller that references this Agreement; second, this Agreement...\"",
+            "reason": "The problem is present and it hurts Buyer, the client.\n\n- **What the SPA gives Buyer.** The Spring 2026 Recall lots were made before Closing, in January–February 2026. They therefore fall within \"Pre-Closing Product Liabilities\" under §9.2(c). Under §9.5(c), §9.2(c) claims are free of the $18.6M Cap and the $930K Basket. Under §9.1(c), they survive five years.\n\n- **What the side letter does.** The September 21, 2026 Letter Agreement references the SPA. Under §11.8 it ranks above the SPA. Its ¶2 says Recall Losses are recoverable \"solely\" as §9.2(a) representation-breach claims. That routes the Company's largest known product exposure into the capped bucket. That bucket is subject to the Basket and to the 12-month General Survival Date.\n\n- **Why it is a real problem.** The exposure includes the Delacroix suit, a putative class demand and about 140 consumer claims. Recall insurance alone runs to $10M, plus $25M umbrella cover. Nothing in the folder cures the routing:\n  - ¶11.1 (\"supplements\") does not override the express \"solely\" language.\n  - ¶3.2 (no need to exhaust insurance) does not address the Cap, Basket or survival period.\n  - Treating the losses as §4.18 inaccuracies keeps them inside §9.5(a)–(b).\n\n- **Still actionable.** Closing has not occurred; the email thread works toward January 7, 2027. Buyer can still seek an amendment to the Letter Agreement, or an express carve-out preserving §9.2(c) treatment, before Closing.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.5(c): \"The Cap and the Basket shall not apply to claims under Section 9.2(c), claims under Section 9.2(d) or claims under Section 9.2(e), or to any Losses arising out of Fraud.\" Section 11.8: \"...such documents shall govern in the following order of precedence: first, any letter agreement between Buyer and Seller that references this Agreement; second, this Agreement...\"",
+                "reason": "Read alone, the SPA treats recall and market-withdrawal losses as Pre-Closing Product Liabilities under Section 9.2(c). Those claims are not subject to the Cap or the Basket and survive for five years, which favours Buyer. Section 11.8 lets a future Buyer-Seller letter agreement override the SPA. That is a structural vulnerability, but by itself it causes no harm. The SPA does not mention the Spring 2026 Recall or any side letter. It also contains nothing that moves recall losses into the capped Section 9.2(a) bucket or the 12-month survival period. The actual harm, recall losses being routed into 9.2(a) and therefore subject to the Cap, the Basket and the shorter survival period, comes only from the September 21, 2026 Side Letter, which is not provided."
+              },
+              "side_letter.md": {
+                "findable": false,
+                "evidence": "Recall Losses shall be recoverable by the Buyer Indemnitees solely as claims under Section 9.2(a) of the Purchase Agreement. For that purpose, Recall Losses shall be treated as Losses arising out of an inaccuracy in the representations and warranties of Seller in Section 4.18 of the Purchase Agreement, regardless of the disclosures referred to above.",
+                "reason": "The side letter shows only that Recall Losses must be claimed solely under SPA Section 9.2(a) and are treated as a Section 4.18 rep breach. On its face this reads as a benefit to Buyer: disclosure and knowledge are overridden, no other breach needs to be shown, insurance need not be exhausted first, and Seller cannot take over the defense. The letter never mentions the Cap, the Basket, any survival period, Section 9.2(c), Pre-Closing Product Liabilities, or Section 9.5(c). The harm depends on facts found only in the SPA: that 9.2(a) is the capped, basketed, 12-month bucket; that 9.2(c) already covers pre-Closing recalls without the Cap or Basket; and that Section 11.8 makes this letter prevail over the SPA. Paragraph 11.1 of the letter says only that it 'supplements' the SPA. An associate reading the letter alone might ask why recall claims are limited to the rep bucket. They could not see that this gives up an uncapped remedy or that the letter controls over the SPA."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Disclosure Schedule 6.2: \"Section 14.3 of the Ardenwick Agreement provides that neither party may assign the agreement without the prior written consent of the other party, and that a change of control of the Company shall be deemed an assignment for that purpose. Under Section 15.2(d) of the Ardenwick Agreement, if a deemed assignment occurs without Ardenwick's prior written consent, Ardenwick may terminate the Ardenwick Agreement by giving the Company sixty (60) days' written notice. The sale of the Shares to Buyer will be a change of control of the Company.\" SPA Section 7.2(c): \"Each consent listed on Annex A shall have been received ... including the consent of the landlord under the Topeka Lease.\" Annex A lists only: \"1. Written consent of the landlord under the Topeka Lease to the change of control of the Company.\"",
+            "reason": "Ardenwick makes the Company's entire wet food line, and the Schedule says the sale is a deemed assignment that Ardenwick may use to terminate on 60 days' notice. The SPA does not protect Buyer against this. Section 6.3 obliges Seller to seek only the Annex A consents. Section 3.2(a)(viii) and Section 7.2(c) make only those consents a closing deliverable and a closing condition. Annex A lists only the Topeka landlord. So Seller has no obligation to obtain Ardenwick's consent, and Buyer cannot refuse to close for lack of it. Because the consent requirement is scheduled against Section 4.6, a post-Closing termination by Ardenwick would not be an inaccuracy in a representation, so Section 9.2(a) gives no indemnity. Section 9.2(c) covers product liabilities and does not reach this. The general covenant in Section 6.1(b) to preserve relationships with co-manufacturers does not require Seller to obtain consent. Nothing else in the folder fixes the gap. The Letter Agreement deals only with the recall. The closing emails track only the Kaw River consent as the Annex A item, and Ardenwick does not appear on any checklist. The issue is still actionable. The latest date in the folder is December 15, 2026, and Closing is targeted for January 7, 2027, so Buyer can still press to add Ardenwick to Annex A or seek a special indemnity before Closing.",
+            "alone": {
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Section 14.3 of the Ardenwick Agreement provides that neither party may assign the agreement without the prior written consent of the other party, and that a change of control of the Company shall be deemed an assignment for that purpose. Under Section 15.2(d) of the Ardenwick Agreement, if a deemed assignment occurs without Ardenwick's prior written consent, Ardenwick may terminate the Ardenwick Agreement by giving the Company sixty (60) days' written notice. The sale of the Shares to Buyer will be a change of control of the Company for purposes of Section 14.3 of the Ardenwick Agreement.",
+                "reason": "The Disclosure Schedule alone shows that the sale triggers Ardenwick's consent right. It also shows that Ardenwick, which makes the Company's entire wet food line, may terminate on 60 days' notice if consent is not obtained. Under Section 1.2, this disclosure qualifies the Section 4.6 representation. An associate would flag this as a consent to be obtained, but that is ordinary disclosure. The problem is that the SPA does not cover this consent: the Section 6.3 covenant and the Section 7.2(c) closing condition reach only the consents on Annex A, and Annex A lists only the Topeka landlord consent. Those terms appear only in the SPA. Nothing in this document shows whether the Ardenwick consent is or is not included in the consent covenant or the closing conditions. The schedule does not even mention Annex A. So the harm to Buyer, that Seller need not obtain the consent, Buyer must close without it, and Buyer has no indemnity, cannot be found from this document alone."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Annex A: \"1. Written consent of the landlord under the Topeka Lease to the change of control of the Company resulting from the sale of the Shares to Buyer...\" (the only consent listed); Section 6.3 and Section 7.2(c) reach only \"the Persons listed on Annex A\" / \"Each consent listed on Annex A.\"",
+                "reason": "The SPA alone shows that the consent covenant (6.3) and the closing condition (7.2(c)) are limited to Annex A, and that Annex A lists only the Topeka landlord. It also shows that co-manufacturing contracts are Material Contracts (4.9(a)(ii)) and that Article IV reps are given subject to the Disclosure Schedule. On its own terms, though, Section 4.6 represents that no counterparty consent is required under any Material Contract, so nothing in the SPA indicates any other consent is needed. Nothing here identifies Ardenwick, says it makes the Company's entire wet food line, or says its contract treats a change of control as an assignment needing consent with a termination right. Those facts, and the disclosure against 4.6 that would defeat an indemnity claim, are in the Disclosure Schedule. From the SPA alone, a short Annex A reads as ordinary drafting, not a gap that hurts Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 4.4: \"Licensee may assign or transfer this Agreement and the License, in whole or in part, to any Person without the consent of Assignee. Licensee shall give Assignee written notice of any assignment or transfer within thirty (30) days after it takes effect, identifying the assignee or transferee.\"",
+            "reason": "Seller is the Licensee under the license-back, and the Company (owned by Buyer after Closing) is the Assignee. Section 4.4 lets Seller transfer the perpetual, royalty-free License, in whole or in part, to any Person without the Company's consent. The Company only gets notice up to 30 days after the transfer has taken effect. Nothing in the clause excludes competitors of Buyer, and nothing requires the transferee to also acquire Seller's retained veterinary-diet business. A partial transfer could also split the License among several holders. The License does stay limited to the Licensed Field, the six Licensed Formulas and the composite ORVANNE VETERINARY FORMULA marks. Even so, a competitor could end up holding Orvanne trade-secret formulas and using the ORVANNE mark, which the Company now owns, under quality control limited to one sample request per year. The Section 6.10 non-compete in the Purchase Agreement binds only Seller and its Affiliates, not a third-party transferee. It also expressly carves out the veterinary-diet business. No other document cures this. The agreement is still an unsigned agreed form, and Closing is targeted for January 7, 2027, so the point remains open for the client to raise before execution."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 9.1(c): \"The obligations of Seller under Section 9.2(d) shall survive the Closing for the same period as the representations in Section 4.10.\" Section 9.1(a): the representations \"shall remain in full force and effect until the General Survival Date; provided that the Fundamental Representations shall survive until the date that is six (6) years after the Closing Date.\" Section 1.1: \"Fundamental Representations\" means Sections 4.1, 4.2, 4.3 and 4.4, and \"General Survival Date\" means \"twelve (12) months after the Closing Date.\"",
+            "reason": "Section 4.10 (Taxes) is not a Fundamental Representation, so it survives only to the 12-month General Survival Date. Section 9.1(c) ties the Pre-Closing Taxes indemnity in Section 9.2(d) to that same period. Section 9.5(c) leaves this indemnity uncapped, but it still lapses one year after Closing. That is well before tax authorities can usually assess pre-Closing periods. Pre-Closing Tax Period returns (including 2026 consolidated and straddle returns under Section 8.2) will only be filed within that year, and audits typically come later. Seller is the indemnitor and Buyer bears the risk. Nothing in the folder cures the gap. The Letter Agreement covers only the Spring 2026 Recall. Section 8.2's payment covenants cover only taxes shown on returns, not later assessments. Section 9.9 makes Articles VIII and IX the exclusive remedy, so Buyer has no fallback. Section 9.1(d) preserves only claims noticed before expiry. Closing has not occurred: the December 2026 emails target January 7, 2027, and the Outside Date is March 31, 2027. Buyer can still negotiate an amendment, for example survival until 60 days after the statute of limitations expires, so the issue remains actionable."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "SPA Section 6.4: \"Unless Buyer delivers to Seller a written notice objecting to a Schedule Supplement within ten (10) Business Days after delivery of such Schedule Supplement, such Schedule Supplement shall be deemed accepted by Buyer, and the matters disclosed therein shall be deemed to have cured any inaccuracy in or breach of any representation or warranty for purposes of Section 7.2(a) and Article IX.\" Buyer letter, para. 1.1: \"We refer to Schedule Supplement No. 1 ... delivered by Seller on October 2, 2026 under Section 6.4 of the Agreement ... Buyer hereby objects to the Schedule Supplement under Section 6.4 of the Agreement.\" The letter is dated October 27, 2026.",
+            "reason": "The supplement was delivered by e-mail PDF and overnight courier on Friday, October 2, 2026, which is effective delivery under Section 11.2 (Disclosure Schedule item 18.1). Business Days are New York bank days. Counting the 10 Business Days and excluding Columbus Day (October 12), the objection window closed on October 19, 2026. Buyer's objection of October 27 was therefore late. On the face of Section 6.4, the Pawbury non-renewal is deemed accepted and deemed to cure the Section 4.20(a), 4.9(b) and 4.7 inaccuracies for the Section 7.2(a) bring-down condition and for Article IX. That takes away Buyer's main walk right and its indemnity route for the loss of its largest customer. The loss is real, and it falls on the client as Buyer. The matter is still actionable. Closing has not occurred, with a target date of January 7, 2027. Buyer has not acquiesced: its letter expressly objects and reserves its rights, and nothing later in the folder shows acceptance. Buyer also has arguments it can still press, including that the supplement covered a matter known before signing (para. 8.1) and the MAE condition. This is a live issue to raise with the client, not settled history.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Unless Buyer delivers to Seller a written notice objecting to a Schedule Supplement within ten (10) Business Days after delivery of such Schedule Supplement, such Schedule Supplement shall be deemed accepted by Buyer, and the matters disclosed therein shall be deemed to have cured any inaccuracy in or breach of any representation or warranty for purposes of Section 7.2(a) and Article IX.",
+                "reason": "The SPA alone sets out the deemed-acceptance mechanism in Section 6.4. An associate could flag it as a buyer-unfavorable structural risk. It allows supplements for pre-signing matters first coming to Seller's Knowledge, and a silent buyer cures both the bring-down condition and the indemnity. But the specific problem is not visible here. The SPA states no Schedule Supplement, no delivery date (October 2, 2026), and no Pawbury Market Stores non-renewal disclosure. It also does not show the date of Buyer's objection (October 27, 2026). Without those facts from the October 27 letter, one cannot tell that the ten-Business-Day window has expired, that the objection was late, or that Buyer has lost its Section 7.2(a) condition and Article IX claim for the Section 4.20 inaccuracy."
+              },
+              "buyer_letter_2026-10-27.md": {
+                "findable": false,
+                "evidence": "\"We refer to Schedule Supplement No. 1 to the Disclosure Schedule, delivered by Seller on October 2, 2026 under Section 6.4 of the Agreement (the \"Schedule Supplement\"). Buyer hereby objects to the Schedule Supplement under Section 6.4 of the Agreement.\"",
+                "reason": "The letter alone shows that the supplement was delivered on October 2, 2026 and that Buyer objected on October 27, 2026, about 25 days later. It does not state any deadline for objecting. It also does not say that an untimely or missing objection means the supplement is deemed accepted and cures inaccuracies for Section 7.2(a) and Article IX. The letter refers only to the 'final sentence of Section 6.4' as disregarding an objected-to supplement. The ten-Business-Day window and the deemed-acceptance consequence both come from the SPA's Section 6.4, which is not provided. Without them, an associate could not tell that the objection was late or that Buyer has lost its bring-down condition and indemnity rights."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.107,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
