@@ -1,0 +1,187 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 2,
+  "errors": 0,
+  "resumed": 0,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 2,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 2,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s115-m0001",
+      "accepted": false,
+      "failed_gate": "leak_check",
+      "reason": "hits: [{\"issue\": \"I5\", \"phrase\": \"Street Date Protocol\", \"in\": \"side_letter_street_date_protocol.md\"}]",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    },
+    {
+      "matter_id": "s115-m0002",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s115-m0003",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    }
+  ],
+  "model_calls": {
+    "ledger_writer": {
+      "calls": 4,
+      "input_tokens": 21215,
+      "output_tokens": 61474,
+      "errors": 0
+    },
+    "drafter": {
+      "calls": 23,
+      "input_tokens": 1428160,
+      "output_tokens": 290026,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 3,
+      "input_tokens": 293386,
+      "output_tokens": 10880,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 2,
+      "input_tokens": 3167,
+      "output_tokens": 290,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 16,
+      "input_tokens": 1482732,
+      "output_tokens": 13688,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 18,
+      "input_tokens": 308348,
+      "output_tokens": 7632,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 3,
+      "input_tokens": 3938,
+      "output_tokens": 443,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 2,
+      "input_tokens": 15759,
+      "output_tokens": 5216,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 4,
+      "input_tokens": 412016,
+      "output_tokens": 34043,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 6,
+      "input_tokens": 45658,
+      "output_tokens": 4944,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "video game publishing": 1,
+      "regional airline catering": 1,
+      "seed genetics": 1
+    },
+    "agreement_types": {
+      "stock purchase agreement": 2,
+      "distribution agreement": 1
+    },
+    "issue_types": {
+      "missing_assignment_restriction": 3,
+      "defined_term_inconsistency": 2,
+      "uncapped_indemnity": 2,
+      "liability_cap_carveout": 2,
+      "expired_notice_window": 2,
+      "auto_renewal": 1,
+      "exclusivity_scope": 1,
+      "change_of_control_consent": 1,
+      "governing_law_mismatch": 1,
+      "survival_gap": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}
