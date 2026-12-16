@@ -13,7 +13,7 @@ Backend: `claude_sdk`. Accepted **1 of 3** candidate matters.
 | rubric_trace | 1 | 1 | 0 | 0 |
 | rubric_tests | 1 | 1 | 0 | 0 |
 | decontamination | 1 | 1 | 0 | 0 |
-| solver_check | 1 | 0 | 0 | 1 |
+| solver_check | 1 | 1 | 0 | 0 |
 
 ## Difficulty
 
@@ -21,14 +21,13 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
-
-**1 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+| qwen3-small | 1 | 0.67: 1 |
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
-| s114-m0001 | accepted (label pending) | train |  |  |
+| s114-m0001 | accepted | train | qwen3-small 0.67 |  |
 | s114-m0002 | rejected at issue_check |  |  | missing: ["I5"] |
 | s114-m0003 | rejected at consistency |  |  | mismatches: [{"fact": "F7", "key": "Letter of Intent Exclusivity Period", "filename": "asset_purchase_agreement_draft.md", "ledger": "60 days after the date of  |
 
@@ -51,6 +50,7 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 1 | 1309 | 156 | 0 |
 | issue_solo_verifier | 10 | 149453 | 4021 | 0 |
 | issue_verifier | 11 | 783065 | 10541 | 0 |
-| judge | 3 | 27819 | 2833 | 0 |
+| judge | 10 | 87754 | 8677 | 1 |
 | ledger_writer | 4 | 21067 | 75352 | 0 |
 | rubric_writer | 1 | 8116 | 3049 | 0 |
+| solver | 262 | 4619671 | 233837 | 5 |

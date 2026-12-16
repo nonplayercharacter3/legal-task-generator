@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "train",
-  "solver_pass_rate": null,
+  "solver_pass_rate": 0.667,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 2,
+      "pass_rate": 0.667
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -162,8 +176,65 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 0.667,
+        "unsolved": false,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 2,
+            "pass_rate": 0.667
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 37,
+              "files_opened": [
+                "fisund_dover_office_lease.md",
+                "fisund_letter_to_lopair_oct2026.md",
+                "fisund_lopair_amendment_no1.md",
+                "fisund_lopair_master_services_agreement.md",
+                "fisund_lopair_order_form_no1.md",
+                "fisund_lopair_term_sheet_nov2023.md",
+                "lopair_certificate_of_insurance.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C8"
+              ],
+              "steps": 37,
+              "files_opened": [
+                "fisund_dover_office_lease.md",
+                "fisund_letter_to_lopair_oct2026.md",
+                "fisund_lopair_amendment_no1.md",
+                "fisund_lopair_master_services_agreement.md",
+                "fisund_lopair_order_form_no1.md",
+                "fisund_lopair_term_sheet_nov2023.md",
+                "lopair_certificate_of_insurance.md"
+              ]
+            },
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 37,
+              "files_opened": [
+                "fisund_dover_office_lease.md",
+                "fisund_letter_to_lopair_oct2026.md",
+                "fisund_lopair_amendment_no1.md",
+                "fisund_lopair_master_services_agreement.md",
+                "fisund_lopair_order_form_no1.md",
+                "fisund_lopair_term_sheet_nov2023.md",
+                "lopair_certificate_of_insurance.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
