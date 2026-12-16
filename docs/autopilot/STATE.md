@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-15 15:30, autopilot iteration 95.
+Last updated: 2026-12-15 16:40, autopilot iteration 96.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -37,13 +37,12 @@ agent. Full definition of done: PROMPT.md.
   generates (seeds 114 up) and no Opus-heavy work; labelling and the referee may run. On "go": seeds 114-124 with
   `--label-config configs/pilot_nrp_solver.toml --referee-config configs/pilot_generate_v5.toml --retry-wait 5
   --label-parallel 2` (PR #89 code). No `runs/pilot114_v5` folder exists (killed before it was made).
-- **Seed 113 labels** (PID 81233, log `runs/batch_v5_s113_label.log`, started 15:24 by Sirui She's watcher):
-  `ltg batch --seeds 113` labels and referees s113-m0001 and s113-m0003, commits to main. Expect 1 to 3 h.
-  Check: `grep "batch:" runs/batch_v5_s113_label.log | tail`.
+- No job running (16:40). Seed 113 labelled and refereed (416d8f8, 10ce4ae): s113-m0001 unsolved 0.00;
+  s113-m0003 0.33 to 1.00 after the referee dropped C6 (escrow amount, a background fact).
 - **(ended) Batch 112-124** (PID 59988): seed 112 relabelled (27f60b9: s112-m0002 accepted, unsolved 0.00; referee 1 of 1
   clean, the always-failed criterion a genuine miss); seed 113 2 of 3 (a8fe08d); killed at seed 114 try 1 (hold).
   v5 tasks: 36 + 1 (s112) + 2 (s113) = 39.
-- **Laptop on battery** (73%, discharging, 15:25) with `SleepDisabled` 0: labelling may stop if the lid closes.
+- **Laptop on battery** (44%, discharging, 16:30) with `SleepDisabled` 0: labelling may stop if the lid closes.
 - **M6 (b) stopped, not running.** Try 6 got an A100 at 2026-12-14 00:10 after about 40 h Pending (so the cluster can
   schedule it; the two-day rule is not hit), but the laptop slept on battery right after, the script's model-list wait
   ran out across the sleep, and it printed "adapter not served" at 01:11 and deleted the pod (log
@@ -53,6 +52,8 @@ agent. Full definition of done: PROMPT.md.
   `n_grading_errors > 0`.
 
 ## M5 rejections (watch list)
+- s113-m0002 `issue_check`, correct: I6 (Severity 1 defined as all facilities at once in the Agreement vs any
+  facility in the SLA schedule) is findable from the Agreement alone; the 2026-11-17 two-document class, kept a rejection.
 - s112-m0001 `consistency`, correct (2026-11-18 rule): the SPA's Business IP definition added "(other than the
   Company)", which narrows the ledger's F9; one case of the meaning-changing-qualifier class.
 - s112-m0003 `ledger_schema`, correct: the ledger writer marked I1 and I2 as contradicting facts in their own document.

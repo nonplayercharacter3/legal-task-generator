@@ -856,3 +856,12 @@ Dated, append-only. One entry per iteration.
   - Ours v2 20: all-pass 3 (15%), criteria 167 of 202 (82.7%), median 10 criteria, 202 judge calls.
   - Level 3 passes on v2 (within 15 and 5 points; 18 of 33 labelled v2 tasks solved at least once). Bootstrap 95%:
     all-pass -13 to +25 points, items -11.8 to +6.4.
+
+## 2026-12-15 16:40, iteration 96
+- Seed 113 labelling (PID 81233) ended 16:21, exit 0: 2 accepted (s113-m0001 unsolved 0.00; s113-m0003 1.00 after the
+  referee dropped C6, the escrow amount, a background fact; was 0.33). Commits 416d8f8, 10ce4ae by the batch.
+- s113-m0002 rejection read: `issue_check`, I6 findable from the software license agreement alone (its Severity 1
+  definition is plainly narrow and harmful). Correct; the 2026-11-17 class.
+- Generation hold (Sirui She, 13:50) still in force; no "go" seen. No job started. M6 (b) also waits (Opus-heavy grading,
+  and the laptop is on battery, 44%). Lab mate: no activity on #36 since the 2026-12-14 order; body still runnable
+  (only result commits since 27f60b9). v5 tasks: 39.
