@@ -1,0 +1,162 @@
+{
+  "matter_id": "s118-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 11.3: \"Recipient may not assign this Agreement or any of its rights or obligations under this Agreement without the prior written consent of Provider ... Provider may assign this Agreement, in whole or in part, or delegate the performance of any Service, to any Affiliate of Provider or to any other Person, without the consent of Recipient.\"",
+            "reason": "The problem is present and it hurts the client's side. Stellwick, Drepar's subsidiary, needs Provider's consent to assign. Komeis can assign or delegate the dispatch, parts procurement and fleet services to anyone, including a competitor, without Stellwick's consent.\n\nNothing in the folder cures this:\n- The SPA's assignment clause (Section 10.5) covers only the SPA.\n- SPA Section 10.12 lets the TSA govern its own subject matter.\n- The SPA's confidentiality and non-solicitation covenants (Sections 5.6 and 5.7) bind Seller and its Affiliates, not an unaffiliated assignee or delegate.\n- The TSA's data-use and confidentiality terms (Sections 7.1 and 7.3) would bind a permitted assignee. But they do not stop a competitor from running Stellwick's emergency dispatch or holding its customer data.\n- Nothing says Komeis remains liable after it assigns.\n\nThe TSA takes effect at Closing, which has not yet occurred as of the latest date in the folder (December 21, 2026). The clause can still be negotiated, or its exercise restricted, so the issue is actionable."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Seller Note §8.2: \"Any dispute arising out of or relating to this Note, including any right of setoff, counterclaim or deduction asserted against payments hereunder, shall be brought exclusively in the Supreme Court of the State of New York sitting in the Borough of Manhattan, or in the United States District Court for the Southern District of New York...\" (with §8.1 choosing New York law). SPA §10.9(b): \"...including any claim for indemnification under Article VIII and any dispute concerning the exercise of setoff under Section 8.8, shall be instituted exclusively in the Court of Chancery of the State of Delaware...\" SPA §10.12: \"Each Ancillary Agreement prevails as to its own subject matter; otherwise this Agreement prevails.\"",
+            "reason": "The problem is present and still actionable for Drepar.\n\n- **Two exclusive forums for the same dispute.** The Note is an Ancillary Agreement. It sends setoff disputes exclusively to New York courts under New York law. The SPA sends the same setoff disputes, and the underlying indemnity claims, exclusively to Delaware Chancery under Delaware law.\n- **The precedence clause makes it worse.** Under §10.12 the Note prevails as to its own subject matter, which arguably gives the Note's New York forum control over setoff against Note payments. Article VIII indemnity claims stay in Delaware.\n- **Drepar bears the cost.** Drepar is the Maker and the indemnified Buyer exercising setoff. It faces split proceedings, possible inconsistent rulings, and a Holder collection suit in New York while its indemnity claim is pending in Chancery.\n- **The change was made late.** The superseded December 9 draft used Delaware law and Chancery, matching the SPA. Only the execution version switched to New York.\n- **The documents limit but do not cure it.** Note §4.4 and §6.1(a)(ii) say a good-faith setoff is not an Event of Default. That reduces the default exposure, but it does not resolve the forum and choice-of-law conflict over whether a setoff is valid.\n- **Nothing shows it is settled.** No document in the folder shows Drepar has accepted the conflict or that it has been resolved. The documents are dated December 21, 2026, so this can still be raised and fixed.",
+            "alone": {
+              "seller_note_execution_version.md": {
+                "findable": false,
+                "evidence": "Section 8.2: \"Any dispute arising out of or relating to this Note, including any right of setoff, counterclaim or deduction asserted against payments hereunder, shall be brought exclusively in the Supreme Court of the State of New York sitting in the Borough of Manhattan, or in the United States District Court for the Southern District of New York...\"",
+                "reason": "Read alone, the Note shows a New York governing-law clause (8.1) and exclusive New York jurisdiction that expressly covers setoff disputes (8.2). It also ties the setoff right to Article VIII and Section 8.8 of the Purchase Agreement (4.1). That is an ordinary forum clause for a promissory note. The Note does not show that the Purchase Agreement picks Delaware law and the exclusive jurisdiction of the Court of Chancery (SPA 10.9). It also does not show the precedence rule that makes the Note's forum clause control setoff disputes (SPA 10.12). Without those, no split forum or risk of inconsistent rulings is visible. The Note also cuts against the claimed harm: Section 4.4 says a good-faith setoff is not an Event of Default even if later found unjustified, and 6.1(a)(ii) excludes amounts set off from payment defaults. The conflict and the harm to Drepar depend on the SPA, which was not provided."
+              },
+              "stock_purchase_agreement_drepar_komeis.md": {
+                "findable": false,
+                "evidence": "Section 10.9(b): \"...including any claim for indemnification under Article VIII and any dispute concerning the exercise of setoff under Section 8.8, shall be instituted exclusively in the Court of Chancery of the State of Delaware...\"; Section 10.12: \"Each Ancillary Agreement prevails as to its own subject matter; otherwise this Agreement prevails.\"",
+                "reason": "The SPA by itself sets up a consistent framework. Delaware law and exclusive Chancery jurisdiction cover the SPA, and that expressly includes setoff disputes under Section 8.8. Section 8.8 lets Buyer set off indemnity claims against Seller Note payments, and says a good-faith setoff is not a default under the Note. Section 10.12 lets an Ancillary Agreement prevail as to its own subject matter. That is a latent risk, but it only matters if the Note says something different. Nothing in the SPA reveals that the Seller Note chooses New York law, or that it sends setoff disputes to New York courts. The Exhibit A form is not reproduced. An associate reading only the SPA would see an integrated Delaware forum for indemnity and setoff. They could not tell that a conflicting forum exists, that the precedence clause would hand setoff disputes to New York, or that Drepar faces split litigation and a payment-default risk. The conflict that creates the harm comes entirely from the Note."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Side Letter ¶2.1: \"The definition of \\\"Fundamental Representations\\\" in Section 1.1 of the Agreement is deleted in its entirety and replaced with the following: > \\\"Fundamental Representations\\\" means the representations in Sections 3.1, 3.2, 3.3 and 3.4.\" ¶2.2: \"The parties make the amendment in paragraph 2.1 to conform the definition of \\\"Fundamental Representations\\\" to the section numbering of the execution version of the Agreement.\" SPA §1.1: \"\\\"Fundamental Representations\\\" means the representations in Sections 3.1, 3.2, 3.3, 3.4 and 3.15.\"",
+            "reason": "The execution-version SPA already lists Section 3.15 (Employee Benefit Matters, including the Multiemployer Plan withdrawal-liability representation in 3.15(d)) as a Fundamental Representation. The section numbering does not need conforming, so the stated 'conforming' purpose is inaccurate. The amendment's real effect is to drop 3.15. Under SPA §8.4(b), Fundamental Representations are excluded from the $4,850,000 Cap Amount and the $485,000 Deductible. Under §8.1(b), they survive until 60 days after the statute of limitations. Removing 3.15 puts pension withdrawal-liability claims under the cap and deductible and into the 12-month general survival period of §8.1(a). Drepar, as Buyer and indemnitee under §8.2(a), bears that loss, and its setoff under the Seller Note is limited to the same amounts. Side Letter ¶6.1 makes the amendment effective as of the Agreement date, and ¶6.4 makes the Side Letter part of the Agreement. Nothing in the folder cures this. The Side Letter is still unsigned (blank signature blocks), and the latest date in the folder is December 21, 2026, so Drepar can still refuse or revise ¶2 before signing. The problem is real and actionable.",
+            "alone": {
+              "side_letter_spa_definitions.md": {
+                "findable": false,
+                "evidence": "\"Fundamental Representations\" means the representations in Sections 3.1, 3.2, 3.3 and 3.4. ... The parties make the amendment in paragraph 2.1 to conform the definition of \"Fundamental Representations\" to the section numbering of the execution version of the Agreement.",
+                "reason": "The side letter alone shows that the definition of Fundamental Representations is replaced with Sections 3.1–3.4, and it presents this as a conforming renumbering change. It does not show what the original definition contained. It does not say that Section 3.15 was previously included or that Section 3.15 is the employee benefit and multiemployer pension representation. It also does not show that Fundamental Representations are carved out of the $4,850,000 Cap Amount under Section 8.4(b) or receive extended survival under Section 8.1(b). Without the SPA, an associate could not tell that the amendment removes a representation from the definition at all, much less that it narrows Buyer's indemnity protection for pension withdrawal liability. A reader might ask why a definition is being restated, but the harm to the client depends entirely on SPA content not in this document."
+              },
+              "stock_purchase_agreement_drepar_komeis.md": {
+                "findable": false,
+                "evidence": "\"Fundamental Representations\" means the representations in Sections 3.1, 3.2, 3.3, 3.4 and 3.15.",
+                "reason": "The SPA alone includes Section 3.15 (employee benefits/multiemployer plan withdrawal liability) in Fundamental Representations, which exempts it from the $4,850,000 Cap (8.4(b)) and gives it extended survival (8.1(b)). This is favorable to the Buyer and shows no problem by itself. The harm comes entirely from the Side Letter's amendment removing 3.15 from the definition, which is not in this document. Reading the SPA alone, an associate would see protective drafting, not the cap/survival erosion."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 8.1(c): \"provided, however, that no Indemnified Party shall be entitled to recover any Losses with respect to any such claim unless an Action with respect to such claim is commenced within 30 days after delivery of the Claim Notice.\" Section 8.6(b): \"The Indemnifying Party shall have 45 days after delivery of a Claim Notice (the \"Response Period\") to respond in writing to such claim.\" Section 8.6(c): \"No Indemnified Party may commence any Action with respect to any claim set forth in a Claim Notice until the expiration of the Response Period.\"",
+            "reason": "The conflict is in the executed SPA, and nothing in the folder fixes it. Section 8.6(c) bars Drepar from suing until the 45-day Response Period ends, so day 46 is the earliest it may sue. Section 8.1(c) cuts off recovery unless suit is filed within 30 days of the Claim Notice. The window to sue therefore never opens. Seller can defeat any contested claim simply by staying silent, since silence is a deemed rejection under 8.6(b).\n\nDrepar is the principal Indemnified Party. Seller's indemnity under Section 8.2 covers representations, covenants, Indebtedness and Pre-Closing Taxes, so the gap falls almost entirely on the client. It makes the 12-month and statute-plus-60-day survival periods illusory for disputed claims. Section 8.1(c) also states that the survival periods replace the statute of limitations, which Delaware enforces under 10 Del. C. § 8106(c).\n\nThe gap also undercuts Buyer's setoff remedy. Section 8.8 setoff reaches only amounts to which a Buyer Indemnitee is \"entitled\" under Article VIII, and Section 8.11 makes Article VIII the exclusive remedy.\n\nThe Side Letter amends only definitions (Fundamental Representations, Business Day, Permitted Encumbrances, Representatives) and leaves Sections 8.1 and 8.6 untouched. The matter date is December 2026, at or before Closing, and no claim period has begun to run. The issue is therefore still actionable: it can be fixed by amendment under Section 10.6 before any claim arises."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "TSA Section 2.1: \"Provider shall provide, or cause its Affiliates to provide, to Recipient each Service described in Schedule A, solely for the benefit of the Business. Provider has no obligation to provide any Service other than for the Business.\" TSA Section 1.1: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Purchase Agreement.\" TSA Recital B: \"It conducts these operations from branches in Pittsburgh, Harrisburg and Camden, New Jersey.\" SPA Section 1.1: \"'Business' means elevator and escalator maintenance, repair and inspection services conducted from the Company's Pittsburgh and Harrisburg branch offices.\"",
+            "reason": "The TSA does not define \"Business\", so Section 1.1 imports the SPA definition. That definition covers only the Pittsburgh and Harrisburg branch offices. As a result, Section 2.1 limits Komeis's dispatch, parts procurement and fleet obligations to those two branches and excludes Stellwick's Camden, New Jersey operations, which the TSA's own recital acknowledges. The Side Letter amends other SPA definitions but leaves \"Business\" unchanged. SPA 10.12 does not cure the gap: the TSA prevails as to its own subject matter, but the TSA itself adopts the narrow definition. Nothing else in the folder extends the Services to Camden. The client side bears the harm: Drepar is the Buyer, Stellwick (now its subsidiary) is the Recipient, and Drepar is an express third-party beneficiary. Without TSA support, the Camden customers could lose emergency and entrapment dispatch coverage after Closing. The TSA is still unsigned and is a Closing deliverable, so the gap can still be fixed by defining \"Business\" in the TSA to include the Camden branch.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Provider shall provide, or cause its Affiliates to provide, to Recipient each Service described in Schedule A, solely for the benefit of the Business. Provider has no obligation to provide any Service other than for the Business.",
+                "reason": "The TSA by itself shows three things. Section 2.1 limits the Services to 'the Business'. Section 1.1 imports the meaning of undefined capitalized terms from the Purchase Agreement. Recital B says Recipient operates branches in Pittsburgh, Harrisburg and Camden, New Jersey. An associate reading only the TSA would see that 'Business' is undefined here and would likely flag that it should be checked. But nothing in the TSA shows that the imported definition leaves out Camden. The usual assumption would be that 'Business' covers all of Recipient's operations described in Recital B. The actual problem is that Komeis has no obligation for the New Jersey customers. That depends entirely on the Purchase Agreement's definition limiting the Business to the Pittsburgh and Harrisburg branches, and that document is not provided."
+              },
+              "stock_purchase_agreement_drepar_komeis.md": {
+                "findable": false,
+                "evidence": "\"Business\" means elevator and escalator maintenance, repair and inspection services conducted from the Company's Pittsburgh and Harrisburg branch offices.",
+                "reason": "The SPA defines 'Business' as operations run from the Pittsburgh and Harrisburg branch offices. It never mentions Camden or any New Jersey operations. Read alone, the definition looks like an ordinary description of the whole company. The SPA does reference the TSA (Exhibit B) and says ancillary agreements use SPA defined terms (Section 1.2). But it does not show that the TSA limits the Services to the 'Business'. Nor does it show that the Company has a third branch outside that definition. Both facts come only from the TSA, so an associate reading the SPA alone could not see the carve-out or the harm to the client."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.095,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
