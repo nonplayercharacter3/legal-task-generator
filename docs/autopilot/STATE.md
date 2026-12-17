@@ -42,6 +42,11 @@ agent. Full definition of done: PROMPT.md.
   expired at 23:12 (every call: "OAuth session expired"); Sirui She re-logged in at 23:56 and calls pass again
   (00:00). It cost seed 119 its 12 tries: **s119 has 2 accepted tasks uncommitted and unlabelled; after this batch
   ends, run `ltg batch --seeds 119` with the same flags** (resumes s119-m0003 only, then labels and referees).
+  2026-12-17: seeds 120-124 generated (2, 2, 3, 2, 3 of 3); 57 labelled, 5 pending (s119 x2, s124 x3, labelling
+  since 13:27). **s122-m0003 has no referee verdict:** Opus's safeguards refuse the referee prompt every time
+  ("safeguards flagged this message", `[reasoning_extraction]`, reproduced by hand 14:35), so its 12 tries were
+  spent and its criteria stay as labelled. A false positive on a normal task; retrying will not help. Options: leave
+  it, or referee it with another model. If refusals recur, make `_referee` stop retrying on that message.
 - **(ended) Batch 112-124** (PID 59988): seed 112 relabelled (27f60b9: s112-m0002 accepted, unsolved 0.00; referee 1 of 1
   clean, the always-failed criterion a genuine miss); seed 113 2 of 3 (a8fe08d); killed at seed 114 try 1 (hold).
   v5 tasks: 36 + 1 (s112) + 2 (s113) = 39.
