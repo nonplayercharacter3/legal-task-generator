@@ -1,0 +1,164 @@
+{
+  "matter_id": "s122-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 6,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "MSA Section 12.3: \"The limitations and exclusions in Sections 12.1 and 12.2 do not apply to: (a) Provider's obligations under Section 11.1(a)\". DPA Section 8.3: \"Provider's indemnity for Data Incident Losses is added to and forms part of Section 11.1(a) of the Agreement.\"",
+            "reason": "The problem is present and hurts the client. Section 12.3(a) of the MSA removes Gaitex's Section 11.1(a) indemnity from both the 12-month-fees cap and the consequential-damages exclusion. That indemnity is drafted as a third-party IP indemnity, and leaving it uncapped is ordinary. DPA Section 8.3, however, expressly makes Gaitex's indemnity for Data Incident Losses part of Section 11.1(a). Data Incident Losses include Data Subject claims, regulatory fines and penalties, and breach response costs. MSA Section 2.3 gives the DPA precedence on Personal Data matters, and the DPA has no cap of its own. Read together, Gaitex, as the indemnifying Provider, carries unlimited and consequential-damages exposure for data breaches. The data involved is Sensitive Data, including medical, allergy and religious meal codes regulated under statutes such as Washington's My Health My Data Act. Gaitex's cyber insurance is only $5,000,000 under Section 13.1(e), so the exposure could far exceed its cover. Nothing in the folder limits or cures this. The Agreement is in force for its five-year term, so Gaitex can still act, for example by seeking an amendment under Section 21.1 to cap Data Incident Losses or to take them out of Section 11.1(a).",
+            "alone": {
+              "gaitex_ponos_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "12.3 Exclusions. The limitations and exclusions in Sections 12.1 and 12.2 do not apply to: (a) Provider's obligations under Section 11.1(a);",
+                "reason": "Read alone, the MSA removes from the cap only the third-party IP infringement indemnity in Section 11.1(a), which is a normal, market-standard carve-out. Data incidents are not part of 11.1(a) in this document, so they remain under the 12-month-fees cap in Section 12.2. The MSA does show that the DPA governs Personal Data (Sections 2.3 and 9.1) and that passenger data includes special-meal requests. It does not show that the DPA adds a data-incident indemnity 'to and forms part of' Section 11.1(a). That link comes only from DPA Section 8.3, which is not provided here, and it is what pulls data-breach liability into the uncapped carve-out. Without the DPA, an associate would see nothing that exposes Gaitex to unlimited liability."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Provider's indemnity for Data Incident Losses is added to and forms part of Section 11.1(a) of the Agreement.",
+                "reason": "From the DPA alone, a reader can see that Gaitex gives a broad data-incident indemnity. It covers fines, penalties and Third-Party Claims, and it is folded into MSA Section 11.1(a). The DPA states no cap of its own. However, the DPA does not show that MSA Section 12.3 removes 'obligations under Section 11.1(a)' from the Section 12.2 liability cap. It also does not show that 11.1(a) is otherwise the IP infringement indemnity, or that MSA Section 2.3 gives the DPA precedence. Read alone, the data indemnity would presumably still fall under whatever cap the MSA sets. Seeing that this placement makes Gaitex's data-breach liability unlimited requires the MSA's cap and carve-out provisions."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Service Level Schedule §1.2: \"'Service Failure' means, for all purposes of the Agreement, any Flight that departs without the full Catering Uplift ordered for that Flight.\" MSA §1.1: \"'Service Failure' means any failure by Provider to meet a Service Level in respect of a Flight that is not attributable to an Excused Delay.\" MSA §2.3: \"(b) the Service Level Schedule, as to the definition and measurement of Service Levels and Service Failures; (c) this master agreement.\" MSA §14.2(b): \"there are more than six (6) Service Failures at any Covered Station in a calendar month...\"",
+            "reason": "The two definitions conflict. Under MSA §2.3 the Schedule wins on the definition of Service Failures, and Schedule §1.2 says its broad, no-fault definition applies 'for all purposes of the Agreement'. That definition therefore drives the termination trigger in MSA §14.2(b). Schedule §4.3 carves out Excused Delays only for Service Credits and for the SL-2/3/5/6 calculations; it does not remove them from the count of Service Failures. Missed uplifts caused by Ponos, its ground handlers, ATC holds or weather (for example, schedule changes after the Uplift Cutoff) would count toward the more-than-six-per-month threshold. That could let Ponos terminate a station, or the whole Agreement, for cause. The burden falls on Gaitex, the firm's client as Provider, and nothing in the folder cures it. The Agreement is in force (the matter is set at late 2026 of a five-year term), so the point remains live and actionable: by amendment, or by asserting the MSA definition in any termination dispute.",
+            "alone": {
+              "gaitex_ponos_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 2.3: \"(b) the Service Level Schedule, as to the definition and measurement of Service Levels and Service Failures; (c) this master agreement\"; Section 1.1: \"'Service Failure' means any failure by Provider to meet a Service Level in respect of a Flight that is not attributable to an Excused Delay.\"",
+                "reason": "Read alone, the MSA protects Gaitex. Its definition of Service Failure excludes Excused Delays, including Customer schedule changes, ATC holds and weather. The Section 14.2(b) termination trigger counts only those Service Failures. The MSA does show that Section 2.3 gives the Service Level Schedule priority on how Service Failures are defined. A careful reader might flag that as a general risk. But nothing in the MSA shows that the Schedule actually defines Service Failure differently. The harmful definition, any Flight departing without the full Catering Uplift 'for all purposes of the Agreement', and its interaction with Schedule Section 4.3 appear only in Exhibit B, which was not provided. Without it, the conflict and the expanded termination exposure cannot be seen."
+              },
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "\"Service Failure\" means, for all purposes of the Agreement, any Flight that departs without the full Catering Uplift ordered for that Flight.",
+                "reason": "On its own, the Schedule shows a broad Service Failure definition with no Excused Delay carve-out, stated to apply 'for all purposes of the Agreement'. Within the Schedule, the gap only reaches Service Credits, and Section 4.3 excuses those for Excused Delays, so no harm to Gaitex appears here. Three things needed to see the problem are in the MSA, not this document. First, the MSA Section 1.1 definition, which excludes Excused Delays. Second, the MSA Section 2.3 precedence clause, which lets the Schedule's definition displace the MSA's. Third, the MSA Section 14.2(b) termination trigger of more than six Service Failures per station per month. An associate reading only the Schedule might flag the 'for all purposes' wording as broad. They could not tell that it conflicts with another definition, that it wins, or that it feeds a termination right against the client."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "MSA Section 16.2: \"Any direct or indirect Change of Control of Provider shall be deemed an assignment of this Agreement by Provider and shall require the prior written consent of Customer.\" The definition of Change of Control covers \"the acquisition by any Person ... of beneficial ownership of more than fifty percent (50%) of the voting equity of that Person or of any other Person that Controls that Person.\" Letter ¶2.2: \"Ostrander has agreed to sell, and Larkspur has agreed to buy, 100% of the issued and outstanding capital stock of Holdings.\" Letter ¶3.2: \"no action is required of Ponos in connection with the Transaction.\"",
+            "reason": "Holdings Controls Gaitex Flight Kitchens, the Provider. Larkspur's purchase of 100% of Holdings is therefore an indirect Change of Control under the definition's 'any other Person that Controls that Person' limb. Section 16.2 deems that an assignment needing Ponos's prior written consent. The November 2, 2026 letter treats the deal as informational only, wrongly says no action is required of Ponos, and does not ask for consent. Nothing in the folder shows consent was given. If closing goes ahead without consent, it is an assignment in breach of Section 16. Under Section 16.4 the purported assignment is void, and Section 14.2(c) gives Ponos a right to terminate. That would put Gaitex's five-year exclusive contract at risk. The problem is still actionable. Closing is expected February 15, 2027, which is later than the latest date in the folder, so Gaitex can still request and obtain Ponos's written consent before closing.",
+            "alone": {
+              "gaitex_ponos_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Any direct or indirect Change of Control of Provider shall be deemed an assignment of this Agreement by Provider and shall require the prior written consent of Customer.",
+                "reason": "The MSA alone sets out the rule. Section 16.2 treats an indirect Change of Control of Provider as an assignment that needs Ponos's prior written consent. The Change of Control definition covers acquisition of a Person that Controls the Provider. Section 14.2(c) gives Ponos a termination right for an assignment in breach of Section 16. The MSA also names Gaitex Holdings, Inc. as parent guarantor. What it does not show is any actual or pending transaction. Nothing in it mentions the Ostrander-to-Larkspur sale of Gaitex Holdings, the February 2027 closing, or the notice letter that says 'no action is required' and does not ask for consent. Without the notice letter, an associate can see only a general contractual risk, not a concrete problem that hurts the client."
+              },
+              "gaitex_letter_to_ponos_2026-11-02.md": {
+                "findable": false,
+                "evidence": "Because the Transaction takes place at the level of our parent's stockholder, and the Provider entity, its management and its operations are not changing, no action is required of Ponos in connection with the Transaction. The Agreement will continue in accordance with its terms, and Ponos does not need to sign any document or make any filing.",
+                "reason": "On its own, the letter shows three things. Holdings, Gaitex's parent, is being sold to Larkspur, which is an indirect change in Gaitex's ownership. Closing is expected on February 15, 2027. The letter only gives notice and does not ask for Ponos's consent. It does not show that this hurts Gaitex. The letter never quotes or describes any change-of-control provision in the MSA. It does not say that an indirect Change of Control counts as an assignment needing Ponos's prior written consent under Section 16.2. It does not say that an assignment in breach gives Ponos a termination right under Section 14.2(c). It cites Section 16.3 (subcontracting) but not Section 16.2. Change-of-control clauses are common, so an associate might suspect a consent requirement. But the actual requirement, and the termination consequence that makes skipping consent harmful, can only be confirmed from the MSA itself."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Guaranty Section 10.1: \"This Guaranty ... [is] governed by and construed in accordance with the laws of the State of New York ...\"; Section 10.2: \"Each of the Guarantor and the Beneficiary irrevocably and unconditionally submits to the exclusive jurisdiction of the courts of the State of New York located in New York County, and of the United States District Court for the Southern District of New York ...\". By contrast, MSA Section 20.1 chooses \"the laws of the State of Delaware\" and Section 20.2 gives \"exclusive jurisdiction of the Delaware Court of Chancery\" over any action arising out of or relating to the MSA.",
+            "reason": "The Guaranteed Obligations are defined entirely by reference to the Provider's obligations under the MSA. Guaranty Section 2.5 measures the Guarantor's liability by the Provider's MSA liability and lets the Guarantor raise the Provider's defenses. That makes the scope of liability in a guaranty claim a question of MSA (Delaware-law) interpretation, but the guaranty claim must be heard in New York courts under New York law. Section 3.3 also lets Ponos sue Gaitex Holdings separately, without first proceeding against Gaitex. As a result, one performance dispute could be litigated in Delaware against Gaitex and in New York against its parent, with duplicative cost and a risk of inconsistent rulings. That cost and risk fall on the client's corporate group. Nothing in the folder aligns the two forums or adds a stay or consolidation mechanism. The November 2026 letter confirms the Guaranty remains in force unamended. Section 15.2 permits amendment by written instrument, so the client could still seek to conform the forum clauses. The issue is present and actionable."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Side Letter Section 2.1: \"Notwithstanding Section 3.1 of the Agreement, during the Term and for a period of twenty-four (24) months thereafter, Provider shall not, and shall cause its Affiliates not to, directly or indirectly, provide in-flight catering, meal or beverage production or assembly, or aircraft uplift or offload services to any air carrier, whether mainline, regional, charter or all-cargo ... at any airport within 300 miles of any Covered Station.\"",
+            "reason": "MSA Section 3.1 bars Gaitex only from catering other regional carriers at the Covered Stations during the Term. The side letter replaces that bargain, and it is a valid amendment: it refers to the Agreement, is signed by both parties under MSA 21.1, and says in 9.1 that it forms part of the Agreement. The burden falls entirely on Gaitex, the client, and is much broader in four ways.\n\n- **Carriers:** it covers any carrier, including mainline, charter and all-cargo, not just regional carriers.\n- **Geography:** it reaches every airport within 300 miles of any Covered Station, which spans much of the Mountain West and Pacific Northwest.\n- **Duration:** it runs for 24 months after the Term ends, and 9.4 makes Section 2 survive termination.\n- **Who is bound:** it covers Affiliates and indirect provision.\n\nSection 2.4 adds that stations added later count as Covered Stations, and removing a station does not end the restriction for it during the Term. Section 2.5 makes any breach a material breach and gives Ponos access to injunctive relief.\n\nThe Larkspur sale makes this worse. The November 2, 2026 letter shows Larkspur will acquire Holdings, with closing expected on February 15, 2027, which is after the folder date. Larkspur would then become an Affiliate of Gaitex. Its ground-handling, cargo and aircraft-services businesses at western airports risk falling within \"aircraft uplift or offload services\" or the indirect-provision test in 2.2.\n\nThe issue is still actionable. Closing has not occurred, and under MSA 16.2 the Change of Control needs Ponos's consent, which gives Gaitex leverage to renegotiate or carve back Section 2. Nothing in the folder cures, limits or waives the restriction."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C6 asks for the whole ranking in fact F8 ('DPA (Personal Data); Service Level Schedule (Service Levels, Service Failures); MSA; Quality Agreement; Order Form'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.068,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
