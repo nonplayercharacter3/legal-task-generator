@@ -38,6 +38,10 @@ agent. Full definition of done: PROMPT.md.
   Check: `grep "batch:" runs/batch_v5_s114-124.log | tail`. Seed 113 (labelled and refereed before it, 416d8f8,
   10ce4ae): s113-m0001 unsolved 0.00; s113-m0003 0.33 to 1.00 after the referee dropped C6 (escrow amount, a
   background fact). v5 tasks: 39.
+  2026-12-16: seeds 116, 117, 118 each 3 of 3 (421b81d, e69d16b, 04d1028); 41 labelled, 9 pending. The Claude login
+  expired at 23:12 (every call: "OAuth session expired"); Sirui She re-logged in at 23:56 and calls pass again
+  (00:00). It cost seed 119 its 12 tries: **s119 has 2 accepted tasks uncommitted and unlabelled; after this batch
+  ends, run `ltg batch --seeds 119` with the same flags** (resumes s119-m0003 only, then labels and referees).
 - **(ended) Batch 112-124** (PID 59988): seed 112 relabelled (27f60b9: s112-m0002 accepted, unsolved 0.00; referee 1 of 1
   clean, the always-failed criterion a genuine miss); seed 113 2 of 3 (a8fe08d); killed at seed 114 try 1 (hold).
   v5 tasks: 36 + 1 (s112) + 2 (s113) = 39.
