@@ -1,0 +1,185 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 2,
+  "errors": 0,
+  "resumed": 0,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 2,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 2,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s121-m0001",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s121-m0002",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s121-m0003",
+      "accepted": false,
+      "failed_gate": "ledger_schema",
+      "reason": "errors: [\"issue I2 contradicts F6 inside D1, the document that states it; a contradiction needs the fact stated in a different document, otherwise leave it out\", \"issue I4 contradicts F10 inside D1, the document that states it; a contradiction needs the fact stated in a different document, otherwise leave i",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    }
+  ],
+  "model_calls": {
+    "ledger_writer": {
+      "calls": 4,
+      "input_tokens": 21057,
+      "output_tokens": 66786,
+      "errors": 0
+    },
+    "drafter": {
+      "calls": 15,
+      "input_tokens": 838230,
+      "output_tokens": 204943,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 2,
+      "input_tokens": 208240,
+      "output_tokens": 6808,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 2,
+      "input_tokens": 2901,
+      "output_tokens": 234,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 8,
+      "input_tokens": 787979,
+      "output_tokens": 7053,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 10,
+      "input_tokens": 192136,
+      "output_tokens": 4384,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 2,
+      "input_tokens": 2669,
+      "output_tokens": 390,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 2,
+      "input_tokens": 14478,
+      "output_tokens": 4899,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 4,
+      "input_tokens": 416852,
+      "output_tokens": 32933,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 6,
+      "input_tokens": 46097,
+      "output_tokens": 4467,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "specialty pharmaceuticals": 1,
+      "battery recycling": 1,
+      "solar panel installation": 1
+    },
+    "agreement_types": {
+      "asset purchase agreement": 2,
+      "stock purchase agreement": 1
+    },
+    "issue_types": {
+      "change_of_control_consent": 3,
+      "liability_cap_carveout": 2,
+      "expired_notice_window": 2,
+      "survival_gap": 2,
+      "defined_term_inconsistency": 2,
+      "missing_assignment_restriction": 1,
+      "uncapped_indemnity": 1,
+      "governing_law_mismatch": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}
