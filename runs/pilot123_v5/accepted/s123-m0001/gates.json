@@ -1,0 +1,149 @@
+{
+  "matter_id": "s123-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 0,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 9.1(a): \"The representations and warranties of the Parties in this Agreement ..., the covenants and agreements of the Parties in this Agreement to be performed at or before the Closing, and all claims for indemnification under Section 9.2 and Section 9.3, shall survive the Closing and shall terminate on the General Survival Date, except as provided in Section 9.1(b).\" Section 9.1(d): \"No claim for indemnification may be made after the expiration of the applicable survival period ... The Parties intend that the survival periods in this Section 9.1 replace any otherwise applicable statute of limitations, as permitted by 10 Del. C. § 8106(c).\"",
+            "reason": "The problem is present and hurts the client. Section 9.1(a) sweeps in all claims under Section 9.2, including 9.2(b), Seller's indemnity for Excluded Liabilities. That indemnity runs from Seller to the client as Buyer. The General Survival Date is defined as twelve months after Closing, which is October 15, 2027. Section 9.1(b) extends survival only for Fundamental Representations and 9.2(a) claims tied to them. Section 9.1(c) preserves post-Closing covenants but says indemnification for breaches of them stays subject to 9.1(a). Section 9.4(d) removes the deductible and cap for 9.2(b) but does not extend survival. As a result, the client's recourse for Section 2.4 tail liabilities ends at twelve months. Those liabilities include pre-Closing product liability (\"whenever the claim is asserted\"), rebate and AMP/best price restatements, and recalls of pre-Closing lots. Section 9.1(d) invokes 10 Del. C. § 8106(c) to replace the statute of limitations. Section 9.8 makes Article IX the exclusive remedy. The Seller Note set-off in Section 9.7 and Note §8 depends on Article IX entitlement, so it falls away with the indemnity. Nothing in the folder cures this. The Supplemental Bill of Sale §10 only restates the 2.3/2.4 allocation and its §11.2 preserves the APA terms as written. The matter date is December 10, 2026, and the window runs to October 15, 2027. The issue therefore remains actionable: the client can seek an amendment under Section 11.5, and meanwhile must assert claims before the cutoff."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Seller Note Section 1 defines \"Change of Control\" to include any transaction by which any Person \"acquires, directly or indirectly, beneficial ownership of more than fifty percent (50%) of the outstanding voting equity of Maker or of any Person that Controls Maker\". Section 7.1(f) makes it an Event of Default if \"a Change of Control occurs without the prior written consent of Holder\". APA Recital D states: \"Under the Parent Merger Agreement, Parent will become a wholly owned subsidiary of Cindral (the \\\"Parent Merger\\\"). The Parent Merger is expected to close in the first quarter of 2027.\" APA Section 11.4 permits assignment of \"this Agreement\" to Cindral and adds: \"The transfer of the Seller Note is governed by its terms.\"",
+            "reason": "Under APA Recital C, Parent is Buyer's sole member, so Parent Controls Maker. When the Parent Merger closes, Cindral will acquire 100% of Parent's voting equity. That is a Change of Control under limb (a) of the note definition. Unless Rairous gives prior written consent, closing will be an Event of Default under Section 7.1(f). Holder could then accelerate the full $12M plus any Inventory Adjustment under Section 7.2, and Default Rate interest is not limited to payment defaults for this purpose. Section 7.1(g)-type cross-default risk to Senior Debt could follow. Nothing in the documents cures this. APA Section 11.4 covers only assignment of the APA and expressly leaves the note to its own terms. Section 11.3 precedence does not apply because the two instruments do not conflict. No document in the folder records Rairous's consent or a waiver, and the Seller Secretary's Certificate and resolutions do not grant one. The burden falls on the client as Maker. The issue is still actionable: the latest folder date is December 10, 2026, and the merger is expected to close in Q1 2027. The client can still obtain Holder's consent or a waiver before closing.",
+            "alone": {
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "\"Change of Control\" means: (a) any transaction or series of related transactions ... by which any Person or group of Persons acting together acquires, directly or indirectly, beneficial ownership of more than fifty percent (50%) of the outstanding voting equity of Maker or of any Person that Controls Maker; ... 7.1(f) a Change of Control occurs without the prior written consent of Holder;",
+                "reason": "The note alone shows that a change of control at the parent level, without Holder's prior written consent, is an Event of Default. Under Section 7.2 that default allows acceleration of all principal, including any Inventory Adjustment, and accrued interest. The client description says Maker is a wholly owned subsidiary of Holdings, so an associate could see that a sale of Holdings would be caught. But read alone this is a standard covenant. Nothing in the note mentions the Holdings–Cindral merger agreement or its expected Q1 2027 closing, and nothing shows that any deal is pending. That fact appears only in the APA Recitals. So is the APA Section 11.4 assignment right, which reaches only the APA. Without the APA, the associate cannot see that a planned transaction will trigger the default and hurt the client."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Parent has entered into an Agreement and Plan of Merger dated September 30, 2026 (the \"Parent Merger Agreement\") with Cindral Biosciences plc ... Under the Parent Merger Agreement, Parent will become a wholly owned subsidiary of Cindral (the \"Parent Merger\"). The Parent Merger is expected to close in the first quarter of 2027.",
+                "reason": "The APA shows that a change of control of Buyer's parent (Parent becoming a wholly owned subsidiary of Cindral) is pending and expected in Q1 2027. It also shows that Buyer owes Seller a $12,000,000 subordinated Seller Note, which grows by the Inventory Adjustment under Section 2.6(c). Section 11.4 allows assignment of 'this Agreement' to Cindral after the Parent Merger and says only that 'The transfer of the Seller Note is governed by its terms.' The APA does not contain any change-of-control definition reaching an entity that Controls Maker, any Event of Default, or any acceleration right. Those terms appear only in the Seller Note (Exhibit D, form not reproduced here). Reading the APA alone, an associate could see that a parent-level change of control is coming and could guess that the note might restrict it. But they could not establish that closing the Parent Merger without Holder consent is an Event of Default allowing acceleration of all principal and interest. That harm depends on Seller Note Sections 1, 7.1(f) and 7.2, which are not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 10.2: \"Holder may assign, transfer, sell participations in, or pledge or grant a security interest in, this Note or any part of it, and any of its rights under it, to any Person, without the consent of Maker... Each assignee succeeds to all rights of Holder under this Note to the extent of the interest assigned, including the rights under Section 6. Holder may disclose to any assignee or prospective assignee, participant or prospective participant, or pledgee, any report, information or document delivered by Maker under Section 6.1 or Section 6.2 or obtained under Section 6.2(b).\" Section 6.2(a) requires quarterly reports of \"gross sales and CALYXEN Net Sales... unit volume... by class of trade... a gross-to-net reconciliation.\"",
+            "reason": "Read together, Sections 10.2 and 6.2 let Rairous transfer the Note to anyone, including a competitor of Zouloun. The assignee would take Section 6 reporting and inspection rights and the Section 7 creditor remedies. Rairous can also hand Zouloun's product-level sales, channel and gross-to-net data to any prospective assignee or participant. Nothing in the Note limits who may receive the Note or the data. It has no competitor carve-out, no requirement for Maker's consent and no confidentiality undertaking from recipients. The other documents do not cure this. APA Section 10.1 binds only Seller and covers information about the Business, not reports Zouloun delivers later. The mutual NDA binds only the two parties, is limited to the Potential Transaction, and is displaced after closing by its Section 11.3. APA Section 11.4 restricts assignment of 'this Agreement' and states that 'The transfer of the Seller Note is governed by its terms.' The Note runs until 2029, and nothing shows that any transfer or disclosure has already occurred. Zouloun can still act on this, for example by seeking an amendment under Section 11.7 or a side letter to add transferee restrictions and confidentiality terms. This is a real, live exposure for Zouloun as Maker."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "APA §2.6(b): \"If Buyer does not deliver a Notice of Disagreement within that period, the Closing Inventory Statement and Seller's calculation of the Closing Inventory Value will be final and binding on the Parties.\" APA §2.6(c): \"On the date the Closing Inventory Value becomes final and binding, the amount of the Inventory Adjustment is automatically added to the outstanding principal of the Seller Note.\" Supplemental Bill of Sale Recital B: \"The Closing Inventory Statement was delivered by Seller on November 2, 2026, by email to Buyer's notice address under Section 11.2 of the Purchase Agreement. Buyer received it on that date.\" Supplemental Bill of Sale §3.1 (dated December 10, 2026): \"Buyer disputes the inclusion in the Closing Inventory Statement of the lots of finished goods ... identified in Part 2 of Annex A.\"",
+            "reason": "Under §1.2(e) the day of receipt (November 2) is excluded, so the 30-day period ends on December 2, 2026. December 2, 2026 is a Wednesday, a Business Day, so the period is not extended. Buyer's first recorded objection is the §3 reservation of rights dated December 10, 2026. That is eight days late. It also does not meet §2.6(b)'s requirements for a Notice of Disagreement: it gives no disputed amount and no itemized basis. Nothing in the folder shows a timely notice. The consequence is that Seller's Closing Inventory Value is final and binding, and the Inventory Adjustment is automatically added to the principal of the Seller Note, on which the client is the maker, with interest accruing from the Closing Date. That adjustment includes short-dated lots that Schedule 2.6 requires to be valued at zero. For example, CX-25-0388 and CX-25-0391 expire September 30, 2027, which is less than 12 months after October 15, 2026. The client has not accepted the result: it expressly disputes the statement and reserves its rights, and no allonge or payment is recorded. The issue therefore remains live and needs action, either by arguing that Seller's statement failed to follow Schedule 2.6 or amounts to manifest error, or by negotiating a written waiver. Nothing in the documents cures the lapsed deadline.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver a Notice of Disagreement within that period, the Closing Inventory Statement and Seller's calculation of the Closing Inventory Value will be final and binding on the Parties.",
+                "reason": "The APA alone shows the mechanism and that it can hurt the client. Section 2.6(b) gives Buyer a 30-day window after receipt of the Closing Inventory Statement to deliver a Notice of Disagreement, and a missed window makes the statement final. Section 2.6(c) then automatically adds the Inventory Adjustment to Seller Note principal, effective as of Closing. Section 2.6(a) also flags short-dated finished goods. The APA does not show when the statement was delivered or received, whether any Notice of Disagreement was sent, or that Buyer's only objection was a reservation made after the window closed. The November 2, 2026 delivery and receipt date, the December 2 deadline, and the late December 10 reservation all come from the Supplemental Bill of Sale. Without it, an associate could see a deadline risk but could not tell that the window has actually expired."
+              },
+              "supplemental_bill_of_sale_deferred_inventory.md": {
+                "findable": false,
+                "evidence": "\"The Closing Inventory Statement was delivered by Seller on November 2, 2026, by email to Buyer's notice address under Section 11.2 of the Purchase Agreement. Buyer received it on that date.\" (Recital B); \"Buyer disputes the inclusion in the Closing Inventory Statement of the lots of finished goods of the Purchased Product identified in Part 2 of Annex A.\" (Section 3.1)",
+                "reason": "This document alone supplies the start date: delivery and receipt of the Closing Inventory Statement on November 2, 2026. It also shows that Buyer first records its dispute and a general reservation of rights on December 10, 2026, and that Seller does not agree. It does not state that there is any deadline for disputing the statement, how long that deadline is (thirty days under APA Section 2.6(b)), what form a dispute must take (a Notice of Disagreement), or what happens if no timely notice is given (the statement becomes final and the Inventory Adjustment is added to the Seller Note principal under Section 2.6(c)). Section 3.2 actually presents Buyer's rights as preserved. Without the APA's window and its consequence, an associate reading only this document could not see that the window closed on December 2 or that the client is harmed."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false,
+          "dropped_distractor_negatives": [
+            "C12"
+          ]
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F4, which only issue I2 uses: a memo that misses I2 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.068,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

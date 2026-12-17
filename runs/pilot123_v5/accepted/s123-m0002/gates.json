@@ -1,0 +1,170 @@
+{
+  "matter_id": "s123-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 5,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Seller Note Section 1.3: \"'Losses' means out-of-pocket losses, damages, liabilities, judgments, settlements, fines, penalties and costs actually paid to a third party by Maker, the Company or any other Buyer Indemnitee...\" Section 4.2: \"Maker may set off against, and reduce, any amount of principal or interest otherwise payable under this Note by the amount of any Losses that any Buyer Indemnitee is entitled to recover from Holder under Article IX of the Purchase Agreement and that have been the subject of a Final Determination.\" SPA Section 11.12: \"...except that the Seller Note shall control as to its payment, set-off and enforcement.\"",
+            "reason": "The SPA defines Losses broadly. It covers diminution in value, lost profits, reasonable attorneys' fees and enforcement costs. The Note overrides that with its own narrower definition (Section 1.4: \"Terms defined in this Note have the meanings given in this Note\"), limited to amounts actually paid to a third party. Section 4.2 limits set-off to Losses as the Note defines them. SPA 9.6 permits set-off only \"in accordance with the terms of the Seller Note,\" and SPA 11.12 makes the Note control on set-off. So the narrower definition governs. Buyer (the client, as Maker) therefore cannot withhold against the $8M note for diminution in value or its own fees. It also cannot withhold for costs not yet paid to a third party, such as Greenville remediation work done in-house. The 4.3 pending-claim withholding is tied to the same definition. Seller is the indemnitor and Buyer is the party asserting set-off, so the restriction hurts the client. Nothing in the folder cures the gap. It remains actionable because the Note is still an unexecuted form: the latest folder date is May 18, 2026, and the funds flow memo shows closing has not yet occurred and the note is still to be issued. Buyer can still conform the definition before signing."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 9.3(c): Buyer shall indemnify the Seller Indemnitees for \"any payment made or obligation incurred by any Seller Indemnitee under or in respect of any of the Seller Guarantees, whether arising before or after the Closing, including all amounts paid to Larchmont Equipment Capital LLC under Seller's guaranty of the Larchmont Lease and all costs of defending any demand thereunder.\" Section 9.5(a): \"The aggregate amount of all Losses for which Buyer shall be liable for claims under Section 9.3(a) shall not exceed the Indemnity Cap.\"",
+            "reason": "Buyer is the firm's client, and Buyer is the party that gives the Section 9.3(c) guaranty indemnity. Section 9.5(a) caps only Buyer's liability for breaches of its representations under Section 9.3(a). Nothing else in Section 9.5 limits Section 9.3(c), so the Larchmont guaranty indemnity is uncapped. That exposure is significant: the Disclosure Schedule shows about $3.18M of remaining basic rent, plus stipulated loss values, return-condition obligations and enforcement costs. The words 'whether arising before or after the Closing' also make Buyer reimburse Seller for lease defaults that occurred while Seller controlled the Company. Yet the Larchmont finance lease liability (about $2.742M) is already deducted from the price as Indebtedness under clause (d). Buyer's only possible offset is a claim against Seller under Sections 4.14(b) and 9.2(a), and that claim is subject to the Deductible and the Cap. This is not cured and not to Buyer's advantage. The deal has not closed: the folder's latest document, the May 18, 2026 funds flow draft, still assumes a future Closing. Buyer can therefore still renegotiate the provision, and the problem remains actionable."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Seller Note §9.1: \"This Note ... shall be governed by and construed in accordance with the laws of the State of New York\"; §9.2: \"Any legal suit, action or proceeding arising out of or based upon this Note, including any action relating to the payment, set-off or enforcement of this Note, shall be instituted exclusively in the courts of the State of New York sitting in the County of New York or the United States District Court for the Southern District of New York.\" SPA §11.9 requires suits \"arising out of or based upon this Agreement, the Ancillary Documents ... [to] be instituted exclusively in the Court of Chancery of the State of Delaware\" under Delaware law (§11.8). SPA §11.12 provides \"the Seller Note shall control as to its payment, set-off and enforcement.\"",
+            "reason": "The conflict is real and it hurts Buyer, the firm's client and the Maker. Under Note §4.2, Buyer can only set off once a 'Final Determination' exists. Absent agreement, that means a final court judgment on an Article IX indemnity claim, and Article IX claims must be litigated in the Delaware Chancery Court under Delaware law. Yet SPA §11.12 lets the Note control as to set-off and enforcement. So Holder could sue in New York for nonpayment or contest a §4.3 withholding under New York law while the underlying indemnity claim proceeds in Delaware. That risks parallel proceedings, inconsistent outcomes and delay in reaching a Final Determination. Nothing in the documents reconciles the two forum clauses. The issue is still actionable: the Note is only a form, and as of the latest folder date (May 18, 2026 funds flow draft) Closing had not occurred, so the forum and governing-law clauses can still be aligned before execution."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SPA Section 7.2(d) limits the Required Consents to \"the consent of Pellridge Properties LLC, as landlord, under the lease of the Company's Gastonia, North Carolina plant ... together with an estoppel certificate from Pellridge Properties LLC ... (collectively, the \"Required Consents\")\". Section 6.5 obliges Seller only to \"obtain the Required Consents from, the third parties identified in Section 7.2(d)\". Disclosure Schedule Section 4.14(a)(ii), Item 1 (Ferrovance) states: \"Section 15.3 of the agreement provides that Customer may terminate the agreement on 30 days' written notice to Supplier upon any change in control of Supplier effected without the prior written consent of Customer ... 'change in control' includes any transfer, directly or indirectly, of more than 50% of the voting securities of Supplier.\" Schedule Section 1.4 deems each disclosure to qualify \"each representation and warranty of Seller in Article IV.\"",
+            "reason": "The problem is present and hurts the client, which is the Buyer. Ferrovance is the Company's largest customer, with $11.42M of FY2025 revenue (roughly a quarter of the business). The sale of 100% of the Shares is a change in control that lets Ferrovance terminate unless it consents in advance. Yet the SPA makes only the Pellridge landlord consent a Seller covenant (Section 6.5) and a Buyer closing condition (Section 7.2(d)). The Ferrovance clause is disclosed in the schedule, and the general disclosure provision (Section 1.4) applies it against every Article IV representation, including the no-consents representation in Section 4.5. As a result, a post-Closing termination by Ferrovance gives Buyer no claim for breach of that representation. It also falls outside the special indemnities in Section 9.2(c)-(e). The MAE condition is unlikely to help, because the termination right arises only at Closing. The Buyer's own deal team notes confirm the gap was missed: they record the Required Consents as Pellridge only and \"No other open items were identified.\" The issue is still actionable. The latest document in the folder (the May 18, 2026 funds flow memo) shows Closing has not occurred, and the Outside Date of August 31, 2026 has not passed. Buyer can therefore still seek an amendment adding the Ferrovance consent as a covenant and closing condition, or a specific indemnity, before Closing.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 7.2(d): \"Seller shall have obtained and delivered to Buyer the consent of Pellridge Properties LLC, as landlord, under the lease of the Company's Gastonia, North Carolina plant ... (collectively, the \"Required Consents\").\"",
+                "reason": "The SPA alone shows three things. The Required Consents covenant (6.5) and the closing condition (7.2(d)) cover only the Pellridge landlord consent. The Section 4.5 no-consents representation is qualified by the preamble to Article IV (\"Except as set forth in the correspondingly numbered Section of the Disclosure Schedule\"). Section 4.14(a)(ii) asks for a list of contracts with the ten largest customers. The SPA does not name Ferrovance Filtration Systems, does not say any customer contract has a change-of-control termination right, and does not contain the schedule's general disclosure provision that would carry such a disclosure against Section 4.5. An associate reading the SPA alone might note that the consent condition is narrow. They could not see that the stock sale triggers termination of the Company's largest customer contract, or that a schedule disclosure removes Buyer's rep-breach and indemnity claim. Those facts appear only in the Disclosure Schedule."
+              },
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Section 15.3 of the agreement provides that Customer may terminate the agreement on 30 days' written notice to Supplier upon any change in control of Supplier effected without the prior written consent of Customer.",
+                "reason": "This schedule shows that the Ferrovance agreement, the Company's largest customer contract at $11.42M of FY2025 revenue, can be terminated if control changes without Ferrovance's consent. It also shows that Section 1.4 deems that disclosure made against every representation, including Section 4.5, which separately lists only the Pellridge consent and the Larchmont notice. An associate could therefore spot a commercial risk. The schedule does not show whether that risk is left unprotected. It does not show that the SPA's 'Required Consents' in Section 7.2(d) are limited to Pellridge. It does not show that Seller's covenant in Section 6.5 extends only to those consents. It does not show whether a closing condition, special indemnity or other remedy covers Ferrovance. Those terms are in the SPA, and the harm to Buyer depends on them, so the problem cannot be confirmed from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "SPA §1.1: \"'Company Facility' means each parcel of real property listed in Section 4.12(a) of the Disclosure Schedule\" and \"'Pre-Closing Environmental Condition' means any Release of Hazardous Materials occurring prior to the Closing at, on, under or migrating from any Company Facility\". SPA §9.5(c): \"The limitations set forth in Section 9.5(b) shall not apply to Losses ... by reason of ... (iii) any Pre-Closing Environmental Condition\". Disclosure Schedule §4.12(a): \"The Company Facilities are: 1. 1100 Mill Creek Road, Gastonia, North Carolina 28052. 2. 85 Weft Street, Lowell, North Carolina 28098.\"",
+            "reason": "The Greenville plant at 400 Tanner Road is a Company site. SPA §6.9 describes it, and DS §4.11(b) lists it as a leased property. But DS §4.12(a), which fixes the meaning of 'Company Facility', omits it. As a result, the §9.2(c) stand-alone environmental indemnity does not reach Greenville. Nor does the §9.5(c)(iii) carve-out from the $420,000 Deductible and the $4,200,000 Indemnity Cap. Greenville is exactly where the Phase I found TCE, vinyl chloride and vapor-intrusion contamination above South Carolina standards. Buyer would be limited to a §4.12 representation claim, subject to the Deductible and the Cap. DS §1.4 makes the schedule qualify the representations, which further weakens that claim. Nothing in the folder cures the gap. The §6.9 remediation or price-reduction mechanism is separate, and its timeliness is doubtful: the Phase I was received February 23, 2026, and the objection notice was only authorized on April 3, 2026. The pollution policy also covers only Gastonia and Lowell. As of the latest folder date (May 18, 2026), Closing has not occurred. Buyer, the client and indemnitee, can still insist that Greenville be added to DS §4.12(a) or that the definition be amended before Closing. This is a real and actionable exposure for Buyer.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Company Facility\" means each parcel of real property listed in Section 4.12(a) of the Disclosure Schedule, together with all buildings, structures, improvements and fixtures located thereon.",
+                "reason": "The SPA alone sets up the chain. Section 9.2(c) gives a stand-alone indemnity and Section 9.5(c)(iii) carves out of the $4.2M Indemnity Cap any 'Pre-Closing Environmental Condition', defined as a Release at 'any Company Facility'. 'Company Facility' is tied entirely to the parcels listed in Disclosure Schedule Section 4.12(a). Section 6.9 separately identifies the leased Greenville plant at 400 Tanner Road. A careful associate could note that the indemnity's reach depends on what the schedule lists. Nothing in the SPA, however, shows that Greenville is left off that list. The fact that Section 4.12(a) names only the Gastonia and Lowell plants appears only in the Disclosure Schedule, which was not provided. Without it, Greenville may well be listed, in which case the carve-out applies and there is no harm to Buyer. The problem therefore cannot be seen from this document alone."
+              },
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Section 4.12(a) — Company Facilities: \"The Company Facilities are: 1. 1100 Mill Creek Road, Gastonia, North Carolina 28052. 2. 85 Weft Street, Lowell, North Carolina 28098.\" Elsewhere the schedule lists 400 Tanner Road, Greenville, South Carolina as a leased plant used for \"coating, laminating and heat-setting of industrial fabrics.\" That plant holds a Conditional Major Air Permit, an industrial pretreatment permit and Small Quantity Generator status.",
+                "reason": "On its own, this document shows an internal inconsistency a careful associate could spot. Greenville is plainly an operating manufacturing site with significant environmental permits and hazardous waste generator status. It is still left out of the Section 4.12(a) list of Company Facilities. The Pollution Legal Liability policy also covers only Gastonia and Lowell. The schedule does not show why the omission harms the Buyer in the way described. Nothing in it says that 'Company Facility' is defined by reference to Section 4.12(a). Nothing in it says that 'Pre-Closing Environmental Condition' depends on that term. It also says nothing about a stand-alone environmental indemnity under Section 9.2(c), a carve-out from the $4,200,000 Indemnity Cap under Section 9.5(c)(iii), or Section 6.9's treatment of Greenville as a Company site. Those terms are all in the SPA. Without them, the associate sees a possibly odd omission but cannot tell that it takes Greenville contamination out of the uncapped special indemnity and leaves it capped. The core of the problem comes from the unseen agreement."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "SPA §6.9(a): Buyer may deliver an Environmental Objection Notice \"within 30 days after Buyer's receipt of the Phase I Report\"; §6.9(c): \"If Buyer does not deliver an Environmental Objection Notice within the period set forth in Section 6.9(a), Buyer shall be deemed to have waived its rights under Section 6.9(b) and the condition set forth in Section 7.2(f), and the Greenville Facility shall be accepted by Buyer...\" Board Consent Recital C: \"The Phase I Report was received by the Corporation on February 23, 2026.\" Resolution 3 (dated April 3, 2026) authorizes and directs the Authorized Officers \"to prepare, execute and deliver to the Seller ... a written Environmental Objection Notice under Section 6.9(a).\"",
+            "reason": "The problem is present. Buyer received the Phase I Report on February 23, 2026, so the 30-day objection window closed on March 25, 2026. The board only authorized delivery of the objection notice on April 3, 2026, and nothing in the folder shows a notice was delivered by March 25. The May 18 funds flow memo shows no Remediation Work and no purchase price reduction. Under §6.9(c), Buyer is therefore exposed to a deemed waiver of: (a) its right to require pre-Closing remediation or a price reduction; and (b) the §7.2(f) closing condition. This is despite a known chlorinated solvent condition (TCE and vinyl chloride) at the Greenville Facility. The harm is greater because Greenville is not a \"Company Facility\" under the definition. Disclosure Schedule 4.12(a) lists only Gastonia and Lowell, so the uncapped §9.2(c) Pre-Closing Environmental Condition indemnity likely does not reach Greenville. That leaves Buyer mainly with representation claims, which are subject to the cap and deductible. The issue is still actionable. Closing has not occurred as of the latest folder date (May 18, 2026). Resolution 3 expressly reserves rights and directs officers to contest any deemed waiver. Buyer has signed nothing and made no payment accepting the result. Buyer can still: (1) confirm whether a notice actually went out in time; (2) negotiate an extension or amendment, or a specific indemnity; or (3) reassess closing before the August 31, 2026 Outside Date.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Buyer may object to any recognized environmental condition identified in the Phase I Report by delivering to Seller a written notice (an \"Environmental Objection Notice\") within 30 days after Buyer's receipt of the Phase I Report ... If Buyer does not deliver an Environmental Objection Notice within the period set forth in Section 6.9(a), Buyer shall be deemed to have waived its rights under Section 6.9(b) and the condition set forth in Section 7.2(f)",
+                "reason": "The SPA sets up the mechanism: a 30-day objection window running from Buyer's receipt of the Phase I Report, and a deemed waiver of the remediation or price-reduction remedy and of the Section 7.2(f) closing condition if no notice is delivered in time. It does not say when the Phase I Report was received (February 23, 2026). It does not say that the report identified chlorinated solvent contamination. It also does not show that no notice was given before March 25, 2026, or that authorization to deliver the notice came only on April 3, 2026. Those facts come from the board consent. From the SPA alone, an associate would see only a deadline risk to watch, not a missed window that has already harmed the client."
+              },
+              "buyer_board_consent.md": {
+                "findable": false,
+                "evidence": "The Phase I Report was received by the Corporation on February 23, 2026.",
+                "reason": "The consent alone shows three facts. Buyer received the Phase I Report on February 23, 2026. The board did not authorize delivery of the Environmental Objection Notice under Section 6.9(a) until April 3, 2026. Resolution 3 reserves the right to contest any assertion that a right or condition has been waived. The consent does not state that Section 6.9(a) has a 30-day delivery window running from receipt of the Phase I Report. It also does not state that Section 6.9(c) treats a late or missing notice as a deemed waiver of the Section 6.9(b) remediation or price-reduction rights and the Section 7.2(f) closing condition. It describes those rights as still available and gives no deadline. Without the SPA terms, an associate could not tell that the notice window had already closed by March 25, 2026, or that the timing harms the client. The general reservation of rights against waiver is boilerplate and does not show that a deadline was missed."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 14,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C8 asks for fact F6, which only issue I5 uses: a memo that misses I5 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.095,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

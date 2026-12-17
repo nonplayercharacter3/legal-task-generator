@@ -1,0 +1,1 @@
+We represent Saireir Industrial Holdings, Inc., the buyer in its stock purchase from Breisain Textile Group, LLC. Please review all six documents in the folder and prepare a memo to me listing each issue you find. For each, note where it appears (document and section), why it matters for Saireir, and your recommended fix. Flag anything needing urgent attention before signing.
