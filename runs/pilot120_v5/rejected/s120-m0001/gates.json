@@ -1,0 +1,174 @@
+{
+  "matter_id": "s120-m0001",
+  "accepted": false,
+  "failed_gate": "rubric_tests",
+  "reason": "gold_fails: [\"C9\", \"C10\", \"C11\", \"C12\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "MSA §9.2: \"Customer shall defend Provider ... against any claim, suit or proceeding brought by a third party (including any regulatory action) to the extent arising from: (a) Customer's breach of Section 6.2 ... and shall indemnify and hold them harmless against all damages, fines, penalties...\" MSA §6.2(c) makes Customer responsible for \"ensuring that Customer's Instructions comply with Data Protection Laws.\" MSA §10.3: \"The limitations and exclusions in Sections 10.1 and 10.2 do not apply to: (a) a party's obligations under Section 9.\" DPA §8.3: \"Processing carried out through the Services in their standard configuration, including the application of the default retention periods described in Annex 1 and the transfer of Personal Data to the Sub-processors listed in Annex 3, is deemed to be Processing on Customer's documented Instructions.\" DPA §15.1: liability under the Addendum \"is subject to Section 10 of the Agreement.\"",
+            "reason": "The problem is present and actionable for Zeireir. Zeireir is the Customer and the indemnitor under §9.2. Its indemnity covers breaches of §6.2(c), which requires Zeireir's Instructions to comply with Data Protection Laws. DPA §8.3 deems Banaix's default configuration to be Zeireir's documented Instructions, including Banaix-set retention periods and Banaix-chosen Sub-processor transfers. Under MSA §2.3 the DPA prevails on Personal Data matters. A regulator or guest claim caused by those defaults can therefore be cast as Zeireir's breach of §6.2(c). That puts the liability within §9.2, which §10.3(a) removes from the 12-month-fees cap. DPA §15.1 routes DPA liability through MSA Section 10, so the carve-out applies to these claims too. Several points only partly mitigate this. Zeireir can change retention settings in the Admin Console. Banaix must flag Instructions it considers unlawful (DPA §8.5). Banaix gives its own uncapped indemnity for breach of §6.3. None of these removes the deeming or caps Zeireir's exposure. Nothing in the folder cures or limits the issue. The MSA remains in force and the pending acquisition makes the exposure relevant to diligence, so the issue remains open to raise or renegotiate.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.2 makes Customer defend Banaix against regulatory actions \"arising from: (a) Customer's breach of Section 6.2\", and Section 10.3 states \"The limitations and exclusions in Sections 10.1 and 10.2 do not apply to: (a) a party's obligations under Section 9\". Section 6.2(c) makes Customer responsible for \"ensuring that Customer's Instructions comply with Data Protection Laws\".",
+                "reason": "Read alone, the MSA shows that Zeireir's indemnity for breaching its own data duties (notices, consents, compliance of its Instructions) is outside the 12-month fee cap. It also shows that Banaix's matching indemnity under 9.1(b) is uncapped too. That is a mutual, conventional allocation tied to conduct Zeireir controls. Nothing in the MSA treats Banaix's default retention settings or Sub-processor transfers as Zeireir's 'Instructions'. Section 1.14 defines Instructions only as Customer's 'documented instructions', with details left to the DPA. The harmful part is that Zeireir would carry unlimited liability for fines caused by Banaix's own standard configuration. That depends on DPA §8.3's deeming language and on the DPA's liability clause, which this document does not contain. An associate could see that the indemnity is uncapped, but not that it reaches Banaix-caused processing."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Processing carried out through the Services in their standard configuration, including the application of the default retention periods described in Annex 1 and the transfer of Personal Data to the Sub-processors listed in Annex 3, is deemed to be Processing on Customer's documented Instructions.",
+                "reason": "The DPA alone shows that §8.3 moves responsibility for Banaix's default settings and sub-processor transfers onto Zeireir by treating them as Customer's Instructions. §15.1 shows that DPA liability is subject to MSA Section 10. That is a concern worth flagging, but it is not the uncapped indemnity problem. The DPA does not contain the parts that make it uncapped and that tie it to fines and guest claims. MSA §9.2 makes Zeireir indemnify Banaix for breaches of Section 6.2, including the duty to keep Instructions compliant. MSA §10.3 removes Section 9 indemnities from the 12-month fee cap. MSA §2.3 gives the DPA precedence. §3.2 mentions MSA Section 6.2, but the DPA nowhere sets out what Section 6.2 covers. It also does not mention any indemnity or any carve-out from the cap. Without the MSA, an associate could not tell that the deemed-instruction clause results in unlimited exposure."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "MSA §1.22: \"'Severity 1 Incident' means any incident that makes reservation, check-in or payment functions of the Services unavailable at any Covered Property.\" MSA §2.3: \"...the following order of precedence applies: the DPA (Personal Data matters), the Service Level Schedule (service levels and incident classification), this MSA, then Statements of Work.\" MSA §12.3: \"Customer may terminate this Agreement on 30 days' written notice to Provider if three or more Severity 1 Incidents are not Resolved within 4 hours in any rolling 90-day period.\" SLS §2.1(a): \"'Severity 1 Incident' means an Incident that makes the Services unavailable at all Covered Properties simultaneously...\" SLS §2.1(b)(i) treats loss of reservation, check-in or payment functions \"at a single Covered Property or at more than one, but not all, Covered Properties\" as Severity 2.",
+            "reason": "The two documents define the same term in conflicting ways. The MSA definition covers an outage at any one property. The SLS definition requires an outage at all properties simultaneously. MSA §2.3 makes the SLS control on incident classification, so a court would likely apply the narrow SLS definition to the §12.3 chronic-failure exit right. Nothing in the folder reconciles or cures this. The notice letter expressly leaves all terms unchanged, and no amendment exists. Zeireir is the Customer and the only holder of the §12.3 termination right, so the conflict harms it directly. Repeated outages at individual hotels, even ones that stop bookings or check-in, would rank only as Severity 2 and would not trigger the exit. This matters more because there is no termination for convenience during the 36-month Initial Term (§12.1). The problem is structural and ongoing, not a lapsed window, so it remains actionable. For example, it can be fixed by amendment, which may matter given the pending Lockhaven transaction and the consent that Provider controls under §15.2.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "2.3 Order of Precedence. In the event of any conflict or inconsistency among the documents comprising this Agreement, the following order of precedence applies: the DPA (Personal Data matters), the Service Level Schedule (service levels and incident classification), this MSA, then Statements of Work.",
+                "reason": "The MSA alone defines 'Severity 1 Incident' broadly as an outage of reservation, check-in or payment functions at any Covered Property (§1.22). It ties the §12.3 chronic-failure exit right to that term. Under §2.3, the Service Level Schedule controls on incident classification. An associate could therefore see a structural risk that the SLS might override the definition. The MSA does not show that the SLS actually defines Severity 1 more narrowly, as an outage at all properties at once, with single-property outages treated as Severity 2. That narrower definition is what guts Zeireir's termination right, and it comes only from the Service Level Schedule, which was not provided. Read alone, the MSA's definition favors the client."
+              },
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "\"Severity 1 Incident\" means an Incident that makes the Services unavailable at all Covered Properties simultaneously... \"Severity 2 Incident\" means an Incident that: (i) makes the reservation, check-in or payment functions of the Services unavailable at a single Covered Property or at more than one, but not all, Covered Properties",
+                "reason": "The Schedule shows a narrow Severity 1 definition, under which single-property outages count as Severity 2. Read alone, that classification only sets response and resolution targets, credit levels and escalation timing. It does not reach any termination right. The harm to the client depends on facts found only in the MSA: (1) MSA §12.3 lets Zeireir terminate after three or more unresolved Severity 1 Incidents; (2) MSA §1 defines Severity 1 more broadly; and (3) MSA §2.3 gives the Schedule precedence on incident classification. The Schedule does say capitalized terms take their Agreement meanings and cites Agreement §16.3 for disputed classifications. But it never mentions a termination right tied to Severity 1, a conflicting MSA definition, or a precedence clause. An associate reading only this document could not see that the narrow definition limits Zeireir's exit right."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "DPA §12.1: \"This Addendum, and any claim or dispute arising out of or relating to the Processing of Personal Data under the Agreement, whether in contract, tort or otherwise, is governed by and construed in accordance with the laws of the State of New York...\" DPA §12.2: \"Each party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York...\" MSA §16.1: \"This Agreement, and any claim or dispute arising out of or relating to it... is governed by... the laws of the State of Delaware\". MSA §16.2: \"...exclusive jurisdiction of the state or federal courts located in New Castle County, Delaware\". MSA §2.3: \"...the DPA (Personal Data matters), the Service Level Schedule..., this MSA, then Statements of Work.\"",
+            "reason": "The two clauses conflict. The MSA defines the Agreement to include the DPA (§2.1), and it sends all disputes relating to the Agreement to Delaware law and exclusive Delaware courts. DPA §12 sends any dispute relating to the processing of Personal Data to New York law and exclusive New York County courts. The precedence clause in MSA §2.3 puts the DPA first on Personal Data matters, so it does not resolve the conflict in favour of Delaware. Instead, data disputes go to New York while the related cap, indemnity and fee disputes stay in Delaware. DPA §15.1 makes this worse by tying DPA liability to the cap in MSA §10, which invites fights over which forum and which law apply. For Zeireir, a Delaware corporation with its headquarters in Wilmington, a single guest-data incident could therefore lead to split or parallel proceedings and arguments over which exclusive forum applies. Nothing in the folder cures, waives or amends this. The November 2026 notice letter confirms the terms are unchanged. The Agreement is ongoing, so the issue can still be addressed, for example by a conforming amendment.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "\"This Addendum, and any claim or dispute arising out of or relating to the Processing of Personal Data under the Agreement, whether in contract, tort or otherwise, is governed by and construed in accordance with the laws of the State of New York...\" (§12.1); \"Each party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York...\" (§12.2)",
+                "reason": "The DPA alone shows that it picks New York law and exclusive New York County jurisdiction for data-processing disputes. It also shows that liability is tied to Section 10 of the MSA (§15.1). It does not show that the MSA chooses Delaware law and New Castle County courts (MSA §16.1–16.2). It also does not show that MSA §2.3 gives the DPA precedence on Personal Data matters. Without those MSA terms, a reader sees only an ordinary New York choice-of-law and forum clause. Nothing in this document shows a conflicting choice or the risk of split, parallel proceedings for the client. The mismatch can only be seen by comparing the DPA with the MSA."
+              },
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "2.3 Order of Precedence. In the event of any conflict or inconsistency among the documents comprising this Agreement, the following order of precedence applies: the DPA (Personal Data matters), the Service Level Schedule (service levels and incident classification), this MSA, then Statements of Work.",
+                "reason": "The MSA by itself shows that Delaware law governs and that the New Castle County courts have exclusive jurisdiction (§16.1, §16.2). It also shows that the DPA prevails on Personal Data matters (§2.3). Nothing in the MSA says the DPA picks a different law or forum. The New York law and New York County courts choice exists only in DPA §12, which is not in this document. Reading the MSA alone, an associate could see that the DPA could override the MSA on data issues. They could not tell that a conflicting governing-law or forum clause actually exists, so the split-forum risk to the client cannot be seen from this document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "MSA §15.2: \"Customer shall not undergo a Change of Control without Provider's prior written consent. If Customer undergoes a Change of Control without Provider's prior written consent, Provider may terminate this Agreement on 30 days' written notice to Customer, given within 90 days after Provider becomes aware of the Change of Control.\" MSA §1.4 defines Change of Control to include acquisition of more than fifty percent of voting securities \"whether by merger (including a reverse triangular merger in which that party is the surviving entity)...\" Notice letter: \"Under the Merger Agreement, Lockhaven will acquire 100% of the outstanding stock of Zeireir by reverse triangular merger... Accordingly, no consent of Banaix is needed in connection with the Transaction and no action is required on Banaix's part.\"",
+            "reason": "Zeireir is the Customer, so it bears the §15.2 covenant. Lockhaven's acquisition of 100% of Zeireir's stock by reverse triangular merger falls squarely within §1.4, which expressly covers a reverse triangular merger in which the party survives. The letter treats the deal as a mere non-assignment under §15.1 and says no consent is needed, which misreads §15.2. Consent has not been requested, and the letter is expressly informational only. If closing happens without consent, Banaix gets a 30-day termination right over Zeireir's core hotel operating platform. That harms the client, and the acquirer is likely to see it as a diligence issue. Closing is expected around January 15, 2027, which is after the folder's latest date. The breach has not yet occurred and consent can still be sought, so the issue remains actionable.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "15.2 Change of Control. Customer shall not undergo a Change of Control without Provider's prior written consent. If Customer undergoes a Change of Control without Provider's prior written consent, Provider may terminate this Agreement on 30 days' written notice to Customer, given within 90 days after Provider becomes aware of the Change of Control.",
+                "reason": "The MSA alone sets up the risk. §15.2 requires Banaix's prior written consent to any Change of Control and gives Banaix a termination right if consent is not obtained. §1.4 defines Change of Control as acquiring more than 50% of voting securities, expressly including a reverse triangular merger in which the party survives. The MSA does not show any actual transaction: no acquirer, no deal structure, no merger agreement, and no closing date. It also does not show that Zeireir has told Banaix the deal is 'for information purposes only' and has not asked for consent. Those facts come only from the November 9, 2026 notice letter. The engagement context says Zeireir is the target of a pending acquisition, but not how the deal is structured or whether consent was sought. So this document shows a contractual tripwire, but not that it has been triggered or that consent is missing."
+              },
+              "zeireir_notice_letter_2026-11-09.md": {
+                "findable": false,
+                "evidence": "Accordingly, no consent of Banaix is needed in connection with the Transaction and no action is required on Banaix's part.",
+                "reason": "The letter states the deal facts: Lockhaven will acquire 100% of Zeireir's stock by reverse triangular merger, closing is expected around January 15, 2027, and Zeireir asserts that no consent is needed because nothing is assigned. It cites only MSA §15.1 (assignment) for that position. The letter does not show that the MSA has a change-of-control clause (§15.2). It also does not show that the MSA defines Change of Control to expressly include a reverse triangular merger in which the party survives, or that Banaix may terminate on 30 days' notice. A careful associate might suspect a change-of-control provision exists. But that the consent requirement applies, and that Banaix gets a termination right, can only be confirmed from the MSA text, which is not provided."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "At the end of the Initial Term, this Agreement will automatically renew for successive five-year Renewal Terms (each, a \"Renewal Term\"), unless either party gives the other written notice of non-renewal no earlier than 120 and no later than 90 days before the end of the then-current term. The subscription Fees for each Renewal Term will be Provider's then-current list prices for the Services in effect at the start of that Renewal Term.",
+            "reason": "MSA §11.2 renews the agreement automatically after the 36-month Initial Term (June 1, 2025 to about May 31, 2028). Each renewal runs five years, which is longer than the Initial Term itself. Section 5.2 fixes pricing only for the Initial Term, so renewal fees would be Banaix's list prices, which Banaix sets alone, with no cap. The only way to avoid renewal is a non-renewal notice given inside a 30-day window. If Zeireir misses it, its core PMS, booking, channel and messaging platform for 14 hotels is locked in for five more years at uncapped prices. Termination for convenience is barred only during the Initial Term (§12.1), and no other exit exists. Nothing in the DPA, the SLS, the SOW or the November 9, 2026 letter changes this. The letter says the Term continues unchanged. The latest date in the folder is November 2026 (closing expected January 2027). The window opens around February 2028, so it has not yet passed and the issue is still actionable. The client can calendar the window, negotiate a shorter renewal or a price cap, or raise it in the acquisition diligence. The renewal sits on the client as Customer and harms it."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "§15.1: \"Customer may not assign this Agreement, or delegate any of its obligations under it, whether voluntarily, by operation of law or otherwise, without Provider's prior written consent.\" §15.4: \"This Agreement is binding on and inures to the benefit of the parties and their respective successors and permitted assigns.\"",
+            "reason": "The anti-assignment and change-of-control limits in §15.1 and §15.2 bind only Customer (Zeireir). Nothing in the MSA, the DPA, the SLS or the SOW limits Banaix's right to assign the Agreement. Banaix also faces no consent requirement on its own change of control, and Zeireir has no termination right if either happens. §15.3 covers only Provider subcontracting. DPA §9 covers only new Sub-processors, with a weak objection right and no termination right. Neither reaches an outright assignment of the Agreement. Under Delaware's default rule of free assignability, Banaix could transfer the Agreement without Zeireir's consent. The transferee would take over Customer Data: guest Personal Data and rate, occupancy and revenue data. Zeireir would be locked in by §12.1 (no termination for convenience) and the auto-renewal in §11.2. This one-sided allocation hurts the client and has not been cured. It remains actionable, for example by negotiating a reciprocal restriction or a termination right, particularly while the Lockhaven transaction is pending."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": false,
+      "details": {
+        "gold_fails": [
+          "C9",
+          "C10",
+          "C11",
+          "C12"
+        ],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {
+            "C9": "skipped by the judge",
+            "C10": "skipped by the judge",
+            "C11": "skipped by the judge",
+            "C12": "skipped by the judge"
+          },
+          "flawed": {}
+        }
+      }
+    }
+  ]
+}
