@@ -1,0 +1,146 @@
+{
+  "matter_id": "s124-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 5,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 8.1: \"All representations, warranties, covenants and agreements of the Parties contained in this Agreement, and all indemnification obligations under this Article VIII, including Section 8.2(b), shall survive the Closing and shall terminate on the date that is nine (9) months after the Closing Date, unless a Claim Notice with respect to the matter has been delivered before that date.\"",
+            "reason": "The problem is present and actionable for Geisour.\n\n- **What Seller retains.** Section 2.5 makes Seller responsible for all pre-Closing Liabilities as Excluded Liabilities. These include student bodily injury claims from pre-Closing accidents (2.5(a)), pre-Closing Taxes (2.5(c)) and pre-Closing employment and environmental liabilities.\n- **Who indemnifies.** Seller indemnifies Buyer for these under Section 8.2(b). Buyer is the protected party.\n- **The cut-off.** Section 8.1 expressly ends the 8.2(b) indemnity nine months after Closing. Any Excluded Liability first asserted after that date, such as a tolled minor-student injury claim or a later tax audit, would leave Buyer without contractual recourse.\n- **No other route.** Section 8.9 makes Article VIII the exclusive post-Closing remedy, except for Fraud.\n- **Nothing in the folder cures this.**\n  - The Cap carve-outs in 8.5(c) address amount, not duration.\n  - TSA Section 7.6 only adds to Article VIII and covers TSA services, not pre-Closing liabilities.\n  - The Disclosure Schedule lists known claims (Doe, the Chartiers threat, the L&I inquiry), which can be noticed in time. Unknown and future claims are still cut off.\n- **Still actionable.** Closing has not occurred; the TSA is undated for 2027 and the folder's latest date is December 16, 2026. The nine-month period has not begun to run, so Buyer can still seek an amendment."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "TSA §13.1: \"This Agreement, and all matters ... arising out of or relating to it or the Transition Services, shall be governed by and construed in accordance with the internal laws of the Commonwealth of Pennsylvania...\"; TSA §13.2: \"Any legal suit, action or proceeding arising out of or based upon this Agreement or the Transition Services shall be instituted exclusively in the Court of Common Pleas of Allegheny County, Pennsylvania...\" By contrast, APA §10.8 applies Delaware law to \"This Agreement and the Ancillary Agreements\", and §10.9 sends them exclusively to the Delaware Court of Chancery. APA §10.12 provides: \"the Ancillary Agreement controls as to its subject matter.\"",
+            "reason": "The TSA is an Ancillary Agreement under the APA. The APA picks Delaware law and the Delaware Chancery Court for disputes under the Ancillary Agreements. The TSA's own clauses pick Pennsylvania law and an exclusive Allegheny County court instead. APA §10.12 makes the Ancillary Agreement prevail as to its subject matter, so the APA does not cure the conflict. The TSA's choice governs TSA disputes, and the APA's choice governs APA disputes. The two sets of claims are linked. TSA §7.4 makes each party's TSA liability subject to the APA cap in §8.5. TSA §6.3 and §10.3 make Recipient's payment obligations and Provider's suspension rights subject to the APA §8.6 set-off. So a single dispute (for example, Geisour setting off an indemnity amount against TSA fees, or a cap question on a relief-driver claim) could be split between two exclusive forums applying two different laws. That creates a risk of inconsistent rulings on the same cap and set-off, which hurts Geisour as the party relying on the set-off and Provider's indemnities. The TSA is still an unsigned form (its Effective Date is blank, to be entered into at Closing), so Geisour can still fix this by conforming the TSA to Delaware law and forum or adding a consolidation mechanism."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "TSA §7.1: \"Recipient shall indemnify, defend and hold harmless Provider ... from and against any and all Losses arising out of or relating to the operation of Recipient's vehicles in the performance of the Transition Services, including the operation of any route driven by a Relief Driver, except to the extent caused by the gross negligence or willful misconduct of Provider or any Provider Personnel.\" TSA §7.4: \"Each Party's liability under this Agreement, including under Sections 7.1 and 7.2, is subject to Section 8.5 of the Purchase Agreement.\" APA §8.5(c): \"The Cap shall not apply to Losses arising from Fraud, or to Losses arising from Third-Party Claims for bodily injury or death.\"",
+            "reason": "Geisour is the indemnitor under TSA §7.1. The indemnity covers student-injury claims on routes driven by Troudith's Relief Drivers. The only exception is Provider's gross negligence or willful misconduct, so Geisour bears losses caused by Troudith drivers' ordinary negligence. The TSA appears capped because §7.4 imports APA §8.5. But APA §8.5(c) removes the $2.4M Cap for third-party bodily injury or death claims. Those are the largest exposures in a school bus business, and for them Geisour's indemnity is uncapped. Nothing else in the folder cures this. The insurance offset in APA §8.5(b) only reduces payments by proceeds the indemnified party (Troudith) actually receives. TSA §8.2 requires Geisour's own auto insurance but sets no cap. TSA §7.5 preserves consequential damages paid to third parties under indemnified claims. The carve-out was built to protect Geisour as indemnitee for Seller's pre-Closing operations, and importing it into the TSA turns it against Geisour. The TSA is still unsigned (its Effective Date is blank, and it is due at a Closing that has not yet occurred), so the point can still be negotiated.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 7.1: \"Recipient shall indemnify, defend and hold harmless Provider ... from and against any and all Losses arising out of or relating to the operation of Recipient's vehicles in the performance of the Transition Services, including the operation of any route driven by a Relief Driver, except to the extent caused by the gross negligence or willful misconduct of Provider or any Provider Personnel.\" Section 7.4: \"Each Party's liability under this Agreement, including under Sections 7.1 and 7.2, is subject to Section 8.5 of the Purchase Agreement.\"",
+                "reason": "Read alone, the TSA shows that Geisour indemnifies Troudith for vehicle-operation Losses, including accidents caused by the ordinary negligence of Troudith's own Relief Drivers. An associate could object to that allocation from this document. On liability limits, though, the TSA points to Section 8.5 of the Purchase Agreement without saying what it contains. It does not reveal the $2,400,000 Cap or the Section 8.5(c) carve-out that lifts the Cap for Third-Party Claims for bodily injury or death. On its face, the cross-reference suggests the indemnity is capped. The flagged problem is that the indemnity is uncapped for student injury claims, and that depends entirely on the carve-out in the APA. It cannot be seen from the TSA alone."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "(c) The Cap shall not apply to Losses arising from Fraud, or to Losses arising from Third-Party Claims for bodily injury or death.",
+                "reason": "The APA shows the $2.4M Cap in Section 8.5(a) and the carve-out in Section 8.5(c) for bodily injury and death claims. Within the APA, Geisour is the indemnitee for Seller's pre-Closing operations, and Buyer's own indemnity under 8.3 covers only its reps, its covenants and the Assumed Liabilities. So the carve-out, read here, mostly helps the client. The APA does say the TSA will cover relief drivers (5.13) and lets Buyer set off TSA payments (8.6). It does not show that Geisour indemnifies Troudith for accidents involving Troudith-supplied relief drivers, and it does not show that TSA liability is made 'subject to Section 8.5.' Those two facts come only from the TSA. Without them, nothing in this document alone shows the carve-out turning into uncapped exposure for Geisour."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "TSA Section 12.2: \"Provider may not assign this Agreement or any of its rights, or delegate any of its obligations, under this Agreement without the prior written consent of Recipient, except to a Permitted Transferee.\" TSA Section 1.1: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Purchase Agreement.\" APA Section 1.1: \"'Permitted Transferee' means any Person that acquires all or substantially all of the Retained Business...\" APA Section 2.6 defines the Retained Business as \"Seller's New Jersey school bus routes and its charter coach operations.\"",
+            "reason": "The TSA does not define 'Permitted Transferee', so Section 1.1 imports the APA definition, which applies to all Ancillary Agreements generally rather than to one document only. The result is that Troudith can assign or delegate the entire TSA to whoever buys its New Jersey school bus routes and charter coach business, without Geisour's consent. That covers dispatch, the routing software holding Routing Data and student PII, the relief drivers, and access to Recipient Data. Such a buyer is very likely a student transportation operator and a potential Pennsylvania competitor. The APA Section 5.6 non-compete binds only Seller and its controlled Affiliates, not an unaffiliated acquirer. In the APA the term was harmless, because it was used only in Section 10.6 to let Seller assign its right to the Deferred Payments. Nothing in the TSA cures this: Section 12.3 keeps Troudith liable, but it does not restore Geisour's consent right or keep its data away from a competitor. The TSA is still an unsigned closing form (the Effective Date is blank, and closing may occur as late as March 31, 2027). The issue is therefore still actionable: Geisour can strike the exception or limit it before signing.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Provider may not assign this Agreement or any of its rights, or delegate any of its obligations, under this Agreement without the prior written consent of Recipient, except to a Permitted Transferee.",
+                "reason": "The TSA shows that Section 12.2 lets Provider assign without Geisour's consent to a 'Permitted Transferee'. That term is not defined in the TSA, and Section 1.1 sends undefined terms to the Purchase Agreement. 'Retained Business' appears in Section 5.2 but is also undefined. An associate reading only the TSA could see an unexplained exception that needs checking. They could not tell who qualifies as a Permitted Transferee, that it means the buyer of Seller's New Jersey school bus and charter operations (a likely competitor), or that the APA non-compete binds only Seller. The harm to Geisour depends on the APA definitions and context, which are not in this document."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Permitted Transferee\" means any Person that acquires all or substantially all of the Retained Business, whether by merger, consolidation, purchase of equity interests or purchase of assets. ... (b) Seller may, without Buyer's consent, assign its right to receive the Deferred Payments to a Permitted Transferee, subject to Buyer's rights under Section 8.6.",
+                "reason": "The APA alone shows several things. It defines Permitted Transferee as the acquirer of the Retained Business. It defines the Retained Business as the New Jersey routes and the charter coach business. Its only use of the term is in Section 10.6(b), which lets Seller assign the right to receive the Deferred Payments. That use does not hurt Buyer, because it is subject to set-off and Seller stays liable. The APA also shows that the TSA covers dispatch, routing software and relief drivers (Section 5.13), and that the non-compete binds only Seller and its controlled Affiliates (Section 5.6). What it does not show is that the TSA lets Provider assign the TSA to a Permitted Transferee without Recipient's consent. It also does not show that the TSA borrows its undefined terms from the APA. The TSA is described only as 'in the form agreed by the Parties.' The APA's own assignment clause requires the other Party's consent except for the Deferred Payments right. So from this document alone, an associate would not see any unconsented transfer of TSA services or data to a competitor. The harmful step comes entirely from TSA Sections 12.2 and 1.1."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F2, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.075,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
