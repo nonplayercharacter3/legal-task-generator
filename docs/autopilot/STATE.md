@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-17 16:40, autopilot iteration 97.
+Last updated: 2026-12-18 04:25, autopilot iteration 98.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -33,6 +33,9 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
+- **2026-12-18 04:20: laptop asleep since about 21:00 (lid closed, battery), dark-waking about 45 s an hour**, so the
+  batch below is frozen: seed 126 has 1 matter in error after the 17:48 usage limit and never resumed; labels of s119-m0003
+  and s125 hang (NRP calls reset after 3,600 s). Nothing to do until the lid opens; #71 commented.
 - **M5 v5 batch seeds 119, 125-132** (PID 70481, log `runs/batch_v5_s119-132.log`, started 2026-12-17 16:10, expected
   end about 2026-12-18 05:00): resumes s119-m0003, labels and referees s119, then 125-132. Same flags as before:
   `--config configs/pilot_generate_v5.toml --out-pattern 'runs/pilot{seed}_v5' --label-config configs/pilot_nrp_solver.toml

@@ -889,3 +889,9 @@ Dated, append-only. One entry per iteration.
   - 2026-11-17: our seeds 46-499, the lab mate's 500-999; his work reaches main only through PRs the autopilot merges.
   - 2026-11-17: one heavy Opus job at a time on Sirui She's plan, since the 2026-11-11 limit pile-up.
 - PR #90 merged (24d43b9) after CI green; worktree and branch removed.
+
+## 2026-12-18 04:25, iteration 98
+- Batch 119,125-132 (PID 70481) frozen: usage limit at 17:48 (seed 126 1 matter in error, s119/s125 labels waiting), then the
+  laptop slept from about 21:00 with the lid closed on battery; pmset shows dark wakes of about 45 s each hour only.
+  NRP solver calls in those windows reset after 3,600 s. Seed 126 accepted 2 of 3 so far.
+- Merged lab mate PR #91 (seed 508, 2 of 3 accepted, labels deferred; files follow the run-output rule, CI green).
