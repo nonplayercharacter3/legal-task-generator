@@ -1,0 +1,172 @@
+{
+  "matter_id": "s119-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 4.2: \"Upon expiration of the Initial Term, this Order Form shall automatically renew for successive renewal periods, each equal in length to the initial term (each, a \"Renewal Term\"), unless either party delivers written notice of non-renewal to the other party in accordance with Section 17.1 of the MSA during the 15-day period ending 120 days before the expiration of the then-current term.\" Section 4.1 sets \"an initial term of 60 months from the Service Commencement Date.\"",
+            "reason": "The problem is present and still actionable for Pelind.\n\n- **How the renewal works.** Read with Section 4.1, each Renewal Term is 60 months at a fixed $186,500 per month, subject to CPI increases of up to 3% a year under Section 5.5. Either party can stop renewal only by notice delivered inside a narrow 15-day window. Missing that window commits Pelind, the Customer and the payor, to another five years.\n- **No exit in the MSA.** MSA Section 15 has no termination for convenience. Pelind can terminate only for breach (15.2), insolvency (15.3), repeated service failures (15.4) or a change of control (16.3).\n- **The Order Form controls.** Under MSA Section 2.3 the Order Form prevails over the MSA, so nothing in the MSA softens these mechanics.\n- **Other documents do not cure it.** No other document in the folder addresses the renewal term. The October 5, 2026 letter only updates notice contacts.\n- **The window has not passed.** The Initial Term runs to March 31, 2031, so the notice window falls around late 2030. That is well after the latest folder date of November 2026. Pelind can still raise the issue, for example by amending the Order Form to a shorter renewal term or a wider notice window, or by calendaring the window."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "MSA Section 5.3: \"During the Term, Customer shall not, and shall cause its Affiliates not to, engage, retain or permit any person other than Provider to perform Cooling Services at any Customer Facility.\" Section 1.1 defines \"Customer Facility\" as \"any data center or other facility owned, leased, operated or managed by Customer or any of its Affiliates, wherever located,\" and defines \"Cooling Services\" to include \"maintenance, repair, monitoring, retrofit, design and installation\" of cooling equipment.",
+            "reason": "Section 5.3 puts the exclusivity obligation on Pelind, the client. Read with the two Section 1.1 definitions, it reaches every Pelind and Affiliate facility worldwide. It also covers new-build design, retrofit and installation work. The actual engagement is maintenance at the single ASH-2 Site under Order Form No. 1.\n\nNothing in the folder narrows the clause:\n- The Order Form does not limit it.\n- Section 2.5 (no minimum orders) does not affect it.\n- The Order of Precedence clause does not help, because there is no conflicting Order Form term.\n\nThe Term is likely to be long. It runs to the end of the last Order Form, the Initial Term is 60 months, and renewals are automatic for equal 60-month periods.\n\n\"Affiliate\" is defined by control, 'for so long as such control exists.' The October 5, 2026 letter discloses the pending Ostrevak acquisition of Pelind's parent, expected to close January 15, 2027. Once it closes, Ostrevak-controlled entities, including other portfolio data centers, become Affiliates that Pelind must 'cause' not to use other cooling vendors. Pelind has no power to compel them, so it faces breach exposure.\n\nThe issue remains actionable. The deal has not closed as of the latest folder date. Pelind must seek Provider's consent to the Change of Control under Section 16.3 anyway, which gives it leverage to negotiate a narrowing of Section 5.3. Nothing in the folder shows Pelind accepted or waived the scope."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "MSA Section 16.2: \"Provider may assign or transfer this Agreement, in whole or in part, to any person without Customer's consent upon written notice to Customer.\" By contrast, Section 16.1 says Customer \"may not assign or transfer this Agreement or any of its rights or obligations under it ... without the prior written consent of Provider.\"",
+            "reason": "The two assignment clauses are one-sided against Pelind. Pelind needs Reigaith's consent to assign. Reigaith can transfer the whole Agreement, or any part of it, to anyone on notice alone. It needs no consent, faces no competitor or qualification limit, and gives Pelind no right to terminate.\n\nNothing else in the folder cures this:\n- Section 16.3 reaches only a Change of Control, which Section 1.1 defines as an acquisition of more than 50% of voting equity. A direct assignment or an asset sale by Reigaith falls outside it.\n- Section 4.5 controls subcontracting, not assignment.\n- The Order Form, SOW and DPA are silent on assignment.\n- The later correspondence does not restrict Reigaith's right.\n\nThe exposure is real for Pelind:\n- Section 9.2 gives remote access to Pelind's BMS and DCIM platform.\n- Section 14.1 covers security-sensitive Site information as Confidential Information.\n- An assignee would step into that access.\n\nThe Agreement runs a 60-month term with automatic renewal. No assignment has occurred, and nothing shows Pelind has accepted one. The issue therefore remains live and actionable: Pelind can seek an amendment, such as a consent requirement, a competitor carve-out or a termination right on assignment."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Order Form Section 2.1 defines \"Coverage Hours\" as \"7:00 a.m. to 7:00 p.m. local time at the Site, Monday through Friday,\" and Section 2.2 states: \"The definitions in this Section 2 apply throughout the Agreement and each Statement of Work.\" SOW Section 2.1 defines \"Coverage Hours\" as \"24 hours a day, 7 days a week, 365 days a year ... including Holidays.\" SOW Section 4.2 applies only to \"any Priority 1 Event occurring during Coverage Hours.\" MSA Section 2.3 ranks \"(a) the Order Form; (b) this MSA; (c) the Statement of Work.\"",
+            "reason": "The Order Form's definition is not limited to the Order Form. Section 2.2 expressly extends it to the whole Agreement and every SOW. That puts it in direct conflict with the SOW's 24/7 definition. MSA 2.3 makes the Order Form prevail over the SOW, so Provider can argue that the business-hours definition controls. On that reading, the four-hour Priority 1 on-site arrival obligation and the 15-minute acknowledgment (backed by SL-1 and SL-2, both critical service levels with service credits) apply only on weekdays from 7 a.m. to 7 p.m. Nights, weekends and holidays at a live data center would have no binding P1 response commitment. This burden falls on Pelind, the Customer, which relies on Provider's emergency response. Nothing in the folder cures the conflict. The Order Form remains in its 60-month term, so Pelind can still act by amending the Order Form, for example by deleting Section 2.2 or renaming the Resident Technician term.",
+            "alone": {
+              "order_form_no1.md": {
+                "findable": false,
+                "evidence": "\"Coverage Hours\" means 7:00 a.m. to 7:00 p.m. local time at the Site, Monday through Friday.\" ... \"2.2 Application. The definitions in this Section 2 apply throughout the Agreement and each Statement of Work.\"",
+                "reason": "On its own, the Order Form shows that 'Coverage Hours' is defined as weekday business hours and that this definition is pushed into every Statement of Work. It also shows that the term is used here only to price and schedule the Resident Technician (Sections 3.4 and 5.3). Emergency response times and service levels are handed off to the SOW (Sections 3.1(c) and 6.1). Nothing in this document shows that the SOW defines 'Coverage Hours' differently (24/7/365) or ties the four-hour Priority 1 response to 'Coverage Hours.' It also does not show the MSA precedence rule that makes the Order Form prevail. Without the SOW, a careful associate could at most note that the definition is pushed into the SOW and might reach other uses there. They could not see an actual conflict, or that it cuts down the emergency response obligation to the client's detriment."
+              },
+              "statement_of_work_ash2_maintenance.md": {
+                "findable": false,
+                "evidence": "\"Coverage Hours\" means 24 hours a day, 7 days a week, 365 days a year (366 days in a leap year), including Holidays.\" ... \"For any Priority 1 Event occurring during Coverage Hours, Provider shall: ... (c) achieve On-Site Arrival within four hours after notification or detection\"",
+                "reason": "Read alone, the SOW defines Coverage Hours as 24/7/365 and uses that definition in Section 4.2. Together these give the client round-the-clock Priority 1 response. Nothing in this document shows a problem. The conflict depends on facts only found in the other documents: that Order Form Section 2 defines Coverage Hours as weekday business hours and says its definitions apply throughout each SOW, and that MSA Section 2.3 makes the Order Form prevail over an SOW. The SOW does say that undefined terms take their MSA or Order Form meanings, but here the term is defined in the SOW itself. An associate would have no reason from this document to suspect the 24/7 definition might be overridden. The harm, losing the binding night, weekend and holiday response commitment, cannot be seen without the Order Form and the MSA."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "MSA §16.3: \"A party that will undergo a Change of Control, whether such Change of Control occurs directly or indirectly, shall obtain the prior written consent of the other party before the Change of Control takes effect. If a party undergoes a Change of Control without having obtained such consent, the other party may terminate this Agreement and all Order Forms by giving 30 days' written notice...\" Notice letter ¶2: \"We are writing in connection with the pending acquisition of our parent, Pelind Holdings, Inc., by Ostrevak Digital Infrastructure Fund III, L.P. The transaction is expected to close on or about January 15, 2027.\"",
+            "reason": "Under §1.1, a 'Change of Control' includes acquiring more than 50% of the voting equity of 'any entity that directly or indirectly controls that party.' The acquisition of Pelind Holdings, Pelind's parent, is therefore an indirect Change of Control of Pelind. Section 16.3 requires Pelind to obtain Reigaith's prior written consent before closing. The October 5 letter only updates contacts and asks Reigaith to acknowledge receipt, which 'confirms only that it has received this letter'. It does not request consent. Nothing in the folder shows that consent was requested or given. If the deal closes without consent, Pelind breaches §16.3 and Reigaith gains a right to terminate the MSA and all Order Forms on 30 days' notice. That would expose cooling services at a live data center and give Reigaith leverage to reprice. The latest date in the folder is November 4, 2026, and closing is expected January 15, 2027. The issue is therefore still actionable: Pelind can seek Reigaith's written consent before closing.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "16.3 Change of Control. A party that will undergo a Change of Control, whether such Change of Control occurs directly or indirectly, shall obtain the prior written consent of the other party before the Change of Control takes effect. If a party undergoes a Change of Control without having obtained such consent, the other party may terminate this Agreement and all Order Forms by giving 30 days' written notice to the party that has undergone the Change of Control...",
+                "reason": "The MSA alone shows the mechanism. Section 16.3 is a mutual consent requirement with a termination right, and Section 1.1 defines Change of Control to cover indirect acquisitions of a controlling parent. An associate could flag this as a general risk clause for Pelind. The MSA does not show any pending or actual transaction. Nothing in it identifies Pelind Holdings, Inc. as a parent, mentions Ostrevak or an expected January 2027 closing, or indicates that consent was not requested. Those facts come only from the October 5, 2026 notice letter. Without them, the concrete problem cannot be seen from this document: an imminent unconsented indirect Change of Control that would breach Section 16.3 and give Reigaith a termination right and leverage to reprice."
+              },
+              "notice_letter_2026-10-05.md": {
+                "findable": false,
+                "evidence": "We are writing in connection with the pending acquisition of our parent, Pelind Holdings, Inc., by Ostrevak Digital Infrastructure Fund III, L.P. The transaction is expected to close on or about January 15, 2027.",
+                "reason": "The letter shows that Pelind's parent is to be acquired, closing around January 15, 2027. It shows the letter only updates contacts and procedures and asks for no consent: the acknowledgment 'confirms only that it has received this letter and updated its records.' It does not show that the MSA requires the other party's prior written consent to a Change of Control. It also does not show that 'Change of Control' covers an indirect acquisition of a parent, or that Reigaith may terminate on 30 days' notice if consent is not obtained. The letter never cites MSA Section 16.3 or Section 1.1 and says nothing about assignment, change of control or termination rights. An associate might suspect a change-of-control clause, but the breach and Reigaith's termination right depend on MSA terms that are not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "MSA §11.3(c): \"The limitations in Sections 11.1 and 11.2 do not apply to: ... (c) Losses arising from a Security Incident\". MSA §1.2: \"Capitalized terms used in this MSA and not defined in it have the meanings given to them in the applicable Order Form, Statement of Work or DPA\". DPA §1.1: \"'Security Incident' means any breach of security leading to the accidental, unauthorized or unlawful destruction, loss, alteration, disclosure of, or access to, Customer Personal Data processed by Provider or any Subprocessor...\"",
+            "reason": "The MSA never defines 'Security Incident'. Under §1.2 the term takes its meaning from the DPA (signed June 15, 2026), which limits it to breaches affecting Customer Personal Data. That definition is not scoped to the DPA alone, because MSA §1.2 imports it into the MSA. The result is that the §11.3(c) carve-out reaches only personal-data breaches. An intrusion into Customer Systems (the BMS, DCIM and EPMS) through Provider's remote access under §9.2 falls outside it, for example ransomware causing a thermal event and an outage. Such an intrusion may involve no personal data, so those Losses fall back under the §11.1 cap of 12 months' fees under the Order Form (about $2.2M). The §11.2 exclusion of lost profits and consequential damages also applies, which bars the likely tenant SLA and outage losses. The other routes do not help. Provider's §12.1 indemnity covers only IP infringement and bodily injury. Section 11.3(b) requires gross negligence, fraud or willful misconduct. Section 9.3(d) imposes security duties but does not lift the cap. This hurts Pelind as Customer, because the cap limits Provider's liability for the most serious operational cyber risk. The MSA and Order Form run for 60 months and Pelind can still seek an amendment, so the issue remains actionable.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.3(c): \"Losses arising from a Security Incident\"; Section 1.2: \"Capitalized terms used in this MSA and not defined in it have the meanings given to them in the applicable Order Form, Statement of Work or DPA\"",
+                "reason": "Read alone, the MSA shows four things: the 12-month fee cap in 11.1, the uncapped carve-out for 'Losses arising from a Security Incident' in 11.3(c), Provider's remote access to the BMS and DCIM 'Customer Systems' in 9.2, and narrow indemnities limited to IP infringement and bodily injury in Section 12. It also shows that 'Security Incident' is not defined in the MSA and that Section 1.2 takes undefined terms from the DPA. A careful associate could flag the term as undefined and its scope as uncertain. Nothing in the MSA itself limits the carve-out to personal-data breaches. On its face, 11.3(c) would naturally cover an intrusion into Customer Systems, which Section 9.3(d) treats as a security event. The harm to Pelind is that a BMS ransomware attack or similar breach falls back under the fee cap. That harm arises only from the DPA's definition, which limits 'Security Incident' to breaches affecting Customer Personal Data, and that definition is not in this document. The problem therefore cannot be established from the MSA alone."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "\"Security Incident\" means any breach of security leading to the accidental, unauthorized or unlawful destruction, loss, alteration, disclosure of, or access to, Customer Personal Data processed by Provider or any Subprocessor ...\" and \"13.2 Liability. Each party's liability arising out of or relating to this DPA is subject to Section 11 of the MSA.\"",
+                "reason": "On its own, the DPA shows that 'Security Incident' is defined narrowly, limited to breaches affecting Customer Personal Data. It also shows that liability is governed by MSA Section 11 and that Provider has remote access to Customer systems under MSA Section 9.3. It does not show what MSA Section 11 says. Nothing here reveals the 12-month fee cap, that MSA Section 11.3(c) carves out Losses 'arising from a Security Incident' using this definition, or that the MSA indemnities and the gross-negligence carve-out would not cover a ransomware intrusion into the BMS or DCIM. Read alone, the narrow definition is ordinary DPA drafting. The harm to Pelind, where a non-personal-data intrusion falls back under the fee cap, appears only once the MSA's cap and carve-out language is read alongside it."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 14,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C8 asks for fact F8, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F2 ('Order Form, then MSA, then Statement of Work, then DPA (DPA controls as to Customer Personal Data)'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.055,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
