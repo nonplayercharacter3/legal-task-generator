@@ -1,0 +1,188 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 2,
+  "errors": 0,
+  "resumed": 0,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 2,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 2,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s508-m0001",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F4\", \"key\": \"Products\", \"filename\": \"certificate_of_insurance_pedaind.md\", \"ledger\": \"Battery-grade lithium carbonate and nickel sulfate recovered by Supplier from end-of-life lithium-ion batteries\", \"document\": \"battery-grade lithium carbonate and nickel sulfate\", \"matcher\": [\"The docume",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    },
+    {
+      "matter_id": "s508-m0002",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s508-m0003",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    }
+  ],
+  "model_calls": {
+    "ledger_writer": {
+      "calls": 3,
+      "input_tokens": 15670,
+      "output_tokens": 44677,
+      "errors": 0
+    },
+    "drafter": {
+      "calls": 26,
+      "input_tokens": 1432215,
+      "output_tokens": 328660,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 3,
+      "input_tokens": 322621,
+      "output_tokens": 13758,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 4,
+      "input_tokens": 6691,
+      "output_tokens": 1404,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 8,
+      "input_tokens": 815715,
+      "output_tokens": 7305,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 8,
+      "input_tokens": 139791,
+      "output_tokens": 4086,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 2,
+      "input_tokens": 2682,
+      "output_tokens": 289,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 2,
+      "input_tokens": 15190,
+      "output_tokens": 4338,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 4,
+      "input_tokens": 431418,
+      "output_tokens": 34315,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 6,
+      "input_tokens": 44649,
+      "output_tokens": 4502,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "battery recycling": 1,
+      "school bus operations": 1,
+      "marine shipping": 1
+    },
+    "agreement_types": {
+      "distribution agreement": 1,
+      "master services agreement": 1,
+      "stock purchase agreement": 1
+    },
+    "issue_types": {
+      "defined_term_inconsistency": 2,
+      "exclusivity_scope": 2,
+      "change_of_control_consent": 2,
+      "liability_cap_carveout": 1,
+      "missing_assignment_restriction": 1,
+      "uncapped_indemnity": 1,
+      "auto_renewal": 1,
+      "survival_gap": 1,
+      "governing_law_mismatch": 1,
+      "expired_notice_window": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}
