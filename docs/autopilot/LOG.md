@@ -888,3 +888,4 @@ Dated, append-only. One entry per iteration.
   - 2026-11-17: the autopilot replaces the planning-chat-plus-inbox flow (Sirui She does not want to decide each step).
   - 2026-11-17: our seeds 46-499, the lab mate's 500-999; his work reaches main only through PRs the autopilot merges.
   - 2026-11-17: one heavy Opus job at a time on Sirui She's plan, since the 2026-11-11 limit pile-up.
+- PR #90 merged (24d43b9) after CI green; worktree and branch removed.

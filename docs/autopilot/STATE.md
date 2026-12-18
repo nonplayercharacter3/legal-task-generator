@@ -55,7 +55,7 @@ agent. Full definition of done: PROMPT.md.
 
 ## M5 rejections (watch list)
 - Seeds 114-124 (6 rejections, read 2026-12-17): s120-m0001 `rubric_tests` FALSE: the judge's reply on a complete
-  gold left out negative criteria C9-C12 (also s38-m0003 once); fix PR #90 (ask again once for skipped criteria).
+  gold left out negative criteria C9-C12 (also s38-m0003 once); fix PR #90 merged 24d43b9 (ask again once for skipped criteria).
   Correct: s114-m0002 `issue_check` (drafter scoped the narrow definition "In this Schedule", defusing I5);
   s114-m0003 `consistency` (the APA adds a 30-day extension of the LOI's 60-day exclusivity, F7; deal event that
   changes the value); s123-m0003 `issue_check` (I6 findable from the disclosure schedule alone, 2026-11-17 class);
