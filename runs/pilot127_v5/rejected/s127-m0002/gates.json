@@ -1,0 +1,42 @@
+{
+  "matter_id": "s127-m0002",
+  "accepted": false,
+  "failed_gate": "consistency",
+  "reason": "mismatches: [{\"fact\": \"F6\", \"key\": \"Order of precedence (Supply Agreement)\", \"filename\": \"malt_supply_agreement.md\", \"ledger\": \"signed amendments; Supply Agreement; Service Level Schedule; Statement of Work; Quality Agreement\", \"document\": \"(a) signed amendments; (b) this Supply Agreement; (c) the Service Level",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": false,
+      "details": {
+        "mismatches": [
+          {
+            "fact": "F6",
+            "key": "Order of precedence (Supply Agreement)",
+            "filename": "malt_supply_agreement.md",
+            "ledger": "signed amendments; Supply Agreement; Service Level Schedule; Statement of Work; Quality Agreement",
+            "document": "(a) signed amendments; (b) this Supply Agreement; (c) the Service Level Schedule; (d) the Statement of Work; and (e) the Quality Agreement. The Quality Agreement shall control as to the Specifications.",
+            "matcher": [
+              "The document lists the same five-tier order but adds an exception: the Quality Agreement controls as to the Specifications. That carve-out changes the precedence the answer key records, which ranks the Quality Agreement last without exception.",
+              "The document lists the same five instruments in the same order. However, it adds a carve-out that the Quality Agreement, ranked last, controls as to the Specifications. That overrides the stated hierarchy for specification conflicts, so the precedence differs from the answer key's plain ordering."
+            ]
+          }
+        ],
+        "reworded": 2,
+        "checked": 100
+      }
+    }
+  ]
+}
