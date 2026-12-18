@@ -1,0 +1,170 @@
+{
+  "matter_id": "s125-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 9,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA §1.1: \"'Company Product' means each medical device, together with its associated instrumentation, that, as of the Agreement Date, is the subject of a 510(k) clearance held by the Company and is manufactured, marketed, sold or distributed by or on behalf of the Company.\" Key Employee Agreement §7.1: \"'Restricted Business' means the design, development, manufacture, marketing, sale or distribution of any medical device or instrumentation that competes with any Company Product (as defined in the Purchase Agreement).\" Schedule 4.16(c): \"The Sable-C program has not received 510(k) clearance or any other marketing authorization... targeting a 510(k) submission for the Sable-C cervical interbody cage in 2027.\"",
+            "reason": "The gap is real and works against Glapov. The Key Employee Agreement deliberately adopts the SPA definition of 'Company Product', so the narrow scope does carry across; this is not a definition scoped to one document being misapplied to another. That definition covers only devices with a 510(k) clearance as of the Agreement Date. Schedule 4.16(c) confirms the Sable-C cage has no clearance. As a result, the 24-month non-compete (§7.2) covers only competition with the three cleared products. It does not cover a competing cervical interbody cage, even though KEA §2.3(a) makes Rask the lead on the Sable-C program and the LOI and board consent treat that pipeline as essential to the deal. Nothing in the folder cures this. Confidentiality and invention assignment (§§5–6) do not restrict competing work, and §7.2(b) applies only to persons already engaged in a 'Restricted Business'. The issue is still actionable. The SPA is an unsigned execution draft, the Agreement Date is blank, the board consent of September 9, 2026 shows negotiations continuing, and signing authority runs to December 31, 2026. Glapov can therefore still broaden either the 'Company Product' definition or the Restricted Business definition to cover Development Programs, including Sable-C.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Company Product\" means each medical device, together with its associated instrumentation, that, as of the Agreement Date, is the subject of a 510(k) clearance held by the Company and is manufactured, marketed, sold or distributed by or on behalf of the Company.",
+                "reason": "The SPA alone shows three things. 'Company Product' is limited to devices with a 510(k) clearance as of the Agreement Date. Schedule 4.16(c) lists the Sable-C cage as an uncleared Development Program. Dr. Rask leads that program and is a key employee whose Key Employee Agreement is a closing condition. Within the SPA, though, the narrow definition does its job: it sets the scope of the regulatory representations, and Development Programs are covered separately in Section 4.16(c) and the covenants. The SPA contains no non-compete and does not say how 'Restricted Business' is defined. The harm to the Buyer, that Rask's non-compete reaches only products competing with a 'Company Product' as the SPA defines it and so does not cover Sable-C, comes from Section 7.1 of the Key Employee Agreement, which is not provided. An associate reading only the SPA would see nothing wrong with the definition."
+              },
+              "key_employee_agreement_rask.md": {
+                "findable": false,
+                "evidence": "\"Restricted Business\" means the design, development, manufacture, marketing, sale or distribution of any medical device or instrumentation that competes with any Company Product (as defined in the Purchase Agreement).",
+                "reason": "On its own, this agreement shows that the non-compete scope depends on 'Company Product', a term defined in the Purchase Agreement. It also shows that Sable-C is an uncleared program Rask is to lead (Section 2.3(a) calls for 'preparation and submission of the 510(k) premarket notification'). It does not say what 'Company Product' means. Nothing here shows that the term is limited to devices with a 510(k) clearance as of the Agreement Date, or that it leaves out pipeline products like Sable-C. Read normally, the term could include development products. The gap that lets Rask build a competing cervical cage only appears once you read the SPA Section 1.1 definition, which is not in this document. An associate could flag the cross-reference as something to check, but could not confirm from this document that Sable-C is left unprotected."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "IP Assignment Agreement §10.1: \"Any legal suit, action or proceeding arising out of or relating to this Agreement or the Assigned Rights shall be instituted exclusively in the Court of Chancery of the State of Delaware.\" SPA §11.10: \"Any legal suit, action or proceeding arising out of or based upon this Agreement, the Ancillary Agreements or the transactions contemplated hereby or thereby shall be instituted exclusively in the state or federal courts located in New York County, New York.\" SPA §11.4: \"the provisions of such Ancillary Agreement shall control as to its own subject matter.\"",
+            "reason": "The two documents conflict on governing law and forum.\n\n- **IP Assignment Agreement §10.1** applies Delaware law and gives the Court of Chancery exclusive jurisdiction over disputes about that agreement or the Assigned Rights. Glapov is bound to that forum as third-party beneficiary.\n- **SPA §§11.9 and 11.10** apply New York law and give the New York County courts exclusive jurisdiction over disputes under the SPA, expressly including the Ancillary Agreements.\n- **SPA §11.4** lets the IP Assignment Agreement control as to its own subject matter. So disputes over patent title and the license-back would go to Delaware under Delaware law.\n- Glapov's Article IX indemnity claims, including for breach of the §4.11 IP representations (which §6.3 of the IP Assignment Agreement sends back to the SPA), would go to New York under New York law.\n\nThe result is that Glapov, the client, may face split and duplicative proceedings with possibly inconsistent results on the same patent facts.\n\nNothing in the folder cures this. Both documents are still forms or execution drafts. The board consent of September 9, 2026 records that negotiations on the SPA and Ancillary Agreements are continuing. The issue therefore remains actionable before signing.",
+            "alone": {
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "Section 10.1: \"This Agreement ... [is] governed by and construed in accordance with the laws of the State of Delaware ... Any legal suit, action or proceeding arising out of or relating to this Agreement or the Assigned Rights shall be instituted exclusively in the Court of Chancery of the State of Delaware.\" Section 6.3: \"The representations and warranties of Seller in the Purchase Agreement regarding the Assigned Patents are made in that agreement. Any claim for breach of those representations and warranties is subject to the terms and limitations of the Purchase Agreement.\"",
+                "reason": "On its own, this document shows that disputes about the Assigned Rights go exclusively to the Delaware Court of Chancery under Delaware law. Section 6.3 also shows that claims on the SPA's IP representations are handled separately under the Purchase Agreement. It does not say which law or forum the SPA chooses. Nothing here shows the SPA picks New York law and New York County courts, or that SPA Section 11.4 makes the ancillary agreement control its own subject matter. Without the SPA, an associate could only guess that a split might exist. The actual conflict, and the resulting risk of parallel proceedings in Delaware and New York with inconsistent results for Glapov, depends on the SPA provisions that are not in this document."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.9: \"...shall be governed by and construed in accordance with the internal laws of the State of New York...\"; Section 11.10: \"Any legal suit, action or proceeding arising out of or based upon this Agreement, the Ancillary Agreements or the transactions contemplated hereby or thereby shall be instituted exclusively in the state or federal courts located in New York County, New York...\"; Section 11.4: \"...the provisions of such Ancillary Agreement shall control as to its own subject matter...\"",
+                "reason": "The SPA alone shows only one side of the problem. It chooses New York law and exclusive New York County courts, and Section 11.10 expressly sends disputes under the Ancillary Agreements, including the IP Assignment Agreement, to New York. Section 11.4 says an Ancillary Agreement controls on its own subject matter, but nothing in the SPA says the IP Assignment Agreement picks a different law or forum. The IP Assignment Agreement is only referenced as Exhibit A, \"attached separately.\" Its Delaware law and Court of Chancery clause, and Glapov's status as a third-party beneficiary, appear only in that document. Reading the SPA alone, an associate would see a single, consistent New York forum covering patent title and indemnity claims. They could not see the split, or the risk of duplicative and inconsistent proceedings, without the other document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "LOI §6.1: \"ending at 11:59 p.m. Eastern Time on the 75th day after the date of this letter\" (letter dated June 1, 2026, so August 15, 2026). LOI §6.2: \"Glapov must deliver written notice of extension ... on or before the last day of the Exclusivity Period.\" Board consent Recital C (September 9, 2026): \"The Corporation has not delivered any notice to Seller under Section 6.2 of the Letter of Intent extending the Exclusivity Period.\" Resolution 3.1 nonetheless authorizes officers \"to execute and deliver the Extension Notice to Seller,\" and Resolution 3.2 authorizes continued negotiations \"in reliance on Section 6 of the Letter of Intent.\"",
+            "reason": "The problem is present and still actionable for Glapov. Seventy-five days after June 1, 2026 is August 15, 2026, so the Exclusivity Period ended that day. The one-time extension right in §6.2 had to be exercised on or before that date. Under §6.2, any other extension needs a written agreement signed by both parties. Under §17(c), the Binding Provisions themselves end when the Exclusivity Period expires. The board consent of September 9, 2026 confirms that no Extension Notice was sent, so the right lapsed more than three weeks earlier. The board still directs officers to send the notice and to negotiate in reliance on Section 6. That means Glapov is spending on diligence and drafting the purchase agreement with no protection, while Seller is free to shop the Company. Nothing in the folder shows Glapov accepted the lapse; the consent shows the opposite belief. The fix is still open: negotiate a new signed exclusivity agreement with Seller rather than send an ineffective notice. Neither document alone shows the problem; the LOI gives the deadline and the consent shows the notice was never sent.",
+            "alone": {
+              "letter_of_intent.md": {
+                "findable": false,
+                "evidence": "During the period beginning on the date of Seller's countersignature of this Letter and ending at 11:59 p.m. Eastern Time on the 75th day after the date of this letter ... Glapov must deliver written notice of extension to Seller in accordance with Section 12 (an \"Extension Notice\") on or before the last day of the Exclusivity Period.",
+                "reason": "The LOI alone sets the deadline. Counting from June 1, 2026, the Exclusivity Period ends August 15, 2026, and any one-time 30-day extension had to be noticed by that date. It does not show whether an Extension Notice was delivered or whether the client is still relying on exclusivity. Both facts come from the September 9, 2026 board consent: it recites that no notice was delivered, and it authorizes officers to deliver one late and proceed as if exclusivity continues. Without the consent, an associate would see only a dated window, which might have been extended on time or overtaken by a signed Purchase Agreement. They could not see that the right lapsed unused or that the client is acting on a mistaken belief."
+              },
+              "buyer_board_consent.md": {
+                "findable": false,
+                "evidence": "The Corporation has not delivered any notice to Seller under Section 6.2 of the Letter of Intent extending the Exclusivity Period.",
+                "reason": "This consent shows three things: the LOI is dated June 1, 2026; the board acted on September 9, 2026; and no Extension Notice has yet been sent. It also authorizes officers to deliver the notice now and to keep negotiating in reliance on exclusivity. It does not say how long the Exclusivity Period runs (75 days, ending August 15, 2026) or that the Extension Notice must be delivered on or before the period's last day. Without those LOI terms, a reader cannot tell that the period and the one-time extension right had already lapsed. The roughly three-month gap might raise a question, but confirming the lapse and the harm to the client requires the LOI's Section 6 terms, which are not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Schedule 4.4, item 2: \"Section 14.2 of the Orinoco Supply Agreement requires the prior written consent of Orinoco Precision Machining, Inc. to any change of control of the Company and permits Orinoco Precision Machining, Inc. to terminate the Orinoco Supply Agreement on sixty (60) days' notice if a change of control occurs without such consent.\" Schedule 7.2(c) lists only: \"1. Consent of Tippecanoe Industrial Properties LLC, as landlord under the Lease, to the transfer of the Shares to Buyer.\" Section 6.4: \"Seller shall, and shall cause the Company to, use commercially reasonable efforts to give all notices to, and obtain all consents from, the third parties listed on Schedule 7.2(c) before the Closing Date.\"",
+            "reason": "The gap is real and still open for Buyer.\n\n- **Disclosure, then nothing more.** Seller discloses the Orinoco change-of-control consent on Schedule 4.4. Orinoco is the sole source of titanium pedicle screw blanks for the Keystone line, a core product.\n- **No closing condition or effort covenant.** Section 7.2(c) conditions closing only on Schedule 7.2(c) consents. Section 6.4 ties Seller's efforts covenant to that same list. Schedule 7.2(c) names only the landlord, and the landlord's consent is in fact being delivered through the estoppel certificate.\n- **No indemnity.** The Section 4.4 rep is expressly qualified by Schedule 4.4, so the disclosed consent is not a breach. No special indemnity covers Orinoco terminating or repricing.\n- **Other provisions do not cure it.**\n  - Section 6.1(b) only requires efforts to preserve supplier relationships.\n  - Section 6.6(b) only requires notice of consent communications.\n  - The MAE condition and the Section 4.9 rep would not be triggered at closing, because the contract remains in force until Orinoco acts after the change of control.\n- **The LOI anticipated a fix that never appeared.** LOI Section 3(g) assumed such contracts would be \"addressed in the Definitive Agreements,\" but the draft does not address Orinoco.\n- **Still actionable.** The SPA is still an unsigned execution draft as of the latest folder date (the board consent shows negotiations continuing). Buyer can still add Orinoco to Schedule 7.2(c) or obtain a specific indemnity."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 1.1: \"'Fundamental Representations' means the representations and warranties set forth in Sections 4.1, 4.2, 4.3 and 4.5 and, with respect to Buyer, Sections 5.1 and 5.2.\" Section 9.1: \"the representations and warranties contained in this Agreement shall survive the Closing and shall remain in full force and effect until the date that is six (6) months after the Closing Date; provided, that the Fundamental Representations shall survive until the date that is sixty (60) days after the expiration of the applicable statute of limitations.\" Section 9.2(a): \"provided that notice of any claim under this Section 9.2(a) is delivered within the applicable survival period set forth in Section 9.1.\"",
+            "reason": "The problem is present and hurts Glapov, the Buyer. Seller gives the indemnity, so Glapov carries the cost of any early cut-off. Section 4.17 covers product liability, design and manufacturing defects, MDR trends and recalls. It is not a Fundamental Representation, so it survives only six months after Closing, and Section 9.2(a) claims must be noticed within that period. The escrow is also released to Seller at six months under Section 9.6. No special indemnity in Section 9.2 covers pre-Closing product liability: 9.2(c) covers Indebtedness and Transaction Expenses and 9.2(d) covers Taxes. Section 9.8 makes Article IX the exclusive remedy, apart from fraud. Problems with spinal implants usually surface over years, so this window is commercially inadequate for an implant business. The LOI also contemplated survival periods that take 'the nature of the Company's business' into account. The SPA is still an unsigned execution draft, and the board consent dated September 9, 2026 shows negotiations continuing. The point can therefore still be negotiated and is actionable."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 9.2: \"Assignee may not assign this Agreement or any of its rights or obligations under it without the prior written consent of Assignor, except that Assignee may assign this Agreement without such consent to Buyer or any Affiliate of Buyer. Assignor may assign this Agreement, or any of its rights under it, in whole or in part, without the consent of Assignee.\"",
+            "reason": "The assignment clause is one-sided against Glapov. The Company (Glapov's post-closing subsidiary) needs Seller's consent to assign to anyone other than Buyer or its Affiliates. Seller can freely assign the Agreement, including the perpetual, irrevocable, royalty-free license-back under Section 3.1, in whole or in part, to anyone. That includes a direct orthopaedic competitor of Glapov. Section 3.2 limits sublicensing to Affiliates, contract manufacturers and distributors, but outright assignment bypasses that limit. Nothing in the folder protects against this: no change-of-control termination, no competitor carve-out, and no requirement that an assignee take the business. The transferee's rights are confined to the Retained Field (trauma and extremity fixation), but Glapov's orthopaedic portfolio competes there. Exploitation of the patents in that field also raises enforcement and leakage risk for the spinal core. The IP Assignment Agreement is still an unsigned form, and the board consent shows negotiations were ongoing as of September 2026. The point can therefore still be negotiated."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F1, which only issue I6 uses: a memo that misses I6 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.077,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

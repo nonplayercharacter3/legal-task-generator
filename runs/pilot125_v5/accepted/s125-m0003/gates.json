@@ -1,0 +1,146 @@
+{
+  "matter_id": "s125-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 2.3(c): Buyer assumes \"all liabilities and obligations of Seller under or relating to the Assigned Contracts, whether arising before or after the Closing\"; Section 9.3(b): Buyer shall indemnify the Seller Indemnitees for Losses arising out of \"any Assumed Liability\"; Section 9.5(a): \"The aggregate amount of all Losses for which Seller is liable for claims under Section 9.2(a) shall not exceed 12% of the Purchase Price ($2,208,000).\"",
+            "reason": "The three provisions do interact as described, and the result falls on Stolaix. Section 2.3(c) makes Stolaix assume Paisourt's pre-Closing liabilities under the assigned customer rental contracts, including damage, injury and delivery-default claims. Section 9.2(d) then excludes Assumed Liabilities from Seller's indemnity. Section 9.3(b) makes Stolaix indemnify Paisourt for those liabilities. The only cap and deductible, in Section 9.5(a), apply to Seller's claims under Section 9.2(a). Nothing caps Stolaix's obligation under Section 9.3(b). Section 2.4 does not carve pre-Closing contract claims back out as Excluded Liabilities. The term also departs from LOI paragraph 3, which limited assumption to obligations under assigned customer contracts \"arising after Closing only\" and left pre-Closing property damage, personal injury and delivery-default claims with Seller. The LOI was non-binding, and Section 11.9 makes the APA prevail, so the LOI does not cure the problem. The issue is still actionable. Closing occurred on October 1, 2026, and the exposure continues. Nothing in the folder shows that a pre-Closing claim has already been paid or that Stolaix has accepted a result. Stolaix can still pursue an amendment under Section 11.8, or rely on Section 9.2(a) and the contract representations where it can."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "APA Section 9.5(b): \"The limitations set forth in Section 9.5(a) shall not apply to Losses based upon, arising out of, with respect to or by reason of (i) Fraud, (ii) any inaccuracy in or breach of any Fundamental Representation, or (iii) any IP Infringement Claim.\" APA Section 1.1: \"'Transferred IP' has the meaning given to that term in the IP Assignment Agreement.\" IP Assignment Agreement Section 1.1: \"'Transferred IP' means the registered trademarks and domain names listed in Schedule A, together with...\"",
+            "reason": "The problem is present and real for Stolaix, which as Buyer is the indemnified party. The APA does not misread a definition scoped to one document: it expressly adopts the IP Assignment Agreement's definition of Transferred IP. That definition covers only the Schedule A trademarks, domain names and related rights. It does not cover the Design Library (Lumen and Driftline designs, CAD files, design copyrights) bought under APA Section 2.1(e), which is the main infringement exposure. So a third-party claim that Design Library products infringe is not an 'IP Infringement Claim' and gets no uncapped carve-out. Section 4.11 is not a Fundamental Representation. Buyer's recovery would therefore run through Section 9.2(a), subject to the $184,000 threshold and the $2,208,000 cap. Section 11.9 precedence does not help because the two documents do not conflict. Closing has occurred, but the rep survival period runs 18 months, nothing shows Buyer accepted this limitation, and the gap can still be addressed by amendment under APA Section 11.8. The issue is therefore still actionable.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Transferred IP\" has the meaning given to that term in the IP Assignment Agreement.",
+                "reason": "On its own, the APA shows that the Section 9.5(b) carve-out for uncapped IP Infringement Claims depends on 'Transferred IP', and that this term is defined only by reference to the IP Assignment Agreement. It also shows that Section 4.11 is not a Fundamental Representation. A careful associate could therefore see that the scope of the uncapped protection is set by a document they do not have, and could flag it for checking. Read alone, though, the carve-out looks protective, and nothing in the APA suggests that 'Transferred IP' leaves out the Design Library under Section 2.1(e). The actual harm only appears from the IP Assignment Agreement's Section 1.1, which limits Transferred IP to registered trademarks and domain names. That harm is that Design Library infringement claims fall back under the $2,208,000 cap through Sections 9.2(a) and 4.11. That document is not available here."
+              },
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "\"Transferred IP\" means the registered trademarks and domain names listed in Schedule A, together with: ...",
+                "reason": "On its own, this document shows only that \"Transferred IP\" is narrowly defined as the scheduled registered trademarks and domain names, plus related goodwill, rights and accounts. That is ordinary for a short-form IP assignment and does not hurt the client by itself. The document does not mention the APA Section 9.5(b) 12% cap or its uncapped carve-out for \"IP Infringement Claims\" keyed to \"Transferred IP\". It also does not mention the list of Fundamental Representations that leaves out Section 4.11, the $2,208,000 cap amount, or the Design Library (Lumen and Driftline designs, CAD files, design copyrights) bought under APA Section 2.1(e). Section 10.1 only refers generally to the APA's Article IX remedies. An associate reading this document alone would see a narrow definition but could not tell that it removes the main infringement risk from the uncapped indemnity. That depends on the APA."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Seller Note §7.1(f): \"Maker undergoes a Change of Control without the prior written consent of Holder\"; Change of Control clause (b): \"any Person or group of Persons acting in concert acquires control of Parent, directly or indirectly, whether by merger, consolidation, purchase or issuance of equity interests, or otherwise.\" Key Employee Agreement Recital C: \"On September 28, 2026, Parent entered into an Agreement and Plan of Merger with Thornquist Capital Partners, L.P. ... Parent will survive as a wholly owned subsidiary of Thornquist and its affiliated investment funds (the \"Parent Merger\"). The Parent Merger is expected to close in the first quarter of 2027.\" Section 4.2 adds: \"the Company shall pay Executive a cash retention bonus of $250,000 ... if the Parent Merger closes while Executive is employed by the Company.\"",
+            "reason": "Stolaix (the client) is the Maker and bears the Change of Control default risk. The Parent Merger was signed three days before the Note was issued. It will make Thornquist the 100% owner of Parent, which is conclusively \"control\" of Parent under clause (b) of the Change of Control definition. Under §7.1(f) that is an Event of Default unless Holder (Paisourt) consents in writing first. The default has no cure period, and §7.2 lets Holder accelerate the full $4.6M by written notice, subject only to the §8.5 standstill. Nothing in the folder records Paisourt's consent or any carve-out for the merger, and no other document addresses the point: not the APA, the board consent, or the Note itself. The merger is expected to close in Q1 2027, after the latest folder date (Oct 1, 2026). The client can therefore still seek Holder's consent or an amendment before closing. The problem is real and still actionable.",
+            "alone": {
+              "seller_promissory_note.md": {
+                "findable": false,
+                "evidence": "(f) Maker undergoes a Change of Control without the prior written consent of Holder; or",
+                "reason": "The Note by itself shows the Change of Control definition, which covers any acquisition of control of Parent (Stolaix Holdings, Inc.). It also shows that a Change of Control without Holder's consent is an Event of Default under 7.1(f), and that 7.2 lets Holder accelerate the full $4,600,000. These are standard protective terms for a seller. The Note does not mention any pending merger, the Thornquist transaction, or any planned change in ownership of Parent or Maker. An associate reading only this Note would see a standard change-of-control default, not a live risk that the client is about to trigger it. The fact that makes it a problem, the signed Parent Merger expected to close in Q1 2027 with no Holder consent, comes from the key employee agreement."
+              },
+              "key_employee_agreement_okonjo_vail.md": {
+                "findable": false,
+                "evidence": "On September 28, 2026, Parent entered into an Agreement and Plan of Merger with Thornquist Capital Partners, L.P., ... Under that agreement, the merger subsidiary will merge with and into Parent, and Parent will survive as a wholly owned subsidiary of Thornquist and its affiliated investment funds (the \"Parent Merger\").",
+                "reason": "This agreement shows that a change of control of Stolaix Holdings, Inc. is pending: Recital C records the September 28, 2026 merger agreement with Thornquist and the expected Q1 2027 closing, and Section 4.2 pays a retention bonus if that merger closes. It does not mention the Seller Note at all. It does not say that the Note contains a change-of-control Event of Default, that Paisourt's consent is required, or that acceleration of $4,600,000 is a possible remedy. The only reference to the deal with Paisourt is the Purchase Agreement, and nothing here imposes a consent requirement on a change of control of Parent. Section 12.3 even says the Parent Merger does not by itself terminate this agreement. A careful associate reading this document alone would see a pending merger but would have no basis to recognize the default risk to the client. That risk depends on the Note's Section 7.1(f) and its Change of Control definition, which are not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 9.1: \"Holder may sell, assign, transfer, negotiate, participate or pledge this Note, in whole or in part, and all or any of its rights under this Note, at any time and from time to time, without the consent of Maker, including to any Person. The rights transferred include Holder's rights to receive the reports, statements, certificates and other information under Section 5 and its rights and remedies under Section 7.\" Section 5.1 requires monthly delivery of financial statements, a \"rental utilization report\" by product category and warehouse, and \"a list of the twenty-five largest customers of Maker by rental revenue.\"",
+            "reason": "The problem is present and still actionable for Stolaix, which is the Maker and so bears the Section 5 reporting duties. Section 9.1 lets Paisourt transfer the Note, together with those information rights and the Section 7 acceleration rights, to any Person without Stolaix's consent. Nothing in the folder cures this. (1) The Note has no confidentiality covenant binding Holder or a transferee, and no carve-out barring transfers to competitors. (2) APA Section 6.7 (confidentiality) and Section 6.8 (non-compete) bind only Seller, its Affiliates and its shareholders, not an unaffiliated transferee. (3) APA Section 11.5's consent requirement covers assignment of rights under the APA, not the Note, and Section 11.9's precedence clause therefore has no conflicting APA term to apply. (4) The LOI and board consent describe the Note only as unsecured and subordinated, and do not suggest that free transferability to competitors was intended. As a result, a competing event rental company could take the Note and receive Stolaix's monthly utilization and top-customer data until October 2030, while holding default and acceleration rights. The Note was issued October 1, 2026, with reporting running through 2030. Stolaix can still raise the point, for example by seeking an amendment adding transfer restrictions or confidentiality undertakings, or by managing what is delivered."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F6, which only issue I2 uses: a memo that misses I2 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.08,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
