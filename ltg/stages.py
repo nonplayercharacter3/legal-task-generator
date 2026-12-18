@@ -214,12 +214,19 @@ def judge(client: ModelClient, response: str, rubric: Rubric) -> dict[str, bool]
 
 def judge_with_reasons(client: ModelClient, response: str, rubric: Rubric) -> tuple[dict[str, bool], dict[str, str]]:
     """Each criterion's grade, and the judge's reason for it ("" when it gave none)."""
-    payload = {
-        "response": response,
-        "criteria": [{"id": c.id, "text": c.text, "kind": c.kind, **({"grading_hints": c.hints} if c.hints else {})} for c in rubric.criteria],
-    }
-    out = call_json(client, "judge", prompts.JUDGE, render_input(payload))
-    rows = [r for r in out.get("results", []) if "id" in r]
+    def ask(criteria):
+        payload = {
+            "response": response,
+            "criteria": [{"id": c.id, "text": c.text, "kind": c.kind, **({"grading_hints": c.hints} if c.hints else {})} for c in criteria],
+        }
+        return [r for r in call_json(client, "judge", prompts.JUDGE, render_input(payload)).get("results", []) if "id" in r]
+
+    rows = ask(rubric.criteria)
+    # s38-m0003, s120-m0001: the judge left trailing negative criteria out of its reply and the gold failed them.
+    # Ask once more for the skipped ones; a criterion still missing after that counts as failed.
+    answered = {r["id"] for r in rows}
+    if skipped := [c for c in rubric.criteria if c.id not in answered]:
+        rows += [r for r in ask(skipped) if r["id"] not in answered]
     negative = {c.id for c in rubric.criteria if c.kind == "negative"}
     # Round 15: the judge set `pass` on a negative criterion against its own reason ("does not make this claim").
     # It now reports only whether the claim is made, and code turns that into the grade; no `claim_made` fails.

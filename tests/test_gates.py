@@ -316,6 +316,29 @@ def test_code_not_the_judge_grades_a_negative_criterion():
     assert grades == {"C1": True, "C8": False, "C9": False} and "no claim_made" in reasons["C8"]
 
 
+def test_judge_is_asked_again_for_criteria_it_skipped():
+    """s38-m0003, s120-m0001: the judge's reply on a complete gold left out the trailing negative criteria, which then
+    counted as failed. The skipped ones are asked once more; only a criterion still missing after that fails."""
+    from ltg.stages import judge_with_reasons
+
+    rubric = Rubric([Criterion("C1", "finds I1", "issue", "I1"), Criterion("C2", "claims X", "negative", "F1"), Criterion("C3", "claims Y", "negative", "F2")])
+
+    class Judge:
+        def __init__(self, replies):
+            self.replies, self.asked = replies, []
+
+        def complete(self, role, system, user):
+            self.asked.append([c["id"] for c in extract_input(user)["criteria"]])
+            return json.dumps({"results": self.replies.pop(0)})
+
+    j = Judge([[{"id": "C1", "pass": True}], [{"id": "C2", "claim_made": False}, {"id": "C1", "pass": False}]])
+    grades, reasons = judge_with_reasons(j, "memo", rubric)
+    assert j.asked == [["C1", "C2", "C3"], ["C2", "C3"]]
+    assert grades == {"C1": True, "C2": True, "C3": False} and reasons["C3"] == "skipped by the judge"
+    j = Judge([[{"id": "C1", "pass": True}, {"id": "C2", "claim_made": False}, {"id": "C3", "claim_made": True}]])
+    assert judge_with_reasons(j, "memo", rubric)[0] == {"C1": True, "C2": True, "C3": False} and len(j.asked) == 1
+
+
 def _fact_ledger():
     from ltg.schema import Ledger
 
