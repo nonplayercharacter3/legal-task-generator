@@ -1,0 +1,120 @@
+{
+  "matter_id": "s509-m0001",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I5\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I5"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "APA Section 9.5(c): \"The aggregate amount of all Losses for which Buyer shall be liable under Section 9.3 shall not exceed the Cap; provided, that the Cap shall not apply to Losses arising under Section 9.3(b) or to Losses arising out of Fraud by Buyer.\" IP Assignment Agreement Section 6.2: \"The obligations of Assignee under this Section 6 are subject to the limitations set forth in Article IX of the Purchase Agreement and shall constitute Assumed Liabilities for all purposes of the Purchase Agreement.\"",
+            "reason": "Laibis (Buyer/Assignee) is the indemnitor under both provisions, so any open-ended exposure falls on the client. Section 6.1 of the IP Assignment makes Laibis indemnify Supeisk for Losses from post-closing exploitation of the Assigned IP. That expressly includes third-party infringement claims that name Supeisk as the former owner of the heartworm and FeLV/FIV patents. Section 6.2 appears to cap this by adopting APA Article IX limitations. But it also deems the indemnity an Assumed Liability. That pulls it into APA Section 9.3(b), and Section 9.5(c) expressly carves 9.3(b) out of the Cap. The two documents do not conflict, so the APA 11.13 precedence clause does not help. The Article IX limitations, applied as written, leave this indemnity uncapped. Nothing else in the folder limits it. The IP Assignment was signed at the November 30, 2026 closing, but the exposure is ongoing and forward-looking, not a lapsed window. It therefore remains actionable: Laibis can seek a clarifying amendment and should account for the exposure when defending or negotiating any Seller claim.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "9.5(c) Buyer Limitations. The aggregate amount of all Losses for which Buyer shall be liable under Section 9.3 shall not exceed the Cap; provided, that the Cap shall not apply to Losses arising under Section 9.3(b) or to Losses arising out of Fraud by Buyer.",
+                "reason": "The APA alone shows only that Buyer's indemnity for Assumed Liabilities (Section 9.3(b)) is uncapped. That is a market-standard carve-out. As defined in Section 2.3(a), Assumed Liabilities are limited to ordinary trade payables, post-closing obligations under Assigned Contracts, and post-closing operation of the Business. Nothing in the APA makes a Buyer indemnity of Seller for post-closing exploitation of the Assigned IP (for example, third-party patent claims against Seller as former owner) an Assumed Liability. That link comes only from IP Assignment Agreement Section 6, which deems those obligations Assumed Liabilities. One could argue such claims arise from Buyer's post-closing operation under 2.3(a)(iii). But the APA contains no Buyer indemnity running to Seller for IP exploitation, so an associate could not see the unlimited IP-related exposure without the other document. Section 11.13 (ancillary controls) only hints that ancillaries may alter the APA terms. It does not reveal the problem."
+              },
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "The obligations of Assignee under this Section 6 are subject to the limitations set forth in Article IX of the Purchase Agreement and shall constitute Assumed Liabilities for all purposes of the Purchase Agreement.",
+                "reason": "On its own, this document shows that Buyer (Assignee) gives Seller a broad indemnity for post-Effective Date exploitation of the Assigned IP. That includes third-party infringement Actions naming Seller as former owner of record (Section 6.1). Section 6.2 makes the indemnity both 'subject to the limitations set forth in Article IX' and an 'Assumed Liability.' Read alone, Section 6.2 suggests the indemnity is capped by the APA. The document does not show that APA Section 9.5(c) removes Losses under Section 9.3(b) (Buyer's Assumed Liabilities indemnity) from the 12% Cap. Without that, an associate cannot tell that calling the obligation an Assumed Liability takes it outside the cap. A careful reader might sense that the label could matter, but the fact that makes the exposure unlimited is only in the Purchase Agreement."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 12.3: \"Provider may assign this Agreement or delegate any of the Services to any Person without the consent of Recipient, upon written notice to Recipient. Recipient may not assign this Agreement or any of its rights or obligations under it without the prior written consent of Provider.\"",
+            "reason": "The problem is present and still actionable for Laibis, the Recipient. Section 12.3 lets Supeisk assign the whole TSA, or delegate any Service (including LIMS hosting and Data Migration), to any Person on notice alone. The clause has no competitor carve-out and does not say that Provider stays liable after an assignment. Laibis, by contrast, needs Provider's consent to assign. Under the TSA, Provider holds Business Data, which includes customer lists, test results and pricing. The existing protections are weak against a third party: (1) Sections 8.2 and 9 bind only Provider and its Affiliates; (2) the APA 6.7 non-compete binds only Seller and its Affiliates, not an unaffiliated assignee or subcontractor; (3) APA 11.6 restricts assignment only of the APA; and (4) APA 11.13 makes the TSA control its own terms. So nothing in the folder cures the one-sided right. The services run to November 30, 2027, so Laibis can still seek an amendment under Section 12.9, such as a consent requirement, a competitor bar, or continued Provider liability for delegates."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Escrow Agreement §14.1–14.2: \"This Agreement, and any dispute relating to the Escrow Funds, including the validity or amount of any claim set forth in a Claim Notice, shall be governed by and construed in accordance with the laws of the State of New York ... Each party irrevocably and unconditionally submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York, for any Action arising out of or relating to this Agreement or to any dispute relating to the Escrow Funds, including the validity or amount of any claim set forth in a Claim Notice.\" APA §11.10: \"Each Party irrevocably and unconditionally submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware for any Action arising out of this Agreement or any Ancillary Agreement ... including any claim for indemnification under Article IX.\" APA §11.13: \"If any provision of an Ancillary Agreement conflicts with any provision of this Agreement, the Ancillary Agreement controls over this Agreement as to matters set forth in that Ancillary Agreement.\"",
+            "reason": "The two documents conflict, and the conflict hurts Buyer (the client). The Escrow Agreement is an Ancillary Agreement under the APA, and it was signed at Closing on November 30, 2026. It sends the validity and amount of Buyer's indemnity claims to New York law and to New York County courts exclusively. APA §11.10 sends every Article IX indemnity claim, including claims under Ancillary Agreements, exclusively to Delaware Chancery under Delaware law. Under APA §11.13 the Escrow Agreement controls for escrow matters. APA §9.7(b) requires Buyer to recover first from the Escrow Funds, then by set-off against the Seller Note, then directly from Seller. As a result, the same indemnity claim would have to be decided in New York to reach the $4.85M escrow and in Delaware to reach set-off or Seller directly. That creates a risk of duplicative suits, inconsistent rulings and forum fights over Buyer's main indemnity security. Nothing in the folder cures the conflict. Section 14 is not limited to the Escrow Agent's own rights; it expressly reaches the merits of Claim Notices. As of December 18, 2026, the 18-month escrow and the claims period are still running. Buyer can still act, for example by negotiating an amendment under Escrow Agreement §15.2 or a clarifying side letter.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "Section 14.1: \"This Agreement, and any dispute relating to the Escrow Funds, including the validity or amount of any claim set forth in a Claim Notice, shall be governed by and construed in accordance with the laws of the State of New York...\"; Section 14.2: \"Each party irrevocably and unconditionally submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York...\"",
+                "reason": "On its own, the Escrow Agreement shows that New York law and exclusive New York County jurisdiction reach beyond escrow mechanics to the merits of Buyer's indemnity claims, meaning their \"validity or amount.\" It also shows that those claims arise under Article IX of the Purchase Agreement (Recital B, the Claim Notice definition). That is unusual drafting worth noting, but it is not a conflict by itself, since escrow agents commonly require New York law. The harm depends on facts found only in the APA: that APA Sections 11.9 and 11.10 send Article IX indemnity claims, including those under Ancillary Agreements, to Delaware law and the exclusive jurisdiction of Delaware Chancery, and that APA Section 11.13 makes the Ancillary Agreement control. This document never says what law or forum the APA chooses. Without the APA, an associate cannot see that the same indemnity claim would have to be split between two exclusive forums under two governing laws."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "11.10: \"Each Party irrevocably and unconditionally submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware for any Action arising out of this Agreement or any Ancillary Agreement ... including any claim for indemnification under Article IX.\" 11.13: \"If any provision of an Ancillary Agreement conflicts with any provision of this Agreement, the Ancillary Agreement controls over this Agreement as to matters set forth in that Ancillary Agreement.\"",
+                "reason": "The APA by itself shows Delaware law (11.9) and exclusive Delaware Chancery jurisdiction (11.10), including for indemnity claims. It also shows that Ancillary Agreements, including the Escrow Agreement, override the APA on matters they address (11.13), and that indemnity Losses are paid first from the Escrow Funds under the Escrow Agreement (9.7(b)). Nothing in the APA says the Escrow Agreement picks New York law or New York courts, or that its forum clause covers the validity or amount of Claim Notice claims. Without the Escrow Agreement's Section 14, an associate would see a consistent Delaware regime, with at most a general concern that some ancillary document might override it. The actual split between New York and Delaware, which creates the duplicative-proceedings harm to Buyer, appears only in the document not provided."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Seller Note §4.1: \"As used in this Note, 'Set-off Amount' means an amount that a Buyer Indemnitee is entitled to recover from Holder under Article IX of the Purchase Agreement, where that amount has been either (a) agreed in writing by Holder, or (b) awarded to Maker or another Buyer Indemnitee by a final, non-appealable judgment...\" The APA defines it differently in §1.1: \"'Set-off Amount' means any amount claimed in good faith by Buyer in a Claim Notice.\" APA §9.8 says: \"Buyer may withhold any Set-off Amount from any payment of principal or interest due under the Seller Note.\" APA §11.13 says: \"the Ancillary Agreement controls over this Agreement as to matters set forth in that Ancillary Agreement.\" Seller Note §7.1(a) makes it an Event of Default if \"Maker fails to pay any installment of principal, or any payment of interest, under this Note when due.\"",
+            "reason": "This does not rely on reading a definition scoped to one document into the other. The Note's own operative terms decide what Maker may deduct from Note payments, and the APA's precedence clause (§11.13) makes the Note control on its subject matter. Note §4.2 lets Maker reduce a payment only by an amount Holder has agreed in writing or a court has awarded by final, non-appealable judgment. Note §8.3 makes the payment obligation \"absolute and unconditional.\" So if Buyer (our client, the Maker) withholds a payment for a disputed, pending indemnity claim, relying on APA §9.8 and its good-faith claim definition, it commits a payment default under §7.1(a). There is no grace period. Holder can then accelerate the full balance under §7.2, charge the 2% Default Rate and recover its collection costs. The withhold-while-disputing leverage the APA appears to give Buyer does not work, and Buyer must keep paying while it litigates. The first interest payment is due February 28, 2027, so the issue is live and actionable: Buyer can seek an amendment to the Note or avoid relying on APA §9.8.",
+            "alone": {
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "\"Set-off Amount\" means an amount that a Buyer Indemnitee is entitled to recover from Holder under Article IX of the Purchase Agreement, where that amount has been either (a) agreed in writing by Holder, or (b) awarded to Maker or another Buyer Indemnitee by a final, non-appealable judgment of a court of competent jurisdiction ... (Section 4.1); Maker fails to pay any installment of principal, or any payment of interest, under this Note when due ... (Section 7.1(a))",
+                "reason": "The Note alone shows a narrow set-off right. Maker may reduce payments only for amounts Holder has agreed in writing or a final, non-appealable judgment has awarded. Any short payment is an Event of Default under 7.1(a), which allows acceleration under 7.2. An associate could see that Buyer cannot withhold for pending indemnity claims. Standing alone, though, that is an ordinary negotiated term, not a defect. The actual problem depends on the APA, which this document does not show: APA 1.1 gives 'Set-off Amount' a broader meaning (amounts claimed in good faith in a Claim Notice), APA 9.8 appears to let Buyer withhold such amounts from Note payments, and APA 11.13 makes the Ancillary Agreement control. The Note says APA definitions apply only to terms the Note does not define, and it never mentions a conflicting APA definition or withholding right. So the inconsistency, and the risk that Buyer relies on APA 9.8 and triggers a default and acceleration, cannot be seen from this document alone."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Set-off Amount\" means any amount claimed in good faith by Buyer in a Claim Notice. ... 9.8 Right of Set-off. Buyer may withhold any Set-off Amount from any payment of principal or interest due under the Seller Note ... 11.13 Ancillary Agreements. If any provision of an Ancillary Agreement conflicts with any provision of this Agreement, the Ancillary Agreement controls over this Agreement as to matters set forth in that Ancillary Agreement.",
+                "reason": "Read alone, the APA helps Buyer. It defines 'Set-off Amount' broadly (any amount claimed in good faith in a Claim Notice). Section 9.8 lets Buyer withhold such amounts from Seller Note payments, and says good-faith exercise is not a breach. Section 11.13 shows that an Ancillary Agreement would control in a conflict, and an associate might note this as a general risk. But the APA does not show that the Seller Note defines 'Set-off Amount' more narrowly (agreed by Holder or awarded by final non-appealable judgment). It also does not show that the Note treats non-payment as an Event of Default allowing acceleration of the $6,000,000. Both the conflict and the harm to Buyer come from the Seller Note, which was not provided."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": false,
+            "evidence": "APA §1.1: \"'General Survival Date' means the date that is fourteen (14) months after the Agreement Date.\" APA §9.1: \"The representations and warranties contained in this Agreement, other than the Fundamental Representations, shall survive the Closing until the General Survival Date... No claim for indemnification under Section 9.2(a) or Section 9.3(a) may be asserted unless a Claim Notice describing it is delivered on or before the expiration of the applicable survival period.\" Seller Note heading: \"Issue Date: November 30, 2026\" and §1.2: \"Maker issues this Note on November 30, 2026, which is the Closing Date under the Asset Purchase Agreement.\"",
+            "reason": "findable from asset_purchase_agreement.md alone, so it does not need two documents",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": true,
+                "evidence": "\"General Survival Date\" means the date that is fourteen (14) months after the Agreement Date. ... \"Agreement Date\" means March 9, 2026. (Sec. 1.1); \"The Parties acknowledge that the Closing is conditioned on the transfer or reissuance of the CVB Licenses under Section 7.1(c). Accordingly, the Closing Date is not fixed as of the Agreement Date.\" (Sec. 3.1); \"if the Closing has not occurred on or before December 31, 2026 (the \"Outside Date\")\" (Sec. 8.1(b)); \"No claim for indemnification under Section 9.2(a) ... may be asserted unless a Claim Notice describing it is delivered on or before the expiration of the applicable survival period.\" (Sec. 9.1)",
+                "reason": "From the APA alone, an associate can see the core defect. The general-representation survival period runs from signing (March 9, 2026 to May 9, 2027), not from Closing. Closing is expressly uncertain because it depends on CVB license transfer, and it could slip to the December 31, 2026 Outside Date. So every month of delay comes out of Buyer's post-closing window to find and claim breaches. At the Outside Date, only about 4 months 9 days would remain. That window covers the reps on product quality and recalls, receivables, contracts and the reference laboratory. Section 9.1 bars claims not noticed by then, which plainly hurts Buyer as the indemnified party. What this document does not show: (1) the actual Closing Date of November 30, 2026, which comes from the Seller Note and is needed for the exact 5-month-9-day figure; (2) the LOI's agreed 18-months-after-Closing survival, which shows a departure from the deal terms; and (3) that the Escrow Agreement's 18-month hold does not extend survival. These sharpen the issue, but the structural gap and its harm to the client are visible on the face of the APA."
+              },
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "Maker issues this Note on November 30, 2026, which is the Closing Date under the Asset Purchase Agreement dated as of March 9, 2026, between Holder, as Seller, and Maker, as Buyer",
+                "reason": "The Note establishes the Closing Date (November 30, 2026) and the APA date (March 9, 2026). It also ties set-off to amounts recoverable under Article IX of the Purchase Agreement. It does not say how long representations survive or when claims must be made. It never mentions a General Survival Date, the 14-months-after-Agreement-Date measure, or the APA Section 9.1 claim-notice deadline. Without the APA's survival terms, an associate reading only this Note cannot see that the claim window ends about five months after Closing. The Note supplies only the Closing date half of the problem."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}
