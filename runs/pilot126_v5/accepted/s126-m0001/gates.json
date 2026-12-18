@@ -1,0 +1,176 @@
+{
+  "matter_id": "s126-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 7,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 14.1: \"Licensor may assign this Agreement, or any of its rights or obligations under it, in whole or in part, to any person without the consent of Licensee, provided that Licensor gives Licensee written notice following the assignment.\" By contrast: \"Licensee may not assign or transfer this Agreement ... without the prior written consent of Licensor.\"",
+            "reason": "Section 14.1 lets Kogein (the Licensor) assign the whole Agreement, or parts of it, to anyone without Zovath's consent. Zovath only gets notice after the assignment. Zovath itself needs Kogein's prior written consent to assign, and under Section 14.2 even a change of control at Zovath counts as an assignment. Nothing else in the folder limits Kogein's right. The SOW, the Quality Agreement and the Side Letter do not address assignment, and the Side Letter states that the License Agreement otherwise remains unchanged. The Agreement is in force, so this is not a lapsed issue. The risk falls on Zovath. Kogein could transfer the hosting of Zovath's Customer Data, the support obligations and the SLA commitments to a weaker or competing entity. Zovath would have no consent right, and no termination right other than proving a breach. Zovath's only route is to renegotiate, for example by adding a consent requirement, limiting assignment to successors of the whole business, or adding a termination right if the assignee is a competitor."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "License Agreement §1.2: \"'Data Incident' has the meaning given in the Quality Agreement.\" §11.3: \"The exclusions and limitations in Sections 11.1 and 11.2 do not apply to: ... (b) Licensor's liability arising from Data Incidents; or (c) liability arising from a Party's gross negligence or willful misconduct.\" Quality Agreement §2.4: \"'Data Incident' means any unauthorized access to, or acquisition, use, disclosure, alteration, corruption, loss or destruction of, Customer Data while in the custody or control of Licensor or its Subcontractors, solely to the extent caused by the gross negligence or willful misconduct of Licensor or its Subcontractors or their respective personnel.\"",
+            "reason": "The problem is present and actionable for Zovath.\n\n- **How the provisions combine.** §1.2 of the License Agreement imports the Data Incident definition from the Quality Agreement, signed June 15, 2026. QA §2.4 limits a Data Incident to events caused by Kogein's gross negligence or willful misconduct. As a result, the Data Incident carve-out in §11.3(b) covers nothing that the gross negligence and willful misconduct carve-out in §11.3(c) does not already cover.\n- **Effect on Zovath.** A breach, corruption or loss of Zovath's lab results or animal-owner data caused by Kogein's ordinary negligence falls back under the §11.2 cap, which is 12 months' fees. The §11.1 exclusion of consequential damages also applies to that liability.\n- **Who is hurt.** The carve-out is for Kogein's liability, so narrowing it harms only Zovath, the Licensee.\n- **Nothing cures it.**\n  - The §2.3 order of precedence (Agreement over QA) does not help, because there is no conflict between the documents: the Agreement expressly adopts the QA definition.\n  - The definition is not scoped to the QA alone, so the cross-reference genuinely operates.\n  - Security Events are defined more broadly in the QA, but they are not carved out of the cap.\n- **Still actionable.** The Agreement is in force. The QA can be amended under QA §14.3 and License Agreement §17.7. The rejection letter records data-integrity failures that may give rise to claims. Nothing in the folder shows Zovath has accepted the narrowed carve-out in a way that forecloses raising it.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "1.2 \"Data Incident\" has the meaning given in the Quality Agreement. ... 11.3 The exclusions and limitations in Sections 11.1 and 11.2 do not apply to: ... (b) Licensor's liability arising from Data Incidents; or (c) liability arising from a Party's gross negligence or willful misconduct.",
+                "reason": "This agreement shows a 12-month-fees cap (11.2) and a separate carve-out for Data Incidents (11.3(b)). On its face, 11.3(b) looks protective for Zovath, since it appears to put data breach liability outside the cap regardless of fault. The document defines 'Data Incident' only by reference to a Quality Agreement that had not yet been signed (Sections 1.2 and 2.2). A careful associate could note that the scope of this carve-out depends on an outside document and should be watched. Nothing here shows that the definition is limited to gross negligence or willful misconduct. That limit is what makes (b) duplicate (c) and leaves an ordinary-negligence breach under the cap. It appears only in Quality Agreement Section 2.4, which I was not given. Without that document, neither the conflict nor the harm to Zovath can be seen."
+              },
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "2.4 \"Data Incident\" means any unauthorized access to, or acquisition, use, disclosure, alteration, corruption, loss or destruction of, Customer Data while in the custody or control of Licensor or its Subcontractors, solely to the extent caused by the gross negligence or willful misconduct of Licensor or its Subcontractors or their respective personnel.",
+                "reason": "This document shows that 'Data Incident' is defined narrowly, so breaches caused by Kogein's ordinary negligence fall outside the term. A careful reader could find that definition odd. Within the Quality Agreement, though, the term only drives Data Incident notice (Section 9.3) and a few audit and meeting triggers. The broader 'Security Event' definition separately covers all breaches, with 24-hour notice, investigation, CAPA and restoration duties, so the narrow definition causes no clear harm here. The document says nothing about a liability cap, the cap's carve-outs, or Section 1.2 of the License Agreement importing this definition. The actual problem is that the Data Incident carve-out becomes the same as the gross negligence carve-out, so ordinarily negligent breaches stay under the 12-month-fees cap. That can only be seen with License Agreement Sections 1.2, 11.2 and 11.3, which are not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SOW Section 9.1: \"This SOW, and all claims and disputes arising out of or relating to it or to the Services and Deliverables provided under it, shall be governed by and construed in accordance with the laws of the State of Texas...\" SOW Section 9.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state courts located in Travis County, Texas for any action or proceeding arising out of or relating to this SOW or to the Services and Deliverables provided under it.\" License Agreement Section 2.3: \"(a) the Statement of Work, which shall prevail with respect to the Services; (b) this Agreement...\" License Agreement Sections 16.1 and 16.2 choose Delaware law and the exclusive jurisdiction of the Wilmington courts.",
+            "reason": "The conflict is real and still actionable. The SOW sends disputes about the Services and Deliverables to Texas law and an exclusive Travis County forum. The License Agreement chooses Delaware law and exclusive Wilmington courts. Section 2.3 of the License Agreement makes the SOW prevail with respect to the Services, so the Texas clause likely controls disputes about implementation, Go-Live and acceptance. That includes the live dispute over the November 20, 2026 Rejection Notice and the disputed Milestone 3 payment. License, data, SLA and warranty claims would stay in Delaware, which creates a risk of split proceedings and inconsistent results. Austin is Kogein's home base, while Zovath is a Delaware corporation based in Ohio. Nothing in the folder cures the conflict: the Side Letter applies License Agreement Sections 16.1–16.5 only to the Side Letter itself, and Section 5.7 of the Side Letter leaves the SOW terms unchanged. Zovath has accepted nothing that settles the forum. The dispute is ongoing and no proceeding has started, so the client can still address the mismatch, for example through an amendment or in its litigation strategy.",
+            "alone": {
+              "statement_of_work_implementation.md": {
+                "findable": false,
+                "evidence": "9.1 ... shall be governed by and construed in accordance with the laws of the State of Texas ... 9.2 Each Party irrevocably submits to the exclusive jurisdiction of the state courts located in Travis County, Texas for any action or proceeding arising out of or relating to this SOW or to the Services and Deliverables provided under it.",
+                "reason": "On its own, the SOW shows that implementation, Go-Live and acceptance disputes go under Texas law to exclusive Travis County courts. It also shows that Licensor is a Texas LLC, so an associate could see that the forum is Kogein's home ground. The core problem, though, is a mismatch with the License Agreement, and nothing in the SOW reveals it. The SOW does not show that the License Agreement chooses Delaware law and Wilmington courts. It also does not show that the License Agreement's Section 2.3 lets the SOW prevail on Services. That split is what creates the risk of parallel proceedings and inconsistent results, and it can only be confirmed by reading the License Agreement."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "2.3 Order of Precedence. In the event of any conflict or inconsistency among the Transaction Documents, they shall govern in the following order of precedence: (a) the Statement of Work, which shall prevail with respect to the Services; (b) this Agreement; and (c) the Quality Agreement.",
+                "reason": "On its own, the License Agreement picks Delaware law and exclusive Wilmington courts (Sections 16.1 and 16.2). Section 2.3 lets an SOW override the Agreement for the Services, which creates a theoretical opening for a different law and forum to govern Services disputes. But this document does not show that the SOW actually picks Texas law or Travis County courts. Section 2.1 only says an initial SOW is expected around the Effective Date. Without the SOW, an associate cannot see the conflict, the split between proceedings, or that the acceptance dispute would be heard on Kogein's home ground. The problem therefore depends on the SOW's Section 9, which is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SOW Section 5.2: \"If Licensee does not deliver a Rejection Notice within ten (10) Business Days after the Go-Live Date, the Go-Live Deliverables shall be deemed accepted.\" Rejection letter, dated November 20, 2026, para. 1.2: the Go-Live Certificate \"identifies the Go-Live Date as October 26, 2026.\"",
+            "reason": "The two documents together show the lapse. October 26, 2026 is a Monday, and ten Business Days later (weekends excluded; the Veterans Day bank holiday on November 11 falls after the period) is Monday, November 9, 2026. Zovath's Rejection Notice is dated November 20, 2026, so it is late. Under SOW Section 5.2, the Go-Live Deliverables are therefore deemed accepted. Under Section 5.3, that deemed acceptance has three effects: Milestone 3 is achieved, Kogein may invoice the $212,000 Milestone 3 payment, and the 90-day Deliverables Warranty Period starts running. This takes away the Section 5.4 and 5.5 correction, re-testing and repeated-failure remedies that the letter relies on. Section 5.6 does not cure the problem, because it only provides that production use alone is not acceptance; it does not extend the rejection window. Nothing in the folder extends or waives the deadline. The point is still actionable for Zovath. Its letter expressly disputes acceptance (paras. 1.4 and 7.1), says it will treat any Milestone 3 invoice as disputed, and reserves all rights. Nothing in the folder shows Zovath paying or otherwise accepting the result. Zovath is the party bearing the notice obligation, so the late notice exposes it to Kogein asserting deemed acceptance.",
+            "alone": {
+              "statement_of_work_implementation.md": {
+                "findable": false,
+                "evidence": "If Licensee does not deliver a Rejection Notice within ten (10) Business Days after the Go-Live Date, the Go-Live Deliverables shall be deemed accepted.",
+                "reason": "The SOW by itself sets out the 10-Business-Day rejection window in Section 5.2. It also sets out the deemed-acceptance consequences in Section 5.3: the $212,000 Milestone 3 payment becomes due and the warranty period begins. That makes it a general risk an associate could flag. But the SOW contains no Go-Live Date, no Go-Live Certificate and no date for any rejection letter. So it cannot show that the window has actually lapsed or that Zovath's rejection was late. Both the certified Go-Live Date of October 26, 2026 and the November 20, 2026 rejection letter come only from the other document."
+              },
+              "rejection_letter_2026-11-20.md": {
+                "findable": false,
+                "evidence": "Kogein's Project Manager issued a Go-Live Certificate ... and identifies the Go-Live Date as October 26, 2026. ... Under Section 5.2 of the SOW, Zovath hereby rejects the Go-Live Deliverables",
+                "reason": "The letter shows that the Go-Live Date was October 26, 2026, that the rejection is dated November 20, 2026, and that the rejection is made under SOW Section 5.2. It does not say how long Zovath has to reject under Section 5.2. It also does not say that a late rejection means the deliverables are deemed accepted, triggers the $212,000 Milestone 3 payment, or starts the warranty period. The letter instead treats the rejection as valid and says Milestone 3 has not been achieved. An associate reading only this letter would see a gap of about 25 days but could not tell that the notice was late or what follows from that. Both of those points come only from SOW Sections 5.2 and 5.3."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "License Agreement §14.2: \"Any Change of Control of Licensee, or of any entity that Controls Licensee, shall be deemed an assignment of this Agreement by Licensee and requires the prior written consent of Licensor under Section 14.1. If a Change of Control occurs without Licensor's prior written consent, Licensor may terminate this Agreement by giving Licensee thirty (30) days' written notice.\" Side Letter Recital C: \"On September 4, 2026, Holdings entered into an Agreement and Plan of Merger ... with Ashcombe Animal Health Partners, L.P. ... a wholly owned subsidiary of Ashcombe will merge with and into Holdings ... The closing of that merger ... is expected to occur in January 2027.\" Side Letter §9.1: \"Except as expressly set out in this Side Letter, the License Agreement remains unchanged and in full force and effect.\"",
+            "reason": "The problem is present and still actionable. Holdings owns all of Zovath's equity, so it Controls Licensee. Under the merger, an Ashcombe subsidiary merges into Holdings and Ashcombe takes ownership. That is a Change of Control of Holdings under §1.6(a) (acquisition of more than 50% of the voting equity) and §1.6(b) (a merger in which the prior holders do not keep a majority). §14.2 therefore deems it an assignment that needs Kogein's prior written consent. The Side Letter, which Kogein countersigned, describes the merger and adds Site 3 'following the Closing', but it never grants or mentions consent under §14.2. It also says the License Agreement is otherwise unchanged. §17.7 requires waivers to be in writing and signed, so Zovath would have to rely on an implied-consent or estoppel argument, which Kogein could contest. The risk to Zovath is real. Kogein could terminate on 30 days' notice once Closing occurs, which would expose Zovath's live LIMS and give Kogein leverage in the open Go-Live acceptance dispute (Rejection Notice of November 20, 2026). Closing is expected in January 2027, after the latest date in the folder, so Zovath can still obtain express written consent before Closing.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "14.2 Change of Control. Any Change of Control of Licensee, or of any entity that Controls Licensee, shall be deemed an assignment of this Agreement by Licensee and requires the prior written consent of Licensor under Section 14.1. If a Change of Control occurs without Licensor's prior written consent, Licensor may terminate this Agreement by giving Licensee thirty (30) days' written notice.",
+                "reason": "The License Agreement alone shows a one-sided change-of-control clause that is unfavorable to Zovath: a Change of Control of Zovath or of its parent counts as an assignment, needs Kogein's consent, and lets Kogein terminate on 30 days' notice. An associate could flag that as a general risk. The specific problem, however, depends on facts found only in the side letter. That letter records that Zovath Holdings, LLC, which Controls Zovath, signed a merger agreement with Ashcombe on September 4, 2026, with Closing expected in January 2027. It also shows that the letter adds a site after Closing without obtaining or mentioning Kogein's consent. Nothing in the License Agreement identifies Zovath's parent, refers to any pending transaction, or shows that consent is missing. Without the side letter, the reader cannot see that Section 14.2 will be triggered or that Zovath faces an actual termination risk."
+              },
+              "side_letter_additional_site.md": {
+                "findable": false,
+                "evidence": "Under the Merger Agreement, a wholly owned subsidiary of Ashcombe will merge with and into Holdings, and Holdings will survive the merger.",
+                "reason": "The side letter does show several things. Holdings owns all of Licensee, Holdings has agreed to a reverse triangular merger with Ashcombe, and the letter neither gives nor mentions any consent from Kogein. It also says the License Agreement otherwise remains unchanged. What it does not show is that the License Agreement treats a change of control of Licensee or its parent as an assignment that needs Kogein's prior consent and lets Kogein terminate on 30 days' notice. That clause (Section 14.2) appears only in the License Agreement. In a reverse triangular merger the surviving entity usually does not assign anything, so a reader without the License Agreement could not conclude that the merger breaches the agreement or puts the client's license at risk."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F2, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.092,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

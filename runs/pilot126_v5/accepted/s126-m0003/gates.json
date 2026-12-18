@@ -1,0 +1,174 @@
+{
+  "matter_id": "s126-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "TSA §8.4: \"Recipient's obligations under Section 8.2 are subject to the limitations set forth in Section 9.5 of the Purchase Agreement.\" SPA §9.5(a): \"The aggregate amount of all Losses recoverable under Section 9.2(a) shall not exceed $4,150,000 (the \"Cap\"). Likewise, the aggregate amount of all Losses recoverable under Section 9.3(a) shall not exceed the Cap.\" SPA §9.5(c): \"...no other limitation as to amount shall apply to any Party's obligations under this Agreement.\" TSA §8.5: \"Provider's aggregate liability under Section 8.1 and otherwise arising out of this Agreement shall not exceed the total Service Fees paid and payable by Recipient under this Agreement.\"",
+            "reason": "Naivoun, as Recipient, gives the TSA §8.2 indemnity. Under §8.2(b) that indemnity covers third-party Actions about Company Products that Provider hauls, tests or stores, including recalls, illness and loss of organic status, except where Provider's breach or gross negligence caused the Losses. TSA §8.4 appears to cap this indemnity by pointing to SPA §9.5. But the SPA §9.5(a) Cap applies only to Losses recoverable under SPA §9.2(a) or §9.3(a), which are representation-breach claims. The §9.5(b) Basket applies only to Seller. A TSA §8.2 claim falls under neither, so the cross-reference imports no limit on amount. Meanwhile Saivurt's own exposure is capped at Service Fees under TSA §8.5. The result is lopsided against the client: Naivoun's product-related exposure is effectively unlimited while Saivurt's is capped at fees. Nothing in the folder cures this. The TSA and SPA are unsigned execution forms (dates are blank) and the outside date is March 31, 2027, so the point can still be renegotiated.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "8.4 Limitations. Recipient's obligations under Section 8.2 are subject to the limitations set forth in Section 9.5 of the Purchase Agreement.",
+                "reason": "The TSA shows that Naivoun must indemnify Saivurt for third-party product claims, including recalls and loss of organic status (Section 8.2(b)). It also shows that Saivurt's liability is expressly capped at TSA fees (Section 8.5). For Naivoun's side, Section 8.4 points to SPA Section 9.5 for the limitations. Read alone, that looks like an effective cap. The TSA does not show that SPA 9.5(a) applies only to Losses recoverable under SPA 9.2(a) or 9.3(a), or that 9.5(c) rules out any other limit on amount. Without the SPA, an associate cannot tell that the cross-reference imports no cap and leaves Naivoun's exposure unlimited. At most they could note that the two caps are drafted differently and that the cross-reference needs checking."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"The aggregate amount of all Losses recoverable under Section 9.2(a) shall not exceed $4,150,000 (the \"Cap\"). Likewise, the aggregate amount of all Losses recoverable under Section 9.3(a) shall not exceed the Cap.\" ... \"(c) No Other Limitation on Amount. The limitations set forth in Sections 9.5(a) and 9.5(b) are the only limitations on the amount of Losses for which any Party may be liable, and no other limitation as to amount shall apply to any Party's obligations under this Agreement.\"",
+                "reason": "The SPA alone shows that the Cap in Section 9.5(a) covers only claims under Sections 9.2(a) and 9.3(a), which are rep-and-warranty breaches. It also shows that Section 9.5(c) rules out any other limit on amount. Section 6.6 says only that Seller will provide hauling, testing and cold storage under the TSA, and Section 9.10(c) keeps Ancillary Agreement remedies separate. The SPA does not show that the TSA makes Naivoun indemnify Saivurt for product or third-party claims. It does not show that TSA Section 8.4 ties Recipient's indemnity to SPA Section 9.5, or that Provider's own indemnity is capped at fees. Without the TSA, an associate would see an SPA cap that is unusually narrow in scope. They could not see that Naivoun carries an uncapped TSA indemnity, or that the TSA's cross-reference fails to import a cap and leaves the two sides unequal."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Side Letter Section 3: \"For purposes of the Purchase Agreement and this Letter, the following terms have the following meanings: \"Fundamental Representations\" means the representations and warranties set forth in Sections 4.1, 4.2 and 4.3 of the Purchase Agreement and, with respect to Buyer, Sections 5.1 and 5.2 of the Purchase Agreement.\" SPA Section 1.1 defines Fundamental Representations to include \"4.14 (Environmental Matters) and 4.17 (Organic Certification)\". SPA Section 9.1 provides that \"the Fundamental Representations shall survive until six (6) years after the Closing Date ... all other representations and warranties shall survive until 12 months after the Closing Date\". SPA Section 11.12 provides: \"In the event of any conflict or inconsistency between the Side Letter and this Agreement, the Side Letter shall prevail.\"",
+            "reason": "The problem is present and actionable for Buyer. The Side Letter definition is not limited to the Side Letter. It expressly applies \"for purposes of the Purchase Agreement,\" so it directly conflicts with the SPA definition. Under SPA 11.12 the Side Letter wins. The effect is to drop the Seller's environmental rep (4.14) and organic-certification rep (4.17) out of Fundamental Representations, and Seller is the party that gives those reps. Four consequences follow for the Buyer, our client: (1) the survival period for those reps falls from six years to 12 months under SPA 9.1, which also states that the survival periods replace the statute of limitations; (2) the reps become subject to the $4.15M Cap; (3) they become subject to the $415K Basket; and (4) they lose the closing-condition standard of \"true and correct in all respects\" in SPA 7.2(a). The LOI shows the Buyer specifically meant to negotiate these reps as fundamental in light of its environmental and organic diligence. Nothing else in the folder cures the conflict. Side Letter 3's \"Organic Certification Matters\" definition and the Vermont governing-law clause in Side Letter 6 do not restore the survival period. The documents are still unsigned execution forms, and the Board's limit in 2.4(c) on changes that materially increase Buyer's exposure is also relevant. The point can therefore still be raised and fixed before signing.",
+            "alone": {
+              "seller_side_letter.md": {
+                "findable": false,
+                "evidence": "\"Fundamental Representations\" means the representations and warranties set forth in Sections 4.1, 4.2 and 4.3 of the Purchase Agreement and, with respect to Buyer, Sections 5.1 and 5.2 of the Purchase Agreement.",
+                "reason": "The Side Letter does redefine 'Fundamental Representations' 'for purposes of the Purchase Agreement and this Letter', limited to Sections 4.1–4.3. It also separately identifies Section 4.17 as the organic-certification rep. A careful associate might find it odd that a side letter restates an SPA definition, and might notice that 4.17 is left out. But this document alone does not show the harm. It does not say that the SPA's own definition also includes Sections 4.14 (Environmental) and 4.17 (Organic Certification), so nothing here shows the definition has been narrowed. It contains no survival periods (six years for Fundamental Representations versus 12 months for other reps) and no Cap. It also has no precedence clause making the Side Letter prevail over the SPA. Without SPA Sections 1.1, 9.1 and 11.12, the shortened survival period and the Cap exposure for the environmental and organic reps cannot be seen."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Fundamental Representations\" means the representations and warranties set forth in Sections 4.1 (Organization and Qualification), 4.2 (Authority; Enforceability), 4.3 (Capitalization), 4.14 (Environmental Matters) and 4.17 (Organic Certification)... | the Fundamental Representations shall survive until six (6) years after the Closing Date... | In the event of any conflict or inconsistency between the Side Letter and this Agreement, the Side Letter shall prevail.",
+                "reason": "On its own, the SPA favors Buyer here. It makes the environmental (4.14) and organic-certification (4.17) reps Fundamental, so they survive six years and sit outside the Cap and Basket. Section 11.12 tells a careful reader that the Side Letter overrides the SPA, but the SPA does not say what the Side Letter contains. The harm comes entirely from the Side Letter's narrower definition, which limits Fundamental Representations to Sections 4.1–4.3 and so cuts 4.14 and 4.17 to 12 months and puts the environmental reps under the general Cap. That definition is not in this document. An associate reading only the SPA would see protective terms and a precedence clause that should prompt a look at the Side Letter. They could not see that survival and Cap protection for the environmental and organic reps had actually been lost."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Side Letter §6.1: \"This Letter, and all claims, controversies and causes of action (whether in contract, tort or statute) relating to Organic Certification Matters, including any claim for indemnification under Article IX of the Purchase Agreement in respect of any inaccuracy in or breach of Section 4.17 of the Purchase Agreement, shall be governed by and construed in accordance with the laws of the State of Vermont.\" Side Letter §6.2: \"Each Party irrevocably and unconditionally submits to the exclusive jurisdiction of the Vermont Superior Court, Civil Division, for any Action arising out of or relating to this Letter or to any Organic Certification Matter.\" SPA §11.9: \"Each Party irrevocably and unconditionally submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware for any Action arising out of or relating to this Agreement or the Transactions.\" SPA §11.12: \"In the event of any conflict or inconsistency between the Side Letter and this Agreement, the Side Letter shall prevail.\"",
+            "reason": "The problem is present and the documents do not cure it. SPA §11.8 and §11.9 send all SPA and Transaction claims to Delaware law and the exclusive jurisdiction of the Court of Chancery. Side Letter §6 instead sends all claims relating to Organic Certification Matters to Vermont law and the exclusive jurisdiction of the Vermont Superior Court. Section 3 of the Side Letter defines Organic Certification Matters broadly, expressly including SPA §4.17 claims, and the definition applies \"for purposes of the Purchase Agreement and this Letter.\" So it is not a definition limited to the Side Letter alone. Because SPA §11.12 makes the Side Letter prevail in any conflict, Vermont law and forum control those claims. Several consequences follow for Naivoun:\n- Its claims under the organic rep (a Fundamental Representation, uncapped and the central diligence risk) must be brought in Vermont under Vermont law.\n- Related claims stay in Delaware: other rep claims, Fraud (which the SPA defines by reference to Delaware law), Seller Note set-off disputes (Note §11.2 is Delaware) and TSA claims.\n- The result is likely parallel proceedings, inconsistent outcomes and loss of the Delaware law and forum that the LOI and SPA contemplated.\nSeller, a Vermont LLC, gains a home forum. The Side Letter is still unsigned (dated \"As of [●], 2026\"), and the SPA has not been executed, so Naivoun can still negotiate this provision.",
+            "alone": {
+              "seller_side_letter.md": {
+                "findable": false,
+                "evidence": "Section 6.1: \"This Letter, and all claims, controversies and causes of action (whether in contract, tort or statute) relating to Organic Certification Matters, including any claim for indemnification under Article IX of the Purchase Agreement in respect of any inaccuracy in or breach of Section 4.17 of the Purchase Agreement, shall be governed by and construed in accordance with the laws of the State of Vermont.\" Section 6.2 also gives the Vermont Superior Court exclusive jurisdiction over any Action relating to any Organic Certification Matter.",
+                "reason": "On its own, the Side Letter shows that organic-certification claims, including SPA Section 4.17 indemnification claims, are sent to Vermont law and an exclusive Vermont forum. An associate could notice that this reaches into SPA claims. But the Side Letter never says what law or forum the SPA chooses. It does not say the SPA picks Delaware law or the Court of Chancery (SPA Sections 11.8 and 11.9). It also does not say whether the Side Letter or the SPA wins in a conflict (SPA Section 11.12). The harm depends on those facts: split proceedings, inconsistent results, and loss of the bargained-for Delaware law and forum. Read alone, Section 6 looks like an ordinary Vermont choice-of-law and forum clause, so the problem cannot be seen without the SPA."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"In the event of any conflict or inconsistency between the Side Letter and this Agreement, the Side Letter shall prevail.\" (Section 11.12); see also Section 11.8 (Delaware governing law) and Section 11.9 (exclusive jurisdiction of the Delaware Court of Chancery).",
+                "reason": "The SPA alone shows three things. It selects Delaware law and an exclusive Chancery forum for all claims arising from the SPA or the Transactions. It makes the Side Letter prevail over the SPA if they conflict. And it identifies a Side Letter \"relating to this Agreement\" without saying what that letter contains. A careful associate could flag that an unseen document can override the SPA's terms and should be reviewed. The SPA does not show that the Side Letter actually contains a Vermont governing-law and exclusive-forum clause for Organic Certification Matters and Section 4.17 indemnity claims. That content is what creates the conflict, the split proceedings and the loss of the Delaware forum. Read alone, the SPA's choice-of-law and forum provisions are consistent and favorable to Buyer. The harm depends entirely on the terms of the Side Letter."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Bill of Sale §1.1: \"'Transferred Assets' means all of Seller's right, title and interest in and to the milking, cooling, pasteurizing and bottling equipment listed on Exhibit A... The term 'Transferred Assets' excludes all livestock, feed and forage inventory.\" SPA §1.1: \"'Transferred Assets' has the meaning set forth in the Bill of Sale.\" SPA §6.4: \"At or before the Closing, Seller shall convey the Transferred Assets to the Company...\"",
+            "reason": "The problem is present and it hurts Naivoun. The SPA does not define Transferred Assets itself; it adopts the Bill of Sale definition. That definition covers only the Exhibit A equipment and expressly excludes livestock. As a result, none of the following reaches the 640-head certified-organic herd: Seller's conveyance covenant (§6.4), the title and condition rep (§4.9), the Bill of Sale delivery deliverable (§3.2(a)(ii)) or the closing condition (§7.2(b)). The herd is not separately covered anywhere else in the SPA or the ancillaries. Yet the LOI (§§2.2, 3.1(a), 9(f)) prices the $41.5M deal on the herd being contributed, and Naivoun's Board Consent (§§1.3(a), 1.8(b)) recites the herd as part of the Acquisition. Section 2.4(b) of the Board Consent also bars officers from agreeing to changes that materially reduce the assets the Company holds at Closing. The SPA's order-of-precedence clause (§11.12) does not cure this, because there is no conflict: the SPA incorporates the Bill of Sale definition rather than contradicting it. The documents are still unsigned drafts (dates are [●]) and the outside date is March 31, 2027, so the issue can still be fixed before signing.",
+            "alone": {
+              "bill_of_sale.md": {
+                "findable": false,
+                "evidence": "The term \"Transferred Assets\" excludes all livestock, feed and forage inventory.",
+                "reason": "This document shows that the Transferred Assets cover only the milking, cooling, pasteurizing and bottling equipment on Exhibit A, and that livestock is expressly carved out. It also says Section 6.4 and the Section 4.9 title rep work off this term. Nothing in it says the 640-head organic herd was meant to be part of the deal or priced into the $41.5M. Without that, excluding livestock reads as an ordinary scope choice. Exhibit A even leaves the milking parlor at a Seller location, which fits Seller keeping the herd. The harm to Naivoun only shows up when this is compared with the LOI pricing and the Board Consent recital that the herd is being acquired, and neither is in this document."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Transferred Assets\" has the meaning set forth in the Bill of Sale.",
+                "reason": "On its own, the SPA shows only that 'Transferred Assets' takes its meaning from the Bill of Sale, and that Section 6.4 (conveyance covenant) and Section 4.9 (title rep) depend on that term. Incorporating a definition from an exhibit is ordinary drafting and is not a defect in itself. The SPA never mentions a milking herd, livestock, feed or forage. Its definition of 'Business' covers processing and sale of dairy products, not milk production. Nothing in it suggests the buyer expected a herd. Seeing the problem takes two documents the associate does not have. The Bill of Sale is needed to show that the definition lists only equipment and expressly excludes livestock. The LOI or Board Consent is needed to show that the $41.5M price assumed the 640-head herd would be contributed. Without both, nothing in this document shows that the client is paying for an asset that falls outside the covenant and the rep."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 9.1: \"Holder may assign, transfer, pledge or otherwise dispose of this Note and all rights under it, in whole or in part, to any Person without the consent of Maker. Each assignee or transferee shall succeed to all of Holder's rights under this Note...\" Section 9.2: \"Maker may not assign or delegate any of its rights or obligations under this Note without the prior written consent of Holder.\" Section 5.1(b)-(c) requires monthly delivery to Holder of \"a customer report showing... the net sales of the Company to each customer, distributor and retailer, by product category\" and \"a volume report showing... the volume of raw milk received by the Company by Producer.\"",
+            "reason": "The problem is present and still actionable. Section 9.1 lets Saivurt transfer the Note to anyone without Naivoun's consent, while Section 9.2 bars Naivoun from assigning without Saivurt's consent. The transfer is limited only by securities laws and the subordination provisions. Any transferee succeeds to all of Holder's rights, including: the Section 5 monthly customer-by-customer sales and producer-level volume reports; the Section 8 default and acceleration remedies; and the Section 12.4 collection costs. The Note contains no confidentiality covenant and no bar on transfers to competitors. SPA Section 6.8 confidentiality binds only Seller and its Affiliates and Representatives, not an unrelated assignee. The 5-year non-compete in SPA 6.7 likewise does not restrict a third-party transferee. A rival organic processor or cooperative could therefore buy the Note and receive Ellisford's commercially sensitive data. That harms Naivoun as Maker. The Note is still in unexecuted form (Original Issue Date blank, Closing expected Q1 2027), so Naivoun can still negotiate competitor-transfer limits, a consent right, or confidentiality undertakings from transferees."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.068,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
