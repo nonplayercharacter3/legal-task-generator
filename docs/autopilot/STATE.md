@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-15 16:40, autopilot iteration 96.
+Last updated: 2026-12-17 16:40, autopilot iteration 97.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -27,26 +27,20 @@ agent. Full definition of done: PROMPT.md.
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
-- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 39 tasks (s97-s113). Generation on hold (Sirui She, 2026-12-15)
+- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 62 accepted (s97-s124; s119's 2 still unlabelled). Next level 1 audit and level 2 stats at 89
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **M5 v5 batch seeds 114-124** (PID 25475, log `runs/batch_v5_s114-124.log`, started 2026-12-15 17:33 after Sirui She
-  lifted the 13:50 hold): PR #89 code (generation never waits for labels), `--retry-wait 5 --label-parallel 2`.
-  Check: `grep "batch:" runs/batch_v5_s114-124.log | tail`. Seed 113 (labelled and refereed before it, 416d8f8,
-  10ce4ae): s113-m0001 unsolved 0.00; s113-m0003 0.33 to 1.00 after the referee dropped C6 (escrow amount, a
-  background fact). v5 tasks: 39.
-  2026-12-16: seeds 116, 117, 118 each 3 of 3 (421b81d, e69d16b, 04d1028); 41 labelled, 9 pending. The Claude login
-  expired at 23:12 (every call: "OAuth session expired"); Sirui She re-logged in at 23:56 and calls pass again
-  (00:00). It cost seed 119 its 12 tries: **s119 has 2 accepted tasks uncommitted and unlabelled; after this batch
-  ends, run `ltg batch --seeds 119` with the same flags** (resumes s119-m0003 only, then labels and referees).
-  2026-12-17: seeds 120-124 generated (2, 2, 3, 2, 3 of 3); 57 labelled, 5 pending (s119 x2, s124 x3, labelling
-  since 13:27). **s122-m0003 has no referee verdict:** Opus's safeguards refuse the referee prompt every time
-  ("safeguards flagged this message", `[reasoning_extraction]`, reproduced by hand 14:35), so its 12 tries were
-  spent and its criteria stay as labelled. A false positive on a normal task; retrying will not help. Options: leave
-  it, or referee it with another model. If refusals recur, make `_referee` stop retrying on that message.
+- **M5 v5 batch seeds 119, 125-132** (PID 70481, log `runs/batch_v5_s119-132.log`, started 2026-12-17 16:10, expected
+  end about 2026-12-18 05:00): resumes s119-m0003, labels and referees s119, then 125-132. Same flags as before:
+  `--config configs/pilot_generate_v5.toml --out-pattern 'runs/pilot{seed}_v5' --label-config configs/pilot_nrp_solver.toml
+  --referee-config configs/pilot_generate_v5.toml --retry-wait 5 --label-parallel 2`. Check: `grep "batch:" <log> | tail`.
+- **(ended) Batch 114-124** (PID 25475, 2026-12-15 17:33 to 2026-12-17 16:00, exit 1 because s119-m0003 and the
+  s122-m0003 referee stayed in error): 26 accepted, labels 0.00: 12, 0.33: 8, 0.67: 3, 1.00: 1 (s119 not labelled).
+  **s122-m0003 has no referee verdict:** Opus's safeguards refuse its referee prompt every time (reproduced by hand),
+  so its criteria stay as labelled. One case; if refusals recur, make `_referee` stop retrying on that message.
 - **(ended) Batch 112-124** (PID 59988): seed 112 relabelled (27f60b9: s112-m0002 accepted, unsolved 0.00; referee 1 of 1
   clean, the always-failed criterion a genuine miss); seed 113 2 of 3 (a8fe08d); killed at seed 114 try 1 (hold).
   v5 tasks: 36 + 1 (s112) + 2 (s113) = 39.
@@ -60,6 +54,15 @@ agent. Full definition of done: PROMPT.md.
   `n_grading_errors > 0`.
 
 ## M5 rejections (watch list)
+- Seeds 114-124 (6 rejections, read 2026-12-17): s120-m0001 `rubric_tests` FALSE: the judge's reply on a complete
+  gold left out negative criteria C9-C12 (also s38-m0003 once); fix PR #90 (ask again once for skipped criteria).
+  Correct: s114-m0002 `issue_check` (drafter scoped the narrow definition "In this Schedule", defusing I5);
+  s114-m0003 `consistency` (the APA adds a 30-day extension of the LOI's 60-day exclusivity, F7; deal event that
+  changes the value); s123-m0003 `issue_check` (I6 findable from the disclosure schedule alone, 2026-11-17 class);
+  s121-m0003 `ledger_schema` (issues contradict facts in their own document: 3rd case with s98-m0002, s112-m0003, of
+  about 80 v5 matters, cheap, before drafting; still not fixed). s115-m0001 `leak_check`, borderline: the ledger
+  writer named the file `side_letter_street_date_protocol.md`, which holds I5's detect term "Street Date Protocol";
+  one case, watch.
 - s113-m0002 `issue_check`, correct: I6 (Severity 1 defined as all facilities at once in the Agreement vs any
   facility in the SLA schedule) is findable from the Agreement alone; the 2026-11-17 two-document class, kept a rejection.
 - s112-m0001 `consistency`, correct (2026-11-18 rule): the SPA's Business IP definition added "(other than the
@@ -76,9 +79,8 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. M5 (on hold for generation until Sirui She says go): chain v5 batches (114-124, then 125-137) with the same command as the running 113-124 batch (`ps` or STATE above:
-   `--label-config configs/pilot_nrp_solver.toml --referee-config configs/pilot_generate_v5.toml --retry-wait 5
-   --label-parallel 2`, pipelined by default since PR #88, generation never waits since PR #89); level 1 audit and level 2 stats every 50 new v5 tasks.
+2. M5: when batch 119,125-132 ends, chain the next 8 seeds (133-140) with the same flags; generation at night, M6 (b)
+   LAB chunks in a daytime gap between batches (one heavy Opus job at a time). Level 1 audit and level 2 stats at 89 v5 tasks.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
    v5 train tasks, so after M5).
@@ -135,20 +137,7 @@ agent. Full definition of done: PROMPT.md.
 - 2026-12-03: the v3 batch 87-94 stopped after seed 87 so the batch after the v4 round is all v4.
 - 2026-12-03: unfair fact criteria are handled by a referee ruling on always-failed criteria after labelling (PR #62),
   not another prompt rule: the prompt already forbids them and the warn checks do not predict them.
-- 2026-11-29: no prompt fix after the s64/s70 audit; its three unfair criteria are PR #55's classes, and s71-78 measure PR #55.
-- 2026-11-27: kubectl login works again (checked by Sirui She's session: `kubectl get pods -n ecepxie` answers; no ltg pods or jobs, PVC `ltg-hf-cache` kept). M6 and the vLLM fallback are unblocked. Still cap every kubectl call (`--request-timeout=20s`).
-- 2026-11-23: v2 fails M4 on level 2 folder length only; hardening cycle 1 is v3 = v2 with longer documents (drafter
-  asked for 6,000-9,000 words main, 2,500-4,000 others) and 50 solver steps; checklist size (soft) left alone so one
-  change is measured at a time.
-- 2026-11-18: M2 met; the two consistency rejections where the drafter added a meaning-changing qualifier stay
-  rejections (the answer key must match the documents); fix only if the class grows.
-- 2026-11-17: issue_check rejections for a two-document issue findable alone stay rejections (v2 is meant to be
-  harder); fixed upstream in the ledger writer instead of relaxing the gate.
-- 2026-11-17: chain seeds 54-61 right after labelling so the night is used; still one heavy job at a time.
-- 2026-11-17: start the v2 batch at 15:00 instead of waiting for night: it is the only heavy Opus job, and M1 work is light.
-- 2026-11-17: the autopilot replaces the planning-chat-plus-inbox flow (Sirui She does not want to decide each step).
-- 2026-11-17: our seeds 46-499, the lab mate's 500-999; his work reaches main only through PRs the autopilot merges.
-- 2026-11-17: one heavy Opus job at a time on Sirui She's plan, since the 2026-11-11 limit pile-up.
+- Decisions from 2026-11-17 to 2026-11-29: moved to LOG.md (iteration 97).
 
 ## Lab mate
 - GitHub `aarushnarayanan`, collaborator since 2026-11-17. Work order: **body of issue #36** (assigned to him),

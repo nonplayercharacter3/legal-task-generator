@@ -865,3 +865,26 @@ Dated, append-only. One entry per iteration.
 - Generation hold (Sirui She, 13:50) still in force; no "go" seen. No job started. M6 (b) also waits (Opus-heavy grading,
   and the laptop is on battery, 44%). Lab mate: no activity on #36 since the 2026-12-14 order; body still runnable
   (only result commits since 27f60b9). v5 tasks: 39.
+
+## 2026-12-17 16:40, iteration 97
+- Batch 114-124 (PID 25475) ended 16:00, exit 1 (s119-m0003 errored through the 2026-12-16 OAuth outage; s122-m0003
+  referee refused by Opus safeguards). 26 accepted over 114-124; v5 total 62 accepted (s97-s124).
+- Started batch seeds 119,125-132 (PID 70481, `runs/batch_v5_s119-132.log`, 16:10), same flags; laptop on AC (81%).
+- Read the 6 rejections of 114-124 (STATE watch list). One false: s120-m0001, judge skipped C9-C12 on gold (2nd case
+  ever, with s38-m0003). PR #90: `judge_with_reasons` asks once more for skipped criteria (test fails without it).
+- Lab mate: no activity on #36 since the 2026-12-14 order; no code change on main since 27f60b9, body still runnable.
+- Moved from STATE.md Decisions (2026-11-17 to 2026-11-29):
+  - 2026-11-29: no prompt fix after the s64/s70 audit; its three unfair criteria are PR #55's classes, and s71-78 measure PR #55.
+  - 2026-11-27: kubectl login works again (checked by Sirui She's session: `kubectl get pods -n ecepxie` answers; no ltg pods or jobs, PVC `ltg-hf-cache` kept). M6 and the vLLM fallback are unblocked. Still cap every kubectl call (`--request-timeout=20s`).
+  - 2026-11-23: v2 fails M4 on level 2 folder length only; hardening cycle 1 is v3 = v2 with longer documents (drafter
+    asked for 6,000-9,000 words main, 2,500-4,000 others) and 50 solver steps; checklist size (soft) left alone so one
+    change is measured at a time.
+  - 2026-11-18: M2 met; the two consistency rejections where the drafter added a meaning-changing qualifier stay
+    rejections (the answer key must match the documents); fix only if the class grows.
+  - 2026-11-17: issue_check rejections for a two-document issue findable alone stay rejections (v2 is meant to be
+    harder); fixed upstream in the ledger writer instead of relaxing the gate.
+  - 2026-11-17: chain seeds 54-61 right after labelling so the night is used; still one heavy job at a time.
+  - 2026-11-17: start the v2 batch at 15:00 instead of waiting for night: it is the only heavy Opus job, and M1 work is light.
+  - 2026-11-17: the autopilot replaces the planning-chat-plus-inbox flow (Sirui She does not want to decide each step).
+  - 2026-11-17: our seeds 46-499, the lab mate's 500-999; his work reaches main only through PRs the autopilot merges.
+  - 2026-11-17: one heavy Opus job at a time on Sirui She's plan, since the 2026-11-11 limit pile-up.
