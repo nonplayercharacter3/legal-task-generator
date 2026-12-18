@@ -895,3 +895,9 @@ Dated, append-only. One entry per iteration.
   laptop slept from about 21:00 with the lid closed on battery; pmset shows dark wakes of about 45 s each hour only.
   NRP solver calls in those windows reset after 3,600 s. Seed 126 accepted 2 of 3 so far.
 - Merged lab mate PR #91 (seed 508, 2 of 3 accepted, labels deferred; files follow the run-output rule, CI green).
+
+## 2026-12-18 13:25, iteration 99
+- Laptop back on AC; batch 119,125-132 (PID 70481) resumed: seed 126 finished 3 of 3 (72dceb8), seed 127 generating; s119-m0003 and s125 labels running.
+- Lab mate started his v5 batch 508-515 at 00:17 PST (comment on #36). Merged his PR #92 (seed 509, 2 of 3; only runs/lm_s509_v5 by the run-output rule, CI green) as 8435846.
+  Rejection s509-m0001 `issue_check` correct: I5 (survival gap) findable from the APA alone; 2026-11-17 two-document class.
+- v5 accepted folders: 73. #71 stays open (the laptop slept again overnight on 2026-12-17).
