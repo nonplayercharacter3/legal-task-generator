@@ -1,0 +1,158 @@
+{
+  "matter_id": "s130-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Escrow Agreement §10.1–10.3: the agreement and \"all matters concerning the holding, investment, reservation and disbursement of the Escrow Funds, shall be governed by ... the laws of the State of Delaware\"; the parties submit \"to the exclusive jurisdiction of the Court of Chancery of the State of Delaware\"; and \"The Escrow Funds shall be released only upon (a) Joint Written Instructions, or (b) a final, non-appealable order of the Court of Chancery of the State of Delaware delivered to the Escrow Agent as a Final Order.\" SPA §11.6(a)–(b): all claims, \"including claims for indemnification under Article IX,\" are governed by New York law and heard \"only in\" the New York County courts. SPA §11.9: \"the terms of this Agreement shall prevail; provided, however, that the Escrow Agreement shall govern all matters concerning the holding and release of the Escrow Funds.\"",
+            "reason": "The conflict is real and only shows when the two documents are read together. Under SPA §11.6, any disputed Article IX indemnity claim must be decided in New York under New York law. Under the Escrow Agreement, the only non-consensual release mechanism is a 'Final Order', which is defined as an order of the Section 10.2 court, meaning Delaware Chancery. A New York judgment is not a Final Order. The SPA §11.9 carve-out gives escrow release to the Delaware instrument, so the precedence clause does not cure the conflict. Escrow §5.5 obliges each party to sign Joint Written Instructions conforming to a 'Final Order', but that term is Delaware-only. So if Buyer withholds its signature, Seller may have to win on the merits in New York and then bring a second proceeding in Delaware to free its $18.6M. That means duplicative litigation, a risk of inconsistent rulings, and delay, all falling on Seller, which is the party waiting for release. The issue remains actionable. The escrow runs until February 14, 2028. The board consent of November 24, 2026 records that no indemnity claim has yet been received. Seller can still seek an amendment under §12.1, for example to align forum and governing law or to recognize New York judgments as Final Orders. Nothing in the folder shows Seller accepting this result.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "10.3 Disbursement Upon Joint Written Instructions or Order. The Escrow Funds shall be released only upon (a) Joint Written Instructions, or (b) a final, non-appealable order of the Court of Chancery of the State of Delaware delivered to the Escrow Agent as a Final Order.",
+                "reason": "On its own, the Escrow Agreement shows Delaware governing law, exclusive Court of Chancery jurisdiction, and release only on Joint Written Instructions or a Delaware Final Order. Read alone, that is an ordinary and internally consistent escrow forum clause. Section 5.2 even contemplates that indemnity claims are finally determined by a Delaware Final Order. The document never says which law or forum governs the SPA or Article IX indemnity disputes. The only hint is that the Company is a New York corporation, which says nothing about the SPA's choice of law. What this document does not show is the other half of the problem: SPA Section 11.6 sends indemnity disputes to New York courts under New York law, and SPA Section 11.9 carves escrow release out of the SPA's precedence rule. Without those, an associate could not see that Seller would face duplicative New York and Delaware proceedings, inconsistent rulings, or delay in getting the $18.6 million released."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"In the event of any conflict or inconsistency between the terms of this Agreement and the terms of any Ancillary Agreement, the terms of this Agreement shall prevail; provided, however, that the Escrow Agreement shall govern all matters concerning the holding and release of the Escrow Funds.\" (Section 11.9); see also Section 11.6(a)-(b) (New York law; exclusive jurisdiction of New York County courts, including Article IX claims).",
+                "reason": "The SPA alone shows three things. It chooses New York law and New York County courts for all disputes, including Article IX indemnity claims. It defers to the Escrow Agreement on holding and releasing the Escrow Funds. It conditions release on joint written instructions (Sections 2.5, 9.7). Read alone, these are ordinary, internally consistent provisions. Nothing in the SPA shows that the Escrow Agreement picks Delaware law, gives the Delaware Court of Chancery exclusive jurisdiction, or requires a final, non-appealable order of that court to release the funds. Those facts are what force Seller into a separate Delaware proceeding to recover its $18,600,000. They come only from Escrow Agreement Section 10, which was not provided. Exhibit B is only a 'form' named in the SPA, and its terms are not reproduced. A careful associate might note that the carve-out leaves the forum for release disputes open. They could not see the actual mismatch or the duplicative-litigation harm to Seller without the other document."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "IP Assignment Agreement Section 5.2: \"Assignor shall indemnify, defend and hold harmless the Assignee Indemnitees from and against all Losses incurred by any of them arising out of or resulting from any claim, action, suit or proceeding by any third party alleging that the Assigned IP ... infringes, misappropriates or otherwise violates the Intellectual Property of any Person. Assignor's obligations under this Section 5.2 are not subject to any deductible, cap or time limitation.\"",
+            "reason": "The client, Seller/Assignor, gives this indemnity. The Assignee Indemnitees are the Company, Buyer and their Affiliates, and they receive it. The indemnity covers every third-party infringement claim against the CDU firmware, the rear-door heat exchanger patents and any Business product using them. It is expressly free of any deductible, cap or time limit.\n\nThe SPA does not cure this:\n- **Cap and deductible:** SPA Section 9.5(a)-(b) apply only to Losses under Section 9.2(a), which covers breaches of SPA representations.\n- **Exclusive remedy:** SPA Section 9.8 carves out 'claims under any Ancillary Agreement, which shall be governed by the terms of that Ancillary Agreement.' The IP Assignment Agreement is an Ancillary Agreement.\n- **Order of precedence:** SPA Section 11.9 has nothing to resolve. The SPA does not set a contrary limit on this separate indemnity, and IP Assignment Section 4.6 makes its protections additive.\n\nThe result goes around the SPA's IP terms. SPA Section 4.8 makes the non-infringement representation knowledge-qualified, capped at $18.6M and limited to an 18-month survival period. Section 5.2 replaces that with strict, unlimited and perpetual infringement liability. Section 11.6 confirms that Section 5 survives.\n\nThe problem is still actionable. The indemnity runs from the August 14, 2026 Closing with no expiry. The folder shows no claim, waiver or limiting amendment. The client should still be advised on this ongoing exposure and on any possible amendment under Section 11.3, which requires Buyer's acknowledgment."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §9.1(b): \"The representations and warranties of Buyer in this Agreement, and Buyer's indemnification obligations under Section 9.3, shall survive the Closing until twelve (12) months after the Closing Date.\" Disclosure Schedule 4.12, Item 1: Parent Guaranty in favor of Kelderan Fluid Systems GmbH, up to €9,500,000, \"Continuing guaranty, in effect through December 31, 2030,\" and per §11.2 Seller \"may not revoke it before its stated expiry without the written consent of Kelderan.\"",
+            "reason": "The gap is present and hurts Seller, the client. Buyer gives the §9.3(c) indemnity for Retained Guaranty calls, and Seller is the beneficiary. §9.1(b) cuts that indemnity off on August 14, 2027. Schedule 4.12 shows the Kelderan guaranty is irrevocable and runs to December 31, 2030, and it backs minimum-purchase shortfalls for each year of the supply agreement. §9.1(c) saves only claims noticed before the cutoff, so a later guaranty call cannot be passed to Buyer. Seller's other routes do not fill the gap. A claim for breach of Buyer's §6.6 covenant to cause the Company to perform falls under §9.3(b), which is subject to the same 12-month limit. §9.8 makes Article IX the exclusive remedy, and no Ancillary Agreement gives a separate guaranty indemnity. The latest date in the folder is November 24, 2026, which is before the cutoff. Seller can still raise the issue, for example by seeking an amendment that extends survival of §9.3(c) or by pressing for release of the guaranty.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.1(b): \"The representations and warranties of Buyer in this Agreement, and Buyer's indemnification obligations under Section 9.3, shall survive the Closing until twelve (12) months after the Closing Date.\" Section 6.6: \"The Retained Guaranties shall remain in effect following the Closing in accordance with their terms.\"",
+                "reason": "The SPA alone shows three things. Buyer's indemnity for Retained Guaranties under Section 9.3(c) ends 12 months after Closing, which is about August 14, 2027. The guaranties continue \"in accordance with their terms.\" Those guaranties are defined only by reference to Schedule 4.12. A careful associate could therefore flag a possible mismatch. The SPA does not show that any guaranty actually runs past 12 months, and it does not identify a specific guaranty. That comes only from Disclosure Schedule 4.12, which lists the Kelderan guaranty running through December 31, 2030. If every Retained Guaranty expired within 12 months, there would be no gap and no harm to Seller. The fact that turns this from a drafting question into an actual problem for the client is in the document we have not been given."
+              },
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Continuing guaranty, in effect through December 31, 2030 ... It is not terminated by a change in the ownership of the Company, and Seller may not revoke it before its stated expiry without the written consent of Kelderan Fluid Systems GmbH.",
+                "reason": "The schedule shows that Seller's €9.5M Kelderan guaranty survives Closing and runs through December 31, 2030. It also shows that Seller cannot revoke it. So it does establish that Seller has continuing post-Closing exposure. It does not mention any Buyer indemnity for Retained Guaranties, the survival period of that indemnity, or the Closing Date. Without SPA Sections 9.1(b) and 9.3(c), an associate cannot see that Buyer's indemnity ends August 14, 2027, and therefore cannot see the mismatch that leaves Seller unprotected from 2027 to 2030. The gap only appears when this schedule is read together with the SPA."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SPA Section 2.4(b): \"Seller may dispute any item in the Closing Statement by delivering to Buyer a written notice (a \"Notice of Objection\") within forty-five (45) days after delivery of the Closing Statement... If Seller does not deliver a Notice of Objection within that period, the Closing Statement and each calculation in it, including the calculation of Net Working Capital, shall be final and binding on the parties.\" Board Consent Recital 1.5: \"The Corporation received the Closing Statement on October 2, 2026, by email to the Corporation's General Counsel at the notice address specified in Section 11.2 of the Purchase Agreement.\" The Consent is dated November 24, 2026 and only now authorizes officers to \"prepare, execute and deliver\" a Notice of Objection (Section 2.2).",
+            "reason": "Read together, the two documents show the objection window has lapsed. The Closing Statement was delivered on October 2, 2026 to Seller's notice address under Section 11.2, so it was properly delivered and the 45-day clock started then. The window closed on November 16, 2026. The board did not authorize an objection until November 24, 2026, eight days later. Nothing in the folder shows an earlier objection, an extension or a waiver by Buyer. The Section 9.2 ratification covers only prior review work, not any delivered notice. Under Section 2.4(b), the Closing Statement, including Buyer's Net Working Capital figure, is therefore final and binding. That exposes Seller, the client, to a $3,450,000 payment to Buyer under Section 2.4(e). Seller has not accepted the result: the consent expressly records its dispute and directs an objection. The problem is therefore still live and actionable. Seller needs to address the untimeliness, for example by seeking Buyer's written waiver or extension under Section 11.3, or by assessing its other arguments. Without that, any Notice of Objection it delivers would likely be rejected as late.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Seller may dispute any item in the Closing Statement by delivering to Buyer a written notice (a \"Notice of Objection\") within forty-five (45) days after delivery of the Closing Statement. ... If Seller does not deliver a Notice of Objection within that period, the Closing Statement and each calculation in it, including the calculation of Net Working Capital, shall be final and binding on the parties.",
+                "reason": "The SPA alone sets out the 45-day objection window in Section 2.4(b) and the consequence of missing it: the Closing Statement, including Net Working Capital, becomes final and binding. That is a risk to Seller. The SPA does not say when the Closing Statement was delivered, which was October 2, 2026. It does not say that Seller disputes Buyer's Net Working Capital figure or that the reduction is $3,450,000. It also does not say that no objection was sent by November 16, 2026, or that the board authorized one only on November 24, 2026. Without those facts from the board consent, an associate reading only the SPA would see a deadline but no sign that it had passed or that the client wanted to object."
+              },
+              "seller_board_consent.md": {
+                "findable": false,
+                "evidence": "The Corporation received the Closing Statement on October 2, 2026, by email to the Corporation's General Counsel at the notice address specified in Section 11.2 of the Purchase Agreement.",
+                "reason": "On its own, this consent shows that the Closing Statement was received on October 2, 2026. It shows the board disputes the $3,450,000 reduction and has not accepted it. It also shows that the Notice of Objection under SPA Section 2.4(b) was only authorized on November 24, 2026, 53 days later. It does not state how long the objection window is. It also does not say that an untimely objection makes the Closing Statement final and binding. It never mentions a deadline at all. A careful associate might suspect timing risk, but could not tell whether the window had already closed without the 45-day period, which appears only in the SPA. Market windows of 60 days or more would make this objection timely. So the lapse, and the harm to the client, cannot be found from this document alone."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [
+          "criterion C1 requires a harm, remedy or provision that issue I1's expected_finding does not name: 'As a result, Seller could have to litigate in two forums before its escrowed funds are released'; ask that the response explains why it matters and recommends a fix"
+        ],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.09,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
