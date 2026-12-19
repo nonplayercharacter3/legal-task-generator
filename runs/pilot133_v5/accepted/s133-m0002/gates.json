@@ -1,0 +1,146 @@
+{
+  "matter_id": "s133-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Seller Note §10.1: \"This Note ... shall be governed by and construed in accordance with the laws of the State of New York, including Sections 5-1401 and 5-1402 of the New York General Obligations Law\"; §10.2: \"Any legal suit, action or proceeding arising under or relating to this Note shall be instituted exclusively in the courts of the State of New York sitting in New York County or the United States District Court for the Southern District of New York.\" SPA §11.12: \"provided, however, that the governing law and forum provisions of each Ancillary Agreement shall govern disputes arising under that Ancillary Agreement.\"",
+            "reason": "The problem is present and still actionable for Buyer.\n\n**The conflict.** The SPA chooses Delaware law (§11.9) and the exclusive jurisdiction of the Delaware Court of Chancery (§11.10). The Note chooses New York law and exclusive New York courts. The SPA precedence clause (§11.12) does not resolve this in the SPA's favor. Instead, it expressly defers to each Ancillary Agreement's own governing law and forum provisions, so New York governs disputes under the Note.\n\n**Why it hurts Buyer.** Buyer is the Maker of the Note. Its key protection for indemnity claims is the right to set off Losses against Note payments (SPA §9.7; Note §6).\n- If Buyer withholds a payment, Seller can sue on the Note in New York under New York law.\n- The underlying Article IX indemnity claim must be brought in Chancery under Delaware law.\n- This produces parallel proceedings and a risk of inconsistent outcomes.\n- The 'good faith' protection against an Event of Default in Note §6.3 and §8.2(a) would itself be decided by the New York court. So would whether an amount was 'finally determined' not owed.\n- That exposes Buyer to a payment judgment, and possibly acceleration, before Chancery rules on indemnity.\n\n**Nothing in the folder cures it.** Nothing makes the split intentional and harmless or turns it to Buyer's advantage. The matter is dated around closing, and the first Note payment is not due until January 30, 2027. No set-off has occurred and nothing shows Buyer accepted the result. The point can still be raised and addressed, for example by amending the Note under §14.1 or adding a forum-coordination provision."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA §1.1: \"'Specified Refund Liabilities' has the meaning given to it in the Refund Schedule attached as Exhibit B to the Escrow Agreement.\" SPA §9.5(b): \"The Cap shall not apply to Losses based upon, arising out of, with respect to or by reason of Specified Refund Liabilities under Section 9.2(c)...\" Escrow Agreement Exhibit B ¶3: \"'Specified Refund Liabilities' means, for purposes of Sections 9.2(c) and 9.5(b) of the Purchase Agreement and for purposes of the Escrow Agreement, all obligations and liabilities of the Company ... in each case in connection with tickets sold for the Ridgeline Music Festival only.\"",
+            "reason": "The SPA does not define Specified Refund Liabilities itself. It hands the definition to the escrow Refund Schedule. That schedule expressly says it applies \"for purposes of Sections 9.2(c) and 9.5(b) of the Purchase Agreement\" and limits the term to the Ridgeline Music Festival only. This is not a definition confined to one document being read into another. The SPA chose to import it. The SPA's precedence clause in §11.12 does not help, because nothing conflicts: the SPA itself sends the reader to the schedule. The result is that the uncapped, no-basket specific indemnity covers only Ridgeline. Refund and chargeback liabilities for any other event cancelled or postponed before Closing (§4.9 lists events back to January 1, 2026) can be recovered only as a breach of representation under §9.2(a). That route carries the $360,000 Basket and the $4,800,000 Cap and lapses after 18 months. This contradicts LOI ¶4.1–4.2, under which Seller was to bear refunds for all pre-Closing cancelled events, without cap. It hurts Buyer, the client, because Buyer is the indemnified party and the one with set-off rights against the Seller Note. Nothing in the folder records Buyer knowingly accepting the narrower scope, and the matter is still in its early post-Closing stage, so Buyer can still raise the point. It can seek an amendment or a corrective schedule, or preserve its position before asserting claims or set-offs.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Specified Refund Liabilities\" has the meaning given to it in the Refund Schedule attached as Exhibit B to the Escrow Agreement.",
+                "reason": "From the SPA alone, a reader can see that Section 9.5(b) takes Section 9.2(c) Losses for Specified Refund Liabilities outside the $4,800,000 Cap. The reader can also see that Section 1.1 leaves the definition of that term entirely to the Escrow Agreement's Refund Schedule. An associate might note the general drafting risk that the uncapped carve-out depends on an outside document. Nothing in the SPA, however, limits the term to one festival or otherwise narrows it. Sections 4.9 and 6.4 refer to cancelled and postponed events generally, which suggests broad coverage. The actual harm comes from the Escrow Agreement (D5), whose Refund Schedule confines the term to the Ridgeline Music Festival. Seeing that harm also requires the LOI, which shows the agreed deal was uncapped coverage for all pre-closing cancelled events. Neither document is before me, so this document alone does not reveal the problem."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Specified Refund Liabilities\" means, for purposes of Sections 9.2(c) and 9.5(b) of the Purchase Agreement and for purposes of the Escrow Agreement, all obligations and liabilities of the Company ... in each case in connection with tickets sold for the Ridgeline Music Festival only:",
+                "reason": "Exhibit B limits Specified Refund Liabilities to the Ridgeline Music Festival 'only' and says the definition applies to Sections 9.2(c) and 9.5(b) of the Purchase Agreement. Read alone, though, the Escrow Agreement does not show that Section 9.5(b) takes these liabilities out of a $4,800,000 indemnity cap. It also does not show that the SPA leaves this definition entirely to the schedule, that other pre-closing events were cancelled or postponed, or that the agreed deal was uncapped Seller responsibility for refunds on all cancelled events. Without the SPA and the LOI, the schedule reads as an ordinary description of the event the $1,800,000 holdback was meant to fund. Nothing on its face shows that narrowing an uncapped carve-out hurts Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "TSA §7.2: \"Recipient shall indemnify, defend and hold harmless Provider ... from and against all Losses arising out of or relating to the Services ... including Losses arising from claims by ticket purchasers ... from chargebacks ... and from any unauthorized access to or disclosure of Recipient Data, whether or not caused or contributed to by the negligence of Provider.\" TSA §8.1: \"Each Party's liability under this Agreement is subject to the limitations set forth in Section 9.5 of the Purchase Agreement, which are incorporated into this Agreement mutatis mutandis.\" SPA §9.5(d): \"The Cap shall not apply to any obligations of Buyer under any Ancillary Agreement, including the Seller Note.\"",
+            "reason": "The problem is present and runs against the client, Prakond. The TSA has no cap of its own. Its only limitation is the incorporation of SPA §9.5. Applied mutatis mutandis, the $4.8M Cap in §9.5(a) can limit Provider (Kadin). But §9.5(d) carves all of Buyer's obligations under any Ancillary Agreement out of the Cap, and the SPA expressly defines the TSA as an Ancillary Agreement. Prakond, as Recipient, is the indemnitor under §7.2. That indemnity is very broad: it covers ticket-buyer claims, chargebacks and data incidents even where Kadin was negligent. Kadin's own indemnity in §7.1 is narrow, limited to gross negligence, willful misconduct, fraud and material breach of §5.2 or §9. SPA §11.12 makes the SPA control in a conflict, so the carve-out cannot be read away. Section 8.2 preserves third-party Losses under §7, so it does not help either. Nothing in the folder cures, limits or waives this. Prakond therefore faces uncapped exposure for Kadin's ticketing failures while Kadin's exposure is arguably capped. The TSA is ongoing, so this is a live issue to raise, for example through an amendment under §12.5.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 7.2: \"Recipient shall indemnify, defend and hold harmless Provider ... from and against all Losses arising out of or relating to the Services ... whether or not caused or contributed to by the negligence of Provider ...\" Section 8.1: \"Each Party's liability under this Agreement is subject to the limitations set forth in Section 9.5 of the Purchase Agreement, which are incorporated into this Agreement mutatis mutandis.\"",
+                "reason": "On its own, the TSA shows that the Section 7.2 indemnity is very broad and covers Provider's own negligence, which an associate could flag as unfavorable to Recipient. But Section 8.1 makes both Parties' liability subject to the Purchase Agreement's Section 9.5 limitations, so the TSA by itself suggests Recipient's indemnity is capped. The flagged problem is that Buyer's exposure is unlimited while Provider's stays capped. That depends on SPA Section 9.5(d), which carves Buyer's obligations under Ancillary Agreements out of the Cap. Nothing in the TSA shows that carve-out or any one-sided application of the cap."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"(d) The Cap shall not apply to any obligations of Buyer under any Ancillary Agreement, including the Seller Note.\"",
+                "reason": "On its own, the SPA shows that Section 9.5(d) removes Buyer's obligations under every Ancillary Agreement from the Cap, and that the Transition Services Agreement is defined as an Ancillary Agreement. A careful reader could notice the one-sided wording. But in this document the Cap only limits indemnity claims under Sections 9.2(a) and 9.3(a), which cover breaches of representations. So 9.5(d) reads as ordinary drafting that keeps Seller Note payments and other ancillary obligations outside an SPA cap that would not reach them anyway. The SPA does not show three things needed to see the harm: (1) that TSA Section 8.1 brings in SPA Section 9.5 as the TSA's only liability limit; (2) that TSA Section 7.2 makes Buyer indemnify Kadin for all Losses from the Services, including ticket-buyer claims, chargebacks, data incidents and Kadin's own negligence; and (3) that the incorporation therefore caps Kadin's TSA liability while leaving Buyer's unlimited. All of these appear only in the TSA."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 12.3: \"Provider may assign this Agreement or any of its rights or obligations under it, and may delegate or subcontract the performance of any Service, in whole or in part, to any Person without the consent of Recipient. Recipient may not assign this Agreement or any of its rights or obligations under it without the prior written consent of Provider. No assignment relieves the assigning Party of any of its obligations accrued before the assignment.\"",
+            "reason": "The problem is present and still actionable for Prakond. The rights in Section 12.3 are one-sided: Kadin (Provider) may assign the TSA, or delegate or subcontract any Service, to any Person without Prakond's consent. Prakond (Recipient) needs Kadin's consent to assign. There is no carve-out for competitors, no Affiliate-only limit and no requirement that an assignee or subcontractor meet security or confidentiality standards. Kadin is also released from all obligations arising after an assignment, because Section 12.3 preserves only obligations \"accrued before the assignment.\" Under the Services, Kadin holds the ticket-buyer lists, sales data and artist deal terms defined as Recipient Data. Nothing elsewhere in the folder cures this. SPA Section 11.4 restricts assignment only of the SPA. SPA Section 6.7 (non-compete) binds only Seller and its Affiliates, not an unaffiliated assignee or subcontractor. TSA Section 9 confidentiality protects the data but does not stop the data or the critical ticketing and settlement services from passing to a rival promoter or ticketing company. The TSA runs for twelve months from the October 30, 2026 Closing, so the services are ongoing. Prakond can still seek an amendment under Section 12.5, or a written undertaking from Kadin, to limit assignment and delegation."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F4, which only issue I2 uses: a memo that misses I2 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.08,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 2,
+  "errors": 0,
+  "resumed": 0,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 2,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 2,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s133-m0001",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s133-m0002",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "test",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s133-m0003",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F9\", \"key\": \"Facilities\", \"filename\": \"bill_of_sale.md\", \"ledger\": \"catering kitchens at Medford, Eugene and Redding airports\", \"document\": \"the catering kitchens at Medford, Eugene and Redding airports, as more particularly described in Annex B to the Purchase Agreement, together with th",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    }
+  ],
+  "model_calls": {
+    "ledger_writer": {
+      "calls": 3,
+      "input_tokens": 15649,
+      "output_tokens": 49299,
+      "errors": 0
+    },
+    "drafter": {
+      "calls": 28,
+      "input_tokens": 1773411,
+      "output_tokens": 351474,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 3,
+      "input_tokens": 351744,
+      "output_tokens": 13425,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 4,
+      "input_tokens": 6685,
+      "output_tokens": 1032,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 8,
+      "input_tokens": 818467,
+      "output_tokens": 7827,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 10,
+      "input_tokens": 182087,
+      "output_tokens": 5245,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 2,
+      "input_tokens": 2628,
+      "output_tokens": 287,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 2,
+      "input_tokens": 15409,
+      "output_tokens": 5559,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 4,
+      "input_tokens": 433800,
+      "output_tokens": 32768,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 6,
+      "input_tokens": 46775,
+      "output_tokens": 4520,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "architectural glass": 1,
+      "concert promotion": 1,
+      "regional airline catering": 1
+    },
+    "agreement_types": {
+      "distribution agreement": 1,
+      "stock purchase agreement": 1,
+      "asset purchase agreement": 1
+    },
+    "issue_types": {
+      "expired_notice_window": 2,
+      "missing_assignment_restriction": 2,
+      "defined_term_inconsistency": 2,
+      "change_of_control_consent": 2,
+      "uncapped_indemnity": 2,
+      "governing_law_mismatch": 1,
+      "liability_cap_carveout": 1,
+      "survival_gap": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}
