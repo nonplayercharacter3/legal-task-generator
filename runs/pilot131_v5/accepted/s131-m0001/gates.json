@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "dev",
-  "solver_pass_rate": null,
-  "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "solver_pass_rate": 0.0,
+  "unsolved": true,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 0,
+      "pass_rate": 0.0
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -176,8 +190,79 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 0.0,
+        "unsolved": true,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 0,
+            "pass_rate": 0.0
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C1",
+                "C2",
+                "C4"
+              ],
+              "steps": 44,
+              "files_opened": [
+                "amendment_no_1.md",
+                "data_processing_addendum.md",
+                "distribution_agreement.md",
+                "mutual_nda.md",
+                "order_form_2027_season.md",
+                "parent_guaranty.md",
+                "service_level_schedule.md",
+                "sow_trial_plot_program.md",
+                "traideis_letter_minimum_quantity.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C1",
+                "C7",
+                "C8"
+              ],
+              "steps": 44,
+              "files_opened": [
+                "amendment_no_1.md",
+                "data_processing_addendum.md",
+                "distribution_agreement.md",
+                "mutual_nda.md",
+                "order_form_2027_season.md",
+                "parent_guaranty.md",
+                "service_level_schedule.md",
+                "sow_trial_plot_program.md",
+                "traideis_letter_minimum_quantity.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C8"
+              ],
+              "steps": 44,
+              "files_opened": [
+                "amendment_no_1.md",
+                "data_processing_addendum.md",
+                "distribution_agreement.md",
+                "mutual_nda.md",
+                "order_form_2027_season.md",
+                "parent_guaranty.md",
+                "service_level_schedule.md",
+                "sow_trial_plot_program.md",
+                "traideis_letter_minimum_quantity.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
