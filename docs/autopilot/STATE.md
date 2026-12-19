@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-18 21:35, autopilot iteration 101.
+Last updated: 2026-12-19 02:40, autopilot iteration 102.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -27,7 +27,7 @@ agent. Full definition of done: PROMPT.md.
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
-- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 89 accepted folders (ours s97-s129, lab mate 508-512). Level 2 at 89 PASSES (2026-12-18, LOG). Level 1 audit at 89: after batch 119,125-132 ends (Opus-heavy; one heavy job at a time)
+- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 102 accepted folders (ours s97-s131, lab mate 508-515). Level 2 at 89 PASSES (2026-12-18, LOG). Level 1 audit at 89: after batch 119,125-132 ends (Opus-heavy; one heavy job at a time)
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
@@ -41,7 +41,7 @@ agent. Full definition of done: PROMPT.md.
   --referee-config configs/pilot_generate_v5.toml --retry-wait 5 --label-parallel 2`. Check: `grep "batch:" <log> | tail`.
 - **(ended) Batch 114-124** (PID 25475, 2026-12-15 17:33 to 2026-12-17 16:00, exit 1 because s119-m0003 and the
   s122-m0003 referee stayed in error): 26 accepted, labels 0.00: 12, 0.33: 8, 0.67: 3, 1.00: 1 (s119 not labelled).
-  **s122-m0003 has no referee verdict:** Opus's safeguards refuse its referee prompt every time (reproduced by hand),
+  **s122-m0003 and s127-m0003 have no referee verdict:** Opus's safeguards refuse their referee prompt every time (`[reasoning_extraction]`, reproduced by hand); since PR #96 (059b6f8) a refusal is cached as `refused` and the run's other tasks still get their drops (s122 rerun: no drops due). Not rephrasing around it. Old note:
   so its criteria stay as labelled. One case; if refusals recur, make `_referee` stop retrying on that message.
 - **(ended) Batch 112-124** (PID 59988): seed 112 relabelled (27f60b9: s112-m0002 accepted, unsolved 0.00; referee 1 of 1
   clean, the always-failed criterion a genuine miss); seed 113 2 of 3 (a8fe08d); killed at seed 114 try 1 (hold).
@@ -85,7 +85,7 @@ agent. Full definition of done: PROMPT.md.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
    v5 train tasks, so after M5).
-4. Lab mate: v5 seeds 508-515 `--no-label` (#36, posted 2026-12-14); label and referee his tasks here after his PR.
+4. Lab mate: v5 seeds 516-523 `--no-label` (#36, posted 2026-12-19 02:28). Label and referee his 508-515 tasks here (19 accepted, unlabelled) in a daytime gap after our batch: `ltg label` then referee, one heavy job at a time.
 
 ## Needs Sirui
 - #71 (2026-12-08): laptop slept 12 hours overnight with the lid closed on battery; `SleepDisabled` is 0 again.
@@ -148,6 +148,6 @@ agent. Full definition of done: PROMPT.md.
 - Done: v2 batch seeds 500-507, 20 of 24 accepted (his comment on #36, 2026-11-21 02:41 PST). Seed 500 via PR #45;
   501-507 sat on his branch with no PR because `ltg batch` cached the first PR as open: autopilot opened and merged
   PR #46, fixed the tool in PR #47, told him on #36. Order of 2026-11-21 (label 500-507) never started.
-  Current order (2026-12-14 11:21, main ab4b66b): v5 batch seeds 508-515 (started 2026-12-18 00:17 PST, PID 17813 on his machine; PR #91 seed 508, PR #92 seed 509 merged 8435846, PR #93 seed 510 (3 of 3) merged 4600a30, PR #94 seeds 511 (3 of 3) and 512 (2 of 3; s512-m0002 `consistency` correct, the guaranty's Products adds spare parts and accessories, F10) merged 111316f; 513-515 still running; s509-m0001 `issue_check` correct, I5 findable from the APA alone, 2026-11-17 class), `runs/lm_s{seed}_v5`, `--no-label`,
+  Current order (2026-12-19 02:28, main 6cf9013): v5 batch seeds 516-523, branch `lm/v5-s516-523`, test-run on the fake backend first. Previous order: v5 batch seeds 508-515 (PR #95 seeds 513 3/3, 514 2/3, 515 2/3 merged 6cf9013; 19 of 24 over 508-515; s514-m0002 `issue_check` correct, detect term not carried verbatim; s515-m0003 `consistency` correct, MSA adds an SOW exception to the order of precedence F8; started 2026-12-18 00:17 PST, PID 17813 on his machine; PR #91 seed 508, PR #92 seed 509 merged 8435846, PR #93 seed 510 (3 of 3) merged 4600a30, PR #94 seeds 511 (3 of 3) and 512 (2 of 3; s512-m0002 `consistency` correct, the guaranty's Products adds spare parts and accessories, F10) merged 111316f; 513-515 still running; s509-m0001 `issue_check` correct, I5 findable from the APA alone, 2026-11-17 class), `runs/lm_s{seed}_v5`, `--no-label`,
   `--branch lm/v5-s508-515`; test-run on the fake backend in a scratch clone first.
   When he is done, post his next order in the same iteration (PROMPT.md "Never leave him idle").
