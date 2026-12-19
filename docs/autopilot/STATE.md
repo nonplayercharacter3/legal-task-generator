@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-19 02:40, autopilot iteration 102.
+Last updated: 2026-12-19 08:55, autopilot iteration 103.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -27,12 +27,13 @@ agent. Full definition of done: PROMPT.md.
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
-- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 102 accepted folders (ours s97-s131, lab mate 508-515). Level 2 at 89 PASSES (2026-12-18, LOG). Level 1 audit at 89: after batch 119,125-132 ends (Opus-heavy; one heavy job at a time)
+- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 102 accepted folders (ours s97-s131, lab mate 508-515). Level 2 at 89 PASSES (2026-12-18, LOG). Level 1 audit at 89 PASSES 2026-12-19: 9 of 10 clean (`docs/research/referee_audit_v5_s109-130.json`); s116-m0003 C2 (too strict) dropped. Next audit and level 2 at about 140
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
+- **2026-12-19 08:35:** batch 119,125-132 generation all done; labelling s131 (m0001 try 3) and s132 left.
 - **2026-12-18 21:22: batch resumed after a second session-limit wait**: seeds 128 and 129 done 3 of 3 each
   (e268c36, c3b16ac), seed 130 try 1 running, labels of s126 and s127 running. On AC, 100%.
 - **M5 v5 batch seeds 119, 125-132** (PID 70481, log `runs/batch_v5_s119-132.log`, started 2026-12-17 16:10, expected
@@ -80,7 +81,7 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. M5: when batch 119,125-132 ends, run the level 1 audit (10 random v5 tasks, after drops), then chain the next 8 seeds (133-140) with the same flags; generation at night, M6 (b)
+2. M5: when batch 119,125-132 ends (PID 70481, only s131/s132 labels left), start seeds 133-140 with the same flags and the default lock (a second batch beside it with its own `--lock` was blocked by the auto-mode check on 2026-12-19: one batch at a time); generation at night, M6 (b)
    LAB chunks in a daytime gap between batches (one heavy Opus job at a time). Level 1 audit and level 2 stats at 89 v5 tasks.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
