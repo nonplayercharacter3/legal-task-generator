@@ -1,0 +1,146 @@
+{
+  "matter_id": "s132-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 63
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA Section 9.1(c): \"Claims for indemnification under Sections 9.2(c), 9.2(d) and 9.2(e) shall survive the Closing until the Final Release Date (as defined in the Escrow Agreement).\" Escrow Agreement Section 1.1: \"'Final Release Date' means the date that is twelve (12) months after the Closing Date.\" SPA Section 9.1(d): \"The parties specifically intend that the survival periods set forth in this Section 9.1 shall replace any statute of limitations that would otherwise be applicable.\"",
+            "reason": "The problem is present and hurts the Buyer, our client. Seller gives the special indemnities: Pre-Closing Taxes (9.2(c)), pre-Closing product liability (9.2(d)) and the Specified Regulatory Matters from the Fill-Finish Facility FDA Form 483 (9.2(e)). The SPA does not state a period for them. It imports the Escrow Agreement's Final Release Date, which that agreement fixes at 12 months after Closing. Read together, Buyer's special indemnities expire 12 months after Closing. That is shorter than the 18-month general rep survival in 9.1(a), and far shorter than the statute-of-limitations-plus-60-days survival for the tax reps in 9.1(b). Section 9.1(d) bars any claim not noticed within the period and expressly replaces the statute of limitations, so nothing else in the documents cures the gap. The risks these indemnities cover are likely to surface after 12 months: 11 pending Zelvorin ER suits plus a new threatened claim, a still-unclassified FDA inspection with possible enforcement, and tax audits. The LOI contemplated special indemnities capped at the Purchase Price with negotiated survival, not a 12-month limit. Section 11.14 makes the Escrow Agreement control on escrow release, but nothing restores a longer survival period. The SPA is an execution draft and the Escrow Agreement is undated and unsigned, so Buyer can still fix this, for example by setting survival to the statute of limitations plus 60 days or a fixed multi-year period, as Delaware law permits.",
+            "alone": {
+              "stock_purchase_agreement_execution_draft.md": {
+                "findable": false,
+                "evidence": "Section 9.1(c): \"Claims for indemnification under Sections 9.2(c), 9.2(d) and 9.2(e) shall survive the Closing until the Final Release Date (as defined in the Escrow Agreement).\"",
+                "reason": "The SPA alone shows that survival of the special indemnities (Pre-Closing Taxes, product liability, Specified Regulatory Matters) is tied to a term defined in another document. Exhibit A, the form of Escrow Agreement, is only a placeholder. Section 9.1(d) also says the survival periods replace any statute of limitations. A careful associate could flag this as a drafting dependency worth checking. Nothing in the SPA sets the length of that period, though, so it does not show the actual harm: that the special indemnities end at 12 months, before the 18-month general rep survival in 9.1(a) and well before tax, product-liability or FDA claims would usually arise. That 12-month figure exists only in Escrow Agreement Section 1.1, which was not provided."
+              },
+              "indemnity_escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Final Release Date\" means the date that is twelve (12) months after the Closing Date.",
+                "reason": "This document only sets a 12-month escrow release date, and claims pending at that date stay protected (Section 5.3). Read alone, that is an ordinary escrow release mechanic. Nothing here shows that the SPA ties the survival of the special indemnities (taxes, product liability, FDA matters) to the Final Release Date, or that general reps survive for 18 months. Both facts are in the SPA, which was not provided. The escrow covers 'certain amounts' under Article IX, but this document does not limit the survival of any indemnity. So the harm to Buyer, special indemnities cut to 12 months, cannot be seen from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Escrow Agreement Section 12.2: \"Any suit, action or proceeding arising out of or relating to this Agreement or the Escrow Fund shall be brought exclusively in the state courts of the State of New York sitting in the Borough of Manhattan or the United States District Court for the Southern District of New York. This includes any proceeding concerning the disbursement of any Disputed Amount.\" Section 12.1 also selects New York law. Section 5.2(d)(ii) allows release of a Disputed Amount only on \"a final, non-appealable order or judgment of a state or federal court located in the State of New York.\" The SPA points the other way. Section 11.9 selects Delaware law. Section 11.10 sends any proceeding \"arising out of or relating to this Agreement, any Transaction Document\" exclusively to the Delaware Court of Chancery. Section 11.14 adds a carve-out: \"the Escrow Agreement shall control with respect to the release of the Escrow Fund.\"",
+            "reason": "The two agreements conflict directly. The SPA's exclusive Delaware forum covers all Transaction Documents, and the Escrow Agreement is defined as one of them. The Escrow Agreement instead requires exclusive New York jurisdiction under New York law, and it limits court-ordered release of disputed funds to New York orders. The SPA's precedence clause does not resolve this. It expressly gives the Escrow Agreement control over release of the Escrow Fund, so the New York-only Final Order requirement governs. Buyer (the firm's client) is the party making claims against the escrow under Sections 2.3(d) and Article IX. Buyer could win a Chancery judgment on indemnity and still be unable to reach the $41.2 million escrow. To do so it would need a second New York proceeding, with added cost, delay and a risk of inconsistent rulings. The Escrow Agreement is still an unsigned form, with the date left as [●], 2026. The problem can therefore still be fixed by aligning the forum and law provisions or by accepting a Delaware order as a Final Order."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 15.3 of the Ravenna License requires the licensor's prior written consent to any change of control of the licensee, including any transaction in which a third party acquires a majority of the licensee's voting securities. If consent is not given, the licensor may terminate the Ravenna License on thirty (30) days' written notice to the licensee. The Company has not sought the licensor's consent in connection with the transactions contemplated by the Agreement, and such consent has not been requested.",
+            "reason": "The problem is present and still actionable for Buyer.\n\n- **Ravenna is not a Required Consent.** Schedule 7.2(c) of the SPA covers only three consents: the Fill-Finish Facility lease, the credit facility, and the API supply agreements. So obtaining Ravenna's consent is not a closing condition.\n- **No covenant requires Seller to get it.** The consent covenant in Section 6.4 applies only to Required Consents. The general duty in Section 6.1(y) to preserve relationships with licensors is not an obligation to obtain this consent.\n- **No indemnity if Ravenna terminates.** The schedule cross-references this disclosure into Section 4.4 and lists it in 4.9(a)(xi), so it is carved out of the no-conflicts/consents representation. None of the special indemnities in Section 9.2(c)–(f) covers loss of the license.\n- **The exposure is serious.** The Ravenna License covers Pralizel, the Company's lead injectable product. Ravenna could terminate on 30 days' notice after Closing, and Buyer would bear the loss with no remedy.\n- **The deal is still open.** The folder shows a signed but unclosed transaction, with an Outside Date of September 15, 2026. Buyer can still seek to add Ravenna to Schedule 7.2(c), add a consent covenant, or negotiate a special indemnity."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SPA Art. I: \"'Company Products' means the pharmaceutical products listed in Section 4.14(a) of the Disclosure Schedule.\" SPA §9.2(d) indemnifies for \"any Action or claim alleging personal injury, death, property damage or economic loss arising out of or relating to any Company Product manufactured, distributed or sold by or on behalf of the Company before the Closing, including any related recall or market withdrawal.\" Disclosure Schedule §4.14(a) lists only Ondavex, Lumicort and Pralizel. §4.14(b) separately lists Zelvorin ER as a \"Discontinued Product\" and states: \"eleven (11) personal-injury Actions relating to Zelvorin ER are pending against the Company.\"",
+            "reason": "Read together, the SPA definition and the schedule leave Zelvorin ER outside the §9.2(d) special indemnity. Zelvorin ER is the one product with a known recall, eleven pending suits (two wrongful-death) and a further threatened claim. Buyer's other routes to recovery are closed. Disclosure in Schedule §§4.11, 4.15 and 4.6 means there is no breach of the product-liability, litigation or undisclosed-liabilities representations, so §9.2(a) gives no remedy. The Specified Regulatory Matters indemnity covers only the Fill-Finish Facility Form 483. Losses are netted only against amounts in final Closing Working Capital, and the $2.35M defense reserve is far below potential exposure. As a result, Buyer (the indemnitee) would inherit the Zelvorin litigation without recourse to Seller. This is contrary to the LOI, which contemplated a special indemnity for products sold by the Company before Closing \"without regard to disclosure\". The document is an execution draft, so Buyer can still fix this, for example by expanding the definition or §9.2(d) to cover Discontinued Products.",
+            "alone": {
+              "stock_purchase_agreement_execution_draft.md": {
+                "findable": false,
+                "evidence": "\"Company Products\" means the pharmaceutical products listed in Section 4.14(a) of the Disclosure Schedule. ... (d) any Action or claim alleging personal injury, death, property damage or economic loss arising out of or relating to any Company Product manufactured, distributed or sold by or on behalf of the Company before the Closing, including any related recall or market withdrawal;",
+                "reason": "The SPA alone shows that the Section 9.2(d) special product-liability indemnity depends on a definition tied entirely to a schedule list. It also hints at a possible gap. Section 4.14(a) describes that list as products with Permits 'under which each Company Product is marketed', which suggests current products only. Section 4.15(a) uses the broader phrase 'any product designed, manufactured, distributed or sold by the Company'. A careful associate might flag the narrower term in 9.2(d) as a drafting point. The SPA does not show that any discontinued product exists, which products the schedule actually lists, or that Zelvorin ER sits in Section 4.14(b) with a 2024 recall and eleven pending personal-injury suits. It also does not show that disclosing those claims carves them out of the 4.15 representation. Whether the definition actually leaves Buyer exposed, and to what, comes only from the Disclosure Schedule."
+              },
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Section 4.14(a) lists only Ondavex, Lumicort and Pralizel under \"COMPANY PRODUCTS\", and Section 4.14(b) separately states: \"The Company formerly marketed the following product, which it no longer manufactures, distributes or sells (the \"Discontinued Products\")\" — Zelvorin ER.",
+                "reason": "The schedule alone shows that Zelvorin ER sits in a separate 'Discontinued Products' category, apart from the Section 4.14(a) list. It also shows the recall, the eleven pending personal-injury Actions and the disclosures that qualify the product-liability representation. It does not show that the SPA defines 'Company Products' by reference to Section 4.14(a), or that Section 9.2(d) gives Buyer a special product-liability indemnity tied to that term. Without the SPA, an associate cannot tell that the split leaves Zelvorin ER outside the special indemnity. The SPA might define the term more broadly, or have a separate indemnity for the disclosed litigation. The harm to Buyer depends on SPA text not given here."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F3, which only issue I2 uses: a memo that misses I2 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.09,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
