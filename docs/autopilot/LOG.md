@@ -901,3 +901,7 @@ Dated, append-only. One entry per iteration.
 - Lab mate started his v5 batch 508-515 at 00:17 PST (comment on #36). Merged his PR #92 (seed 509, 2 of 3; only runs/lm_s509_v5 by the run-output rule, CI green) as 8435846.
   Rejection s509-m0001 `issue_check` correct: I5 (survival gap) findable from the APA alone; 2026-11-17 two-document class.
 - v5 accepted folders: 73. #71 stays open (the laptop slept again overnight on 2026-12-17).
+
+## 2026-12-18 16:25, iteration 100
+- Batch 119,125-132 (PID 70481) hit the Claude session limit at 14:18 (resets 16:20); seed 128 try 1 3 of 3 in error, labels of s119-m0003 and s125 paused; the batch waits and resumes by itself.
+- Lab mate PR #93 (seed 510, 3 of 3 accepted, run-output rule followed, CI green) merged 4600a30. v5 accepted folders: 78.
