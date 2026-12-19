@@ -923,3 +923,12 @@ Dated, append-only. One entry per iteration.
 - Level 1 audit at 89+ v5 tasks: referee audit (`configs/pilot_generate_v5.toml`, Opus) of 10 random post-drop labelled tasks from seeds 109-130 (`--seed 5`): 9 of 10 clean, PASS (bar 90%). Always-failed criteria: 3 genuine misses, 1 too strict, 0 broken. Finding: s116-m0003 C2 too strict (demands recommending a fix where keeping the TSA's Ohio regime is defensible; the batch referee had not dropped it); dropped with `scripts/drop_criteria.py`, label 0/3 unchanged (C4 a genuine miss). Summary in `docs/research/referee_audit_v5_s109-130.json`. Note: s129-m0002 has no positive criterion left for I1 or I5 (referee drops), still graded on the rest.
 - Tried to start batch 133-140 beside the running one with its own `--lock`; the auto-mode check blocked it (it sidesteps the one-batch lock). Not worked around: it starts after PID 70481 ends.
 - Lab mate: #36 open, assigned; order for 516-523 posted 02:28, not started yet. No open PRs.
+
+## 2026-12-19 11:55, iteration 104
+- Batch 119,125-132 (PID 70481): generation done; labels stuck on s131-m0001 (try 6) and s132-m0001 (try 4), each try
+  failing on an NRP read timeout late in the solver attempts and redoing all 3 attempts. The client already retries a
+  timeout once (`timeout_retries = 1`).
+- PR #97 merged (47efc19): `solver_check(keep=...)` saves each finished solve as `label_cache/<key>.trace.json` and
+  reuses it on the next try; `label_task` removes it after labelling; the name keeps it out of batch commits. Test
+  added, 182 passed, CI green. Takes effect from the next batch (seeds 133-140).
+- Lab mate: order for 516-523 posted 02:28, not started yet. No ltg pods or jobs in ecepxie.

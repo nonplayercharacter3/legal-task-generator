@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-19 08:55, autopilot iteration 103.
+Last updated: 2026-12-19 11:55, autopilot iteration 104.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -33,6 +33,9 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
+- **2026-12-19 11:50:** only s131-m0001 (try 6 of 12) and s132-m0001 (try 4 of 12) left: NRP read timeouts in a late
+  solver attempt on every try, and each try redid all 3 attempts (about 50 min). PR #97 (47efc19) keeps finished solves
+  for the retry; the running batch has the old code loaded, so it helps from seed 133. Worst case ends about 19:00.
 - **2026-12-19 08:35:** batch 119,125-132 generation all done; labelling s131 (m0001 try 3) and s132 left.
 - **2026-12-18 21:22: batch resumed after a second session-limit wait**: seeds 128 and 129 done 3 of 3 each
   (e268c36, c3b16ac), seed 130 try 1 running, labels of s126 and s127 running. On AC, 100%.
@@ -98,6 +101,8 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-19: label retries reuse finished solver attempts (PR #97): attempts are independent draws, so keeping
+  the ones that finished does not bias the label, and a timeout no longer costs a whole task's hour.
 - 2026-12-15 (Sirui She): PR #89: generation never waits for labels, and `--label-parallel 2` labels two seeds at once
   (2 x concurrency 2 = 4 tasks, under NRP's 8). After #88 alone, seed 114 waited an hour (12:37-13:39) on seed 112's
   one-task relabel. Labelling also calls the Opus judge, but lightly; generation stays the one heavy Opus job.
