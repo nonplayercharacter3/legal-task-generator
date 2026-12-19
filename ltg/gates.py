@@ -6,8 +6,10 @@ expensive) runs last, so a broken task is discarded as early as possible.
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Callable
 
 from . import prompts
@@ -417,6 +419,7 @@ def solver_check(
     page_chars: int = 6000,
     roles: tuple[str, ...] = ("solver",),
     progress: Callable[[str], None] = lambda stage: None,
+    keep: Path | None = None,
 ) -> tuple[GateResult, dict[str, list[Solution]]]:
     """Run tool-using solvers that never see the ledger. Returns the gate result and each role's attempts.
 
@@ -424,13 +427,26 @@ def solver_check(
     by the config) makes `attempts` attempts; its pass rate is recorded under `difficulty` as a label, never judged
     (decision of 2026-11-04): a task every attempt passes is kept, and one no model passes at all is kept with
     `unsolved: true` so a person can check it is not broken.
+
+    With `keep`, each finished solve is saved there and reused by the next call, so a retry after a timeout in
+    attempt 3 does not redo attempts 1 and 2 (2026-12-19: NRP timeouts cost s131 an hour per try).
     """
+    def _solve(key: str, d: Documents, role: str) -> Solution:
+        f = keep / f"{key}.trace.json" if keep else None
+        if f and f.exists():
+            return Solution(**json.loads(f.read_text(encoding="utf-8")))
+        sol = solve(client, instruction, d, max_steps, page_chars, role)
+        if f:
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(json.dumps({"answer": sol.answer, "steps": sol.steps}), encoding="utf-8")
+        return sol
+
     solutions: dict[str, list[Solution]] = {}
     details: dict[str, Any] = {}
 
     if probe_without_documents:
         progress(f"solver_check {roles[0]} probe without documents")
-        probe = solve(client, instruction, {}, max_steps, page_chars, roles[0])
+        probe = _solve("probe", {}, roles[0])
         probe_grades = judge(client, probe.answer, rubric)
         details["probe_without_documents_passed"] = all(probe_grades.values())
         if details["probe_without_documents_passed"]:
@@ -443,7 +459,7 @@ def solver_check(
         runs[model], solutions[role] = [], []
         for k in range(1, attempts + 1):
             progress(f"solver_check {role} attempt {k} of {attempts}")
-            sol = solve(client, instruction, docs, max_steps, page_chars, role)
+            sol = _solve(f"{role}_{k}", docs, role)
             grades = judge(client, sol.answer, rubric)
             solutions[role].append(sol)
             runs[model].append(
