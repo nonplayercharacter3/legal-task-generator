@@ -1,0 +1,182 @@
+{
+  "matter_id": "s128-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "TSA §8.1: \"Recipient shall indemnify, defend and hold harmless Provider and its Affiliates ... from and against all Losses arising out of or relating to Recipient's use of the Services, including any claim alleging Provider's negligence, and including third-party claims for crop damage, property damage, personal injury or loss of or damage to aircraft that relate to mapping, field-boundary, flight or application data hosted or processed by Provider in providing the Services. Recipient's obligations under this Section 8.1 shall not be subject to the limitations of Section 9.2.\"",
+            "reason": "The indemnitor here is Recipient (Skyfurrow), which Buyer will own after Closing, so the cost falls on the client. Section 8.1 makes Skyfurrow indemnify Seller for all Losses tied to its use of the Services. That expressly includes claims based on Provider's own negligence and third-party crop-damage and aircraft claims tied to Provider-hosted data. It also carves the indemnity out of the Section 9.2 cap. Section 9.2 caps only Provider's liability anyway, and §9.1(a) preserves third-party indemnity amounts from the damages exclusion. By contrast, Provider's indemnity in §8.2 covers only gross negligence, willful misconduct or material breach, plus IP claims, and stays subject to the §9.2 cap (12 months of Service Fees). SPA §9.5 caps only Seller's liability, so nothing in the folder limits the Company's exposure. This also departs from the LOI §7.2 premise that Seller would be responsible for its own breaches. The issue is still actionable: the TSA is an unsigned agreed form, delivered at Closing and required only to be \"substantially in the form\" of Exhibit B. As of the latest folder date (December 2026), the Closing Date has not been fixed. Buyer can still push to narrow or cap §8.1 before it signs."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 9.1: \"the representations and warranties contained herein shall survive the Closing and shall remain in full force and effect until the date that is nine (9) months after the Closing Date; provided that the Fundamental Representations shall survive until sixty (60) days after the expiration of the statute of limitations...\" Section 1.1 defines \"Fundamental Representations\" as Sections 3.1, 3.2, 3.4 and 3.15. Section 9.2(c) covers \"any Pre-Closing Taxes... provided that Seller's obligations under this Section 9.2(c) shall survive until the expiration of the survival period applicable to Section 3.12.\"",
+            "reason": "The problem is present and it hurts Buyer, our client. Section 3.12 (Taxes) is not on the Fundamental Representations list, so it falls under the general nine-month survival period. Section 9.2(c) ties Seller's pre-Closing tax indemnity to Section 3.12's survival period, so that indemnity also ends nine months after Closing. Tax authorities can generally assess for three or more years after returns are filed, so Buyer would lose its tax indemnity before most audits could surface a liability. The escrow does not fix this: under Section 9.6(c) it is also released at nine months. The only protection is the 9.1 rule that keeps alive claims noticed before the period expires, which helps only for audits already underway. Nothing in the folder extends the tax survival period, and Buyer has not accepted this outcome. The matter is set at December 2026, and Closing has not yet occurred (the Outside Date is January 29, 2027). Buyer can therefore still negotiate an amendment, for example making 3.12 and 9.2(c) survive until 60 days after the statute of limitations. The issue is still actionable."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA 9.5(b): \"The aggregate liability of Seller for all Losses arising out of or relating to this Agreement or any other Transaction Document, whether arising under this Article IX, under any other Transaction Document, in contract, tort or otherwise, shall not exceed the General Cap; provided that the limitations set forth in this Section 9.5(b) and in Section 9.5(a) shall not apply to Losses based upon, arising out of, with respect to or by reason of Fraud or any inaccuracy in or breach of any Fundamental Representation.\" TSA 9.3: \"Section 9.2 shall not apply to Provider's breach of Section 7, including any Security Incident involving Customer Flight Data, or to Provider's fraud, gross negligence or willful misconduct.\"",
+            "reason": "The problem is present and still actionable for Buyer. Seller (the TSA Provider) gives the TSA data-security obligations, and the Company, owned by Buyer after Closing and a Buyer Indemnitee, bears the loss if they are breached. TSA 9.3 removes the TSA cap for Section 7 breaches. But SPA 1.1 defines Transaction Documents to include the TSA, SPA 9.5(b) caps Seller's liability under any Transaction Document at the $6.4M General Cap, and SPA 11.9 makes the SPA control in any conflict. The only exceptions in 9.5(b) are Fraud and Fundamental Representations, so a TSA Section 7 breach (or gross negligence or willful misconduct) is pulled back under the shared $6.4M cap. That pool is also drawn down by representation claims, which undercuts the uncapped data-security protection Buyer bargained for in LOI 7.2. Nothing in the folder cures this. Closing has not yet occurred (the December 14, 2026 broker letter says the Closing Date is not fixed), and the TSA is still an unsigned agreed form, so Buyer can still seek a carve-out in SPA 9.5(b) or an amendment before Closing.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "The aggregate liability of Seller for all Losses arising out of or relating to this Agreement or any other Transaction Document, whether arising under this Article IX, under any other Transaction Document, in contract, tort or otherwise, shall not exceed the General Cap; provided that the limitations set forth in this Section 9.5(b) and in Section 9.5(a) shall not apply to Losses based upon, arising out of, with respect to or by reason of Fraud or any inaccuracy in or breach of any Fundamental Representation",
+                "reason": "From the SPA alone, a reader can see that Section 9.5(b) puts all of Seller's liability under any Transaction Document, including the TSA (Section 1.1), under the single $6.4M General Cap. The only exceptions are Fraud and Fundamental Representations. Section 11.9 makes the SPA control in any conflict. What the SPA does not show is the actual problem. It never says the TSA has its own uncapped carve-out (TSA Section 9.3) for Provider's breach of the data-security obligations in TSA Section 7. It also never says Seller will host the Company's Customer Flight Data. Section 6.9 only refers in general terms to Seller handling information under the TSA. Without the TSA, an associate sees a broad cap but not that it overrides a negotiated uncapped data-security remedy. The conflict, and the specific harm of data-security losses being pushed into the shared $6.4M pool, only appear when the TSA is read alongside the SPA."
+              },
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.2 shall not apply to Provider's breach of Section 7, including any Security Incident involving Customer Flight Data, or to Provider's fraud, gross negligence or willful misconduct.",
+                "reason": "Read alone, the TSA appears to help the Buyer: Section 9.3 exempts Provider's data-security liability from the TSA cap. The TSA also says undefined terms take their meanings from the Purchase Agreement. It does not show that the SPA defines Transaction Documents to include the TSA, that the SPA has a $6.4M General Cap covering all Transaction Documents, or that the SPA controls in a conflict. Those facts come from the SPA, so the TSA alone does not reveal that the data-security carve-out is undone or that it shares one pool with representation claims."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "KEA §5.1: \"Executive shall not ... participate in ... any business that competes with the Business (as defined in the Purchase Agreement).\" SPA §1.1: \"'Business' means the design, manufacture, sale and servicing of unmanned aerial vehicles for agricultural spraying and seeding and related hardware.\" The LOI ¶6.3 states that \"The agreed non-compete scope is agricultural drone hardware and crop-analytics software, including the Insight platform.\"",
+            "reason": "The KEA's non-compete takes its scope from the SPA's definition of \"Business.\" That definition covers only drone hardware and related hardware. It leaves out software and analytics. Yet KEA Recital B, §2.2 and §4.4(b) treat leadership of the Insight crop-analytics platform as central to the CTO's role, and the LOI records that the agreed scope included crop-analytics software. As drafted, the CTO could join a competing crop-analytics software business, which would gut the protection of the goodwill Buyer is paying for. The cross-reference is express, so this is not a case of a definition scoped to one document being stretched to another. Nothing in the folder cures the gap. KEA §5.5 acknowledgments and §5.6 reformation can narrow a covenant but not widen it, and SPA §11.9 precedence does not help. The KEA is still an unsigned agreed form, the Outside Date is January 29, 2027, and Closing has not occurred, so Buyer can still fix this by revising §5.1 before execution. The gap is real and actionable for Buyer.",
+            "alone": {
+              "key_employee_agreement.md": {
+                "findable": false,
+                "evidence": "Executive shall not ... be employed by, consult for, render services to, or participate in ... any business that competes with the Business (as defined in the Purchase Agreement).",
+                "reason": "The KEA shows that the non-compete scope depends on 'Business' as defined in the Purchase Agreement. It also shows that the CTO leads the Insight crop-analytics platform (Recital B, Section 2.2). The KEA does not define 'Business' itself, and nothing in it shows that the SPA definition is limited to spray and seeding drone hardware and leaves out software and analytics. Read alone, the KEA points the other way: Section 5.5 calls the covenants necessary to protect the goodwill Buyer is acquiring, and the document treats Insight as a core Company line. An associate could flag that the scope should be checked against the SPA, but the gap that leaves crop-analytics outside the non-compete can only be seen from the SPA's definition."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business\" means the design, manufacture, sale and servicing of unmanned aerial vehicles for agricultural spraying and seeding and related hardware.",
+                "reason": "The SPA alone shows that 'Business' covers only UAV hardware and excludes software and analytics. It also shows the CTO will sign an 'employment and restrictive covenant agreement' at Closing, but the SPA does not say that covenant uses the SPA's 'Business' definition. It also never mentions the Insight crop-analytics platform, says the CTO runs analytics, or indicates that the Company does any software or analytics work. The problem needs three things from other documents: the KEA's non-compete referencing the SPA's 'Business', the KEA recital about her analytics role, and the LOI's agreed scope. Without them, an associate reading only the SPA would see a narrow but internally consistent definition, not a gap that hurts the Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Disclosure Schedule §5.2: \"Section 14.2 of the Orrinth License provides that Orrinth may terminate the Orrinth License on written notice to Licensee upon a change of control of Licensee effected without Orrinth's prior written consent.\" SPA §7.2(d) conditions Closing only on \"The consent of Prairieline Growers Cooperative ... shall have been obtained,\" and SPA §1.1 defines \"Required Consents\" as \"the consents listed in Section 7.2(d).\"",
+            "reason": "The problem is present and actionable. The schedule says the Orrinth firmware is installed in every drone model the Company makes, sells and services. Buyer's purchase of 100% of the stock is a change of control under the Orrinth License's 50% test. Three gaps follow from the documents read together:\n\n- **No closing condition.** The SPA's only consent condition and its 'Required Consents' definition cover Prairieline alone. Orrinth's consent is not a condition to Buyer's obligation to close.\n- **No covenant.** Seller's §6.4 duty to seek consents applies only to Required Consents, so Seller has no obligation to obtain Orrinth's consent.\n- **No indemnity.** Article III is qualified by the Disclosure Schedule, and §11.10 spreads disclosures to other reasonably apparent sections. The disclosure therefore qualifies §3.5(c), and likely also §3.10(a) and §3.16. Buyer would have no §9.2(a) claim if Orrinth terminates after Closing.\n\nNothing in the folder cures this. There is no Orrinth consent, special indemnity or later amendment. The Transition Services Agreement's third-party consent clause covers Seller's own vendors only. Closing has not occurred: the latest document is dated December 14, 2026, and the Outside Date is January 29, 2027. Buyer can still negotiate to add Orrinth as a Required Consent or a closing condition, or to obtain a special indemnity.",
+            "alone": {
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Section 14.2 of the Orrinth License provides that Orrinth may terminate the Orrinth License on written notice to Licensee upon a change of control of Licensee effected without Orrinth's prior written consent.",
+                "reason": "On its own, the schedule shows that Orrinth may terminate on a change of control, that buying more than 50% of the voting securities is a change of control, and that the firmware runs in every drone the Company makes. Because the risk is listed against Section 3.5, it would likely qualify that representation. The schedule does not show what the SPA does about it. It does not show that Section 7.2(d) lists only the Prairieline consent as a Required Consent or closing condition. It does not show that Section 6.4 requires Seller to seek only Required Consents, or that no specific indemnity or other protection covers Orrinth. Those SPA terms are what leave the Buyer without protection, so the harm cannot be confirmed from this document alone."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"(d) The consent of Prairieline Growers Cooperative to the transactions contemplated by this Agreement under the Company's distribution agreement with Prairieline Growers Cooperative, in form and substance reasonably satisfactory to Buyer, shall have been obtained and shall be in full force and effect.\"",
+                "reason": "The SPA alone shows several things. Section 7.2(d) names only the Prairieline consent as a required consent and closing condition. Section 6.4 obliges Seller to seek only Required Consents. Section 3.5 is qualified by the Disclosure Schedule, so disclosed matters would defeat an indemnity claim under Section 9.2(a). The SPA never mentions Orrinth Avionics, the flight-controller firmware license, or any other contract with a change-of-control termination right. Section 3.5 in fact represents that no consents are needed. Nothing in the SPA shows that a critical third-party consent exists but has been left out of the closing condition. That fact, and the fact that it is disclosed and therefore carved out of the indemnity, come only from Disclosure Schedule Section 3.5. Reading the SPA by itself, an associate could not see this specific gap or that it hurts Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "SPA §6.8: \"If Buyer does not deliver such notice within such period, Buyer shall be deemed to have waived its right to terminate this Agreement with respect to the matters disclosed in such Schedule Supplement and its right to indemnification under Section 9.2(a) with respect to such matters, and such Schedule Supplement shall be deemed to have amended the Disclosure Schedule ... and to have cured any inaccuracy in or breach of any representation or warranty.\" Disclosure Schedule, Supplement No. 1 cover page: \"This Schedule Supplement No. 1 was delivered to Buyer on October 20, 2026.\" Buyer Acknowledgment, dated November 12, 2026: \"Buyer does not accept Schedule Supplement No. 1 as curing any inaccuracy in or breach of any representation or warranty of Seller ... and does not agree that it amends or qualifies any such representation or warranty.\"",
+            "reason": "Supplement No. 1 was delivered on Tuesday, October 20, 2026. It discloses a pending FAA Part 137 enforcement investigation, which is inconsistent with the Section 3.11(c) and 3.14 representations. Counting ten Business Days, the Section 6.8 termination window closed on November 3, 2026.\n\nBuyer's only recorded response is the November 12 acknowledgment. It came after the window closed and is a reservation of rights, not a termination notice. Under the self-executing deemed-waiver language, Buyer has therefore lost two things for the FAA matter:\n- its §6.8 termination right; and\n- its §9.2(a) indemnity, so the FAA exposure falls outside the $3.2M escrow and the $6.4M cap protection.\n\nA unilateral reservation of rights cannot override §11.6 or the deemed waiver. This hurts Buyer, the firm's client.\n\nThe issue is still actionable. Buyer has expressly objected rather than accepted the result. Closing has not occurred: the latest folder date is December 14, 2026, and the Outside Date is January 29, 2027. Buyer can still pursue several routes:\n- negotiate a written amendment or a special indemnity for the FAA matter;\n- argue the internal tension in §6.8, which says a supplement does not cure for §7.2(a) purposes yet is \"deemed\" to cure; or\n- rely on the §7.2(a) and §7.2(c) closing conditions and the §8.1(b) termination route if the investigation escalates.\n\nThe problem is present and remains open for the client.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Buyer may terminate this Agreement by written notice to Seller delivered within ten (10) Business Days after delivery of any Schedule Supplement. If Buyer does not deliver such notice within such period, Buyer shall be deemed to have waived its right to terminate this Agreement with respect to the matters disclosed in such Schedule Supplement and its right to indemnification under Section 9.2(a) with respect to such matters...",
+                "reason": "The SPA alone shows only the general mechanism: a ten-Business-Day termination window after any Schedule Supplement, with a deemed waiver of termination and Section 9.2(a) indemnity rights if Buyer misses it. That is a Buyer-unfavorable term, but by itself it is not the problem described. The SPA does not show that any Schedule Supplement was delivered, its October 20, 2026 delivery date, that it disclosed a pending FAA Part 137 enforcement investigation, or that Buyer's only response was a November 12, 2026 reservation-of-rights acknowledgment sent after the window closed on November 3. Those facts come from the Disclosure Schedule. Without them, an associate could not tell that the window has already expired or that Buyer has lost indemnity for the FAA matter."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Seller delivers this Schedule Supplement No. 1 (this \"Supplement\") under Section 6.8 of the Agreement.",
+                "reason": "This document alone shows three things: Seller delivered the Supplement on October 20, 2026 under SPA Section 6.8; the Supplement discloses a pending FAA investigation into the Part 137 certificate and Exemption No. 21477A; and Buyer signed its acknowledgment and reservation of rights on November 12, 2026. It does not say what Section 6.8 provides. Nothing here states that Buyer has ten Business Days to terminate, or that missing that window means Buyer is deemed to waive its termination right and its Section 9.2(a) indemnity rights. Buyer's reservation of rights suggests Buyer thinks its rights are intact. Without the SPA, an associate could not tell that the 23-day delay matters or that the waiver has already taken effect."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F3, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

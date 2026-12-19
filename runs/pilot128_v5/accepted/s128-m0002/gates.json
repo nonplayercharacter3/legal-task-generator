@@ -1,0 +1,166 @@
+{
+  "matter_id": "s128-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 5,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA §9.5(b): \"the Cap shall not apply to Losses arising from Fraud, breach of Fundamental Representations, or Pre-Closing Billing Liabilities.\" Side Letter §2.3: \"the definition of \"Pre-Closing Billing Liabilities\" in Section 1.1 of the Purchase Agreement is hereby replaced in its entirety with the following: ... asserted by any Governmental Payor ...\" SPA §11.10: \"the following order of precedence shall apply: the Side Letter, then the Stock Purchase Agreement\".",
+            "reason": "The problem is present and hurts Buyer, the firm's client. Seller is the indemnifying party and Buyer is the indemnitee.\n\nThe SPA §1.1 definition covers recoupments by any Payor, governmental or commercial. That definition drives the uncapped §9.2(d) indemnity and the §9.5(b) carve-outs from both the Cap and the Deductible.\n\nSide Letter §2.3 sits in a paragraph about Medicaid revalidation. It expressly replaces the SPA definition itself, so it is not a definition scoped only to the Side Letter. It limits the definition to Governmental Payors, and SPA §11.10 makes the Side Letter control.\n\nThe result is that commercial dental-plan recoupments drop out of §9.2(d) and out of the Cap and Deductible carve-outs. They become recoverable only as §9.2(a) representation claims (§4.13 billing), which are:\n- subject to the $240,000 Deductible;\n- subject to the $2,400,000 Cap; and\n- limited by survival to the Release Date (six months after Closing).\n\nThe folder shows this is not what Buyer bargained for:\n- The LOI §5.3(d)/5.5(c) and the deal-team notes §3.2(a)/(d) record that Seller accepted an uncapped indemnity covering commercial payors.\n- The notes (§5.4(c)-(d)) flag periodontal maintenance (D4910) recoupment risk from commercial plans and rely on §9.2(d) to address it.\n- Disclosure Schedule §4.13 shows prior commercial recoupments (for example, Mon Valley, $18,420).\n\nNothing in the folder cures this or records that Buyer knowingly accepted the narrowing. It remains actionable: the indemnity is live, and the issue can be raised in any commercial-payor recoupment claim, or through reformation or amendment.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Pre-Closing Billing Liabilities\" means all refunds, recoupments, overpayment demands, offsets and similar amounts asserted by any Payor, whether a Governmental Payor or a commercial dental benefit plan... (Section 1.1); \"the Cap shall not apply to Losses arising from Fraud, breach of Fundamental Representations, or Pre-Closing Billing Liabilities\" (Section 9.5(b)); \"the following order of precedence shall apply: the Side Letter, then the Stock Purchase Agreement...\" (Section 11.10)",
+                "reason": "Read alone, the SPA protects the Buyer on this point. Pre-Closing Billing Liabilities expressly includes recoupments by commercial dental benefit plans, and Section 9.5(b) takes those liabilities outside the $2,400,000 Cap and the Deductible. The SPA does show that a Side Letter exists and that it controls over the SPA under Section 11.10. That would prompt an associate to read the Side Letter. But the SPA gives no sign that the Side Letter changes the definition. The harm comes from Side Letter Section 2, which replaces the definition with one limited to Governmental Payors, and that provision appears only in the other document. Without it, nothing in this document shows commercial-plan recoupments falling out of the uncapped carve-out."
+              },
+              "side_letter.md": {
+                "findable": false,
+                "evidence": "\"the definition of \"Pre-Closing Billing Liabilities\" in Section 1.1 of the Purchase Agreement is hereby replaced in its entirety with the following: > \"Pre-Closing Billing Liabilities\" means all refunds, recoupments, overpayment demands, offsets and similar amounts asserted by any Governmental Payor, to the extent relating to dental services rendered by or on behalf of the Company before the Closing...\"",
+                "reason": "On its own, the Side Letter shows that Section 2.3 replaces the SPA definition of Pre-Closing Billing Liabilities with one limited to amounts asserted by a Governmental Payor. It sits inside a Medicaid revalidation cooperation clause and reads like a conforming clean-up. The Side Letter does not show three things the problem depends on. First, it does not show that the original SPA definition also covered commercial dental benefit plan recoupments, so nothing here shows the scope was narrowed. Second, it does not show that the term is used in a Section 9.5(b) carve-out from a $2,400,000 indemnification cap, so the reader cannot tell the change moves exposure under a cap. Third, it does not show that SPA Section 11.10 makes the Side Letter control over the SPA. Without the SPA, an associate could not see that the change takes uncapped protection away from Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA Section 9.1: \"All representations and warranties of Seller and Buyer contained in this Agreement, including the Fundamental Representations and the representations and warranties set forth in Sections 4.12 through 4.15, shall survive the Closing until the Release Date (as defined in the Escrow Agreement), after which no claim may be made in respect of any such representation or warranty.\" Escrow Agreement Section 1.1: \"'Release Date' means the date that is six months after the Closing Date.\" The Closing Date is defined there as July 1, 2026.",
+            "reason": "Read together, the two documents cut off every Seller representation about January 1, 2027. That includes the Fundamental Representations, which Section 9.5(b) otherwise leaves uncapped, and the healthcare, billing, licensure and HIPAA representations in Sections 4.12 through 4.15. Six months is unusually short for these. Payor audits, Medicaid revalidation consequences, tax matters and dental board matters typically surface well after that, so Buyer (the client) loses most of its indemnity protection for breaches of representations. Nothing in the folder cures this. The Side Letter changes only the Pre-Closing Billing Liabilities definition. The separate Section 9.2(d) indemnity is not a representation and so is not cut off by this sentence, but that does not save the representation claims, and the Side Letter now narrows 9.2(d) to Governmental Payors. The meeting notes show Buyer chose to rely on the indemnity and escrow rather than R&W insurance, which makes the gap more serious. The latest date in the folder is October 29, 2026, so the window has not closed. The problem is still actionable: Buyer can deliver Claim Notices before the Release Date and can seek an amendment extending survival.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "All representations and warranties of Seller and Buyer contained in this Agreement, including the Fundamental Representations and the representations and warranties set forth in Sections 4.12 through 4.15, shall survive the Closing until the Release Date (as defined in the Escrow Agreement), after which no claim may be made in respect of any such representation or warranty.",
+                "reason": "The SPA alone shows that every representation, including the Fundamental Representations and the healthcare, billing and licensure reps in Sections 4.12–4.15, expires on a single Release Date. It also shows that no claim may be made after that date. An associate could note that tying fundamental and regulatory reps to the escrow term is unusual and worth checking. But the SPA never says when the Release Date falls. It does not show the six-month period, or that the reps would lapse around January 1, 2027, before Payor audits or dental board matters would normally surface. Whether the survival period is actually too short, and so hurts the Buyer, depends entirely on the Escrow Agreement's definition. Note also that Pre-Closing Billing Liabilities under Section 9.2(d) are a standalone indemnity, not a representation, so it is not clear from the SPA that they are cut off."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Release Date\" means the date that is six months after the Closing Date.",
+                "reason": "This escrow agreement shows only that the escrow runs six months and that Claim Notices must be delivered by the Release Date (Section 4.3). On its own, that is a normal escrow term. The agreement also says Section 4.8 does not limit Seller's obligations under the Purchase Agreement, which suggests the indemnity can outlast the escrow. Nothing here shows that SPA Section 9.1 ties the survival of all representations, including the Fundamental Representations and the healthcare billing and licensure representations, to this Release Date and bars claims after it. That link exists only in the SPA. Without it, an associate reading this document alone would see a short escrow period, not the loss of all indemnity claims after about January 1, 2027."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §2.4(b): \"Buyer may deliver to Seller a written notice (a 'Dispute Notice') within 45 days after Seller's delivery of the Closing Statement... If Buyer does not deliver a Dispute Notice within such period, the Closing Statement and the resulting adjustment to the Purchase Price shall be final and binding on the Parties.\" Buyer's letter, dated October 29, 2026, ¶1.1: \"This letter concerns the Closing Statement delivered by Seller on September 3, 2026 under Section 2.4(a) of the Agreement.\"",
+            "reason": "The 45-day Dispute Notice window in §2.4(b) runs against Buyer, our client. Seller delivered the Closing Statement on September 3, 2026, within its own 75-day deadline, so the window closed on October 18, 2026. Buyer's Dispute Notice is dated October 29, 2026, 56 days after delivery. Nothing in the folder extends that deadline or excuses the delay. The Side Letter changes only the Pre-Closing Billing Liabilities definition, and no written waiver appears under §11.6. As a result, Seller can treat its Closing Statement as final and binding. That would bar Buyer's roughly $418,320 dispute and leave Buyer owing the $34,500 positive adjustment. The point is still live and actionable for the client. Buyer has not accepted the result: the letter states that \"Buyer does not accept the Seller Closing Statement\" and refuses to pay the $34,500. Buyer has signed no restated figure and made no payment. Buyer now needs a strategy, such as seeking a waiver or extension from Seller or relying on §9.2 indemnity routes, while recognizing that §9.5(f) limits recovery for items already taken into account under §2.4.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver a Dispute Notice within such period, the Closing Statement and the resulting adjustment to the Purchase Price shall be final and binding on the Parties.",
+                "reason": "The SPA alone sets out the 45-day dispute window in Section 2.4(b) and says the Closing Statement becomes final and binding if no Dispute Notice is given in time. It does not show when Seller delivered the Closing Statement (September 3, 2026). It also does not show that Buyer's dispute letter is dated October 29, 2026, past the October 18 deadline. Both facts come from the other document (Buyer's letter). Reading the SPA by itself, an associate would see only a deadline risk in general, not an actual missed deadline that hurts the client."
+              },
+              "buyer_dispute_letter.md": {
+                "findable": false,
+                "evidence": "This letter concerns the Closing Statement delivered by Seller on September 3, 2026 under Section 2.4(a) of the Agreement ... This letter is Buyer's Dispute Notice under Section 2.4(b) of the Agreement.",
+                "reason": "The letter shows the two key dates. The Seller Closing Statement was delivered on September 3, 2026, and this Dispute Notice is dated October 29, 2026, so it was sent 56 days after delivery. The letter also shows that Buyer is relying on Section 2.4(b) to contest the figures. It does not say how long Buyer has to deliver a Dispute Notice. It also does not say that an untimely notice makes the Closing Statement final and binding. The letter itself treats the notice as effective and moves on to negotiation under Section 2.4(d) and referral to the Independent Accountant. Both the 45-day window and its consequence come from SPA Section 2.4(b), which is not in this document. An associate reading only this letter could see the time gap but could not tell that the notice was late or that it harms Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "TSA Section 10.1: \"Notwithstanding Section 11.10 of the Purchase Agreement or any other Transaction Document, this Agreement, and all claims and disputes arising out of or relating to this Agreement or the Services, shall be governed by and construed in accordance with the laws of the Commonwealth of Pennsylvania ... Any legal suit, action or proceeding arising out of or relating to this Agreement or the Services shall be brought exclusively in the Court of Common Pleas of Allegheny County, Pennsylvania.\" Compare SPA Section 11.8 (Delaware law), Section 11.9(a) (exclusively in the Court of Chancery of the State of Delaware) and Section 11.10 (order of precedence: Side Letter, then the SPA, then the Ancillary Agreements).",
+            "reason": "The conflict is real and still live for Gubur. The SPA chooses Delaware law and the Court of Chancery. The TSA chooses Pennsylvania law and the Allegheny County court. The TSA's 'notwithstanding' language targets SPA Section 11.10, the order-of-precedence clause that would otherwise let the SPA control, so that clause does not plainly cure the conflict. At best the outcome is litigable. The two documents are tied together operationally: the SPA requires the Closing Statement to be prepared from the TSA's receivables and collection data (SPA 2.4(a), 2.4(c)), Collections are held in trust under SPA 6.7 and remitted under TSA 5.2, and Payor recoupment matters touch both the TSA (5.4) and the SPA billing-liabilities indemnity (9.2(d), 9.4(c)). Gubur has already served a Dispute Notice (October 29, 2026) that relies on the TSA July Reconciliation Report and challenges Seller's use of post-closing TSA collection data. Related claims could therefore be split between two courts applying two bodies of law, with a risk of inconsistent results, duplicative cost and forum fights. Nothing in the folder waives or resolves the issue, and the TSA term is still running, so Gubur can still act on it, for example by seeking an amendment or a coordinated-forum agreement."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "TSA Section 11.3: \"Provider may assign this Agreement, in whole or in part, or delegate the performance of any of the Services, to any Person without the consent of Recipient, upon written notice to Recipient. Recipient may not assign this Agreement or any of its rights or obligations under this Agreement without the prior written consent of Provider. No assignment shall relieve the assigning Party of any obligation accrued before the assignment.\"",
+            "reason": "The problem is present and is not cured anywhere in the folder.\n\n- **The clause is one-sided against the client.** Provider (Seller) may assign or delegate any Service to any Person, needing only to give notice. Recipient (Gubur, our client) needs Provider's prior written consent to assign.\n- **Provider escapes future obligations.** The last sentence keeps the assignor liable only for obligations accrued before the assignment. Seller is therefore released for everything after it.\n- **The services are sensitive.** They include claims billing, credentialing and Medicaid revalidation support, Billing System hosting and collection of Pre-Closing Receivables. They involve PHI and trust funds, and could be handed to a competitor or a weak operator without Gubur's say.\n- **SPA Section 11.4 does not help.** Its consent requirement covers only \"this Agreement\" (the SPA), not the TSA.\n- **Nothing else in the folder fixes this.** The Side Letter does not address TSA assignment. The SPA order-of-precedence clause (Section 11.10) creates no conflict to resolve. The SPA Section 6.6 non-compete bars Seller from serving nearby dental practices but does not stop an assignment to a third party. The BAA is not reproduced, so it supplies no restriction.\n- **It is still actionable.** The TSA runs from July 1, 2026 for six months, with extension rights. The latest date in the folder is October 29, 2026, so the agreement is still in force. Gubur can seek an amendment, or negotiate the point in connection with any extension under Section 3.2."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F3, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F6 ('Side Letter, then the Stock Purchase Agreement, then all other Ancillary Agreements'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.085,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
