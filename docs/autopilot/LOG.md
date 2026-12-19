@@ -938,3 +938,12 @@ Dated, append-only. One entry per iteration.
     v5 tasks: 36 + 1 (s112) + 2 (s113) = 39.
   - **2026-12-18 21:22: batch resumed after a second session-limit wait**: seeds 128 and 129 done 3 of 3 each
     (e268c36, c3b16ac), seed 130 try 1 running, labels of s126 and s127 running. On AC, 100%.
+
+## 2026-12-19 13:00, iteration 105
+- Batch 119,125-132 ended exit 0 at 12:49: 26 accepted in 9 run folders, labels 0.00: 10, 0.33: 10, 0.67: 3, 1.00: 3;
+  s131/s132 labels and referee committed by the batch (f82feda, 9bd0f1f, d526623).
+- Started batch 133-140 (PID 66697, same flags), the first with PR #97 (label retries keep finished attempts).
+- Started labelling and refereeing the lab mate's 508-515 (19 tasks, PID 66803, `runs/lm_label/run.sh`), NRP
+  concurrency 2 beside the batch's 4. Commits by hand when it ends.
+- Lab mate reported 508-515 done on #36 (19 of 24, exit 0); his order for 516-523 was already posted at 02:28.
+- v5 pool: 105 accepted folders (ours 86, his 19).

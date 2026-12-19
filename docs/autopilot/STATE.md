@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-19 11:55, autopilot iteration 104.
+Last updated: 2026-12-19 13:00, autopilot iteration 105.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -27,20 +27,22 @@ agent. Full definition of done: PROMPT.md.
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
-- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 102 accepted folders (ours s97-s131, lab mate 508-515). Level 2 at 89 PASSES (2026-12-18, LOG). Level 1 audit at 89 PASSES 2026-12-19: 9 of 10 clean (`docs/research/referee_audit_v5_s109-130.json`); s116-m0003 C2 (too strict) dropped. Next audit and level 2 at about 140
+- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 105 accepted folders (ours 86 over s97-s132, lab mate 19 over 508-515). Level 2 at 89 PASSES (2026-12-18, LOG). Level 1 audit at 89 PASSES 2026-12-19: 9 of 10 clean (`docs/research/referee_audit_v5_s109-130.json`); s116-m0003 C2 (too strict) dropped. Next audit and level 2 at about 140
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **2026-12-19 11:50:** only s131-m0001 (try 6 of 12) and s132-m0001 (try 4 of 12) left: NRP read timeouts in a late
-  solver attempt on every try, and each try redid all 3 attempts (about 50 min). PR #97 (47efc19) keeps finished solves
-  for the retry; the running batch has the old code loaded, so it helps from seed 133. Worst case ends about 19:00.
-- **2026-12-19 08:35:** batch 119,125-132 generation all done; labelling s131 (m0001 try 3) and s132 left.
-- **M5 v5 batch seeds 119, 125-132** (PID 70481, log `runs/batch_v5_s119-132.log`, started 2026-12-17 16:10, expected
-  end about 2026-12-18 05:00): resumes s119-m0003, labels and referees s119, then 125-132. Same flags as before:
-  `--config configs/pilot_generate_v5.toml --out-pattern 'runs/pilot{seed}_v5' --label-config configs/pilot_nrp_solver.toml
-  --referee-config configs/pilot_generate_v5.toml --retry-wait 5 --label-parallel 2`. Check: `grep "batch:" <log> | tail`.
+- **M5 v5 batch seeds 133-140** (PID 66697, log `runs/batch_v5_s133-140.log`, started 2026-12-19 12:57, expected end
+  about 2026-12-20 02:00): same flags as before (`--config configs/pilot_generate_v5.toml --out-pattern 'runs/pilot{seed}_v5'
+  --label-config configs/pilot_nrp_solver.toml --referee-config configs/pilot_generate_v5.toml --retry-wait 5 --label-parallel 2`).
+  First batch with PR #97 loaded. Check: `grep "batch:" <log> | tail`.
+- **Lab mate's 508-515 labels + referee** (PID 66803, `runs/lm_label/run.sh`, log `runs/lm_label/run.log`, started
+  12:58, about 4-5 h): `ltg label` (concurrency 2; with the batch's 4 that is 6 NRP requests) then
+  `referee_audit.py --drop` per folder. It does not commit (would race the batch's git commits): when it prints
+  "lm_label: end", commit each `runs/lm_s5xx_v5` by the run-output rule ("Labels and referee drops for lab mate seed ...").
+- **(ended) Batch 119,125-132** (PID 70481, 2026-12-17 16:10 to 2026-12-19 12:49, exit 0): 26 accepted in 9 run
+  folders, labels 0.00: 10, 0.33: 10, 0.67: 3, 1.00: 3.
 - **(ended) Batch 114-124** (PID 25475, 2026-12-15 17:33 to 2026-12-17 16:00, exit 1 because s119-m0003 and the
   s122-m0003 referee stayed in error): 26 accepted, labels 0.00: 12, 0.33: 8, 0.67: 3, 1.00: 1 (s119 not labelled).
   **s122-m0003 and s127-m0003 have no referee verdict:** Opus's safeguards refuse their referee prompt every time (`[reasoning_extraction]`, reproduced by hand); since PR #96 (059b6f8) a refusal is cached as `refused` and the run's other tasks still get their drops (s122 rerun: no drops due). Not rephrasing around it. Old note:
@@ -79,12 +81,14 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. M5: when batch 119,125-132 ends (PID 70481, only s131/s132 labels left), start seeds 133-140 with the same flags and the default lock (a second batch beside it with its own `--lock` was blocked by the auto-mode check on 2026-12-19: one batch at a time); generation at night, M6 (b)
-   LAB chunks in a daytime gap between batches (one heavy Opus job at a time). Level 1 audit and level 2 stats at 89 v5 tasks.
+2. M5: batch 133-140 running; then 141-148 with the same flags (one batch at a time: a second `ltg batch` beside one
+   was blocked by the auto-mode check on 2026-12-19). M6 (b) LAB chunks in a gap between batches (one heavy Opus job
+   at a time). Next level 1 audit and level 2 stats at about 140 v5 tasks.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
    v5 train tasks, so after M5).
-4. Lab mate: v5 seeds 516-523 `--no-label` (#36, posted 2026-12-19 02:28). Label and referee his 508-515 tasks here (19 accepted, unlabelled) in a daytime gap after our batch: `ltg label` then referee, one heavy job at a time.
+4. Lab mate: v5 seeds 516-523 `--no-label` (#36, posted 2026-12-19 02:28; he reported 508-515 done 2026-12-19 12:27,
+   19 of 24). His 508-515 labels running here (Running jobs); commit them when it ends.
 
 ## Needs Sirui
 - #71 (2026-12-08): laptop slept 12 hours overnight with the lid closed on battery; `SleepDisabled` is 0 again.
