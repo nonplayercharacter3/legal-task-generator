@@ -95,10 +95,10 @@ def _first_reason(g: gates.GateResult) -> str:
 
 
 def solve_and_label(client: ModelClient, g: GatesCfg, folder: Path, instruction: str, docs: dict[str, str], rubric: Rubric,
-                    step=lambda stage: None) -> gates.GateResult:
+                    step=lambda stage: None, keep: Path | None = None) -> gates.GateResult:
     """Run solver_check and save each attempt under folder/solver/ (other labelling models under their role)."""
     res, solutions = gates.solver_check(client, instruction, docs, rubric, g.solver_attempts, g.probe_without_documents,
-                                        g.solver_max_steps, g.solver_page_chars, tuple(g.solver_models), step)
+                                        g.solver_max_steps, g.solver_page_chars, tuple(g.solver_models), step, keep)
     for role, sols in solutions.items():
         sub = folder / "solver" if role == g.solver_models[0] else folder / "solver" / role
         for k, sol in enumerate(sols, 1):
@@ -369,7 +369,10 @@ def label_task(client: ModelClient, g: GatesCfg, m: Path, config_path: str | Non
     step = lambda stage: beat(f"{m.parent.parent.name}/{m.name}", stage)
     step("label")
     shutil.rmtree(m / "solver", ignore_errors=True)
-    res = solve_and_label(client, g, m, task["instruction"], docs, Rubric.from_dict({"criteria": task["rubric"]}), step)
+    # finished solves of a try that errored; named *.trace.json so a batch commit leaves them out
+    res = solve_and_label(client, g, m, task["instruction"], docs, Rubric.from_dict({"criteria": task["rubric"]}), step,
+                          keep=m / "label_cache")
+    shutil.rmtree(m / "label_cache", ignore_errors=True)
     _take_labels(result, res)
     result.labelled_by = {"config": config_path, "models": [getattr(client, "model_for", lambda r: "")(r) or r for r in g.solver_models],
                           "probe_without_documents_passed": res.details.get("probe_without_documents_passed"),

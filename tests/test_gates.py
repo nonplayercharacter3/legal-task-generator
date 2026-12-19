@@ -5,7 +5,7 @@ import json
 import pytest
 
 from ltg import gates, prompts
-from ltg.models import extract_input
+from ltg.models import ModelError, extract_input
 from ltg.schema import Answers, Criterion, Rubric
 
 RUBRIC = Rubric([Criterion("C1", "finds I1", "issue", "I1"), Criterion("C2", "finds I2", "issue", "I2"), Criterion("C3", "no fake law", "negative")])
@@ -47,6 +47,25 @@ def test_rubric_tests_catches_each_kind_of_bad_rubric(grade, failure):
     assert flagged == ({failure} if failure else set())
     for answer, ids in (("gold", g.details["gold_fails"]), ("flawed", g.details["flawed_wrongly_passes"] + g.details["flawed_wrongly_fails"])):
         assert set(g.details["judge_reasons"][answer]) == set(ids)  # a reason (here "": the stub gives none) for each
+
+
+def test_solver_check_keeps_finished_solves_for_a_retry(tmp_path):
+    class Flaky(Stub):  # the third memo call times out once, as NRP did on s131-m0001
+        memos, fail_at = 0, 3
+
+        def complete(self, role, system, user):
+            if role == "solver" and system != prompts.SOLVER_STEP:
+                Flaky.memos += 1
+                if Flaky.memos == Flaky.fail_at:
+                    raise ModelError("solver: TimeoutError")
+            return super().complete(role, system, user)
+
+    stub = Flaky(lambda r, c: True)
+    with pytest.raises(ModelError):  # attempts 1 and 2 finish, attempt 3 times out
+        gates.solver_check(stub, "instr", {"a.md": "text"}, RUBRIC, attempts=3, probe_without_documents=False, keep=tmp_path)
+    assert Flaky.memos == 3 and len(list(tmp_path.glob("*.trace.json"))) == 2
+    g, sols = gates.solver_check(stub, "instr", {"a.md": "text"}, RUBRIC, attempts=3, probe_without_documents=False, keep=tmp_path)
+    assert g.passed and len(sols["solver"]) == 3 and Flaky.memos == 4  # only attempt 3 solved again
 
 
 def test_solver_check_rejects_only_a_task_solvable_without_documents():
