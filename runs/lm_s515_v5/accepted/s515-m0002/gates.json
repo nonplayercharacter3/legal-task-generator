@@ -1,0 +1,168 @@
+{
+  "matter_id": "s515-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 6,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Order Form §8.1–8.2: \"This Order Form, and the Agreement as it applies to the Licensed Products and licenses ordered under this Order Form, and any dispute, claim or controversy arising out of or relating to them, are governed by and construed in accordance with the laws of the State of California ... Each Party irrevocably submits to the exclusive jurisdiction of the state courts located in San Mateo County, California.\" Agreement §16.6: \"In the event of any conflict or inconsistency between these documents, the following order of precedence applies: any Amendment, then the Order Form, then the Agreement, then the Service Level Schedule.\"",
+            "reason": "Agreement §16.1 chooses New York law, with exclusive New York County courts under GOL §§5-1401/5-1402, as the term sheet (§13.1) contemplated. Order Form §8 instead applies California law and the exclusive jurisdiction of San Mateo County state courts. Its reach is the Agreement 'as it applies to the Licensed Products and licenses ordered under this Order Form', which in practice covers the whole commercial deal. Because §16.6 ranks the Order Form above the Agreement, the California choice prevails. Movusk, the New York licensee, loses its negotiated home law and forum, and disputes move to Kogouv's home county. Nothing in the folder cures this: the First Amendment and the side letter are silent on governing law, and the Movusk letter expressly waives nothing. No dispute has yet arisen, so Movusk can still raise the point and seek a corrective amendment.",
+            "alone": {
+              "order_form.md": {
+                "findable": false,
+                "evidence": "8.1 Governing Law. This Order Form, and the Agreement as it applies to the Licensed Products and licenses ordered under this Order Form ... are governed by and construed in accordance with the laws of the State of California ... 8.2 Jurisdiction. Each Party irrevocably submits to the exclusive jurisdiction of the state courts located in San Mateo County, California",
+                "reason": "The Order Form shows that California law and exclusive San Mateo County courts apply to the Order Form and to the Agreement as it applies to the ordered licenses. It also shows Movusk is a New York corporation. On its own, though, this reads as an ordinary, internally consistent choice-of-law and forum clause. The document does not show that the Agreement (§16.1) chooses New York law and New York County courts, so it does not reveal a conflict. It also does not show that the Agreement's precedence clause (§16.6) ranks the Order Form above the Agreement, which is what lets California displace the New York choice Movusk negotiated. Finally, it says nothing about the First Amendment's position or content. The core harm, losing the negotiated New York law and forum, depends on the Agreement, so the problem cannot be identified from this document alone."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "16.6 Order of Precedence. ... In the event of any conflict or inconsistency between these documents, the following order of precedence applies: any Amendment, then the Order Form, then the Agreement, then the Service Level Schedule.",
+                "reason": "This document alone shows that Section 16.1 picks New York law and New York County courts, and that Section 16.6 ranks the Order Form above the Agreement. A reader can tell that any conflicting term in the Order Form would win. Nothing here shows that the Order Form actually contains a conflicting term. Read by itself, the governing-law clause works in Movusk's favor: New York law and forum, its home state. The California choice of law and San Mateo forum in Order Form Section 8 is the problem, and it appears only in that other document. An associate could flag the precedence ranking as a general risk, but could not see the actual mismatch or its harm to Movusk from this agreement alone."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 11.3: \"The exclusions and limitations in Sections 11.1 and 11.2 do not apply to: ... (b) Licensee's obligations under Section 10.2;\". Section 11.2: \"EACH PARTY'S TOTAL AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THIS AGREEMENT, INCLUDING UNDER SECTION 10.1, ... SHALL NOT EXCEED THE FEES PAID OR PAYABLE IN THE 12 MONTHS PRECEDING THE CLAIM.\" Section 10.2: Licensee shall indemnify \"from and against any and all claims ... arising out of or relating to: (a) any Licensed Game; (b) any Licensee Content; or (c) the marketing, publication or distribution of any Licensed Game\".",
+            "reason": "Movusk, the firm's client, gives the Section 10.2 indemnity. That indemnity is very broad. It covers every claim 'relating to' any Licensed Game, and since every Licensed Game embeds the engine, it can even reach engine-originated claims. Section 11.3(b) takes this indemnity out of both the consequential-damages exclusion and the cap, so Movusk's exposure is unlimited. Kogouv's IP indemnity under Section 10.1 is expressly made subject to the 12-month-fees cap in 11.2. The result is a one-sided allocation against the client. The term sheet (Section 10.2) left the scope of each indemnity and its interaction with the limitation of liability 'to be agreed', so the imbalance was not a settled commercial point. No other document in the folder cures or limits this: the First Amendment does not touch Sections 10 or 11, and neither the side letter nor the Movusk letter waives anything. The Agreement is in force through 2029, and the clause can be raised in negotiation, for example in the renewal discussions or an amendment. It is therefore present and still actionable."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 2.5: \"during the Term and for a period of eighteen (18) months thereafter, Licensee shall not, and shall cause its Affiliates not to, develop, publish or distribute any video game or other interactive software product, on any platform and anywhere in the world, using any game engine other than the Licensed Engine. Licensee shall not license, acquire or commission the development of any game engine for use in any such product during that period.\" Compare Term Sheet §5.1: \"the Kogouv Forge Engine will be its exclusive game engine for console titles published in North America, during the Term only.\"",
+            "reason": "The problem is present and still actionable for Movusk. Section 2.5 of the Agreement goes well beyond the exclusivity agreed in the term sheet, which covered console titles published in North America, during the Term only. The term sheet also carved out PC and mobile titles, non-North American releases, existing titles and internal technology, and made exclusivity conditional on Kogouv keeping console middleware status (§§5.2–5.5). Section 2.5 instead covers all platforms, worldwide, and Movusk's Affiliates. It also bans licensing, acquiring or commissioning any other engine. It has none of the carve-outs, and it adds an 18-month post-term tail that survives termination under §13.7. Nothing in the folder cures or narrows this: the Order Form, Service Level Schedule, side letter and First Amendment do not touch §2.5. The term sheet is non-binding and §16.12(e) removes any contra proferentem argument, so the gap cannot be closed by interpretation. The burden falls entirely on Movusk, the client. It is now especially significant because, after Tandrel acquires Movusk's parent (closing expected February 15, 2027), Tandrel affiliates may arguably be caught through the Affiliate-control definition. The Agreement is in its first Contract Year, and Movusk's November 12, 2026 letter expressly reserves its rights. Movusk can still seek an amendment under §16.7 or take a position on the clause, so the issue is live."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 15.2: \"Licensee shall not assign, delegate or otherwise transfer this Agreement or any of its rights or obligations under it, whether voluntarily, by operation of law or otherwise, without Licensor's prior written consent. Any attempted assignment, delegation or transfer in breach of this Section 15.2 is null and void.\" Section 15.4: \"This Agreement is binding upon, and inures to the benefit of and is enforceable by, the Parties and their respective successors and assigns.\"",
+            "reason": "The anti-assignment restriction in Section 15.2 binds only Movusk (Licensee). No provision in the Agreement, Order Form, Service Level Schedule, side letter or First Amendment limits Kogouv's right to assign. Section 15.4 expressly contemplates 'assigns' of both parties. Under New York law, which Section 16.1 makes the governing law, contract rights are freely assignable unless clear language restricts them. Kogouv can therefore transfer the Agreement, with its support role and access to Movusk's Confidential Information, to any third party, including a competitor, without Movusk's consent. This one-sidedness hurts Movusk, the client. Nothing in the folder cures it or shows Movusk accepted it as harmless. The Agreement runs through March 2029, so the exposure is ongoing and can still be raised, for example in an amendment or in the renewal discussions Movusk's November 12, 2026 letter invites."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "First Amendment §3.3 (new Agreement §8.7): \"Build Data shall not constitute Confidential Information for the purposes of this Agreement. Licensor's obligations with respect to the hosting, processing, security, use and protection of Build Data are set out exclusively in Section 4 of the First Amendment.\" Agreement §11.3(a): \"The exclusions and limitations in Sections 11.1 and 11.2 do not apply to: (a) damages arising from a party's breach of Section 8 (Confidentiality)\". Agreement §16.6: \"any Amendment, then the Order Form, then the Agreement\".",
+            "reason": "The problem is present and hurts Movusk. Build Data includes unreleased builds of Licensed Games, Licensee Content and Licensee Modifications. Agreement §8.1 expressly treats that material as Movusk's Confidential Information. New §8.7 removes it from that category and routes Kogouv's duties to Amendment §4. Section 4 sets security standards but has no liability provision and no carve-out from the §11.1/§11.2 limits. So if Kogouv mishandles or leaks Build Data, that is a breach of Amendment §4, not of Section 8, and §11.3(a) does not apply. Movusk's recovery is then capped at 12 months' fees, and lost profits and loss of data are excluded, unless it can prove gross negligence or willful misconduct under §11.3(c). The Amendment controls under §16.6, and nothing in the folder restores the carve-out. The Agreement runs to 2029 and Movusk is actively using the service (Nov. 12, 2026 letter), so this is still actionable: Movusk can seek a corrective amendment that adds an Amendment §4 breach carve-out to §11.3.",
+            "alone": {
+              "first_amendment.md": {
+                "findable": false,
+                "evidence": "8.7 Build Data. Build Data shall not constitute Confidential Information for the purposes of this Agreement. Licensor's obligations with respect to the hosting, processing, security, use and protection of Build Data are set out exclusively in Section 4 of the First Amendment.",
+                "reason": "On its own, the Amendment shows that Build Data is taken out of Confidential Information and that Kogouv's obligations for it sit only in Section 4. Section 4 is a detailed security regime that never mentions liability, caps, or damages. Read alone, this looks like a stricter, purpose-built set of protections. The Amendment never refers to Section 11 of the Agreement and does not say how breaches of Section 8 versus Section 4 are treated for liability. The harm depends on facts only the base Agreement shows: §11.3(a) exempts Section 8 confidentiality breaches from the consequential-damages exclusion and the 12-month fee cap, and Amendments take precedence under §16.6. Without those terms, an associate cannot see that moving Build Data out of Section 8 puts a leak of Movusk's builds under the cap and the lost-profits exclusion. They could at most suspect it and would need the base Agreement to confirm it."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "11.3 Exceptions. The exclusions and limitations in Sections 11.1 and 11.2 do not apply to: (a) damages arising from a party's breach of Section 8 (Confidentiality);",
+                "reason": "Read alone, the license agreement protects Movusk on this point. Section 8.1 lists unreleased Licensed Games and builds as Movusk's Confidential Information. Section 11.3(a) takes a breach of Section 8 out of both the consequential-damages exclusion and the 12-month fee cap. Section 16.6 says any Amendment takes precedence, but that is a standard clause and identifies no harm on its face. Nothing in this document mentions a Hosted Build Service, 'Build Data', or a Section 8.7 that removes uploaded builds from the definition of Confidential Information. That removal is what pushes a leak of those builds back under the cap and the lost-profits exclusion, and it exists only in the First Amendment. An associate reading only this agreement would see a carve-out that works in Movusk's favour and would not see the problem."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Agreement §13.4: \"If Licensee undergoes a Change of Control, including the acquisition by any person of more than fifty percent (50%) of the voting securities of any entity that directly or indirectly controls Licensee, without the prior written consent of Licensor, Licensor may terminate this Agreement and all licenses granted under it by giving Licensee not less than 30 days' written notice...\" (see also §1.5(a)). Movusk letter §2.4: \"Because the Transaction takes place at the parent level ... no consent is required from Kogouv under the Agreement in connection with the Transaction. We are sending this letter as a courtesy.\"",
+            "reason": "The problem is present and still actionable for Movusk.\n\n- **The transaction is a Change of Control.** Section 1.5(a) of the Agreement defines Change of Control to include an acquisition of more than 50% of the voting securities of \"any entity that directly or indirectly controls Licensee.\" Section 13.4 repeats this expressly. Tandrel's purchase of 100% of Movusk Holdings, Movusk's sole shareholder, falls squarely within that definition.\n- **Movusk's letter misreads the Agreement.** It asserts that no consent is required because the deal is at the parent level. That is wrong, and Movusk has neither requested nor obtained Kogouv's prior written consent.\n- **Nothing in the folder cures this.** The Order Form, Service Level Schedule, side letter and First Amendment do not waive or narrow §13.4. The letter itself states it is not an amendment or waiver.\n- **The exposure falls on Movusk.** Without consent, Kogouv may terminate all licenses after closing, on 30 days' notice given any time within 180 days. Under §2.6, post-term distribution rights are excluded for a termination under §13.4. That puts Movusk's in-development titles, its 2027 launch and its Hosted Build Service use at risk.\n- **The window is still open.** Closing is expected February 15, 2027, which is after the latest date in the folder. Movusk can still request consent before closing, so the issue is live and should be raised.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "If Licensee undergoes a Change of Control, including the acquisition by any person of more than fifty percent (50%) of the voting securities of any entity that directly or indirectly controls Licensee, without the prior written consent of Licensor, Licensor may terminate this Agreement and all licenses granted under it by giving Licensee not less than 30 days' written notice...",
+                "reason": "This agreement shows a standard change of control clause. It reaches acquisitions at the parent level (Section 1.5 and Section 13.4), requires Licensor's prior written consent, and lets Licensor terminate on 30 days' notice. Read alone, that is a routine risk allocation and not an actual problem. The agreement does not show that a Change of Control is happening or planned. It does not show that Movusk Holdings Group Ltd. is the parent, that Tandrel is acquiring it, that closing is expected February 15, 2027, or that Movusk has said consent is not needed and has not asked for it. All of those facts come from the D5 notice letter. Without them, an associate would see only a possible risk under a usual clause, not a live consent problem that exposes the client to termination."
+              },
+              "movusk_letter_2026-11-12.md": {
+                "findable": false,
+                "evidence": "Because the Transaction takes place at the parent level, and Movusk will remain the same legal entity and the licensee under the Agreement, no consent is required from Kogouv under the Agreement in connection with the Transaction. We are sending this letter as a courtesy...",
+                "reason": "The letter alone shows that Tandrel will acquire 100% of Movusk Holdings, Movusk's sole parent, with closing expected February 15, 2027. It also shows that Movusk has taken the position that no consent is needed and has not asked Kogouv for it. It does not quote or describe the Agreement's Change of Control definition, which reaches acquisitions of any entity that directly or indirectly controls Licensee. Nor does it mention Section 13.4, Kogouv's right to terminate on 30 days' notice for an unconsented Change of Control. An associate might suspect that an indirect change-of-control clause exists, since such clauses are common. But nothing in this document contradicts the letter's 'no consent required' conclusion or shows a termination right. Whether the parent acquisition triggers a consent requirement, and what follows if it does, can only be confirmed from the Agreement (D1)."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.068,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

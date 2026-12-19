@@ -1,0 +1,168 @@
+{
+  "matter_id": "s514-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "IP Assignment Agreement §6.2(a): \"Assignee shall not undergo, and shall not permit, any Change of Control of Assignee without the prior written consent of Assignor, which Assignor may grant or withhold in its sole discretion.\" §6.2(b)(i) defines this to include \"the sale, transfer or other disposition of a majority of the issued and outstanding voting stock of Assignee.\" §6.2(d) lets Assignor \"require Assignee to reassign the Assigned IP to Assignor,\" and §6.2(e) makes no payment refundable. Disclosure Schedule 3.5, Part A lists only one item: \"Floor Plan Facility ... Ironvale Commercial Credit Corp. ... Written consent of the lender to the sale of the Shares ... Obtained.\"",
+            "reason": "The problem is present and still actionable for the client.\n\n- **Trigger.** Under the SPA, Seller sold all 1,000 Shares of Pinewick, the Assignee, to Glagosk. That is a sale of a majority of Assignee's voting stock, so it is a Change of Control under IP Agreement §6.2(b)(i).\n- **Consent right still live.** The agreement is still in effect: §9.1 keeps it running until all obligations are performed, and §9.2 says §6 covenants survive per their terms. §6.2 has no time limit.\n- **No consent of record.** Nothing in the folder shows that Ruvik's consent was sought or obtained. Schedule 3.5 lists only Ironvale's consent.\n- **Seller's rep is inaccurate.** In SPA §3.5(c), Seller represents that no consent is required under any Contract of the Company except as set forth in Schedule 3.5. That rep is wrong.\n- **No cure in the schedules.** Schedule 3.10 Part C lists the IP Assignment Agreement only as an acquisition contract. That does not make a consent requirement \"reasonably apparent on its face,\" so it does not cure §3.5. The same facts also undercut the §3.10(b) rep that the Company is \"sole and exclusive owner of the Bidding Platform,\" given Ruvik's reassignment right.\n- **Indemnity exposure.** SPA §9.9 preserves Buyer's claim regardless of its knowledge. General reps survive 18 months from July 31, 2026, so the window runs to January 2028.\n- **Recovery routes against Seller.** Losses can be recovered from the $3.2M escrow or by set-off and withholding against the Seller Note under §9.8. If Ruvik reclaims the platform (including post-2021 enhancements), the Losses could be large.\n- **Actionable now.** As of the latest folder date (Oct 2026), the client can still act. It can press for a Ruvik consent or waiver now, or prepare for an indemnity claim.",
+            "alone": {
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "Assignee shall not undergo, and shall not permit, any Change of Control of Assignee without the prior written consent of Assignor, which Assignor may grant or withhold in its sole discretion.",
+                "reason": "This document by itself only shows that Ruvik has an ordinary consent right over any Change of Control of Pinewick, which includes a sale of a majority of its voting stock, and a reassignment remedy if Pinewick undergoes one without consent (Section 6.2(a), (b)(i) and (d)). It does not show that the client (Zainuv) is selling all of the Company's stock. It also does not show that the client gave a representation that no third-party consents are required. Nor does it show that the consents schedule leaves out Ruvik. The facts that make this a problem for the client come from the SPA and its disclosure schedule: the triggering sale, the inaccurate consents representation, and the resulting indemnity exposure. The client is not mentioned in this document at all."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Schedule 3.5, Part A lists only one required consent: \"Floor Plan Facility ... | Ironvale Commercial Credit Corp. | Written consent of the lender to the sale of the Shares and the resulting change in ownership of the Company | Obtained.\" Schedule 3.10, Part C, Item 1 lists the \"Intellectual Property Assignment Agreement dated as of June 15, 2021, between Ruvik Data Labs LLC, as assignor, and the Company, as assignee, under which the Company acquired the Bidding Platform...\"",
+                "reason": "On its own, the schedule shows that the sale is a 100% stock transfer. It also lists the 2021 Ruvik IP Assignment Agreement as a material IP contract, and the Ironvale floor plan consent is the only scheduled third-party consent. The schedule never says that the Ruvik agreement has a change-of-control consent requirement, a reassignment remedy, or any other restriction triggered by a sale of the Company's stock. Outright IP assignments usually carry no such ongoing consent right. Nothing here would make an associate conclude that a Ruvik consent was required and left off. The key fact is that Section 6.2 requires Ruvik's consent to a Change of Control and lets Ruvik reclaim the platform without it. That fact appears only in the IP Assignment Agreement, so the inaccuracy in the consents representation and the harm to Seller cannot be seen from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Seller Note §9.2: \"Any legal suit, action or proceeding arising out of or relating to this Note shall be instituted exclusively in the courts of the State of New York sitting in the County of New York or the United States District Court for the Southern District of New York.\" §9.1 also selects New York law. SPA §11.10 says the opposite: \"Any legal suit, action or proceeding arising out of or relating to this Agreement, any Ancillary Agreement or the Transactions shall be instituted exclusively in the Court of Chancery of the State of Delaware.\" SPA §11.9 selects Delaware law, and \"Ancillary Agreements\" is defined to include \"the Seller Note.\" SPA §11.4 ranks the SPA only over the Disclosure Schedule.",
+            "reason": "The two documents set conflicting exclusive forums and governing laws for disputes over the Seller Note. Nothing in either document resolves the conflict. SPA §11.4 covers only the SPA versus the Disclosure Schedule. Note §6.1 incorporates SPA §9.8 set-off and withholding, so set-off is a live issue in any collection action. SPA §9.8(b) makes a set-off 'final' only on written agreement or a 'final, non-appealable order of a court of competent jurisdiction,' and the SPA would place that court in Delaware. That lets the Buyer (Maker) withhold Note payments on pending claims and contest the Seller's chosen forum. The Seller, as Holder, could face jurisdictional fights and split proceedings when collecting the $9,000,000 deferred price. The risk falls on Zainuv as the collecting party. It is still actionable: the Note is outstanding until 2029, and the folder (latest date October 27, 2026) shows no waiver, default or acceptance of a forum. The parties can fix the conflict by amendment, or it can be raised before any enforcement.",
+            "alone": {
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "This Note, and all claims or causes of action ... are governed by and construed in accordance with the laws of the State of New York ... Any legal suit, action or proceeding arising out of or relating to this Note shall be instituted exclusively in the courts of the State of New York sitting in the County of New York or the United States District Court for the Southern District of New York",
+                "reason": "Read alone, the Note shows three things. It is governed by New York law with an exclusive New York forum (Section 9). The Maker can set off against Note payments under Section 9.8 of the Purchase Agreement (Section 6.1). Undefined terms come from the Purchase Agreement. It does not show that the SPA is governed by Delaware law, that the SPA gives the Court of Chancery exclusive jurisdiction over Ancillary Agreements, that the Note is an Ancillary Agreement, or that the SPA's precedence clause leaves the conflict unresolved. Those facts are what create the competing exclusive forums and laws. Within the Note itself, the New York choice of law and forum is internally consistent and does not hurt the Seller. A careful associate might want to check the SPA for consistency, but could not identify the conflict or its harm to the client from this document alone."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Any legal suit, action or proceeding arising out of or relating to this Agreement, any Ancillary Agreement or the Transactions shall be instituted exclusively in the Court of Chancery of the State of Delaware.",
+                "reason": "The SPA alone shows that Delaware law governs and that the Court of Chancery has exclusive jurisdiction over disputes under the SPA and any Ancillary Agreement, which includes the Seller Note. It also shows Buyer's set-off right against Note payments under Section 9.8. On its own, that is a coherent arrangement: everything sits in Delaware. The conflict only arises because the Seller Note selects New York law and exclusive New York courts, and that provision is in the Note, which is not provided. Reading the SPA alone, an associate could not see the competing forums or the resulting split of Seller's collection action from Buyer's set-off defenses."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 9.1(c): \"All covenants and agreements of the parties contained in this Agreement, including the covenants in Article V and Article VI and the indemnification obligations in Section 9.3, survive the Closing until the first anniversary of the Closing Date. No claim in respect of any such covenant, agreement or indemnification obligation may be brought after the first anniversary of the Closing Date.\" Section 5.8(a): \"The term of the Yard Lease expires on March 31, 2031. Seller has guaranteed the payment and performance of the Company's obligations under the Yard Lease...\" Section 5.8(d): \"Buyer shall indemnify Seller under Section 9.3(c) for any payment made, and any Loss incurred, by Seller under or in respect of the Yard Lease Guaranty.\"",
+            "reason": "Seller, the client, is the guarantor and the indemnified party; Buyer gives the indemnity. Section 9.1(c) ends the Section 9.3(c) indemnity and Buyer's Section 5.8 covenants on July 31, 2027, but Seller's guaranty runs to March 31, 2031. Section 5.8(b) only requires best efforts to obtain a release, and nothing in the folder shows a release was obtained. If the Company defaults on the lease after July 2027, Seller would have to pay the landlord with no indemnity claim against Buyer. Section 9.1(d) does not help: it only preserves claims noticed before the cutoff, and a future default cannot be noticed in advance. The Section 9.7 carve-outs do not apply either, since the guaranty is not an Ancillary Agreement under the SPA. The window is still open as of the latest folder date (October 2026), so Seller can still act, for example by seeking an amendment to carve out Section 9.3(c) and Section 5.8 from the survival cutoff before July 31, 2027. This is a real, actionable gap for the client."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SPA §2.4(b): \"If Seller does not deliver a Dispute Notice within 30 days after Buyer's delivery of the Closing Statement, the Closing Statement and the calculations in it are final and binding on the parties for all purposes of this Agreement.\" GP Consent ¶1.4: \"Buyer delivered its Closing Statement to the Partnership on September 14, 2026, by email in PDF form to the notice address of the Partnership set forth in Section 11.1 of the Purchase Agreement.\" GP Consent ¶2.2 (dated October 27, 2026) authorizes Seller \"to deliver to Buyer a written Dispute Notice under Section 2.4(b) ... in respect of the Closing Statement delivered on September 14, 2026.\"",
+            "reason": "The 30-day period in §2.4(b) runs in calendar days. Delivery was by email to Seller's §11.1 notice address, so notice was effective on September 14. Even if the email arrived after business hours and counted from September 15, the window closed on October 14 or 15, 2026. Seller's general partner did not authorize the Dispute Notice until October 27, 2026, after the window had closed. The SPA gives no extension or cure, and under §11.8 a waiver binds Buyer only if Buyer signs it in writing. No such waiver is in the folder. As a result, Buyer's $1,850,000 downward adjustment is presumptively final and binding on Seller, which is the firm's client. Under §2.4(e), Seller must pay it, and Buyer may recover it from the Indemnity Escrow Amount. This remains actionable: Seller has not accepted the result. The consent records Seller's objection and sets aside a $1,850,000 reserve, and nothing shows payment or acquiescence. Counsel needs to deal with the lapse now, for example by seeking Buyer's written waiver or extension, or by building arguments that the delivery was defective.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Seller does not deliver a Dispute Notice within 30 days after Buyer's delivery of the Closing Statement, the Closing Statement and the calculations in it are final and binding on the parties for all purposes of this Agreement.",
+                "reason": "The SPA sets up the 30-day Dispute Notice window and makes the Closing Statement final and binding if Seller misses it. It does not say when Buyer delivered the Closing Statement, what adjustment it proposed, or whether and when Seller objected. The September 14, 2026 delivery date, the $1,850,000 downward adjustment, and the October 27, 2026 consent authorizing a Dispute Notice after the window had closed all come from the other document. Reading the SPA alone, an associate could see the deadline risk in general terms but could not tell that the window has actually expired or that Seller is harmed."
+              },
+              "seller_gp_written_consent.md": {
+                "findable": false,
+                "evidence": "Buyer delivered its Closing Statement to the Partnership on September 14, 2026, by email in PDF form to the notice address of the Partnership set forth in Section 11.1 of the Purchase Agreement.",
+                "reason": "The consent shows that Buyer delivered the Closing Statement on September 14, 2026. It also shows that the Dispute Notice had not yet been sent when the consent was adopted on October 27, 2026, since the consent only authorizes sending it 'promptly after the adoption of this consent.' That is a gap of about six weeks. But the consent never says how long Section 2.4(b) gives Seller to dispute, and it never says what happens if Seller misses the deadline. It describes Section 2.4(b) only as allowing Seller to deliver a Dispute Notice with reasonable detail and supporting documents. The 30-day period and the rule that the Closing Statement becomes final and binding both come from the SPA, which I have not been given. A careful associate might ask whether a deadline applies, but could not tell from this document that the window closed on October 14 or that Seller has lost the dispute."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 9.4(a): \"Losses arising out of any inaccuracy in or breach of a Fundamental Representation shall not be subject to any cap, including Losses arising out of any inaccuracy in the representations as to vehicle title and odometer disclosure in Section 3.12.\" Section 1.1 defines \"Fundamental Representations\" to include \"Section 3.12 (Vehicle Title; Odometer Disclosure).\"",
+            "reason": "The problem is present and hurts Seller, the firm's client, which gives the indemnity under Section 9.2(a).\n\nSection 3.12 is not a fundamental-type representation about the deal itself. It is an operational warranty, with no knowledge or materiality qualifier, that every vehicle ever sold through the Company's lane, simulcast or online auctions had good and marketable title and an accurate odometer statement. It also warrants that all title brands and condition announcements were properly disclosed.\n\nBecause Section 3.12 is listed as a Fundamental Representation:\n- Section 9.4(a) takes claims under it outside the 10% General Cap ($6.4M), and Section 9.4(b) takes them outside the Basket.\n- Section 9.1(a)(i) extends survival to the statute of limitations plus 60 days.\n- Section 9.4(g) disregards materiality qualifiers when calculating Losses.\n\nThe Company's ordinary title and arbitration exposure is real. Schedule 3.13 lists eleven pending buyer arbitration claims tied to announced condition and frame damage. Schedule 3.11 discloses a 2024 Ohio BMV report of late title transfers. Annex A to the GP consent shows post-closing arbitration claims already being raised.\n\nAs a result, routine operating claims expose Seller to unlimited, long-tail liability. Buyer can also withhold against the Seller Note under Section 9.8(b) and offset under the Note.\n\nNothing in the folder cures or limits this. The Disclosure Schedule has no Schedule 3.12 exceptions. The exposure remains live for Seller's reserves, LP distributions and defense of claims."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 11.6: \"Seller may not assign this Agreement or any of its rights or obligations under it without the prior written consent of Buyer. Buyer may, without the consent of Seller, assign this Agreement or any of its rights or obligations under it to any Person. Upon the assignee's assumption in writing of the obligations so assigned, Buyer shall be released from those obligations.\"",
+            "reason": "The assignment right runs one way, and Buyer bears the obligations it would shift away from Seller. Buyer owes the Yard Lease Guaranty release efforts and lease-performance covenant in Section 5.8, the Section 9.3 indemnity (including 9.3(c) for payments under the guaranty through March 31, 2031), and the confidentiality, books-and-records, D&O and employee covenants. Buyer can transfer all of these to any Person, including a thinly capitalized affiliate or a competitor, without Seller's consent, and Buyer is then released. Nothing in the folder cures this. The Seller Note's Section 11.3 restricts only assignment of the Note obligations by the Maker and does not reach SPA obligations. The SPA contains no parent guaranty, no assignee creditworthiness test and no requirement that Buyer remain liable. The guaranty release has not been reported as obtained, and the indemnity and covenant periods are still running. The exposure therefore remains live and actionable for Seller, for example by seeking an amendment or a consent requirement before any assignment."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.08,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

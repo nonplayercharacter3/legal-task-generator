@@ -1,0 +1,42 @@
+{
+  "matter_id": "s515-m0003",
+  "accepted": false,
+  "failed_gate": "consistency",
+  "reason": "mismatches: [{\"fact\": \"F8\", \"key\": \"MSA order of precedence\", \"filename\": \"steiveil_vaidex_master_services_agreement.md\", \"ledger\": \"DPA (as to Processing of Personal Data), then Amendments, then MSA body, then SOWs\", \"document\": \"(a) the DPA, solely with respect to the Processing of Personal Data; (b) any Amen",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": false,
+      "details": {
+        "mismatches": [
+          {
+            "fact": "F8",
+            "key": "MSA order of precedence",
+            "filename": "steiveil_vaidex_master_services_agreement.md",
+            "ledger": "DPA (as to Processing of Personal Data), then Amendments, then MSA body, then SOWs",
+            "document": "(a) the DPA, solely with respect to the Processing of Personal Data; (b) any Amendment, with a later Amendment prevailing over an earlier Amendment; (c) the body of this Agreement; and (d) any SOW, except that an SOW will prevail over the body of this Agreement where the SOW expressly identifies the Section of this Agreement it is intended to vary and states that it is intended to vary that Section for the purposes of that SOW only",
+            "matcher": [
+              "The ranking matches: DPA (only as to Personal Data), then Amendments, then the MSA body, then SOWs. However, the document adds an exception the answer key omits: an SOW prevails over the MSA body where it expressly identifies and varies a Section for that SOW only. This substantive carve-out narrows the MSA body's unconditional priority over SOWs.",
+              "The base order matches the answer key: DPA (for Processing of Personal Data), then Amendments with later prevailing, then the MSA body, then SOWs. However, the document adds an exception that the answer key leaves out. An SOW prevails over the MSA body where it expressly identifies the Section it varies and states that it varies that Section for that SOW only. The answer key places SOWs unconditionally below the body, so the two values differ in substance."
+            ]
+          }
+        ],
+        "reworded": 4,
+        "checked": 60
+      }
+    }
+  ]
+}

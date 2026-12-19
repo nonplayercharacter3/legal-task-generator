@@ -1,0 +1,182 @@
+{
+  "matter_id": "s513-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 81
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "\"Upon the expiration of the Initial Term, this Agreement shall automatically renew for successive five (5) year Renewal Terms (each a \"Renewal Term\"), unless either Party delivers written notice of non-renewal to the other Party during the thirty (30) day period ending one hundred eighty (180) days before the expiration of the Initial Term or the then-current Renewal Term, as applicable. A notice of non-renewal delivered before the commencement of, or after the end of, that thirty (30) day period shall be ineffective.\" (§12.2)",
+            "reason": "The problem is present and still actionable for Draigair.\n\n**The clause.** §12.2 renews the Agreement automatically for five-year terms after a three-year Initial Term. Non-renewal notice is valid only inside a 30-day window ending 180 days before expiry. Notice outside that window is expressly ineffective.\n\n**No cure elsewhere in the folder.**\n- Amendment No. 1 §7.4 confirms that nothing amends Section 12.\n- No other document shortens the renewal period or widens the notice window.\n- The 12.7 transition right does not cure the lock-in.\n\n**Why it hurts the client.** The burden falls on Draigair as Licensee:\n- If it misses the narrow window, it is bound for five more years at $1,240,000 or more a year.\n- During that period, Glorond keeps the yearly Price Adjustment Notice mechanism under Amendment No. 1. Draigair has already received an 18% increase notice.\n- §2.6 requires exclusive use of Glorond's software at all Licensee Facilities, which deepens the lock-in.\n\n**Timing.** The Initial Term runs from March 1, 2024 to about March 1, 2027. The non-renewal window therefore runs from roughly August 3 to September 2, 2026. The latest date in the folder is June 20, 2026, so the window had not yet opened. Nothing in the folder shows that Draigair has given notice or accepted renewal.\n\nThe issue therefore remains live and should be raised: calendar the window, and consider negotiating a broader termination-for-convenience right or a shorter renewal term."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "§2.6: \"During the Term, Licensee shall exclusively use the Licensed Software for cooling control at all Licensee Facilities. Licensee shall not, and shall cause its Affiliates not to, license, install, deploy, configure, operate or support any cooling-control, thermal-orchestration or comparable software or platform supplied by any person other than Licensor at any Licensee Facility.\" §1.1: \"'Licensee Facilities' means any data center facility owned, operated, managed or serviced by Licensee or any Affiliate, anywhere in the world.\" Recital B: \"Licensee also provides cooling installation and maintenance services to third-party data center operators, including colocation providers, hyperscale operators and enterprise owners of data center facilities.\"",
+            "reason": "The license under §2.1 covers only the four Licensed Sites. The exclusivity covenant in §2.6, however, applies to every 'Licensee Facility', and that definition includes any facility Draigair or an Affiliate merely 'services', anywhere in the world. Draigair's core business is servicing third-party data centers. As written, the covenant therefore bars Draigair and its Affiliates from installing, configuring, operating or supporting any competing control platform at any customer site, including sites where the customer requires a different platform. This restricts Draigair's service business far beyond what a four-site license needs and puts it in breach whenever it services a competing platform. Breach could support termination under §12.3. Nothing in the folder cures or narrows the covenant: Amendment No. 1 does not touch §2.6, and the SOW, Side Letter, DPA and Quality Agreement do not limit it. The Agreement is still in force; the Initial Term runs to March 1, 2027, with automatic 5-year renewals. The issue therefore remains live and actionable, both now and through any renegotiation or renewal discussions."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Agreement §15.4: \"In the event of any conflict or inconsistency among them, the following order of precedence applies: Amendments; Quality Agreement (defect classification only); Agreement; DPA; Statements of Work. Accordingly, the Quality Agreement prevails over this Agreement as to defect classification...\" Quality Agreement §3.1: \"'Severity 1 Defect' means a Defect as a result of which the Licensed Software is simultaneously unavailable across all Licensed Sites, such that it cannot monitor thermal conditions or issue Control Outputs to the cooling infrastructure at any Licensed Site.\" Agreement §1.1: \"'Severity 1 Defect' means a Defect resulting in loss of automated cooling control at any single Licensed Site...\"",
+            "reason": "The two documents define Severity 1 Defect in conflicting ways. Agreement §1.1 covers loss of control at a single site. Quality Agreement §3.1 requires simultaneous unavailability across all four sites.\n\nUnder §15.4 the Quality Agreement prevails over the Agreement on defect classification. QA §3.4 also directs the support center to classify under QA §3. So the narrower definition controls.\n\nThe consequences fall on Draigair:\n- A single-site loss of cooling control would be at most a Severity 2 Defect.\n- Draigair would lose the 4-hour response, the 12-hour workaround and the 24/7 dedicated engineering under §7.3.\n- It would lose the Service Credits under §7.4.\n- It would likely lose the §12.5 termination right for repeated Severity 1 Defects at a site.\n\nSingle-site failure is the most likely failure scenario, so this undercuts Draigair's key protections. Nothing in the folder cures the conflict. Amendment No. 1 §5.4 leaves the Severity definitions unchanged. The conflict is visible only by reading the Agreement and the Quality Agreement together.\n\nThe issue remains actionable. The Agreement is in force, the Initial Term runs to March 1, 2027, and Draigair can seek an amendment to align the definitions or raise the point in the ongoing escalation.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "\"In the event of any conflict or inconsistency among them, the following order of precedence applies: Amendments; Quality Agreement (defect classification only); Agreement; DPA; Statements of Work. Accordingly, the Quality Agreement prevails over this Agreement as to defect classification...\"",
+                "reason": "On its own, the License Agreement defines 'Severity 1 Defect' favorably to Draigair: loss of automated cooling control at any single Licensed Site (§1.1). It ties the 4-hour response, the workaround commitment and the Service Credits to that term (§§7.3–7.4). §15.4 lets the Quality Agreement override the Agreement on defect classification, so a careful associate might note a general risk that another document could redefine severity. But nothing in this document shows that the Quality Agreement actually uses a different, narrower definition requiring simultaneous unavailability across all sites. The actual conflict, and the resulting loss of the single-site response and credits, depends on D6 §3.1, which is not provided."
+              },
+              "software_quality_agreement.md": {
+                "findable": false,
+                "evidence": "\"Severity 1 Defect\" means a Defect as a result of which the Licensed Software is simultaneously unavailable across all Licensed Sites, such that it cannot monitor thermal conditions or issue Control Outputs to the cooling infrastructure at any Licensed Site.",
+                "reason": "On its own, this document shows that Severity 1 is defined very narrowly. A total loss of cooling control at a single site would fall to Severity 2 under §3.2. A careful associate could flag that as unfriendly to Draigair. Section 4.3 also shows that response and resolution under Agreement §7.3 depend on the severity level assigned under this document. What the document does not show is the conflict itself. It does not reveal that the Software License Agreement defines Severity 1 differently (loss of automated cooling control at any single site). It does not show that the Agreement ties the 4-hour response and service credits to that term. And it does not show that Agreement §15.4 gives this Quality Agreement priority on defect classification. This document has no precedence clause of its own. Section 13.1 says only that the Agreement otherwise remains unchanged, and §1.1 points back to the Agreement for undefined terms. So a reader cannot tell whether the two definitions conflict, or that the narrow one would control and cost Draigair the 4-hour response and the credits. Those elements come from the Agreement, which was not provided."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Amendment No. 1 §2.3: \"Licensee may reject a Price Adjustment by delivering a Rejection Notice to Licensor in accordance with Section 15.5 of the Agreement within thirty (30) days after receipt of the Price Adjustment Notice. ... If Licensee does not deliver a Rejection Notice within that period, the Price Adjustment is deemed accepted by Licensee and becomes effective on the Adjustment Effective Date in accordance with Section 2.4.\" Draigair letter, first paragraph: dated June 20, 2026, \"The Price Adjustment Notice was received by Draigair on May 4, 2026. It proposes an increase of eighteen percent (18%) to the Annual License Fee ... Draigair rejects the Proposed Increase.\"",
+            "reason": "Glorond issues the Price Adjustment Notice, and Draigair (the client) carries the obligation to reject within 30 days of receipt. Draigair received the notice on May 4, 2026, so the window closed on June 3, 2026. Its Rejection Notice is dated June 20, 2026, which is 17 days late. Under §2.3 the 18% increase is therefore deemed accepted. Under §2.4 it would take effect on the next Contract Year start, March 1, 2027, raising the fee to $1,463,200. The rejection letter's argument under §5.7 does not cure this, because §2.8 replaced §5.7 to authorize adjustments under Amendment §2. Nothing in the folder shows Draigair accepting the increase. It has paid nothing at the higher rate and has expressly disputed the increase and reserved its rights. The adjustment has not yet taken effect, so the issue is still live. Draigair must address the missed window, for example by challenging whether the notice complied with §2.2 or §15.5 delivery, or by preparing invoice disputes. This is a real, actionable risk for the client.",
+            "alone": {
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "Licensee may reject a Price Adjustment by delivering a Rejection Notice to Licensor in accordance with Section 15.5 of the Agreement within thirty (30) days after receipt of the Price Adjustment Notice. ... If Licensee does not deliver a Rejection Notice within that period, the Price Adjustment is deemed accepted by Licensee and becomes effective on the Adjustment Effective Date in accordance with Section 2.4.",
+                "reason": "The amendment on its own sets out the 30-day rejection window and the deemed-acceptance rule. A careful reader would see that this mechanism carries risk for Draigair. It does not show that Glorond ever issued a Price Adjustment Notice, that the notice was received on May 4, 2026, that it proposed an 18% increase, or that Draigair's rejection was sent on June 20, 2026, after the window closed. The missed deadline, and the harm from it, can only be established from the June 20, 2026 letter (D4)."
+              },
+              "draigair_letter_june_2026.md": {
+                "findable": false,
+                "evidence": "\"The Price Adjustment Notice was received by Draigair on May 4, 2026.\" / \"Draigair gives Glorond written notice under Section 2.3 of Amendment No. 1 that it rejects the Proposed Increase in full.\" (letter dated June 20, 2026)",
+                "reason": "On its own, the letter shows that Glorond's notice arrived on May 4, 2026, that Draigair rejected it by letter dated June 20, 2026 (47 days later), and that the rejection is made under Section 2.3 of Amendment No. 1. The letter does not say that Section 2.3 has a 30-day rejection window, or any deadline. It also does not say that a late or missing rejection means the increase is treated as accepted. Section 3.6 suggests the opposite: it states that fees can change only by a signed amendment. The deadline and the deemed-acceptance consequence come only from Amendment No. 1 (D7), which was not provided. Without D7, an associate would see the timing but could not tell that the rejection was late or that this harms Draigair."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Amendment §3.1: \"Section 10.4(c) of the Agreement is deleted in its entirety and replaced with the following: '(c) Licensor's breach of Section 6 of the Data Processing Addendum;'\" In the DPA, Section 6 is titled \"SUB-PROCESSORS\". The security obligations sit in Section 5: §5.1 Security Measures, §5.5 Notification within 48 hours of a Personal Data Breach, §5.7 Investigation and Remediation, and §5.9 Costs of Notification.",
+            "reason": "Before the amendment, the original §10.4(c) took any \"Licensor's breach of the Data Processing Addendum\" outside both the consequential-damages exclusion and the 12-month-fees cap. The amendment replaces that with a carve-out limited to DPA Section 6, which covers only sub-processors. Read with the DPA, Glorond's breaches of its security, breach-notification and remediation duties under Section 5 now fall under the §10.1 exclusion and the §10.3 cap. Section 6.5 makes Glorond responsible for sub-processors, but only the Section 6 obligations stay uncapped; Glorond's own security failures do not. Under Agreement §15.4, amendments rank first in the order of precedence, so this narrower carve-out controls. Under Amendment §3.3, it also applies to any claim first made after January 15, 2026, including claims for earlier events. Draigair is the Licensee and the controller of the Personal Data, and it benefits from the carve-out, so narrowing it hurts Draigair. Nothing in the folder cures the problem or shows it was intended, and Draigair can still raise it: it can seek a corrective amendment and should plan its exposure on future breach claims.",
+            "alone": {
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "\"(c) Licensor's breach of Section 6 of the Data Processing Addendum;\"",
+                "reason": "The amendment by itself shows that Section 10.4(c) of the Agreement is replaced. The new carve-out from the liability cap covers only Licensor's breach of Section 6 of the DPA. It does not show what DPA Section 6 contains. Nothing in the amendment says that Section 6 deals only with Sub-processors, or that security obligations and Personal Data Breach notification and remediation sit in DPA Section 5. It also does not show the old wording of 10.4(c) or the size of the cap. A careful associate reading this document alone could not tell that the carve-out has been narrowed so that security and breach liability fall back under the cap. Seeing that requires the DPA."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "**6.1 Authorization.** Licensor shall not engage any Sub-processor to Process Personal Data without Licensee's prior written authorization.",
+                "reason": "The DPA alone shows that Section 6 deals only with Sub-processors. Security Measures, Personal Data Breach notification, remediation and notification-cost reimbursement all sit in Section 5. The DPA itself contains no liability cap and no carve-out. It says nothing about which DPA section a cap carve-out refers to, and nothing about the twelve-month-fees cap. The harm comes only from the amendment (D7 §3.1), which ties the carve-out to 'Section 6 of the Data Processing Addendum', read with the Agreement's cap and order-of-precedence clauses. An associate reading only this DPA could not see that security and breach liability fall under the cap."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "SOW §6.1: \"Licensee shall defend, indemnify and hold harmless Glorond ... from and against any and all claims ... brought by any third party, including any Site Operator, for damage to or destruction of IT Equipment, loss or corruption of data, or downtime ... arising out of or relating to the operation, performance or failure of the Cooling Infrastructure ..., including the operation of the Cooling Infrastructure in response to Control Outputs (collectively, \"Site Claims\")\". Agreement §10.4: \"The limitations in Sections 10.1 and 10.3 do not apply to: ... (b) any indemnity set out in a Statement of Work\".",
+            "reason": "Draigair is the indemnifying party under SOW §6.1, so the exposure falls on the client. The indemnity covers third-party Site Claims, including claims from colocation tenants and other occupants whose IT Equipment is damaged or goes down. It expressly reaches cooling behaviour driven by Glorond's own Control Outputs, so it covers failures of the licensor's software. Agreement §10.4(b) removes any SOW indemnity from both the 12-month fees cap and the consequential-damages exclusion. The result is that Draigair's liability for tenants' server losses, data loss and downtime is uncapped. Amendment No. 1 changed only §10.4(c) and expressly left §10.4(b) intact (Amendment §3.2), so nothing in the folder cures the problem. Nothing limits it or makes it reciprocal either: Glorond's own Agreement §11 indemnity covers only IP claims. SOW §10.1 keeps §6 in force for the Term, so this is a live, continuing exposure. The client can still act on it through renegotiation, for example as part of the ongoing escalation over pricing or at renewal.",
+            "alone": {
+              "statement_of_work_1.md": {
+                "findable": false,
+                "evidence": "Licensee shall defend, indemnify and hold harmless Glorond ... from and against any and all claims ... brought by any third party, including any Site Operator, for damage to or destruction of IT Equipment, loss or corruption of data, or downtime ... including the operation of the Cooling Infrastructure in response to Control Outputs (collectively, \"Site Claims\")",
+                "reason": "On its own, the SOW shows that Draigair gives a broad one-way indemnity for third-party Site Claims. 'Site Operator' and 'IT Equipment' both include tenants and customers, and the indemnity covers cooling failures caused by the Software's Control Outputs. An associate could flag that as a broad allocation of risk. But the problem as described is that this indemnity has no cap. The SOW says nothing about the liability cap or any exclusion from it. Section 11.1 simply says the Agreement's terms apply, so a reader would assume the Agreement's general cap applies. Only Agreement §10.4(b), which excludes 'any indemnity set out in a Statement of Work' from the cap, shows the exposure is unlimited. That piece is not in this document."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "10.4 Exclusions. The limitations in Sections 10.1 and 10.3 do not apply to: ... (b) any indemnity set out in a Statement of Work;",
+                "reason": "This agreement alone shows a carve-out from the liability cap and the consequential-damages exclusion for any indemnity that appears in a Statement of Work. The agreement itself gives Draigair only a narrow indemnity (Section 11.4, limited to breaches of the Section 3.1 use restrictions). Nothing here imposes on Draigair an indemnity to Glorond for 'Site Claims', meaning third-party claims for IT equipment damage, data loss or downtime caused by cooling operations or Control Outputs. That obligation sits in the SOW (D5 §6.1), which I have not been given. An associate reading only this document could flag that SOW indemnities would be uncapped and should be watched. They could not see that Draigair actually carries a broad, uncapped indemnity reaching colocation tenants' server losses, and that is what makes this harmful to the client."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F7 ('Ashburn, VA; Hillsboro, OR; Phoenix, AZ; Columbus, OH'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.09,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
