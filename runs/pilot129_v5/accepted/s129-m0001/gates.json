@@ -1,0 +1,172 @@
+{
+  "matter_id": "s129-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "16.2 Assignment by Licensor. Licensor may assign this Agreement, or any of its rights or obligations hereunder, without Licensee's consent to any person.",
+            "reason": "The problem is present and still actionable for Soureth. Section 16.1 bars Soureth from assigning without Kogoul's prior written consent. Section 16.2 lets Kogoul assign the whole Agreement, or any part of it, to anyone without Soureth's consent. Nothing limits that right: there is no exclusion for competitors, no change-of-control trigger, no requirement that the assignee be creditworthy or capable, and no termination right for Soureth if an assignment happens. The rest of the folder adds no limit either. The SOW, the Service Level Schedule and the Quality Agreement contain no assignment restriction. Section 16.4 simply binds 'permitted assigns', so any assignee under 16.2 is a permitted assign. The data-use limits in 8.2 and the confidentiality duties in Section 9 would pass to an assignee. They would not stop a ticketing business owned by a rival promoter from becoming the host and processor of Soureth's fan, pricing and on-sale data. The exclusivity clause in 3.4 makes this worse, because Soureth cannot move to a Competing Service while the Term runs. The Term lasts at least 36 months from April 6, 2026, and then renews automatically. The provision is one-sided against the client, and nothing in the folder cures it, limits it, or shows that Soureth accepted it as harmless. Soureth can still raise it, for example by seeking an amendment adding a consent requirement, a competitor carve-out, or a termination right."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "License Agreement Section 1.1: \"'Security Incident' has the meaning given in the Quality Agreement.\" Section 12.3(c): \"The limitations and exclusions in Sections 12.1 and 12.2 shall not apply to: ... (c) any liability of Licensor arising from a Security Incident\". Quality Agreement Section 4.1: \"'Security Incident' means any unauthorized acquisition of Cardholder Data from the production environment of the Platform.\"",
+            "reason": "The problem is present and hurts Soureth. Kogoul is the party that benefits from the cap, and Soureth is the party that loses the uncapped recovery. The License Agreement does not define Security Incident itself. It expressly takes the Quality Agreement's definition, so this is a deliberate cross-reference, not a definition confined to one document being read into another. That definition covers only unauthorized acquisition of Cardholder Data from the production environment. A breach of fan names, contact details or purchase histories therefore falls outside the 12.3(c) carve-out, as does a breach at a sub-processor or in backups. Those losses stay capped at 12 months' fees under 12.1, and lost profits and other consequential losses are excluded under 12.2. The carve-out is narrower still in practice: under SOW 10.2, card payments run through Soureth's own gateway and merchant accounts, so little Cardholder Data may sit in Kogoul's production environment. The Section 11 indemnity covers only IP infringement and does not fill the gap. Only the gross negligence, fraud and wilful misconduct exception in 12.3(d) remains. The order-of-precedence clause (2.3) does not cure this, because the Agreement and the Quality Agreement do not conflict; the Agreement itself adopts the narrow definition. Nothing in the folder fixes the gap, and the agreements are in force for a 36-month term, so Soureth can still act on it, for example by negotiating an amendment that defines Security Incident broadly for the 12.3(c) carve-out.",
+            "alone": {
+              "soureth_kogoul_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "\"Security Incident\" has the meaning given in the Quality Agreement. ... (c) any liability of Licensor arising from a Security Incident;",
+                "reason": "This document shows that the cap and the consequential-damages exclusion are lifted for Licensor liability 'arising from a Security Incident'. It also shows that the term's meaning comes from the Quality Agreement, which is described as 'entered into or to be entered into' (possibly not yet signed). On its face the carve-out looks like broad data-breach protection. The term is defined only by reference, so nothing in this document makes it narrow. A careful associate could note the dependency and should check the Quality Agreement before relying on the carve-out. But the actual harm cannot be seen here. That harm is that the Quality Agreement limits Security Incident to unauthorized acquisition of Cardholder Data from the production environment, which leaves fan personal data, sub-processor breaches and backup breaches subject to the 12-month fee cap. That limitation exists only in the Quality Agreement. The surrounding points are visible here but do not create the problem on their own: Section 11 indemnity covers only IP infringement, and the gross-negligence exception remains."
+              },
+              "platform_quality_and_security_agreement.md": {
+                "findable": false,
+                "evidence": "4.1 Definition. \"Security Incident\" means any unauthorized acquisition of Cardholder Data from the production environment of the Platform.",
+                "reason": "This document shows only a narrow definition of Security Incident: Cardholder Data, production environment only. It is used to set the scope of Licensor's notification and remediation duties. A careful associate might find it narrow for incident-reporting purposes, since it leaves out non-card fan data, sub-processors and backups. Nothing here, though, ties the definition to any liability cap, carve-out or consequential-damages exclusion. The harm described depends on facts found only in the License Agreement: Section 12.3(c) carves out liability 'arising from a Security Incident', Section 1 adopts the Quality Agreement's meaning, the cap is 12 months' fees, and the indemnity is limited to IP. Section 1.1 here points definitions toward the Agreement, not the reverse. The cap-erosion problem therefore cannot be seen from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "3.4 Exclusivity. In consideration of the pricing, implementation commitments and dedicated support resources provided by Licensor under this Agreement, during the Term Licensee shall not, and shall cause its Affiliates not to, use, license or procure any Competing Service anywhere in the world. / \"Competing Service\" means any software or service providing ticketing, access control, fan relationship management or marketing automation functionality, whether provided by a third party, by Licensee or an Affiliate of Licensee, or on a hosted, on-premises or other basis.",
+            "reason": "The covenant binds Soureth, the client and Licensee. Read with the Competing Service definition, it bars Soureth and all its Affiliates, worldwide and for the whole Term, from any ticketing, access-control, CRM or marketing-automation tool. The Platform is licensed only for Events at the Licensed Venues (SOW §2.1, the four owned amphitheaters), so Soureth could not use another ticketing system at third-party venues or for non-amphitheater operations. It also could not use email-marketing or CRM tools that KogoulGate does not supply. No other Contract Document narrows or carves out the clause. Because the Term runs for as long as any SOW is in effect, and the SOW auto-renews for 36-month terms, the restriction remains live and is a real, actionable problem for the client."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Schedule §4.3: \"To receive a Service Credit, Licensee must request it by written notice received by Licensor within ten (10) Business Days after the end of the calendar month in which the Service Level Failure occurred. ... Service Credits not requested in accordance with this Section 4.3 are waived.\" Schedule §4.5: \"Service Credits are Licensee's sole and exclusive remedy for any Service Level Failure.\" The notice letter is dated \"August 28, 2026\" and states: \"This letter is Soureth's written notice under Section 4.3 of the Schedule. It requests the Service Credit ... for the Service Level Failure that occurred in the calendar month of July 2026.\"",
+            "reason": "**The deadline.** The Service Level Failure occurred in July 2026, so the ten-Business-Day window ran from July 31. Counting Monday August 3 through Friday August 14, 2026 gives ten Business Days, so the window closed on August 14. Soureth's request is dated August 28, 2026, about two weeks late.\n\n**No earlier request.** Nothing in the folder shows an earlier written credit request. The July 11 Support Portal ticket only reported an Incident. It did not request a Service Credit or give the details §4.3 requires.\n\n**Effect of the late notice.** Under §4.3 the credit is waived. Because §4.5 makes credits the sole and exclusive remedy for any Service Level Failure, Soureth may be left with nothing for the availability failure itself. The Schedule prevails over the Agreement on Service Credits under §2.3 of the Agreement. The letter's reliance on the anti-waiver clause in Agreement §18.8 therefore does not cure the problem, because §4.3 waives the credit expressly rather than through delay.\n\n**Still actionable.** Soureth has not accepted the waiver. The letter actively asserts the $7,000 claim and reserves its rights, and the matter is still live. Counsel should flag that the claim is likely barred. Counsel should also consider other routes that are not tied to the availability metric. These include breach of the Show Period on-call support duty in Agreement §6.3, the warranty in Agreement §10.5(a), the missed root cause analysis under Schedule §3.7, and the recovery time objective in Schedule §6.2.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "To receive a Service Credit, Licensee must request it by written notice received by Licensor within ten (10) Business Days after the end of the calendar month in which the Service Level Failure occurred. ... Service Credits not requested in accordance with this Section 4.3 are waived.",
+                "reason": "On its own, the Schedule shows a short deadline for requesting credits, waiver if the deadline is missed (s.4.3), and that credits are the sole and exclusive remedy (s.4.5). A careful associate could see this as a general risk for Soureth. The Schedule does not show that any deadline was actually missed. It contains no outage date (July 11, 2026), no notice-letter date (August 28, 2026), and no sign that Soureth sent a late request. Those facts appear only in the notice letter, so the concrete problem, a waived claim for the July outage, cannot be found from this document alone."
+              },
+              "soureth_service_credit_notice_letter.md": {
+                "findable": false,
+                "evidence": "This letter is Soureth's written notice under Section 4.3 of the Schedule. It requests the Service Credit to which Soureth is entitled for the Service Level Failure that occurred in the calendar month of July 2026.",
+                "reason": "The letter shows that the outage was on July 11, 2026, that the letter is dated August 28, 2026, and that it is the Section 4.3 notice requesting credits for July. It does not say what deadline Section 4.3 sets, that unrequested credits are waived, or that credits are the sole and exclusive remedy (Section 4.5 is not mentioned). The only ten-Business-Day periods the letter mentions apply to Kogoul's responses, not to Soureth's notice. Without the Schedule, a reader cannot tell that the window closed on August 14 or that the claim, and any other remedy for the outage, may be lost."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "SOW Section 5.2: \"Upon expiry of the initial Subscription Term, the Subscription Term shall renew automatically for successive Renewal Terms unless Licensee gives Licensor written notice of non-renewal during the Non-Renewal Window.\" Section 1.2 defines \"Non-Renewal Window\" as \"the thirty (30) day period ending one hundred twenty (120) days before the expiry of the then-current Subscription Term\" and \"Renewal Term\" as \"each period of thirty-six (36) months for which the Subscription Term is renewed under Section 5.2.\"",
+            "reason": "The problem is present and it hurts Soureth, which is the party that must give the non-renewal notice. The Subscription Term renews automatically for a further 36 months at the same $420,000 annual fee. That renewal also extends the Agreement Term (License Agreement Section 14.1), and with it the worldwide exclusivity in Section 3.4. Soureth can only stop the renewal by giving notice inside one 30-day window that closes 120 days before expiry; notice given earlier or later does not count. The Agreement defers term and renewal to the SOW, and no precedence rule in the Agreement overrides this clause. Nothing else in the folder cures or limits it. The issue is still actionable: the initial term runs 36 months from the April 6, 2026 Go-Live Date, and the latest date in the folder is August 28, 2026. The window therefore has not opened yet, and Soureth can still diary it or negotiate an amendment."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Agreement §1.1: \"'Show Period' means, for each Event, the period beginning four (4) hours before doors open for any Event and ending two (2) hours after its scheduled end.\" Agreement §6.3: \"Licensor shall provide on-call engineering support during each Show Period.\" Agreement §2.3: \"the Service Level Schedule shall prevail over this Agreement in any conflict or inconsistency concerning support, service availability or Service Credits.\" Schedule §1.2: \"'Show Period' means the hours of 6:00 p.m. to 11:59 p.m. Eastern Time on each Friday and Saturday on which an Event is scheduled at a Licensed Venue. This definition applies wherever the term is used in the Agreement and this Schedule.\"",
+            "reason": "The problem is present and it hurts Soureth. Kogoul owes the on-call engineering support in §6.3 (15-minute response, engineer stays engaged until the issue is fixed), and Soureth is the party that benefits from it. The Agreement defines Show Period event by event, from four hours before doors to two hours after the scheduled end. The Schedule's definition is not limited to the Schedule: it states that it applies wherever the term is used in the Agreement. Section 2.3 makes the Schedule prevail in conflicts about support, so the narrower Friday/Saturday 6:00–11:59 p.m. window likely controls the §6.3 obligation. Within the Schedule, the definition only drives the §4.2 double-credit multiplier, so it looks harmless or even helpful there. Read with §2.3, though, it removes on-call coverage for weekday shows, Sunday festival days, and afternoon gates and doors periods. The folder shows this is a real risk, not a theoretical one. On July 11, Festival gates opened at 1:00 p.m. and the outage began at 2:47 p.m. Soureth's own notice letter treats only 6:00–7:58 p.m. as Show Period, which suggests it has already been working from the narrower definition. Under the Agreement's own definition, coverage would have started at 9:00 a.m. that day. The Agreement remains in force, the outdoor season and the 36-month term continue, and Soureth has reserved its rights. It can still seek an amendment or press its reading of §6.3, so the issue is actionable.",
+            "alone": {
+              "soureth_kogoul_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "\"Show Period\" means, for each Event, the period beginning four (4) hours before doors open for any Event and ending two (2) hours after its scheduled end. ... first, this Agreement, except that the Service Level Schedule shall prevail over this Agreement in any conflict or inconsistency concerning support, service availability or Service Credits",
+                "reason": "On its own, the Agreement shows a broad, Event-tied Show Period definition. Section 6.3 ties on-call engineering support to that definition, and Section 2.3 lets the Service Level Schedule override the Agreement on support matters. A careful associate could flag that the Schedule might alter support terms. The Agreement itself, however, gives full show-time coverage and contains no conflict. The harm depends on the Schedule's Section 1.2, which narrows Show Period to 6:00–11:59 p.m. ET on Fridays and Saturdays and says that definition applies throughout the Agreement. That text appears only in the Schedule, which was not provided. Without it, the associate cannot see that weekday shows, afternoon gates and pre-6:00 p.m. doors periods lose on-call engineering support."
+              },
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "\"Show Period\" means the hours of 6:00 p.m. to 11:59 p.m. Eastern Time on each Friday and Saturday on which an Event is scheduled at a Licensed Venue. This definition applies wherever the term is used in the Agreement and this Schedule.",
+                "reason": "This document shows a narrow Show Period definition (Friday and Saturday evenings only) that it says reaches into the Agreement. Within the Schedule, though, the term only triggers the doubled Service Credit in Section 4.2 and limits the Emergency Maintenance exclusion in Section 2.3(b). Both uses favour or are neutral to Soureth, so nothing here shows harm. Three things needed to see the problem come only from the License Agreement: (1) Section 6.3 ties on-call engineering support to Show Periods; (2) the Agreement's own broader definition runs from four hours before doors to two hours after the event ends; and (3) Section 2.3 makes the Schedule prevail on support matters. An associate could flag the cross-document reach of the definition as worth checking, but could not see from this document alone that it cuts back on-call support for weekday, afternoon or pre-6 p.m. periods."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C8 asks for fact F10, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F4 ('License Agreement first, except Service Level Schedule prevails on support, availability, service credits; then SOW; then Quality Agreement'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.09,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

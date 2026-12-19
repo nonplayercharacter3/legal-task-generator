@@ -1,0 +1,162 @@
+{
+  "matter_id": "s129-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 9.2: \"Recipient shall indemnify, defend and hold harmless Provider ... from and against any and all Losses arising out of or relating to the use of the Services by Recipient or the Company, including any claim by any customer of Recipient or the Company for loss of, damage to, spoilage of or diminution in value of any cargo or stored product resulting from a temperature excursion, including Losses arising from the negligence of Provider.\" Section 9.4: \"Except for obligations under Section 9.2, the aggregate liability of each party ... shall not exceed the total Service Fees paid by Recipient to Provider under this Agreement during the six months immediately preceding the event giving rise to the claim.\"",
+            "reason": "Section 9.2 is the indemnity Glovousk, as Recipient, gives to Provider. It covers customer spoilage claims even where Provider's own negligence caused them. Sections 9.3 and 9.4 carve only Section 9.2 out of the damages exclusion and the liability cap. Provider's own indemnity in Section 9.1, which covers only its breach, stays capped at six months of fees. Glovousk's exposure is therefore unlimited, while its recovery from Provider is capped. This matters because the Services are temperature monitoring for pharmaceutical and food loads. Nothing in the folder fixes this. The SPA's order-of-precedence clause (Section 11.6) does not address TSA indemnities. The side letter amends only the TSA Service Terms and related operational terms, and states the TSA is otherwise unchanged. Section 10.5 makes Section 9 survive termination. The Services also run through the extended nine-month term. The problem is therefore live and actionable for Glovousk, for example by negotiating an amendment or managing claims."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Escrow Agreement §12.2: \"Each of the parties irrevocably submits any dispute arising out of or relating to this Escrow Agreement or the Escrow Funds to the exclusive jurisdiction of the Court of Chancery of the State of Delaware\". §12.1 chooses Delaware law. SPA §11.11: \"Any legal suit, action or proceeding arising out of or based upon this Agreement, the Ancillary Agreements or the transactions contemplated by them, including any claim for indemnification under Article IX, shall be instituted exclusively in the state or federal courts located in New York County, New York\". SPA §11.10 chooses New York law. SPA §11.6: \"the terms of this Purchase Agreement shall control; provided, that the Escrow Agreement shall control with respect to the holding, investment and release of the Escrow Funds.\"",
+            "reason": "The two documents set conflicting exclusive forums and governing laws, and the SPA's own precedence clause does not resolve the conflict. The SPA requires all disputes, including disputes under the Ancillary Agreements and Article IX indemnity claims, to be heard in New York courts under New York law. The Escrow Agreement sends any dispute relating to the Escrow Funds to Delaware Chancery under Delaware law. SPA §11.6 makes the SPA prevail generally, but its proviso hands control to the Escrow Agreement on the release of the Escrow Funds, which is exactly where the two forum clauses collide. So the Delaware clause governs escrow-release fights. That hurts Buyer, the firm's client. Under SPA §9.6, the $6.2M escrow is Buyer's first and main source of recovery. Buyer would have to establish its indemnity claim in New York and then may have to fight over release of the funds in Delaware, with a risk of parallel proceedings and inconsistent results. Nothing in the folder cures this. The May 11, 2026 Side Letter amends only SPA §9.5(b) and does not touch forum or governing law. The issue remains actionable: Buyer has pending Closing Statement disputes that may be paid from escrow, the escrow is still in place, and Buyer could seek a conforming amendment or plan its litigation strategy around the conflict.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "Section 12.2: \"Each of the parties irrevocably submits any dispute arising out of or relating to this Escrow Agreement or the Escrow Funds to the exclusive jurisdiction of the Court of Chancery of the State of Delaware...\"",
+                "reason": "This document alone shows only that the Escrow Agreement chooses Delaware law (Section 12.1) and makes Delaware courts exclusive for disputes over the Escrow Agreement and the Escrow Funds (Section 12.2). Read alone, that is an ordinary, internally consistent clause. The document does not say what law or forum governs the Purchase Agreement or Article IX indemnity claims. Nothing here indicates the SPA chose New York law and New York courts. The document also does not contain the SPA Section 11.6 precedence clause, which lets the Escrow Agreement control over escrow release. The mismatch, the parallel proceedings, and the risk of inconsistent results for Buyer all depend on terms in the SPA, so an associate reading only this document could not see the problem."
+              },
+              "stock_purchase_agreement_executed.md": {
+                "findable": false,
+                "evidence": "Section 11.6: \"...the terms of this Purchase Agreement shall control; *provided*, that the Escrow Agreement shall control with respect to the holding, investment and release of the Escrow Funds.\" Section 11.11: \"...shall be instituted exclusively in the state or federal courts located in New York County, New York...\"",
+                "reason": "The SPA alone shows three things. Section 11.10 chooses New York law. Section 11.11 gives New York County courts exclusive jurisdiction over all disputes, including Article IX indemnity claims. Section 11.6 carves out the holding, investment and release of the Escrow Funds and lets the Escrow Agreement control on those matters. A careful associate could see that this carve-out could matter, but the SPA gives no sign that the Escrow Agreement chooses a different law or forum. The Escrow Agreement form (Exhibit A) is not attached; it appears only as a placeholder. The Delaware governing-law clause and the Delaware Chancery exclusive-jurisdiction clause appear only in the Escrow Agreement. Without them there is no visible conflict, no parallel proceedings and no risk of inconsistent results. The core of the problem therefore depends on the other document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §9.1(a): \"The representations and warranties of Seller in this Agreement and in any certificate delivered under it, other than the Fundamental Representations and the representations and warranties in Section 4.20 (Taxes), shall survive the Closing until the Escrow Release Date (as defined in the Escrow Agreement).\" SPA §9.1(c): \"Any claim for breach of a representation or warranty described in the first sentence of Section 9.1(a) for which no Claim Notice has been delivered before the Escrow Release Date shall be irrevocably barred.\" Escrow Agreement §1.1: \"'Escrow Release Date' means the date that is 180 days after the Closing Date.\"",
+            "reason": "Read together, the two documents give the general representations a survival period of only 180 days. The SPA ties survival and the claim bar to the Escrow Release Date. The Escrow Agreement sets that date at 180 days after the February 27, 2026 Closing, which is August 26, 2026. The representations affected are the Buyer-protective operational ones: material contracts, temperature-compliance records, equipment, receivables, and spoilage and cargo claims. A breach that has not surfaced by August 26 is barred for good. That is before a full year-end audit and before a summer excursion season, so this is a real exposure for Buyer, the firm's client. No document cures it. The May 11, 2026 Side Letter amends only SPA §9.5(b) and does not touch §9.1 or the Escrow Release Date. The superseded December draft left the survival period blank and does not change the executed terms. The matter is set at May 11, 2026, the latest date in the folder, so the window is still open. Buyer can still negotiate an extension or prepare and deliver Claim Notices before August 26, 2026. The issue is therefore present and actionable.",
+            "alone": {
+              "stock_purchase_agreement_executed.md": {
+                "findable": false,
+                "evidence": "The representations and warranties of Seller in this Agreement and in any certificate delivered under it, other than the Fundamental Representations and the representations and warranties in Section 4.20 (Taxes), shall survive the Closing until the Escrow Release Date (as defined in the Escrow Agreement).",
+                "reason": "The SPA alone shows that the general representations survive only until the Escrow Release Date. It also shows that Section 9.1(c) irrevocably bars claims not noticed by that date, and that the Closing Date is February 27, 2026. What it does not show is how long the period is. The Escrow Release Date is defined only in the Escrow Agreement, and no number of days appears anywhere in the SPA. An associate could note that survival depends on an outside definition and should be checked. But the actual harm cannot be seen from this document: the operational representations (contracts, temperature records, equipment, receivables, spoilage claims) expire after just 180 days, on August 26, 2026, before an audit cycle or a summer claims season. Seeing that requires the Escrow Agreement's 180-day definition."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Escrow Release Date\" means the date that is 180 days after the Closing Date.",
+                "reason": "On its own, this document sets a 180-day escrow release (about August 26, 2026, from the February 27, 2026 Closing Date). It also provides that funds subject to Claim Notices delivered before that date are held back. That is an ordinary release mechanic. The agreement says nothing about how long Seller's representations survive, and nothing that bars claims after the Escrow Release Date. After release, Buyer could still appear to have direct recourse against Seller under the Purchase Agreement. The harm comes from SPA Section 9.1(a) and (c): they tie survival of the general representations to this defined term and bar claims not noticed by that date. That turns the escrow release into a 180-day claims cutoff. Without the SPA, an associate could not see that Buyer's indemnity rights expire on the release date."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SPA §2.4(b): \"Buyer may deliver to Seller a written notice (a 'Notice of Disagreement') within 45 days after receipt of the Closing Statement.\" SPA §2.4(c): \"If Buyer does not deliver a Notice of Disagreement in accordance with Section 2.4(b), the Closing Statement and the calculations in it shall be final and binding on the parties.\" Side Letter Recital B: \"Seller delivered the Closing Statement to Buyer on March 16, 2026. Seller sent it by email at 10:14 a.m. Eastern Time to notices@glovouskcoldchain.com.\" Side Letter Recital C: \"On May 4, 2026, Buyer delivered to Seller a written notice under Section 2.4(b).\"",
+            "reason": "The lapse only shows when the two documents are read together. Under SPA §11.2, an email sent before 5:00 p.m. Eastern on a Business Day is received when sent. March 16, 2026 was a Monday, so Buyer received the Closing Statement that day. The 45-day window therefore ended on Thursday, April 30, 2026. Buyer's Notice of Disagreement of May 4, 2026 was four days late. Under §2.4(c), Seller can treat its Closing Statement, including its Closing Net Working Capital figure, as final and binding. That would cut off Buyer's working-capital claims. Section 9.5(g) also blocks recovery under Article IX for items taken into account in the final working-capital determination. Nothing in the folder cures the lapse. Side Letter §4.1 confirms the delivery dates without any delivery failure. §4.8 states the side letter does not amend §2.4. SPA §11.8 requires any waiver to be in writing and signed, and Seller has signed none; its agreement to discuss the items is not a waiver. The issue is still actionable for Buyer. Side Letter §4.3 records that Buyer does not accept the Closing Statement, and the dispute process is ongoing. Buyer needs to address the timeliness defect, for example by getting Seller's written agreement to treat the notice as timely, before Seller relies on §2.4(c).",
+            "alone": {
+              "stock_purchase_agreement_executed.md": {
+                "findable": false,
+                "evidence": "Section 2.4(b): \"If Buyer disagrees with the Closing Statement, Buyer may deliver to Seller a written notice (a \"Notice of Disagreement\") within 45 days after receipt of the Closing Statement.\" Section 2.4(c): \"If Buyer does not deliver a Notice of Disagreement in accordance with Section 2.4(b), the Closing Statement and the calculations in it shall be final and binding on the parties.\"",
+                "reason": "The SPA alone shows the 45-day window for a Notice of Disagreement, the rule that the Closing Statement becomes final and binding if no timely notice is given, and the Section 11.2 rule that an email sent before 5:00 p.m. Eastern on a Business Day is received when sent. It does not say when Seller delivered the Closing Statement (March 16, 2026 by email) or when Buyer sent its Notice of Disagreement (May 4, 2026). Without those dates, a reader of the SPA alone cannot tell that the deadline was April 30 or that Buyer's notice was four days late. The SPA shows a risk that could arise, but not that it actually happened and harmed the client."
+              },
+              "post_closing_side_letter.md": {
+                "findable": false,
+                "evidence": "Under Section 2.4(a) of the Purchase Agreement, Seller delivered the Closing Statement to Buyer on March 16, 2026. Seller sent it by email at 10:14 a.m. Eastern Time ... On May 4, 2026, Buyer delivered to Seller a written notice under Section 2.4(b) of the Purchase Agreement.",
+                "reason": "The side letter gives the dates: the Closing Statement was delivered by email on March 16, 2026 at 10:14 a.m. ET, and the Buyer Notice was delivered on May 4, 2026, 49 days later. Section 4.1 confirms both deliveries, and Section 4.3 says Buyer does not accept the Closing Statement. The side letter does not say how long Buyer has to dispute under Section 2.4(b). It does not set a 45-day window, does not say what happens if Buyer misses the deadline (that the statement becomes final and binding under Section 2.4(c)), and does not explain when an email notice counts as received under Section 11.2. Its wording assumes the dispute is still open: Section 4.6 refers to possible submission to the Independent Accountant. An associate reading only this letter could see the dates but could not tell that Buyer's notice was late or that Seller's net working capital figure is now binding. That requires the SPA's deadline and its finality provision."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 3.1 of the Side Letter: \"Section 9.5(b) of the Purchase Agreement is hereby amended and restated in its entirety to read as follows: '(b) Exceptions to Cap. The limitation in Section 9.5(a) shall not apply to Losses arising from Fraud.'\" Section 3.2 adds: \"This Section 3 is an amendment of the Purchase Agreement under Section 11.8 of the Purchase Agreement... each reference in the Purchase Agreement to 'this Agreement'... means the Purchase Agreement as amended by this Section 3.\"",
+            "reason": "The executed SPA's Section 9.5(b) carves both Fundamental Representations and Fraud out of the $6,200,000 Cap Amount. Fundamental Representations cover organization, authority, capitalization, title to Shares and brokers. Side Letter Section 3.1 restates 9.5(b) so that only Fraud is carved out. Section 3.2 makes this a signed written amendment of the SPA itself under Section 11.8, so the SPA's Section 11.6 rule giving the SPA precedence over Ancillary Agreements cannot override it. The amendment becomes part of 'this Agreement'. Fundamental Representation claims are Section 9.2(a) claims, so Seller's liability for breaches such as defective title or capitalization would drop from the $62,000,000 Purchase Price limit in 9.5(d) to $6,200,000. The firm's client, Glovousk, is the Buyer and the indemnified party, so this cuts its protection directly. Nothing in the side letter gives Buyer anything in return: the recitals describe the letter only as a TSA extension and Closing Statement record. Section 3.3's 'no other amendment' language confirms that the cut is deliberate in scope. The side letter is in Buyer-letterhead form with signature blocks still unsigned, and the survival periods for Fundamental Representations run to the statute of limitations plus 60 days. The point is therefore live and actionable: Buyer should strike Section 3 or restore the Fundamental Representation carve-out."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.095,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

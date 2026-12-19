@@ -1,0 +1,176 @@
+{
+  "matter_id": "s129-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 0,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "MSA §12.3: \"The limitations and exclusions in Sections 12.1 and 12.2 shall not apply to obligations under Section 11.3.\" MSA §11.3 makes each Data Indemnitor liable for \"all Losses arising out of or relating to any breach by the Data Indemnitor of the Data Processing Addendum\", including third-party claims, regulatory proceedings and notification costs. DPA §5.2: \"Customer represents and warrants that it has obtained, and covenants that it will maintain throughout the Term, all notices, consents, authorizations and signage required under Applicable Data Protection Law ... from tenants, building occupants, employees of tenants, contractors and visitors for the collection and Processing by the Remote Monitoring System of cab camera footage, access-card data and emergency-phone recordings...\"",
+            "reason": "Read alone, the §12.3 carve-out of §11.3 looks mutual. Read with the DPA, the risk falls mostly on Feigon. DPA §§5.1–5.4 make Customer warrant and covenant lawful collection, all occupant notices and consents, and recording signage. They also make Customer responsible for access-card data accuracy and tenant communications. Those cover camera, audio-recording and wiretap consent across 14 buildings in CT, NY and NJ. Provider's DPA duties are narrower: reasonable security, purpose limits and deletion. The most realistic high-value privacy claims, such as unconsented audio or video recording of occupants, would therefore be Customer breaches. Under §11.3 Feigon would owe Dainin uncapped indemnity, outside the 12-month-fees cap and the consequential-damages exclusion. The term sheet left data indemnities open, and nothing in the folder cures or limits this. It remains actionable: the Agreement is in force. The Initial Term runs to May 1, 2027, so the Opt-Out Window (beginning about January 1, 2027) has not yet opened as of the folder date. Feigon can still renegotiate or use non-renewal leverage, and the exposure is live for Lockridge's diligence.",
+            "alone": {
+              "feigon_dainin_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "The limitations and exclusions in Sections 12.1 and 12.2 shall not apply to obligations under Section 11.3.",
+                "reason": "The MSA alone shows that the Section 11.3 data indemnity is mutual and is carved out of the 12-month-fees cap and the consequential-damages exclusion. On its face this is a balanced, market-standard arrangement. The MSA does not show what obligations the DPA places on each party. The problem depends on DPA Section 5.2, where Customer warrants that it has obtained occupant and visitor notices and consents for cab camera footage, access-card data and emergency-phone recordings, while Provider has few substantive duties. That allocation is what makes nearly every realistic DPA breach a Customer breach, and so makes the uncapped indemnity effectively one-way against Feigon. The MSA does mention cab cameras and access-control integrations in the Remote Monitoring System definition, and it gives the DPA precedence for Customer Data processing. Still, nothing in it shows that Customer bears the consent obligations or that the risk is lopsided. An associate reading only the MSA would see a symmetrical carve-out, not a provision that hurts the client."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Customer represents and warrants that it has obtained, and covenants that it will maintain throughout the Term, all notices, consents, authorizations and signage required under Applicable Data Protection Law ... for the collection and Processing by the Remote Monitoring System of cab camera footage, access-card data and emergency-phone recordings, and of any other Personal Information collected through the Remote Monitoring System at the Buildings.",
+                "reason": "The DPA alone shows that Customer carries broad representations and covenants (Sections 5.1–5.4), while Provider's substantive duties are relatively thin. A reader could see that most realistic data-compliance failures would fall on Customer. The DPA contains no indemnity, no liability cap and no carve-out from a cap. It refers to the MSA but does not say that breaches of the Addendum trigger an indemnity, or that such an indemnity sits outside a 12-month-fees cap. The harm, an uncapped, effectively one-way indemnity for Dainin's losses, depends on MSA Sections 11.3, 12.1 and 12.3, which are not in this document. Without them, the associate sees an allocation of compliance responsibility, not unlimited indemnity exposure."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "DPA Section 10.1: \"This Addendum, and any dispute, claim or controversy arising out of or relating to this Addendum or the Processing of Customer Data ... shall be governed by and construed in accordance with the laws of the State of New York ... Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York.\" MSA Section 1.3: \"Accordingly, in the event of any conflict or inconsistency concerning the processing of Customer Data, the Data Processing Addendum shall prevail.\" MSA Sections 18.1 and 18.2 choose Delaware law and the exclusive jurisdiction of the courts in Wilmington, Delaware.",
+            "reason": "The problem is present and still actionable. Read together, MSA 1.3 makes the DPA's New York law and exclusive New York County forum prevail for any dispute 'relating to ... the Processing of Customer Data'. The rest of the relationship stays under Delaware law and the exclusive Wilmington forum in MSA 18.1 and 18.2. That covers claims under the uncapped Section 11.3 data indemnity, which arise from breach of the DPA. Feigon is both an indemnitee and an indemnitor under Section 11.3, so a mixed incident creates a real risk of parallel proceedings and forum fights. An example is a Security Incident involving cab cameras that also involves a service failure, bodily injury or confidentiality breach. The split also departs from the Delaware choice in the term sheet. No document cures or reconciles it: the DPA says it may be amended only under MSA 20.1, and both the later letters disclaim any amendment. The contract is ongoing as of December 2026, so Feigon can still raise it, for example by seeking an amendment under Section 20.1.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "This Addendum, and any dispute, claim or controversy arising out of or relating to this Addendum or the Processing of Customer Data, whether in contract, tort or otherwise, shall be governed by and construed in accordance with the laws of the State of New York... Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York...",
+                "reason": "The DPA alone shows a New York governing law clause and an exclusive New York County forum for data processing disputes. It also says the Addendum forms part of the Agreement (Section 9.2). Read by itself, that is an ordinary choice for a standalone addendum. The DPA does not state what law or forum the MSA uses (Delaware law, exclusive Wilmington forum under MSA Sections 18.1 and 18.2). It also does not say that the DPA prevails over the MSA in a conflict (MSA Section 1.3), and it does not mention the uncapped Section 11.3 data indemnity. Without the MSA, an associate cannot see that the relationship is split across two governing laws and two mutually exclusive forums, or that this harms the client."
+              },
+              "feigon_dainin_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "If there is any conflict or inconsistency among them, the following order of precedence shall apply: DPA (as to Customer Data processing), then MSA, then Service Level Schedule, then Work Orders.",
+                "reason": "On its own, the MSA shows two things. First, it chooses Delaware law and an exclusive Wilmington forum (Sections 18.1 and 18.2). Second, Section 1.3 says the DPA prevails in any conflict over Customer Data processing. The MSA does not say what governing law or forum the DPA uses. The New York law and New York County exclusive forum appear only in DPA Section 10.1, which is not provided here. Read alone, the precedence clause is neutral, and nothing in this document shows a conflict that would split data disputes away from Delaware. An associate could at most guess that the DPA might differ. The actual mismatch, and the harm of parallel proceedings over the uncapped Section 11.3 data indemnity, requires the DPA."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "MSA Section 16.1: \"A Change of Control of Customer shall be deemed an assignment of this Agreement for purposes of this Section 16.1. Any purported assignment or transfer by Customer without Provider's prior written consent is void and constitutes a material breach of this Agreement.\" Feigon's December 4, 2026 letter: \"Under that agreement, Lockridge will acquire 100% of the membership interests in Feigon Tower Holdings LLC... Closing is expected on February 26, 2027... This letter is provided for informational purposes only\" and \"No action is required by Dainin in response to this letter.\"",
+            "reason": "Under Section 1.1(f)(i), Lockridge acquiring 100% of Feigon's membership interests is a Change of Control. Section 16.1 deems that an assignment requiring Dainin's prior written consent, and makes any transfer without consent void and a material breach. The 'void' language is awkward for an equity sale, but the material-breach consequence still bites. That breach would let Dainin terminate under Section 14.1 and gives it leverage over Feigon, the client. Feigon's letter only informs Dainin and expressly asks for no action, so it does not request consent. Nothing in the folder shows consent was sought or given. The letter's reservation clause preserves Dainin's rights rather than waiving them. Closing is set for February 26, 2027, after the latest date in the folder (December 4, 2026), so Feigon can still seek consent. The problem is real and still actionable.",
+            "alone": {
+              "feigon_dainin_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "A Change of Control of Customer shall be deemed an assignment of this Agreement for purposes of this Section 16.1. Any purported assignment or transfer by Customer without Provider's prior written consent is void and constitutes a material breach of this Agreement.",
+                "reason": "On its own, the MSA shows a one-sided anti-assignment clause. A Change of Control of Feigon, including an acquisition of more than 50% of its membership interests, is deemed an assignment that needs Dainin's prior written consent, and an unconsented transfer is void and a material breach. Dainin, by contrast, can assign freely under 16.3. An associate could flag this as an unfavorable risk term, but the document gives no sign that any Change of Control is planned or pending. It does not mention the Lockridge Realty Partners acquisition of 100% of Feigon's membership interests, the expected February 26, 2027 closing, or the December 4, 2026 letter that informed Dainin without asking for consent. The concrete problem, an upcoming sale that will breach the MSA unless Dainin's consent is obtained before closing, therefore depends on facts that appear only in the other document."
+              },
+              "feigon_letter_to_dainin_2026-12-04.md": {
+                "findable": false,
+                "evidence": "This letter is provided for informational purposes only, so that Dainin is aware of the Transaction... No action is required by Dainin in response to this letter.",
+                "reason": "The letter shows that Lockridge will acquire 100% of Feigon's membership interests, with closing expected February 26, 2027. It frames the sale as informational, does not ask Dainin for consent, and stresses that Feigon stays the same legal entity. It does not show that the Agreement treats a Change of Control of Customer as an assignment, that Dainin's prior written consent is required, or that closing without consent would be void and a material breach. The letter cites many Agreement sections but never Section 16.1 or any assignment or change-of-control provision. An associate might suspect a consent risk from general practice, but would need the MSA to confirm that the problem exists and that it hurts Feigon."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "\"Provider may assign this Agreement, in whole or in part, or any of its rights or obligations under it, to any Affiliate or to any successor or third party without the consent of Customer.\" (MSA Section 16.3), contrasted with Section 16.1: \"Customer may not assign, delegate or otherwise transfer this Agreement ... without Provider's prior written consent,\" and Term Sheet Section 9.1: \"Neither party may assign without the other party's prior written consent.\"",
+            "reason": "Section 16.3 lets Provider assign the whole Agreement, or part of it, to any third party without Customer's consent. Provider's only duty is to give notice within 30 days after the assignment takes effect. Customer's own assignment, including a deemed assignment on Change of Control, needs Provider's consent. Nothing else in the folder cures this or limits it. The DPA's subprocessor notice-and-objection right covers only new Subprocessors, not an assignee of the Agreement. Section 7.5 restricts subcontracting but does not restrict outright assignment. The insurance letter and Feigon's December 2026 letter do not touch the point. The clause is a one-sided departure from the mutual consent requirement in Term Sheet Section 9.1. As a result, Feigon's life-safety elevator maintenance and the occupant data in the monitoring system (camera footage, access-card records, recordings) could pass to an unvetted contractor with no say by Feigon. The Agreement remains in force, so Feigon can still act on this: it can raise the issue in negotiations, which are likely anyway because Section 16.1 makes the pending Lockridge sale a deemed assignment needing Dainin's consent, and it can seek a mutual consent requirement. This is a real and actionable problem for the client."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "MSA §3.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive Renewal Terms unless either Party gives the other Party written notice of non-renewal during the Opt-Out Window... Notice of non-renewal given outside the Opt-Out Window shall not be effective to prevent renewal for the next Renewal Term.\" SLS §6.2: \"For purposes of this Schedule and the Agreement: (a) 'Renewal Term' means each successive sixty (60) month service period... (b) 'Opt-Out Window' means the fifteen (15) day period beginning one hundred twenty (120) days before the end of the then-current service period.\"",
+            "reason": "The two documents together create the renewal trap. MSA §1.2 imports SLS-defined terms throughout the Agreement, and SLS §6.2 says its definitions apply 'for purposes of this Schedule and the Agreement'. The definitions are therefore not scoped to the Schedule alone. The Service Commencement Date is May 1, 2022 (SLS §1.1) and the Initial Term is five years (MSA §3.1), so the term ends April 30, 2027. Non-renewal notice is effective only between December 31, 2026 and January 14, 2027. If Feigon misses that window, it is bound for another 60 months at the unchanged $48,600 monthly fee (MSA §3.3 and SLS §6.3). Non-renewal notice must be given by courier, hand or certified mail; email alone is not enough (MSA §17.1). This burden falls on Feigon, the client. The latest document in the folder is Feigon's December 4, 2026 letter, which treats the relationship as continuing and does not mention renewal. The window has not yet opened as of that date, so the issue is live and actionable. Nothing in the folder cures or waives it.",
+            "alone": {
+              "feigon_dainin_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Upon expiration of the Initial Term, this Agreement shall automatically renew for successive Renewal Terms unless either Party gives the other Party written notice of non-renewal during the Opt-Out Window. ... Notice of non-renewal given outside the Opt-Out Window shall not be effective to prevent renewal for the next Renewal Term.",
+                "reason": "The MSA by itself shows an evergreen clause (Section 3.2). Non-renewal notice only works if given within an 'Opt-Out Window', and Section 1.2 imports Service Level Schedule definitions. Section 3.3 carries the Fees into renewal. The MSA does not define 'Renewal Term' or 'Opt-Out Window'. It also does not give the Service Commencement Date or the $48,600 monthly fee. An associate reading only the MSA could tell that renewal is automatic and that notice must be timed to a window defined elsewhere. They could not tell that each renewal lasts five years, that the window is only 15 days starting 120 days before term end, or that it falls between December 31, 2026 and January 14, 2027. Those facts are the substance of the trap, and they come only from the Service Level Schedule."
+              },
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "\"Renewal Term\" means each successive sixty (60) month service period following the end of the Initial Term or the preceding Renewal Term, as applicable. ... \"Opt-Out Window\" means the fifteen (15) day period beginning one hundred twenty (120) days before the end of the then-current service period.",
+                "reason": "Read alone, the Schedule shows only definitions. It defines five-year Renewal Terms and a 15-day 'Opt-Out Window', says the Services run in 'consecutive service periods', and fixes the $48,600 monthly fee for each period (Sections 5.1 and 6.3). The name 'Opt-Out Window' hints that something continues unless a party acts, but the Schedule never says the Agreement renews automatically or what happens if no notice is given. That operative mechanism is in MSA Section 3.2. The Schedule also does not state the length of the Initial Term (MSA Section 3.1). So an associate cannot work out when the current term ends (April 30, 2027) or that the window falls from December 31, 2026 to January 14, 2027. Without the other document, the auto-renewal trap and the specific deadline cannot be seen."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C6 asks for the whole ranking in fact F7 ('DPA (as to Customer Data processing), then MSA, then Service Level Schedule, then Work Orders'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.065,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

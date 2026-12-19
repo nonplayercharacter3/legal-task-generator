@@ -1,0 +1,252 @@
+{
+  "matter_id": "s129-m0001",
+  "summary": "Soureth Live Entertainment, LLC (the client) is a concert promoter. It licenses Kogoul Systems, Inc.'s cloud ticketing and venue access-control platform ('KogoulGate') under a New York-law Software License Agreement dated February 2, 2026. The folder holds a Service Level Schedule, a Platform Quality and Security Agreement, a Statement of Work for four owned amphitheaters, and Soureth's August 28, 2026 service-credit claim letter for a July 11, 2026 festival outage. It also holds two distractors: a joint press release and Kogoul's certificate of insurance. Six issues are planted, three of them cross-document. (1) Kogoul may assign freely. (2) The Security Incident carve-out from the liability cap is narrowed by the Quality Agreement's definition, so fan personal-data breaches are capped. (3) Licensee exclusivity is worldwide and covers all fan-facing software. (4) The SLA's narrower 'Show Period' controls the on-call support promise through the precedence clause. (5) The service-credit claim was made after the SLA's 10-Business-Day window. (6) The SOW auto-renews for 36-month terms unless notice is given in a 30-day window.",
+  "parties": [
+    {
+      "id": "P1",
+      "name": "Soureth Live Entertainment, LLC",
+      "role": "Licensee; concert promoter and amphitheater operator; the firm's client"
+    },
+    {
+      "id": "P2",
+      "name": "Kogoul Systems, Inc.",
+      "role": "Licensor; provider of the KogoulGate ticketing and venue access-control platform"
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "key": "Software License Agreement Effective Date",
+      "value": "February 2, 2026",
+      "doc": "D1",
+      "section": "Preamble"
+    },
+    {
+      "id": "F2",
+      "key": "Software License Agreement governing law",
+      "value": "State of New York",
+      "doc": "D1",
+      "section": "17.1"
+    },
+    {
+      "id": "F3",
+      "key": "Liability cap",
+      "value": "fees paid or payable in the 12 months preceding the event giving rise to the claim",
+      "doc": "D1",
+      "section": "12.1"
+    },
+    {
+      "id": "F4",
+      "key": "Order of precedence",
+      "value": "License Agreement first, except Service Level Schedule prevails on support, availability, service credits; then SOW; then Quality Agreement",
+      "doc": "D1",
+      "section": "2.3"
+    },
+    {
+      "id": "F5",
+      "key": "Quality Agreement Effective Date",
+      "value": "March 16, 2026",
+      "doc": "D4",
+      "section": "Preamble"
+    },
+    {
+      "id": "F6",
+      "key": "SOW Annual Subscription Fee",
+      "value": "$420,000",
+      "doc": "D5",
+      "section": "4.1"
+    },
+    {
+      "id": "F7",
+      "key": "SOW Go-Live Date",
+      "value": "April 6, 2026",
+      "doc": "D5",
+      "section": "3.2"
+    },
+    {
+      "id": "F8",
+      "key": "SOW initial Subscription Term",
+      "value": "36 months from the Go-Live Date",
+      "doc": "D5",
+      "section": "5.1"
+    },
+    {
+      "id": "F9",
+      "key": "Monthly Availability commitment",
+      "value": "99.9%",
+      "doc": "D2",
+      "section": "2.1"
+    },
+    {
+      "id": "F10",
+      "key": "Number of Licensed Venues",
+      "value": "four Soureth-owned amphitheaters",
+      "doc": "D5",
+      "section": "2.1"
+    }
+  ],
+  "documents": [
+    {
+      "id": "D1",
+      "filename": "soureth_kogoul_software_license_agreement.md",
+      "kind": "software license agreement",
+      "distractor": false,
+      "precedent": "sample_services_agreement"
+    },
+    {
+      "id": "D2",
+      "filename": "service_level_schedule.md",
+      "kind": "service level schedule",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D3",
+      "filename": "soureth_service_credit_notice_letter.md",
+      "kind": "notice letter",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D4",
+      "filename": "platform_quality_and_security_agreement.md",
+      "kind": "quality agreement",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D5",
+      "filename": "statement_of_work_amphitheater_deployment.md",
+      "kind": "statement of work",
+      "distractor": false,
+      "precedent": "sample_services_agreement"
+    },
+    {
+      "id": "D6",
+      "filename": "joint_press_release_partnership.md",
+      "kind": "press release",
+      "distractor": true,
+      "precedent": null
+    },
+    {
+      "id": "D7",
+      "filename": "kogoul_certificate_of_insurance.md",
+      "kind": "certificate of insurance",
+      "distractor": true,
+      "precedent": null
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "type": "missing_assignment_restriction",
+      "label": "unrestricted assignment",
+      "description": "Under Section 16.1 of the License Agreement, Soureth may not assign without Kogoul's prior written consent. Section 16.2 lets Kogoul assign the Agreement, or any of its rights or obligations, without Licensee's consent to any person. That includes a ticketing business owned by a rival promoter, which would then host Soureth's fan, pricing and on-sale data. New York enforces contracts as freely assignable unless they restrict assignment, so nothing else in the folder limits Kogoul's right.",
+      "doc": "D1",
+      "section": "16.2",
+      "detect_terms": [
+        "without Licensee's consent",
+        "to any person"
+      ],
+      "expected_finding": "Section 16.2 lets Kogoul assign the License Agreement to anyone, including a competitor of Soureth, without consent, while Soureth's own assignment needs consent. The clause should be made mutual, with a consent requirement, a termination right on assignment to a competitor, and continued data-protection obligations.",
+      "contradicts": null,
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    },
+    {
+      "id": "I2",
+      "type": "liability_cap_carveout",
+      "label": "liability cap carve-out conflict",
+      "description": "Section 12.3(c) of the License Agreement excludes from both the Section 12.1 cap and the Section 12.2 consequential-damages exclusion Kogoul's liability 'arising from a Security Incident'. Section 1 adopts the meaning 'given in the Quality Agreement'. Read alone, this looks like strong data-breach protection. Section 4.1 of the later Quality Agreement (March 16, 2026) defines Security Incident only as unauthorized acquisition of Cardholder Data from the production environment of the Platform. That is an ordinary-looking definition for that agreement's incident-reporting purposes. Read together, a breach of fan names, emails, phone numbers and purchase histories falls outside the carve-out, as does any breach at a sub-processor or in backups. Those losses become capped at 12 months' fees, and consequential losses are excluded. Section 11 indemnity covers only IP infringement, so no other carve-out reaches these losses. Only the gross-negligence and wilful-misconduct exception remains. Because the License Agreement expressly adopts the Quality Agreement's definition, the precedence clause does not cure the problem.",
+      "doc": "D1",
+      "section": "12.3(c) and Section 1 (definition of Security Incident)",
+      "detect_terms": [
+        "arising from a Security Incident",
+        "meaning given in the Quality Agreement"
+      ],
+      "expected_finding": "The License Agreement adopts the Quality Agreement's definition of Security Incident, which covers only theft of Cardholder Data from the production environment. As a result, breaches of fan personal data, and breaches at sub-processors or in backups, fall back under the 12-month-fees cap and the consequential-damages exclusion. The carve-out should use an independent, broad definition covering all Licensee Data wherever processed.",
+      "contradicts": null,
+      "doc2": "D4",
+      "section2": "4.1",
+      "detect_terms2": [
+        "unauthorized acquisition of Cardholder Data",
+        "production environment"
+      ]
+    },
+    {
+      "id": "I3",
+      "type": "exclusivity_scope",
+      "label": "overbroad exclusivity",
+      "description": "Section 3.4 of the License Agreement bars Licensee and its Affiliates, during the Term, from using, licensing or procuring 'any Competing Service anywhere in the world'. Section 1 defines Competing Service as any software or service providing ticketing, access control, fan relationship management or marketing automation functionality. Read together, the two provisions stop Soureth from using CRM or email-marketing tools. They also stop it from complying when a third-party arena or club on a Soureth tour requires the venue's own ticketing provider, and they bind every Affiliate everywhere. The deal does not require this: the Statement of Work deploys the platform only for ticketing and access control at four Soureth-owned amphitheaters.",
+      "doc": "D1",
+      "section": "3.4 and Section 1 (definition of Competing Service)",
+      "detect_terms": [
+        "any Competing Service anywhere in the world",
+        "fan relationship management or marketing automation"
+      ],
+      "expected_finding": "The exclusivity covers all Affiliates worldwide and all fan-facing software, which goes well beyond the ticketing and access-control deployment at four amphitheaters. Soureth would breach it on any tour date at a venue that mandates its own ticketing provider, and by using ordinary CRM or marketing tools. The covenant should be limited to ticketing and access control at the Licensed Venues, with a carve-out for venue-mandated systems.",
+      "contradicts": null,
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    },
+    {
+      "id": "I4",
+      "type": "expired_notice_window",
+      "label": "expired notice window",
+      "description": "Section 4.3 of the Service Level Schedule requires Service Credits to be requested by written notice received by Licensor within ten (10) Business Days after the end of the calendar month in which the Service Level Failure occurred. Credits not so requested are waived. Section 4.5 makes Service Credits Licensee's sole and exclusive remedy for Service Level Failures. Soureth's notice letter is dated August 28, 2026 and claims Service Credits for a platform and gate-scanning outage on July 11, 2026. For a July failure, the window ran from July 31, 2026 and closed on August 14, 2026, so the letter is 14 days late. Nothing in the folder shows an earlier written request. The letter shows Soureth still asserts the claim and has not accepted the waiver. The deadline appears only in the Schedule, and the outage and letter dates appear only in the letter.",
+      "doc": "D2",
+      "section": "4.3 and 4.5",
+      "detect_terms": [
+        "within ten (10) Business Days after the end of the calendar month",
+        "sole and exclusive remedy"
+      ],
+      "expected_finding": "The window to request credits for the July 11, 2026 outage closed on August 14, 2026, so Soureth's August 28, 2026 request is untimely. Because Service Credits are the sole and exclusive remedy, Kogoul can treat the claim as waived and Soureth may have no remedy for the outage. Soureth should seek a negotiated waiver of the deadline or look for other grounds, and should amend the window and the sole-remedy clause going forward.",
+      "contradicts": null,
+      "doc2": "D3",
+      "section2": "Body (paragraphs 1-2) and letter date",
+      "detect_terms2": [
+        "July 11, 2026",
+        "August 28, 2026"
+      ]
+    },
+    {
+      "id": "I5",
+      "type": "auto_renewal",
+      "label": "automatic renewal",
+      "description": "Section 5.2 of the Statement of Work renews the Subscription Term automatically for successive Renewal Terms unless Licensee gives notice of non-renewal during the Non-Renewal Window. Section 1 of the SOW defines Renewal Term as thirty-six (36) months. It defines the Non-Renewal Window as the thirty (30) day period ending one hundred twenty (120) days before expiry of the then-current Subscription Term. Read together, Soureth is locked into a new three-year term at $420,000 a year, together with the worldwide exclusivity, unless it acts within a single 30-day window more than four months before expiry. Notice given earlier or later is ineffective. Section 14.1 of the License Agreement keeps the Agreement in force while any SOW is in effect and defers term and renewal to the SOW, so no precedence rule displaces the clause.",
+      "doc": "D5",
+      "section": "5.2 and Section 1 (definitions of Renewal Term and Non-Renewal Window)",
+      "detect_terms": [
+        "thirty (30) day period ending one hundred twenty (120) days",
+        "successive Renewal Terms"
+      ],
+      "expected_finding": "The SOW auto-renews for 36-month terms unless Soureth gives notice inside a single 30-day window ending 120 days before expiry, which risks an unintended three-year renewal at $420,000 a year. Soureth should calendar the window and negotiate shorter renewal terms, a longer and earlier-opening notice period, and a right to terminate on notice after renewal.",
+      "contradicts": null,
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    },
+    {
+      "id": "I6",
+      "type": "defined_term_inconsistency",
+      "label": "defined term inconsistency",
+      "description": "Section 6.3 of the License Agreement promises on-call engineering support during each Show Period. Section 1 defines Show Period as beginning four (4) hours before doors open for any Event and ending two hours after its scheduled end. Section 2.3 provides that the Service Level Schedule prevails over the Agreement in any conflict concerning support, service availability or service credits. Section 1.2 of the Service Level Schedule defines Show Period as 6:00 p.m. to 11:59 p.m. Eastern Time on Fridays and Saturdays on which an Event is scheduled, and states that this definition applies wherever the term is used in the Agreement. Within the Schedule, the term only sets a double-credit multiplier, so it looks harmless or even favourable. Read together, the Schedule's meaning controls the support obligation. Weekday shows, afternoon festival gates and load-in or doors periods before 6:00 p.m. therefore lose on-call engineering coverage.",
+      "doc": "D1",
+      "section": "6.3, Section 1 (definition of Show Period) and 2.3",
+      "detect_terms": [
+        "on-call engineering support",
+        "four (4) hours before doors open"
+      ],
+      "expected_finding": "Through the precedence clause in Section 2.3, the Service Level Schedule's narrower definition of Show Period (Friday and Saturday, 6:00 p.m. to 11:59 p.m. ET) displaces the License Agreement's definition. On-call engineering support therefore does not cover weekday shows, daytime festival sessions or the hours before 6:00 p.m. The Schedule's definition should be conformed to the Agreement's, or the precedence clause should carve out Section 6.3.",
+      "contradicts": null,
+      "doc2": "D2",
+      "section2": "1.2",
+      "detect_terms2": [
+        "6:00 p.m. to 11:59 p.m. Eastern Time",
+        "wherever the term is used in the Agreement"
+      ]
+    }
+  ]
+}
