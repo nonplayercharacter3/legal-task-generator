@@ -83,3 +83,20 @@ def test_always_failed_skips_criteria_already_dropped(tmp_path):
     stub = Stub()
     audit_main(["unused.toml", str(tmp_path / "out"), str(tmp_path / "run")], client=stub)
     assert stub.seen[0][1]["always_failed"] == []
+
+
+def test_a_safeguards_refusal_skips_that_task_and_is_cached(tmp_path):
+    from ltg.models import ModelError
+
+    class Refuses(Stub):
+        def complete(self, role, system, user):
+            self.seen.append(role)
+            raise ModelError("referee: ResultError: API Error: Opus's safeguards flagged this message")
+
+    _task(tmp_path)
+    stub = Refuses()
+    args = ["unused.toml", str(tmp_path / "out"), str(tmp_path / "run"), "--drop"]
+    s = audit_main(args, client=stub)
+    assert s["refused"] == ["run/s1-m0001"] and s["dropped"] == {} and s["clean"] == 0
+    audit_main(args, client=stub)
+    assert len(stub.seen) == 1  # cached: not asked again

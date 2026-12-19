@@ -24,7 +24,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ltg.config import build_client, load_config  # noqa: E402
-from ltg.models import CallLog, call_json, render_input  # noqa: E402
+from ltg.models import CallLog, ModelError, call_json, render_input  # noqa: E402
+
+# Opus's safeguards refuse some referee prompts every time (s122-m0003, s127-m0003, 2026-12); retrying never helps.
+REFUSAL = "safeguards flagged"
 from drop_criteria import relabel  # noqa: E402
 
 REFEREE = """You audit one generated legal-review task before it is used to train models. You see the partner's
@@ -87,7 +90,13 @@ def audit(client, folder: Path, out: Path) -> dict:
     if cache.exists():
         got = json.loads(cache.read_text())
     else:
-        got = call_json(client, "referee", REFEREE, render_input(payload(folder)))
+        try:
+            got = call_json(client, "referee", REFEREE, render_input(payload(folder)))
+        except ModelError as e:
+            if REFUSAL not in str(e):
+                raise
+            print(f"{name}: referee refused by safeguards; criteria left as they are")
+            got = {"refused": True}  # cached, so a rerun does not call again
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_text(json.dumps(got, indent=2))
     return {"task": name, **got}
@@ -117,6 +126,7 @@ def main(argv: list[str] | None = None, client=None) -> dict:
     summary = {
         "tasks": len(results),
         "clean": sum(bool(r.get("clean")) for r in results),
+        "refused": [r["task"] for r in results if r.get("refused")],
         "always_failed": {k: verdicts.count(k) for k in ("genuine_miss", "too_strict", "broken")},
         "results": results,
     }
