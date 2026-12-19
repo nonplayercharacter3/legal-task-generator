@@ -1,0 +1,115 @@
+{
+  "matter_id": "s514-m0002",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I3\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I3"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 9.3(c): Buyer shall indemnify Seller Indemnitees against \"any and all Losses ... arising out of, with respect to or by reason of ... (c) the ownership of the Company or the operation of the Business after the Closing.\" Section 9.5(a): \"the aggregate liability of Buyer under Section 9.3(a) shall not exceed the Cap\"; Section 9.5(b) applies the Deductible to Buyer only \"under Section 9.3(a)\"; Section 9.1(b): covenants and agreements \"survive the Closing indefinitely.\"",
+            "reason": "The Cap in 9.5(a) and the Deductible in 9.5(b) reach only Buyer's representation claims under 9.3(a). The 9.3(c) post-Closing operations indemnity therefore has no cap and no deductible. Survival under 9.1(a) covers only representations, so 9.3(c) has no time limit either. 'Losses' is defined broadly, including attorneys' fees, enforcement costs and penalties. Seller gets no matching protection for Buyer: 9.2 has no pre-Closing operations indemnity. The exposure is also more than a standard market allocation. Under the TSA, Seller itself performs routing, pasteurization testing and ERP services as part of operating the Business after Closing. Seller could therefore try to shift its own Losses from that work, such as a food safety incident tied to its testing, to Buyer under 9.3(c). That would get around the TSA's liability and indemnity scheme, and Section 11.9 says the SPA prevails on indemnification. Nothing in the folder limits or cures this. The indemnity is ongoing, so the client can still raise it, for example by narrowing 9.3(c) or excluding Losses caused by Seller's own acts or its TSA services."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA Section 6.12: \"Seller acknowledges that Buyer intends, within one hundred twenty (120) days after the Closing Date, to merge the Company with and into Fudousk Creamery Operations LLC ... (the \"Post-Closing Merger\").\" Seller Note Section 1.1: \"\"Change of Control\" means the occurrence of any of the following, in each case made without the prior written consent of Holder: ... (d) any merger, consolidation or conversion of the Company...\" Note Section 7.1(e): \"Change of Control. A Change of Control occurs.\" Note Section 7.2(a): \"If an Event of Default described in Section 7.1(e) or Section 7.1(f) occurs, the entire unpaid principal balance of this Note ... becomes immediately due and payable. No notice, declaration or other act of Holder is required.\"",
+            "reason": "Buyer (the client) is the Maker of the Seller Note and bears the acceleration risk. In SPA Section 6.12 Seller only acknowledges that Buyer intends to merge the Company. Seller does not give the 'prior written consent of Holder' that clause (d) of the Note's Change of Control definition requires. The Note does not carve the planned Post-Closing Merger out of that definition, and no other document in the folder grants or requires that consent. The SPA, TSA, Bill of Sale and member consent are all silent on it. So the merger Buyer has already planned would cause a Change of Control Event of Default. Under Section 7.2(a) that default automatically accelerates the full $7,000,000, and it also triggers default interest and collection costs. Holder may transfer the Note freely under Section 10.2, so a later holder could enforce the acceleration. The issue is still actionable. The latest date in the folder is the April 15, 2026 Closing, and the merger window runs to 120 days after Closing. Nothing shows the merger has occurred or that the client has accepted any result. Buyer should obtain Holder's written consent, or amend the Note to carve out the Post-Closing Merger, before completing the merger.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Seller acknowledges that Buyer intends, within one hundred twenty (120) days after the Closing Date, to merge the Company with and into Fudousk Creamery Operations LLC, a Delaware limited liability company and wholly owned subsidiary of Buyer, with Fudousk Creamery Operations LLC continuing as the surviving entity (the \"Post-Closing Merger\").",
+                "reason": "The SPA by itself shows three things: Buyer plans a post-closing merger of the Company (Section 6.12), Buyer will issue a $7,000,000 Seller Note (Sections 2.2(b) and 1.1), and Seller only 'acknowledges' the merger and agrees to provide information. Seller does not consent to the merger as Holder of the note. Nothing in the SPA defines a Change of Control or any Events of Default or acceleration under the Seller Note. Section 9.8 refers to defaults under the Seller Note only in the context of set-off. An associate reading only this document would have no basis to know the merger triggers acceleration. That link exists only in the Seller Note's Change of Control definition and its Section 7.1(e), which are not in this document."
+              },
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "\"Change of Control\" means ... (d) any merger, consolidation or conversion of the Company, or any merger or consolidation of Maker in which Maker is not the surviving entity.\" and Section 7.2(a): \"If an Event of Default described in Section 7.1(e) or Section 7.1(f) occurs, the entire unpaid principal balance of this Note ... becomes immediately due and payable.\"",
+                "reason": "The Note alone shows that any merger of the Company without Holder's prior written consent is a Change of Control, and that this causes automatic acceleration of the $7,000,000 Note. On its face that is an ordinary, if strict, change-of-control default. The Note does not mention any planned merger of Pellwick into Fudousk Creamery Operations LLC. The fact that Buyer already intends a Post-Closing Merger within 120 days comes only from SPA Section 6.12. That fact is what turns a hypothetical default into a concrete acceleration risk for the client. Without the SPA, an associate could not see that the client's own planned transaction will trigger acceleration."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": false,
+            "missing_terms": [
+              "including a competitor of Maker"
+            ]
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 9.1(a): \"the representations and warranties contained herein shall survive the Closing and shall remain in full force and effect until the date that is twelve (12) months after the Closing Date; provided, that the Fundamental Representations shall survive until sixty (60) days after the expiration of the applicable statute of limitations\". Section 1.1: \"'Fundamental Representations' means the representations and warranties set forth in Sections 4.1, 4.2 and 4.3.\"",
+            "reason": "The problem is present and hurts the client. Under Sections 9.1(a) and 1.1, the Tax representation (Section 4.14) and the Environmental representation (Section 4.16, covering the Ardmoor wastewater permit, manure lagoons and storage tanks) are general representations. They survive only twelve months, to April 15, 2027. Section 9.4(a) bars any claim on them not noticed before that date. Nothing else in the folder cures this. There is no stand-alone pre-Closing tax indemnity or environmental indemnity in Section 9.2. Section 9.1(b) extends only covenants, not representations. Section 9.5(a) also leaves these claims under the $4,850,000 Cap, and Section 9.5(b) leaves them subject to the $485,000 Deductible. The Seller Note set-off (Section 9.8) depends on an indemnity entitlement, so it fails once the survival period ends. Buyer is the indemnified party, so the short survival period works against the client. Tax audits and environmental conditions usually surface after twelve months. The latest date in the folder is the April 15, 2026 Closing, so the April 15, 2027 window is still open. Buyer can still act: it can seek an amendment extending survival for Sections 4.14 and 4.16 or adding them to Fundamental Representations. Failing that, it can diligence these areas now and send specific claim notices before expiry."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "TSA Section 8.3(a) excludes from the cap \"Provider's obligations under Section 7.1(c) in respect of Losses arising from a Food Safety Incident attributable to Provider's performance of the Services, including the Testing Services.\" TSA Section 1.2 states: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Purchase Agreement.\" SPA Section 1.1 states: \"'Food Safety Incident' means a mandatory recall of Company Products ordered by the U.S. Food and Drug Administration.\" TSA Section 8.2 states that Provider's aggregate liability \"shall not exceed the total Service Fees paid under the TSA.\"",
+            "reason": "The problem is present and hurts the client. The TSA does not define 'Food Safety Incident' itself. Section 1.2 therefore imports the SPA meaning, which covers only an FDA-ordered mandatory recall. As a result, the indemnity in 7.1(c) and the carve-out from the cap in 8.3(a) do not reach the usual ways a dairy recall happens: voluntary recalls, market withdrawals, or orders from the Vermont Agency of Agriculture. Losses from a lab-testing failure by Provider that leads to one of those events stay under the 8.2 cap. That cap is limited to Service Fees paid, which is at most about $1M over 9 months. Provider bears both the indemnity and the cap, so the gap falls on Recipient and on Buyer, which is an express indemnitee and third-party beneficiary. SPA Section 11.9 gives the SPA precedence on indemnification, but that does not fix the gap, because the narrow definition comes from the SPA itself. Other parts of the cap structure do not cure it either. Clause 8.3(b) covers only fraud or willful misconduct. Clause 8.3(c) covers only data and confidentiality breaches. The issue is still actionable. The TSA Term runs until about January 15, 2027. Nothing in the folder shows the client accepted the narrowed coverage, so it can still seek an amendment under 11.7 or account for the exposure.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 8.3(a): \"Provider's obligations under Section 7.1(c) in respect of Losses arising from a Food Safety Incident attributable to Provider's performance of the Services, including the Testing Services\"; Section 1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Purchase Agreement.\"",
+                "reason": "The TSA alone shows that the Food Safety Incident carve-out from the Service Fee cap depends on a term the TSA does not define. Section 1.2 points that term to the Purchase Agreement. An associate could note that the carve-out's scope is unknown without the SPA. Read by itself, though, the TSA appears to give full uncapped protection for food-safety failures. Nothing in it shows that the term is limited to FDA-mandated recalls or that voluntary recalls, market withdrawals and state-agency orders fall outside it. That narrow meaning, and the harm it causes Buyer/Recipient by keeping those losses under the small cap, comes only from the SPA's Section 1.1 definition, which is not in this document."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Food Safety Incident\" means a mandatory recall of Company Products ordered by the U.S. Food and Drug Administration.",
+                "reason": "The SPA alone shows that 'Food Safety Incident' is defined narrowly, covering only FDA-ordered mandatory recalls. The only place the SPA uses the term is Buyer's post-Closing notice covenant in Section 6.11. There, a narrow definition helps Buyer, because it limits when the Company must notify Seller. Nothing in this document turns the definition against the client. The SPA does not show the TSA's liability cap in Section 8.2 or the Food Safety Incident carve-out from that cap in Section 8.3. It also does not show that the TSA borrows SPA definitions under its Section 1.2. The harm is that voluntary recalls, market withdrawals and state-ordered recalls caused by Provider's pasteurization or lab testing would stay under the small Service Fee cap. That harm only appears once the TSA's cap and carve-out are read with this definition. A careful associate reading only the SPA would see the narrow definition but no problem for Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Bill of Sale Section 6.1: \"This Bill of Sale, and all matters arising out of or relating to it, are governed by and construed in accordance with the laws of the State of Vermont ... This includes the conveyance of the Conveyed Assets and Transferor's warranty of good and marketable title to the Holloway Bottling Line under Section 4.1.\" Section 6.2: \"Any suit, Action or proceeding arising out of or based upon this Bill of Sale or the Conveyed Assets shall be instituted exclusively in the courts of the State of Vermont located in Washington County, Vermont. This includes any claim relating to title to the Holloway Bottling Line.\" SPA Section 11.6: \"All matters arising out of or relating to this Agreement or any Transaction Document shall be governed by ... the internal laws of the State of Delaware ... Any legal suit, Action or proceeding arising out of or based upon this Agreement, any Transaction Document ... shall be instituted exclusively in the Court of Chancery of the State of Delaware.\"",
+            "reason": "The problem is present and still actionable for the client. Under the SPA, \"Ancillary Agreements\" includes the Bill of Sale, and \"Transaction Documents\" includes the Ancillary Agreements. The Bill of Sale itself confirms in Section 5.6 that it is \"an Ancillary Agreement and a Transaction Document for purposes of the Purchase Agreement.\" So SPA Section 11.6 squarely covers the Bill of Sale, and it chooses Delaware law and the Delaware Chancery Court as the exclusive forum. Bill of Sale Section 6 chooses Vermont law and Washington County, Vermont courts as the exclusive forum. That is the same subject matter, with two different governing laws and two different exclusive forums. The documents do not resolve the conflict. SPA Section 11.9 makes the SPA prevail only \"as to price, indemnification and representations,\" not as to governing law or forum. The Bill of Sale's own Section 5.6 says Transferee's rights are cumulative with Buyer's rights under the SPA, which invites claims about the same asset in both forums. Buyer is directly affected. It is an express third-party beneficiary entitled to enforce the Bill of Sale (Section 7.4), and the Bill of Sale is also within its SPA indemnity and remedy structure. A title or condition claim over the Holloway Bottling Line could therefore draw parallel Delaware and Vermont proceedings, forum-selection disputes, and uncertainty over which law governs the title warranty. Nothing in the folder shows that Buyer accepted or waived the inconsistency, so it remains open to address, for example through an amendment, which Section 7.5 permits with Buyer's acknowledgment.",
+            "alone": {
+              "bill_of_sale_bottling_line.md": {
+                "findable": false,
+                "evidence": "Section 6.1: \"This Bill of Sale, and all matters arising out of or relating to it, are governed by and construed in accordance with the laws of the State of Vermont... This includes the conveyance of the Conveyed Assets and Transferor's warranty of good and marketable title to the Holloway Bottling Line under Section 4.1.\" Section 6.2: \"Any suit, Action or proceeding arising out of or based upon this Bill of Sale or the Conveyed Assets shall be instituted exclusively in the courts of the State of Vermont located in Washington County, Vermont.\" Section 5.6: \"It is an Ancillary Agreement and a Transaction Document for purposes of the Purchase Agreement.\"",
+                "reason": "The Bill of Sale alone shows that it picks Vermont law and an exclusive Washington County, Vermont forum, including for title claims. It also calls itself a 'Transaction Document' under the SPA. It does not show what law or forum the SPA chooses for Transaction Documents. The Delaware choice of law and Court of Chancery jurisdiction in SPA Section 11.6 appear only in the SPA. So does the narrow priority clause in Section 11.9. Read alone, the Vermont provisions are internally consistent and look like an ordinary choice for a Vermont-to-Vermont equipment transfer. Seeing a conflict, and the resulting risk to Buyer of forum fights and uncertainty over which law governs title, requires the SPA."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "All matters arising out of or relating to this Agreement or any Transaction Document shall be governed by and construed in accordance with the internal laws of the State of Delaware ... Any legal suit, Action or proceeding arising out of or based upon this Agreement, any Transaction Document or the transactions contemplated hereby or thereby shall be instituted exclusively in the Court of Chancery of the State of Delaware",
+                "reason": "The SPA alone shows that Section 11.6 applies Delaware law and an exclusive Delaware forum to every Transaction Document, including the Bill of Sale. It also shows that Section 11.9 gives the SPA priority only as to price, indemnification and representations. Nothing in the SPA, however, says the Bill of Sale chooses Vermont law or Washington County, Vermont courts. The conflict, and the forum-fight exposure it creates for Buyer, exists only because of Section 6 of the Bill of Sale, which is not provided. On the SPA alone, the governing-law position looks consistent and Delaware-favorable, so an associate reading it could not see the mismatch."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}
