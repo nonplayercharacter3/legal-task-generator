@@ -1,0 +1,171 @@
+{
+  "matter_id": "s511-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 8,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Supply Agreement §1.1: \"'Competitor of Supplier' means any person that, directly or through an Affiliate, manufactures photovoltaic modules or inverters.\" Also §1.1: \"'Permitted Transaction' means a merger, consolidation or sale of all or substantially all of the membership interests or assets of Customer to or with a person that is not a Competitor of Supplier.\" §14.2: \"Any other assignment by Customer, and any Change of Control of Customer other than in a Permitted Transaction, requires Supplier's prior written consent. A Change of Control of Customer that requires Supplier's consent under this Section 14.2 and occurs without that consent is a material breach of this Agreement that is not capable of cure, and Supplier may terminate this Agreement...\" DPA Annex 2: \"Kestrelin Energy Partners, LP | A Delaware limited partnership that manufactures photovoltaic modules ... Proposed acquirer of Customer under a Membership Interest Purchase Agreement dated September 14, 2026.\"",
+            "reason": "The problem is present and still actionable for Droukosk. The DPA describes Kestrelin as a manufacturer of PV modules, so Kestrelin is a Competitor of Supplier. That means the pending membership-interest acquisition is not a Permitted Transaction, and Supplier's prior written consent is required under §14.2. If the deal closes without consent, it is an incurable material breach and Supplier can terminate. Termination would cost Droukosk its supply, priority allocation, pricing and SOW program. Nothing in the folder records consent being requested or given. Listing Kestrelin as an Authorized Recipient in the DPA is not consent to a Change of Control: §19.5 requires a written waiver signed by the waiving party, and Annex 2 only authorizes data disclosure for due diligence. The acquisition is still described as 'proposed', and the folder's latest date is October 2026. So Droukosk can still seek Supplier's written consent before closing or restructure the deal.",
+            "alone": {
+              "supply_agreement_droukosk_zogert.md": {
+                "findable": false,
+                "evidence": "\"Permitted Transaction\" means a merger, consolidation or sale of all or substantially all of the membership interests or assets of Customer to or with a person that is not a Competitor of Supplier.\" and Section 14.2: \"A Change of Control of Customer that requires Supplier's consent under this Section 14.2 and occurs without that consent is a material breach of this Agreement that is not capable of cure, and Supplier may terminate this Agreement...\"",
+                "reason": "The Supply Agreement alone sets up the mechanism. A Change of Control is consent-free only in a Permitted Transaction, meaning one with a non-Competitor. A Competitor is any person that manufactures PV modules or inverters. An unconsented non-Permitted Change of Control is an incurable material breach that lets Supplier terminate. But the agreement does not identify any pending or proposed acquisition. It says nothing about Kestrelin Energy Partners, a Membership Interest Purchase Agreement, or any acquirer's manufacturing activities. The problem depends on facts in the DPA Annex: the proposed acquirer exists and it manufactures photovoltaic modules. Without those facts, an associate reading only this document would see a standard change-of-control clause, not a live consent problem that harms the client."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Kestrelin Energy Partners, LP | A Delaware limited partnership that manufactures photovoltaic modules and develops, finances and operates solar energy systems. Proposed acquirer of Customer under a Membership Interest Purchase Agreement dated September 14, 2026",
+                "reason": "The DPA alone shows that Kestrelin manufactures PV modules and is the proposed acquirer of Customer. It does not show that this is a problem for Customer. The DPA contains no change-of-control or assignment restriction, no definition of 'Permitted Transaction' or 'Competitor of Supplier', and no consent requirement or termination right. It only cross-refers to Supply Agreement sections without setting out their content. The DPA itself expressly authorizes disclosures to Kestrelin for due diligence and integration planning, which, if anything, suggests Supplier knows of the deal. The terms that make a sale to a PV module manufacturer a non-permitted Change of Control, needing Supplier's prior written consent and treated as a material breach allowing termination, appear only in Sections 1.1 and 14.2 of the Supply Agreement. An associate reading only the DPA might suspect a competitor-acquirer concern but could not identify the consent requirement or the risk of breach and termination."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Parent Guaranty §9.1–9.2: \"This Guaranty ... [is] governed by ... the laws of the State of New York ...\" and \"Guarantor and Beneficiary each irrevocably submits to the exclusive jurisdiction of the courts of the State of New York sitting in the County of New York and of the United States District Court for the Southern District of New York ... and agrees that all claims ... shall be heard and determined only in those courts.\" Supply Agreement §18.1–18.2: \"... governed by ... the laws of the State of Delaware ...\" and \"Each Party irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ...\"",
+            "reason": "The problem is present and still actionable for Droukosk. Each instrument picks a different governing law and an exclusive forum, and nothing reconciles them. The guaranty is not part of the Supply Agreement's order of precedence (§1.3). The guaranty has no clause letting the guarantor be joined in the Delaware proceeding. Its §3.5 instead contemplates separate actions. Under Guaranty §2.6, the Guarantor may raise any defense Supplier could raise. So whether Supplier breached a guaranteed obligation would be argued under Delaware law in two places: Chancery, in the Supplier dispute, and New York courts, in the guaranty suit. That creates a real risk of duplicative proceedings and inconsistent rulings. The guaranty being 'payment, not collection' (§2.2) does not cure this, because the underlying breach can still be contested in both forums. Droukosk countersigned §9, but that is an agreed term, not a lapsed deadline. The mismatch is a live structural risk that could be fixed by amendment, for example by aligning on Delaware or adding consent to joinder.",
+            "alone": {
+              "parent_guaranty_zogert_holdings.md": {
+                "findable": false,
+                "evidence": "\"This Guaranty ... [is] governed by and shall be construed in accordance with the laws of the State of New York\" (Section 9.1); \"Guarantor and Beneficiary each irrevocably submits to the exclusive jurisdiction of the courts of the State of New York sitting in the County of New York and of the United States District Court for the Southern District of New York\" (Section 9.2).",
+                "reason": "On its own, the guaranty shows only that it picks New York law and exclusive New York courts. That is an ordinary clause for a guaranty. The document never states the Supply Agreement's governing law or forum. Its only links to that agreement are references to Sections 7.4, 13.5, 14.2, 15 and 19.1, none of which reveal a Delaware choice. Section 2.6 lets the Guarantor raise Supplier's defenses, and Section 3.5 lets Beneficiary sue the Guarantor without joining Supplier. Those provisions hint that Supplier's breach may need to be litigated, but they do not show any conflict. The mismatch depends on Sections 18.1 and 18.2 of the Supply Agreement (Delaware law, exclusive jurisdiction of the Court of Chancery) and on its order of precedence leaving the guaranty out. That is what would force split proceedings and create the risk of inconsistent rulings. None of this appears in this document."
+              },
+              "supply_agreement_droukosk_zogert.md": {
+                "findable": false,
+                "evidence": "This Agreement, and all claims and causes of action arising out of or relating to this Agreement or the transactions contemplated by it, whether in contract, tort or otherwise, are governed by and shall be construed in accordance with the laws of the State of Delaware ... Each Party irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware",
+                "reason": "The Supply Agreement alone shows Delaware law and exclusive Delaware Chancery jurisdiction (Sections 18.1–18.2). It also shows that a separate Parent Guaranty exists (Recital D, Section 13.3(d)) and that the guaranty is not part of the order of precedence (Section 1.3). Nothing in this document states the guaranty's governing law or forum. The conflict depends on the guaranty choosing New York law and New York courts, and that fact appears only in the other document. Read alone, the Delaware clauses are ordinary and do not show any split-forum or inconsistent-ruling risk to Droukosk."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Service Level Schedule §1.1: \"'Products' means photovoltaic modules supplied by Supplier to Customer under the Supply Agreement, including each part number listed in Part 1 of Exhibit A...\"; §4.1: \"Upon the occurrence of an Epidemic Failure, Supplier shall, at its expense: (a) replace every Product in the Affected Population...\"; §4.2: \"Supplier shall reimburse Customer for the removal and reinstallation labor...\". Supply Agreement §1.2: \"Capitalized terms that are defined in a Schedule... have the meanings given in that Schedule... for purposes of that document\"; §10.4: \"Supplier's Epidemic Failure obligations are set out in the Service Level Schedule\"; §10.3: \"Supplier is not responsible for the cost of labor to diagnose, remove or reinstall a Product under this Section 10.3.\"",
+            "reason": "The Supply Agreement defines Products to cover modules, inverters, racking and balance-of-system components. The Schedule redefines Products as PV modules only, and §1.2 of the Supply Agreement applies that narrower meaning within the Schedule. That Schedule is exactly where all Epidemic Failure obligations sit (§10.4), and it takes precedence on Epidemic Failure remedies (§1.3). This is not a case of a one-document definition being read into another document. The narrow definition limits the Schedule's own remedies, and those are the only Epidemic Failure remedies the Supply Agreement provides. As a result, inverters, microinverters, optimizers, rapid shutdown devices and racking fall outside the Epidemic Failure definition (which also feeds the §13.3(b) termination right). For those products, Customer is left with the §10.3 warranty, which expressly excludes labor. That hurts Customer, which bears field labor for serial failures. It also departs from the term sheet's intent of enhanced remedies for serial failures of all Products. Nothing in the folder cures it, and the parties can still amend the Schedule under §9.3, so the problem remains actionable.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "\"Products\" means photovoltaic modules supplied by Supplier to Customer under the Supply Agreement, including each part number listed in Part 1 of Exhibit A and any replacement module added to Exhibit A under Section 5.6 of the Supply Agreement.",
+                "reason": "On its own, this Schedule shows that its own definition of 'Products' covers PV modules only, and that the Epidemic Failure remedies in Section 4 (replacement, removal and reinstallation labor, Field Costs, lost production) apply only to 'Products'. It does not show that Supplier also supplies inverters, racking or balance-of-system components under the Supply Agreement. It also does not show that the Supply Agreement defines 'Products' more broadly, that a Schedule definition governs 'for purposes of that document', or that the Schedule takes precedence on Epidemic Failure remedies. There are hints, such as the reference to 'Part 1 of Exhibit A' and mentions of rapid shutdown and the Monitoring Platform, but they do not establish that other component types are supplied and left without coverage. An associate reading only this document would see a modules-only remedy. They could not tell that this narrows a broader defined term or leaves supplied non-module components with only a parts-only warranty, so the harm to the client depends on the Supply Agreement."
+              },
+              "supply_agreement_droukosk_zogert.md": {
+                "findable": false,
+                "evidence": "Section 1.2: \"Capitalized terms that are defined in a Schedule, SOW or the DPA have the meanings given in that Schedule, SOW or DPA for purposes of that document.\" Section 10.4: \"Supplier's Epidemic Failure obligations are set out in the Service Level Schedule. 'Epidemic Failure' has the meaning given in the Service Level Schedule.\"",
+                "reason": "The Supply Agreement alone shows that Epidemic Failure obligations and the Epidemic Failure definition are deferred to the Service Level Schedule. It also shows that terms defined in a Schedule govern within that Schedule (Section 1.2), and that the Schedule controls as to Epidemic Failure remedies (Section 1.3). It shows that the ordinary warranty under Section 10.3 excludes labor costs. However, D1 defines 'Products' broadly to cover modules, inverters, racking and BOS, and nothing in it suggests the Schedule uses a narrower definition. The facts that make this a problem are that D6 redefines 'Products' as PV modules only and that D6 Section 4 provides labor reimbursement only for those Products. Both appear only in the Service Level Schedule. A careful associate could flag a general drafting risk from the 1.2/1.3 structure, but could not see that non-module components are actually excluded from Epidemic Failure and labor remedies without reading D6."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 3.1: \"During the Term, Customer shall, and shall cause its Affiliates to, purchase exclusively from Supplier all of Customer's and its Affiliates' requirements for Products for installation in the Territory.\" Section 1.1: \"'Products' means the PV modules, inverters, racking and balance-of-system components listed in Exhibit A\" and \"'Territory' means the United States and Canada.\" Term Sheet 4.1 and 4.2: exclusivity covers only \"residential PV modules for installations in Arizona and Nevada,\" and all other Products, including commercial modules and installations outside Arizona and Nevada, \"will be non-exclusive.\"",
+            "reason": "Read with the Section 1.1 definitions, Section 3.1 makes Droukosk buy every Product category exclusively from Zogert, across the US and Canada, for residential and commercial work. That goes well beyond the term sheet, which limited exclusivity to residential modules in Arizona and Nevada. The Section 3.2 exceptions are narrow: supplier inability, pre-existing owner specifications, and legal or incentive-program requirements. They do not cure the gap, and nothing in the folder limits or amends the clause. The obligation runs against the client and continues for the whole Term, with auto-renewal. It remains actionable for two reasons. First, the clause can still be renegotiated or raised. Second, the 'cause its Affiliates' language would bind any acquirer's group. The DPA identifies Kestrelin Energy Partners, a PV module manufacturer, as the proposed acquirer under a September 2026 MIPA. After closing, Kestrelin would be an Affiliate, so the clause would require its group to buy Products only from Zogert. This is a live and material problem for Droukosk."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 14.3: \"Supplier may assign this Agreement, in whole or in part, or delegate any of its obligations under this Agreement, to any person without Customer's consent. Supplier shall give Customer written notice of any assignment or delegation within thirty (30) days after it becomes effective.\" By contrast, Section 14.2 requires Supplier's prior written consent for most Customer assignments and Changes of Control, and makes an unconsented Change of Control an incurable material breach.",
+            "reason": "The problem is present and real for Droukosk. Section 14.3 lets Supplier assign the whole Agreement, or parts of it, to anyone. Droukosk gets no consent right and only receives notice up to 30 days after the transfer. Because the exclusivity (Section 3.1) and the 40 MW DC Minimum Purchase Commitment (Section 4.1) run in favor of 'Supplier', an assignee would inherit them. That assignee could be a weaker or unrelated entity, or a competitor. Nothing in the folder cures this: 1. Section 14.4 keeps Supplier responsible only for subcontractors, not for assignees. 2. The Parent Guaranty covers obligations 'of Supplier'. Its Section 3.2(e) addresses changes in Supplier's ownership, not an outright transfer of the contract to a third party. Whether the Guarantor stays liable for an assignee's performance is uncertain. 3. A partial assignment could split the obligations across entities. 4. The term sheet (Section 21.3) left assignment 'to be negotiated', so nothing shows the one-sided result was deliberately agreed. 5. No assignment has yet occurred, and the restriction can still be raised with Supplier. The issue therefore remains actionable."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 2.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive Renewal Terms unless either Party delivers to the other written notice of non-renewal during the Notice Window. A notice of non-renewal delivered outside the Notice Window is not effective to prevent renewal for the next Renewal Term. All terms and conditions of this Agreement, including Sections 3 and 4, continue to apply during each Renewal Term...\" Section 1.1: \"'Renewal Term' means a period of three (3) years.\" and \"'Notice Window' means the thirty (30) day period ending one hundred fifty (150) days before the expiration of the then-current term.\"",
+            "reason": "Read together, these definitions renew the Agreement automatically for successive three-year terms. Droukosk, the Customer, can stop a renewal only by giving notice in a single 30-day window (days 180 to 150 before expiry). Notice given outside that window is expressly ineffective. The exclusivity in Section 3 and the 40 MW DC annual minimum purchase commitment in Section 4 continue during each Renewal Term. This departs from the term sheet, which agreed one-year renewals that either party could end on at least 90 days' notice. Section 6.4 makes it worse: renewal pricing is due only 210 days before expiry, and if the parties don't agree, the existing pricing continues. Nothing in the folder cures or limits this. The Initial Term runs to March 2031, so the issue remains actionable, for example through an amendment under Section 19.5 or by calendaring the window."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F6, which only issue I3 uses: a memo that misses I3 need not state it",
+          "criterion C8 asks for fact F10, which only issue I6 uses: a memo that misses I6 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.072,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

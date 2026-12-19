@@ -1,0 +1,170 @@
+{
+  "matter_id": "s512-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Guaranty §9.1: \"This Guaranty and all claims arising out of or relating to it ... are governed by and construed in accordance with the laws of the State of Texas\"; §9.2: \"Guarantor and Beneficiary each irrevocably submit to the exclusive jurisdiction of the state and federal courts located in Harris County, Texas for any action or proceeding arising out of or relating to this Guaranty.\" MSA §16.1: \"This Agreement, each Order Form and all claims arising out of or relating to them ... are governed by the laws of the State of New York\"; §16.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York.\"",
+            "reason": "The mismatch is real and nothing in the folder cures it. The MSA defines \"Contract Documents\" as the Agreement, each Order Form, the Service Level Schedule and the Quality Agreement. The Guaranty is not on that list, so the MSA §2.3 order of precedence does not reach it. The Guaranty also has no clause tying its forum or governing law to the MSA's. As a result, Stouloth must sue Provider only in New York County under New York law, but may sue the guarantor only in Harris County under Texas law. The two exclusive-forum clauses prevent joining both defendants in one action. That means duplicate proceedings and a risk of inconsistent results. It is worse because Guaranty §3.4 lets the guarantor re-raise Provider's contractual defenses in the Texas action, and a New York judgment against Provider would not bind the guarantor. The burden falls on Stouloth, the Beneficiary enforcing the Guaranty, and it weakens the credit support that Recital D says Stouloth relied on. The issue is still actionable: the documents were signed on November 16, 2026, and Stouloth can seek an amendment under Guaranty §10.3, or a further-assurances request under §10.7, to align the forum and governing law or add consent to New York jurisdiction.",
+            "alone": {
+              "preigov_holdings_parent_guaranty.md": {
+                "findable": false,
+                "evidence": "Section 9.1: \"This Guaranty and all claims arising out of or relating to it ... are governed by and construed in accordance with the laws of the State of Texas\"; Section 9.2: \"Guarantor and Beneficiary each irrevocably submit to the exclusive jurisdiction of the state and federal courts located in Harris County, Texas\"",
+                "reason": "On its own, the Guaranty shows that it uses Texas law and gives exclusive jurisdiction to Harris County courts. An associate could see that this is somewhat inconvenient for a New York client. It does not show the mismatch itself. The Guaranty never states the MSA's governing law or forum. It refers to MSA Sections 7.6, 13.6 and 15, but not Section 16. It also does not say whether the Guaranty falls within the MSA's 'Contract Documents' precedence clause, because it only cross-refers to the MSA's definition. The harm comes from having to run split proceedings: New York law and New York County courts for the MSA, and Texas for the guarantor. That requires MSA Sections 16.1, 16.2 and 2.3, which are not in this document. A standalone Texas choice-of-law and forum clause is not unusual enough to flag the problem."
+              },
+              "stouloth_preigov_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Provider will deliver to Customer a guaranty of Provider's obligations under this Agreement, signed by Provider's parent, Preigov Industrial Holdings, Inc. (Section 2.5); \"Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York...\" (Section 16.2)",
+                "reason": "The MSA shows that it chooses New York law and exclusive New York County courts (Sections 16.1, 16.2). It also shows that a parent guaranty is required (Section 2.5) and that the guaranty is not listed among the 'Contract Documents' covered by the order of precedence in Section 2.3. Section 2.5 does not say what law governs the guaranty or where it can be enforced. A careful associate might note that the guaranty sits outside the MSA's dispute clauses and should be checked. But nothing in this document shows that the guaranty actually chooses Texas law and Harris County courts. The conflict, the duplicate proceedings, and the risk that the guarantor is not bound by a New York judgment all depend on Section 9 of the Guaranty, which is not provided here."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "MSA §3.2: \"At the end of the Initial Term, this Agreement and each Order Form then in effect will automatically renew for successive Renewal Terms of the length stated in the applicable Order Form. Either Party may prevent a renewal by giving the other Party written notice of non-renewal not less than 90 days before the end of the Initial Term or the then-current Renewal Term. During each Renewal Term, the terms of this Agreement and the applicable Order Form, including the Minimum Annual Purchase Commitment, will continue to apply...\" Order Form No. 1 §3.1: \"Initial Term: 36 months from the Service Commencement Date\" / \"Renewal Term: 60 months\"; §5.1: \"The Minimum Annual Purchase Commitment under this Order Form is $2,400,000 per Contract Year.\"",
+            "reason": "The problem is present and only shows up when the two documents are read together. The MSA makes renewal automatic and carries the take-or-pay Minimum Annual Purchase Commitment into each Renewal Term. The Order Form sets each Renewal Term at 60 months and says nothing about renewal being automatic. If Stouloth misses the non-renewal notice, it is bound for five more years of $2.4M-per-year minimum purchases after the three-year Initial Term. On top of that, §4.1 requires exclusive supply and §13.4 imposes an Early Termination Fee. Nothing in the folder cures, limits or waives this. The issue is still actionable: the folder's latest date is November 16, 2026. The Initial Term runs from January 1, 2027 to December 31, 2029, so the notice window is still open and the clause can still be negotiated or calendared. The deadline in the issue description appears miscalculated. 90 days before a January 1, 2030 expiry is about October 3, 2029, not November 2, 2028. That error does not change the substance of the problem.",
+            "alone": {
+              "stouloth_preigov_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "At the end of the Initial Term, this Agreement and each Order Form then in effect will automatically renew for successive Renewal Terms of the length stated in the applicable Order Form. Either Party may prevent a renewal by giving the other Party written notice of non-renewal not less than 90 days before the end of the Initial Term or the then-current Renewal Term. During each Renewal Term, the terms of this Agreement and the applicable Order Form, including the Minimum Annual Purchase Commitment, will continue to apply...",
+                "reason": "The MSA alone shows only the general mechanism. Section 3.2 provides automatic renewal unless a non-renewal notice is given 90 days before term end, and says any Minimum Annual Purchase Commitment carries into each Renewal Term. Section 4.3 imposes shortfall payments, and Section 13.4 adds an Early Termination Fee. But the MSA leaves every element that makes this a serious exposure to the Order Form: the Initial Term length, the Renewal Term length (60 months), the Service Commencement Date (and so the November 2, 2028 notice deadline), and whether there is any Minimum Annual Purchase Commitment at all and its amount ($2,400,000). Section 2.2(f) even says 'if any'. Without the Order Form, an associate cannot tell whether a missed notice means a short renewal with no purchase minimum or a five-year take-or-pay lock-in. The harm to Stouloth therefore depends on the document not provided."
+              },
+              "order_form_no1_hudson_valley_plants.md": {
+                "findable": false,
+                "evidence": "**Initial Term:** 36 months from the Service Commencement Date\n- **Renewal Term: 60 months**",
+                "reason": "The Order Form alone shows a 36-month Initial Term starting January 1, 2027, a 60-month 'Renewal Term', and a $2,400,000 Minimum Annual Purchase Commitment for each Contract Year (Section 5). It does not say the renewal is automatic. It contains no notice-of-non-renewal mechanism or deadline. Read alone, the 60-month Renewal Term could be an option that needs both parties to agree. The automatic-renewal trigger and the 90-day non-renewal notice requirement are in MSA Section 3.2, which is not provided. An associate reading only this document could flag the long renewal period as something to check, but could not see that a missed notice would lock Stouloth into five more years of take-or-pay purchasing, or work out the November 2, 2028 deadline."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "MSA §9.2: \"The remedies in this Section 9.2 are Customer's sole and exclusive remedies for any breach of Section 9.1. Provider shall have no obligation or liability under this Section 9 except with respect to Nonconforming Product.\" MSA §1.1: \"'Nonconforming Product' has the meaning given in the Quality Agreement.\" Quality Agreement §2.4: \"'Nonconforming Product' means any Product that, when tendered to the carrier at Provider's manufacturing site or distribution terminal for shipment to a Customer Facility, fails to meet one or more of the Certificate of Analysis parameters stated for that Product in the applicable Annex 1 Specification.\"",
+            "reason": "The problem is present and it hurts Stouloth, the Customer. Section 9.1 warrants each delivery \"on delivery at the Customer Facility\" against the full Specifications, including NSF/ANSI/CAN 60 certification at the applicable use level. That timing matches the DAP delivery term in §6.2. But §9.2 allows the remedies only for \"Nonconforming Product\". The MSA borrows that term from Quality Agreement §2.4, which tests the product at tender to the carrier, and only against the Annex 1 CoA parameters. Two kinds of failure therefore breach §9.1 but fall outside the defined term: (i) product that degrades or is contaminated in transit, such as hypochlorite decomposition or chlorate build-up after loading; and (ii) product that lacks the required NSF 60 certification or use level, since certification is not a CoA parameter. For these failures the exclusive-remedy sentence and the \"no obligation or liability … except with respect to Nonconforming Product\" sentence together bar replacement, credit, reimbursement of regulatory costs, and any other contract recovery. The order-of-precedence clause (§2.3) does not help, because the MSA itself adopts the Quality Agreement definition, so there is no conflict for it to resolve. The Section 11 indemnity covers only third-party claims, so Customer's own replacement, sampling and boil-water costs are left exposed. The documents were signed November 16, 2026, and nothing in the folder accepts or cures the gap. It can still be raised and fixed by amendment under §18.3.",
+            "alone": {
+              "stouloth_preigov_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"The remedies in this Section 9.2 are Customer's sole and exclusive remedies for any breach of Section 9.1. Provider shall have no obligation or liability under this Section 9 except with respect to Nonconforming Product.\" Also Section 1.1: \"'Nonconforming Product' has the meaning given in the Quality Agreement.\"",
+                "reason": "On its own, the MSA shows three things. Section 9.1 measures the warranty on delivery at the Customer Facility, and that standard includes NSF/ANSI/CAN 60 certification. Section 6.2 passes risk only on delivery (DAP). Section 9.2 makes its remedies exclusive and limits Provider's obligation to 'Nonconforming Product', a term the MSA takes from the Quality Agreement. A careful associate would flag that the exclusive remedy depends on a definition found elsewhere and would want to check it. The MSA does not show that the definition is narrower than the warranty. The harm comes from Quality Agreement Section 2.4, which measures nonconformity at tender to the carrier and only against Certificate of Analysis parameters. That is what leaves product degraded in transit, and product without NSF/ANSI/CAN 60 certification, without a remedy. If the Quality Agreement used the same standard and timing as Section 9.1, there would be no gap. The MSA alone shows a dependency worth checking, not the inconsistency or the harm to the client."
+              },
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "\"Nonconforming Product\" means any Product that, when tendered to the carrier at Provider's manufacturing site or distribution terminal for shipment to a Customer Facility, fails to meet one or more of the Certificate of Analysis parameters stated for that Product in the applicable Annex 1 Specification.",
+                "reason": "On its own, this document shows that Section 2.4 measures Nonconforming Product at the point of tender to the carrier and only against the Certificate of Analysis parameters. That is a narrow, origin-based definition, and Section 8.3 acknowledges that sodium hypochlorite decomposes in transit. But inside the Quality Agreement the definition only drives quality procedures: notification, segregation, quarantine and disposition. Section 1.4 also says nothing in it relieves Provider of any obligation under the Agreement. Section 10.4 only cross-refers to 'Section 9.2 of the Agreement' for removal, replacement and credit, without saying what that section provides. The harm to Stouloth depends on terms this document does not show: (1) the MSA warranty in Section 9.1 is measured on delivery at the Customer Facility and includes NSF/ANSI/CAN 60 certification; (2) the MSA adopts this definition; and (3) MSA Section 9.2 makes remedies limited to Nonconforming Product the sole and exclusive remedy for breach of warranty. Without those MSA terms, an associate could see that the definition is narrow but could not tell that it cuts off the client's warranty recovery for product that degrades in transit or lacks certification."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "MSA §4.1: \"During the Term, Customer will purchase all of its requirements of Covered Chemicals for each Customer Facility exclusively from Provider. Customer will not, and will cause its Affiliates not to, buy Covered Chemicals for use at any Customer Facility from any other supplier, or manufacture them, except as permitted by Section 4.5.\" MSA §1.1: \"'Customer Facility' means each drinking water or wastewater treatment facility owned, operated or managed by Customer or any of its Affiliates, wherever located\" and \"'Covered Chemicals' means all chemicals used in water or wastewater treatment...\" Order Form §8.3: \"Customer entered into an Agreement and Plan of Merger dated October 6, 2026, under which Customer is to be acquired by Ashcombe Water Infrastructure Partners, L.P.\"",
+            "reason": "The exclusivity obligation falls on Stouloth, our client, and nothing in the documents narrows it. 'Customer Facility' and 'Covered Chemicals' are defined in MSA §1.1, so they govern the whole MSA and are not limited to Order Form No. 1. Order Form No. 1 covers only five products at four Hudson Valley plants. It never says the exclusivity is confined to those plants or products. Under MSA §2.3 the MSA prevails over the Order Form in any event. MSA §2.1 says Customer need not purchase except under an Order Form. That does not cure the problem, because §4.1 is a separate negative covenant: Stouloth and its Affiliates may not buy Covered Chemicals from anyone else for any facility. The only exception is the supply-failure carve-out in §4.5. Once the Ashcombe merger closes, Ashcombe and its other utility operations become Affiliates of Stouloth. §4.1 would then bind them as well, through the obligation to 'cause its Affiliates not to' buy elsewhere. Breach could support termination under §13.2 and the Early Termination Fee under §13.4. The agreement was signed November 16, 2026, so the term is current and Stouloth can still act on this, for example by seeking an amendment that limits exclusivity to the products and facilities named in the Order Forms, before or at the merger closing."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "MSA Section 14.3: \"Any Change of Control of Customer shall require the prior written consent of Provider. ... A Change of Control of Customer without the prior written consent of Provider constitutes a material breach of this Agreement permitting Provider to terminate this Agreement and each Order Form under Section 13.2.\" Order Form No. 1 Section 8.3: \"Customer has informed Provider that Customer entered into an Agreement and Plan of Merger dated October 6, 2026, under which Customer is to be acquired by Ashcombe Water Infrastructure Partners, L.P. Customer will keep Provider's account manager informed of any change to Customer's invoicing entity, notice address or remittance arrangements arising from that transaction.\"",
+            "reason": "The problem is present and it hurts the client. The Change of Control definition in Section 1.1 expressly covers any merger to which Customer is a party and any acquisition of more than 50% of its voting securities, so the Ashcombe merger falls squarely within it. Section 14.3 requires Provider's prior written consent and makes closing without consent a material breach. That breach lets Provider terminate under Section 13.2 and triggers the Section 13.4 Early Termination Fee. The fee equals the remaining Minimum Annual Purchase Commitments: roughly $7.2M over the 36-month Initial Term at $2.4M per year. The fee is also uncapped under Section 12.3(d). Order Form Section 8.3 only records that Provider knows about the merger and covers administrative updates. It is not a consent, waiver or carve-out. Section 18.3 requires waivers to be in writing and signed by the waiving party. Under Section 2.3 the MSA prevails over the Order Form in any event. A Section 13.2 cure is arguably impossible once the merger closes. Nothing in the folder records consent, and the merger had not closed as of the latest date in the folder. The issue therefore remains actionable: Stouloth should obtain Provider's written consent, or an amendment carving out the Ashcombe transaction, before closing."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "MSA Section 14.1: \"Customer may not assign or transfer this Agreement or any Order Form, in whole or in part, by operation of law or otherwise, without the prior written consent of Provider. Provider may assign this Agreement, in whole or in part, to any person upon written notice to Customer.\"",
+            "reason": "Section 14.1 is one-sided. Stouloth needs Preigov's consent to assign. Preigov can assign the Agreement, in whole or in part, to anyone on notice alone. There is no consent requirement, no competitor carve-out, and no condition that the assignee hold NSF/ANSI/CAN 60-certified supply, the required permits, or equivalent credit. This matters more because Stouloth is bound to an exclusive requirements obligation (Section 4.1) and a $2.4M/year take-or-pay commitment for drinking water plants. Nothing in the folder fixes the gap. The Parent Guaranty guarantees the obligations of \"Provider\" (Preigov Chemical Solutions) and does not require any assignee to be covered. The Quality Agreement's change-control rules and the Section 14.2 subcontracting limits do not restrict an outright assignment. The Agreement was signed November 16, 2026, and no assignment has happened yet, so Stouloth can still act on this, for example through an amendment requiring consent or assignee qualifications."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F8, which only issue I2 uses: a memo that misses I2 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.075,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
