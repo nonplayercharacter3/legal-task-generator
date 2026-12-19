@@ -1,0 +1,187 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 2,
+  "errors": 0,
+  "resumed": 0,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 2,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 2,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s515-m0001",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s515-m0002",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s515-m0003",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F8\", \"key\": \"MSA order of precedence\", \"filename\": \"steiveil_vaidex_master_services_agreement.md\", \"ledger\": \"DPA (as to Processing of Personal Data), then Amendments, then MSA body, then SOWs\", \"document\": \"(a) the DPA, solely with respect to the Processing of Personal Data; (b) any Amen",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    }
+  ],
+  "model_calls": {
+    "ledger_writer": {
+      "calls": 4,
+      "input_tokens": 21406,
+      "output_tokens": 66573,
+      "errors": 0
+    },
+    "drafter": {
+      "calls": 21,
+      "input_tokens": 994696,
+      "output_tokens": 257714,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 3,
+      "input_tokens": 258909,
+      "output_tokens": 11781,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 4,
+      "input_tokens": 7819,
+      "output_tokens": 1653,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 12,
+      "input_tokens": 1014768,
+      "output_tokens": 9816,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 12,
+      "input_tokens": 216176,
+      "output_tokens": 5513,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 2,
+      "input_tokens": 2659,
+      "output_tokens": 283,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 2,
+      "input_tokens": 16332,
+      "output_tokens": 5387,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 4,
+      "input_tokens": 366666,
+      "output_tokens": 29391,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 6,
+      "input_tokens": 46714,
+      "output_tokens": 5270,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "industrial textiles": 1,
+      "video game publishing": 1,
+      "orthopedic implants": 1
+    },
+    "agreement_types": {
+      "stock purchase agreement": 1,
+      "software license agreement": 1,
+      "master services agreement": 1
+    },
+    "issue_types": {
+      "change_of_control_consent": 3,
+      "uncapped_indemnity": 3,
+      "liability_cap_carveout": 3,
+      "defined_term_inconsistency": 2,
+      "missing_assignment_restriction": 2,
+      "governing_law_mismatch": 2,
+      "expired_notice_window": 1,
+      "exclusivity_scope": 1,
+      "auto_renewal": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}
