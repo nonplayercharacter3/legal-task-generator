@@ -1,0 +1,168 @@
+{
+  "matter_id": "s511-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "DPA §9.3: \"Each party's obligation under Section 9.1 or Section 9.2 is deemed an indemnification obligation under Article 11 of the Supply Agreement...\" Supply Agreement §12.2(a): \"The limitations set out in Section 12.1 and Section 12.3 shall not apply to: (a) a party's indemnification obligations under Article 11.\"",
+            "reason": "The problem is present and is a real exposure for Mepail. Supply Agreement §12.1 caps each party's liability under the Agreement and any Ancillary Agreement, which includes the DPA, at 12 months' fees. DPA §9.3, however, deems the DPA indemnities to be Article 11 indemnification obligations, and §12.2(a) removes Article 11 indemnities from both the cap and the exclusion of consequential damages. As a result, Mepail's indemnity to Gubain under DPA §9.2 has no limit. That indemnity covers Mepail's breach of the Addendum, including its §2.3 notice and consent duties, and any violation of Data Protection Laws in collecting or sharing Mug Club Data. Under §9.3, covered Losses include regulatory fines, penalties, statutory damages and class settlements. As Controller, Mepail carries the main compliance burden, so this uncapped exposure falls largely on it. No document cures or limits the result: the order of precedence in §19.4 creates no conflict, because the two provisions work together. Amendment No. 1 does not touch Article 12 or the DPA. The indemnity remains in force (DPA §13.3 survival) and can still be renegotiated, so the issue is actionable. The reciprocal uncapped Supplier indemnity, including for any Security Incident, partly offsets the risk but does not remove Mepail's unlimited exposure.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Each party's obligation under Section 9.1 or Section 9.2 is deemed an indemnification obligation under Article 11 of the Supply Agreement, and the procedures in Section 11.3 of the Supply Agreement apply to any claim for indemnification under this Article 9.",
+                "reason": "The DPA shows a mutual indemnity covering regulatory fines, penalties and class settlements (9.1–9.3). It also shows that Mepail, as Controller, carries the broad collection, notice and consent duties in 2.3 and indemnifies for breaches of them (9.2). It then folds these indemnities into Article 11 of the Supply Agreement. Read alone, that looks like routine integration into the Supply Agreement's liability framework, and the DPA says nothing about a cap or a carve-out from one. What makes the indemnity uncapped is in the Supply Agreement, which this review does not have: Section 12.1 sets the cap and Section 12.2(a) excludes Article 11 indemnities from it. Without that document, an associate cannot tell that the deeming language strips Mepail's privacy exposure of any limit."
+              },
+              "mepail_gubain_supply_agreement.md": {
+                "findable": false,
+                "evidence": "Section 12.2(a): \"The limitations set out in Section 12.1 and Section 12.3 shall not apply to: (a) a party's indemnification obligations under Article 11;\" read with Section 12.1, which caps liability \"arising out of or relating to this Agreement and any Ancillary Agreement\" at fees paid in the prior 12 months.",
+                "reason": "From the Supply Agreement alone, an associate can see that Article 11 indemnities are uncapped. But Article 11 holds only narrow product, trademark and handling indemnities, and none of them covers data protection, privacy fines or consumer claims. Section 12.1 expressly brings Ancillary Agreements, including the DPA, under the 12-month-fees cap. Read alone, any DPA liability therefore looks capped. Two things only the DPA can show: that it has its own mutual indemnity for Data Protection Law breaches, fines and consumer claims, and that its Section 9.3 deems that indemnity an Article 11 obligation, which pulls it into the 12.2(a) carve-out. Without that deeming clause, nothing here makes Mepail's privacy exposure as controller of Mug Club Data uncapped."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Quality Agreement §1.12: \"Recall Costs do not include the value of the Finished Beer destroyed, the cost of packaging materials (including cans, bottles, kegs, labels, crowns, carriers and cases), the cost of replacement product, or lost profits, revenue or goodwill.\" Supply Agreement §1.1: \"'Recall Costs' has the meaning given in the Quality Agreement.\" Supply Agreement §12.2(b) excludes from the cap \"Supplier's obligations under Section 9.4.\"",
+            "reason": "Supplier (Gubain) owes the §9.4 duty to reimburse Recall Costs, and §12.2(b) takes that duty outside the 12-month-fees cap. But the Supply Agreement itself adopts the Quality Agreement's definition of Recall Costs. So the uncapped reimbursement covers only notification, retrieval, freight, warehousing and destruction-contractor fees. Mepail's largest recall losses are destroyed beer, cans, kegs, labels and replacement product. Those can be pursued only as general damages, which sit under the §12.1 cap and are exposed to the §12.3 consequential-damages exclusion. The order of precedence in §19.4 does not fix this, because there is no conflict between the documents: the Supply Agreement expressly incorporates the narrower definition. The arrangement is ongoing (5-year term from February 2024), and nothing in the folder shows Mepail accepted or waived the point. The problem remains actionable, for example by negotiating an amendment to the definition or to the carve-out.",
+            "alone": {
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "Recall Costs do not include the value of the Finished Beer destroyed, the cost of packaging materials (including cans, bottles, kegs, labels, crowns, carriers and cases), the cost of replacement product, or lost profits, revenue or goodwill.",
+                "reason": "By itself, the Quality Agreement shows a narrow definition of Recall Costs in Section 1.12. Section 10.5 also shows that Recall Costs are invoiced under Section 9.4 of the Supply Agreement. An associate could see that the definition is tight. What this document does not show is the problem itself. It does not show that Supply Agreement Section 12.2(b) carves Section 9.4 recall reimbursement out of the 12-month-fees liability cap. It does not show that Supply Agreement Section 1.1 adopts this definition. It does not show that destroyed inventory, packaging and replacement beer would otherwise fall under the capped general remedies. On its face, the definition here reads as a procedural cost-documentation term. It may not even limit Mepail's recovery, because other Supply Agreement remedies could cover the excluded losses. Seeing that the uncapped carve-out shrinks, and that Mepail's largest losses fall back under the cap, requires the Supply Agreement's cap, carve-out and incorporation clauses."
+              },
+              "mepail_gubain_supply_agreement.md": {
+                "findable": false,
+                "evidence": "\"**Recall Costs**\" has the meaning given in the Quality Agreement.",
+                "reason": "On its own, the Supply Agreement shows that Section 9.4 makes Supplier reimburse Recall Costs, that Section 12.2(b) excludes those obligations from the 12-month-fees cap, and that Section 1.1 defines Recall Costs only by pointing to the Quality Agreement. An associate could note that the scope of the uncapped recall remedy depends on another document. That reference is ordinary drafting, though. Nothing in this document limits Recall Costs to notification and retrieval costs or excludes destroyed beer, packaging, replacement product or lost profits. The harm to Mepail, that its largest recall losses fall back under the cap, appears only in Quality Agreement Section 1.12, which I have not been given. This document alone therefore does not show the problem."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Supply Agreement §5.3: \"Customer may object to a Price Notice by written notice to Supplier delivered within thirty (30) days after receipt of the Price Notice... If Customer does not deliver a written objection within the Objection Period, the adjusted prices in the Price Notice are deemed accepted by Customer and take effect on the first day of the following Crop Year.\" Amendment No. 1, Recitals D–E: \"Customer received the 2027 Price Notice on August 24, 2026.\" and \"Customer disputed the adjusted prices in the 2027 Price Notice by letter dated October 2, 2026 addressed to Supplier.\"",
+            "reason": "Mepail is the Customer, so the objection right and the burden of meeting its deadline are Mepail's. Under §5.3, the 30-day Objection Period runs from receipt on August 24, 2026 and closed on September 23, 2026. Mepail's objection letter is dated October 2, 2026, nine days late. On the face of §5.3, the 18% base-malt increase is therefore deemed accepted and takes effect January 1, 2027. Mepail also loses the good-faith negotiation period and the §5.3/§14.4 termination right, which arise only after a timely objection. The Amendment does not cure the late objection. It says only that nothing in it constitutes acceptance and that each party reserves its rights. Supplier has made no waiver, and §19.7 requires any waiver to be in writing. The point remains actionable. The folder's latest date is October 16, 2026, the new prices have not yet taken effect, Mepail has not paid or signed anything accepting them, and both parties expressly reserved their rights. A careful associate should flag the deemed-acceptance exposure and assess arguments against it, such as Supplier's conduct or the adequacy of the Price Notice's supporting information.",
+            "alone": {
+              "mepail_gubain_supply_agreement.md": {
+                "findable": false,
+                "evidence": "Customer may object to a Price Notice by written notice to Supplier delivered within thirty (30) days after receipt of the Price Notice. ... If Customer does not deliver a written objection within the Objection Period, the adjusted prices in the Price Notice are deemed accepted by Customer and take effect on the first day of the following Crop Year.",
+                "reason": "The Supply Agreement sets out the 30-day objection window, the deemed-acceptance consequence, and the negotiation and termination rights that only a timely objection preserves. This shows the mechanism is risky for Mepail. It does not show any Price Notice, when Mepail received one (August 24, 2026), the 18% base malt increase, or Mepail's objection letter (October 2, 2026). Those facts are only in Amendment No. 1, so an associate reading this document alone could not tell that the window had closed or that Mepail missed it."
+              },
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "Customer received the 2027 Price Notice on August 24, 2026. ... Customer disputed the adjusted prices in the 2027 Price Notice by letter dated October 2, 2026 addressed to Supplier.",
+                "reason": "The Amendment gives the two dates: notice received August 24, 2026, and Mepail's dispute letter dated October 2, 2026, which is 39 days later. It also says the 2027 Price Notice raises base malt prices by 18%, and Section 8 reserves both parties' rights. It does not say there is any deadline for objecting to a Crop-Year Price Notice, how long that deadline is (30 days), or that missing it means the new prices are deemed accepted and Mepail loses its right to negotiate and terminate. All of that is in Section 5.3 of the Supply Agreement, which I was not given. Reading only this document, an associate would see that the dispute came weeks after receipt but could not tell that it was late or that being late binds Mepail to the 18% increase."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 4.1: \"During the Term, Customer shall purchase from Supplier one hundred percent (100%) of its requirements of Brewing Inputs for each Customer Facility in the Territory. Customer shall not, directly or indirectly, purchase, accept or otherwise procure any Brewing Inputs for use at any Customer Facility from any person other than Supplier.\" Section 1.1 defines \"Brewing Inputs\" to include \"brewing yeast, adjuncts (including grains, sugars, fruit and flavorings), water treatment chemicals, processing aids, and packaging materials.\" It defines \"Customer Facility\" to include \"any other brewery, production, packaging or warehouse facility owned, leased or operated by Customer or any of its Affiliates in the Territory, whether now existing or later established or acquired,\" and \"Territory\" as \"the United States of America and Canada.\"",
+            "reason": "The exclusivity obligation falls on Mepail, the client. It covers far more than the deal: Recital C limits the arrangement to Mepail's \"malt and hop requirements,\" and Exhibit A lists only malts and hop pellets. Even so, Section 4.1 requires Mepail to buy every Brewing Input from Gubain, including yeast, adjuncts, chemicals and packaging such as cans and keg-related materials. Gubain does not sell these items.\n\nThe relief valves in the agreement do not fix this. Section 4.2 lets Mepail buy elsewhere only when Gubain cannot supply a Product ordered under an accepted Purchase Order. Section 11.4 applies only to infringement. Neither covers goods outside Exhibit A, which cannot be ordered at all.\n\nAs drafted, every purchase of yeast or cans breaches the agreement. That breach could support a claim against Mepail or termination for breach under Section 14.1. The folder shows Mepail buys canning materials: under the Ostrander agreement, Mepail supplies the cans and other Brewery Materials.\n\nThe restraint also reaches Affiliate facilities anywhere in the US and Canada, and it already covers the new Newark brewery. Amendment No. 1 adds Newark without narrowing Section 4.1.\n\nThe Initial Term runs to 2029 and renews automatically, so the problem is live. Mepail can still seek an amendment under Section 19.8 to narrow Section 4.1 to the Exhibit A Products."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 17.1: \"Customer shall not assign, delegate or otherwise transfer this Agreement or any of its rights or obligations under it, whether voluntarily, by merger, consolidation, change of control, operation of law or otherwise, without Supplier's prior written consent.\" Section 17.3: \"This Agreement is binding on and inures to the benefit of the parties and their respective successors and permitted assigns.\"",
+            "reason": "Article 17 limits assignment only by Customer (Mepail). Nothing restricts Gubain (Supplier). Section 17.2 covers only subcontracting to carriers, maltsters and processors. Nothing else in the folder fills the gap. The DPA has no assignment clause; its Subprocessor controls (Article 6) govern engaging processors, not transferring the whole contract. The Quality Agreement and Amendment No. 1 are also silent, and the Amendment leaves the Agreement otherwise unchanged. Delaware law makes contract rights freely assignable unless the contract restricts them, so a Gubain assignee would be a permitted assign under 17.3. Gubain could therefore transfer the agreement without Mepail's consent or notice, including to a competitor's affiliate. The assignee would take the benefit of: Mepail's 100% exclusive purchase commitment (4.1) over a five-year auto-renewing term; its Confidential Information, including recipes, ingredient bills, specifications, Forecasts and Hop Contract Volumes; and its role as processor of Mug Club Data. Meanwhile Mepail is locked in by its own one-sided restriction. The issue is one-sided against the client and remains actionable: the Agreement runs through at least January 31, 2029, and an amendment under 19.8 could add mutual consent or change-of-control protections."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "3.2 Renewal. At the end of the Initial Term, this Agreement shall automatically renew for successive renewal terms of five (5) years each (each, a \"Renewal Term\"). This automatic renewal does not apply if either party gives the other written notice of non-renewal during the thirty (30) day period beginning two hundred ten (210) days before the expiration of the Initial Term or the then-current Renewal Term.",
+            "reason": "Section 3.2 renews the Agreement automatically for five-year terms. Non-renewal notice is valid only within a single 30-day window that opens 210 days before expiry. A notice sent too early or too late is ineffective. The Initial Term runs from February 1, 2024 and ends around February 1, 2029, so the window falls in roughly July–August 2028. That is after the latest date in the folder (the October 16, 2026 Amendment), so the risk is still open and Mepail can act on it, for example by docketing the window or negotiating a longer one. If Mepail misses the window, Section 4.1 requires it to buy 100% of its Brewing Inputs for every Customer Facility from Supplier for another five years. Brewing Inputs is broadly defined to include yeast, adjuncts and packaging materials. Customer Facility includes the new Newark Brewery and any later-acquired facility. Nothing in the Amendment or the other documents changes Section 3.2. The only other exit in the Supply Agreement is the conditional termination right after a price objection under Section 5.3, which does not cure the renewal risk. This is a real, unfavorable risk for Mepail as Customer."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.055,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
