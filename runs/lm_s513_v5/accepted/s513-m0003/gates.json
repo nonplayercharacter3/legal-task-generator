@@ -1,0 +1,182 @@
+{
+  "matter_id": "s513-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 7,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 10.4: \"Recipient shall indemnify, defend and hold harmless the Provider Indemnitees from and against any and all Losses arising out of or relating to the use of the Transition Services or the Provider Systems by Recipient, the Company or any of their respective employees, agents or customers. This includes Losses arising from any claim by a veterinary clinic or other customer of the Company whose specimens, test orders or results were processed, stored or reported through the Provider LIMS. ... The obligations of Recipient under this Section 10.4 shall not be subject to Section 10.2.\" Section 10.2 caps Provider's liability at \"the total Fees actually paid by Recipient to Provider under this Agreement.\" Section 10.5: \"Subject to Section 10.2, Provider shall indemnify ... Recipient ... from and against Losses arising out of the gross negligence or willful misconduct of Provider ...\"",
+            "reason": "The problem is present and it falls on Trinav. Trinav, as Recipient, gives an indemnity that is expressly outside the Section 10.2 cap. The indemnity covers any Losses \"arising out of or relating to\" use of the services, including clinic-customer claims about results run through Bripoth's LIMS. It has no carve-out for losses caused by Provider's own negligence or breach. Bripoth's reciprocal indemnity in Section 10.5 is narrower, reaching only gross negligence, willful misconduct or Article 7 breaches. It is also expressly subject to the fees-paid cap. Section 10.3 does not help, because it excludes damages paid to third parties from the consequential-damages exclusion, so clinic claims pass through in full. None of the other documents cure this. Section 11.12 of the SPA makes the TSA govern the Transition Services, and the TSA disapplies SPA Article IX apart from its procedures, so the SPA's Cap does not limit this exposure. The issue is still actionable. The TSA runs nine months from August 14, 2026, and LIMS service A-1 continues until about May 2027. The folder shows no amendment or waiver, and Trinav still faces exposure for clinic claims, including those like the Pruett billing class action, which is tied to LIMS billing data."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "LOI Section 6.1(a): \"Section 14.2 of the agreement provides that any change of control of the Company requires the prior written consent of Pellucid. Under the agreement, any change of control of the Company made without that consent is a material breach entitling Pellucid to terminate on 30 days' notice.\" SPA Schedule 4.4 reads \"None.\" SPA Section 7.2(c) makes the closing condition only \"The consents, approvals and waivers set forth on Schedule 4.4 (the \"Required Consents\") shall have been received.\" Pellucid is listed only in Schedule 4.6 as a Material Contract.",
+            "reason": "Trinav's own LOI identified Pellucid's change-of-control consent as required. Even so, the SPA's consent schedule is blank, so the consent was never a Required Consent, a Section 6.5 efforts item or a Section 7.2(c) closing condition. The SPA closed on August 14, 2026, and nothing in the folder (side letter, board consent, TSA) shows that Pellucid consent or a waiver was obtained. Pellucid therefore still holds a live right to treat the change of control as a material breach and to terminate the Company's exclusive reagent supply on 30 days' notice. That supply serves both the reference laboratory and the VetSpark analyzers. Trinav's recourse is a Section 9.2(a) claim for breach of the Section 4.4 representation. Section 9.8 means Trinav's knowledge does not bar that claim, and the 18-month survival period has not run as of the matter's latest date. The claim is limited by the $485,000 Basket and the $4,850,000 Cap, and the note offset is not available for it. The exposure is current and actionable for Trinav: it should seek Pellucid's consent or waiver now and preserve its indemnity claim before survival expires. Nothing in the documents cures or limits the problem.",
+            "alone": {
+              "letter_of_intent_ondrelle.md": {
+                "findable": false,
+                "evidence": "Section 14.2 of the agreement provides that any change of control of the Company requires the prior written consent of Pellucid. Under the agreement, any change of control of the Company made without that consent is a material breach entitling Pellucid to terminate on 30 days' notice.",
+                "reason": "The LOI shows that Pellucid's consent is needed for the change of control and that closing without it would let Pellucid terminate the Company's exclusive reagent supply. It does not show that the consent was actually left out of the deal. The LOI is non-binding and only a proposal. Its closing conditions in 7.4 are a general list, and 7.3(d) and 7.2(b) contemplate a covenant to cooperate on third-party consents and a representation on required consents. The harm depends entirely on the SPA, which the LOI does not contain: that SPA Section 4.4 and Schedule 4.4 list no required consents ('None'), that the Section 7.2(c) closing condition covers only Schedule 4.4 consents, that the Pellucid agreement appears only in Schedule 4.6, and that the deal closed on August 14, 2026 without the consent, leaving only a capped rep-breach claim. None of these facts can be seen from the LOI alone."
+              },
+              "stock_purchase_agreement_trinav_bripoth.md": {
+                "findable": false,
+                "evidence": "Schedule 4.4 — Consents: \"None.\" Schedule 4.6, item 1: \"Exclusive Reagent Supply Agreement, dated March 1, 2023, between the Company and Pellucid Bioreagents, Inc., as amended by Amendment No. 1 dated January 15, 2025 (supply of chemistry, hematology and immunoassay reagents for the Company's reference laboratory and VetSpark analyzers; exclusive supply and minimum annual purchase commitment).\"",
+                "reason": "The SPA alone shows several things. Schedule 4.4 lists no required consents. The Section 7.2(c) closing condition covers only Schedule 4.4 consents. The Pellucid agreement is a Material Contract that supplies reagents for both the lab and VetSpark. A Section 4.4 rep breach would fall under the Section 9.5(a) Cap. What the SPA does not show is that the Pellucid agreement requires Pellucid's consent to a change of control. Schedule 4.6 describes only exclusivity and a minimum purchase commitment, and nothing else in the SPA says a consent is needed. That fact comes from the LOI's diligence description. Without it, an associate has no basis in this document to see that 'None' in Schedule 4.4 is wrong or that closing without Pellucid's consent exposes Trinav. At most they could flag a general diligence question about whether an exclusive supply agreement has an assignment or change-of-control clause."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 9.2: \"Holder may assign or transfer this Note, in whole or in part, to any Person without the consent of Maker. ... Upon any such assignment or transfer, the transferee succeeds to all rights of Holder under this Note with respect to the portion transferred, including the rights under Section 6 and Section 7, and the term \"Holder\" includes that transferee.\" Section 6.1(b) requires monthly \"customer-level revenue reports for the Company ... showing revenue by customer account (including each veterinary clinic, hospital group and distributor) ... together with average realized pricing per test panel or product category for each customer account.\"",
+            "reason": "The problem is present and hurts Trinav, the Maker. Section 9.1 bars Trinav from assigning the Note without the Holder's consent. Section 9.2 lets Bripoth transfer the Note to anyone, competitors included, without Trinav's consent. The only conditions are Section 8 subordination and securities-law compliance. The transferee expressly takes the Section 6 information rights, which include customer-by-customer revenue and pricing data every month for the Note's four-year life, and the Section 7 acceleration and default remedies. Nothing elsewhere in the folder cures this. The Note contains no confidentiality clause. SPA Section 6.7 confidentiality and the Section 6.8 non-compete bind only Seller and its Affiliates, not an unaffiliated transferee. Under its Section 12.2, the Mutual Confidentiality Agreement's obligations concerning the Company ended at Closing for Trinav and in any event bind only the original parties. SPA Section 11.12 makes the Seller Note govern payment and reduction matters, and the Side Letter does not touch transfer. The Note remains outstanding as of December 2026, so Trinav can still raise this. It could seek an amendment under Section 10.3 adding a consent right or competitor bar, a confidentiality undertaking, or limits on the information rights."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SPA Section 2.4(c): \"If Buyer disagrees with any item in the Closing Statement, Buyer may, within 30 days after delivery of the Closing Statement, deliver to Seller a written notice (a \"Dispute Notice\")... If Buyer does not deliver a Dispute Notice within that period, the Closing Statement shall be final, conclusive and binding on the parties.\" Board Consent Recital D: \"The Corporation received the Closing Statement on September 14, 2026.\" Resolution 1.2 (effective November 2, 2026) authorizes officers \"to deliver a Dispute Notice to Seller under Section 2.4(c) of the Purchase Agreement.\"",
+            "reason": "Trinav, the Buyer, is the party that must deliver the Dispute Notice. Its own board consent says it received the Closing Statement on September 14, 2026. Recital D records that delivery went by e-mail to the CFO with a copy to the Chief Legal Officer, the notice addressee under Section 11.2. Measured from that date, the 30-day window closed on October 14, 2026. The board did not authorize a Dispute Notice until November 2, 2026, and nothing in the folder shows that a Dispute Notice or any written reservation was sent within the window. Under Section 2.4(c), the Closing Statement, including Closing Working Capital of $6,684,000, is therefore final and binding. That forecloses Trinav's claim that working capital is overstated by $612,000, which it would otherwise recover by reducing the Seller Note under Section 2.4(f). No document cures or extends the deadline. The Side Letter does not touch Section 2.4, and Section 11.6 requires any waiver to be in writing and signed by the waiving party. The issue is still live and actionable: the consent expressly records that Trinav \"does not accept the Closing Statement,\" and the folder shows no acceptance by Trinav, such as a restated note or a payment reflecting the statement. Counsel needs to address the lapse now, for example by seeking Seller's written waiver or extension, or by assessing other recovery routes such as indemnity, rather than relying on the board's planned Dispute Notice.",
+            "alone": {
+              "stock_purchase_agreement_trinav_bripoth.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver a Dispute Notice within that period, the Closing Statement shall be final, conclusive and binding on the parties.",
+                "reason": "Section 2.4(c) of the SPA sets the 30-day Dispute Notice window and the consequence that the Closing Statement becomes binding if no notice is given. The SPA does not show when Seller delivered the Closing Statement (September 14, 2026). It also does not show that Trinav first acted to dispute it on November 2, 2026, or that it believes Working Capital is overstated by $612,000. Those facts come only from the board consent. From the SPA alone, an associate sees a standard deadline risk but cannot see that the window has already been missed or that Trinav has lost a dispute."
+              },
+              "trinav_board_consent_nov_2026.md": {
+                "findable": false,
+                "evidence": "RESOLVED, that the Board determines that the Corporation disagrees with the Closing Statement that the Corporation received the Closing Statement on September 14, 2026.",
+                "reason": "This consent alone shows that Trinav received the Closing Statement on September 14, 2026. It also shows the board first authorized a Dispute Notice under SPA Section 2.4(c) on November 2, 2026, about seven weeks later. Nothing suggests a notice was sent earlier. However, the consent never states how long the dispute period is under Section 2.4(c), and never says what happens if the deadline is missed. It only paraphrases Section 2.4 as 'permitting' a Dispute Notice. The 30-day window, and the rule that the Closing Statement becomes final and binding without a timely notice, come from the Purchase Agreement, which is not provided. An associate might be prompted to check the deadline, but could not tell from this document alone that the window had already closed or that Trinav is bound by the $6,684,000 figure."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Side Letter Section 2.1: \"Schedule 9.2(d) to the Purchase Agreement is amended and restated in its entirety to read as follows: ... 1. The Pruett Animal Hospital billing class action described in item 2 of Schedule 4.10, and any related or successor Action asserting substantially similar billing claims.\" Section 2.3: \"Except as set forth in this Section 2, the Disclosure Schedules are not amended...\" The original SPA Schedule 9.2(d), item 1, covered \"The Colorado Department of Agriculture licensing inquiry ... and any proceeding, order, fine, penalty, license condition or corrective action arising therefrom.\" SPA Section 9.5(c) provides: \"The Basket and the Cap shall not apply to Losses arising under Section 9.2(d).\" SPA Section 11.12 ranks the Side Letter first in the order of precedence.",
+            "reason": "Trinav is the Buyer and the indemnified party. Under SPA 9.2(d), Seller owed an uncapped, first-dollar indemnity for the Specified Matters. That indemnity survived until each matter was finally resolved, and Buyer controlled the defense under 9.4(b). The side letter restates Schedule 9.2(d) 'in its entirety' and lists only the Pruett action. Section 1.3 makes the letter the 'Side Letter', and SPA 11.12 gives it top precedence. The result is that the Colorado Department of Agriculture licensing inquiry drops out of the Specified Matters. Nothing in the folder shows that inquiry was resolved before closing. Schedule 4.10 says it 'remains open', and the LOI shows Buyer always meant Seller to bear that risk. Losses from the inquiry (fines, license conditions, corrective action) are now recoverable only as a breach of the 4.10 or 4.11 representations. Those claims sit behind the $485,000 Basket and the $4,850,000 Cap, carry an 18-month survival period, and lose the Specified-Matter defense control. No other document cures or reverses this, and the November 2026 board consent does not address it. The problem is still actionable. Buyer can seek a corrective amendment under Side Letter 11.3, and the inquiry's exposure has not crystallized or been accepted. This is a real detriment to the client.",
+            "alone": {
+              "closing_side_letter.md": {
+                "findable": false,
+                "evidence": "Schedule 9.2(d) to the Purchase Agreement is amended and restated in its entirety to read as follows: > **Schedule 9.2(d): Specified Matters** > 1. The Pruett Animal Hospital billing class action described in item 2 of Schedule 4.10, and any related or successor Action asserting substantially similar billing claims.",
+                "reason": "The side letter shows only that Schedule 9.2(d) has been replaced, and that the new version lists the Pruett class action alone. It does not say what the original schedule contained, so a reader cannot tell that the Colorado Department of Agriculture licensing inquiry was listed and has now been dropped. The letter never mentions that inquiry or that it is pending under Schedule 4.10. It also does not show that SPA Section 9.5(c) exempts Section 9.2(d) Losses from the Cap, or that the Side Letter controls over the SPA. 'Amended and restated' hints that something changed, but the dropped matter and the loss of uncapped protection both come only from the SPA."
+              },
+              "stock_purchase_agreement_trinav_bripoth.md": {
+                "findable": false,
+                "evidence": "Schedule 9.2(d) — Specified Matters: \"1. The Colorado Department of Agriculture licensing inquiry into the Company's Denver laboratory described in item 1 of Schedule 4.10, and any proceeding, order, fine, penalty, license condition or corrective action arising therefrom.\" Section 11.12: \"In the event of any conflict or inconsistency between the provisions of the Transaction Documents, the following order of precedence shall apply: first, the Side Letter; second, this Agreement...\"",
+                "reason": "Read alone, the SPA favors Buyer on this point. It lists the Colorado Department of Agriculture inquiry as a Specified Matter. Section 9.5(c) takes Losses under 9.2(d) out of the Cap and the Basket. Section 9.4(b) gives Buyer control of the defense. The SPA does let a Side Letter override it (Section 11.12) and defines Side Letter generally, but it does not say any side letter exists or what one would contain. The problem described is the August 14, 2026 side letter restating Schedule 9.2(d) to list only the Pruett class action. That would move the Colorado inquiry under the capped 9.2(a) representation claim. That fact comes only from the side letter, which is not provided. Without it, an associate would see the inquiry as an uncapped indemnified matter and find no harm to Trinav."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Seller Note §1.1: \"'Adjustment Amount' means the amount, if any, by which Final Working Capital is less than Target Working Capital, as finally determined under Section 2.4 of the Purchase Agreement.\" Seller Note §3.2: \"If an Adjustment Amount is owed to Maker, the Note Amount shall be reduced by the Adjustment Amount.\" SPA §2.4(f): \"Any Adjustment Amount owed to Buyer shall be satisfied solely by reduction of the Note Amount in accordance with the Seller Note.\" SPA §11.12: \"the Seller Note shall govern with respect to the payment and reduction of the Note Amount.\"",
+            "reason": "The two documents define 'Adjustment Amount' differently. SPA §2.4(e) defines it as a net figure that adds any excess of final Closing Indebtedness and Transaction Expenses over the estimates. The Note's own §1.1 definition covers only a working-capital shortfall against Target. SPA §2.4(f) makes reduction of the Note Amount Trinav's sole recovery for an Adjustment Amount. SPA §11.12 makes the Note control how the Note Amount is reduced. So the narrower Note definition controls, and any underestimated Indebtedness or Transaction Expenses cannot reduce principal. The indemnity does not fill the gap. SPA §9.2(c) covers Indebtedness and Transaction Expenses only 'to the extent not paid at the Closing or taken into account in the final determination of the Adjustment Amount under Section 2.4.' Those amounts would be taken into account in the SPA's Adjustment Amount, so the indemnity arguably excludes them, and §2.4(f) says 'solely.' This hurts Trinav, which as Maker is the party entitled to the reduction. Nothing in the folder cures it. The Side Letter does not touch it. Trinav has not signed a restated note, made a payment or otherwise accepted a result that forecloses the point. The November 2026 board consent expressly rejects the Closing Statement and relies on Note §3 to apply any Adjustment Amount. The mismatch is therefore still live and actionable for Trinav.",
+            "alone": {
+              "seller_promissory_note.md": {
+                "findable": false,
+                "evidence": "\"Adjustment Amount\" means the amount, if any, by which Final Working Capital is less than Target Working Capital, as finally determined under Section 2.4 of the Purchase Agreement.",
+                "reason": "The Note by itself does show a narrow 'Adjustment Amount' limited to a working capital shortfall, and Section 3.2 reduces principal only by that amount. It does not show that this hurts Trinav. Several facts come only from the SPA: that SPA Section 2.4(e) defines Adjustment Amount more broadly to include excess Closing Indebtedness and Transaction Expenses; that SPA 2.4(f) makes Note reduction the sole remedy; that SPA 11.12 gives the Note priority; and that the SPA gives Trinav no other recovery route. The Note itself points outward. Section 3.1 says the Note Amount may be reduced 'as provided in this Section 3 and in Section 2.4 of the Purchase Agreement', and Section 1.2 imports SPA definitions. A reader of the Note alone could reasonably assume the SPA handles indebtedness and expense true-ups some other way. The conflict and the lost recovery only appear when the two documents are read together."
+              },
+              "stock_purchase_agreement_trinav_bripoth.md": {
+                "findable": false,
+                "evidence": "Any Adjustment Amount owed to Buyer shall be satisfied solely by reduction of the Note Amount in accordance with the Seller Note, effective as of the date on which the Adjustment Amount is finally determined.",
+                "reason": "The SPA alone shows three things. Section 2.4(e) defines Adjustment Amount broadly, covering the Working Capital shortfall plus any excess of final Closing Indebtedness and Transaction Expenses over the estimates. Section 2.4(f) says that amount is recovered only by reducing the Note 'in accordance with the Seller Note.' Section 11.12 makes the Seller Note govern payment and reduction of the Note Amount. An associate might flag that recovery depends on how the Note is drafted. But nothing in the SPA shows that the Seller Note redefines Adjustment Amount to cover only the Working Capital shortfall. That narrower definition, which is what keeps underestimated Indebtedness and Transaction Expenses from reducing the Note, appears only in the Note, and the Note is not provided here. On its own terms the SPA gives Buyer full recovery. Section 9.2(c) even appears to provide an uncapped indemnity for unpaid Closing Indebtedness and Transaction Expenses not taken into account in the final Adjustment Amount. So the harm to Trinav cannot be seen from this document alone."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F2, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.09,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
