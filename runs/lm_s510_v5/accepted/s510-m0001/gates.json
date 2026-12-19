@@ -1,0 +1,164 @@
+{
+  "matter_id": "s510-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "MSA §10.3(c) removes from the cap only \"(c) Losses arising from a Security Incident\". The MSA defines \"Security Incident\" as having \"the meaning given in the Quality Agreement\", and Quality Agreement §1.4 provides: \"'Security Incident' means any unauthorized acquisition of Customer Data from the production servers of the Stamind Auction Platform at Stamind's Secaucus, New Jersey data center.\"",
+            "reason": "Read together, the two documents leave the client, Trouvaix (the customer), mostly exposed on data breaches. The §10.3(c) carve-out reaches only an unauthorized acquisition from one set of production servers in Secaucus. SOW No. 1 §3.4 shows the most sensitive Customer Data goes elsewhere: Stamind captures title images and driver's license images on Field Tablets and stores them with a third-party cloud host, Northvale Cloud Services. A breach on a tablet, in transit, or at Northvale is therefore not a Security Incident. The MSA has no confidentiality or data-protection carve-out, and the gross negligence and wilful misconduct exception in §10.3(b) needs a higher fault standard. So most realistic breaches by the service provider, Stamind, fall back under the §10.2 cap of 12 months' fees. The §10.1 exclusion of consequential damages also applies, which would cover notification costs, regulatory fines and lost profits. No document cures the problem. Amendment No. 1 (November 2026) left Section 10 and the definition unchanged. The Quality Agreement can be amended only by signed writing. The issue is still actionable: the MSA continues, and Stamind will keep holding Customer Data through the SOW No. 1 transition period to March 31, 2027 and the related data exports. Sections 8 and 10 also survive termination, so the cap will govern any breach claim. Trouvaix can still seek an amendment, or press its position, before data is returned and destroyed.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"Security Incident\" has the meaning given in the Quality Agreement. ... 10.3 Exceptions. The exclusions and limitations in Sections 10.1 and 10.2 shall not apply to: ... (c) Losses arising from a Security Incident",
+                "reason": "From the MSA alone, an associate can see three things. Section 10.3(c) takes 'Losses arising from a Security Incident' out of the 12-month-fees cap. The term is defined only by cross-reference to the Quality Agreement. There is no separate carve-out for breach of Section 8 (confidentiality and data security). A careful reader might note that the scope of the carve-out depends on another document. On its face, though, the carve-out looks favourable to Trouvaix: it covers Security Incidents without qualification, and Customer Data is defined broadly to include title images and driver's license images. What the MSA does not show is the actual problem. That problem comes from two other documents. First, Quality Agreement Section 1.4 limits 'Security Incident' to unauthorized acquisition from production servers at Stamind's Secaucus data center. Second, SOW No. 1 Section 3.4 shows that sensitive images are captured on field tablets and stored with a third-party cloud host, which puts most realistic breaches outside that definition. Without those documents, nothing here shows that the carve-out is hollow or that data breach losses would fall back under the cap to Trouvaix's detriment."
+              },
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "1.4 Security Incident. \"Security Incident\" means any unauthorized acquisition of Customer Data from the production servers of the Stamind Auction Platform at Stamind's Secaucus, New Jersey data center.",
+                "reason": "Read alone, this document shows a narrow definition of 'Security Incident'. It covers only acquisition from the Secaucus production servers. The document also shows that Customer Data lives elsewhere: on Field Tablets (Section 7.4), in transit (Section 7.3), and with Subcontractors (Section 7.7). So an associate could tell that breaches in those places fall outside the defined term. But here the term is used only for operational duties: notification, investigation and remediation (Section 8). Nothing in this document links the term to liability, a damages cap, or any carve-out from a cap. Nothing shows that a narrow definition costs Trouvaix money. The harm depends on facts found only in the MSA: Section 10.3(c) relies on this definition to carve 'Losses arising from a Security Incident' out of the 12-month-fees cap, and the MSA has no confidentiality carve-out to catch other breaches. Without the MSA, the definition reads as a gap in notification scope, not as a cap on the client's recovery for data breaches."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Service Level Schedule §4.2: \"Trouvaix may terminate the affected SOW for a Chronic SLA Failure only by written notice delivered within forty-five (45) days after the end of the Measurement Quarter in which the Chronic SLA Failure occurred. If not exercised in time, the right to terminate for that Chronic SLA Failure lapses.\" Notice letter dated September 15, 2026, ¶2.2: \"Trouvaix hereby terminates SOW No. 1 in its entirety. The termination is for the Chronic SLA Failure at the Allentown, Pennsylvania Auction Site in the Measurement Quarter running April 1, 2026 through June 30, 2026.\"",
+            "reason": "The problem is present and still actionable for Trouvaix. The Measurement Quarter ended June 30, 2026, so the 45-day window under §4.2 closed on August 14, 2026. Trouvaix delivered its notice on September 15, 2026, about a month late. Under §4.2 the right to terminate for that Chronic SLA Failure had already lapsed, so the notice rests on an expired right. Nothing in the folder cures the defect. Amendment No. 1 (November 9, 2026) amends only the MSA and leaves the Service Level Schedule unchanged under its ¶11.2. Nothing shows Stamind accepting the termination or Trouvaix withdrawing it. The waiver language in §9.4 and MSA §17.7 does not revive a lapsed contractual window. The termination is set to take effect on December 31, 2026, which is after the latest date in the folder. Trouvaix therefore still faces a live risk: Stamind could challenge the termination as invalid, or treat Trouvaix's cessation of the SOW as a wrongful termination or repudiation, with Fees for the remaining term at stake. Trouvaix needs to address this now, for example by relying on another ground such as a later quarter's failures or MSA §12.3 cause, or by negotiating with Stamind.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "Trouvaix may terminate the affected SOW for a Chronic SLA Failure only by written notice delivered within forty-five (45) days after the end of the Measurement Quarter in which the Chronic SLA Failure occurred. If not exercised in time, the right to terminate for that Chronic SLA Failure lapses.",
+                "reason": "The schedule alone sets out the 45-day notice window and says the termination right lapses if not used in time. That is a risk worth flagging, but it is generic. The schedule does not show that Trouvaix gave any termination notice. It does not show which quarter the Chronic SLA Failure fell in, or when a notice was delivered. Those facts (the September 15, 2026 letter citing the April–June 2026 quarter) come only from the termination letter, which I do not have. Without it, an associate cannot tell that the window closed before Trouvaix acted, or that Trouvaix's termination is out of time and harms it."
+              },
+              "trouvaix_notice_letter_sept2026.md": {
+                "findable": false,
+                "evidence": "Accordingly, under Section 4.1 and Section 4.2 of the Service Level Schedule and Section 12.5 of the Agreement, Trouvaix hereby terminates SOW No. 1 in its entirety. The termination is for the Chronic SLA Failure at the Allentown, Pennsylvania Auction Site in the Measurement Quarter running April 1, 2026 through June 30, 2026.",
+                "reason": "The letter shows when the notice was given (September 15, 2026) and that the failure quarter ended June 30, 2026, so the notice came about 2.5 months after the quarter closed. It also cites Section 4.2 of the Service Level Schedule. It does not say what Section 4.2 requires. It never mentions a 45-day deadline or any time limit on giving termination notice, and nothing else in it suggests a deadline was at risk. To see that the right had lapsed by August 14, 2026, a reader needs the schedule's 45-day window and its lapse rule, which are only in the Service Level Schedule. From this letter alone, a careful associate could not tell that the termination was out of time."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "MSA §15.2: \"A Change of Control of a party shall be deemed an assignment of this Agreement by that party for purposes of Section 15.1. Any consent required under Section 15.1 or this Section 15.2 shall be effective only if given in a writing signed by an authorized officer of the consenting party that expressly states that it constitutes such consent.\" Amendment No. 1, Recital B: \"Trouvaix has informed Stamind that, on October 20, 2026, Trouvaix Holdings Corp., the sole member of Trouvaix, entered into an agreement to sell one hundred percent (100%) of the membership interests of Trouvaix to Dellacort Remarketing Partners, L.P. ... The closing of the Transaction is expected to occur on or about January 15, 2027.\" Amendment ¶2.1: \"Stamind acknowledges that Trouvaix has informed it of the Transaction described in Recital B.\"",
+            "reason": "The problem is present and still actionable for Trouvaix. Dellacort is a new Person acquiring 100% of Trouvaix's equity, so the sale is a Change of Control under §1.1. Section 15.2 deems it an assignment under §15.1. Trouvaix's only Permitted Transferees are its own wholly owned subsidiaries, which does not cover an acquisition by an outside buyer, so Stamind's prior written consent is needed. That consent counts only if it is signed by an authorized Stamind officer and expressly states that it is a consent. Amendment No. 1 does not meet that test. Recital B and ¶2.1 merely record that Stamind was informed of the Transaction, and ¶2.2 only provides for continued performance. Nothing describes the acknowledgment as a consent under §15.1/15.2, and no other document in the folder gives one. Under §15.3, closing without consent would make the deemed assignment void and a material breach. Stamind could then terminate the MSA and all SOWs immediately, with no cure period. That would expose Trouvaix to losing the MSA and the transition assistance it requested through March 31, 2027 after the SOW No. 1 termination. Closing is expected on or about January 15, 2027, which is after the latest date in the folder. Trouvaix can therefore still obtain a compliant written consent before closing.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "15.2 Change of Control. A Change of Control of a party shall be deemed an assignment of this Agreement by that party for purposes of Section 15.1. Any consent required under Section 15.1 or this Section 15.2 shall be effective only if given in a writing signed by an authorized officer of the consenting party that expressly states that it constitutes such consent.",
+                "reason": "The MSA alone sets out the mechanism. Section 15.2 treats a Change of Control as an assignment. Under the Permitted Transferee definition, Trouvaix's exception covers only its wholly owned subsidiaries. Section 15.2 requires an express signed consent, and Section 15.3 makes an unconsented assignment void, a material breach and grounds for immediate termination. These terms are mutual, ordinary drafting and are not harmful to the client in themselves. The MSA does not show that any sale of Trouvaix is pending, who the buyer is (Dellacort, an outside party), the timing, or whether consent has or has not been given. All of that comes from Amendment No. 1. Without it, an associate could only point to a general risk if Trouvaix were ever sold, not an actual unmet consent requirement that harms the client."
+              },
+              "amendment_no1_msa.md": {
+                "findable": false,
+                "evidence": "Recital B: \"on October 20, 2026, Trouvaix Holdings Corp., the sole member of Trouvaix, entered into an agreement to sell one hundred percent (100%) of the membership interests of Trouvaix to Dellacort Remarketing Partners, L.P. (the \"Transaction\"). The closing of the Transaction is expected to occur on or about January 15, 2027.\" Paragraph 2.1: \"Stamind acknowledges that Trouvaix has informed it of the Transaction described in Recital B.\"",
+                "reason": "The amendment shows that Trouvaix is being sold outright, with closing expected on or about January 15, 2027. It also shows that Stamind only 'acknowledges' being told about the sale and never states that it consents. Nothing in the amendment says a change of control needs Stamind's consent. It does not treat a change of control as an assignment, limit Trouvaix's Permitted Transferees to its subsidiaries, require consent to be express and in writing, or make an unconsented transfer void and a material breach giving Stamind a termination right. Paragraph 11.2 simply ratifies the MSA without describing Section 15. An associate might suspect there is a change-of-control clause, but could not see from this document that consent is required or that its absence exposes Trouvaix to termination. Those elements come only from MSA Sections 15.1–15.3."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Paragraph 3.1: \"Trouvaix shall defend, indemnify and hold harmless the Stamind Indemnitees from and against all Losses arising from Title Claims, including Losses caused by Stamind's negligence.\" Paragraph 3.3: \"Sections 10.1 and 10.2 of the Agreement shall not apply to Trouvaix's obligations under this Paragraph 3.\" Paragraph 3.5: \"This Paragraph 3 survives the expiration or termination of the Agreement, SOW No. 1 and this Side Letter for all Processed Vehicles.\"",
+            "reason": "Trouvaix, the client, is the party giving this indemnity, so the exposure falls on it. The indemnity runs to Stamind, the vendor paid to do the title work, and expressly covers losses caused by Stamind's own negligence. It reaches every consignor, buyer or DMV claim about title, liens or odometer statements on any Processed Vehicle. Paragraph 3.3 switches off the MSA damages exclusion (Section 10.1) and the liability cap (Section 10.2) for this obligation. Under MSA Section 2.3(a), a signed side letter that expressly references the Section it modifies ranks above the MSA, so the cap cannot be relied on. Paragraph 3.4 offers no real offset: it gives Stamind only a free re-do of the corrective paperwork, not a duty to bear the loss. The MSA's own allocation runs the other way, since Stamind warrants its Services, must comply with odometer law (Sections 9.2 and 14.4), and gives no title indemnity. Nothing in the folder cures or limits this. The September 2026 termination notice instead confirms that Paragraph 3 continues to apply after termination. Because the indemnity survives termination for all Processed Vehicles, it remains a live, uncapped exposure. Trouvaix can still raise it in the transition arrangements, in a further amendment, or in reliance on the parent guaranty, and it is also relevant to disclosure in the pending Dellacort sale."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 1.1: \"'Permitted Transferee' means (a) with respect to Trouvaix, any wholly owned subsidiary of Trouvaix; and (b) with respect to Stamind, any Affiliate of Stamind or any Person that acquires all or any part of the assets of Stamind.\" Section 15.1: \"...except that either party may, without such consent, assign this Agreement in its entirety, together with all SOWs then in effect, to a Permitted Transferee upon written notice to the other party...\"",
+            "reason": "Section 15.1 reads as a mutual consent requirement, but the Section 1.1 definition it relies on is lopsided. Trouvaix may assign without consent only to its own wholly owned subsidiaries. Stamind may assign to any Affiliate or to anyone who acquires even a part of its assets. Stamind could therefore engineer an assignment to almost anyone, on notice alone. The 'Competitor' definition is used only in Sections 8.5 and 14.2. It does not exclude Competitors from being Permitted Transferees, so the MSA and its access to Trouvaix's Customer Data could pass to a rival auction operator. Nothing else in the folder cures this. Amendment No. 1 leaves Sections 15.1 and 1.1 unchanged on this point. The Side Letter and the Parent Guaranty do not restrict transferees. The guaranty only follows assignments by Trouvaix. The problem is still actionable. The termination notice ends only SOW No. 1, and states that the MSA 'remain[s] in effect'. Transition Services run to March 2027, the Initial Term runs to February 2028, and any later SOW would be exposed too. Trouvaix is mid-transaction under Amendment No. 1, which makes this a natural point to renegotiate."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F3, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.048,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

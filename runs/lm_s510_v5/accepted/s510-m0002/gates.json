@@ -1,0 +1,146 @@
+{
+  "matter_id": "s510-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 5,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 10.2: \"Customer shall defend, indemnify and hold harmless Licensor, its Affiliates and their respective officers, directors, employees and agents ... from and against all third-party claims, suits and proceedings, and all resulting damages, judgments, settlements, fines, penalties, costs and expenses (including reasonable attorneys' fees), arising out of or relating to use of the Software by Customer or any Authorized User, regardless of the cause.\" Section 11.4(a): \"The limitations and exclusions in Sections 11.1 and 11.3 do not apply to: (a) either party's obligations under Section 10;\"",
+            "reason": "Vapax is the indemnifying party under Section 10.2. The indemnity covers all third-party claims arising from any use of the Software, \"regardless of the cause.\" It does not exclude claims caused by Software defects, Kamer's negligence or Kamer's breach. Section 11.4(a) takes all Section 10 obligations outside the cap and the exclusion of indirect damages. The carve-out is worded as mutual, but Kamer's own indemnity in Section 10.1 covers only IP infringement, so in practice the uncapped exposure falls on Vapax. A patient claim caused by a charting or imaging defect in Kamer's software would be uncapped Vapax liability. The 'Security Incident' carve-out in 11.4(b) does not cure this. The Side Letter, the Order Form and the term sheet also do not cure it; the term sheet left other indemnities open, and only the IP indemnity was agreed. The term sheet mentions nothing like a broad Customer indemnity, so the provision is not an agreed or harmless allocation. The agreement is in its Initial Term (signed March 2026, folder dated December 2026), and Vapax has not accepted any result under this clause. Vapax can still raise the point, for example by seeking an amendment under Section 17.11 or relying on it in any dispute over a claim."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "DPA Section 11.1: \"This DPA, and any dispute, claim or controversy arising out of or relating to this DPA or the Processing of Customer Data, is governed by and will be construed in accordance with the laws of the State of New York.\" DPA Section 11.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York for any action or proceeding arising out of or relating to this DPA or the Processing of Customer Data.\" Compare License Agreement Section 17.1: \"governed by ... the laws of the State of Delaware ... Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in Wilmington, Delaware for any action or proceeding arising out of or relating to this License Agreement.\"",
+            "reason": "The DPA forms part of the 'Agreement'. It sets New York law and exclusive New York County courts for any dispute relating to the DPA or to Processing of Customer Data. The License Agreement, the Quality Agreement, the Side Letter and the Parent Guaranty all set Delaware law and exclusive Wilmington courts. Section 17.3(a) of the License Agreement gives the DPA precedence on personal-data matters, so it entrenches the New York clause rather than curing the conflict. No document reconciles the two clauses: the Side Letter amends only DPA Section 1.1. Vapax is the party that would bring claims after a breach, for example Security Incident damages uncapped under LA Section 11.4(b), reimbursement under LA Section 7.6, and guaranty enforcement. Those claims could face competing 'exclusive' forums and different governing laws, which invites forum fights and split litigation. The contracts are in force, so the problem can still be fixed by amendment and is actionable."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "License Agreement §11.4(b) lifts the cap only for \"damages arising from a Security Incident,\" and §1 provides that \"'Security Incident' has the meaning given to it in the DPA, as amended from time to time.\" Side Letter §2.1 replaces DPA §1.1 with: \"'Security Incident' means any breach of security leading to the accidental or unlawful destruction, loss or alteration of, or unauthorized disclosure of or access to, Customer Data within Licensor's production environment.\"",
+            "reason": "The License Agreement takes its definition from the DPA 'as amended from time to time.' The Side Letter, signed by both parties as a DPA amendment under DPA §12.2, therefore narrows the cap carve-out in License Agreement §11.4(b). The original DPA §1.1 covered breaches at Licensor 'or any Subprocessor.' The replacement covers only Licensor's production environment. Breaches in backup, disaster recovery or Subprocessor environments now fall back under the 12-month-fees cap in §11.3. The confidentiality carve-out in §11.4(d) does not fill the gap, because §8.1 excludes Customer Data from Confidential Information. Licensor bears the exposure: it is responsible for Subprocessors under DPA §4.5 and reimburses breach costs under §7.6. So the narrowing shifts uncapped breach risk away from Kamer and onto Vapax. The change is presented as a 'conforming' terminology fix, and DPA §5.1 notification still reaches Subprocessors, so the narrowing is easy to miss. It matters now. The November 20, 2026 notice moves all backups and disaster recovery, covering every category of patient data, to Granitefield, a non-affiliated Subprocessor outside the production environment. Its objection window runs 30 days from receipt and is still open. Nothing shows Vapax knowingly accepted capped liability for Subprocessor breaches. Vapax can raise this in a Subprocessor objection or by seeking an amendment, so the issue is real and actionable.",
+            "alone": {
+              "vapax_kamer_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "\"Security Incident\" has the meaning given to it in the DPA, as amended from time to time.",
+                "reason": "On its own, the License Agreement sets up the mechanism. Section 1 imports the DPA definition of Security Incident 'as amended from time to time.' Section 11.4(b) carves damages arising from a Security Incident out of the 12-month-fees cap. Section 8.1 excludes Customer Data from Confidential Information, so the confidentiality carve-out in 11.4(d) cannot cover data breaches. A careful associate could see that the scope of the uncapped data-breach exposure depends entirely on an external definition that can change. That is only a general drafting risk, not the specific harm. This document does not show: what the DPA definition says; the side letter amendment that narrows it to breaches within Licensor's production environment; or the appointment of a backup-hosting Subprocessor. Without those, nothing here shows that Subprocessor or backup breaches actually fall back under the cap, so the concrete problem cannot be identified from this document alone."
+              },
+              "kamer_side_letter.md": {
+                "findable": false,
+                "evidence": "\"1.1 Security Incident. \"Security Incident\" means any breach of security leading to the accidental or unlawful destruction, loss or alteration of, or unauthorized disclosure of or access to, Customer Data within Licensor's production environment.\"",
+                "reason": "Read alone, the side letter shows that Section 2 replaces DPA Section 1.1 with a 'Security Incident' definition limited to breaches 'within Licensor's production environment.' It presents this as a terminology-only conforming change. An associate could notice that the defined term got narrower. Nothing in the side letter, however, says what turns on that term. It does not mention the liability cap, the Section 11.4(b) carve-out for damages arising from a Security Incident, or the License Agreement's definition picking up the DPA term 'as amended from time to time.' It also does not show that Customer Data is excluded from Confidential Information. Nor does it show the prior DPA definition covering Subprocessors, or that DPA Section 5.1 notification still covers Subprocessors. The real harm is that breaches at a Subprocessor or in backups fall back under the 12-month-fees cap, and that only appears once the License Agreement (and the DPA) are read with this letter. The narrowing is visible here, but not the cap problem or its harm to Vapax."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Order Form §2.1: \"'Authorized User' means an individual who is a dentist, dental hygienist or dental assistant, who holds a current state license, certification or registration required to practice in that capacity in the state in which the relevant Licensed Site is located, and who is employed by Customer at a Licensed Site.\" License Agreement §17.3(b): \"the Order Form, with respect to the scope of the license, quantities and Fees, including the Software modules, the Licensed Sites, and the number and categories of Authorized Users\" takes precedence over \"(c) this License Agreement.\" License Agreement §3.2: \"Any access to or use of the Software by a person who is not an Authorized User constitutes a material breach of this Agreement.\"",
+            "reason": "The problem is present and actionable for Vapax.\n\n1. **The two definitions conflict.** The Order Form defines Authorized User only as licensed or registered clinical staff employed at a Licensed Site. The License Agreement defines it as any employee or contractor Customer authorizes.\n\n2. **The Order Form wins.** Section 17.3(b) of the License Agreement expressly gives the Order Form precedence on the \"categories of Authorized Users.\" The narrow definition therefore governs who may use the Software under the License Agreement §2.1 grant. It is not limited to its own document: Order Form §2.5 also ties the §15.6 license verification to \"the Authorized Users described in this Section 2.\"\n\n3. **Many intended users fall outside it.** The term sheet (§4.3) shows Vapax's users were meant to include:\n   - front-desk and scheduling staff;\n   - central billing and administrative personnel;\n   - its outsourced revenue-cycle contractor.\n   \n   None of them is a licensed dentist, hygienist or assistant employed at a Licensed Site.\n\n4. **The consequences fall on Vapax.** Under License Agreement §3.2, the obligation to keep non-Authorized Users out is Vapax's, and any use by them is a material breach. That exposes Vapax to:\n   - termination for cause under §13.3;\n   - an uncapped indemnity under §10.2;\n   - true-up demands through the §15.6 verification.\n   \n   The no-per-user-fee language in Order Form §2.2 covers only Authorized Users, so it does not cure the problem.\n\n5. **Nothing in the folder fixes it.** No document amends the definition or waives the issue. The contract runs through 2029, and the issue can still be fixed by amendment.",
+            "alone": {
+              "order_form.md": {
+                "findable": false,
+                "evidence": "\"Authorized User\" means an individual who is a dentist, dental hygienist or dental assistant, who holds a current state license, certification or registration required to practice in that capacity in the state in which the relevant Licensed Site is located, and who is employed by Customer at a Licensed Site.\" (Section 2.1); see also Section 2.5: \"The annual license verification under Section 15.6 of the License Agreement will be measured against the Licensed Sites listed in Order Form Annex A and the Authorized Users described in this Section 2.\"",
+                "reason": "The Order Form alone shows a narrow Authorized User definition. It leaves out front-desk staff, billing personnel and contractors, even though the licensed modules include Scheduling and Billing. Section 2.5 hints that license verification will be measured against that definition. It does not show the rest of the problem. It does not show that the License Agreement defines Authorized User more broadly, so there is no conflict visible here. It does not show that License Agreement Section 17.3 makes the Order Form control on categories of users, so the narrow definition wins. It does not show that the Section 2.1 license grant is limited to Authorized Users. And it does not show that Section 3.2 makes access by anyone else a material breach. On its own, Section 2 reads as a fee and seat provision, since Section 2.2 is site-based with no user limit. The harm, meaning unlicensed use by non-clinical staff and a ground to terminate or charge true-up fees, depends on terms that appear only in the License Agreement."
+              },
+              "vapax_kamer_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "\"Authorized User\" means any employee or contractor of Customer whom Customer authorizes to use the Software. ... (b) the Order Form, with respect to the scope of the license, quantities and Fees, including the Software modules, the Licensed Sites, and the number and categories of Authorized Users;",
+                "reason": "Read alone, this License Agreement defines Authorized User broadly, as any employee or contractor Customer authorizes. That definition covers Vapax's front-desk staff, billing personnel and outsourced contractors, so there is no problem on its face. Section 17.3(b) gives the Order Form priority on the 'number and categories of Authorized Users', and Section 3.2 makes access by non-Authorized Users a material breach. Together these show a possible avenue for narrowing, and a careful associate might note it as something to check. The actual harm depends entirely on the Order Form's definition limiting Authorized Users to licensed dentists, hygienists and assistants. That definition is not in this document. Without it, nothing here shows that Vapax's non-clinical staff or contractors are excluded."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F4, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.072,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
