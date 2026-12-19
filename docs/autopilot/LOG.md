@@ -932,3 +932,9 @@ Dated, append-only. One entry per iteration.
   reuses it on the next try; `label_task` removes it after labelling; the name keeps it out of batch commits. Test
   added, 182 passed, CI green. Takes effect from the next batch (seeds 133-140).
 - Lab mate: order for 516-523 posted 02:28, not started yet. No ltg pods or jobs in ecepxie.
+- Moved from STATE.md (finished):
+  - **(ended) Batch 112-124** (PID 59988): seed 112 relabelled (27f60b9: s112-m0002 accepted, unsolved 0.00; referee 1 of 1
+    clean, the always-failed criterion a genuine miss); seed 113 2 of 3 (a8fe08d); killed at seed 114 try 1 (hold).
+    v5 tasks: 36 + 1 (s112) + 2 (s113) = 39.
+  - **2026-12-18 21:22: batch resumed after a second session-limit wait**: seeds 128 and 129 done 3 of 3 each
+    (e268c36, c3b16ac), seed 130 try 1 running, labels of s126 and s127 running. On AC, 100%.

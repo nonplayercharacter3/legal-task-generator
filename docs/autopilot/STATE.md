@@ -37,8 +37,6 @@ agent. Full definition of done: PROMPT.md.
   solver attempt on every try, and each try redid all 3 attempts (about 50 min). PR #97 (47efc19) keeps finished solves
   for the retry; the running batch has the old code loaded, so it helps from seed 133. Worst case ends about 19:00.
 - **2026-12-19 08:35:** batch 119,125-132 generation all done; labelling s131 (m0001 try 3) and s132 left.
-- **2026-12-18 21:22: batch resumed after a second session-limit wait**: seeds 128 and 129 done 3 of 3 each
-  (e268c36, c3b16ac), seed 130 try 1 running, labels of s126 and s127 running. On AC, 100%.
 - **M5 v5 batch seeds 119, 125-132** (PID 70481, log `runs/batch_v5_s119-132.log`, started 2026-12-17 16:10, expected
   end about 2026-12-18 05:00): resumes s119-m0003, labels and referees s119, then 125-132. Same flags as before:
   `--config configs/pilot_generate_v5.toml --out-pattern 'runs/pilot{seed}_v5' --label-config configs/pilot_nrp_solver.toml
@@ -47,9 +45,6 @@ agent. Full definition of done: PROMPT.md.
   s122-m0003 referee stayed in error): 26 accepted, labels 0.00: 12, 0.33: 8, 0.67: 3, 1.00: 1 (s119 not labelled).
   **s122-m0003 and s127-m0003 have no referee verdict:** Opus's safeguards refuse their referee prompt every time (`[reasoning_extraction]`, reproduced by hand); since PR #96 (059b6f8) a refusal is cached as `refused` and the run's other tasks still get their drops (s122 rerun: no drops due). Not rephrasing around it. Old note:
   so its criteria stay as labelled. One case; if refusals recur, make `_referee` stop retrying on that message.
-- **(ended) Batch 112-124** (PID 59988): seed 112 relabelled (27f60b9: s112-m0002 accepted, unsolved 0.00; referee 1 of 1
-  clean, the always-failed criterion a genuine miss); seed 113 2 of 3 (a8fe08d); killed at seed 114 try 1 (hold).
-  v5 tasks: 36 + 1 (s112) + 2 (s113) = 39.
 - **M6 (b) stopped, not running.** Try 6 got an A100 at 2026-12-14 00:10 after about 40 h Pending (so the cluster can
   schedule it; the two-day rule is not hit), but the laptop slept on battery right after, the script's model-list wait
   ran out across the sleep, and it printed "adapter not served" at 01:11 and deleted the pod (log
