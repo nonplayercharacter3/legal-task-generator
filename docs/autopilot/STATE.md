@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-18 16:25, autopilot iteration 100.
+Last updated: 2026-12-18 21:35, autopilot iteration 101.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -27,14 +27,14 @@ agent. Full definition of done: PROMPT.md.
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
-- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 78 accepted folders (ours s97-s127, lab mate 508-510; s119, s125-s127 labels running/next). Next level 1 audit and level 2 stats at 89
+- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 89 accepted folders (ours s97-s129, lab mate 508-512). Level 2 at 89 PASSES (2026-12-18, LOG). Level 1 audit at 89: after batch 119,125-132 ends (Opus-heavy; one heavy job at a time)
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **2026-12-18 16:25: batch hit the Claude session limit at 14:18** (resets 16:20) and waits on its own: seed 128
-  try 1 ended 3 of 3 in error (limit), labels of s119-m0003 and s125 paused. Seed 127 done 2 of 3 (580da0c). On AC, 100%.
+- **2026-12-18 21:22: batch resumed after a second session-limit wait**: seeds 128 and 129 done 3 of 3 each
+  (e268c36, c3b16ac), seed 130 try 1 running, labels of s126 and s127 running. On AC, 100%.
 - **M5 v5 batch seeds 119, 125-132** (PID 70481, log `runs/batch_v5_s119-132.log`, started 2026-12-17 16:10, expected
   end about 2026-12-18 05:00): resumes s119-m0003, labels and referees s119, then 125-132. Same flags as before:
   `--config configs/pilot_generate_v5.toml --out-pattern 'runs/pilot{seed}_v5' --label-config configs/pilot_nrp_solver.toml
@@ -80,7 +80,7 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. M5: when batch 119,125-132 ends, chain the next 8 seeds (133-140) with the same flags; generation at night, M6 (b)
+2. M5: when batch 119,125-132 ends, run the level 1 audit (10 random v5 tasks, after drops), then chain the next 8 seeds (133-140) with the same flags; generation at night, M6 (b)
    LAB chunks in a daytime gap between batches (one heavy Opus job at a time). Level 1 audit and level 2 stats at 89 v5 tasks.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
@@ -148,6 +148,6 @@ agent. Full definition of done: PROMPT.md.
 - Done: v2 batch seeds 500-507, 20 of 24 accepted (his comment on #36, 2026-11-21 02:41 PST). Seed 500 via PR #45;
   501-507 sat on his branch with no PR because `ltg batch` cached the first PR as open: autopilot opened and merged
   PR #46, fixed the tool in PR #47, told him on #36. Order of 2026-11-21 (label 500-507) never started.
-  Current order (2026-12-14 11:21, main ab4b66b): v5 batch seeds 508-515 (started 2026-12-18 00:17 PST, PID 17813 on his machine; PR #91 seed 508, PR #92 seed 509 merged 8435846, PR #93 seed 510 (3 of 3) merged 4600a30; s509-m0001 `issue_check` correct, I5 findable from the APA alone, 2026-11-17 class), `runs/lm_s{seed}_v5`, `--no-label`,
+  Current order (2026-12-14 11:21, main ab4b66b): v5 batch seeds 508-515 (started 2026-12-18 00:17 PST, PID 17813 on his machine; PR #91 seed 508, PR #92 seed 509 merged 8435846, PR #93 seed 510 (3 of 3) merged 4600a30, PR #94 seeds 511 (3 of 3) and 512 (2 of 3; s512-m0002 `consistency` correct, the guaranty's Products adds spare parts and accessories, F10) merged 111316f; 513-515 still running; s509-m0001 `issue_check` correct, I5 findable from the APA alone, 2026-11-17 class), `runs/lm_s{seed}_v5`, `--no-label`,
   `--branch lm/v5-s508-515`; test-run on the fake backend in a scratch clone first.
   When he is done, post his next order in the same iteration (PROMPT.md "Never leave him idle").

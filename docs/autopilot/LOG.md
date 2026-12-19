@@ -905,3 +905,8 @@ Dated, append-only. One entry per iteration.
 ## 2026-12-18 16:25, iteration 100
 - Batch 119,125-132 (PID 70481) hit the Claude session limit at 14:18 (resets 16:20); seed 128 try 1 3 of 3 in error, labels of s119-m0003 and s125 paused; the batch waits and resumes by itself.
 - Lab mate PR #93 (seed 510, 3 of 3 accepted, run-output rule followed, CI green) merged 4600a30. v5 accepted folders: 78.
+
+## 2026-12-18 21:35, iteration 101
+- Batch 119,125-132 (PID 70481) waited out a second session limit and resumed 21:22: seeds 128, 129 3 of 3 each; seed 130 try 1 and labels of s126, s127 running.
+- Lab mate PR #94 (seeds 511 3 of 3, 512 2 of 3; run-output rule followed, CI green) merged 111316f. s512-m0002 `consistency`, correct: the parent guaranty's Products definition adds spare parts, accessories and firmware to F10 (meaning-changing added detail). His seeds 513-515 still running.
+- v5 accepted folders: 89. Level 2 (`scripts/dataset_stats.py`, 89 v5 tasks, no model calls): documents median 8 (pass), folder words median 39,135 (pass), instruction words median 72 (pass), naming every file 0% (pass), two-document problems 274 of 452 = 61% (pass), industries 30 (pass), checklist median 12 (soft miss, as in M4). Labelled 67 of 89: all-pass 28.4%, items 89.5%. Level 1 audit at 89 deferred until the batch ends (one heavy Opus job at a time).
