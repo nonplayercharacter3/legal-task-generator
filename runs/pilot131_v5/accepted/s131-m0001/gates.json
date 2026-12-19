@@ -1,0 +1,184 @@
+{
+  "matter_id": "s131-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 0,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Agreement Section 12.3: \"The limitations in Section 12.1 shall not apply to amounts payable under Section 11...\" DPA Section 7.2: \"Distributor shall defend, indemnify and hold harmless Supplier... The indemnity in this Section 7.2 shall be deemed an indemnity obligation arising under Section 11 of the Agreement.\"",
+            "reason": "Section 11 of the Agreement contains only Supplier indemnities. On its own, the Section 12.3 carve-out from the 12-month cap therefore helps Traideis. DPA Section 7.2 changes that. It deems Traideis's indemnity for data breaches, SHIELD Act enforcement and Grower claims to be an obligation \"arising under Section 11\". Read together, the two provisions take that indemnity outside the Section 12.1 cap, so Traideis's exposure under it is uncapped. Traideis is the indemnitor, so the risk falls on the client. The Section 19.2 precedence clause does not cure this, because the documents do not conflict: the DPA adds to Section 11, and Section 12.3 exempts Section 11 from the cap. No amendment or other document in the folder addresses the point. Amendment No. 1 does not touch Sections 11 or 12, and the DPA can still be amended under Section 19.3. The issue is therefore present and still actionable.",
+            "alone": {
+              "distribution_agreement.md": {
+                "findable": false,
+                "evidence": "The limitations in Section 12.1 shall not apply to amounts payable under Section 11",
+                "reason": "Read alone, this Agreement's Section 11 contains only Supplier indemnities: Section 11.1(a) covers IP infringement and Section 11.1(b) covers unapproved traits and adventitious presence. The Section 12.3 carve-out from the 12-month cap therefore helps Traideis by leaving Loumal's indemnity uncapped. Section 10.7 and Section 19.1 do bring the DPA into the Agreement, but they say nothing about a Traideis indemnity or about anything being deemed to arise under Section 11. The harm depends on DPA Section 7.2, which treats Traideis's data-breach indemnity as a Section 11 obligation and so places it outside the cap. That provision is in the Addendum, which was not provided, so this document alone does not show any uncapped exposure for Traideis."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "The indemnity in this Section 7.2 shall be deemed an indemnity obligation arising under Section 11 of the Agreement.",
+                "reason": "On its own, the Addendum shows three things. Traideis gives a broad data-breach indemnity, including SHIELD Act and AG investigations and grower claims. That indemnity is deemed to arise under Section 11 of the Agreement. The Addendum itself has no liability cap. It does not show that the Agreement's cap in Section 12.1 is carved out for amounts payable under Section 11 by Section 12.3. Without the Agreement, the deeming language reads as ordinary incorporation drafting that would, if anything, bring the indemnity into the Agreement's indemnity procedures and limits. The fact that makes the indemnity uncapped is the Section 12.3 carve-out, and that sits only in the document not provided. A careful associate might query what Section 11 does, but could not see from this document alone that the indemnity is unlimited."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Agreement §1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Service Level Schedule.\" Agreement §6.2: \"Supplier shall ensure that all Products ordered under an accepted Purchase Order are Delivered by the last day of the Delivery Window...\" Agreement §6.3: \"Title and risk of loss pass to Distributor upon Delivery.\" Service Level Schedule §1.3: \"'Delivered' means, in respect of any Products, that the Products have been tendered to Distributor's designated carrier at Supplier's conditioning facility from which the Products are shipped...\"",
+            "reason": "The problem is present and still actionable for Traideis.\n\n- **The definition imported.** The Agreement never defines \"Delivered\" or \"Delivery.\" Section 1.2 therefore imports the Service Level Schedule definition, under which delivery means tender to the carrier at Loumal's conditioning facility.\n- **The conflict with the Agreement.** That sits against Agreement §6.1, which obliges Supplier to \"ship Products ... to the Distributor warehouse locations listed in the applicable Order Form.\" Read on its own, §6.1 suggests delivery happens at Traideis's warehouses.\n- **No precedence rule fixes it.** Section 19.2 resolves conflicts between documents. Here the Agreement has no competing definition, so the Schedule's definition simply fills the gap.\n- **Who it hurts.** The obligations at stake are Supplier's duty to deliver by the window and Traideis's right to cancel and be refunded. Under the Schedule's definition, Loumal meets the §6.2 deadline the moment it loads seed onto a carrier. Traideis loses its cancellation and refund right for seed that arrives late for planting. Title and transit risk also pass to Traideis at the conditioning facility under §6.3.\n- **The Order Form does not cure it.** The 2027 Order Form has Traideis designate and pay the carrier, which is consistent with carrier-tender delivery. But it addresses freight logistics only, not title, risk or the cancellation trigger. It does not reconcile the conflict with Agreement §6.1 or make the result harmless to the client.\n- **Still open.** The 2027 Delivery Window (January 4 to April 16, 2027) has not yet begun at the latest date in the folder. Nothing shows Traideis has accepted the result, so the point can still be raised and clarified.",
+            "alone": {
+              "distribution_agreement.md": {
+                "findable": false,
+                "evidence": "Section 1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Service Level Schedule.\" Section 6.3: \"Title and risk of loss pass to Distributor upon Delivery.\"",
+                "reason": "Read alone, the Agreement shows three things. 'Delivered'/'Delivery' is capitalized but never defined in Section 1.1. Section 1.2 sends undefined terms to the Service Level Schedule. Section 6.1, which ships Products to the warehouses listed in the Order Form, suggests delivery means arrival at Traideis's warehouses. A careful associate could flag that the meaning of 'Delivered' depends on an outside document and ask to check it. The Agreement does not show what that meaning is. The harm depends on the Service Level Schedule defining 'Delivered' as tender to Distributor's carrier at Loumal's facility. That definition is what moves the delivery deadline, the cancellation trigger and risk of loss to the moment of handoff. It appears only in the Schedule. If the Schedule defined Delivery as arrival at the warehouse, there would be no problem. So this document alone shows an open question, not the problem or that it hurts the client."
+              },
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "\"Delivered\" means, in respect of any Products, that the Products have been tendered to Distributor's designated carrier at Supplier's conditioning facility from which the Products are shipped, loaded and ready for transport ... The date of Delivery is the date shown on the bill of lading or carrier receipt signed by the carrier at the conditioning facility.",
+                "reason": "This Schedule alone shows that 'Delivered' means tender to Traideis's carrier at Loumal's facility. It also shows that the Schedule's on-time and fill-rate service levels are measured on that basis. On its own terms, that only sets how service levels and credits are measured. It does not show that this definition governs the Agreement, because the Schedule's Section 1.2 runs the other way: undefined terms here take the Agreement's meanings. The harm depends on several Agreement provisions that are not in front of me. Agreement Section 1.2 imports Schedule definitions into the Agreement. Section 6.1 provides for shipment to Traideis's warehouses, which suggests delivery means arrival. Section 6.2 ties the Delivery Window deadline to a cancellation and refund right. Section 6.3 passes title and risk of loss on 'Delivery'. The Schedule cites Section 6.2 but does not say what it contains, and its mention of a 'destination warehouse location' in an advance shipping notice is not enough. Without the Agreement, an associate could not see that the definition shifts transit risk to Traideis or removes its cancellation right for late arrival."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 3.3: \"During the Term and for a period of twenty-four (24) months after its expiration or termination, Distributor shall not, and shall cause its Affiliates not to, directly or indirectly, market, promote, distribute or sell any seed, crop protection product or agronomic service other than the Products and other products and services supplied or approved in writing by Supplier, anywhere in the United States or Canada...\"",
+            "reason": "The problem is present and still actionable for Traideis. The Territory in Section 1.1 is only Iowa, Minnesota and South Dakota, and the Products are limited to hybrid corn and soybean seed (Exhibit A). Despite that, the non-compete in Section 3.3 binds the Distributor (the client) and its Affiliates. It reaches all seed, crop protection products and agronomic services, not just competing corn and soybean seed. It applies across the United States and Canada and runs for 24 months after the Term. That would bar Traideis's existing crop protection and agronomy business, which Recital B describes as an agricultural input distribution and agronomy business. Under New York law the restraint is open to challenge as unreasonable, but until then it exposes Traideis to breach claims. None of the other documents cures it. Amendment No. 1 leaves Section 3.3 unchanged, and Section 16.5 makes it survive termination. The only carve-out is SOW Section 4.4, which approves check-entry trial seed for purposes of Section 3.3. That exception is narrow and confirms the clause is otherwise in force. The Agreement runs to 2030, so the issue remains open for renegotiation."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Distribution Agreement §17.3: \"Distributor shall obtain the prior written consent of Supplier to any Change of Control of Distributor... A Change of Control of Distributor without Supplier's prior written consent constitutes a material breach of this Agreement that is not capable of remedy, and Supplier may terminate this Agreement immediately by written notice to Distributor.\" Parent Guaranty §8.3: \"This Guaranty shall terminate... upon the closing of the sale of all of the membership interests of Traideis Agronomy, LLC by Traideis Holdings, Inc. to Pellworth Agricultural Capital, L.P. under the Membership Interest Purchase Agreement dated October 6, 2026.\"",
+            "reason": "Read together, the two documents show a pending transaction that is a Change of Control. Holdings owns 100% of Traideis (Guaranty Recital B and §5.6), and §1.1 of the Agreement defines a Change of Control as a transfer of more than 50% of membership interests. A sale of all membership interests to Pellworth therefore requires Loumal's prior written consent under §17.3. Nothing in the folder grants that consent. Amendment No. 1 (June 15, 2026) predates the October 6, 2026 purchase agreement, and it only revised §17.1 (assignment); §17.3 is unchanged. The Guaranty is signed by Holdings alone. Loumal 'accepts' it only by continuing to extend credit (§12.8), and it is merely a release mechanism, not a written consent. Under §21.1 a waiver must be in writing and signed, so Loumal's knowledge of the deal does not cure the gap. The risk falls on the client, Traideis, which bears the consent obligation. Closing without consent would be an incurable material breach. Loumal could then terminate the exclusive distributorship immediately, triggering the termination consequences in §16, including accelerated payment under §16.3 and Supplier's immediate repurchase option under §16.2. The closing has not yet happened: no §8.2 officer's certificate is in the folder, and the latest folder date is November 23, 2026. Traideis can still seek Loumal's written consent before closing, so the problem remains live and actionable.",
+            "alone": {
+              "distribution_agreement.md": {
+                "findable": false,
+                "evidence": "A Change of Control of Distributor without Supplier's prior written consent constitutes a material breach of this Agreement that is not capable of remedy, and Supplier may terminate this Agreement immediately by written notice to Distributor.",
+                "reason": "Taken alone, the distribution agreement shows only a standard change-of-control clause. Section 17.3 requires Loumal's prior written consent to any Change of Control. Section 1.1 defines Change of Control as a transfer of more than 50% of the interests. An unconsented change is an incurable material breach that allows immediate termination. Nothing in this document mentions a pending or planned sale of Traideis's membership interests, Traideis Holdings, Pellworth, or the October 6, 2026 Membership Interest Purchase Agreement. An associate could note that the clause is strict and adverse to the Distributor in the abstract. They could not tell that a transaction is under way that triggers the clause and puts the agreement at risk of termination. That fact comes only from the Parent Guaranty, which is not provided."
+              },
+              "parent_guaranty.md": {
+                "findable": false,
+                "evidence": "This Guaranty shall terminate, and Guarantor shall be automatically released from its obligations under this Guaranty without any further action by Supplier or Guarantor, upon the closing of the sale of all of the membership interests of Traideis Agronomy, LLC by Traideis Holdings, Inc. to Pellworth Agricultural Capital, L.P. under the Membership Interest Purchase Agreement dated October 6, 2026",
+                "reason": "The guaranty alone shows a pending sale of 100% of Distributor's membership interests to Pellworth. It reads as an ordinary release trigger. Nothing in the guaranty says the Distribution Agreement requires Supplier's prior written consent to a change of control. It also does not define Change of Control or say that an unconsented transfer is a material breach allowing immediate termination. The guaranty mentions changes in Distributor's ownership only in Section 3.2(b) and Section 8, and neither links them to a consent requirement or a default. The consent requirement and the termination risk to the client come only from Distribution Agreement Sections 1.1 and 17.3, which are not provided. A careful associate might suspect a consent question, but could not see from this document alone that the sale is a breach that hurts the client."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Amendment Section 2.1: \"Section 17.1 is deleted in its entirety and replaced with the following: 17.1 Assignment. Distributor shall not assign this Agreement, or delegate or otherwise transfer any of its rights or obligations under it, in whole or in part, whether voluntarily, by operation of law or otherwise, without the prior written consent of Supplier.\"",
+            "reason": "Original Agreement Section 17.1 was mutual: \"Neither Party may assign... without the prior written consent of the other Party.\" The Amendment deletes that clause entirely and puts in a restriction that binds only Distributor. Section 17.2 voids only transfers \"in violation of Section 17.1\", so it no longer reaches Supplier. Section 17.3 covers only a Change of Control of Distributor. Section 19.2 gives Amendments top precedence, and Section 11.1 of the Amendment ratifies the result. The Parent Guaranty Section 9.1 assumes the Agreement may be assigned \"in accordance with its terms\", which fits this reading. The outcome is that Loumal can freely assign the exclusive distribution relationship, including to a party hostile to or competing with Traideis. Traideis stays bound by its own assignment restriction and by the broad Section 3.3 non-compete, which covers the United States and Canada and runs for 24 months after the Agreement ends. The term is in force, the relationship continues and no assignment has occurred yet. It is therefore a live, actionable issue: Traideis can seek to restore a mutual consent requirement or add Supplier change-of-control protection."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Order Form §4.2: \"Distributor may reduce the Minimum Quantity by up to twenty percent (20%) by written notice given to Supplier in accordance with Section 18.3 of the Agreement within sixty (60) days after the Order Form Effective Date.\" §1.1 sets the Order Form Effective Date as September 1, 2026. Letter: \"November 23, 2026 ... Under Section 4.2 of the Order Form, Distributor hereby elects to reduce the Minimum Quantity for the 2027 Season from 48,000 units to 38,400 Units.\"",
+            "reason": "Under §1.3(f) of the Agreement, days are calendar days, so the 60-day window ran from September 1, 2026 and closed on October 31, 2026. Even if the deadline rolled forward because October 31 was a weekend, it would still close before November 23. Traideis's notice, emailed and couriered on November 23, 2026, was about 23 days late. On its terms, the notice is likely ineffective under §4.2. That would leave the Minimum Quantity at 48,000 Units, not 38,400. The letter never mentions the effective date or the deadline. Traideis bears the shortfall-fee risk: §4.3 charges $42 per Unit, so the difference is up to 9,600 Units, or about $403,200. Its current planning figure of 40,500 Units falls well short of 48,000, so the exposure is real. Section 12.3(e) of the Agreement also excludes shortfall fees from the liability cap. Nothing in the folder cures the defect. There is no Supplier acknowledgment or waiver, and §21.1 requires any waiver to be in writing. The point is still actionable. The folder runs only to November 23, 2026. The letter states Traideis's objection ('does not accept the 48,000-unit commitment'). Nothing shows Traideis later accepting 48,000 Units, and the shortfall statement is not due until after the Delivery Window. Traideis can still seek Supplier's written agreement or an amendment under §19.3, and it should plan for the risk that the reduction is rejected.",
+            "alone": {
+              "order_form_2027_season.md": {
+                "findable": false,
+                "evidence": "Distributor may reduce the Minimum Quantity by up to twenty percent (20%) by written notice given to Supplier in accordance with Section 18.3 of the Agreement within sixty (60) days after the Order Form Effective Date.",
+                "reason": "From the Order Form alone you can see that the reduction right exists, that the Effective Date is September 1, 2026, and that the window therefore closed around October 31, 2026. You can also see the 48,000-unit Minimum Quantity and the $42-per-Unit shortfall fee. What the Order Form does not show is whether Traideis ever gave notice, or when. The lateness comes only from the November 23, 2026 letter, which is not in this document. Read by itself, the Order Form shows a deadline. It does not show that Traideis missed it, so the harm to the client cannot be seen from this document."
+              },
+              "traideis_letter_minimum_quantity.md": {
+                "findable": false,
+                "evidence": "Under Section 4.2 of the Order Form, Distributor hereby elects to reduce the Minimum Quantity for the 2027 Season from 48,000 units to 38,400 Units. This is a reduction of twenty percent (20%).",
+                "reason": "The letter shows that Traideis gave a notice dated November 23, 2026 under Order Form Section 4.2. It shows the reduction was 20%, which is within the 'up to twenty percent' limit. It also shows Traideis rejects the 48,000-unit commitment. The letter does not state the Order Form Effective Date (September 1, 2026) or the 60-day deadline in Section 4.2. Its only timing references are the Early Order Period, the October 15 forecast and the December 15 notice, and none of these reveals the deadline. An associate reading only this letter could not tell that the window closed on October 31, 2026, or that the election is late and the 48,000-unit minimum and shortfall fee may still apply. Both facts come from the Order Form."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F2, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": [
+          "criterion C8 asks for the whole ranking in fact F5 ('Amendments; DPA (personal data matters only); Distribution Agreement; Service Level Schedule; Order Forms; Statements of Work'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.065,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

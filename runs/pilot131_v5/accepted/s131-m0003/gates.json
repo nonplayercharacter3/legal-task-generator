@@ -1,0 +1,158 @@
+{
+  "matter_id": "s131-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 81
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 11.2 of the TSA reads: \"Provider may assign this Agreement, in whole or in part, and may delegate or subcontract the performance of any Services, in whole or in part, to any Person without the consent of Recipient. Recipient may not assign this Agreement, or any of its rights or obligations under it, without the prior written consent of Provider.\"",
+            "reason": "The problem is present and still actionable for Tupos.\n\n- **Who it hurts:** Banos (Provider) may assign the TSA, or delegate or subcontract any Service, to any Person without Tupos's consent. Tupos (Recipient) cannot assign at all without Banos's consent.\n- **What is at stake:** During the 120-day Term, Provider hosts Tupos's flight logs, telemetry and prescription maps. It also runs the Flight-Control Firmware repositories, code-signing HSM and over-the-air release servers.\n- **No cure in the TSA:** It does not say Provider stays liable for a delegate or assignee. It does not require any vetting of a subcontractor or assignee. It does not bar a transfer to a competitor.\n- **No cure in the APA:** APA Section 11.4 restricts assignment only of \"this Agreement\", and the APA definition of \"Agreement\" expressly excludes the Ancillary Agreements. The APA's order-of-precedence clause therefore creates no conflict that would override TSA 11.2.\n- **Other protections only partly help:** The APA non-compete binds only Seller and its Affiliates. The TSA confidentiality and security obligations bind Provider, not an unrelated assignee or subcontractor.\n- **Still open to negotiation:** The TSA is still an unsigned form with a blank Effective Date. Nothing in the folder shows Tupos accepted this clause, so it can still be negotiated before Closing."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "APA §1.1: \"'Fundamental Representations' means the representations and warranties of Seller in Section 4.1 (Organization and Good Standing), Section 4.2 (Authority; Enforceability), Section 4.5 (Title to Purchased Assets), Section 4.11 (Intellectual Property) and Section 4.17 (Brokers).\" APA §9.5: \"The aggregate amount of all Losses for which Seller shall be liable under Section 9.2(a) shall not exceed $2,400,000 (the 'Cap'). The Deductible and the Cap shall not apply to Losses arising from any breach of a Fundamental Representation...\" Side Letter §3.2: \"The definition of 'Fundamental Representations' in Section 1.1 of the Agreement is deleted and replaced, for all purposes of the Agreement, with the following: 'Fundamental Representations' means the representations and warranties of Seller in Sections 4.1, 4.2, 4.5 and 4.17.\"",
+            "reason": "Read alone, the APA treats the §4.11 IP representation (non-infringement, ownership of the Spray-Nozzle Patents and Flight-Control Firmware, open-source) as a Fundamental Representation. That keeps it outside the $240,000 Deductible and the $2,400,000 Cap and gives it statute-of-limitations survival. Side Letter §3.2 replaces the definition 'for all purposes of the Agreement' and silently drops §4.11. Article IV was not renumbered, so this is not a housekeeping fix. The Side Letter is expressly an amendment under APA §11.6 (Side Letter §11.1), and APA §11.9 gives amendments first precedence. The combined effect harms Buyer, the firm's client, as indemnified party. IP losses become subject to the Deductible and the Cap, which is about 10% of the $24M price. Under §9.1, the IP representation would also survive only until the Escrow Release Date, which is 90 days after Closing under the Escrow Agreement. That sharply cuts the value of the most important representation in this deal. The issue remains actionable. Nothing in the folder shows that Closing has occurred; the latest dates are in October 2026, and the Outside Date is January 29, 2027. Buyer can still seek a corrective amendment restoring §4.11 before Closing, or raise the omission as a drafting error.",
+            "alone": {
+              "asset_purchase_agreement_tupos_banos.md": {
+                "findable": false,
+                "evidence": "\"Fundamental Representations\" means the representations and warranties of Seller in Section 4.1 (Organization and Good Standing), Section 4.2 (Authority; Enforceability), Section 4.5 (Title to Purchased Assets), Section 4.11 (Intellectual Property) and Section 4.17 (Brokers).",
+                "reason": "Read alone, the APA favours Buyer on this point. Section 4.11 (Intellectual Property) is a Fundamental Representation, and Section 9.5 lifts the $2,400,000 Cap and the Deductible for breaches of Fundamental Representations, so IP infringement losses can be recovered up to the full Purchase Price. The APA does allow later written amendments (Section 11.6) and gives them priority (Section 11.9), but nothing in it shows that any amendment exists or that 4.11 has been removed from the definition. The harm to Buyer, namely IP losses falling under the Cap, comes entirely from the October 2, 2026 Side Letter, which this document does not contain."
+              },
+              "side_letter_october_2026.md": {
+                "findable": false,
+                "evidence": "3.2 The definition of \"Fundamental Representations\" in Section 1.1 of the Agreement is deleted and replaced, for all purposes of the Agreement, with the following: > \"Fundamental Representations\" means the representations and warranties of Seller in Sections 4.1, 4.2, 4.5 and 4.17.",
+                "reason": "The Side Letter shows that the definition of Fundamental Representations was replaced by a list of four sections, and that the Side Letter is a signed amendment under Section 11.6. It does not show what the original definition said, so the reader cannot tell that Section 4.11 was removed. It also does not say that Section 4.11 is the IP representation, or that Fundamental Representations are carved out of a $2,400,000 indemnity cap in Section 9.5. Only the APA shows that the change narrows the client's protection and puts IP infringement losses under the cap."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "APA Section 9.1: \"The representations and warranties of Seller contained in this Agreement, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date (as defined in the Escrow Agreement).\" Escrow Agreement Section 1.1: \"'Escrow Release Date' means the date that is 90 days after the Closing Date.\" Section 4.1 repeats this: \"Within three (3) Business Days after the Escrow Release Date, which is 90 days after the Closing Date...\"",
+            "reason": "Read together, the two documents cut off Buyer's claims for breach of all non-fundamental representations 90 days after Closing. Section 9.6(a) says claims not noticed before the survival period expires are \"irrevocably waived\", and Section 9.6(c) bars any extension. This catches the product, warranty-claims, regulatory, inventory and financial-statement representations. Ninety days is less than one spray season, so latent defects, crop-damage claims and regulatory problems are unlikely to surface in time. The October 2 Side Letter makes it worse, not better. It redefines Fundamental Representations to Sections 4.1, 4.2, 4.5 and 4.17 \"for all purposes of the Agreement\", which drops 4.11 (Intellectual Property). The IP and infringement representations therefore also fall into the 90-day window. Nothing cures the gap. Section 11.9 (order of precedence) does not help, because the APA adopts the escrow definition rather than conflicting with it. The burden falls on Buyer, the client, as the indemnified party. The issue is still actionable: the folder shows Closing has not yet occurred, and the Escrow Agreement is still an unsigned form, so the survival period can be renegotiated or decoupled from the escrow release.",
+            "alone": {
+              "asset_purchase_agreement_tupos_banos.md": {
+                "findable": false,
+                "evidence": "\"The representations and warranties of Seller contained in this Agreement, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date (as defined in the Escrow Agreement).\" (Section 9.1); \"Any claim for breach of a representation or warranty not noticed before the expiration of the applicable survival period is irrevocably waived.\" (Section 9.6(a))",
+                "reason": "The APA alone shows that general rep survival is tied to a term defined only in the Escrow Agreement. It also shows that claims not noticed within that period are waived. It does not say how long the period is, and nothing else in the APA implies a short survival window. Tying survival to escrow release is common, and an associate would at most note that the length needs checking in the Escrow Agreement. The problem is that the Escrow Agreement sets release at 90 days after Closing, which is too short for product, warranty, regulatory, inventory or IP breaches to surface. That fact appears only in the Escrow Agreement, which was not provided, so the harm to Buyer cannot be seen from this document alone."
+              },
+              "escrow_agreement_ashgrove.md": {
+                "findable": false,
+                "evidence": "\"Escrow Release Date\" means the date that is 90 days after the Closing Date. If that date is not a Business Day, the Escrow Release Date is the next Business Day.",
+                "reason": "On its own, the Escrow Agreement only fixes when the escrowed funds are released: 90 days after Closing, with Pending Claim Amounts held back under Section 4.1. Nothing in it limits how long the representations survive or when indemnity claims must be made. It does not say that Buyer's right to indemnification ends on the Escrow Release Date. After release, Buyer could still bring claims against Seller directly under the Purchase Agreement. A 90-day escrow is short but not unusual for an escrow instrument. The real harm, that survival of the non-fundamental representations is tied to the Escrow Release Date and that claims must be noticed before survival expires, comes from APA Sections 9.1 and 9.6, which are not in this document. An associate reading only this agreement would not see that Buyer's indemnity rights are cut off at 90 days."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "APA §4.6(c): \"Except for the consents listed on Schedule 4.6, no consent of any third party is required for the sale, assignment and transfer of the Assigned Contracts to Buyer...\"; Schedule 4.6 lists only the Meridian and Coldwater lease consents. APA §7.2(c): \"each of the third-party consents listed on Schedule 4.6 shall have been obtained.\" Board Consent Recital 1.4: \"Section 14.2 of the Pellworth Dealer Agreement provides that the Company may not assign the Pellworth Dealer Agreement ... without the prior written consent of Pellworth. Section 14.2 further provides that the Pellworth Dealer Agreement terminates automatically upon any sale of all or substantially all of the Company's assets unless Pellworth has consented in writing to that sale.\"",
+            "reason": "Read together, the documents show a consent requirement and an automatic-termination trigger on the main exclusive dealer contract, which is listed as an Assigned Contract. Seller's own board knew of both on September 11, 2026. The APA still omits Pellworth from Schedule 4.6. The closing condition in §7.2(c) covers only the two equipment-lease consents. Seller's covenant in §6.3 to obtain consents also extends only to scheduled consents, and the board resolution only authorizes officers to 'request' Pellworth's consent. That leaves Buyer exposed: it could pay the full $24M at closing while the Pellworth agreement terminates. Its post-closing remedy would be a claim under §4.6. That is not a Fundamental Representation, so it is subject to the $240,000 Deductible and the $2.4M Cap, and it survives only until the Escrow Release Date, 90 days after Closing. The general bring-down condition in §7.2(a) gives some leverage, but it depends on Buyer spotting the inaccuracy and choosing to refuse to close. It is not an express consent condition. The October 2026 side letter did not add Pellworth to Schedule 4.6 or to the closing conditions. Closing has not occurred and the Outside Date is January 29, 2027, so Buyer can still act: add the Pellworth consent to Schedule 4.6 and §7.2(c), or negotiate a special indemnity.",
+            "alone": {
+              "asset_purchase_agreement_tupos_banos.md": {
+                "findable": false,
+                "evidence": "Schedule 4.6: REQUIRED THIRD-PARTY CONSENTS — 1. Consent of Meridian Capital Equipment Finance, LLC ... 2. Consent of Coldwater Industrial Leasing Co. ... (no Pellworth consent listed), while Schedule 2.1(c) lists the 'Pellworth Dealer Agreement: Exclusive Dealer Agreement dated March 1, 2023' as an Assigned Contract.",
+                "reason": "The APA alone shows that the Pellworth Dealer Agreement is an Assigned Contract. It also shows that Seller represents in Section 4.6(c) that only the two scheduled lease consents are required, and that the Section 7.2(c) closing condition covers only those scheduled consents. On its face this is internally consistent and gives no sign that Pellworth's consent is needed. Nothing in the APA states that Section 14.2 of the Pellworth agreement bars assignment without consent. Nor does it say that the dealer agreement terminates automatically on a sale of substantially all assets. Those facts come only from the Seller Board Consent recitals. An associate might generally suspect that an exclusive dealer agreement could restrict assignment, but could not confirm the consent right or the automatic termination from this document. The short survival period is also not visible here: survival runs to the 'Escrow Release Date (as defined in the Escrow Agreement)', and the 90-day figure is not stated in the APA. The harm to Buyer therefore depends on facts in a document not provided."
+              },
+              "banos_board_consent.md": {
+                "findable": false,
+                "evidence": "Section 14.2 further provides that the Pellworth Dealer Agreement terminates automatically upon any sale of all or substantially all of the Company's assets unless Pellworth has consented in writing to that sale; ... each Authorized Officer is hereby authorized ... to request from Pellworth its written consent ... and to keep Buyer reasonably informed of the status of that request",
+                "reason": "This consent shows the underlying risk. Section 14.2 of the Pellworth Dealer Agreement requires Pellworth's consent to assignment, and the agreement terminates automatically on this asset sale unless Pellworth consents in writing. The consent also only authorizes officers to 'request' Pellworth's consent. By contrast, the equipment lease consents must be obtained 'before the Closing' and delivered to Buyer. That contrast is suggestive, but it is not conclusive. The problem as described is that the deal documents leave Buyer unprotected, and this document cannot show that. It does not say whether APA Section 4.6 omits Pellworth from the consents schedule. It does not say whether the Section 7.2(c) closing condition excludes the Pellworth consent. It does not say whether Buyer's only remedy is a capped representation claim that survives 90 days. For all this document shows, the APA could make Pellworth's consent a closing condition or give a special indemnity. The facts that turn the known consent right into harm to Buyer must come from the APA, which I have not been given."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F4, which only issue I2 uses: a memo that misses I2 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.072,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
