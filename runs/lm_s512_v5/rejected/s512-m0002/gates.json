@@ -1,0 +1,42 @@
+{
+  "matter_id": "s512-m0002",
+  "accepted": false,
+  "failed_gate": "consistency",
+  "reason": "mismatches: [{\"fact\": \"F10\", \"key\": \"Products\", \"filename\": \"tramis_parent_guaranty.md\", \"ledger\": \"ColdBay active refrigerated container units and integrated temperature data loggers\", \"document\": \"ColdBay active refrigerated container units and integrated temperature data loggers and related spare parts, acce",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": false,
+      "details": {
+        "mismatches": [
+          {
+            "fact": "F10",
+            "key": "Products",
+            "filename": "tramis_parent_guaranty.md",
+            "ledger": "ColdBay active refrigerated container units and integrated temperature data loggers",
+            "document": "ColdBay active refrigerated container units and integrated temperature data loggers and related spare parts, accessories and firmware",
+            "matcher": [
+              "The guaranty's Products definition adds spare parts and accessories. These are extra products, not customary documentation or updates, so it is broader than the answer key's definition of refrigerated container units and integrated data loggers.",
+              "The guaranty adds related spare parts, accessories and firmware to the core products named in the answer key (refrigerated container units and data loggers). Spare parts and accessories are additional products, not customary documentation or update detail, so the guaranty's definition is broader than the supply agreement's."
+            ]
+          }
+        ],
+        "reworded": 3,
+        "checked": 60
+      }
+    }
+  ]
+}
