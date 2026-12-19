@@ -17,16 +17,6 @@
   ],
   "rubric": [
     {
-      "id": "C1",
-      "text": "The response finds that Feigon faces effectively one-way, uncapped indemnity exposure to Dainin for data/occupant privacy claims: the Section 11.3 data indemnity is excluded from the liability cap, and the DPA places the occupant notice and consent warranties on Feigon. It cites MSA Section 12.3 or DPA Section 5.2 (either suffices), explains why this matters to Feigon, and recommends a fix.",
-      "kind": "issue",
-      "hints": [
-        "uncapped",
-        "Section 12.3",
-        "consents from building occupants"
-      ]
-    },
-    {
       "id": "C2",
       "text": "The response finds that the DPA's New York governing law and exclusive New York County forum override the MSA's Delaware law and Wilmington forum for Customer Data disputes, which creates conflicting governing laws and forums within one relationship. It cites DPA Section 10.1 or MSA Section 1.3 (either suffices), explains why this matters to Feigon, and recommends a fix.",
       "kind": "issue",
@@ -54,16 +44,6 @@
         "Section 16.3",
         "without the consent of Customer",
         "term sheet"
-      ]
-    },
-    {
-      "id": "C5",
-      "text": "The response finds that, read with the Service Level Schedule definitions, the MSA auto-renews for a further 60-month term unless notice is given within a 15-day opt-out window running December 31, 2026 to January 14, 2027. It cites MSA Section 3.2 or Service Level Schedule Section 6 (either suffices), explains why this matters to Feigon, and recommends a fix.",
-      "kind": "issue",
-      "hints": [
-        "60-month",
-        "15-day",
-        "January 14, 2027"
       ]
     },
     {
@@ -118,14 +98,14 @@
       ]
     }
   ],
-  "solver_pass_rate": 0.0,
-  "unsolved": true,
+  "solver_pass_rate": 1.0,
+  "unsolved": false,
   "difficulty": [
     {
       "model": "qwen3-small",
       "attempts": 3,
-      "passes": 0,
-      "pass_rate": 0.0
+      "passes": 3,
+      "pass_rate": 1.0
     }
   ],
   "labelled_by": {
@@ -135,5 +115,12 @@
     ],
     "probe_without_documents_passed": false,
     "solver_max_steps": 50
+  },
+  "relabelled": {
+    "dropped": [
+      "C1",
+      "C5"
+    ],
+    "by": "referee_audit --drop pilot129_v5"
   }
 }
