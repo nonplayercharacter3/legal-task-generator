@@ -1,0 +1,170 @@
+{
+  "matter_id": "s137-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 12,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 12.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive three (3) year renewal terms (each, a \"Renewal Term\"), unless either Party delivers to the other written notice of non-renewal not more than two hundred ten (210) days and not less than one hundred eighty (180) days before the expiration of the then-current term. The terms and conditions of this Agreement, including the Annual License Fee set out in Section 5.1, shall apply during each Renewal Term.\"",
+            "reason": "The problem is present and still actionable for Peisain. Section 12.2 renews the Agreement automatically for three-year terms. The only way out is a non-renewal notice sent within a 30-day window, 210 to 180 days before expiry. The Initial Term runs to January 12, 2029. The latest date in the folder is June 18, 2026, so the window, around mid-June to mid-July 2028, has not yet opened. The Agreement gives Licensee no termination for convenience. Its exit rights are limited to termination for cause (12.3), acceptance failure (4.4), repeated Critical Defects (6.5) and force majeure (16.5). If Peisain misses the window, it owes another three years of the $486,000 Annual License Fee. Under Amendment No. 1 §3.1 it also owes the $58,000 Albany Facility Fee for each year of the Term. The 24-month post-term exclusivity in Section 3.5 makes the lock-in worse. Neither Amendment No. 1, the DPA nor the Quality Agreement changes Section 12.2, and Amendment §8.1 ratifies it. The narrow window falls on Licensee as the party wanting out, so it is a real risk for the client."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "License Agreement §4.3: \"Licensee may, within thirty (30) days after Licensor's Delivery Notice for such Module, deliver to Licensor a written notice of rejection... If Licensee does not deliver a written notice of rejection within such period, the Module shall be deemed accepted as of the last day of such period. Upon acceptance or deemed acceptance of a Module, the milestone payment for that Module set out in Schedule C shall become due and payable, and the remedies set out in Section 4.4 shall no longer be available with respect to that Module.\" Amendment No. 1, Recital C: \"Licensor issued its Delivery Notice dated April 6, 2026... Licensee delivered to Licensor its notice of rejection dated May 19, 2026... Licensee maintains that the Allergen Labeling Module has not been accepted. Each Party reserves all of its rights under the Agreement with respect to the Allergen Labeling Module.\"",
+            "reason": "The problem only appears when the two documents are read together. Section 4.3 sets a 30-day rejection window but no dates. The Amendment supplies the dates: Delivery Notice on April 6, 2026, so the window closed on May 6, 2026. Peisain's May 19 rejection was therefore 13 days late. On the face of §4.3, the Allergen Labeling Module was deemed accepted on May 6. That would make the $54,000 milestone payable and remove Peisain's §4.4 rights, which matter here because they include terminating the entire Agreement and recovering Implementation Fees and the prepaid License Fee if the Allergen Labeling Module fails. Nothing in the folder cures this. There is no extension, no express waiver by Daidoux, and §8.3 of the Amendment preserves each party's rights rather than forgiving the late notice. The issue is still actionable. Peisain has not accepted the result: the recital records that it maintains the module is not accepted, both parties reserve their rights, and nothing shows the milestone was paid. The dispute over deemed acceptance is live, which makes it a real exposure for the client.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Licensee may, within thirty (30) days after Licensor's Delivery Notice for such Module, deliver to Licensor a written notice of rejection identifying in reasonable detail each material non-conformity with the Specifications. If Licensee does not deliver a written notice of rejection within such period, the Module shall be deemed accepted as of the last day of such period.",
+                "reason": "The License Agreement by itself sets out the 30-day rejection window in Section 4.3 and the consequences of missing it: deemed acceptance, the milestone payment ($54,000 for the Allergen Labeling Module under Schedule C) becoming due, and loss of the Section 4.4 re-test, termination and refund remedies. It contains no dates, though. It does not say when the Delivery Notice for the Allergen Labeling Module was issued (April 6, 2026) or when Peisain sent its rejection (May 19, 2026). Without those dates, which come only from Amendment No. 1, an associate could see a general deadline risk but could not tell that Peisain actually missed the window or that the module is exposed to deemed acceptance."
+              },
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "Licensor issued its Delivery Notice dated April 6, 2026 under Section 4.2 of the Agreement for the Allergen Labeling Module ... Licensee delivered to Licensor its notice of rejection dated May 19, 2026 with respect to the Allergen Labeling Module ... Licensee maintains that the Allergen Labeling Module has not been accepted. Each Party reserves all of its rights under the Agreement with respect to the Allergen Labeling Module.",
+                "reason": "The Amendment gives the two key dates: the Delivery Notice of April 6, 2026 and the rejection notice of May 19, 2026, about 43 days apart. It also shows there is a live dispute over whether the module was accepted, since both parties reserve their rights. It does not say how long the rejection window under Section 4.3 of the License Agreement is. It also does not say what happens if no rejection is given in time, such as deemed acceptance, the milestone payment falling due, or loss of the Section 4.4 remedies. Without the 30-day period from the License Agreement, an associate could not tell whether the May 19 rejection was late. The window could just as easily be 45 or 60 days, in which case the rejection would be on time. The reservation of rights suggests a dispute but does not reveal that the rejection was untimely or how that hurts Peisain."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "License Agreement §10.4: \"The exclusions and limitations in Sections 10.2 and 10.3 shall not apply to (a) a Party's breach of Section 8 (Confidentiality)...\" DPA §9.2: \"Personal Data processed under this Addendum shall be governed solely by this Addendum and shall not constitute Confidential Information for any purpose of the Agreement.\"",
+            "reason": "Read alone, the License Agreement leaves data breaches uncapped. Section 8.1 makes Licensee Data, including passenger and crew personal information, Confidential Information, and Section 10.4(a) excludes Section 8 breaches from both the cap and the consequential-damages exclusion. The later DPA (March 2, 2026) changes this. Its Section 9.2 takes Personal Data out of Confidential Information for every purpose of the Agreement. Section 16.3(b) of the License Agreement gives the DPA precedence with respect to Personal Data. Section 10.3 expressly applies the 12-month-fees cap to the DPA. The DPA has no liability carve-out of its own. Its Section 8.5 cost reimbursement is therefore also subject to the cap and the consequential-damages exclusion. The result is that a Licensor or Subprocessor breach exposing passenger names, PNRs, seat data or allergy, medical and religious meal data is a DPA breach rather than a Section 8 breach. Licensor bears the processing and security obligations, so this hurts the client, Licensee. Its recovery for notification, regulatory and airline-customer claims is limited to about 12 months of fees, and consequential losses are excluded. Amendment No. 1 ratifies the Agreement without curing this. The issue is a live, forward-looking risk allocation that the client can still raise and renegotiate.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Section 10.4: \"The exclusions and limitations in Sections 10.2 and 10.3 shall not apply to (a) a Party's breach of Section 8 (Confidentiality)...\" Section 8.1: \"Licensee's Confidential Information includes the Licensee Data, including passenger and crew personal information...\" Section 16.3: \"(b) the Data Processing Addendum, with respect to Personal Data\".",
+                "reason": "Read alone, the License Agreement favors the client. Section 8.1 treats passenger and crew personal information as Confidential Information. Section 10.4 removes breaches of Section 8 from both the cap and the consequential-damages exclusion, so a data breach is uncapped. The document does show that the DPA is 'entered into, or to be entered into,' that it falls within the 10.3 cap definition, and that it takes precedence for Personal Data under 16.3. An associate might note this as a general drafting risk. However, nothing in this document says the DPA removes Personal Data from Confidential Information or reroutes data breaches back under the cap. That harmful effect depends entirely on DPA Section 9.2, which is not provided."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "9.2 Personal Data. Personal Data processed under this Addendum shall be governed solely by this Addendum and shall not constitute Confidential Information for any purpose of the Agreement.",
+                "reason": "On its own, the Addendum shows that Personal Data is taken out of 'Confidential Information' under the Agreement and governed solely by the Addendum. It also has no liability or indemnity provision of its own; Section 8.5 covers only limited breach-response costs. It does not show why that matters. It says nothing about the License Agreement's 12-month-fees cap (Section 10.3), the consequential-damages exclusion (Section 10.2), or the uncapped carve-out for breaches of Section 8 (Confidentiality) (Section 10.4). It also does not show that Licensee Data, including passenger and crew personal information, would otherwise count as Confidential Information. Nor does it show the precedence clause in Section 16.3. Without those Agreement terms, a reader cannot tell that Section 9.2 moves data-breach claims from uncapped to capped and so harms the client. An associate might sense a risk, but the actual harm depends on the License Agreement."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Quality Agreement Section 3.1: \"'Critical Defect' means a Defect that renders the Software unavailable at all Facilities for more than four (4) consecutive hours. Every Defect that is not a Critical Defect is a Standard Defect, including Defects affecting fewer than all Facilities and Defects affecting data, calculations, Label Outputs, manifests or galley loading instructions, such as an incorrect allergen, dietary or special-meal designation... The definitions in this Section 3.1 apply for all purposes of the Agreement.\" License Agreement Section 1.8 defines Critical Defect to include a Defect that \"renders the Software or any Module unavailable or materially inoperable at any Facility; or (b) causes the Software to output an incorrect allergen, dietary or special-meal designation.\" Section 16.3(c) gives precedence to \"the Quality Agreement, with respect to Defect classification.\"",
+            "reason": "The License Agreement's broad Critical Defect definition carries significant benefits for Peisain: a 1-hour response, a 4-hour workaround and a 5-Business-Day fix under Section 6.3(a); service credits under Section 6.6; and a right to terminate with a pro-rata refund after three Critical Defects in 90 days under Section 6.5. Quality Agreement Section 3.1 narrows the term to an outage at all Facilities lasting more than four hours. It expressly demotes allergen and special-meal designation errors, and single-Facility outages, to Standard Defects, and it states that this definition applies for all purposes of the Agreement. Section 16.3(c) makes the Quality Agreement prevail on Defect classification, so the narrow definition controls. Peisain therefore loses the fastest service levels, the service credits and the repeated-defect termination right for the failures that matter most to it. Allergen errors at JFK and Logan have already occurred, as recorded in Amendment No. 1's recitals. The Licensee-favorable gloss in Quality Agreement Section 2.4 does not cure this, because it is general and is overridden by the specific definition and the precedence clause. Amendment No. 1 does not address the point. The Quality Agreement remains in force and can still be amended, so the issue is still actionable for Peisain.",
+            "alone": {
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "\"Critical Defect\" means a Defect that renders the Software unavailable at all Facilities for more than four (4) consecutive hours. Every Defect that is not a Critical Defect is a Standard Defect, including Defects affecting fewer than all Facilities and Defects affecting data, calculations, Label Outputs, manifests or galley loading instructions, such as an incorrect allergen, dietary or special-meal designation. ... The definitions in this Section 3.1 apply for all purposes of the Agreement.",
+                "reason": "This document alone shows a narrow Critical Defect definition. It expressly classes allergen and special-meal labeling errors and single-facility outages as Standard Defects, and says the definition applies across the Agreement. A careful associate could see that this is a client-unfavorable classification. The document does not show the problem described, which is a conflict with the License Agreement. It does not show that License Agreement Section 1.8 defines Critical Defect broadly to include allergen errors and any-Facility outages. It does not show what Critical Defect status actually carries: the Section 6.3 service levels appear here only by cross-reference, without their content, and the three-in-90-days termination and pro-rata refund right is not mentioned. Nor does it show that Section 16.3(c) makes the Quality Agreement prevail on Defect classification. Without those terms, the reader cannot tell that the narrow definition overrides and removes remedies the License Agreement appears to grant."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "16.3 Order of Precedence. In the event of any conflict or inconsistency among the documents comprising this Agreement, the following order of precedence shall apply: ... (c) the Quality Agreement, with respect to Defect classification; and (d) this Software License Agreement, including its Schedules.",
+                "reason": "Read alone, the License Agreement looks favorable to Peisain on this point. Section 1.8 defines Critical Defect broadly to cover outages at any Facility and incorrect allergen or special-meal designations, and Sections 6.3, 6.5 and 6.6 attach strong remedies to that definition. Sections 1.23 and 16.3(c) do show that a separate Quality Agreement, 'entered into, or to be entered into,' will govern Defect classification and prevails over the License Agreement. A careful associate could flag that general risk. But nothing in this document shows that the Quality Agreement actually narrows Critical Defect to all-Facility outages lasting more than four hours, or that it moves allergen errors and single-kitchen outages into a 'Standard Defect' category. That conflict, and the resulting loss of response times and the termination remedy, can only be seen in the Quality Agreement's Section 3.1, which was not provided."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 3.5: \"During the Term and for twenty-four (24) months thereafter, Licensee shall not, and shall cause its Affiliates not to, license, use, develop or procure any Competing Solution in the Territory.\" Section 1.7 defines \"Competing Solution\" as \"any software, platform, application or service ... that performs food production planning, inventory, procurement, menu costing, labeling or logistics functions for any food service operation.\" Section 1.27 states: \"'Territory' means worldwide.\"",
+            "reason": "The restriction falls on Peisain, the client, and reaches well beyond its licensed use. Section 2.1 limits the license to the Facilities in the northeastern United States and to internal flight catering. Section 3.5, read with the worldwide Territory and the very broad Competing Solution definition, covers all food service operations of Peisain and its Affiliates. That includes Peisain Lounge & Rail Provisions, LLC, which Recital C names as an affiliate under common control. Peisain is obliged to \"cause\" those Affiliates to comply. Section 12.7 makes Section 3.5 survive for 24 months after the Agreement ends. As a result, Peisain could not adopt even inventory or procurement software elsewhere, or move to a replacement vendor on exit. This also undercuts its termination remedies under Sections 4.4, 6.5 and 12.3 and its transition rights. Nothing in the folder cures or narrows the clause. Amendment No. 1 ratifies the Agreement unchanged except as expressly amended, and the DPA and Quality Agreement do not touch exclusivity. The issue therefore remains live and actionable, for example by renegotiation or a challenge to enforceability."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 1.21: \"'Permitted Assignee' means (a) with respect to Licensee, any Affiliate of Licensee; and (b) with respect to Licensor, any person acquiring any portion of Licensor's assets or any entity that agrees in writing to be bound by this Agreement.\" Section 16.2: \"Either Party may assign this Agreement in its entirety to a Permitted Assignee without the consent of the other party, upon written notice to the other Party delivered within thirty (30) days after the assignment.\"",
+            "reason": "The problem is present and it hurts Peisain. Section 16.1 looks mutual, but the Licensor half of the 'Permitted Assignee' definition is unlimited. Buying any portion of Daidoux's assets qualifies, and so does simply agreeing in writing to be bound. That makes the consent requirement meaningless for Daidoux. Peisain, by contrast, may assign only to its Affiliates. Under Section 16.2, Daidoux can transfer the Agreement without consent to anyone, including a competitor. Peisain would learn of it only by notice up to 30 days after the fact. Along with the Agreement would go access to Licensee Data such as recipes, airline specifications, meal-count data and Facility operations. Nothing in the folder cures this. The Agreement has no change-of-control clause and gives Peisain no termination right on assignment. Amendment No. 1 ratifies the Agreement unchanged on this point, and the DPA and Quality Agreement do not address assignment. Confidentiality and data-use limits would bind an assignee, but they do not let Peisain choose its counterparty. The Agreement is in force and Peisain can still raise this through a future Amendment, so the issue remains actionable."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F7 ('Amendments; then DPA (Personal Data); then Quality Agreement (Defect classification); then License Agreement'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

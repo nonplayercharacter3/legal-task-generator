@@ -1,0 +1,182 @@
+{
+  "matter_id": "s137-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 0,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 2.3(a): Buyer assumes \"all Liabilities in respect of the Assigned Contracts, whether arising before, on or after the Closing Date, including all Liabilities for hire, freight, demurrage, despatch, cargo loss or damage, off-hire and performance claims thereunder\"; Section 9.3(b): Buyer shall indemnify the Seller Indemnitees for \"any Assumed Liability\"; Section 9.5(a): \"The Cap applies solely to claims under Section 9.2(a) and Section 9.3(a).\"; Section 9.1: \"Claims under Section 9.2(c), Section 9.3(b) and Section 9.3(c) may be asserted at any time.\"",
+            "reason": "Saibov is the Buyer, so it is the party that gives the Section 9.3(b) indemnity. Section 2.3(a) makes Saibov assume Assigned Contract liabilities that arose before Closing, while Geiras was running the vessels. That covers Geiras's own demurrage, cargo and performance claims under the charters and the Ostrander COA. Section 9.3(b) then requires Saibov to indemnify Geiras for those same liabilities. The Cap does not reach 9.3(b) claims, and Section 9.1 lets Geiras bring them at any time. Section 9.5(c) applies the Deductible only to Sections 9.2(a) and 9.3(a), so no Deductible applies to these claims either. Nothing in the folder cures this. Section 2.4(e) carves Assigned Contract claims out of the excluded pending-Action liabilities, which reinforces the allocation to Saibov. Saibov's only route back to Geiras would be a breach claim on the Section 4.5(b) no-default representation. That claim is capped at 15%, subject to the Deductible, and limited to the 9-month General Survival Period. The Assignment and Assumption Agreement, which could override the allocation under Section 11.9, is not in the folder. Closing took place on August 3, 2026, so this is a live, open-ended exposure for Saibov. It remains actionable: Saibov can be advised on it and can seek an amendment or a limiting position."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "APA Section 9.5(b): \"The Cap and the Deductible shall not apply to Losses based upon, arising out of, with respect to or by reason of any inaccuracy in or breach of any of the Fundamental Representations, or Fraud.\" APA Section 11.9: \"in the event of any conflict or inconsistency between the terms of this Agreement and the terms of any Ancillary Agreement, the Ancillary Agreement shall control as to the subject matter thereof.\" Confirmatory IP Assignment Section 4.3: \"Assignor's representations and warranties as to title to the Assigned IP, whether set forth herein or in the Purchase Agreement, shall be subject to the Cap.\"",
+            "reason": "The problem is present and hurts the client, Saibov, which is the Buyer and the indemnified party. Under the APA, Section 4.9 is a Fundamental Representation, so Seller's IP title warranty sits outside the 15% Cap under Section 9.5(b). The confirmatory assignment brings itself within the APA's Ancillary Agreements in two ways. The APA defines the IP Assignment Agreement as including any confirmatory assignment delivered under Section 6.8. Section 2.4 of the confirmatory assignment also states that it forms part of the IP Assignment Agreement. Section 11.9 then lets that agreement control as to its subject matter. Section 4.3 expressly reaches back to the Purchase Agreement's title representations and makes them subject to the Cap. IP title claims are brought under Section 9.2(a), which is exactly where the Cap applies, so Seller's uncapped exposure falls to 15% of the Purchase Price. Nothing in the folder cures this. The reservation of rights in Section 7.1 excepts matters \"expressly set forth herein,\" and Section 4.3 is express. Section 7.3 only preserves Article IX rights generally and does not undo the Cap. The issue is still actionable: the agreement was signed November 20, 2026, recently. No IP title claim has yet been made. The client can seek a corrective amendment, and should account for the reduced recovery in any future claim.",
+            "alone": {
+              "asset_purchase_agreement_saibov_geiras.md": {
+                "findable": false,
+                "evidence": "Each Ancillary Agreement controls as to its subject matter; otherwise the Asset Purchase Agreement controls. Accordingly, in the event of any conflict or inconsistency between the terms of this Agreement and the terms of any Ancillary Agreement, the Ancillary Agreement shall control as to the subject matter thereof, and in all other respects the terms of this Agreement shall control.",
+                "reason": "From the APA alone, Section 4.9 (Title to Purchased Assets and Intellectual Property) is a Fundamental Representation. Section 9.5(b) excludes Fundamental Representations from the 15% Cap, and Section 11.9 lets Ancillary Agreements, including the IP Assignment Agreement and any confirmatory assignment, control as to their subject matter. A careful associate could see that Section 11.9 is a theoretical risk that an ancillary document might override the IP title carve-out. But the APA itself puts IP title claims outside the Cap, which favors Saibov. The actual harm depends on Section 4.3 of the Confirmatory IP Assignment, which makes IP title representations 'subject to the Cap'. That clause is not in this document, so the conflict and the harm to the client cannot be established from the APA alone."
+              },
+              "confirmatory_ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "Assignor's representations and warranties as to title to the Assigned IP, whether set forth herein or in the Purchase Agreement, shall be subject to the Cap.",
+                "reason": "This document alone shows that Section 4.3 subjects IP title representations, including those in the Purchase Agreement, to the 'Cap'. It also shows, in Section 2.4, that this Agreement forms part of the IP Assignment Agreement. A careful associate would note the clause can only narrow Saibov's recovery. But the document does not show the actual harm. It defines 'Cap' only by reference to APA Section 9.5(a) and gives no amount. It does not say that APA Section 9.5(b) carves Fundamental Representations out of the Cap, or that APA Section 4.9 (title) is a Fundamental Representation. It does not show that APA Section 11.9 makes an Ancillary Agreement control over its subject matter. So it cannot tell whether title claims were uncapped before, or whether Section 4.3 would override the APA rather than give way to it. Section 7.1's general reservation of rights could even suggest the APA position survives. The loss of a bargained-for carve-out only becomes visible with the APA."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "APA §2.7(b): \"Buyer may, within 45 days after delivery of the Closing Statement, deliver a notice to Seller (an \"Objection Notice\")... If Buyer does not deliver an Objection Notice within such 45-day period, the Closing Statement and Seller's calculation of the Closing Adjustment shall be final and binding on the Parties.\" Confirmatory IP Assignment Recital C: \"Assignor delivered the Closing Statement on September 2, 2026.\" Section 7.2: \"Assignee expressly reserves all of its rights under Section 2.7 of the Purchase Agreement... including with respect to each disputed item and amount identified in Assignee's Objection Notice dated November 6, 2026.\"",
+            "reason": "The 45-day objection window under §2.7(b) ran from the Closing Statement's delivery on September 2, 2026 and closed on October 17, 2026. Saibov's Objection Notice is dated November 6, 2026, 65 days after delivery, so it is late. Under §2.7(b), the Closing Statement is then 'final and binding.' Nothing in the folder cures this. Section 7.1 of the confirmatory agreement is a mutual non-waiver clause that preserves each party's existing rights and defenses, so Geiras keeps its lateness defense. Section 7.2 is Buyer's own unilateral reservation. Geiras does not agree in it to extend the deadline, waive the deadline, or treat the notice as timely, and APA §11.6 requires an express signed written waiver. The issue is still actionable. Saibov's reservation shows it continues to dispute the Closing Statement and has not accepted the result. However, Seller can assert untimeliness and deemed acceptance under §2.7(b), which could cost Saibov its adjustment claims. Saibov therefore needs to address the lateness, for example by obtaining a written extension or waiver, or by developing arguments against the bar.",
+            "alone": {
+              "asset_purchase_agreement_saibov_geiras.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver an Objection Notice within such 45-day period, the Closing Statement and Seller's calculation of the Closing Adjustment shall be final and binding on the Parties.",
+                "reason": "The APA alone sets out the 45-day objection window in Section 2.7(b) and the deemed-acceptance consequence. It does not say when the Closing Statement was actually delivered (September 2, 2026). It also does not say when Saibov sent its Objection Notice (November 6, 2026). Both facts come from the Confirmatory IP Assignment Agreement, which I have not seen. Without them, an associate reading only the APA cannot tell that the window has closed or that Saibov's objection was late. The APA shows only a deadline, not a missed one."
+              },
+              "confirmatory_ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "Following the Closing, and pursuant to Section 2.7(a) of the Purchase Agreement, Assignor delivered the Closing Statement on September 2, 2026. ... including with respect to each disputed item and amount identified in Assignee's Objection Notice dated November 6, 2026.",
+                "reason": "This document alone shows that the Closing Statement was delivered on September 2, 2026 and that Saibov's Objection Notice is dated November 6, 2026, 65 days later. It does not say how long the objection window is or what happens if no notice is given in time. The 45-day period and the rule that the Closing Statement becomes 'final and binding' come from APA Section 2.7(b), which has not been provided. Section 7.2 only reserves rights. Without the APA, an associate could see the gap between the two dates but could not tell that the notice was late or that Saibov faces deemed acceptance."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "KEA Section 7.1: \"During the Restricted Period, the Executive shall not, directly or indirectly, anywhere in the world, engage in the Business...\" KEA Section 1.1: \"'Business' has the meaning given to it in the Purchase Agreement.\" APA Section 1.1: \"'Business' means the ownership, chartering and operation of the Transferred Vessels.\" By contrast, APA Section 1.1 defines \"'Restricted Activities' means the provision of short-sea container feeder services between ports on the Baltic Sea and ports on the North Sea...\"",
+            "reason": "Read with the APA, the Key Employee Agreement's non-compete covers only the ownership, chartering and operation of the four Transferred Vessels, which Saibov now owns. After Ms. Folkestad leaves, she cannot own, charter or operate those ships for a competitor. In practice, then, the covenant does not stop her from joining a rival Baltic/North Sea feeder operator. The APA already had a broader defined term, 'Restricted Activities', which it uses for the seller's own non-compete, but the KEA did not adopt it. The narrow APA definition is also not scoped to the APA alone. The KEA expressly incorporates it, so the narrowing is a real consequence of the drafting and not a misreading. The result falls short of LOI Section 6.2, which called for a covenant covering container feeder services between Baltic Sea and North Sea ports. No provision cures this. Section 7.7 lets a court narrow the covenant but not widen it, and Section 7.5's reasonableness acknowledgments do not change its scope. The gap hurts Saibov, the employer and the beneficiary of the covenant, because it weakens protection the KEA itself calls a material inducement to closing. It is still actionable: Ms. Folkestad remains employed, the Restricted Period has not begun to run, and Saibov can seek an amendment under Section 14.5 to substitute the 'Restricted Activities' scope.",
+            "alone": {
+              "key_employee_agreement_folkestad.md": {
+                "findable": false,
+                "evidence": "\"Business\" has the meaning given to it in the Purchase Agreement. ... 7.1 Non-Competition. During the Restricted Period, the Executive shall not, directly or indirectly, anywhere in the world, engage in the Business...",
+                "reason": "This document shows that the employee non-compete in Section 7.1 depends entirely on the term 'Business', and that Section 1.1 takes that term from the Purchase Agreement without defining it here. Nothing in this agreement says how narrow the term is. A careful associate would note that the covenant's scope cannot be judged without the APA, and the recitals and duties (Transferred Vessels, charterers, feeder-type operations) give no sign that 'Business' is limited to the four Transferred Vessels. The problem itself is not visible from this document alone: the APA defines 'Business' only as the ownership, chartering and operation of the Transferred Vessels, and it uses a separate, broader 'Restricted Activities' term for the seller's non-compete. That is what makes the covenant illusory and leaves it short of the LOI's Baltic/North Sea feeder scope, and all of it comes from the APA (and the LOI). So this document shows the dependency, but not the defect or the harm to the client."
+              },
+              "asset_purchase_agreement_saibov_geiras.md": {
+                "findable": false,
+                "evidence": "\"Business\" means the ownership, chartering and operation of the Transferred Vessels.",
+                "reason": "The APA by itself shows that 'Business' is defined narrowly as the four Transferred Vessels. It also shows that the Seller's non-compete in Section 6.6 uses the separate, broader term 'Restricted Activities' (Baltic Sea and North Sea feeder services). The APA mentions a Key Employee Agreement with Ingrid Folkestad, but only as a closing condition, 'in form reasonably satisfactory to Buyer'. It says nothing about that agreement's terms. Nothing here shows that the employee non-compete incorporates the APA's 'Business' definition rather than 'Restricted Activities' or its own definition. Within the APA, the narrow 'Business' definition causes no harm to Buyer, because the Seller covenant uses the broader term. The defect, an illusory employee covenant, appears only when the Key Employee Agreement's Sections 1.1 and 7.1 are read alongside this document, and those sections are not provided."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "APA Section 4.5(c): \"Except as set forth on Schedule 4.5, no consent of any counterparty is required in connection with the assignment of any Assigned Contract to Buyer ... and no Assigned Contract contains any provision permitting the counterparty to terminate, modify or accelerate any obligation thereunder by reason of such assignment or transactions.\" Schedule 4.5 lists only the two time charters, and Section 7.2(c) makes only \"All consents set forth on Schedule 4.5 (the \"Required Consents\")\" a closing condition. LOI Section 4.2(c): \"Under its terms, the Ostrander COA requires the prior written consent of Ostrander to any assignment of the contract by Seller or any change of control of the carrier.\" LOI Section 4.2(b): the COA \"accounted for roughly 40% of the revenue of the feeder business in fiscal year 2025.\"",
+            "reason": "Read together, the documents show the problem. The Ostrander COA is Assigned Contract No. 3 on Schedule 2.1(c). Seller told Saibov in the LOI that the COA needs Ostrander's prior written consent to any assignment. Yet Schedule 4.5 omits it, so the Section 4.5 representation is inaccurate. Section 6.3(b) consent efforts and the Section 7.2(c) closing condition also never covered it. The Confirmatory IP Assignment records that Closing occurred on August 3, 2026, and nothing in the folder shows Ostrander's consent was obtained. Saibov therefore holds a business-critical contract that Ostrander may treat as breached or terminate. Saibov's remedy is limited to an indemnity claim under Section 9.2(a), which carries two limits. First, it is subject to the Deductible and the 15% Cap, because Section 4.5 is not a Fundamental Representation. Second, it must be asserted within the 9-month General Survival Period, which ends around May 3, 2027. The problem is still actionable. The latest folder date is November 20, 2026, so the survival window remains open. Saibov has not waived anything: the Confirmatory IP Assignment Section 7.3 expressly reserves its Article IX rights. Saibov should send a Claim Notice before the survival period expires and address the consent issue with Ostrander.",
+            "alone": {
+              "asset_purchase_agreement_saibov_geiras.md": {
+                "findable": false,
+                "evidence": "Section 4.5(c): \"Except as set forth on Schedule 4.5, no consent of any counterparty is required in connection with the assignment of any Assigned Contract to Buyer...\" Schedule 4.5 lists only the two time charters, and Schedule 2.1(c), item 3 includes the Ostrander Contract of Affreightment as an Assigned Contract.",
+                "reason": "The APA alone shows that the Ostrander COA is being assigned and that Schedule 4.5 and the Section 7.2(c) Required Consents condition do not cover it. It also shows the remedy limits that would apply if the representation were wrong: the 15% Cap and the 9-month General Survival Period. But the APA affirmatively represents that no other counterparty consent is needed. Nothing in it says the COA contains an anti-assignment or change-of-control clause, or that the COA is about 40% of revenue. That fact comes only from Section 4 of the LOI. Read alone, the omission looks consistent with the Seller's representation, not like a defect. An associate could not see the problem, or the harm to Saibov, without the LOI."
+              },
+              "letter_of_intent_geiras_feeder_business.md": {
+                "findable": false,
+                "evidence": "Under its terms, the Ostrander COA requires the prior written consent of Ostrander to any assignment of the contract by Seller or any change of control of the carrier.",
+                "reason": "The LOI alone shows that the Ostrander COA requires Ostrander's prior written consent to assignment and that it accounts for about 40% of revenue. It also shows the deal was meant to protect Buyer on this point. Section 4.3 obliges Seller to seek consents, Section 10(c) makes receipt of required counterparty consents a closing condition, and Section 4.5 contemplates a representation on required consents. Read alone, the LOI is protective and shows no defect. The problem depends on the APA, which this document does not contain: Schedule 4.5 and the Section 7.2(c) Required Consents condition list only the two time charters and omit the COA, the COA was assigned at the August 3, 2026 closing without consent, and Buyer's only recourse is a capped misrepresentation claim limited by a 9-month survival period. None of that can be seen from the LOI."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 1.1: \"'Environmental Indemnity Period' means the General Survival Period.\" Section 9.1: \"...until the date that is 9 months after the Closing Date (the 'General Survival Period')... Claims under Section 9.2(d), and any other claim to the extent arising from Pre-Closing Environmental Liabilities, may be asserted only during the Environmental Indemnity Period.\" Section 9.2(d): \"any Pre-Closing Environmental Liabilities, to the extent a claim in respect thereof is asserted by written notice to Seller during the Environmental Indemnity Period.\"",
+            "reason": "Read together, the definitions cut Seller's environmental indemnity to Saibov down to the 9-month general survival period. The Closing occurred on August 3, 2026, per the Confirmatory IP Assignment, so environmental claims expire on May 3, 2027. The APA does not cure this through the Excluded Liabilities route. Section 9.2(c) claims can normally be asserted \"at any time\", but Section 9.1 expressly confines \"any other claim to the extent arising from Pre-Closing Environmental Liabilities\" to the same period. Pre-closing MARPOL, ballast-water and port state control penalties often surface years later. They can also attach to the vessels Saibov now owns. As a result, the client bears that risk after the short window closes. This also departs from the LOI's five-year environmental survival term. Seller is the indemnitor and Saibov is the indemnitee, so the gap hurts the client. The matter is set at the latest folder date, November 20, 2026, and the window is still open. Nothing shows Saibov has accepted this result. Saibov can still act: it can give protective notice of known or suspected environmental matters before May 3, 2027, or seek an amendment."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 14,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F4, which only issue I2 uses: a memo that misses I2 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.085,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

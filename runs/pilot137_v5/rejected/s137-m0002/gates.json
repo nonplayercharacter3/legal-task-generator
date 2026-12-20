@@ -1,0 +1,133 @@
+{
+  "matter_id": "s137-m0002",
+  "accepted": false,
+  "failed_gate": "leak_check",
+  "reason": "hits: [{\"issue\": \"I4\", \"phrase\": \"Lease Guarantee\", \"in\": \"closing_side_letter_lease_guarantee.md\"}]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 72
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Escrow Agreement §10.1: \"Each of the parties irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware for any action, suit or proceeding of that kind, including any action to determine the entitlement of any Party to all or any portion of the Escrow Fund.\" The defined term \"Final Order\" means \"a final judgment, order or decree of the Court of Chancery of the State of Delaware.\" SPA §11.9: \"Any legal suit, Action or proceeding arising out of or based upon this Agreement, the other Transaction Documents or the transactions contemplated by them, including any claim for indemnification under Article IX, shall be instituted exclusively in the state and federal courts located in the County of New York.\" SPA §11.12: \"provided that the Escrow Agreement shall govern with respect to all matters relating to the Escrow Fund.\"",
+            "reason": "Buyer bears the problem because it is the claimant against the escrow. Under SPA §§11.8 and 11.9, Buyer must litigate any Article IX indemnity claim in New York under New York law. Escrow §5.1, however, allows disbursement only on Joint Written Instructions or a Final Order. That term is limited to Delaware Chancery orders. A New York judgment therefore does not trigger release if Seller withholds joint instructions. SPA §11.12 gives the Escrow Agreement priority on Escrow Fund matters, so the conflict is not cured. It may even send the entitlement question to Delaware. Buyer could face two proceedings under two governing laws to reach the $18.6M escrow, which SPA §9.6 makes its first recovery source. That means risk of inconsistent results, delay and duplicate cost. The issue is still actionable. The Release Date is January 1, 2028, and no claim or disbursement has occurred. The board consent dated November 5, 2026 contemplates future Claim Notices. The parties can still harmonize the forum and Final Order provisions by amendment under Escrow §11.3.",
+            "alone": {
+              "escrow_agreement_ledgerline.md": {
+                "findable": false,
+                "evidence": "Each of the parties irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware for any action, suit or proceeding of that kind, including any action to determine the entitlement of any Party to all or any portion of the Escrow Fund and any action in interpleader.",
+                "reason": "On its own, the Escrow Agreement shows Delaware law and exclusive Delaware Chancery jurisdiction. It also limits release to Joint Written Instructions or a Final Order, defined as an order of the Delaware Chancery Court or a court hearing its appeal. That arrangement holds together internally and does not by itself hurt Buyer. The problem comes from a forum conflict that this document does not show. Only the SPA reveals that indemnity claims under Article IX must be litigated in New York County under New York law. The SPA's precedence clause (Section 11.12) is also what confirms that the Escrow Agreement controls escrow matters. Without the SPA, a reader could assume indemnity claims are also brought in Delaware. In that case a single Chancery judgment would decide the claim and release the funds, with no duplicate suit or risk of conflicting results. The mismatch, and the harm to Buyer, therefore depend on the unseen SPA."
+              },
+              "stock_purchase_agreement_veivel_zetal.md": {
+                "findable": false,
+                "evidence": "Section 11.12: \"...provided that the Escrow Agreement shall govern with respect to all matters relating to the Escrow Fund.\" Section 11.9: \"Any legal suit, Action or proceeding arising out of or based upon this Agreement, the other Transaction Documents or the transactions contemplated by them, including any claim for indemnification under Article IX, shall be instituted exclusively in the state and federal courts located in the County of New York...\"",
+                "reason": "The SPA alone shows several relevant pieces. It chooses New York law and an exclusive New York County forum for all claims, including Article IX indemnity claims (Sections 11.8 and 11.9). It makes the Escrow Agreement control all Escrow Fund matters (Section 11.12). It makes the escrow the first source of recovery and has release run through joint written instructions (Sections 2.4 and 9.6). The SPA does not show what law or forum the Escrow Agreement chooses. Nothing in it mentions Delaware law, the Delaware Court of Chancery, or a release mechanism that requires a Delaware court order. If the Escrow Agreement also chose New York, there would be no mismatch and no need to relitigate. The conflict that hurts Buyer exists only once the Escrow Agreement's Delaware provisions are read, so a careful associate could not see this problem from the SPA alone. At most they could note that the escrow terms are deferred to another document and should be checked."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA §9.2(c) requires Seller to indemnify for customer product-loss claims \"to the extent arising out of any Temperature Excursion occurring prior to the Closing\", and SPA §1.1 states: \"'Temperature Excursion' has the meaning given in the Transition Services Agreement.\" TSA §1.1 defines it as \"any deviation in the ambient temperature of the storage area or refrigerated trailer compartment in which Product is held of more than five degrees Celsius (5°C) above or below the applicable Set Point that persists for more than six (6) consecutive hours,\" and excludes deviations during loading, unloading, door openings and defrost cycles.",
+            "reason": "The SPA expressly adopts the TSA definition, so this is not a case of reading a definition scoped to one document into another. The SPA itself chooses the TSA meaning, and §11.12 precedence does not help because there is no conflict between the documents. The TSA definition was drafted to limit Kryomark's liability as provider for Seller's fresh produce. It requires a deviation of more than 5°C lasting more than 6 hours, carves out common deviation causes, and is keyed to TSA-defined 'Product' (Seller's produce) and its 'Set Point'. Imported into the SPA, it would exclude most pre-closing pharmaceutical spoilage claims, since 2–8°C product fails on far smaller or shorter deviations. It arguably excludes pharma customer product altogether. Buyer, the firm's client and the indemnified party, therefore bears pre-closing spoilage losses it expected Seller to cover. The issue remains actionable. §9.2(c) claims may be asserted for 24 months after the July 1, 2026 closing. The folder's latest date is November 2026. The board consent shows the spoilage exposure is live and Buyer has expressly reserved its Article IX rights.",
+            "alone": {
+              "stock_purchase_agreement_veivel_zetal.md": {
+                "findable": false,
+                "evidence": "\"Temperature Excursion\" has the meaning given in the Transition Services Agreement.",
+                "reason": "The SPA alone shows that the Section 9.2(c) spoilage indemnity depends on a term it does not define itself. It imports that term from the TSA, under which the Company is the provider and Seller is the recipient. A careful associate would flag this as a drafting risk and want to check the TSA definition. However, the SPA does not show what that definition says. The 5°C / 6-hour threshold, and the fact that it is narrow enough to exclude most 2–8°C pharmaceutical spoilage, can only be seen in the TSA. Without the TSA, nothing here shows that the indemnity is actually narrowed or that Buyer is harmed."
+              },
+              "transition_services_agreement_kryomark_zetal.md": {
+                "findable": false,
+                "evidence": "\"Temperature Excursion\" means any deviation in the ambient temperature of the storage area or refrigerated trailer compartment in which Product is held of more than five degrees Celsius (5°C) above or below the applicable Set Point that persists for more than six (6) consecutive hours, as measured and recorded by Provider's calibrated temperature monitoring system.",
+                "reason": "The TSA alone shows only a narrow, provider-protective definition used in a contract between Kryomark (Provider) and Zetal (Recipient). Veivel appears only in the recitals, as the buyer of Kryomark. Inside the TSA, the narrow definition limits Kryomark's liability. Kryomark will be the Buyer's subsidiary after closing, so on its face this definition helps the client rather than hurts it. The TSA also covers produce and expressly excludes pharmaceutical storage (Section 2.7), so nothing here points to the 2–8°C pharma spoilage risk. The harm comes from the SPA: its Section 9.2(c) pre-closing spoilage indemnity and its Section 1.1 adoption of the TSA definition. Neither appears in this document, so an associate reading only the TSA could not see that the client is left bearing pre-closing spoilage claims."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 13.2: \"Provider may not assign this Agreement, or delegate its obligations under it, without the prior written consent of Recipient, except that Provider may use subcontracted motor carriers holding valid operating authority to perform transportation Services, provided Provider remains responsible for their performance. This Agreement shall be binding upon and inure to the benefit of the Parties and their respective successors and assigns.\"",
+            "reason": "The problem is present and still actionable. Section 13.2 restricts assignment only by Provider, which is Kryomark, now Buyer's wholly owned subsidiary. It says nothing about assignment by Recipient, Zetal. It then expressly benefits the parties' successors and assigns. (The description cites this as Section 13.3, but the language sits in 13.2 itself.) Under New York law, which Section 12.2 makes governing, contract rights are freely assignable unless clear language restricts them. Zetal could therefore assign its Committed Capacity, reefer lanes and facility access, together with the confidential operating information that flows under Article 9, to a buyer of the Retained Business, including a cold chain competitor of Veivel. Section 2.7 limits the services to the Retained Business, but it does not stop a transferee of that business from taking them. SPA Section 11.4 covers only the SPA, and nothing elsewhere in the folder cures the gap. The TSA term runs 12 months from July 1, 2026, to July 1, 2027. The latest date in the folder is November 5, 2026, so the exposure is live and Buyer can still seek an amendment or consent requirement."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Side Letter §2: \"Buyer shall indemnify, defend and hold harmless each of the Seller Guarantor Parties from and against any and all Losses ... that are based upon, arise out of, relate to or result from the Lease Guarantee ... These obligations apply to the Guaranteed Obligations whenever arising, for so long as the Lease Guarantee remains in effect. The indemnification obligations of Buyer under this Section 2 shall constitute an obligation of Buyer under Section 9.3(b) of the Purchase Agreement.\" SPA §9.5(b): \"The limitations set forth in Section 9.5(a) shall apply only to claims under Section 9.2(a) and Section 9.3(a)...\"",
+            "reason": "Buyer, the firm's client, is the indemnifying party under Side Letter §2. Section 2 places that indemnity under SPA §9.3(b), which covers covenant claims. SPA §9.5(b) applies the $1,395,000 Basket and the $18,600,000 Cap only to claims under §9.2(a) and §9.3(a). Read together, Buyer's indemnity for the Secaucus lease guarantee has no cap and no basket. It covers every Guarantee Payment, plus the Landlord's costs and fees, for as long as the guarantee lasts. The 'Secaucus Lease' definition also picks up later amendments. Nothing in the folder adds a cap or a time limit. Side Letter §8.1 keeps the SPA otherwise unchanged, and SPA §11.12 gives the Side Letter priority, so no other document cures the gap. The protections Buyer does have do not limit the dollar amount. These are the cure period in §4.3, the subrogation rights in §6, and the limit on extensions in §3.2(b). The exposure continues and runs against Buyer, so the problem is still live and actionable for the client.",
+            "alone": {
+              "closing_side_letter_lease_guarantee.md": {
+                "findable": false,
+                "evidence": "The indemnification obligations of Buyer under this Section 2 shall constitute an obligation of Buyer under Section 9.3(b) of the Purchase Agreement. They shall be asserted, administered and enforced in accordance with Article IX of the Purchase Agreement, as supplemented by Sections 4 and 5 of this Side Letter.",
+                "reason": "On its own, the Side Letter shows a broad indemnity for all Losses tied to the Lease Guarantee. It says the indemnity covers the Guaranteed Obligations 'whenever arising, for so long as the Lease Guarantee remains in effect,' and it contains no dollar cap of its own. But it expressly places the indemnity inside the SPA's Article IX framework as a Section 9.3(b) obligation. A careful associate would reasonably assume the SPA's negotiated limitations, including the Cap, might apply. Whether the indemnity is actually uncapped depends on SPA Section 9.5(b), which limits the Cap to claims under Sections 9.2(a) and 9.3(a). That provision is not in this document, so the problem only appears when the SPA is read alongside the Side Letter."
+              },
+              "stock_purchase_agreement_veivel_zetal.md": {
+                "findable": false,
+                "evidence": "The limitations set forth in Section 9.5(a) shall apply only to claims under Section 9.2(a) and Section 9.3(a), and shall not apply to Losses based upon, arising out of, with respect to or by reason of any inaccuracy in or breach of any Fundamental Representation or fraud, intentional misrepresentation or willful misconduct.",
+                "reason": "From the SPA alone, a reader can see that the Basket and Cap do not apply to claims under Section 9.3(b), which covers breaches of Buyer covenants. The reader can also see that the Side Letter ranks first under Section 11.12 and that the Secaucus warehouse is leased. The SPA does not mention any Seller Lease Guarantee, and it does not show that Buyer agreed to indemnify Seller for amounts paid under one. It also says nothing about routing such an indemnity through Section 9.3(b). Without those terms, which appear only in the Side Letter, uncapped 9.3(b) exposure looks like an ordinary covenant carve-out that applies to both sides, since Seller's 9.2(b) covenant claims are uncapped too. It does not reveal an unlimited exposure lasting the full lease term. The harm to Buyer depends on Side Letter terms this document does not contain."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "SPA §2.5(b): \"Buyer may deliver to Seller a written notice (a \"Notice of Disagreement\") within forty-five (45) days after Buyer's receipt of the Closing Statement (the \"Review Period\")... If Buyer does not deliver a Notice of Disagreement to Seller within the Review Period, the Closing Statement and the Post-Closing Adjustment shown on it shall be final and binding on the parties.\" Board Consent Recital D: \"The Company received the Closing Statement on September 14, 2026.\" Recital E: the statement \"shows a Post-Closing Adjustment of $4,200,000 as an upward working capital adjustment payable by the Company to Seller.\"",
+            "reason": "The problem is present and still actionable for the client, Buyer. Under SPA §2.5(b), Buyer bears the obligation to deliver the Notice of Disagreement. Buyer received the Closing Statement on September 14, 2026, so the 45-day Review Period closed on October 29, 2026. The board consent authorizing the Notice is dated November 5, 2026, a week later, and nothing records that any notice was sent before then. Neither document alone shows the lapse: the SPA gives no receipt date, and the consent never states the deadline. As drafted, the consent treats the dispute as still open, including Disputed Items, the Resolution Period and the Independent Accountant. Under §2.5(b), Seller can argue that the Closing Statement and the $4.2M adjustment against Buyer are already final and binding. Nothing in the folder cures this: there is no extension, waiver or tolling, and access-related tolling is not provided for. Buyer has not accepted the result. Recital I confirms no payment, no written acceptance and no signed resolution, and the consent records Buyer's dispute of the inventory and spoilage reserve items. Buyer therefore still needs advice now, for example on seeking Seller's written agreement to extend, on arguments against finality, or on relying on Article IX claims subject to §9.5(f).",
+            "alone": {
+              "stock_purchase_agreement_veivel_zetal.md": {
+                "findable": false,
+                "evidence": "If Buyer disagrees with the Closing Statement, Buyer may deliver to Seller a written notice (a \"Notice of Disagreement\") within forty-five (45) days after Buyer's receipt of the Closing Statement (the \"Review Period\"). ... If Buyer does not deliver a Notice of Disagreement to Seller within the Review Period, the Closing Statement and the Post-Closing Adjustment shown on it shall be final and binding on the parties.",
+                "reason": "The SPA sets the 45-day window, which runs from Buyer's receipt of the Closing Statement, and says a missed deadline makes the statement final and binding. That is a deadline-forfeiture risk for Buyer. But the SPA gives no receipt date, no Closing Statement contents (such as the $4.2M upward adjustment), and no date on which Buyer acted or decided to dispute. An associate reading only the SPA could note the deadline but could not tell that it has already passed or that Buyer missed it. That lapse depends on the September 14 receipt date and the November 5 board action, both of which appear only in the Board Consent."
+              },
+              "veivel_board_consent_closing_statement.md": {
+                "findable": false,
+                "evidence": "The Company received the Closing Statement on September 14, 2026. ... The Board acknowledges management's advice that any item or amount not specified as a Disputed Item in the Notice may become final and binding on the Company under Section 2.5(b) of the Purchase Agreement.",
+                "reason": "The consent gives the receipt date (September 14, 2026) and its own date (November 5, 2026), which is 52 days later. It records the $4.2M adjustment payable by the client, the client's dispute, and that nothing has been paid or accepted. It also refers to Section 2.5(b) and to items becoming 'final and binding'. However, it never states that Section 2.5(b) has a deadline or how long it is. It treats delivery of the Notice as still available and gives no sign that any window has run. The 45-day period, and the rule that the Closing Statement becomes final if no Notice is given in time, come only from the SPA. Without the SPA, an associate could at most suspect a timing issue and would have to check it. They could not see from this document that the window closed on October 29, 2026."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": false,
+      "details": {
+        "hits": [
+          {
+            "issue": "I4",
+            "phrase": "Lease Guarantee",
+            "in": "closing_side_letter_lease_guarantee.md"
+          }
+        ],
+        "html_comments": [],
+        "empty": false
+      }
+    }
+  ]
+}
