@@ -13,7 +13,7 @@ Backend: `claude_sdk`. Accepted **2 of 3** candidate matters.
 | rubric_trace | 2 | 2 | 0 | 0 |
 | rubric_tests | 2 | 2 | 0 | 0 |
 | decontamination | 2 | 2 | 0 | 0 |
-| solver_check | 2 | 0 | 0 | 2 |
+| solver_check | 2 | 2 | 0 | 0 |
 
 ## Difficulty
 
@@ -21,15 +21,16 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
+| qwen3-small | 2 | 0.00: 2 |
 
-**2 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+**2 accepted task(s) are marked unsolved (no attempt passed): check they are not broken.**
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
-| s134-m0001 | accepted (label pending) | dev |  |  |
-| s134-m0002 | accepted (label pending) | train |  |  |
+| s134-m0001 | accepted (unsolved) | dev | qwen3-small 0.00 |  |
+| s134-m0002 | accepted (unsolved) | train | qwen3-small 0.00 |  |
 | s134-m0003 | rejected at consistency |  |  | mismatches: [{"fact": "F3", "key": "Products", "filename": "faman_board_resolution.md", "ledger": "Teigas CT and MRI systems listed in Exhibit A", "document": " |
 
 ## Variety
@@ -51,6 +52,7 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 2 | 2614 | 440 | 0 |
 | issue_solo_verifier | 8 | 132078 | 4146 | 0 |
 | issue_verifier | 8 | 799839 | 8193 | 0 |
-| judge | 6 | 42557 | 4500 | 0 |
+| judge | 31 | 201695 | 24990 | 4 |
 | ledger_writer | 5 | 25974 | 54421 | 0 |
 | rubric_writer | 2 | 14277 | 5530 | 0 |
+| solver | 429 | 10245475 | 290221 | 14 |
