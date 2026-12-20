@@ -1,0 +1,176 @@
+{
+  "matter_id": "s135-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 2.2: \"Upon expiration of the Initial Term, this MSA shall automatically renew for successive thirty-six (36) month Renewal Terms (each a \"Renewal Term\") unless either Party delivers to the other written notice of non-renewal not more than one hundred twenty (120) days and not fewer than ninety (90) days before the expiration of the then-current Initial Term or Renewal Term.\"",
+            "reason": "The clause works as described. The MSA renews automatically for three-year terms unless a non-renewal notice lands inside a 30-day window. The MSA gives Gilon no termination-for-convenience right. Its only exits are insolvency, material breach after a cure period, Chronic Failure, and the fee-objection termination in Sections 4.3 and 15.4. Meanwhile Section 4.3 lets Broumiv raise fees every year, and the deemed-acceptance mechanism makes those increases stick if Gilon misses its 30-day objection window. The Section 4.3 termination right is not a general cure. It arises only after a timely objection followed by failed negotiations, and only when Broumiv proposes an adjustment. No Side Letter, DPA provision or other document changes Section 2.2. The issue is still actionable. The Initial Term began March 1, 2025 and runs to about March 1, 2028, so the first non-renewal window falls in roughly November to December 2027. That is after the latest date in the folder (the November 20, 2026 objection letter), so the window is still open. Gilon could also try to negotiate a fix, such as a longer window or a convenience exit, as part of its current fee negotiation."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "DPA §9.2: \"Customer shall indemnify, defend and hold harmless Provider ... from and against all Losses arising out of any claim brought by a third party, any investigation, proceeding, fine or penalty imposed by a Governmental Authority, and any related losses, in each case to the extent arising from: (a) Customer Personal Data ... (b) Customer's processing instructions; or (c) Customer's failure to provide any notice or obtain any consent ... in each case subject to Section 11 of the Agreement.\" MSA §11.3: \"The limitations in Sections 11.1 and 11.2 shall not apply to: (a) indemnification obligations under this Agreement\". MSA §1.1: \"'Agreement' means this MSA, including its Exhibits, together with the Data Processing Addendum ...\"",
+            "reason": "The indemnity in DPA §9.2 is given by Gilon, the client, in favour of Broumiv. Making it 'subject to Section 11 of the Agreement' looks like it applies the 12-month-fees cap. It does not. Section 11 includes the §11.3(a) carve-out for 'indemnification obligations under this Agreement', and the MSA defines 'Agreement' to include the DPA. The Gilon indemnity therefore falls outside the §11.1 cap and the §11.2 consequential-damages exclusion. That leaves Gilon with uncapped exposure for third-party claims, regulatory fines and related losses. The exposure is broad because the trigger is anything 'arising from ... Customer Personal Data', which reaches beyond Gilon's own fault. Nothing in the folder cures this. DPA §9.1 and the order-of-precedence clause (MSA §17.3) only pull Section 11 in, carve-out included; there is no conflict for the DPA to override. DPA §9.4 preserves Broumiv's responsibility for its own breaches but does not limit Gilon's indemnity. Nothing reverses the Agreement definition, and the Side Letter leaves the DPA unchanged. This is a live, continuing contractual exposure that Gilon can still address by amendment or in negotiation, for example alongside the pending fee discussions or the Ostrander transaction. No window has lapsed.",
+            "alone": {
+              "gilon_broumiv_data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "\"...in each case subject to Section 11 of the Agreement.\" (DPA Section 9.2); \"Each Party's liability arising out of or relating to this DPA is subject to Section 11 of the MSA.\" (DPA Section 9.1)",
+                "reason": "Read alone, the DPA shows a broad one-way indemnity from Gilon to Broumiv. It covers third-party claims, regulatory fines and losses arising from Customer Personal Data and Gilon's instructions. On its face that indemnity is made subject to Section 11 of the Agreement, which a reader would take to mean it is capped. The DPA does not reproduce MSA Section 11. So the reader cannot see that Section 11.3 excludes 'indemnification obligations under this Agreement' from the cap, or that the cap is 12 months of fees. The DPA also says 'Agreement' has the meaning given in the MSA, and does not itself state that 'Agreement' includes the DPA. Every element that turns the indemnity from capped to uncapped sits in the MSA. An associate could flag the indemnity as broad and one-sided, but could not tell from this document that it is uncapped."
+              },
+              "gilon_broumiv_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "11.3 Exclusions. The limitations in Sections 11.1 and 11.2 shall not apply to: (a) indemnification obligations under this Agreement; ...\" together with the definition \"\"Agreement\" means this MSA, including its Exhibits, together with the Data Processing Addendum, each Statement of Work, and any Side Letter...",
+                "reason": "The MSA by itself shows that the Section 11.1 cap does not apply to any indemnity 'under this Agreement', and that 'Agreement' includes the DPA. So a careful associate could notice that any indemnity in the DPA would be uncapped. But every indemnity in the MSA body runs from Broumiv to Gilon (Sections 12.1 and 12.4), and nothing in the MSA imposes an indemnity on Gilon. Read alone, the carve-out helps the client. What makes it harmful must come from the DPA, which is not provided: that DPA Section 9.2 has Gilon indemnify Broumiv for Customer Personal Data claims and regulatory fines, and that it is made 'subject to Section 11'. Without that text, the associate cannot tell that Gilon has an uncapped indemnity exposure."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "DPA §12.1: \"This DPA, and any dispute, claim or controversy arising out of or relating to this DPA or to the processing of Customer Personal Data under the Agreement, shall be governed by and construed in accordance with the laws of the State of Texas...\" DPA §12.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in Dallas County, Texas for any action arising out of or relating to this DPA or to the processing of Customer Personal Data under the Agreement...\" MSA §17.3: \"Accordingly, in the event of a conflict between the Data Processing Addendum and the body of this MSA, the Data Processing Addendum shall prevail.\"",
+            "reason": "MSA §17.1 chooses New York law and exclusive New York County courts. DPA §12 chooses Texas law and exclusive Dallas County courts. The DPA clause is not limited to the DPA itself: it reaches any dispute about processing Customer Personal Data \"under the Agreement\", which also covers MSA §8 data matters. The two clauses conflict, and MSA §17.3 makes the DPA prevail over the MSA body, so the Texas clause controls those disputes. Precedence therefore cannot cure the conflict; it confirms the Texas result. Nothing else in the folder cures it either. The Side Letter (§§2.3, 11.1) states that the DPA is unchanged, and Side Letter §11.2 applies MSA §17.1 only to the Side Letter. This hurts Gilon, the client. Gilon is the indemnitor under DPA §9.2, which is broad (it covers losses arising from Customer Personal Data generally). Although §9.2 is stated to be \"subject to Section 11\", MSA §11.3(a) excludes indemnification obligations from the cap, so the indemnity is effectively uncapped. Broumiv's claims under it would be litigated in Dallas under Texas law, while all other disputes proceed in New York. This splits forums and raises costs for a New York operator. The terms remain in force, so the problem is still actionable, for example through an amendment under DPA §13.3.",
+            "alone": {
+              "gilon_broumiv_data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "This DPA, and any dispute, claim or controversy arising out of or relating to this DPA or to the processing of Customer Personal Data under the Agreement, shall be governed by and construed in accordance with the laws of the State of Texas ... Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in Dallas County, Texas",
+                "reason": "Read alone, the DPA shows that Section 12 picks Texas law and exclusive Dallas County courts for DPA and data-processing disputes. It also shows that Gilon is based in New York and Broumiv in Texas. An associate might see this as a forum the client would not prefer, but on its own it is an ordinary choice-of-law and forum clause. What makes it a problem comes from the MSA, which this document does not contain. Specifically, the DPA does not show that MSA Section 17.1 picks New York law and New York County courts, so it cannot show the conflict or the split of disputes between two forums. Nor does it show that MSA Section 17.3 makes the DPA prevail over the MSA body, so it cannot show that the Texas clause controls. The DPA also makes the Section 9.2 indemnity 'subject to Section 11 of the Agreement' (the MSA). Whether that indemnity is uncapped therefore cannot be told from this document either."
+              },
+              "gilon_broumiv_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 17.3: \"Accordingly, in the event of a conflict between the Data Processing Addendum and the body of this MSA, the Data Processing Addendum shall prevail.\" Section 17.1: \"This MSA and any dispute arising out of or relating to it shall be governed by and construed in accordance with the laws of the State of New York... exclusive jurisdiction of the State and federal courts located in New York County, New York.\"",
+                "reason": "The MSA alone shows New York law and an exclusive New York County forum in Section 17.1. Section 17.3 shows that the DPA ranks above the MSA body if the two conflict. A careful associate might note that this ranking is a risk in general. Nothing in the MSA, however, says the DPA picks a different law or forum. The Texas governing-law clause, the exclusive Dallas County forum for data-processing disputes, and the uncapped DPA indemnity all come from DPA Section 12 and other DPA terms, which are not in this document. Without the DPA there is no conflict, so the problem and the harm to Gilon cannot be identified from the MSA alone."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "MSA §4.3: \"Customer may object to an Adjustment Notice by written notice delivered to Provider within thirty (30) days after receipt of the Adjustment Notice... If Customer does not object within such thirty (30) day period, the adjustment set out in the Adjustment Notice shall be deemed accepted by Customer and shall take effect on the date stated in the Adjustment Notice.\" Letter ¶1.1: \"The Adjustment Notice was received by Gilon on September 28, 2026. It states that Broumiv will increase the Base Service Fee and the labor rates in Exhibit A to the MSA by fourteen percent (14%), effective January 1, 2027.\" The letter is dated November 20, 2026.",
+            "reason": "Read together, the documents show the problem. Gilon received the Adjustment Notice on September 28, 2026, so the 30-day objection window under §4.3 closed on October 28, 2026. Gilon's objection is dated November 20, 2026, which is 23 days late. The notice itself appears valid: it was received more than 90 days before the January 1, 2027 effective date. Under the deeming language, the 14% increase is therefore treated as accepted. That leaves Gilon without the §4.3 negotiation right or the §15.4 termination right. It also undercuts its plan to withhold the increase as a good-faith dispute under §4.6. Nothing in the folder cures this. The Side Letter does not touch fees, and nothing records an extension or waiver by Broumiv. The issue is still actionable. Gilon has not accepted the result: it has paid nothing at the new rates, its letter expressly objects and reserves rights, and the increase only starts on January 1, 2027, after the folder's latest date. Gilon's whole strategy rests on an objection that appears untimely. Counsel should flag this now so Gilon can look for other leverage, such as a negotiated waiver or a non-renewal threat, before invoices at the new rates arrive.",
+            "alone": {
+              "gilon_broumiv_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "If Customer does not object within such thirty (30) day period, the adjustment set out in the Adjustment Notice shall be deemed accepted by Customer and shall take effect on the date stated in the Adjustment Notice.",
+                "reason": "The MSA alone shows that Section 4.3 sets a 30-day objection window and that a missed window means the adjustment is deemed accepted. That is a risk to Gilon in the abstract. The MSA does not show that any Adjustment Notice was sent, when Gilon received it (September 28, 2026), or when Gilon objected (November 20, 2026). Those facts come only from the objection letter (D3), and without them no associate could tell that Gilon's objection was late, that the 14% increase is deemed accepted, or that Gilon has lost its termination right."
+              },
+              "gilon_letter_to_broumiv_fee_adjustment.md": {
+                "findable": false,
+                "evidence": "The Adjustment Notice was received by Gilon on September 28, 2026.",
+                "reason": "The letter gives the receipt date (September 28, 2026) and its own date (November 20, 2026), about 53 days later. It says it objects 'under Section 4.3' and reserves rights under Sections 4.3 and 15.4. It does not state how long the objection window is, and it does not say that a late objection means the adjustment is deemed accepted. Without the MSA's 30-day period and deemed-acceptance rule, a reader of this letter alone sees a gap of almost two months but cannot tell that the objection was late or that the client is harmed by it. Those terms come only from the MSA."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "MSA Section 18.1: \"provided, however, that either Party may assign this Agreement to any of its Affiliates without consent upon written notice to the other Party.\" Section 1.1: \"Affiliate status is determined at the time of the relevant assignment or other act.\" Side Letter Recital B: \"Ostrander Colocation Partners, LLC, a Delaware limited liability company that owns and operates colocation data centers in the New York metropolitan area ... has agreed to acquire all of the outstanding equity of Broumiv ... Closing of the Transaction is expected in the first quarter of 2027.\"",
+            "reason": "Read together, the documents show a real and open risk for Gilon. Once Closing occurs, Ostrander and its subsidiaries become Broumiv Affiliates, because Affiliate status is tested at the time of assignment. Section 18.1 would then let Broumiv assign the MSA, with its facility access, cooling designs and telemetry, to a competing New York colocation operator. Broumiv would only need to give notice; Gilon's consent would not be required. The Side Letter does not cure this. Its continuity, personnel, systems and confidentiality commitments do not restrict assignment. Section 11.1 states the MSA is otherwise \"unchanged.\" Section 2.1(c) confirms Gilon's consent is not a Closing condition. The MSA gives Gilon no change-of-control termination right; Section 15 covers only insolvency, breach, non-payment and fee objection. Closing is expected in Q1 2027, after the latest folder date of November 20, 2026. Gilon can therefore still act, for example by negotiating an amendment to restrict Affiliate assignment to competitors or to add a change-of-control exit.",
+            "alone": {
+              "gilon_broumiv_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "provided, however, that either Party may assign this Agreement to any of its Affiliates without consent upon written notice to the other Party.",
+                "reason": "The MSA on its own shows a mutual Affiliate-assignment carve-out in Section 18.1. Affiliate status is tested at the time of assignment under Section 1.1, and the MSA has no change-of-control termination right. Read alone, that is a standard mutual clause. Nothing in the MSA identifies any pending acquisition of Broumiv or any competitor of Gilon that would become a Broumiv Affiliate. The facts that turn the clause into a real harm to Gilon come only from the October 14, 2026 side letter: Ostrander, a New York-area colocation operator, has agreed to acquire Broumiv. That would let Broumiv assign the MSA, with its facility access and telemetry, to a direct competitor without Gilon's consent. Without the side letter, an associate could flag the clause as a theoretical drafting point at most, not as the concrete problem described."
+              },
+              "broumiv_side_letter_account_continuity.md": {
+                "findable": false,
+                "evidence": "Ostrander Colocation Partners, LLC, a Delaware limited liability company that owns and operates colocation data centers in the New York metropolitan area (\"Ostrander\"), has entered into a definitive purchase agreement with the shareholders of Broumiv ... Ostrander has agreed to acquire all of the outstanding equity of Broumiv",
+                "reason": "Read alone, the side letter shows that a New York colocation operator, and so a likely competitor of Gilon, will acquire all of Broumiv's equity. It also confirms that no Gilon consent is needed for the Closing (Section 2.1(c)). That alone supports a change-of-control concern. But the specific problem needs MSA terms this document does not contain or describe. Those terms are: Section 18.1, which lets either party assign to an Affiliate without consent; the Section 1 definition of 'Affiliate', measured at the time of assignment; and the lack of any change-of-control termination right in the MSA. The side letter never mentions assignment or the Affiliate carve-out. It only says the Transaction 'does not of itself relieve Broumiv of any obligation' and that the MSA is unchanged. Without the MSA, an associate could not tell that Broumiv could assign the contract to Ostrander or its subsidiaries without Gilon's consent once the deal closes."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C6 asks for the whole ranking in fact F5 ('Side Letter, then Data Processing Addendum, then MSA body, then Statements of Work'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.055,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
