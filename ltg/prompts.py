@@ -122,6 +122,9 @@ Rules:
   If you mention any other ledger fact, use its ledger value, unless an issue in this document `contradicts` it.
   Change only the facts an issue names in `contradicts`: if planting it seems to need another fact changed too,
   keep that fact at its ledger value.
+- When a fact is a list or definition (Products, Facilities, Business IP), state exactly the ledger's items: add no
+  further items or carve-outs ("together with ...", "and related accessories", "other than ..."). An exhibit or
+  annex reference is fine.
 - Plant every ledger issue assigned to this document in its given section, using each of its `detect_terms`
   verbatim. An issue may name this document as its `doc` (section, detect_terms) or as its `doc2` (section2,
   detect_terms2): that is one half of a problem that needs two documents. Draft only this document's half, as
