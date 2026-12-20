@@ -955,3 +955,14 @@ Dated, append-only. One entry per iteration.
   (PID 658, `runs/lm_label/after_batch.sh`; try 1 log moved to `runs/lm_label/run1.log`).
 - Batch 133-140 (PID 66697) paused on the same limit and resumed by itself at 17:22 (seed 135, labels for 133 and 134).
 - Lab mate: #36 open, assigned; order 516-523 stands, not started yet.
+
+## 2026-12-20 03:45, iteration 107
+- Batch 133-140 (PID 66697): seeds 133-138 done, 15 of 18 accepted (2, 2, 3, 3, 2, 3). Session limit hit 23:46
+  (judge calls of seed 135/136 labels and seed 139 generation errored), waited, resumed 03:22 by itself. Labels and
+  referee committed for 133, 135, 136 (0ae0a3b, 07b39af, 49013e5, 129fc01, 780aa86, e22449c).
+- Read the 3 rejections: s133-m0003, s134-m0003 `consistency` (added items in a list fact, 4th case), s137-m0002
+  `leak_check` (detect term in a filename, 2nd case). PR #98 (drafter rule, prompt only) merged a5461df after CI
+  green; seeds 139-140 of this batch run on the old prompt (loaded at start), first seed with it is 141.
+- Lab mate: #36 open, assigned, no comment since 2026-12-19 12:27 PST; 516-523 not started. Label rerun (PID 658)
+  still waiting for the batch. The `runs/lm_s5xx_v5` modifications in the main checkout are try 1's output (s509-m0002
+  labelled), to be committed with the rerun.

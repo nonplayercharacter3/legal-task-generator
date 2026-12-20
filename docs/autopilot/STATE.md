@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-19 17:35, autopilot iteration 106.
+Last updated: 2026-12-20 03:45, autopilot iteration 107.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -36,7 +36,9 @@ agent. Full definition of done: PROMPT.md.
 - **M5 v5 batch seeds 133-140** (PID 66697, log `runs/batch_v5_s133-140.log`, started 2026-12-19 12:57, expected end
   about 2026-12-20 02:00): same flags as before (`--config configs/pilot_generate_v5.toml --out-pattern 'runs/pilot{seed}_v5'
   --label-config configs/pilot_nrp_solver.toml --referee-config configs/pilot_generate_v5.toml --retry-wait 5 --label-parallel 2`).
-  First batch with PR #97 loaded. Check: `grep "batch:" <log> | tail`.
+  First batch with PR #97 loaded. Check: `grep "batch:" <log> | tail`. 2026-12-20 03:40: seeds 133-138 done (15 of 18),
+  labels and referee of 133, 135, 136 committed; hit the session limit 23:46 (reset 03:20), resumed by itself; seed 139
+  try 2 (1 accepted, 2 in error on try 1) and 140 left, expected end about 07:00-08:00.
 - **Lab mate's 508-515 labels + referee, try 2** (PID 658, `runs/lm_label/after_batch.sh`, log `runs/lm_label/run.log`):
   waits for the batch (PID 66697) to end, then runs `runs/lm_label/run.sh` (about 4-5 h). Try 1 (12:58-17:2x, log
   `run1.log`) labelled only s509-m0002 (0.33): 2 solver timeouts, then the Claude session limit at about 15:15 (reset
@@ -58,6 +60,12 @@ agent. Full definition of done: PROMPT.md.
   `n_grading_errors > 0`.
 
 ## M5 rejections (watch list)
+- Seeds 133-138 (3 rejections, read 2026-12-20): s133-m0003 and s134-m0003 `consistency`, correct by rule: a
+  supporting document added items to a defined list fact (Facilities "together with the loading docks ..."; Products
+  "together with related options, accessories ..."). 4th case of the class (s112-m0001, s512-m0002): fixed by drafter
+  rule PR #98 (a5461df, from seed 141). s137-m0002 `leak_check`: ledger writer named a file
+  `closing_side_letter_lease_guarantee.md`, holding I4's detect term "Lease Guarantee"; 2nd case with s115-m0001;
+  prompt already forbids it; if a 3rd: check filenames against detect terms in `validate_ledger` with a ledger retry.
 - Seeds 114-124 (6 rejections, read 2026-12-17): s120-m0001 `rubric_tests` FALSE: the judge's reply on a complete
   gold left out negative criteria C9-C12 (also s38-m0003 once); fix PR #90 merged 24d43b9 (ask again once for skipped criteria).
   Correct: s114-m0002 `issue_check` (drafter scoped the narrow definition "In this Schedule", defusing I5);
@@ -102,6 +110,8 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-20: drafter rule against added items in list facts (PR #98) after 4 correct-but-wasted `consistency`
+  rejections; prompt only, tightens the existing "exactly as given" rule, so v5 stays the evaluated version.
 - 2026-12-19: label retries reuse finished solver attempts (PR #97): attempts are independent draws, so keeping
   the ones that finished does not bias the label, and a timeout no longer costs a whole task's hour.
 - 2026-12-15 (Sirui She): PR #89: generation never waits for labels, and `--label-parallel 2` labels two seeds at once
