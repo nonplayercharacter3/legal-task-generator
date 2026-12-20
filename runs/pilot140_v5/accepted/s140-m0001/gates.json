@@ -1,0 +1,180 @@
+{
+  "matter_id": "s140-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 5,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "DPA Section 10.2: \"Customer's obligations under Section 10.1 shall be treated as indemnification obligations arising under Section 10.1 of the Agreement.\" MSA Section 11.3: \"The limitations in Sections 11.1 and 11.2 do not apply to: (a) indemnification obligations under Section 10.1;\"",
+            "reason": "The problem is present and hurts the client. Under DPA 10.1, Dromoth is the indemnitor. It must defend and indemnify Keidusk against claims, regulatory investigations, regulatory fines and penalties arising from Dromoth's failure to give grower notices or obtain consents. DPA 10.2 deems that indemnity to be an obligation 'arising under Section 10.1 of the Agreement'. MSA 11.3(a) carves 'indemnification obligations under Section 10.1' out of both the 12-month-fees cap in 11.1 and the indirect-damages exclusion in 11.2, and it is not limited to the Provider. MSA 2.3 gives the DPA priority as to Personal Data, so the deeming sentence controls. Read together, Dromoth's grower-data indemnity is uncapped and not subject to the consequential-damages exclusion. That exposure is broad because it extends to regulatory fines, not only third-party claims. Nothing in the folder cures this. The June 2026 Side Letter amended only Section 11.3(b) and expressly left 11.3(a) unamended (Side Letter 4.2). The issue remains actionable: no claim has arisen, and the parties can amend the DPA under DPA 15.3 or the MSA under MSA 16.8.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Customer's obligations under Section 10.1 shall be treated as indemnification obligations arising under Section 10.1 of the Agreement.",
+                "reason": "The DPA shows that Dromoth gives a broad indemnity covering regulatory fines and penalties for grower-data notice and consent failures. It also deems that indemnity to arise under MSA Section 10.1. Nothing in the DPA states or implies a liability cap or any exclusion from a cap. Section 10.2 reads as procedural, since it points to the Section 10.6 procedures. The problem only appears with the MSA: Section 11.3(a) removes all Section 10.1 indemnities from the cap without saying which party, Section 11.1 sets the 12-month-fees cap, and Section 2.3 gives the DPA priority for Personal Data. Without those terms an associate cannot tell that the deeming sentence makes the indemnity uncapped. The DPA alone shows only a broad customer indemnity, not unlimited exposure."
+              },
+              "dromoth_keidusk_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "11.3 Exclusions. The limitations in Sections 11.1 and 11.2 do not apply to: (a) indemnification obligations under Section 10.1;",
+                "reason": "Read alone, the MSA does not show the problem. Section 10.1 is purely Provider's IP-infringement indemnity in favour of the Customer Indemnitees, so the 11.3(a) carve-out only helps Dromoth. Dromoth's own indemnities sit in Section 10.3, and those stay subject to the 11.1 cap of 12 months' fees. Section 2.3 gives the DPA precedence as to Personal Data, and 7.7 notes Dromoth may send Personal Data. But nothing in the MSA creates a Dromoth indemnity for grower consents or notices, or deems any Dromoth obligation to arise under 10.1. That deeming language is in DPA Section 10, which I do not have. Without it, an associate would see no uncapped exposure for Dromoth."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "MSA §1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Quality Agreement.\" MSA §6.3: \"Provider may retain and use Laboratory Data other than Results, including in aggregated or combined form with data generated for other customers, for the purposes of developing, validating and improving Provider's arrays, reference panels, imputation models, bioinformatics pipelines and services, including services offered to other customers...\" Quality Agreement §1.1: \"'Results' means ... the summary trait-call report released by Provider's Quality Unit ... together with the associated Certificate of Release, and excluding raw intensity files, sequence reads and per-marker genotype calls.\"",
+            "reason": "The MSA never defines 'Results', so §1.2 imports the Quality Agreement's narrow definition. That definition excludes raw intensity files, sequence reads and per-marker genotype calls. Those items are expressly within 'Laboratory Data' in the MSA. Two consequences follow. First, Dromoth's ownership under §6.1 reaches only the summary trait-call report. Second, §6.3 lets Keidusk keep and reuse the raw and per-marker genetic data derived from Dromoth's proprietary germplasm to build arrays, reference panels and services for other customers, including competitors. The only condition is that Keidusk not name Dromoth as the source. The protections elsewhere do not cure this. §8.3 restricts use only \"except as expressly permitted by Section 6.3\". The DPA's §4.4 covers grower personal data only. The SOW's broad 'Results' definition applies \"for purposes of this SOW only\", and the SOW ranks last in the §2.3 precedence order. The June 2026 Side Letter does not touch §§1.2, 6.1 or 6.3. The Agreement is ongoing, with its term extended to five years, so Dromoth can still raise the point and seek an amendment. This is a real and actionable risk for Dromoth.",
+            "alone": {
+              "dromoth_keidusk_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 6.3: \"Provider may retain and use Laboratory Data other than Results, including in aggregated or combined form with data generated for other customers, for the purposes of developing, validating and improving Provider's arrays, reference panels, imputation models, bioinformatics pipelines and services, including services offered to other customers...\" Section 1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Quality Agreement.\"",
+                "reason": "What the MSA shows on its own: Section 6.1 gives Dromoth ownership of 'Results'. 'Results' is never defined in the MSA. Section 1.2 sends undefined terms to the Quality Agreement. 'Laboratory Data' is defined to include raw intensity files, sequence reads and per-marker genotype calls. Section 6.3 lets Keidusk use any Laboratory Data that is not Results for other customers. A careful associate could therefore see that the boundary of Dromoth's protection depends on an outside definition, and could flag that as a drafting risk. What the MSA does not show: what 'Results' actually covers. The term could be defined broadly, covering all genotype data, and then no harm would follow. The actual harm is that 'Results' means only the summary trait-call report and expressly excludes raw files and per-marker calls, so that genetic data goes to Keidusk. That definition appears only in Quality Agreement Section 1.1, which was not provided. The narrower SOW definition and how precedence treats it also come from documents not provided. So the problem, and the fact that it hurts the client, cannot be established from this document alone."
+              },
+              "laboratory_quality_agreement.md": {
+                "findable": false,
+                "evidence": "\"Results\" means, for each Batch or project, the summary trait-call report released by Provider's Quality Unit under Section 6.3 ... and excluding raw intensity files, sequence reads and per-marker genotype calls.",
+                "reason": "This document alone shows only that 'Results' is defined narrowly to leave out raw intensity files, sequence reads and per-marker calls. Within this document the term is used only for quality review, release and delivery, where a narrow definition is ordinary and harmless. Nothing here deals with ownership of data or allows Keidusk to use non-Results data for other customers. The harm depends on provisions found only in the MSA: Section 6.1 giving Dromoth ownership of Results, Section 6.3 letting Keidusk use Laboratory Data other than Results, and Section 1.2 bringing in the Quality Agreement definitions. It also depends on the SOW's broader definition and the order of precedence. An associate reading only this document could not tell that this definition decides who owns Dromoth's genetic data."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Guaranty §9.1–9.2: \"This Guaranty ... shall be governed by and construed in accordance with the laws of the State of Iowa ... Each of the Guarantor and the Beneficiary irrevocably submits to the exclusive jurisdiction of the state and federal courts located in Polk County, Iowa for any action or proceeding arising out of or relating to this Guaranty.\" MSA §15.1–15.2: \"This Agreement ... shall be governed by ... the laws of the State of Delaware ... Each Party irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ... for any action or proceeding arising out of or relating to this Agreement.\"",
+            "reason": "The two clauses set competing exclusive forums and different governing laws. Claims against Keidusk Genomics must go to Delaware Chancery under Delaware law. Claims against Keidusk Holdings must go to Polk County, Iowa under Iowa law. Nothing in either document lets Dromoth join the guarantor in the Delaware action or bring the Provider into the Iowa action. MSA §2.3's order of precedence covers only the MSA, DPA, Quality Agreement, SLS and SOWs, not the Guaranty, which is a separate instrument with a different party. Guaranty §2.5 makes the guarantor's liability co-extensive with the Provider's and lets it raise the Provider's defenses. As a result, the underlying breach could be litigated twice in two forums, with a risk of inconsistent results. Guaranty §2.4 (payment, not collection) and §3.3 (remedies in any order) let Dromoth sue the guarantor alone, but they do not remove the duplication or inconsistency risk. Neither the Side Letter nor any other folder document aligns the forums. The problem is still actionable: Dromoth can seek an amendment under Guaranty §12.2, for example a non-exclusive or matching Delaware forum with consent to joinder.",
+            "alone": {
+              "keidusk_holdings_parent_guaranty.md": {
+                "findable": false,
+                "evidence": "This Guaranty, and any dispute, claim or controversy arising out of or relating to it, whether in contract, tort or otherwise, shall be governed by and construed in accordance with the laws of the State of Iowa... Each of the Guarantor and the Beneficiary irrevocably submits to the exclusive jurisdiction of the state and federal courts located in Polk County, Iowa",
+                "reason": "The guaranty alone shows only that it picks Iowa law and exclusive Polk County, Iowa courts. That is an ordinary clause, and the parties are Iowa-based, so it is not a problem in itself. The harm (split proceedings, no joinder of the guarantor, risk of inconsistent judgments) exists only because MSA Sections 15.1 and 15.2 pick Delaware law and exclusive Delaware Chancery jurisdiction. That fact comes only from the MSA. The guaranty never states the MSA's governing law or forum. It refers to MSA sections (5.5, 8.4, 12.1, 12.3, 16.2, 16.3) but not Section 15. An associate reading only this document could not tell whether the forums conflict."
+              },
+              "dromoth_keidusk_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "15.1 Governing Law. This Agreement and any dispute, claim or controversy arising out of or relating to it... shall be governed by and construed in accordance with the laws of the State of Delaware... 15.2 Forum. Each Party irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware...; 12.3 Parent Guaranty. ...Provider shall cause Keidusk Holdings, Inc.... to execute and deliver to Customer a guaranty of Provider's obligations under this Agreement (the \"Parent Guaranty\")...",
+                "reason": "The MSA shows only one side of the conflict. It picks Delaware law and exclusive Delaware Chancery jurisdiction. It requires a separate Parent Guaranty from Keidusk Holdings, and that guaranty is not listed in the order-of-precedence clause in Section 2.3 or the entire-agreement clause in Section 16.10. An associate could notice that the MSA does not set the guaranty's governing law or forum and could flag that as something to check. But the actual problem is that the guaranty chooses Iowa law and Polk County courts, which forces split proceedings and risks inconsistent judgments. That fact appears only in Parent Guaranty Section 9. If the guaranty had also chosen Delaware, or allowed the guarantor to be joined in Delaware, there would be no harm. So the conflict and the harm to Dromoth cannot be seen from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Side Letter §2.2: \"The definition of \\\"Initial Term\\\" in Section 1.1 of the Agreement is deleted and replaced in its entirety with the following: \\\"Initial Term\\\" means the period of five (5) years from the MSA Effective Date.\" MSA §13.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive renewal terms, each equal in length to the Initial Term (each, a \\\"Renewal Term\\\"), unless either Party gives the other written notice of non-renewal at least sixty (60) days before the end of the then-current term.\"",
+            "reason": "Side Letter §2 replaces the MSA's definition of Initial Term with five years. MSA §13.2 sets each automatic Renewal Term 'equal in length to the Initial Term', so every renewal now also runs five years, not two. The Side Letter does not decouple the renewal length, shorten the 60-day notice window or add any other exit. The amendment applies across the whole MSA, not to one document only, so the definition really does change §13.2. Under MSA §3.4, Dromoth must use Keidusk exclusively, worldwide, for all genotyping, sequencing and trait-validation work during the Term. A single missed 60-day notice would therefore bind Dromoth, the Customer and our client, to exclusivity for another five years. Either party may give the notice, so the burden of avoiding renewal falls practically on Dromoth. Nothing in the folder cures or limits this. The issue is still actionable: the Side Letter was only just executed, and the first non-renewal deadline is about January 2031 (60 days before March 2, 2031). Dromoth can still negotiate a corrective amendment or calendar the deadline.",
+            "alone": {
+              "msa_side_letter_june_2026.md": {
+                "findable": false,
+                "evidence": "2.2 Conforming Change to Definition. The definition of \"Initial Term\" in Section 1.1 of the Agreement is deleted and replaced in its entirety with the following: > \"Initial Term\" means the period of five (5) years from the MSA Effective Date.",
+                "reason": "The Side Letter shows only that the Initial Term grows from two to five years in exchange for volume rebates. Read alone, that is a bargained extension, and Section 3.8 confirms there is no minimum volume. The document says nothing about renewal terms that track the length of the Initial Term, a sixty-day non-renewal notice window, or any exclusivity obligation. Those elements come from MSA Sections 13.2 and 3.4, which this document does not show. Without them, an associate could not see that the amendment turns every renewal into a five-year exclusive lock-in."
+              },
+              "dromoth_keidusk_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Upon expiration of the Initial Term, this Agreement shall automatically renew for successive renewal terms, each equal in length to the Initial Term (each, a \"Renewal Term\"), unless either Party gives the other written notice of non-renewal at least sixty (60) days before the end of the then-current term.",
+                "reason": "The MSA alone shows the auto-renewal mechanism in Section 13.2. Each renewal term equals the Initial Term, and only a 60-day non-renewal notice avoids it. It also shows worldwide exclusivity in Section 3.4, and that the Initial Term is two years (Section 1.1). From this document, an associate would see only a risk of repeated two-year exclusive renewals. The problem described is that each renewal becomes five years long. That depends on the Side Letter extending the Initial Term to five years, and nothing in the MSA shows or anticipates that amendment. The five-year lock-in therefore cannot be seen from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Side Letter Section 4.1: \"With effect from the Side Letter Effective Date, Section 11.3(b) of the Agreement is deleted and replaced in its entirety with the following: > (b) a Party's unauthorized disclosure of Confidential Information to a third party;\" Read with MSA Section 8.3: \"Provider shall not use any Germplasm, Samples or Customer Confidential Information, or any information derived from any of them, for its own benefit or for the benefit of any third party, including for any breeding program, germplasm characterization, marker discovery, array or panel design, reference panel construction, imputation model, or the provision of services to any other person.\"",
+            "reason": "The problem is present and still actionable for Dromoth. Before the Side Letter, MSA Section 11.3(b) lifted the cap and the indirect-damages exclusion for any breach of Section 8. The replacement wording lifts them only for unauthorized disclosure to a third party. Keidusk's breach of the Section 8.3 use restrictions without any disclosure now falls under the Section 11.1 cap of 12 months' fees and the Section 11.2 bar on lost profits. An example is mining Dromoth marker data to design arrays, reference panels or imputation models for other customers. The other carve-outs do not fill the gap. Section 11.3(d) reaches only breach of Section 4.5 (physical handling, extraction, transfer of Germplasm) and loss of Samples, not use of derived data. Section 11.3(a) covers only the Section 10.1 IP indemnity, not the Section 10.2 confidentiality indemnity, and that indemnity is limited to third-party claims anyway. Section 11.3(c) needs gross negligence or willful misconduct to be proven. Section 4.2 of the Side Letter confirms that the other exclusions are unchanged and that Section 11.4's risk-allocation acknowledgment applies to the narrowed clause. Section 7.3's no-waiver language does not restore the old carve-out. The change is mutual on its face, but Dromoth supplies essentially all the valuable confidential material (Germplasm, genetic data, trait specifications), so the narrowing works almost entirely against Dromoth. Nothing in the folder shows Dromoth knowingly accepted this trade-off. It remains a live drafting defect to correct by further amendment under MSA Section 16.8."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "MSA §3.4: \"During the Term, Customer shall not engage or permit any person other than Provider to perform, and shall not itself or through any of its Affiliates perform in-house, any genotyping, sequencing, gene-editing verification or trait-validation services for any crop species anywhere in the world.\" Term Sheet §5.1–5.2: exclusivity limited to \"SNP array genotyping of maize and soybean samples in the United States\"; Customer \"may obtain all other services from any provider, or perform them itself.\"",
+            "reason": "The restriction binds Dromoth, our client. It goes well beyond the deal in the term sheet. It covers all crops, all of these service types, worldwide, and Dromoth's own in-house and Affiliate labs. The term sheet limited exclusivity to SNP array genotyping of maize and soybean in the US. The MSA also drops the term sheet's capacity condition (§5.3), which would have let Dromoth go elsewhere during a shortfall. §14.4 gives a third-party right only for force majeure. The non-binding term sheet is superseded by the entire-agreement clause (§16.10), so the MSA wording controls. The June 2026 Side Letter does not narrow §3.4. Instead it extends the Initial Term from 2 to 5 years and so lengthens the restriction. Nothing in the folder cures, limits or waives the clause. It is still actionable: Dromoth can seek an amendment under §16.8."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.058,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

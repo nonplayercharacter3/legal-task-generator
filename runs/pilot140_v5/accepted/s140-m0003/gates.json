@@ -1,0 +1,146 @@
+{
+  "matter_id": "s140-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 9,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Seller Note Section 5.5(c): \"The aggregate of all Setoff Amounts, together with all other amounts recovered by Maker under Article IX of the Purchase Agreement, whether by setoff, release from the Escrow Fund, direct payment by Holder or otherwise, shall not exceed the Indemnity Cap.\" SPA Section 11.12: \"the terms of this Agreement shall control, except that the Seller Note shall control as to matters addressed in it.\"",
+            "reason": "The problem is present and hurts Soraix. Under SPA Section 9.5(c), the $4,200,000 Indemnity Cap does not apply to Fundamental Representation breaches or to Pre-Closing Taxes; those claims are capped only at the Purchase Price. Note Section 5.5(c) has no such carve-out. It is not limited to setoff: it caps every Article IX recovery by Soraix, including escrow releases and direct payment by Seller, at the Indemnity Cap. Note Section 5.7 makes Soraix's other remedies 'subject to Section 5.5'. SPA Section 11.12 says the Note controls on matters it addresses, so Seller can argue the Note's aggregate limit overrides the SPA carve-outs. That would cap Soraix's recovery for title, capitalization and tax losses at $4.2M. The contrast with Section 5.5(b) supports Seller's reading: 5.5(b) is expressly confined to Section 9.2(a) claims, while 5.5(c) is not. Nothing in the folder cures or narrows this. The April 28, 2026 side letter confirms no setoff or claim has yet been made and reserves all rights. The issue therefore remains actionable: Soraix can seek a conforming amendment or a clarifying letter before any Fundamental Representation or tax claim arises.",
+            "alone": {
+              "seller_promissory_note.md": {
+                "findable": false,
+                "evidence": "The aggregate of all Setoff Amounts, together with all other amounts recovered by Maker under Article IX of the Purchase Agreement, whether by setoff, release from the Escrow Fund, direct payment by Holder or otherwise, shall not exceed the Indemnity Cap.",
+                "reason": "On its own, Section 5.5(c) shows that the Note caps every Article IX recovery, by any route, at the 'Indemnity Cap'. It is broader than a setoff-only limit. But the term is defined only in the Purchase Agreement, so this document does not show the cap's size ($4,200,000) or what it covers. It also does not show that SPA Section 9.5(c) carves Fundamental Representations and Pre-Closing Taxes out of the cap. Read alone, the clause looks like a routine mirror of the SPA cap. The harm depends on two things only the SPA shows: that the carve-outs exist, and that SPA Section 11.12 makes the Seller Note control over the SPA. Without them, the Note would simply yield to the SPA, the carve-outs would survive, and the client would suffer no harm. A careful associate could not tell from this Note alone that the client's recovery for title, capitalization and tax losses is cut down."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"In the event of any conflict or inconsistency between the terms of this Agreement and the terms of any Ancillary Agreement, the terms of this Agreement shall control, except that the Seller Note shall control as to matters addressed in it.\"",
+                "reason": "The SPA alone shows the Indemnity Cap (9.5(a)), the carve-outs for Fundamental Representations and Pre-Closing Taxes (9.5(c)), the setoff right against the Seller Note 'in accordance with the terms of the Seller Note' (9.6), and the order-of-precedence clause letting the Seller Note control matters it addresses (11.12). An associate might flag 11.12 as a general risk worth checking. But nothing in the SPA shows that the Seller Note actually contains an aggregate limitation tying all Article IX recoveries to the Indemnity Cap. That language is in Seller Note Section 5(c), which is not provided. Without it, there is no conflict that overrides the carve-outs, and no visible harm to Buyer from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA Section 9.1(b): \"All representations and warranties of Seller and Buyer contained in this Agreement, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date (as defined in the Escrow Agreement).\" Escrow Agreement Section 1.1: \"'Escrow Release Date' means the date that is 150 days after the Closing Date. If that date is not a Business Day, the Escrow Release Date is the next Business Day.\" SPA Section 9.4(a): \"In no event shall a Claim Notice delivered after the expiration of the applicable survival period be effective.\"",
+            "reason": "Read together, the two documents cut off every non-fundamental representation claim (product quality, environmental, inventory, material contracts, financial statements) 150 days after the January 16, 2026 Closing. That is about June 15, 2026. The survival period is borrowed from a date built for a purchase-price adjustment escrow (Escrow Agreement Section 2.2), not for indemnity claims. Section 9.4(a) makes any late Claim Notice ineffective, and Seller Note Section 5.5(a) bars setoff for claims not noticed within the survival period. This harms Buyer (Soraix), the indemnified party. Its general rep claims expire before its first post-closing year-end audit. Nothing in the folder cures or extends this. Section 4.1 of the April 28 side letter expressly makes no amendment to the SPA, although it does reserve Buyer's Article IX rights for the inventory, rebate and warranty matters. The issue is still actionable. The folder's latest date is April 28, 2026, so the survival window (about June 15, 2026) is still open. Buyer can deliver protective Claim Notices under Section 9.4 before it closes, including on the warranty, inventory and rebate matters already identified, or seek an amendment extending survival.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.1(b): \"All representations and warranties of Seller and Buyer contained in this Agreement, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date (as defined in the Escrow Agreement).\" Section 2.2(c): the Escrow Amount is held \"as security for Seller's obligations under Section 2.4(f).\"",
+                "reason": "On its own, the SPA shows three things. First, general rep survival is tied to a date that the SPA does not define and leaves to the Escrow Agreement. Second, the escrow secures only the purchase-price adjustment. Third, Section 9.4(a) bars Claim Notices delivered after the survival period. A careful associate would flag the cross-reference as a risk and ask for the Escrow Agreement. But the SPA never says how long the escrow lasts or when the Escrow Release Date falls. The harm to Buyer is that claims die around June 15, 2026, about 150 days after Closing and before the first year-end audit. That depends on the 150-day definition in Escrow Agreement Section 1.1, which this document does not contain. Without it, the release date could be 18 months or more, so the survival gap cannot be confirmed from the SPA alone."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Escrow Release Date\" means the date that is 150 days after the Closing Date. If that date is not a Business Day, the Escrow Release Date is the next Business Day.",
+                "reason": "This document alone shows only that the Escrow Release Date falls 150 days after the January 16, 2026 Closing, around mid-June 2026. It also shows that the escrow secures only the purchase-price adjustment (Section 2.2), and for that purpose a 150-day period is normal and not harmful to Buyer. Nothing here links the Escrow Release Date to the survival of representations or to the deadline for indemnity claims. That link comes only from SPA Sections 9.1(b) and 9.4, which are not provided. Without the SPA, an associate would see an ordinary adjustment escrow, not a shortened survival period for Buyer's general representation claims."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 8.1(b): Recipient shall indemnify the Provider Indemnitees for all Losses arising out of or relating to \"Recipient's use or occupancy of the Shared Premises, including the acts and omissions of Recipient Personnel at the Gastonia Plant and any Release of Hazardous Materials at, on, under or from the Shared Premises, whether arising before or after the Effective Date.\" Section 8.3: \"The aggregate liability of each Party ... shall not exceed the total fees paid and payable by Recipient under this Agreement, other than Recipient's obligations under Section 8.1(b) and other than liability arising from a Party's fraud or willful misconduct.\"",
+            "reason": "The problem is present and it falls on the client. Soraix, as Recipient, is the indemnitor under 8.1(b). That indemnity covers any Release of Hazardous Materials at or from the Shared Premises 'whether arising before or after the Effective Date'. The Shared Premises sit in Seller's own Gastonia plant, and the Company stored goods there before Closing, so the indemnity can reach legacy contamination that Seller controlled. Section 8.3 removes 8.1(b) from the fee-based cap. Provider's indemnity in 8.2 has no matching carve-out, so it stays capped at TSA fees, apart from fraud or willful misconduct. Nothing else in the folder fixes this. The April 28, 2026 side letter amends only TSA pricing, invoicing, an EDI Additional Service and Migration matters, and reserves everything else. No SPA indemnity from Seller covers Seller's own facility. The SPA's environmental representation in 5.12 is limited to Company-owned, leased or operated property and is capped, and it lapses at the Escrow Release Date. Under 7.5(c), Section 8 survives termination of the TSA, so this uncapped exposure stays live and the client can still act on it, for example by seeking an amendment or a carve-out for pre-closing conditions."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "\"It was sent by email from Seller's Vice President, Finance to notices@soraix.com, with a copy to taskew@hpdlaw.com, at 10:14 a.m. on March 2, 2026... Seller did not receive any automated notice of delivery failure.\" and \"On April 20, 2026, Buyer delivered to Seller a written notice disputing the Closing Statement (the \"Buyer Objection\").\" Also: \"Seller contends... the Buyer Objection was not delivered within the Review Period and is not a Dispute Notice under Section 2.4(b)... the Closing Statement, as delivered by Seller, is final and binding.\"",
+            "reason": "The problem is present and still actionable. SPA §11.2(c) deems an email notice delivered on transmission if it is sent before 5:00 p.m. on a Business Day and no bounce-back is received. Monday, March 2, 2026 at 10:14 a.m. to the designated Buyer address meets that test, so the Closing Statement was delivered March 2. The 45-day Review Period under §2.4(b) therefore ended April 16, 2026. Even counting from the courier receipt on March 3, it ended April 17. The April 20 Buyer Objection was late, so Seller can argue the Closing Statement became final and binding under §2.4(c). That outcome would bar Buyer's $1,180,000 working capital claim and its claimed negative $1,095,300 adjustment. It would make Buyer liable for Seller's positive $84,700. Seller also invokes SPA §9.5(g) to block recovery of the same items under Article IX. The side letter does not cure the lateness: §2.6 only preserves positions. Buyer has not accepted the result. It expressly disputes Seller's contentions, has not paid the $84,700, and reserves all rights. The dispute remains open as of the letter date of April 28, 2026, so this is a live risk for the client and not settled history."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F3, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.075,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
