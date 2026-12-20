@@ -1,0 +1,146 @@
+{
+  "matter_id": "s139-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 6,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 12.2: \"Upon expiration of the Initial Term, this Agreement shall renew automatically for successive five-year Renewal Terms (each, a \"Renewal Term\"), unless either Party delivers to the other written notice of non-renewal during the Opt-Out Window. A notice of non-renewal is effective only if delivered during the Opt-Out Window in accordance with Section 17.6.\" Section 1.1: \"\"Opt-Out Window\" means the period beginning one hundred twenty (120) days and ending ninety (90) days before the expiration of the then-current Term.\"",
+            "reason": "The problem is present only when the two provisions are read together. Section 12.2 renews the MSA automatically for five-year terms, and the Section 1.1 definition limits Mebos's only exit to a 30-day window that closes 90 days before expiry. A notice given early or late is ineffective, and email alone does not count under Section 17.6. This departs from the term sheet (Section 6.2-6.3), which agreed one-year renewal terms with non-renewal notice at least 60 days before the end of the term. The clause is mutual, but it hurts Mebos as the customer. Missing the window commits it to five more years of fees and of the Section 3.1 exclusivity, which covers all Covered Services across the US and Canada. Nothing in the folder cures or changes it. The Side Letter (Section 8.1) leaves the Agreement otherwise unchanged and does not touch renewal, and the other documents do not address it. The issue is still actionable. The Initial Term runs to July 1, 2028, so the first Opt-Out Window falls in roughly March-April 2028. That is well after the latest folder date (September 14, 2026), so Mebos can still seek an amendment or diarize the window."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 3.1: \"During the Term, Client shall procure all Covered Services that it requires in the Territory exclusively from Provider. Client shall not, and shall cause its Affiliates not to, purchase, license or use any Covered Services in the Territory from any third party, except as permitted under Section 3.2.\" Section 1.1 defines \"Covered Services\" as \"telematics services, route-optimization software, fleet maintenance management services and driver-behavior monitoring services, together with any hardware, software, installation, support or data services supplied in connection with any of them\" and \"Territory\" as \"the United States and Canada.\"",
+            "reason": "The exclusivity obligation falls on Mebos (and its Affiliates), so its breadth works against the client. Read with the two definitions, Section 3.1 locks Mebos into Provider for all four service lines everywhere it operates, including NJ, PA and Ontario. The term sheet (Section 4) agreed something much narrower: Telematics Services at New York State depots only, other services non-exclusive, and an express carve-out for district-designated systems. The only exception in Section 3.1 is Provider's failure to supply (Section 3.2). Section 12.6 lets Mebos remove vehicles and depots where a district requires a district-designated system, but it does not carve those services out of Section 3.1. Mebos would have to pull the affected vehicles out of the Services entirely, and Section 3.1 still bars buying Covered Services from anyone else. Section 3.3 states the pricing and priority commitments are given in return for this exclusivity, so it is intentional, but it is not harmless to the client. Nothing in the Service Level Schedule, Data Processing Addendum or Side Letter narrows it. The Side Letter leaves the Agreement \"unchanged\" except as stated. The term is ongoing for the Term and binds Mebos's future procurement, so it remains a live issue the client can raise or renegotiate."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Schedule §5.3: \"Client may terminate the Agreement, in whole or in respect of any one or more Depots, by written notice to Provider given within thirty (30) days after the date Provider delivers the Pilot Performance Report.\" Side Letter Recital B: \"Provider delivered the Pilot Performance Report to Client under Section 5.1 of the Schedule on August 3, 2026.\" Recital C: \"As of the date of this Letter, neither Party has given notice of termination of the Agreement, in whole or in respect of any Depot.\" §3.1: \"Client has not accepted the Pilot Performance Report. Client reserves all of its rights...\"",
+            "reason": "Read together, the documents show the §5.3 exit window lapsed. The report was delivered on August 3, 2026, so the 30-day window closed on September 2, 2026. The Side Letter, dated September 14, 2026, confirms that no termination notice had been given. The Side Letter does not extend the window or waive the deadline, and §8.1 leaves the Schedule unchanged. Under MSA §17.14, a waiver must be express and in writing, and a general reservation of rights does not revive a lapsed exercise period. Mebos bears the notice obligation, so the lapse hurts Mebos. This matters because Mebos disputes the uptime figures. The report shows Schenectady at exactly 98.0% and Colonie at 98.1%. If the reconciliation shows uptime below the 98.0% target, the pilot exit right may already be lost. The matter is still actionable: Mebos has not accepted the report and its dispute is on record (Recital C, §3.1). It can still challenge whether the report was properly delivered (for example, without the required underlying data or the §5.5 remediation plan), or seek a written extension or waiver from Brolur.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "\"Client may terminate the Agreement, in whole or in respect of any one or more Depots, by written notice to Provider given within thirty (30) days after the date Provider delivers the Pilot Performance Report.\"",
+                "reason": "The Schedule sets the 30-day notice window in Section 5.3, which starts when the Pilot Performance Report is delivered. It does not say when the report was delivered, whether any termination notice was given, or whether Fleet Uptime missed the 98.0% target. An associate reading only this document could see that the exit right depends on a short deadline. They could not tell that the deadline has passed or that Mebos has lost the right. The delivery date (August 3, 2026) and the fact that no notice was given come only from the Side Letter."
+              },
+              "side_letter.md": {
+                "findable": false,
+                "evidence": "Provider delivered the Pilot Performance Report to Client under Section 5.1 of the Schedule on August 3, 2026. ... As of the date of this Letter, neither Party has given notice of termination of the Agreement, in whole or in respect of any Depot.",
+                "reason": "The Side Letter by itself gives the delivery date (August 3, 2026) and its own date (September 14, 2026). It records that no termination notice has been given and that Mebos disputes the report and reserves its rights. It does not mention a termination right tied to pilot uptime, and it says nothing about a 30-day notice period running from delivery of the report. Section 5.3 of the Schedule is referenced only indirectly, through Sections 5.1 and 5.5. Without the Schedule's 30-day window, an associate reading only this letter could not tell that an exit right had lapsed on September 2, 2026, or that the letter's terms leave that lapse in place and so hurt Mebos. The deadline needed to see the problem appears only in the Schedule."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "MSA Section 16.3: \"Provider may assign this Agreement without Client's consent to any entity whose obligations under this Agreement are guaranteed by Guarantor under the Parent Guaranty, upon written notice to Client.\" Parent Guaranty Section 2.3: \"This Guaranty extends to and covers the Guaranteed Obligations of Provider and of each successor and assignee of Provider under the Transaction Documents, whether the succession or transfer occurs by merger, operation of law, assignment or otherwise. The obligations of each such successor and assignee under the Transaction Documents are Guaranteed Obligations for all purposes of this Guaranty from the date of the succession or transfer.\"",
+            "reason": "The problem is present and still actionable for Mebos. On its own, Section 16.3 reads as a narrow carve-out for guaranteed affiliates. But Guaranty Section 2.3 makes any assignee's obligations guaranteed automatically \"from the date of the succession or transfer\". That condition is met by the assignment itself, so the carve-out has no real limit. Brolur could transfer the MSA, together with the Student Data and Route Data it holds, to any entity on notice alone. That could include a competing contractor or a vendor Mebos's districts would not approve. The burden of this consent right falls on Mebos as the non-assigning party. Nothing elsewhere in the folder cures it. DPA Section 5.2 controls new subprocessors, not assignment of the agreement. The Side Letter says nothing on assignment. The two clauses do not conflict, so the order of precedence in Section 17.4 does not help. The Term Sheet (Section 14.1) left Provider's exceptions to negotiation and is non-binding. The MSA is ongoing and the folder shows no assignment has yet occurred, so Mebos can still seek an amendment tightening the exception, for example to existing Affiliates guaranteed at the time of transfer.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Provider may assign this Agreement without Client's consent to any entity whose obligations under this Agreement are guaranteed by Guarantor under the Parent Guaranty, upon written notice to Client.",
+                "reason": "From the MSA alone, Section 16.3 reads as a narrow carve-out: Provider may assign without consent only to an entity whose obligations are already guaranteed by Brolur Holdings. The MSA does not say which entities the Parent Guaranty covers or how far it reaches. It only defines the Parent Guaranty as a separate instrument, 'as amended from time to time'. A careful associate might ask how wide the carve-out is. However, the problem that it has no limit arises only from Parent Guaranty Section 2.3. That section automatically extends the guaranty to every successor and assignee, so any transferee qualifies the moment it takes the assignment. That term, and the resulting ability to transfer Student Data and Route Data to a competitor or to a vendor the districts would not approve, cannot be seen in this document."
+              },
+              "parent_guaranty.md": {
+                "findable": false,
+                "evidence": "This Guaranty extends to and covers the Guaranteed Obligations of Provider and of each successor and assignee of Provider under the Transaction Documents, whether the succession or transfer occurs by merger, operation of law, assignment or otherwise. ... No consent of, or notice to, Guarantor is required for this Section 2.3 to apply, and Guarantor's obligations are not released or reduced by any such succession or transfer.",
+                "reason": "Read alone, Section 2.3 helps Mebos. It keeps the parent guaranty in place behind any successor or assignee of Provider. The guaranty does not itself let Provider assign anything. Section 11.1 only mentions Section 16.3 of the MSA in connection with assignment by Client and says nothing about Provider's assignment rights. The harm comes from MSA Section 16.3, which allows Provider to assign without consent to any entity whose obligations are guaranteed by Guarantor. Combined with Section 2.3, that exception covers any assignee at all. That exception is not in this document, so an associate reading only the guaranty would see a protective provision, not an unrestricted assignment right that hurts Mebos."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C6 asks for the whole ranking in fact F3 ('Side Letter, then Master Services Agreement, then Service Level Schedule, then Data Processing Addendum'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.08,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

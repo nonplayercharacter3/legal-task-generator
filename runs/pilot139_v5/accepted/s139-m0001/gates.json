@@ -1,0 +1,171 @@
+{
+  "matter_id": "s139-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SLA §14.2: \"A Change of Control of Customer shall be deemed an assignment of this Agreement for purposes of this Section 14. Any assignment by Customer, including any Change of Control of Customer, made without the prior written consent of Licensor shall be null and void, and Licensor may terminate this Agreement and all Order Forms upon written notice to Customer.\" Term Sheet §2.1: \"Buyer will acquire 100% of the issued and outstanding equity of the Company by means of a reverse triangular merger...\" Term Sheet §5.2(c): \"No third-party consents are required in connection with the Transaction other than the consent of the Company's senior lender, Brandywine Commercial Bank, N.A....\"",
+            "reason": "Pellmont's acquisition of 100% of Feiveirt's equity by reverse triangular merger is a Change of Control under SLA §1.5(a), and also under (b), which expressly covers a merger of another entity's subsidiary into the party. Under §14.2 that Change of Control is deemed an assignment requiring Valaith's prior written consent. Without consent, the assignment is void and Valaith may terminate the license to Feiveirt's core production-planning and allergen software. The term sheet's consents representation lists only the lender, so it is inaccurate as drafted. That exposes Feiveirt and the Sellers to a breach-of-representation claim, and Valaith's consent is not among the closing conditions. Nothing in the folder shows consent was sought or obtained. The term sheet is dated December 14, 2026, the Definitive Agreement is not yet signed, and the target closing date is January 29, 2027, so Feiveirt can still seek consent or correct the disclosure. The pending Allergen-Scaling Module dispute and the withheld $120,000 make it more likely that Valaith would use the consent right as leverage.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "14.2 Change of Control. A Change of Control of Customer shall be deemed an assignment of this Agreement for purposes of this Section 14. Any assignment by Customer, including any Change of Control of Customer, made without the prior written consent of Licensor shall be null and void, and Licensor may terminate this Agreement and all Order Forms upon written notice to Customer.",
+                "reason": "The license agreement alone shows an ordinary change-of-control clause. A Change of Control of Customer, including a reverse triangular merger under Section 1.5(b), needs Licensor's prior written consent, and Valaith may terminate if consent is not obtained. It does not show that any acquisition is planned, that Pellmont will buy 100% of Feiveirt by reverse triangular merger, that no consent has been sought, or that the seller's representation lists only the lender's consent. Those facts are in the term sheet. Without them, an associate would see only a standard clause to track, not a present problem that hurts the client: the incorrect representation and the termination risk at closing."
+              },
+              "acquisition_term_sheet.md": {
+                "findable": false,
+                "evidence": "No third-party consents are required in connection with the Transaction other than the consent of the Company's senior lender, Brandywine Commercial Bank, N.A., under the Company's Amended and Restated Credit Agreement.",
+                "reason": "On its own, the term sheet shows three things: the deal is a reverse triangular merger in which Pellmont acquires 100% of Feiveirt's equity (Section 2.1); Feiveirt licenses the Valaith OvenPath suite under a Software License Agreement dated March 16, 2026 (Section 5.3(a)); and the only third-party consent represented as required is the lender's (Section 5.2(c)). It does not show that the Valaith license has a change-of-control clause that treats a merger as an assignment requiring Valaith's consent. In a reverse triangular merger the target survives, so the deal ordinarily does not assign the target's contracts. An associate reading only this document would have no basis to conclude that Valaith's consent is needed, that the consent representation is wrong, or that closing could let Valaith terminate. Those facts come solely from Section 14.2 of the Software License Agreement, which is not provided. At most, a careful reader might decide to check the Valaith license for change-of-control terms, but cannot identify the problem from this document."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "DPA Section 12.1: \"This DPA, and any claim, controversy or dispute arising out of or relating to this DPA or the Processing of Personal Data under it, shall be governed by and construed in accordance with the laws of the State of New York...\" DPA Section 12.2: \"Each party irrevocably submits to the exclusive jurisdiction of the state or federal courts located in New York County, New York for any action or proceeding arising out of or relating to this DPA...\" Agreement Section 15.1 and 15.2, by contrast, choose Delaware law and the \"exclusive jurisdiction of the state or federal courts located in New Castle County, Delaware.\" Agreement Section 2.3 gives precedence to \"(a) first, the DPA, with respect to matters within its scope.\"",
+            "reason": "The mismatch is real and nothing in the folder cures it. Agreement Section 2.2 incorporates the DPA into the Agreement. Section 2.3 then makes the DPA prevail on matters within its scope. DPA Section 1.2 defines that scope broadly: the parties' rights, obligations and liabilities relating to Processing of Personal Data. So the New York law and New York County forum clause controls DPA claims, and the Agreement's Delaware clause does not displace it. A single Security Incident affecting Feiveirt's employee and customer data would split. DPA claims (breach of Section 7, cost reimbursement under 7.5, the Section 9.1 cap) would go to New York under New York law. Claims under Agreement Section 6 (confidentiality), Section 7 (data security) and the Section 10 cap carve-outs would go to Delaware under Delaware law. Both forums are mandatory and exclusive. That means parallel proceedings, higher costs and a risk of inconsistent results. This hurts Feiveirt as the Controller and the party that would bring these claims. The problem is also tied to the conflicting caps: DPA Section 9.1 caps liability, while Agreement Section 10.3(c) uncaps breaches of the DPA. Which court and which law decides that conflict therefore matters. The issue is still actionable. The contracts are in force, and DPA Section 13.2 allows amendment by signed writing. Feiveirt is also the target in a pending acquisition, so it has reason to fix the inconsistency or disclose it now. Nothing shows Feiveirt accepted or waived the split."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Order Form Section 7.3: \"'Aggregated Data,' as used in this Order Form and the Agreement, means all data and information derived from Customer's use of the Software, including ... recipe formulations, ingredient ratios, bake profiles and yield data, in each case whether or not de-identified and whether or not combined with data from other Licensor customers.\" Agreement Section 5.3: \"Licensor shall own all Aggregated Data and may use, reproduce, modify, distribute and disclose Aggregated Data for any lawful purpose ... including ... to develop and offer benchmarking features to Licensor's other customers. The obligations in Section 6 shall not apply to Licensor's use or disclosure of Aggregated Data.\" Agreement Section 2.3 ranks \"(b) second, the applicable Order Form; and (c) third, the body of this Agreement.\"",
+            "reason": "The problem is present. Agreement Section 1.2 defines Aggregated Data narrowly. That definition requires the data to be aggregated and de-identified, and it expressly excludes recipes, formulations, ingredient ratios, bake profiles and other Customer Formulation Data. Order Form Section 7.3 is not limited to the Order Form. It says it applies \"as used in this Order Form and the Agreement,\" so it expressly reaches the Agreement's use of the term. It conflicts with Section 1.2, and under Section 2.3 the Order Form prevails over the Agreement body. Applied through Section 5.3, the broad definition gives Valaith ownership of Feiveirt's identifiable recipes, formulations, bake profiles and yield data. It also lets Valaith use and disclose them for any lawful purpose, including benchmarking offered to competing bakeries, free of the Section 6 confidentiality obligations. Section 7 of the Order Form sets no use limits, and nothing else in the folder cures the conflict. The DPA covers only Personal Data, not formulation data. This is a live, serious harm to Feiveirt, the Customer whose trade secrets are at stake. It also bears on the IP representation in the pending acquisition, which says the Company owns or has a valid right to use its proprietary recipes and formulations. It remains actionable, for example through an amendment or a clarifying side letter before closing.",
+            "alone": {
+              "order_form.md": {
+                "findable": false,
+                "evidence": "\"Aggregated Data,\" as used in this Order Form and the Agreement, means all data and information derived from Customer's use of the Software, including system performance metrics, usage statistics, feature utilization rates, production-volume trends, recipe formulations, ingredient ratios, bake profiles and yield data, in each case whether or not de-identified and whether or not combined with data from other Licensor customers.",
+                "reason": "The Order Form alone shows an unusually broad definition of 'Aggregated Data' in Section 7.3. It sweeps in recipe formulations, ingredient ratios, bake profiles and yield data, whether or not de-identified, and it says it applies to the Agreement too. A careful associate would notice this. But Section 7 grants Licensor no rights over that data and puts no limits on it, so the definition by itself does nothing to the client. The harm depends on things only the Agreement can show: (1) Section 5.3 lets Licensor use and disclose Aggregated Data for any lawful purpose, notwithstanding confidentiality; (2) the Agreement's own definition is narrower, which creates the conflict; and (3) Section 2.3 makes the Order Form prevail over the Agreement body. Without the Agreement, the associate cannot see that the broad definition actually exposes Feiveirt's recipes to use and disclosure."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "1.2 \"Aggregated Data\" means data and information that ... (c) excludes Customer's recipes, formulations, ingredient ratios, bake profiles, process parameters and any other Customer Formulation Data, in each case whether in raw, derived or aggregated form.",
+                "reason": "Read alone, the Agreement defines Aggregated Data narrowly. The data must be de-identified and aggregated, and it expressly excludes Customer Formulation Data. So Section 5.3's broad use right, including benchmarking for other customers and the carve-out from Section 6, reaches only harmless de-identified usage metrics. Section 2.3 lets an Order Form prevail over the Agreement body. That is a general precedence rule, not a problem in itself. The harm comes entirely from Order Form Section 7, which redefines Aggregated Data to include recipes, ingredient ratios, bake profiles and yield data, whether or not de-identified. That document was not provided. Without it, an associate could not see that Valaith may use or disclose Feiveirt's formulations."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "DPA Section 9.1: \"Processor's total aggregate liability arising out of or relating to this DPA, including any Security Incident, whether in contract, tort (including negligence), strict liability or any other theory of liability, shall not exceed the Fees paid by Controller under the Agreement in the twelve (12) months preceding the event giving rise to the claim.\" Agreement Section 10.3(c) instead excludes \"LICENSOR'S BREACH OF SECTION 7 (DATA SECURITY) OR OF THE DPA\" from the cap. Agreement Section 2.3 gives precedence to \"(a) first, the DPA, with respect to matters within its scope\". DPA Section 1.2 says the DPA \"governs the parties' rights, obligations and liabilities relating to\" Processing of Personal Data.",
+            "reason": "Feiveirt is the Customer and Controller, and it is the party that recovers if Valaith breaches its data-security duties. The Agreement leaves Valaith's DPA and data-security breaches uncapped under Section 10.3(c). DPA Section 9.1 caps Valaith's total liability 'arising out of or relating to this DPA, including any Security Incident' at 12 months' fees paid. DPA Section 1.2 puts liabilities for Processing of Personal Data within the DPA's scope, and Agreement Section 2.3 makes the DPA prevail on matters within its scope. Read together, the DPA cap displaces the carve-out the client negotiated. The DPA's 'fees paid' measure is also narrower than the Agreement's 'paid or payable'. DPA Section 7.5 reimburses notification, credit monitoring, call center and forensic costs, but those payments sit under the same cap. Nothing in the folder cures or limits the conflict. The client has not accepted the result, and the issue remains live both for renegotiation with Valaith and for the pending acquisition diligence. So the problem is present, harms the client, and is still actionable."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 9.2: \"Customer shall defend Licensor ... from and against any claim, suit or proceeding brought by a third party arising out of or relating to Customer's use of the Software, Customer Data, or any products manufactured, labeled, packaged, distributed or sold by or on behalf of Customer, including any claim for personal injury, illness, death, property damage, product recall or violation of food safety or labeling laws ...\" Section 10.3: \"THE LIMITATIONS AND EXCLUSIONS IN SECTIONS 10.1 AND 10.2 SHALL NOT APPLY TO: (a) EACH PARTY'S OBLIGATIONS UNDER SECTION 9.\"",
+            "reason": "The problem is present and still actionable for Feiveirt.\n\n- **Valaith's indemnity is narrow.** Section 9.1 covers only third-party US IP infringement claims, and Section 9.3 carves out further exclusions.\n- **Feiveirt's indemnity is broad.** Section 9.2 covers any third-party claim arising out of or relating to Feiveirt's use of the Software or its products. It expressly includes recall, illness and labeling claims. Nothing excludes claims caused by defects in Valaith's software or by Valaith's negligence.\n- **The cap does not help.** Section 10.3(a) removes both indemnities from the cap and from the consequential-damages exclusion. Feiveirt therefore bears unlimited liability, including for allergen-mislabeling claims caused by a defective Allergen-Scaling Module.\n- **That risk is live.** The term sheet records that Feiveirt has rejected that module for nonconformities in exactly these functions: label-data generation and changeover sequencing.\n- **Nothing in the folder cures it.** Neither the Order Form, nor the DPA, nor any other document narrows Section 9.2 or restores the cap. The Section 8.8 disclaimer only reinforces that the risk sits with Feiveirt.\n- **It remains actionable.** The Agreement is in force, with an initial term running to 2029. The liability is material to the pending acquisition diligence and disclosure, and it can still be negotiated or addressed in the deal."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Order Form §4.2: \"For each module or component listed in Section 1.1, the Acceptance Period shall be 30 days following the Delivery Date of that module or component.\" Order Form §4.5: \"The second installment of the Implementation Fee described in Section 3.3(b) shall become invoiceable upon acceptance of the OvenPath Allergen-Scaling Module, whether such acceptance is actual or deemed under Section 4.3 of the Agreement.\" Term Sheet §5.3(a): \"Valaith made the OvenPath Allergen-Scaling Module available for download on June 2, 2026. On July 20, 2026, the Company delivered to Valaith a written rejection notice... The Company maintains that the module is nonconforming and continues to withhold the second $120,000 installment.\"",
+            "reason": "The Delivery Date was June 2, 2026, the date the module was made available for download under Agreement §1.10. The 30-day Acceptance Period therefore closed on July 2, 2026, and Feiveirt's July 20 rejection notice was 18 days late. Under Agreement §4.3, the module is deemed accepted if no written rejection is delivered within the Acceptance Period. Order Form §4.5 makes the second $120,000 installment invoiceable on deemed acceptance. Nothing in the folder extends the period: there is no Customer-caused delay under §4.2 and no written waiver. Agreement §4.5 preserves only the warranty remedies; it does not undo deemed acceptance or the payment trigger. Feiveirt has neither paid nor conceded, and the December 2026 term sheet records its continuing dispute, so this is a live exposure rather than settled history. Valaith can argue deemed acceptance, demand the withheld installment with interest under §11.3, treat the withholding as a material breach under §12.3, and suspend support under §11.4. Feiveirt's remedy is likely limited to warranty claims under §8.2 and §8.4. The exposure also matters for the acquisition's disclosure and material-contract representations. The problem is present and actionable for the client.",
+            "alone": {
+              "order_form.md": {
+                "findable": false,
+                "evidence": "4.2 Acceptance Period. For each module or component listed in Section 1.1, the Acceptance Period shall be 30 days following the Delivery Date of that module or component.",
+                "reason": "The Order Form sets a 30-day Acceptance Period running from the Delivery Date (§4.2). It ties the second $120,000 installment to acceptance, 'whether such acceptance is actual or deemed' (§§3.3(b), 4.5). In general terms this shows a short notice window with deemed-acceptance risk. It does not show that the window was missed. The Order Form gives no Delivery Date for the Allergen-Scaling Module, no rejection date, and does not say whether Feiveirt is withholding payment. The June 2 delivery and the July 20 rejection, which make the notice 18 days late, along with Feiveirt's ongoing withholding, come only from the Acquisition Term Sheet. Without that document, an associate could not tell that the rejection was untimely or that Valaith can claim deemed acceptance and a payment breach."
+              },
+              "acquisition_term_sheet.md": {
+                "findable": false,
+                "evidence": "Valaith made the OvenPath Allergen-Scaling Module available for download on June 2, 2026. On July 20, 2026, the Company delivered to Valaith a written rejection notice citing nonconformities in the module's allergen label-data generation and changeover sequencing functions. The Company maintains that the module is nonconforming and continues to withhold the second $120,000 installment of the Implementation Fee under the Order Form.",
+                "reason": "The term sheet gives the dates: the module became available for download on June 2, 2026, and the rejection notice was sent on July 20, 2026, 48 days later. It also shows that Feiveirt is withholding the second $120,000 installment. It does not say how long the acceptance period is, that it runs from the delivery date, that the installment is due on acceptance, or that the software is deemed accepted if no timely rejection is given. Those terms are in the Order Form and the License Agreement, which I have not been given. A 48-day gap is not untimely on its face, since the window could be 60 or 90 days, or run from a different trigger. Reading this document alone, an associate could not tell that the rejection came too late or that Feiveirt is exposed to a deemed-acceptance and payment-breach claim."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F4 ('DPA (matters within its scope), then Order Form, then the Agreement body'); ask for the pair an issue uses",
+          "criterion C8 asks for the whole ranking in fact F4 ('DPA (matters within its scope), then Order Form, then the Agreement body'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
