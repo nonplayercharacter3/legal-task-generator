@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-19 13:00, autopilot iteration 105.
+Last updated: 2026-12-19 17:35, autopilot iteration 106.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -37,9 +37,11 @@ agent. Full definition of done: PROMPT.md.
   about 2026-12-20 02:00): same flags as before (`--config configs/pilot_generate_v5.toml --out-pattern 'runs/pilot{seed}_v5'
   --label-config configs/pilot_nrp_solver.toml --referee-config configs/pilot_generate_v5.toml --retry-wait 5 --label-parallel 2`).
   First batch with PR #97 loaded. Check: `grep "batch:" <log> | tail`.
-- **Lab mate's 508-515 labels + referee** (PID 66803, `runs/lm_label/run.sh`, log `runs/lm_label/run.log`, started
-  12:58, about 4-5 h): `ltg label` (concurrency 2; with the batch's 4 that is 6 NRP requests) then
-  `referee_audit.py --drop` per folder. It does not commit (would race the batch's git commits): when it prints
+- **Lab mate's 508-515 labels + referee, try 2** (PID 658, `runs/lm_label/after_batch.sh`, log `runs/lm_label/run.log`):
+  waits for the batch (PID 66697) to end, then runs `runs/lm_label/run.sh` (about 4-5 h). Try 1 (12:58-17:2x, log
+  `run1.log`) labelled only s509-m0002 (0.33): 2 solver timeouts, then the Claude session limit at about 15:15 (reset
+  17:20) failed every judge and referee call. Cause: its judge plus the batch's generation and labels on one 5-hour
+  limit. So lab mate labels now run only after a batch, never beside one. It does not commit: when it prints
   "lm_label: end", commit each `runs/lm_s5xx_v5` by the run-output rule ("Labels and referee drops for lab mate seed ...").
 - **(ended) Batch 119,125-132** (PID 70481, 2026-12-17 16:10 to 2026-12-19 12:49, exit 0): 26 accepted in 9 run
   folders, labels 0.00: 10, 0.33: 10, 0.67: 3, 1.00: 3.
@@ -88,7 +90,7 @@ agent. Full definition of done: PROMPT.md.
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
    v5 train tasks, so after M5).
 4. Lab mate: v5 seeds 516-523 `--no-label` (#36, posted 2026-12-19 02:28; he reported 508-515 done 2026-12-19 12:27,
-   19 of 24). His 508-515 labels running here (Running jobs); commit them when it ends.
+   19 of 24). His 508-515 labels rerun after batch 133-140 (Running jobs); commit them when it ends. He has not started 516-523 yet (last comment 2026-12-19 12:27 PST).
 
 ## Needs Sirui
 - #71 (2026-12-08): laptop slept 12 hours overnight with the lid closed on battery; `SleepDisabled` is 0 again.

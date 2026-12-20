@@ -947,3 +947,11 @@ Dated, append-only. One entry per iteration.
   concurrency 2 beside the batch's 4. Commits by hand when it ends.
 - Lab mate reported 508-515 done on #36 (19 of 24, exit 0); his order for 516-523 was already posted at 02:28.
 - v5 pool: 105 accepted folders (ours 86, his 19).
+
+## 2026-12-19 17:35, iteration 106
+- Lab mate label job (PID 66803) ended: 1 of 19 tasks labelled (s509-m0002, 0.33), 2 solver timeouts (s508-m0002,
+  s508-m0003), then the Claude session limit at about 15:15 (reset 17:20) failed every remaining judge call and all
+  8 referee runs. Running it beside the batch was too much for one 5-hour limit. Rerun chained after batch 133-140
+  (PID 658, `runs/lm_label/after_batch.sh`; try 1 log moved to `runs/lm_label/run1.log`).
+- Batch 133-140 (PID 66697) paused on the same limit and resumed by itself at 17:22 (seed 135, labels for 133 and 134).
+- Lab mate: #36 open, assigned; order 516-523 stands, not started yet.
