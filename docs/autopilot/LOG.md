@@ -974,3 +974,11 @@ Dated, append-only. One entry per iteration.
 - Lab mate: #36 open, assigned; his "batch done" for 508-515 (12-19 12:27 PST) came after the 516-523 order was posted;
   order current, he has not started it yet (no `lm/v5-s516-523` branch). Uncommitted `runs/lm_s5xx_v5` edits are label
   try 1's leftovers; try 2 rewrites them, commit after "lm_label: end". No ltg pods or jobs on the cluster.
+
+## 2026-12-20 10:25, iteration 109
+- Batch 133-140 ended 10:14, exit 0: 21 of 24 accepted (rejections s133-m0003, s134-m0003, s137-m0002 already read),
+  labels 0.00: 16, 0.33: 3, 0.67: 1, 1.00: 1. Unsolved share 76% vs 44% over 97-132. Checked per task: always-failed
+  criteria are issue criteria in 18 of 20 cases (119-132: 18 of 23), solver attempts 42-50 steps with all files opened.
+  Real difficulty, no defect. v5 folders: 129 (ours 110, lab mate 19).
+- Lab mate labels (PID 658) started 10:15 after the batch; nothing heavy runs beside it. Lab mate has not started
+  516-523 (#36 current, open, assigned). Wait file on PID 658.
