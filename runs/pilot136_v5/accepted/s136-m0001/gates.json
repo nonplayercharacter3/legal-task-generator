@@ -1,0 +1,170 @@
+{
+  "matter_id": "s136-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Guaranty 9.1: \"This Guaranty ... shall be governed by and construed in accordance with the laws of the State of New York\". Guaranty 9.2: \"Any action, suit or proceeding arising out of or relating to this Guaranty shall be brought exclusively in the state courts of the State of New York or the United States District Court for the Southern District of New York, in each case located in the County of New York, and each of the Guarantor and Customer ... irrevocably submits to the exclusive jurisdiction of those courts\". By contrast, MSA 16.1 chooses Delaware law, and MSA 16.2 provides: \"Each party irrevocably submits to the exclusive jurisdiction of state or federal courts located in Wilmington, Delaware ... and agrees not to commence any such action, suit or proceeding except in those courts.\"",
+            "reason": "The mismatch is real and binds Peidath on both sides. Guaranty 13.6 says Peidath's countersignature is given expressly for Section 9.2, so Peidath must sue the Guarantor only in New York. MSA 16.2 says it must sue Provider only in Wilmington, Delaware. Neither forum can hear a single action against both obligors. MSA 2.3's order of precedence does not cover the Guaranty, and no document reconciles the two clauses.\n\nThe description overstates one point. Guaranty 2.4 and 3.3 (payment, not collection; separate action allowed) mean Peidath need not first establish Provider's default in Delaware. Even so, Guaranty 2.5 lets the Guarantor raise every MSA defense Provider has. The New York court would therefore have to decide the underlying MSA performance questions, which are governed by Delaware law. That creates a real risk of parallel litigation and inconsistent rulings.\n\nThis matters now. Under MSA 16.3/16.4 and Order Form No. 3 §§4.4–4.8, there is a live dispute over the 11 December 2026 Termination Notice, and Peidath has reserved its rights. The Guaranty stays in force (Guaranty 8.1–8.2), and Peidath can still ask the Guarantor to amend Section 9 or to consent to a single forum. The issue remains actionable and works against the client."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "MSA 10.4(b): \"The exclusions and limitations in Sections 10.1 and 10.3 shall not apply to: ... (b) Losses arising from a Security Incident\"; MSA 1.1: \"'Security Incident' has the meaning given in the Quality Agreement.\" Quality Agreement 1.1: \"'Security Incident' means unauthorized access to or copying of Customer Content that occurs on Provider Systems\" and \"'Provider Systems' means servers and networks owned and operated by Provider, excluding systems operated by Subcontractors and third-party cloud or content-delivery vendors.\"",
+            "reason": "The problem is present and still actionable for Peidath. Read alone, the MSA carve-out looks like it removes all content-leak losses from the 12-month-fees cap. But the MSA expressly adopts the Quality Agreement definition of Security Incident, and that definition covers only Provider-owned and Provider-operated systems. So the precedence clause has no conflict to resolve. Leaks through the identified Subcontractors fall outside the carve-out: Caldera (subtitles), Northlight (CDN), Orbis (satellite) and Stratus (cloud archive and key backup). Section 3.9(c) of the MSA makes Provider responsible for Subcontractor performance, but it does not change the defined term. The other carve-outs are also no help. The Section 11 indemnity covers IP only, there is no confidentiality carve-out, and gross negligence is excluded only for gross negligence. A negligent leak of an unreleased Peidath picture through a vendor is therefore capped at 12 months of fees. The Quality Agreement's broad notification duty in 4.2 does not cure the cap problem. This matters now: the MSA continues while the termination is disputed, and high-security, pre-release titles such as The Lantern Keepers are being processed under Order Form No. 3.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"Security Incident\" has the meaning given in the Quality Agreement.",
+                "reason": "On its own, the MSA appears to protect the client. Section 10.4(b) removes all Losses arising from a Security Incident from the 12-month-fees cap in Section 10.3, and the MSA itself makes Provider responsible for its Subcontractors (Section 3.9(c)). The MSA does not define 'Security Incident'; it only points to the Quality Agreement. Nothing in this document shows that the term is limited to Provider-owned systems or that it leaves out Subcontractors and third-party CDN or cloud vendors. A careful associate would flag the undefined cross-reference as something to check, and might notice that ordinary confidentiality breaches are not otherwise carved out. But the actual harm, a subcontractor or CDN leak being capped, depends entirely on the narrow definition in the Quality Agreement, which this document does not contain."
+              },
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "\"Security Incident\" means unauthorized access to or copying of Customer Content that occurs on Provider Systems. ... \"Provider Systems\" means servers and networks owned and operated by Provider, excluding systems operated by Subcontractors and third-party cloud or content-delivery vendors.",
+                "reason": "This document by itself contains the narrow definition: Security Incidents are limited to Provider Systems, and Provider Systems exclude Subcontractor, cloud and CDN systems. Within the Quality Agreement, though, that definition does little harm. It mainly limits the containment and remediation duty in Section 4.4. Section 4.2 (notification), Section 4.3 (investigation), Section 4.5 (incident report) and the Section 5 flow-down obligations all apply to unauthorized access 'wherever it occurs', including at Subcontractors and vendors. Read alone, the document still looks protective of Peidath. What turns the definition into a serious problem is the MSA: Section 10.4(b) carves 'Security Incident' out of the 12-month-fees liability cap in Section 10.3 and adopts this definition, and the MSA does not otherwise carve out confidentiality breaches. None of that appears here. The Quality Agreement says nothing about liability caps or carve-outs, and refers to MSA Sections 5 and 8 only in general terms. An associate reading only this document could not see that a pre-release leak through a subcontractor or CDN would be capped at 12 months of fees."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Service Level Schedule §5.2: \"Customer's notice must be given no later than 30 days after delivery of the third consecutive failing Monthly Service Report; if Customer does not give notice within that period, the right lapses for that occurrence.\" Order Form No. 3 §4.2 records the October 2026 report as delivered on \"4 November 2026\", and §4.4 records: \"On 11 December 2026, Customer gave Provider written notice ... terminating the Agreement under Section 5.2 of the Service Level Schedule\".",
+            "reason": "The Schedule fixes the window but gives no dates; Order Form No. 3 supplies them. The August, September and October 2026 reports, delivered 3 September, 2 October and 4 November, each record a failure of the On-Time Delivery Service Level. That is a Chronic Failure under §5.1. Under SLS §3.3 a report is delivered when emailed, so the 30-day window ran from 4 November and closed on 4 December 2026. Peidath's notice of 11 December was seven days late, so the termination right lapsed for that occurrence. Provider's letter of 14 December rejects the notice and treats the MSA, including the §3.4 exclusivity, as continuing. This hurts Peidath, which is the party that had to give notice. It is still actionable. Peidath has not accepted the result: it signed Order Form No. 3 without prejudice and with a full reservation of rights (§§4.7–4.8), and the dispute is open under MSA §16. Counsel must assess this exposure. One possible fallback, not recorded in the folder, is to rely on a later Chronic Failure. The weekly updates continuing under OF §6.3 suggest November 2026 may also have failed, which could support a new right under the last sentence of §5.2. The folder does not record a November report or its date, so nothing in the documents cures the lateness of the notice as given.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "Customer's notice must be given no later than 30 days after delivery of the third consecutive failing Monthly Service Report; if Customer does not give notice within that period, the right lapses for that occurrence.",
+                "reason": "The Schedule by itself sets out the 30-day notice window and says the right lapses if notice is late. A careful associate could flag this as a general risk to the client's exit right. It contains no Monthly Service Report delivery dates, no failing months and no date for Peidath's Termination Notice. Without the facts in Order Form No. 3 (third failing report delivered 4 November 2026, notice given 11 December 2026), nobody can tell that the window closed on 4 December and that the notice was seven days late. The actual problem, a lapsed termination right that leaves Peidath bound by the MSA and its exclusivity, cannot be seen from this document alone."
+              },
+              "order_form_no_3.md": {
+                "findable": false,
+                "evidence": "On 11 December 2026, Customer gave Provider written notice ... terminating the Agreement under Section 5.2 of the Service Level Schedule ... By letter dated 14 December 2026, Provider notified Customer that it does not accept the Termination Notice",
+                "reason": "Section 4 of the Order Form gives the key dates. It records the failing reports for August, September and October 2026, delivered on 3 September, 2 October and 4 November 2026. It records that the Termination Notice was given on 11 December 2026 under SLS Section 5.2, and that Provider rejects it. It does not say why Provider rejects it. It also does not state the deadline for giving notice. The rule that notice must be given within 30 days of the third failing report, and that the right lapses otherwise, appears only in SLS Section 5.2, which I have not been given. Reading this document alone, an associate would see a dispute over termination and a gap of 37 days between the 4 November report and the notice. They could not tell that the notice was late or that the right had lapsed, so they could not see that Peidath stays bound by the MSA and its Section 3.4 exclusivity. That requires the Service Level Schedule."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 15.2: \"Customer may not assign or transfer this Agreement or any Statement of Work, in whole or in part, whether by operation of law, merger, change of control or otherwise, without the prior written consent of Provider. Provider may assign or transfer this Agreement or any Statement of Work, in whole or in part, to any person without the consent of Customer, upon written notice to Customer.\"",
+            "reason": "The problem is present and still matters to Peidath. Section 15.2 is one-sided: Peidath needs Provider's consent to assign, but Provider can assign to 'any person' on notice alone. Nothing excludes competitors, studio affiliates or assignees that cannot meet the Quality Agreement security standards. Partial assignment ('in part') could also split the services between providers. Two other provisions soften but do not cure this. Section 15.3 makes an assignee assume Provider's obligations. The Parent Guaranty treats a permitted assignee as the 'Obligor' and survives any assignment (Guaranty 1.1 and 3.1(d)). That protects Peidath's credit position, but it does not stop Peidath's unreleased masters, content keys and release schedules from going to a rival. Peidath also remains bound by exclusivity under Section 3.4 and has no right to terminate on assignment. The issue is still live. Peidath's termination notice of 11 December 2026 does not take effect until 28 February 2027. Provider rejects that notice and says the MSA, including exclusivity, continues (Order Form No. 3, Sections 4.5 and 4.6). The MSA will also govern any continuing Order Forms and transition assistance. So Provider could still assign during the dispute or the wind-down period."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "MSA §3.4: \"During the Term, Customer shall obtain the Delivery Services for each Picture exclusively from Provider in the Territory, and Customer shall not engage, and shall cause its Affiliates not to engage, any third party to perform Delivery Services for any Picture in the Territory...\" MSA §1.1 defines \"Picture\" as \"any feature film distributed by Customer\" and \"Territory\" as having \"the meaning set out in the Statement of Work then in effect.\" SOW No. 1 §1.1 states: \"Territory | Worldwide\" and \"Territory: Worldwide.\" The same table limits the work to \"Delivery Locations | Exhibitors in the United States and Canada\", and §4.1(f) excludes \"physical delivery of DCPs to recipients outside the United States and Canada.\"",
+            "reason": "The problem appears only when the two documents are read together. The MSA ties the exclusivity's geographic reach to the SOW's Territory, and SOW No. 1 sets that Territory as \"Worldwide.\" The exclusivity also covers every feature film Peidath distributes, not only Pictures ordered under an Order Form. Noraiv's services, by contrast, are limited to theatrical delivery in the US and Canada. The result is that Peidath, and its Affiliates, are barred from using any other vendor to master DCPs, issue KDMs or deliver to exhibitors anywhere in the world, including markets Noraiv does not serve. The only carve-outs are narrow: Provider's written consent, the per-delivery interim replacement right in SLS §5.5, and the force majeure exception in MSA §17.3. None of them narrows the Territory. Nothing elsewhere in the folder narrows it either, and Delaware enforces commercial exclusivity as written. The problem is still live. Peidath's 11 December 2026 Chronic Failure termination notice would release the exclusivity, but Provider disputes it. The notice also appears to fall outside the 30-day window that ran from delivery of the 4 November 2026 report. Order Form No. 3 records that Provider treats §3.4 as continuing in full force. So the worldwide exclusivity continues to bind Peidath and remains actionable, for example by seeking an amendment that limits the Territory to the US and Canada.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "During the Term, Customer shall obtain the Delivery Services for each Picture exclusively from Provider in the Territory... \"Territory\" has the meaning set out in the Statement of Work then in effect.",
+                "reason": "The MSA alone shows an exclusivity covenant (Section 3.4) that applies to every feature film Peidath distributes, because 'Picture' means any feature film distributed by Customer. It does not show how far that covenant reaches geographically. The scope depends entirely on 'Territory', and the MSA leaves that term to the Statement of Work. An associate could note that the reach is open-ended and controlled by another document, but could not see that it is worldwide. Nor could the associate see that it goes beyond the US/Canada theatrical services Noraiv actually provides. Both facts come only from SOW No. 1, which makes the overbreadth and the harm to Peidath visible only when the two documents are read together."
+              },
+              "statement_of_work_no_1.md": {
+                "findable": false,
+                "evidence": "Territory: Worldwide.",
+                "reason": "The SOW by itself states 'Territory: Worldwide' while its services and Delivery Locations are limited to Exhibitors in the United States and Canada. An associate could notice that mismatch. Nothing in this document, however, contains an exclusivity obligation. It does not say what 'Territory' controls, and it does not define 'Picture' broadly enough to cover all of Peidath's films. Read alone, 'Worldwide' looks like a harmless description, or at most an inconsistency in drafting. The harm comes from MSA Section 3.4, which requires exclusive use of Provider in the Territory, together with MSA Section 1.1, which defines Picture and takes Territory from the SOW. Both are in the other document. Without them, the worldwide exclusivity that hurts Peidath cannot be seen."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "MSA Section 11.2(c): Customer shall defend and indemnify Provider Indemnitees against any Claim \"to the extent arising from: ... (c) the distribution, exhibition or exploitation of any Picture, including the negligence of any Provider Indemnitee.\" MSA Section 10.4: \"The exclusions and limitations in Sections 10.1 and 10.3 shall not apply to: (a) a party's obligations under Section 11\".",
+            "reason": "The problem is present and remains a live issue for Peidath. The obligor is Peidath (Customer). It must indemnify Noraiv and its Indemnitees for any third-party claim arising from distribution, exhibition or exploitation of a Picture. That expressly includes claims caused by the Provider Indemnitees' own negligence, so exhibitor or financier claims after a Noraiv delivery failure or leak would fall on Peidath. Section 10.4(a) takes all Section 11 obligations outside the 12-month-fees cap in Section 10.3 and outside the consequential-damages exclusion in Section 10.1, so Peidath's exposure is uncapped. The carve-out is mutual in form but not in effect. Noraiv's reciprocal indemnity in Section 11.1 covers only IP infringement by Provider Technology or the Services. Nothing in the SLS, Quality Agreement, SOW No. 1 or Order Form No. 3 narrows 11.2(c) or reinstates the cap. The Section 10.4(b) Security Incident carve-out does not offset the problem, because the Quality Agreement defines that term narrowly as incidents on Provider Systems only. The issue is still actionable. Section 13.8 makes Section 11 survive termination, so the pending Termination Notice dated 11 December 2026 does not remove the exposure. Claims from current releases (Pictures A–D) could still arise, and Peidath has accepted nothing that would bar raising the point."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F4, which only issue I2 uses: a memo that misses I2 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C6"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.068,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

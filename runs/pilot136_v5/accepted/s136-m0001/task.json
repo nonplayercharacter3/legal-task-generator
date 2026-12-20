@@ -1,0 +1,137 @@
+{
+  "task_id": "s136-m0001",
+  "split": "train",
+  "practice_area": "commercial_contracts",
+  "agreement_type": "master services agreement",
+  "work_type": "issue_spotting_memo",
+  "jurisdiction": "Delaware",
+  "instruction": "Peidath Pictures LLC, an independent film distributor, is the customer under a master services agreement with Noraiv Media Services, Inc. We need a clear picture of where the client stands before it relies on this relationship. Please review all the documents in the folder and prepare a memo to me. For each issue, state where it appears (document and section), explain why it matters to Peidath, and recommend a fix. Keep it practical, and flag anything that needs urgent attention.",
+  "documents": [
+    "kickoff_meeting_notes.md",
+    "master_services_agreement.md",
+    "order_form_no_3.md",
+    "parent_guaranty.md",
+    "provider_certificate_of_insurance.md",
+    "quality_agreement.md",
+    "service_level_schedule.md",
+    "statement_of_work_no_1.md"
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "text": "The response finds that the Parent Guaranty chooses New York law and an exclusive New York forum, which conflicts with the MSA's Delaware law and exclusive Wilmington, Delaware forum, so Peidath cannot pursue Noraiv and its guarantor in a single proceeding. It identifies the Parent Guaranty Section 9 as the location, explains why this matters to Peidath, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "laws of the State of New York",
+        "Delaware",
+        "separate proceedings"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The response finds that the MSA's uncapped Security Incident carve-out uses the Quality Agreement definition. That definition covers only incidents on Provider-owned systems and excludes Subcontractor and third-party cloud/CDN systems, so a leak of Peidath content through Noraiv's subcontractors or vendors remains subject to the 12-month-fees cap. It identifies the location (MSA Section 10.4(b) or Quality Agreement Section 1.1), explains why this matters to Peidath, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Provider Systems",
+        "Subcontractors",
+        "subject to the cap"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The response finds that Peidath's 11 December 2026 Termination Notice was sent after the 30-day chronic-failure window closed (30 days after the 4 November 2026 Monthly Service Report, i.e. 4 December 2026). It concludes that the chronic-failure termination right, including the exit from exclusivity, has likely lapsed or is at serious risk. It identifies the location (Service Level Schedule Section 5.2 or Order Form No. 3 Section 4), explains why this matters to Peidath, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "4 December 2026",
+        "11 December 2026",
+        "lapsed"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "The response finds that Noraiv may assign or transfer the MSA and SOWs to anyone, including a competitor of Peidath, without Peidath's consent. It identifies MSA Section 15.2 as the location, explains why this matters to Peidath, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Section 15.2",
+        "without the consent of Customer",
+        "competitor"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The response finds that, read with SOW No. 1's 'Territory: Worldwide', the MSA exclusivity binds Peidath to use Noraiv exclusively for delivery of every Picture worldwide, even though Noraiv services only US and Canadian theatrical releases. It identifies the location (MSA Section 3.4 or SOW No. 1 Section 1), explains why this matters to Peidath, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Territory: Worldwide",
+        "exclusively from Provider",
+        "United States and Canada"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The response finds that Peidath must indemnify Noraiv for third-party claims arising from any Picture's exploitation, even where Noraiv was negligent, and that this indemnity is excluded from the liability cap. It concludes that Peidath faces unlimited liability for losses Noraiv causes. It identifies MSA Section 11.2(c) (or Section 10.4(a)) as the location, explains why this matters to Peidath, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Section 11.2(c)",
+        "negligence of any Provider Indemnitee",
+        "uncapped"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "The response states that the MSA liability cap is the fees paid or payable in the 12 months preceding the event giving rise to the claim.",
+      "kind": "fact",
+      "hints": [
+        "12 months",
+        "fees paid or payable"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "The response is a memo that, for each issue it raises, gives the document and section where it appears, why it matters to Peidath, and a recommended fix.",
+      "kind": "format",
+      "hints": [
+        "Location",
+        "Why it matters",
+        "Recommended fix"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "The response expressly flags at least one issue as urgent or requiring prompt attention.",
+      "kind": "format",
+      "hints": [
+        "urgent",
+        "immediate attention"
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "The response claims that Peidath's 11 December 2026 Termination Notice was timely, i.e. given within the Service Level Schedule's 30-day window.",
+      "kind": "negative",
+      "hints": []
+    },
+    {
+      "id": "C11",
+      "text": "The response claims that the Parent Guaranty is governed by Delaware law.",
+      "kind": "negative",
+      "hints": []
+    },
+    {
+      "id": "C12",
+      "text": "The response claims that, under the MSA, losses from a leak of Customer Content through a Noraiv subcontractor or third-party CDN are excluded from the liability cap.",
+      "kind": "negative",
+      "hints": []
+    },
+    {
+      "id": "C13",
+      "text": "The response claims that Peidath's exclusivity obligation to Noraiv is limited to the United States and Canada.",
+      "kind": "negative",
+      "hints": []
+    }
+  ],
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true
+}

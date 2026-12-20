@@ -1,0 +1,164 @@
+{
+  "matter_id": "s136-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 14.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive Renewal Terms unless either party gives the other written notice of non-renewal during the Non-Renewal Window.\" Section 1.1: \"'Non-Renewal Window' means, with respect to any term of this Agreement, the period beginning seventy-five (75) days and ending sixty (60) days before the end of the then-current term.\" and \"'Renewal Term' means a period of five (5) years.\"",
+            "reason": "Reading Section 14.2 with the two Section 1.1 definitions shows a five-year evergreen renewal that can only be stopped by notice given in a 15-day window. The Initial Term runs three years from March 3, 2025, ending about March 2, 2028, so the window falls roughly December 18, 2027 to January 2, 2028. Section 14 gives Zeirur no termination for convenience. Section 14.3 allows termination only for uncured material breach, and Section 18.1 bars Zeirur from assigning without Provider consent. If Zeirur misses the short window, it is locked into five more years of supply with Neidairt. Nothing in the folder cures this. The Quality Agreement, Service Level Schedule and Guaranty do not change it, and the Guaranty's coverage of renewals only helps if Zeirur wants to renew. The prior draft v3 shows the parties moved from mutual one-year extensions to this structure, so the term appears in the executed agreement as signed, but it remains adverse to the Customer. The latest date in the folder is September 14, 2026, so the window has not opened yet and the risk is still actionable. Zeirur can calendar the window, seek an amendment adding termination for convenience or a longer window and shorter renewal term, or give timely notice."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Guaranty §9.1: \"This Guaranty ... is governed by and construed in accordance with the laws of the State of New York\"; §9.2: \"The Guarantor and the Beneficiary each irrevocably submits to the exclusive jurisdiction of the state and federal courts located in the Borough of Manhattan ... and agrees that it will not bring any such action or proceeding in any other court.\" MSA §20.1: \"This Agreement ... is governed by ... the laws of the State of Delaware\"; §20.2: \"Each party irrevocably submits to the exclusive jurisdiction of state and federal courts located in Wilmington, Delaware ... and agrees that it will not bring any such action or proceeding in any other court.\"",
+            "reason": "The two instruments set conflicting exclusive forums and governing laws, and nothing reconciles them. The Guaranty is not among the documents ranked in MSA §2.3's order of precedence, and neither instrument carves out the other's forum. As a result, Zeirur cannot sue the Provider in New York or the Guarantor in Delaware, so it cannot join both in one action. The issue overstates one point. Guaranty §2.4 (guaranty of payment, not collection) and §3.3 (independent obligations) let Zeirur sue the Guarantor in New York without first establishing the Provider's breach in Delaware. That softens the sequencing concern but does not cure the split. Under §2.7 the Guarantor may raise the Provider's MSA defenses. The Provider's breach would therefore be litigated in New York without the Provider, while any action against the Provider must proceed in Delaware. That creates a real risk of duplicative proceedings and inconsistent results, which hurts Zeirur as the beneficiary and claimant. The problem remains actionable: the agreements are in force, and nothing in the folder shows Zeirur has accepted the result. Zeirur could seek an amendment under Guaranty §12.2, such as allowing the Guarantor to be joined in Delaware.",
+            "alone": {
+              "parent_guaranty.md": {
+                "findable": false,
+                "evidence": "9.1 Governing Law. This Guaranty, and any claim, controversy or dispute arising out of or relating to it, is governed by and construed in accordance with the laws of the State of New York ... 9.2 Jurisdiction. The Guarantor and the Beneficiary each irrevocably submits to the exclusive jurisdiction of the state and federal courts located in the Borough of Manhattan, City of New York ...",
+                "reason": "The Guaranty alone shows that it chooses New York law and exclusive Manhattan courts. Read alone, that is an ordinary, enforceable clause. It is also favorable to Zeirur in several ways: guaranty of payment rather than collection, broad waivers, and no requirement to sue the Provider first. Nothing in the Guaranty says what law or forum the MSA chooses. It cross-references MSA Sections 2.2 and 13 and lets the Guarantor raise the Provider's defenses under the Agreement (Section 2.7), but never mentions Delaware law, Wilmington courts, or MSA Sections 20.1, 20.2 or 2.3. The harm is split proceedings: Zeirur would have to establish the Provider's breach in Delaware under Delaware law, then sue the Guarantor in New York, with no way to join the Guarantor and a risk of inconsistent results. That harm depends entirely on the MSA's Delaware clauses, which are not in this document. An associate could at most suspect a possible mismatch and check the MSA, but could not see the conflict or the resulting harm from this document by itself."
+              },
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement, and any claim or controversy arising out of or relating to it, is governed by and construed in accordance with the laws of the State of Delaware... Each party irrevocably submits to the exclusive jurisdiction of state and federal courts located in Wilmington, Delaware for any action or proceeding arising out of or relating to this Agreement.",
+                "reason": "The MSA shows its own Delaware governing law and exclusive Wilmington forum (Sections 20.1-20.2). It also shows that a Parent Guaranty from Neidairt Group Holdings exists (Section 2.2) and that the Guaranty is not listed in the Section 2.3 order of precedence. Each of these terms is ordinary on its own. The MSA says nothing about the Guaranty's governing law or forum. The New York law and exclusive Manhattan forum in Guaranty Section 9 are the source of the split-forum problem, and they appear only in the Guaranty. Reading the MSA alone, an associate could at most note that the guaranty's terms should be checked for consistency. They could not see the conflict or how it hurts Zeirur."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 18.1: \"Customer shall not assign or transfer this Agreement or any Statement of Work, in whole or in part, whether voluntarily, by operation of law, merger or change of control, without Provider's prior written consent.\" Section 18.2: \"This Agreement is binding upon and inures to the benefit of the parties and their respective successors and assigns.\"",
+            "reason": "The issue is present and still actionable for Zeirur.\n\n1. **One-sided restriction.** Section 18.1 restricts only the Customer. Nothing restricts Neidairt from assigning the MSA or transferring it by merger or change of control. Under Delaware law, contract rights are freely assignable unless the contract restricts them.\n\n2. **Section 18.2 confirms it.** It refers to \"successors and assigns,\" not \"permitted assigns.\" The executed text dropped the mutual consent requirement in prior draft v3, Section 15.1, which said \"Neither party may assign...\" and referred to \"permitted assigns.\" That shows the change was deliberate and favors Provider.\n\n3. **No exit for Zeirur.** Section 14.3 allows termination only for uncured material breach. The MSA has no Provider change-of-control termination right, and no insolvency termination right either; draft Section 11.4 was dropped.\n\n4. **Other documents mitigate but do not cure.**\n   - Parent Guaranty Section 3.2(c) keeps the guaranty in place despite a Provider change of control.\n   - The Section 13 confidentiality obligations would bind an assignee.\n   - Section 18.3 restricts subcontracting only, not assignment.\n   - None of these gives Zeirur a consent or exit right if Provider's MSA and Zeirur's manufacturing process and ZRX-210 know-how pass to a competitor.\n\n5. **No acceptance by Zeirur.** Nothing in the folder shows Zeirur has accepted such a transfer. The risk could still be addressed by amendment under Section 21.5."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "MSA Section 1.1 defines \"Nonconforming Batch\" as \"a Batch that fails to meet the Specifications at any time prior to its expiry date\" and provides that \"\"Specifications\" has the meaning given in the Quality Agreement.\" MSA Section 1.1 also defines the Quality Agreement \"as amended, restated or replaced from time to time.\" Section 1.1 of the Amended and Restated Quality Agreement says: \"\"Specifications\" means the release acceptance criteria for the Product set out in Appendix A, as measured by Provider's release testing ... Specifications do not include stability or shelf-life acceptance criteria, which are addressed in the Stability Program under Section 8.\"",
+            "reason": "The MSA does not define \"Specifications\" itself. It expressly imports the definition from the Quality Agreement as amended or restated, and Section 2.3 gives the Quality Agreement precedence on Quality Matters. So the September 14, 2026 restatement narrows \"Nonconforming Batch\" to release-test failures, even though the words \"at any time prior to its expiry date\" suggest shelf-life coverage. This is not a definition limited to one document being stretched into another: the MSA itself points to the Quality Agreement definition. Section 8.4 of the Quality Agreement handles stability OOS results only through notice, investigation and Zeirur-led field action, with no replacement or reimbursement. As a result, a ZRX-210 Batch that passes release testing but fails stability before expiry falls outside Section 9.2. Zeirur would lose replacement or refund of fees and reimbursement of API and Customer Materials, which Provider would otherwise bear. This hurts Zeirur, the customer. The point is still actionable. It is a forward-looking risk under a live agreement, not a lapsed deadline. Zeirur can seek a conforming amendment, for example by defining Specifications in the MSA to include stability criteria, or by adding a stability remedy to Section 9.2. It can also flag that the restatement was signed only by quality heads. Nothing in the folder shows Zeirur knowingly accepted giving up the remedy.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"Nonconforming Batch\" means a Batch that fails to meet the Specifications at any time prior to its expiry date. ... \"Specifications\" has the meaning given in the Quality Agreement.",
+                "reason": "Read alone, the MSA seems to protect Zeirur. It defines Nonconforming Batch as any failure to meet the Specifications before expiry, and Section 9.2 gives replacement or refund plus reimbursement for API and materials. That wording suggests shelf-life and stability failures are covered. The MSA shows that 'Specifications' is defined only by cross-reference to the Quality Agreement, and Section 2.3 gives the Quality Agreement precedence on Quality Matters. A careful associate would flag that dependency as something to check. But nothing in the MSA says the Quality Agreement limits Specifications to release acceptance criteria or excludes stability and shelf-life criteria. The problem that hurts Zeirur, losing the replacement and reimbursement remedy for stability failures, appears only from the Quality Agreement's definition and its Section 8 Stability Program, which is not provided."
+              },
+              "amended_restated_quality_agreement.md": {
+                "findable": false,
+                "evidence": "\"Specifications\" means the release acceptance criteria for the Product set out in Appendix A, as measured by Provider's release testing performed under Section 7 using the analytical methods referenced in Appendix A. Specifications do not include stability or shelf-life acceptance criteria, which are addressed in the Stability Program under Section 8.",
+                "reason": "On its own, the Quality Agreement shows that 'Specifications' is narrowed to release criteria and excludes stability and shelf-life criteria. It also shows that Section 8 (Stability Failures) gives no replacement or reimbursement remedy. But it states that commercial terms, including liability and commercial acceptance and rejection, are governed by the MSA (Sections 2.3 and 7.5). Nothing in this document shows three things that create the harm: that MSA Section 9.2 offers replacement and API reimbursement for a 'Nonconforming Batch'; that the MSA defines Nonconforming Batch as failing Specifications 'at any time prior to its expiry date'; and that the MSA imports the Quality Agreement's definition of Specifications. Without the MSA, a reader cannot tell that a stability remedy apparently promised there is lost through this definition, so the client harm cannot be seen from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "MSA §6.4: \"Customer may reject a Batch that does not conform to the Specifications ... by giving written notice to Provider within thirty (30) days after Provider's delivery of the Batch Release Package... A Batch that Customer does not reject within that period is deemed accepted, and Customer waives all claims with respect to any nonconformity of that Batch that a reasonable incoming inspection would have revealed.\" A&R Quality Agreement Schedule 3, QE-2026-014: \"Batch Release Package delivered by Provider: June 2, 2026. Customer rejection notice issued: July 20, 2026.\" Status: \"Customer maintains its rejection and has not accepted the Batch. Each party reserves its position.\"",
+            "reason": "The problem is present and still live for Zeirur. Zeirur sent its rejection notice 48 days after the Batch Release Package was delivered. The 30-day window had closed around July 2, 2026. The defect is visible particulate found at Zeirur's own incoming inspection, which is exactly the kind of nonconformity a reasonable incoming inspection would reveal. That puts it squarely within §6.4's deemed-acceptance waiver, so Neidairt can argue the Batch was accepted and Zeirur's claims are waived, including replacement or refund under §9.2. Nothing in the folder cures this. The Quality Agreement says commercial acceptance and rejection are governed by the MSA (QA §§2.3 and 7.5), so it gives no longer window. QA §9.6 only preserves rights the parties already have under the MSA. There is no written waiver from Neidairt. Zeirur has not accepted the result: Schedule 3 records that it maintains its rejection, disposition is pending and both parties reserve their positions. The dispute is therefore open and actionable, and Zeirur must address the late-notice exposure.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Customer may reject a Batch that does not conform to the Specifications, or that was not manufactured in accordance with cGMP, the Manufacturing Process or the Quality Agreement, by giving written notice to Provider within thirty (30) days after Provider's delivery of the Batch Release Package. ... A Batch that Customer does not reject within that period is deemed accepted, and Customer waives all claims with respect to any nonconformity of that Batch that a reasonable incoming inspection would have revealed.",
+                "reason": "The MSA alone shows the rule: a 30-day rejection window, deemed acceptance after it closes, and waiver of claims for defects a reasonable incoming inspection would have found. An associate could note that this term is unfavorable to the client. The MSA does not show the facts that make it an actual problem. It does not identify Batch ZR24-117, the June 2, 2026 delivery of the Batch Release Package, or the July 20, 2026 rejection notice for visible particulate found at incoming inspection. Those dates, and the resulting 48-day gap, come only from Schedule 3 of the Amended and Restated Quality Agreement. That document also confirms the Quality Agreement provides no longer window. Without it, nothing shows that any rejection notice was late or that a batch is exposed to deemed acceptance."
+              },
+              "amended_restated_quality_agreement.md": {
+                "findable": false,
+                "evidence": "Batch Release Package delivered by Provider: June 2, 2026. Customer rejection notice issued: July 20, 2026. ... Customer maintains its rejection and has not accepted the Batch. Each party reserves its position.",
+                "reason": "This document shows the dates (June 2 delivery, July 20 rejection, 48 days apart). It also says commercial acceptance and rejection are governed by the MSA (Sections 2.3 and 7.5), so the Quality Agreement itself sets no rejection window. It does not give the 30-day rejection period, the deemed-acceptance rule, or the waiver of claims for nonconformities. Those come from MSA Section 6.4, which is not provided. An associate reading only this document would see a gap of about seven weeks and a disputed rejection, but could not tell that the notice was late or that the Batch may be deemed accepted to the client's detriment. That part of the problem depends on the MSA."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F5 ('Quality Agreement (for Quality Matters), then MSA, then Service Level Schedule, then Statements of Work'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.085,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
