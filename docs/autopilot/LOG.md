@@ -966,3 +966,11 @@ Dated, append-only. One entry per iteration.
 - Lab mate: #36 open, assigned, no comment since 2026-12-19 12:27 PST; 516-523 not started. Label rerun (PID 658)
   still waiting for the batch. The `runs/lm_s5xx_v5` modifications in the main checkout are try 1's output (s509-m0002
   labelled), to be committed with the rerun.
+
+## 2026-12-20 08:40, iteration 108
+- Batch 133-140 (PID 66697) still running: 133-139 committed with labels and referee (139 3 of 3, referee 2 of 3 clean,
+  1 genuine miss); 140 accepted 3 of 3, labelling. Lab mate label try 2 (PID 658) waits for it, as planned.
+- v5 accepted folders: 126 (ours 107 over s97-s140, lab mate 19 over 508-515). Next level 1 audit and level 2 at about 140.
+- Lab mate: #36 open, assigned; his "batch done" for 508-515 (12-19 12:27 PST) came after the 516-523 order was posted;
+  order current, he has not started it yet (no `lm/v5-s516-523` branch). Uncommitted `runs/lm_s5xx_v5` edits are label
+  try 1's leftovers; try 2 rewrites them, commit after "lm_label: end". No ltg pods or jobs on the cluster.

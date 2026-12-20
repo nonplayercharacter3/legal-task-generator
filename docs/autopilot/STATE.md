@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-20 03:45, autopilot iteration 107.
+Last updated: 2026-12-20 08:40, autopilot iteration 108.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -39,6 +39,8 @@ agent. Full definition of done: PROMPT.md.
   First batch with PR #97 loaded. Check: `grep "batch:" <log> | tail`. 2026-12-20 03:40: seeds 133-138 done (15 of 18),
   labels and referee of 133, 135, 136 committed; hit the session limit 23:46 (reset 03:20), resumed by itself; seed 139
   try 2 (1 accepted, 2 in error on try 1) and 140 left, expected end about 07:00-08:00.
+  2026-12-20 08:36: seeds 133-139 committed with labels and referee (139: 3 of 3, referee 2 of 3 clean); 140 (3 of 3,
+  6564fd0) labelling, expected end about 10:00. v5 accepted folders now 126 (ours 107, lab mate 19).
 - **Lab mate's 508-515 labels + referee, try 2** (PID 658, `runs/lm_label/after_batch.sh`, log `runs/lm_label/run.log`):
   waits for the batch (PID 66697) to end, then runs `runs/lm_label/run.sh` (about 4-5 h). Try 1 (12:58-17:2x, log
   `run1.log`) labelled only s509-m0002 (0.33): 2 solver timeouts, then the Claude session limit at about 15:15 (reset
