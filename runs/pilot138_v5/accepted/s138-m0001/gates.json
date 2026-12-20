@@ -1,0 +1,180 @@
+{
+  "matter_id": "s138-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Escrow Agreement §10.2: \"Any legal suit, Action or proceeding arising out of or relating to this Agreement, the Escrow Fund or the transactions contemplated by this Agreement shall be instituted exclusively in the state courts of the State of New York sitting in the Borough of Manhattan or the United States District Court for the Southern District of New York...\" Escrow Agreement §10.3: \"The Escrow Agent shall disburse any Disputed Amount ... only upon receipt of (a) Joint Written Instructions directing that disbursement, or (b) a copy of a final, non-appealable order of a court described in this Section 10...\" APA §11.9: \"Any legal suit, Action or proceeding arising out of or based upon this Agreement, any Ancillary Agreement or the transactions contemplated by this Agreement or any Ancillary Agreement shall be instituted exclusively in the Court of Chancery of the State of Delaware...\" APA §11.12: \"the Escrow Agreement shall control with respect to the holding and release of the Escrow Fund.\"",
+            "reason": "The two documents choose conflicting exclusive forums. Under APA §11.9, Vatan's Article IX indemnity claims, and any dispute under an Ancillary Agreement, belong exclusively in the Delaware Court of Chancery. The Escrow Agreement, which APA §11.12 makes controlling on release of the Escrow Fund, lets the agent release a Disputed Amount only on Joint Written Instructions or a final order of a New York court described in §10. A Delaware Chancery judgment for Vatan therefore does not on its face trigger release. Gloukar, as the party that files Objection Notices, can withhold its co-signature. Vatan would then face a second proceeding in New York, or a fight over which exclusive forum governs. The joint-instruction covenants in APA §9.6(b) and Escrow §4.4 do not cure this. Forcing compliance with them is itself further litigation, and the Escrow Agent may still refuse release under §7.5 and §10.3. The Escrow Agreement is still an unexecuted agreed form, with closing targeted for May 14, 2026. So Vatan, as the escrow claimant, can still fix this before signing, for example by conforming §10 to Delaware or adding Delaware courts to §10.3(b).",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "Section 10.2: \"Any legal suit, Action or proceeding arising out of or relating to this Agreement, the Escrow Fund or the transactions contemplated by this Agreement shall be instituted exclusively in the state courts of the State of New York sitting in the Borough of Manhattan or the United States District Court for the Southern District of New York\"; Section 10.3: disputed amounts are released only on \"(a) Joint Written Instructions directing that disbursement, or (b) a copy of a final, non-appealable order of a court described in this Section 10\"",
+                "reason": "This document alone shows three things: New York governing law, exclusive Manhattan forums, and release of Disputed Amounts only on Gloukar's co-signature or a final order of a New York court. On its own that is an internally consistent and fairly standard escrow arrangement. Nothing here says the APA picks Delaware law or the exclusive jurisdiction of the Court of Chancery for indemnity disputes and Ancillary Agreements. It also does not show that an APA precedence clause gives this agreement control over escrow release. The recitals refer to the Purchase Agreement and Article IX only in general terms and never mention its forum. The harm to Vatan is that its indemnity claims must be decided in Delaware while collection needs a separate New York judgment, leading to duplicative and possibly inconsistent litigation. That conflict can only be seen with the APA's Sections 11.8, 11.9 and 11.12, which are not in this document."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.12: \"...except that ... (b) the Escrow Agreement shall control with respect to the holding and release of the Escrow Fund.\" Section 11.9: \"Any legal suit, Action or proceeding arising out of or based upon this Agreement, any Ancillary Agreement ... shall be instituted exclusively in the Court of Chancery of the State of Delaware...\"",
+                "reason": "The APA alone shows three things. It picks Delaware law and an exclusive Delaware Chancery forum that also covers Ancillary Agreements (Sections 11.8 and 11.9). It gives the Escrow Agreement control over the holding and release of the Escrow Fund (Section 11.12). It says escrow payouts require joint written instructions (Section 9.6(b)). Nothing in the APA conflicts with any of this. The problem depends on the Escrow Agreement itself, which this document does not show. That agreement is said to choose New York law and exclusive Manhattan courts, and to release disputed funds only on joint instructions or a final New York court order. A careful associate reading only the APA might flag that release terms are deferred to an unseen document. They could not identify the conflicting law and forum, or Gloukar's ability to block release and force litigation in two exclusive forums."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "TSA Section 9.1: \"Recipient shall indemnify, defend and hold harmless Provider ... from and against any and all Losses incurred by any Provider Indemnitee in connection with any Action brought by a third party arising out of the Spray Services, including any claim of chemical drift, off-target application, crop damage, damage to property or livestock, or personal injury, whether or not the Losses result in whole or in part from the acts or omissions of any Provider Indemnitee or its Personnel.\" Section 9.2 limits Provider's indemnity to claims \"to the extent resulting from the gross negligence or willful misconduct of Provider or its Personnel.\" Section 1.1 defines \"Excluded Claims\" to include \"(a) any claim for indemnification under Article 9,\" and Section 10.2 caps liability \"Except for Excluded Claims.\"",
+            "reason": "The problem is present and hurts the client. Vatan is the Recipient and the indemnitor under Section 9.1. Section 9.1 makes Vatan indemnify Gloukar against all third-party Spray Services claims, including drift and crop damage, regardless of fault. Those services are performed by Gloukar's own pilots under Gloukar's Part 137 certificate, using equipment Gloukar maintains. Gloukar's reciprocal indemnity in Section 9.2 reaches only its gross negligence or willful misconduct. Article 9 indemnity claims are Excluded Claims, so the Section 10.2 cap does not apply to them. Vatan's exposure is therefore uncapped, while Gloukar's is narrow in practice.\n\nNothing in the folder cures this:\n- Section 9.4 confirms Article 9 governs post-Closing Losses.\n- APA Section 2.6(d) covers only pre-Closing spray claims as Excluded Liabilities, so the APA does not override the TSA on post-Closing operations.\n- The Section 11.1 insurance with Vatan as additional insured gives at most partial, limited offset. It does not change the allocation of liability.\n\nThe issue is still actionable. The TSA is an \"Agreed Form: To Be Executed at Closing,\" and the latest folder date (April 27, 2026 checklist) shows closing targeted for May 14, 2026. Vatan can still renegotiate Section 9.1 before signing."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "IP Assignment Agreement Section 1.1: \"'Purchased IP' means only the following, in each case to the extent owned by Assignor as of the Effective Date: (a) the issued Patents listed in Part 1 of Schedule A; (b) the pending Patent applications listed in Part 2 of Schedule A ...; and (c) the registered Trademarks listed in Schedule B ...\" APA Section 2.1(c): \"all Purchased IP, registered or unregistered, which shall be conveyed solely pursuant to the IP Assignment Agreement\". APA Section 11.12: \"the IP Assignment Agreement shall control with respect to the conveyance of Intellectual Property\".",
+            "reason": "The problem is present and still actionable for Vatan.\n\nThe APA defines Purchased IP to include the Fieldmind source code, the GX-40 firmware, the variable-rate algorithms, the multispectral datasets and the related trade secrets. But APA Section 2.1(c) routes conveyance of that IP solely through the IP Assignment Agreement, and APA Section 11.12 makes that agreement control on IP conveyance.\n\nThe IP Assignment Agreement's own definition, which governs its operative grant in Section 2.1, covers only the scheduled patents and registered trademarks. So the unregistered software, firmware, algorithms, trade secrets and datasets are never actually assigned.\n\nThis is not a case of a scoped definition being misread into another document. The narrow definition sits in the very instrument the APA designates as the exclusive conveyance vehicle.\n\nNothing elsewhere cures the gap:\n- APA Section 3.2(l) delivers only a copy of the code, not title.\n- The Bill of Sale covers tangible property only.\n- The APA Section 7.12 wrong-pockets and Section 7.13 further-assurances covenants give at most a post-closing remedy.\n\nThe gap hurts Vatan as Purchaser: it pays $38.5M without receiving title to the core value assets. The IP Assignment Agreement is still an unexecuted agreed form, and closing is targeted for May 14, 2026, after the latest folder date of April 27, 2026. Vatan can still fix the definition before signing.",
+            "alone": {
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "\"Purchased IP\" means only the following, in each case to the extent owned by Assignor as of the Effective Date: (a) the issued Patents listed in Part 1 of Schedule A; (b) the pending Patent applications listed in Part 2 of Schedule A ... and (c) the registered Trademarks listed in Schedule B",
+                "reason": "Read alone, this document shows that its own definition of 'Purchased IP' is limited to the scheduled patents, patent applications and registered trademarks. It also shows that Section 2.1 assigns only that narrow category, so no software, firmware, trade secrets or datasets are assigned by this instrument. That limit is not a defect in itself. A standalone IP assignment often covers only registrable IP for recordation purposes, while unregistered IP passes under the purchase agreement or a bill of sale. Recital A and Section 9.2 point back to the Purchase Agreement as the governing document for the Purchased Assets. The problem only appears with three facts from the APA: (1) the APA defines 'Purchased IP' broadly to include unregistered IP, (2) APA Section 2.1(c) conveys Purchased IP solely through this agreement, and (3) APA Section 11.12 makes this agreement control. None of those facts appears here. Without them, an associate cannot tell that the unregistered IP fails to transfer to Vatan, so the harm to the client cannot be seen from this document alone."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 2.1(c): \"all Purchased IP, registered or unregistered, which shall be conveyed solely pursuant to the IP Assignment Agreement\"; Section 11.12: \"the IP Assignment Agreement shall control with respect to the conveyance of Intellectual Property\"",
+                "reason": "The APA alone shows that all IP passes only through the IP Assignment Agreement, and that this agreement controls if the two conflict. That creates a dependency an associate should flag, but it does not show a defect. The APA's own definition of 'Purchased IP' is broad and covers the unregistered software, firmware, algorithms, trade secrets and datasets. Nothing in the APA suggests the IP Assignment Agreement uses a narrower definition limited to patents, patent applications and registered trademarks. That narrower scope, which is what leaves the software, firmware and datasets unconveyed and hurts Vatan, can only be seen in the IP Assignment Agreement, which was not provided."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "APA Section 7.4: \"If Purchaser does not deliver a written objection to Seller within ten (10) days after receipt of a Schedule Supplement, Purchaser shall be deemed to have accepted that Schedule Supplement, and the Schedule Supplement shall be deemed to have cured any inaccuracy in or breach of any representation or warranty arising from the matter disclosed in it, for purposes of the conditions set forth in Article VIII and for purposes of the indemnification provisions of Article IX.\" Board Consent Recital 1.7: \"Purchaser received it on March 2, 2026.\" Recital 1.8: \"By letter dated March 20, 2026 ... Purchaser objected to the Schedule Supplement.\"",
+            "reason": "The supplement qualifies under Section 7.4. It reports the Arrowmist cease-and-desist letter dated February 23, 2026, a matter that first arose after the February 10 signing, and it is tied to Sections 4.8 and 4.9(c). Vatan received it on March 2, so its 10-day objection window closed around March 12. Vatan's objection letter is dated March 20, 18 days after receipt and outside the window. Under the express terms of Section 7.4, Vatan is deemed to have accepted the supplement. That acceptance cures the IP non-infringement and litigation breaches for two purposes: the Section 8.2(a) closing condition and indemnification under Article IX. Section 9.8 does not cure this, because Section 7.4 operates specifically on Article IX. Gloukar can therefore argue that Vatan has lost both its walk right and its indemnity for the Arrowmist patent claim, which is a significant exposure for Vatan as Purchaser. The point is still actionable. Vatan never accepted the result and in fact objected in writing. The latest folder materials (the April 27 checklist and the April 24 emails) show Closing still pending for May 14, and none of those materials address the Arrowmist issue. Vatan can still negotiate a special indemnity, an escrow holdback or a closing-condition amendment before Closing.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Purchaser does not deliver a written objection to Seller within ten (10) days after receipt of a Schedule Supplement, Purchaser shall be deemed to have accepted that Schedule Supplement, and the Schedule Supplement shall be deemed to have cured any inaccuracy in or breach of any representation or warranty arising from the matter disclosed in it, for purposes of the conditions set forth in Article VIII and for purposes of the indemnification provisions of Article IX.",
+                "reason": "On its own, the APA shows the mechanism that creates the risk. Section 7.4 sets a 10-day deemed-acceptance rule, and an accepted supplement cures breaches for both the closing conditions and indemnification. An associate could flag that clause as unfavorable to Purchaser in general. The APA does not show the facts that make it an actual problem: that a Schedule Supplement disclosing a patent cease-and-desist on the GX-40 nozzle was delivered, that Vatan received it on March 2, 2026, and that Vatan's objection was dated March 20, 2026, which is 18 days later and outside the window. Those dates and events come only from the Gloukar board consent. Without them, nothing in the APA shows that a supplement was deemed accepted or that the IP walk right and indemnity were lost."
+              },
+              "gloukar_board_consent.md": {
+                "findable": false,
+                "evidence": "Purchaser received it on March 2, 2026. ... By letter dated March 20, 2026 and addressed to the Company's General Counsel (the \"Objection Letter\"), Purchaser objected to the Schedule Supplement.",
+                "reason": "The board consent gives the receipt date (March 2) and the objection date (March 20), so the 18-day gap can be worked out from this document. It also shows that Vatan disputes the supplement. What it does not show is the 10-day objection window, the deemed-acceptance rule, or that acceptance cures the breach for the Article VIII closing conditions and Article IX indemnification. The consent cites Section 7.4 only as the provision under which the supplement was delivered and does not state its terms. Read alone, the consent gives no reason to think the March 20 objection was late or that Vatan loses its walk right or its indemnity. Those points depend on the APA's terms, which are not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "APA Section 9.1: \"All other representations and warranties contained in this Agreement, including those in Section 4.9 (Intellectual Property) and Section 4.10 (Product Warranty; Product Liability; Regulatory Matters) ... shall survive until the Escrow Release Date.\" APA Section 1.1: \"'Escrow Release Date' has the meaning given to it in the Escrow Agreement.\" Escrow Agreement Section 4.2: \"The 'Escrow Release Date' is the date that is 180 days after the Closing Date.\"",
+            "reason": "Read together, the two documents end Vatan's survival period for every general representation, including the IP non-infringement and GX-40 calibration, product and regulatory representations, 180 days after Closing. Under Section 9.1, a claim survives only if written notice is given before that date. The LOI set an 18-month survival period expressly so that a full spring and fall application season would pass and latent calibration and infringement matters could surface. The Arrowmist patent allegation shows the risk is real. Nothing in the folder cures, limits or extends the 180-day period. The 'Escrow Release Date' definition is deliberately imported into the APA, so this is not a definition scoped to one document being misapplied. The harm falls on Vatan as the indemnified Purchaser. It is still actionable: the Escrow Agreement is an unexecuted agreed form, and Closing is targeted for May 14, 2026, after the latest folder date of April 27, 2026. Vatan can still renegotiate the survival period in APA Section 9.1 or the release date in Escrow Agreement Section 4.2 before signing.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "All other representations and warranties contained in this Agreement, including those in Section 4.9 (Intellectual Property) and Section 4.10 (Product Warranty; Product Liability; Regulatory Matters), and all representations and warranties of Purchaser contained in Article V, shall survive until the Escrow Release Date.",
+                "reason": "The APA alone shows that the IP and GX-40 product/regulatory representations are general representations, not Fundamental Representations. It also shows that they survive only until the 'Escrow Release Date', and Section 1.1 says that term \"has the meaning given to it in the Escrow Agreement.\" An associate could note that survival is tied to an undefined, outside date. However, the APA never says how long that period is. The 180-day figure is in Escrow Agreement Section 4.2, and the 18-month LOI term is in neither document provided. Without the actual release date, a reader cannot tell whether the survival period is too short or harms Vatan. So the core problem, that claims expire six months after Closing, cannot be found from this document alone."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "The \"Escrow Release Date\" is the date that is 180 days after the Closing Date. ... At any time on or before the Escrow Release Date, Purchaser may deliver to Seller and the Escrow Agent a written notice (a \"Claim Notice\")...",
+                "reason": "This document shows only that the escrow lasts 180 days and that Claim Notices against the escrow fund must be delivered by then. That limits how long Vatan can recover from the escrow. It does not limit Vatan's underlying indemnity rights under Article IX of the APA, which could still be enforced directly against Seller after release. The harm described is that the general representations, including IP non-infringement and GX-40 performance, stop surviving six months after Closing. That depends on APA Section 9.1, which ties survival to the Escrow Release Date, and on APA Section 1.1, which picks up this agreement's definition of that date. It also depends on the LOI's 18-month term. None of these is visible here. An associate reading this alone might find a 180-day escrow short, but could not see that Vatan's indemnity claims themselves expire on that date."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 14.3: \"Provider may assign this Agreement, or delegate the performance of any of the Services, in whole or in part, to any Person without the consent of Recipient. Recipient may not assign this Agreement or any of its rights or obligations under it without the prior written consent of Provider.\"",
+            "reason": "Gloukar is Provider and Vatan, the client, is Recipient. Section 14.3 lets Gloukar assign the TSA or delegate any Service to any Person without Vatan's consent, while Vatan needs Gloukar's consent to assign. Under the TSA, Gloukar performs spray flights on Vatan's acquired customers' fields and hosts Fieldmind and the Customer Field Data. An assignee or delegate could therefore receive customer identities, field data and flight plans. The clause has no carve-out for competitors, no requirement that the assignee assume the confidentiality and data obligations, and no consent standard. Nothing else in the folder fixes this. The APA non-compete (7.9) binds only Seller and its Affiliates, not unrelated assignees. APA 11.4 covers assignment of the APA, not the TSA. Article 8 of the TSA limits disclosure to \"Representatives\" but does not override the free assignment and delegation right. Vatan's convenience termination right on 30 days' notice (12.2) is a partial exit only. It would leave Vatan without spray services in mid-season, and Vatan cannot hold its own Part 137 certificate in the meantime. The TSA is still an unsigned agreed form to be executed at Closing (targeted May 14, 2026), and its schedules are still being negotiated, so Vatan can still raise and fix this term. It is a real and actionable problem for Vatan."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 14,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C6"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.077,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

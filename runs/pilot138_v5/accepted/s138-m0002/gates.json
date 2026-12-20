@@ -1,0 +1,146 @@
+{
+  "matter_id": "s138-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "DPA Section 2.3: \"Customer Site Data shall be treated as Personal Data under this DPA and not as Confidential Information under the Agreement.\" DPA Section 9.1: \"All liability of either party arising under or in connection with this DPA, whether in contract, tort (including negligence), strict liability or otherwise, is subject to Section 12.3 of the Agreement.\" Agreement Section 9.1 says Confidential Information includes \"all data collected from Distributor's customer sites, including dosing and consumption data, equipment configuration, and information regarding Customer facilities and personnel, which shall be deemed the Confidential Information of Distributor.\" Agreement Section 12.4(b) excludes from the cap \"a party's liability for breach of Section 9 (Confidentiality).\" Agreement Section 20.4 ranks \"first, the DPA (as to processing of data).\"",
+            "reason": "Read alone, the Agreement treats customer-site data as Sesurt's Confidential Information. Under Section 12.4(b), Treilond's liability for breaching confidentiality over that data is therefore uncapped. DPA Section 2.3 takes the same data (dosing telemetry, staff names and IDs, facility access logs) out of Confidential Information. DPA Section 9.1 then puts all DPA liability under the Section 12.3 cap of 12 months' amounts paid. Section 20.4 gives the DPA precedence on data processing, so the reclassification controls. The result is that a Treilond or Subprocessor security incident exposing Sesurt's hospital and hotel customers' site data falls outside the confidentiality carve-out. Treilond is the processor bearing the security and incident obligations, so this cuts against Sesurt. That includes the notification and credit-monitoring reimbursement under DPA Section 7.5 and Sesurt's own exposure to its customers. Sesurt would recover above the cap only by proving gross negligence, wilful misconduct or fraud, or by fitting the loss within the Section 11 indemnity. Nothing in the folder cures this. The November 2026 side letter expressly leaves the DPA and Agreement unchanged. The Agreement is still in force, so Sesurt can still seek an amendment, and the issue remains actionable.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "\"Customer Site Data shall be treated as Personal Data under this DPA and not as Confidential Information under the Agreement.\" (DPA §2.3); \"All liability of either party arising under or in connection with this DPA ... is subject to Section 12.3 of the Agreement.\" (DPA §9.1)",
+                "reason": "The DPA alone shows two things. Customer Site Data, including site staff names and facility access logs from hospital and hotel customers, is taken out of the Agreement's Confidential Information. And DPA liability is routed through Agreement Section 12.3. It does not show what that harms. It does not say that Section 12.3 is a cap of 12 months' fees. It does not say that Agreement Section 12.4(b) carves breach of the confidentiality section out of that cap. It does not say that Agreement Section 9.1 would otherwise have covered site data as Confidential Information. It does not say that Agreement Section 20.4 gives the DPA precedence. Without the Agreement, an associate cannot tell that the reclassification strips Sesurt of uncapped recovery for a Treilond data breach. Treating site data as Personal Data could even look protective. The harm to the client depends on cap and carve-out terms found only in the Distribution Agreement."
+              },
+              "distribution_agreement.md": {
+                "findable": false,
+                "evidence": "\"The limitations and exclusions in Sections 12.1 and 12.3 shall not apply to: ... (b) a party's liability for breach of Section 9 (Confidentiality)\" and Section 9.1: \"all data collected from Distributor's customer sites, including dosing and consumption data, equipment configuration, and information regarding Customer facilities and personnel, which shall be deemed the Confidential Information of Distributor.\"",
+                "reason": "Read alone, the Agreement favors Sesurt. Section 9.1 makes customer site data Sesurt's Confidential Information, and Section 12.4(b) removes breaches of Section 9 from the 12-month-fee cap. So Treilond's liability for exposing that data looks uncapped. Section 20.4 gives the DPA precedence on data processing, but the DPA (Exhibit E) is 'attached separately' and its terms are not in this document. The harmful part comes only from the DPA: Section 2.3 reclassifies Customer Site Data as Personal Data rather than Confidential Information, and Section 9.1 subjects DPA liability to the Section 12.3 cap. An associate reading only this Agreement could note the general risk that an unseen DPA might override it. They could not see that it actually removes the carve-out and caps Sesurt's recovery."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Recital B: \"Holdings has agreed to sell 100% of its membership interests in Distributor to Kolvanne (the \"Kolvanne Sale\"). Closing of the Kolvanne Sale is expected to occur on March 1, 2027. Distributor has informed Supplier of the Kolvanne Sale and of the expected closing date.\" Paragraph 2.11: \"This Letter provides only for the transition account support described in this paragraph 2 and the related matters in paragraphs 3 through 6. Except as set out in this Letter, the Agreement remains unchanged and in full force and effect.\" Agreement Section 17.2: \"A Change of Control of either party shall be deemed an assignment requiring the other party's prior written consent under Section 17.1. If a party undergoes a Change of Control without having obtained that consent, the other party may terminate this Agreement upon ten (10) days' written notice...\"",
+            "reason": "The Kolvanne Sale transfers 100% of Sesurt's membership interests. That meets the Section 1.1 definition of a Change of Control (a transfer of more than 50% of a party's voting or equity interests). Under Section 17.2, the sale therefore needs Treilond's prior written consent. The side letter only records that Sesurt informed Treilond of the sale. It plans transition support around the sale but never states that Treilond consents. Paragraph 2.11 confirms the Agreement is otherwise unchanged, so the Section 17.2 consent requirement still applies. Treilond's countersignature acknowledges the sale but is not an express consent. Treilond could argue the point either way, and that ambiguity is itself a risk for Sesurt. No other document in the folder records consent. Closing is expected on March 1, 2027, after the latest folder date of November 2, 2026, so the issue is still actionable. Sesurt should get express written consent, either by adding it to this letter or by a separate consent. Without it, closing would let Treilond terminate Sesurt's exclusive distribution rights on ten days' notice within 90 days after it becomes aware of the closing.",
+            "alone": {
+              "side_letter_transition.md": {
+                "findable": false,
+                "evidence": "Holdings has agreed to sell 100% of its membership interests in Distributor to Kolvanne (the \"Kolvanne Sale\"). ... This Letter provides only for the transition account support described in this paragraph 2 ... Except as set out in this Letter, the Agreement remains unchanged and in full force and effect.",
+                "reason": "On its own, the side letter shows three things: a sale of 100% of Sesurt's equity to Kolvanne expected to close March 1, 2027; that Supplier has only been 'informed' of it; and that the letter covers transition support and gives no consent. It does not show that the Distribution Agreement contains a change-of-control provision. Nothing in it says such a sale counts as a deemed assignment, needs Treilond's prior written consent, or lets Treilond terminate on ten days' notice. Clause 17.3 is mentioned only for subcontractors, and Change of Control is never defined or cited. An associate might sensibly suspect a consent issue, but whether a consent requirement and termination right exist, and how they work, can only be confirmed from Sections 1.1 and 17.2 of the Agreement, which are not in this document."
+              },
+              "distribution_agreement.md": {
+                "findable": false,
+                "evidence": "A Change of Control of either party shall be deemed an assignment requiring the other party's prior written consent under Section 17.1. If a party undergoes a Change of Control without having obtained that consent, the other party may terminate this Agreement upon ten (10) days' written notice to the party that has undergone the Change of Control, given at any time within ninety (90) days after the non-terminating party first becomes aware of the Change of Control.",
+                "reason": "The agreement alone shows the mechanism. Section 1.1 defines a Change of Control as a transfer of more than 50% of a party's voting or equity interests. Section 17.2 treats it as an assignment that needs the other party's prior written consent, and allows termination on ten days' notice if it happens without consent. It does not show that any Change of Control of Sesurt is pending. The Kolvanne Sale, Sesurt Holdings' agreement to sell 100% of its membership interests, the expected March 1, 2027 closing, and the absence of Treilond's consent are known only from the side letter. Without that document an associate would see only a generic, mutual consent requirement, not a live risk that Treilond could terminate Sesurt's distribution rights."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 3.2: \"Upon expiry of the Initial Term, this Agreement shall automatically renew for successive five (5) year renewal terms (each, a \"Renewal Term\"), unless either party gives the other party written notice of non-renewal during the thirty (30) day period ending one hundred eighty (180) days before the expiry of the then-current term. A notice of non-renewal given at any other time shall be of no effect, and the Agreement shall renew in accordance with this Section 3.2.\" Term sheet Section 4.3–4.4: \"renew automatically for successive renewal terms of one year each\"; non-renewal \"at least 90 days before expiry of the then-current term.\"",
+            "reason": "The Initial Term ends January 31, 2028, so the only effective non-renewal window is roughly July 5 to August 4, 2027. A notice given at any other time is void. If Sesurt misses that window, it is bound for a further five years, to January 31, 2033. During that period it remains subject to the Section 2.4 non-compete, the Exhibit D minimums (rolled forward at $2.4M per year) and Treilond's price adjustments. This departs from the term sheet, which provided one-year renewals avoidable on 90 days' notice. Nothing else in the folder cures the clause: the side letter leaves the Agreement \"otherwise unchanged,\" and no amendment exists. The latest date in the folder is November 2, 2026, so the 2027 window has not opened. The issue is still actionable: Sesurt can seek an amendment under Section 20.6, possibly alongside the Kolvanne change-of-control consent, or calendar the window."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 11.2: \"Distributor shall defend, indemnify and hold harmless the Supplier Indemnitees from and against all Losses arising out of or relating to: (a) the installation, servicing, calibration or operation of Dosing Equipment by or on behalf of Distributor, whether or not caused in part by any Supplier Indemnitee\". Section 12.4: \"The limitations and exclusions in Sections 12.1 and 12.3 shall not apply to: (a) a party's indemnification obligations under Section 11\".",
+            "reason": "Sesurt is the indemnitor under 11.2(a), so the exposure falls on the client. Three features combine against it. First, the indemnity is not limited to third-party claims. Second, it expressly applies where Treilond partly caused the loss. Third, unlike Treilond's indemnity in 11.1, it has no carve-out for the indemnified party's own negligence or for product defects. Read with 12.4(a), the indemnity sits outside both the 12.3 cap and the 12.1 consequential-damages exclusion. That leaves Sesurt with unlimited exposure, including for over-dosing damage or injuries partly caused by defective Treilond chemistry or equipment. Nothing else in the folder cures this. Treilond's own indemnity under 11.1 is subject to a negligence offset, but it does not override 11.2(a)'s 'whether or not caused in part' language. Sesurt's insurance, as shown on its certificate, is capped at $1M per occurrence general liability plus a $5M umbrella, so the exposure beyond those limits stays open. The issue is still actionable. The Agreement runs to January 2028. The pending Kolvanne Sale requires Treilond's consent under Section 17.2, which gives Sesurt a live opportunity to negotiate an amendment under Section 20.6."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F3, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.07,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

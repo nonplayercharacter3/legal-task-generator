@@ -1,0 +1,174 @@
+{
+  "matter_id": "s138-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Escrow Agreement §8.2: \"Each party irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ... in any suit, action or proceeding concerning this Agreement, the Escrow Fund or any release of escrow funds under this Agreement.\" §8.1 makes Delaware law govern \"all claims and disputes arising out of or relating to ... the Escrow Fund or any release of escrow funds.\" SPA §11.9 sends any suit \"arising out of or based upon this Agreement, the Ancillary Agreements or the Transactions\" exclusively to New York County courts, under New York law (§11.8). SPA §11.12 says \"provided that the Escrow Agreement shall control as to the holding, investment and release of the Escrow Fund.\"",
+            "reason": "The SPA's precedence clause does not resolve the conflict in Buyer's favor. Its carve-out hands control over release of the Escrow Fund to the Escrow Agreement. That keeps the Delaware law and exclusive Chancery forum in place for any proceeding about releasing escrowed funds. Meanwhile, the underlying entitlement must be litigated in New York under New York law. This covers both the §2.4(d) adjustment and Article IX indemnity claims, and §9.6(b) makes the escrow the first source of recovery for those claims. The problem is live and actionable for Buyer. The May 22, 2026 board consent records a $1,140,000 working capital dispute, and Seller has refused to sign joint written instructions. The board authorized suit in New York County courts \"and seeking any related relief with respect to the Escrow Fund.\" That related escrow relief falls squarely within the Delaware exclusive-forum clause. Seller can therefore force Buyer to split one dispute between New York and Delaware, adding cost and delay and risking inconsistent rulings on Buyer's primary recovery source. Nothing in the folder shows the dispute resolved or Buyer accepting the result.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement, and all claims and disputes arising out of or relating to this Agreement, the Escrow Fund or any release of escrow funds under this Agreement, shall be governed by and construed in accordance with the laws of the State of Delaware ... Each party irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ... in any suit, action or proceeding concerning this Agreement, the Escrow Fund or any release of escrow funds",
+                "reason": "This document shows that Delaware law and exclusive Delaware Chancery jurisdiction govern disputes over the Escrow Fund and its release. It also shows the escrow secures Article IX indemnity claims under the Purchase Agreement. Taken alone, a Delaware law and forum clause in an escrow agreement is ordinary and not a problem. The harm only appears with three things this document does not contain: the SPA's choice of New York law and New York courts (Sections 11.8 and 11.9), Article IX making the escrow the first source of recovery, and the SPA's Section 11.12 precedence carve-out that leaves the Escrow Agreement in control of release matters. Without those terms, an associate could not see that the Buyer's indemnity dispute would be split across two forums and two bodies of law."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"In the event of any conflict or inconsistency between the terms of this Agreement and the terms of any Ancillary Agreement, the following order of precedence shall apply: first, the Side Letter; then this Agreement; then the other Ancillary Agreements; provided that the Escrow Agreement shall control as to the holding, investment and release of the Escrow Fund.\" (Section 11.12)",
+                "reason": "From the SPA alone, a reader sees New York law (11.8), exclusive New York County courts (11.9), the escrow as the first source of indemnity recovery (9.6(b)), and a carve-out in 11.12 that lets the Escrow Agreement control release of the Escrow Fund. The carve-out flags that the Escrow Agreement could override the SPA on escrow release. The SPA does not show what the Escrow Agreement actually says. Nothing in it reveals that the Escrow Agreement picks Delaware law or gives the Delaware Court of Chancery exclusive jurisdiction. The split-forum problem that harms the client depends entirely on Escrow Agreement Section 8, which is not provided. Without it, the carve-out is a routine provision and no conflict can be seen."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "KEA Section 7.1: \"Executive shall not, directly or indirectly, anywhere in the Restricted Territory (as defined in the Purchase Agreement), engage in the Business (as defined in the Purchase Agreement).\" SPA Section 1.1: \"'Business' means the inspection, maintenance and repair of elevators and escalators under maintenance service contracts.\" The SPA's separate definition reads: \"'Restricted Activities' means ... (b) the modernization, alteration, upgrade, refurbishment and replacement of conveying systems ... (c) the installation of new conveying systems ...\"",
+            "reason": "The problem is present and actionable for Buyer. KEA Section 7.1 expressly imports the SPA's narrow 'Business' definition, and Section 14.1 confirms that SPA definitions apply. That definition covers only inspection, maintenance and repair under maintenance service contracts. It leaves out modernization and new installation, which is the very line Frey runs as Vice President, Modernization (KEA Sections 1.1 and 1.2). The SPA itself shows that a broader term existed: 'Restricted Activities', used for Seller's own non-compete. The KEA did not use it. Nothing in the folder fixes the gap. The SPA's order-of-precedence clause does not help, because there is no conflict to resolve, only a narrow cross-reference. The tail-end language of 7.1, barring participation in any Person 'that engages in the Business', is also tied to the narrow term. The protection is meant for the Company and Buyer, Buyer is the express third-party beneficiary, and Buyer recites the covenant as a material inducement. A Buyer-side associate should flag this. The fix is still open: Frey remains employed, and Section 14.4 allows a written amendment.",
+            "alone": {
+              "key_employee_agreement_frey.md": {
+                "findable": false,
+                "evidence": "Executive shall not, directly or indirectly, anywhere in the Restricted Territory (as defined in the Purchase Agreement), engage in the Business (as defined in the Purchase Agreement).",
+                "reason": "This document alone shows that the non-compete covers only 'the Business' as defined in the Purchase Agreement. It also shows that the Company does installation, modernization and maintenance work (Recital A) and that Frey is VP, Modernization. It never says what 'Business' means, so a reader cannot tell whether modernization and installation fall inside the restriction. The narrow SPA definition, which covers only inspection, maintenance and repair under service contracts, appears only in the Purchase Agreement. Without it, the gap and the harm to Buyer cannot be seen. An associate might flag the cross-reference as worth checking, but could not see the actual problem from this document."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business\" means the inspection, maintenance and repair of elevators and escalators under maintenance service contracts.",
+                "reason": "On its own, the SPA shows that 'Business' is defined narrowly, leaving out modernization and installation. It also shows that Seller's non-compete uses the separate and broader 'Restricted Activities' definition, so the narrow term causes no harm inside the SPA. The SPA names a Key Employee Agreement with Lucan Frey but says nothing about what it contains. It does not show that his post-employment non-compete adopts 'Business (as defined in the Purchase Agreement)', and it does not show that he is Vice President, Modernization. Those facts come only from the Key Employee Agreement. Without them, an associate reading the SPA alone would have no reason to see the narrow definition as a gap that lets Frey compete in modernization and installation."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §9.1(a): \"the representations and warranties contained herein shall survive the Closing and shall remain in full force and effect until 18 months after the Closing Date, other than the representations and warranties described in Sections 9.1(b) and 9.1(c).\" SPA §9.1(b): \"The representations and warranties set forth in Section 3.14 (Elevator Code Compliance and Inspections) shall survive until the Escrow Release Date.\" Escrow Agreement §4.1: \"The 'Escrow Release Date' means the date that is nine months after the Closing Date.\"",
+            "reason": "The problem is present when the two documents are read together. The SPA does not define \"Escrow Release Date.\" The Escrow Agreement fixes it at nine months after the March 2, 2026 Closing, which is December 2, 2026. Section 9.1(b) therefore cuts the survival of the §3.14 code-compliance, inspection, filing, records and accident representations to half of the 18-month general period. Those are the Buyer's most important operational representations, and they now expire before a full annual inspection cycle has run. That cycle is when defects from pre-closing work would surface. This hurts the Buyer, our client: §9.1(e) preserves only claims noticed before the survival date expires, so late-surfacing breaches of §3.14 would be barred. Section 9.2(d) gives a separate indemnity for post-closing violation notices and penalties arising from pre-closing work. That indemnity may survive as an agreement under §9.1(d), so it softens the gap. It does not cover the rest of §3.14, such as false inspection reports and affirmations, incomplete maintenance records, or unlisted accidents and entrapments. Nothing in the folder cures, waives or expressly limits the problem. The matter is set at the latest date the folder states, May 22, 2026, so the survival window remains open. The issue is still actionable: the Buyer can seek an amendment, or audit and notice §3.14 claims before December 2, 2026.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.1(b): \"The representations and warranties set forth in Section 3.14 (Elevator Code Compliance and Inspections) shall survive until the Escrow Release Date.\" (compare Section 9.1(a): general representations survive \"until 18 months after the Closing Date\")",
+                "reason": "From the SPA alone, a reader can see that Section 3.14 has its own survival period tied to an 'Escrow Release Date', and that the SPA never defines that term or says how long the escrow is held. On its face, this looks like a tailored and possibly longer period for the Buyer's key operational representation. An associate could flag the undefined term as a drafting loose end. But nothing in the SPA shows that the date falls only nine months after Closing (December 2, 2026). So the SPA alone does not show that the code-compliance representation expires before the 18-month general period, or before an annual inspection cycle has run. The harm to the Buyer depends on the Escrow Agreement's Section 4.1 definition, which is not in this document."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "4.1 Release on Escrow Release Date. The \"Escrow Release Date\" means the date that is nine months after the Closing Date.",
+                "reason": "On its own, the escrow agreement shows a nine-month escrow, ending December 2, 2026, with Claim Notices due before that date (Section 5.1). A nine-month escrow is a common, standalone term. Expiry of the escrow fund does not by itself end the Buyer's indemnity rights, and nothing here ties survival of any representation to the Escrow Release Date. The problem comes from the SPA: Section 9.1(b) links the Section 3.14 elevator code-compliance representations to the Escrow Release Date, while Section 9.1(a) gives general representations 18 months. That would need to be read in the Purchase Agreement, which is not provided. Reading only this document, an associate could not tell that the code-compliance representations expire early or that the client is harmed."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SPA §2.4(a): \"Buyer shall prepare and deliver to Seller, within sixty (60) days after the Closing Date, a written statement (the \"Closing Statement\")... If Buyer fails to deliver the Closing Statement within such period, the Estimated Closing Statement shall be final and binding on the parties for all purposes of this Agreement.\" SPA §3.1 sets the Closing Date as March 2, 2026. Board consent Recital 1.5 / Resolution 1(c): \"the delivery of the Closing Statement, which was delivered to Seller on May 18, 2026.\"",
+            "reason": "The obligation and the consequence fall on the client. Buyer must deliver the Closing Statement, and if it misses the deadline the Estimated Closing Statement becomes final and binding by its own terms. Sixty days after March 2, 2026 is May 1, 2026. The Closing Statement went out on May 18, 2026, 17 days late. That puts the client's $1,140,000 working capital claim at risk. It may also block an indemnity route, because §9.4(f) excludes Losses taken into account in Closing Net Working Capital as finally determined. Nothing in the folder cures this. The SPA has no waiver or extension of the deadline, and §11.13 requires any waiver to be in writing. The board consent ratifies the late delivery and authorizes pursuit of the shortfall, but never addresses the deadline. The issue is still actionable. The client has not accepted the result: it disputes Seller's May 20 rejection, maintains its Closing Statement and is pursuing recovery. The dispute is live as of the latest folder date, so counsel needs to assess the lateness defense and other theories now.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer fails to deliver the Closing Statement within such period, the Estimated Closing Statement shall be final and binding on the parties for all purposes of this Agreement.",
+                "reason": "The SPA alone shows the 60-day delivery requirement in Section 2.4(a), the consequence of missing it (the Estimated Closing Statement becomes final and binding), and the March 2, 2026 Closing Date in Section 3.1. From these, the deadline works out to May 1, 2026. This is a structural risk for Buyer, but the SPA does not show that Buyer actually missed the deadline. The delivery date (May 18, 2026), Seller's refusal, and the $1,140,000 shortfall claim all come from the Buyer board consent, which was not provided. Without that document, an associate could not tell that the window was breached or that the client's adjustment claim is at risk."
+              },
+              "buyer_board_consent_closing_statement.md": {
+                "findable": false,
+                "evidence": "Signing and closing took place simultaneously on March 2, 2026 (the \"Closing Date\")... The Closing Statement, together with supporting schedules and documentation, was delivered to Seller on May 18, 2026.",
+                "reason": "The consent states the Closing Date (March 2, 2026) and the delivery date of the Closing Statement (May 18, 2026), roughly 77 days apart. It cites Section 2.4(a) as the provision under which the statement was prepared. It also shows that Seller refused the statement and that the Board is pursuing a $1,140,000 shortfall. However, it never says that Section 2.4(a) sets any delivery deadline, never mentions a 60-day period, and never says the Estimated Closing Statement becomes final and binding if Buyer misses that deadline. Without the SPA text, an associate could at most suspect a timing issue, because post-closing true-up windows are common. They could not see from this document that the delivery was late, or that lateness forecloses the client's claim. The deadline and its binding effect come only from the Purchase Agreement, which has not been provided."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Paragraph 6.1: \"Seller may assign or otherwise transfer this Letter Agreement and the License, and any of its rights and obligations under them, in whole or in part, without the consent of Buyer or the Company, to any Affiliate of Seller or to any other Person, including any successor to its retained business.\"",
+            "reason": "The problem is present and still actionable for Buyer.\n\n- **The assignment right is unrestricted.** Seller (the licensee) may assign the Monitoring Software license to 'any other Person' without consent from Buyer or the Company. The only requirement is notice within 30 days after the assignment takes effect. Nothing excludes competitors of the Company, and the Company has no consent, approval or termination right on a change of licensee.\n\n- **SPA Section 11.6 does not help.** It requires consent only for assignment of the SPA itself. SPA Section 11.12 says the Side Letter prevails over the SPA in any conflict.\n\n- **The non-compete does not follow the license.** SPA Section 6.2 binds only Seller and its Affiliates. An unaffiliated buyer of the retained escalator business could be an elevator-service competitor in the Restricted Territory. It would take hosted access to the Company's core monitoring platform, Documentation and Field Hardware firmware under a royalty-free license running five years and renewing automatically.\n\n- **The other protections are weak.** The scope limits (Retained Business, Connected Units) and the confidentiality terms in Paragraph 5 are only contractual. That gives limited protection against a competitor gaining insight into the Company's key technology.\n\n- **The issue is live.** The Letter Agreement remains in effect, and no assignment or cure appears anywhere in the folder."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
