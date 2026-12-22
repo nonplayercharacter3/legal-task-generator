@@ -51,5 +51,6 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 1 | 1358 | 148 | 0 |
 | issue_solo_verifier | 8 | 169994 | 4143 | 0 |
 | issue_verifier | 6 | 697036 | 6441 | 0 |
-| judge | 3 | 27019 | 2484 | 0 |
+| judge | 21 | 27019 | 2484 | 18 |
 | rubric_writer | 1 | 8589 | 3097 | 0 |
+| solver | 101 | 131620 | 12409 | 0 |
