@@ -1,0 +1,108 @@
+{
+  "matter_id": "s150-m0003",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I5\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 7,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I5"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "TSA §8.2: \"Recipient shall indemnify, defend and hold harmless Provider, its Affiliates and their respective directors, officers and employees from and against all Losses incurred by any of them arising out of or relating to the Services or the use of the Services by Recipient, the Company or any Recipient User, including Losses arising from the negligence of Provider, except to the extent such Losses arise from the gross negligence or willful misconduct of Provider.\" TSA §8.4: \"The limitations of this Section 8.4 shall not apply to Recipient's obligations under Section 8.2, to Recipient's obligation to pay the Fees and pass-through costs, or to liability arising from a party's fraud.\"",
+            "reason": "Gleseix is the Recipient, so it gives the §8.2 indemnity. That indemnity covers all Losses \"arising out of or relating to the Services\" and expressly includes Provider's own ordinary negligence. Because the wording is express, Delaware's clear-and-unequivocal test is likely met. §8.4 then carves Recipient's §8.2 obligation out of the cap, so Gleseix's exposure is unlimited. Dopousk's own indemnity under §8.1 reaches only gross negligence or willful misconduct and is not carved out of the cap. Gleseix's claims against Dopousk are therefore limited to six months of fees, which is at most about $1.5M. §8.5's damages exclusion does not help, because it preserves third-party damages paid under §8.2. Nothing else in the folder cures or limits this. SPA §9.7(d) and TSA §8.6 send TSA claims to the TSA alone, and the SPA order-of-precedence clause does not alter these terms. The TSA runs for 90 days from October 30, 2026, and §9.5 allows amendment by agreement of both parties. The risk is live through the Transition Period and beyond, since §8 survives under §5.4. It is therefore a real, actionable, one-sided exposure for the client."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Side Letter §2.1: \"All claims by any Buyer Indemnitee for Losses arising out of or relating to the Aurivane 128-slice CT gantry-bearing field correction, including any claim in respect of the Specified Regulatory Matter, shall be deemed claims for breach of Section 4.14 of the Purchase Agreement. Such claims shall be made solely under Section 9.2(a) of the Purchase Agreement.\" SPA §9.5(a): \"The aggregate liability of Seller for claims under Section 9.2(a) shall not exceed $21,400,000 (the \"Cap\").\" SPA §9.5(c): \"The Cap and the Deductible shall not apply to claims under Section 9.2(d).\" SPA §11.9: \"the following order of precedence applies: the Side Letter, then this Agreement...\"",
+            "reason": "Seller gives the indemnity and Gleseix (Buyer) receives it, so any limit on it hurts the client. SPA §9.2(d) gives Buyer a special indemnity for the Specified Regulatory Matter, and §9.5(c) keeps it outside the Cap and the Deductible. Side Letter §2.1 directs every field-correction claim 'solely' into §9.2(a). That basket is subject to the $21.4M Cap and the $1.07M Deductible under §9.5(a)-(b). It also has the short General Representation survival period in §9.1, which ends with the TSA Transition Period, instead of the three years given to §9.2(d). Because SPA §11.9 makes the Side Letter prevail, the uncapped carve-out is effectively displaced for the very matter it was written to cover. Side Letter §2.2 only removes Seller's disclosure and knowledge defenses. Section 3.3 only addresses the effect of status reports. Nothing in the Side Letter preserves §9.2(d) treatment or carves these claims out of the Cap or Deductible, and no other document in the folder cures the conflict. The Closing occurred October 30, 2026, and the §9.2(d) survival period would still be running. The issue therefore remains live and actionable: the client can seek a corrective amendment under Side Letter §10.3, or argue the point when asserting claims.",
+            "alone": {
+              "side_letter.md": {
+                "findable": false,
+                "evidence": "Section 2.1: \"All claims by any Buyer Indemnitee for Losses arising out of or relating to the Aurivane 128-slice CT gantry-bearing field correction, including any claim in respect of the Specified Regulatory Matter, shall be deemed claims for breach of Section 4.14 of the Purchase Agreement. Such claims shall be made solely under Section 9.2(a) of the Purchase Agreement.\"",
+                "reason": "The side letter alone shows that every field-correction claim is routed exclusively through SPA Section 9.2(a) as a deemed breach of Section 4.14. It presents this as a benefit to Buyer: no need to prove inaccuracy (Section 2.2), a broad list of covered Losses (Section 2.3), and Buyer control of defense (Section 2.4). The letter never mentions Section 9.2(d), a special indemnity, the $21,400,000 Cap, Section 9.5, or Section 11.9's precedence rule. Nothing in it shows that Buyer already had an uncapped special indemnity for this matter, or that 9.2(a) claims are capped while 9.2(d) claims are carved out. Without the SPA, an associate could note that the word \"solely\" narrows Buyer's routes. But they could not see that the routing moves the exposure from an uncapped basket into a capped one, which is the harm to the client."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.5(c): \"The Cap and the Deductible shall not apply to claims under Section 9.2(d).\" Section 11.9: \"In the event of any conflict or inconsistency among the Transaction Documents, the following order of precedence applies: the Side Letter, then this Agreement, then the other Transaction Documents.\"",
+                "reason": "Read alone, the SPA protects Buyer on this point. Section 9.2(d) gives an uncapped indemnity for the Specified Regulatory Matter, Section 9.5(c) expressly excludes it from the Cap and Deductible, and Section 9.1 gives it a three-year survival. Section 11.9 tells you the Side Letter would override the SPA, and an associate could note that this deserves a look. But the SPA does not reveal what the Side Letter says. The harm comes entirely from Side Letter Section 2, which deems Aurivane claims to be Section 4.14 breach claims and routes them solely through the capped Section 9.2(a). That terms exists only in the other document. Without it, the SPA by itself shows no cap problem for the field-correction exposure."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §9.1: \"The General Representations survive the Closing until the last day of the Transition Period (as defined in the TSA), and any claim for indemnification in respect of a General Representation must be asserted by written notice delivered before that date.\" TSA §1.1: \"'Transition Period' means the period beginning on the TSA Effective Date and ending 90 days after the TSA Effective Date, which may be extended only by mutual written agreement of the parties.\" and \"'TSA Effective Date' means October 30, 2026.\"",
+            "reason": "Read together, the two provisions cut Buyer's survival and notice window for every General Representation to about 90 days after Closing, ending around January 28, 2027. That covers the financial statements (4.5), IP (4.10), regulatory (4.14), product warranty and liability (4.15), and data (4.11) representations. Buyer is the indemnified party under §9.2(a), so the short window harms the client. It closes before a post-closing audit, the Closing Statement cycle (due within 90 days of Closing), or a typical warranty-claim cycle for installed CT scanners could surface a breach. Seller can also refuse to extend, because the Transition Period can be extended only by mutual written agreement. The survival period also ends early if Buyer shortens the TSA by terminating Services early. Nothing in the documents cures this. Side Letter §2.1 makes it worse: it routes all Aurivane field-correction claims \"solely under Section 9.2(a)\", and the Side Letter takes precedence under SPA §11.9. That arguably pulls even the Specified Regulatory Matter claims into the 90-day window instead of the three-year §9.2(d) survival. The matter's latest stated dates are October 2026 and onward. The window closes in late January 2027, so it is still open. Buyer can still seek an amendment to decouple survival from the TSA, or deliver protective claim notices before the deadline.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "The General Representations survive the Closing until the last day of the Transition Period (as defined in the TSA), and any claim for indemnification in respect of a General Representation must be asserted by written notice delivered before that date.",
+                "reason": "From the SPA alone, an associate can see that the survival and claim-notice deadline for all General Representations depends on a term defined only in the TSA. The SPA never says how long the Transition Period lasts, so the dependency itself is visible. The harm is not: the claim window closing about 90 days after Closing, before audits or warranty cycles could reveal breaches, depends entirely on the TSA's 90-day definition. Nothing in the SPA fixes or suggests that length, and the TSA could just as well define a long period. The cross-reference can be flagged as a drafting point, but the problem that hurts the Buyer cannot be confirmed without the TSA."
+              },
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"Transition Period\" means the period beginning on the TSA Effective Date and ending 90 days after the TSA Effective Date, which may be extended only by mutual written agreement of the parties.",
+                "reason": "The TSA alone shows a 90-day Transition Period (ending around January 28, 2027) that cannot be extended without both parties agreeing. Read on its own, that is an ordinary term for a services agreement. It also suits the Buyer, which can end individual services early under Section 5.2. Nothing in the TSA ties the survival of the SPA representations or the deadline for indemnity claim notices to the Transition Period. Section 8.6 in fact keeps TSA claims separate from SPA Article IX. The problem only exists because SPA Section 9.1 uses the last day of the Transition Period as the survival and claim-notice cutoff for the General Representations, and that link appears only in the SPA. Without the SPA, an associate could not see that this definition cuts the Buyer's indemnity window down to about 90 days."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 9.2: \"Seller may assign this Agreement, including the license under Section 5, in whole or in part, to any Person without the consent of the Company. The Company may not assign this Agreement or any of its rights or obligations under it without the prior written consent of Seller.\"",
+            "reason": "The problem is present and is real for Buyer. Section 5.1 gives Seller a perpetual, irrevocable license under the Assigned Patents and the Licensed Know-How. That know-how covers the full source code of the Company's CT image-reconstruction software (Sections 1.1 and 5.1(b)), and Seller may keep archival and working copies (Section 6.3). Section 9.2 lets Seller transfer that license, in whole or in part, to any Person, with no consent from the Company. Nothing excludes competitors and nothing limits a transfer to a successor of the Retained Business. A partial assignment could also spread the license and the source code among several assignees. The other documents do not cure this. The Retained Field limit (Section 5.3) restricts how an assignee may use the license, not who can become a licensee. An assignee that is a CT competitor would still receive the reconstruction source code and algorithms, and the Company would have to police use and confidentiality that are hard to monitor. The SPA contains no Seller non-compete; Buyer took only oral comfort, per the negotiation notes ¶12.8. The clause is also one-sided: the Company cannot assign without Seller's consent, which also restricts Buyer's future dealings with the Company. Buyer is a third-party beneficiary only of Sections 2, 4, 6, 7 and 8, so it has no right to enforce anything in Section 9.2. The issue is still actionable. Section 9.5 allows amendment with Buyer's consent, and no folder document shows Buyer accepting this risk. It should be fixed by limiting assignment to a successor of the Retained Business and barring assignment to a CT competitor."
+          },
+          {
+            "issue": "I5",
+            "present": false,
+            "evidence": "SPA §6.11: \"After the Closing, Seller's use, retention and return of Company Data is governed exclusively by Section 7 of the TSA.\" TSA §1.1: \"'Company Data' means all data, records and information of or relating to the Company or its customers that is entered into or generated on the Provider Systems by or on behalf of Recipient or the Company in the course of the Services on or after the TSA Effective Date.\"",
+            "reason": "findable from transition_services_agreement.md alone, so it does not need two documents",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"After the Closing, Seller's use, retention and return of Company Data is governed exclusively by Section 7 of the TSA.\" (SPA Section 6.11)",
+                "reason": "The SPA alone shows two things: 'Company Data' is defined broadly to cover all data 'whenever created', including pre-closing service histories, field-service logs, customer contracts and pricing hosted on Seller systems; and Section 6.11 hands all post-closing control of that data exclusively to TSA Section 7. A careful associate might note that the SPA contains no stand-alone use limit or return obligation and depends entirely on the TSA. The SPA does not show that the TSA defines 'Company Data' narrowly, as data entered into or generated on Provider Systems on or after the TSA Effective Date. It also does not show that TSA Section 7's use limits and return-or-destroy obligation reach only that narrower set. Without the TSA, nothing in this document indicates a gap. The deferral could just as well pick up the SPA's broad definition and protect the client fully. The harm to the client, an unprotected pre-closing data history, appears only when the TSA's definition is read alongside this one."
+              },
+              "transition_services_agreement.md": {
+                "findable": true,
+                "evidence": "\"Company Data\" means all data, records and information of or relating to the Company or its customers that is entered into or generated on the Provider Systems by or on behalf of Recipient or the Company in the course of the Services on or after the TSA Effective Date.\" Recital B: \"Before the Closing, Provider has hosted and operated the enterprise resource planning, customer relationship management and field-service systems used in the business of the Company.\"",
+                "reason": "The TSA alone shows the gap and the harm to Gleseix. Recital B says Dopousk has hosted the Company's systems before Closing, so it already holds the Company's historical data. Yet 'Company Data' covers only data created on or after October 30, 2026. Every protection in the TSA is tied to that defined term: the Section 7.2 use limits, including the ban on using the data for Dopousk's retained X-ray business; the 7.3 security and segregation duties; the 7.5 return-and-destroy duty; and even the 6.3 extraction and migration duties. A careful associate would see from this document alone that the pre-closing history (installed base, service records, customer contracts) is not restricted, returned, deleted or migrated under the TSA. What the TSA cannot show is SPA Section 6.11, which makes TSA Section 7 the exclusive regime for that data. That provision closes off the possibility that the SPA protects the data separately and makes the gap total. It makes the problem worse, but it is not needed to see that a problem exists or that it hurts the client."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "matter_id": "s150-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Amendment No. 1, Section 2.1: \"Section 9 (Data Security) of the Agreement, comprising Sections 9.1 through 9.8, is deleted in its entirety.\" Section 2.2 moves the obligations to \"a new Part C entitled 'Data Security Requirements'\" of the Service Level Schedule. Agreement Section 12.3(b) still reads: \"The exclusions and limitations in Sections 12.1 and 12.2 shall not apply to: ... (b) Licensor's breach of Section 9 (Data Security)\".",
+            "reason": "The problem is present and actionable. Amendment No. 1 deletes Section 9 and moves Licensor's data security obligations into Part C of the Service Level Schedule. It updates the cross-references in Section 8.1 (Section 2.3) and Section 4.3 (Section 2.4), but it never amends Section 12.3(b). Nothing in the Amendment says that references to Section 9 now mean the Data Security Requirements. Section 5.1 only redirects references to \"this Agreement\", and otherwise says the Agreement remains unchanged. Under Agreement Section 1.3, signed amendments take precedence. The carve-out therefore points to a deleted section. A breach of the relocated obligations by Licensor (the obligor) would then fall under the 12-month-fees cap and the consequential-damages exclusion, which in Section 12.1 expressly includes \"loss or corruption of data\". That outcome hurts Zibel. None of the other routes cures it:\n- The confidentiality carve-out in 12.3(c) does not reach Licensee Data, which amended Section 8.1 says is protected \"solely\" by Part C.\n- Licensor's indemnity in Section 11.1 covers only IP infringement.\n- The reimbursement of incident costs in Part C Section 15.3 is itself subject to the cap.\nThe deletion and the targeted updates elsewhere suggest the omission was not intended. Recital C's aim of consolidating the obligations does not clearly preserve the uncapped treatment. The Agreement remains in force, with the termination disputed and the Interim Period running. Zibel can still seek a corrective amendment, so this is a live exposure for losses involving passenger manifest, crew and allergen data.",
+            "alone": {
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "\"Section 9 (Data Security) of the Agreement, comprising Sections 9.1 through 9.8, is deleted in its entirety.\" (Section 2.1)",
+                "reason": "On its own, the amendment shows that Section 9 is deleted and its contents moved to Part C of the Service Level Schedule. It also shows that only Sections 8.1 and 4.3 get conforming cross-reference changes. It has no general clause deeming other references to Section 9 to mean Part C. A careful associate might sense that some other Section 9 cross-references were missed. But the amendment never mentions the limitation of liability provisions: not Section 12.3(b), the carve-out from the consequential-damages exclusion and the fees cap, and not Sections 12.1 or 12.2. It does not show that any carve-out depends on Section 9. It also does not show that the confidentiality route and the indemnity give no backstop. The harm to the client, uncapped data-security liability now falling under the cap, depends on what the original Agreement says, which this document does not show."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "12.3 Exclusions. The exclusions and limitations in Sections 12.1 and 12.2 shall not apply to: ... (b) Licensor's breach of Section 9 (Data Security);",
+                "reason": "Read alone, this agreement protects the Licensee. Section 12.3(b) lifts data security breaches out of both the cap and the consequential-damages exclusion, and Section 9 is fully in force, so the carve-out works as intended. The document does show two supporting facts: Section 8.1 excludes Licensee Data from Confidential Information, and the Section 11.1 indemnity covers only IP infringement. It also shows that signed amendments rank first under Section 1.3. The problem only appears with the amendment, which deletes Section 9 and moves the obligations into the Service Level Schedule without updating 12.3(b). Without that amendment, an associate would see no stranded cross-reference and no exposure for the client."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Side letter §6.1: \"The same law governs any claim, controversy or dispute arising out of or relating to: (a) this Letter; or (b) the matters addressed in this Letter, including the Termination Notice, the occurrence of any Chronic Failure and the credits described in Section 3\". §6.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state courts located in the County of New York and of the United States District Court for the Southern District of New York for any action or proceeding of the kind described in Section 6.1.\" Agreement §16.3: \"any claim, controversy or dispute arising out of or relating to this Agreement or the subject matter of this Agreement ... shall be governed by ... the laws of the State of Delaware ... Each Party irrevocably submits to the exclusive jurisdiction of the state or federal courts located in New Castle County, Delaware\".",
+            "reason": "The problem is present and only shows when the two documents are read together. Zibel's main dispute is whether its Chronic Failure termination is valid and what it gets on termination: refunds, credits and transition help under SLS §6.3 and Agreement §§13.5–13.6. That dispute arises under the Agreement and its Service Level Schedule, so Agreement §16.3 sends it to Delaware law and an exclusive Delaware forum. The same dispute is expressly a 'matter addressed' in the side letter, so side letter §6 sends it to New York law and an exclusive New York forum. The conflict is not cured. Agreement §1.3 ranks signed side letters above the Agreement body, which might suggest New York wins. But side letter §5.5 says nothing in the Letter amends the Agreement except §§2.3–2.6 and §3. Section 6 is not among those exceptions, so §16.3 is left in force. The result is two competing exclusive forum and governing-law clauses over the same termination dispute. That invites a forum race and parallel proceedings. It also creates uncertainty over which law decides whether Zibel's notice was valid, which matters because Licensor disputes it. The issue is still live. The termination is contested, the Interim Period and its standstill end on December 15, 2026, and litigation over the notice (effective December 31, 2026) is foreseeable. Zibel should resolve this, for example through a written amendment under side letter §7.3 and Agreement §16.7 that picks a single forum.",
+            "alone": {
+              "side_letter_2026-09-14.md": {
+                "findable": false,
+                "evidence": "This Letter is governed by and shall be construed in accordance with the laws of the State of New York ... The same law governs any claim, controversy or dispute arising out of or relating to: (a) this Letter; or (b) the matters addressed in this Letter, including the Termination Notice, the occurrence of any Chronic Failure and the credits described in Section 3 ... Each Party irrevocably submits to the exclusive jurisdiction of the state courts located in the County of New York and of the United States District Court for the Southern District of New York",
+                "reason": "Alone, the side letter shows it picks New York law and exclusive New York courts for the Chronic Failure termination dispute and the interim credits. Section 5.5 also says the letter amends the Agreement only in Sections 2.3–2.6 and 3, so Section 6 does not override the Agreement's own clauses. A careful associate might wonder how Section 6 fits with the Agreement's dispute clause. But the letter never says what law or forum the Agreement chooses, and does not mention a Delaware clause in Section 16.3. It also does not show how the Agreement ranks side letters against the Agreement body under Section 1.3. Both facts come only from the Agreement, and without them there is no conflict, so the problem cannot be found from this document alone."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Section 1.3: \"(a) signed amendments to this Agreement; then (b) signed side letters; then (c) the body of this Agreement; then (d) the Service Level Schedule.\" Section 16.3: \"...shall be governed by and construed in accordance with the laws of the State of Delaware... Each Party irrevocably submits to the exclusive jurisdiction of the state or federal courts located in New Castle County, Delaware...\"",
+                "reason": "By itself, this Agreement chooses Delaware law and an exclusive Delaware forum. It also ranks signed side letters above the body of the Agreement, so a later side letter with different terms would win. Nothing in the Agreement says there is a side letter, what it covers, or that it picks New York law and New York courts. The conflict comes from the September 14, 2026 side letter's Section 6 and its subject matter, which is the Chronic Failure termination and the interim service credits. That letter is not in front of me. Read alone, the Agreement has one consistent governing law and forum clause, and a precedence clause that is only a risk in the abstract."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SLA §14.2: \"A Change of Control of Licensee shall be deemed an assignment of this Agreement by Licensee and shall require Licensor's prior written consent expressly referencing this Section 14.2, which Licensor may give or withhold in its sole discretion. If a Change of Control of Licensee occurs without such consent, Licensor may terminate this Agreement upon thirty (30) days' written notice to Licensee given at any time after the Change of Control.\" Amendment No. 1, Recital D: \"Under the Purchase Agreement, Zibel Holdings, L.P. will sell to Kaldera Aviation Services Group, Inc. one hundred percent (100%) of the membership interests of Licensee, subject to the satisfaction or waiver of the closing conditions set out in the Purchase Agreement.\"",
+            "reason": "The present-and-actionable test is met. The Kaldera sale of 100% of Licensee's membership interests is a Change of Control under §14.2(a). Under §14.2 that is deemed an assignment needing Licensor's written consent, which must expressly reference §14.2 and which Licensor may withhold in its sole discretion. Amendment No. 1 only recites the deal. No operative provision consents to it or refers to §14.2. Neither the September 14, 2026 side letter nor any other document grants consent, and §16.5 bars implied waiver. The obligation to obtain consent falls on Licensee, the client. The termination right belongs to Licensor, and the Agreement sets no time limit on using it after closing. The side letter shows Licensor disputes Zibel's Chronic Failure termination notice. If that notice is invalid, the Agreement continues. In that case, an unconsented closing would give Licensor an independent termination right over the client's core kitchen-operations platform, and Licensor could use it as leverage in the pending dispute. The folder does not show the sale has closed, so consent can still be sought before or at closing. The issue is therefore still actionable.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "A Change of Control of Licensee shall be deemed an assignment of this Agreement by Licensee and shall require Licensor's prior written consent expressly referencing this Section 14.2, which Licensor may give or withhold in its sole discretion. If a Change of Control of Licensee occurs without such consent, Licensor may terminate this Agreement upon thirty (30) days' written notice to Licensee given at any time after the Change of Control.",
+                "reason": "This document alone shows the risk mechanism. Section 14.2 treats a sale of more than 50% of Licensee's equity as a deemed assignment. That requires Licensor's prior written consent, which must expressly reference Section 14.2 and may be withheld in Licensor's sole discretion. If a Change of Control happens without consent, Licensor may terminate on 30 days' notice. Section 16.5 (no waiver) supports the point that consent cannot be implied. Read alone, however, this is a standard and fairly common provision. Nothing in the agreement shows that any sale of Zibel's membership interests is planned, signed or about to close. The June 30, 2026 Membership Interest Purchase Agreement selling 100% of Licensee to Kaldera is recited only in the separate Amendment No. 1. The fact that no consent has been obtained also depends on the rest of the folder. An associate reading only this agreement could flag the clause as a general risk, but could not see the actual problem: a pending transaction without consent that exposes the platform to termination."
+              },
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "Under the Purchase Agreement, Zibel Holdings, L.P. will sell to Kaldera Aviation Services Group, Inc. one hundred percent (100%) of the membership interests of Licensee, subject to the satisfaction or waiver of the closing conditions set out in the Purchase Agreement.",
+                "reason": "Read alone, the amendment shows that a sale of 100% of Licensee's membership interests to Kaldera is pending. It also shows that the amendment grants no consent to that sale. It does not show that the sale needs consent or carries any risk. Nothing in it says a Change of Control counts as an assignment, that Licensor's prior written consent (expressly referencing Section 14.2, in its sole discretion) is required, or that Licensor can terminate on 30 days' notice without it. It also does not show the no-waiver clause that stops the recital from acting as consent. All of that is in Section 14.2 and the general provisions of the original Agreement, which I was not given. Without them, an associate would see only a recited transaction, not a consent gap that exposes the client to termination."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Service Level Schedule §6.2: \"Upon the occurrence of a Chronic Failure, Licensee may terminate the Agreement by written notice to Licensor given within thirty (30) days after Licensor delivers the Monthly Performance Report for the third such month.\" Side letter §1.4: \"Licensor delivered the Monthly Performance Report for the July 2026 Measurement Period to Licensee by email on August 7, 2026.\" Side letter §1.5: \"Licensee delivered to Licensor a written notice dated September 11, 2026 (the \"Termination Notice\").\"",
+            "reason": "The problem appears only when the two documents are read together. Availability missed the Service Level in May, June and July 2026, so July was the third month of a Chronic Failure. Under Schedule §6.2 the 30-day notice window ran from delivery of the July report on August 7, 2026. That report could properly be sent by email under Schedule §4.2 and Agreement §16.1. The window therefore closed on September 6, 2026. Days are calendar days under Agreement §1.2(f), and nothing in the Schedule rolls a deadline past a weekend or holiday. Even on a generous reading the window closed by September 8. Zibel's notice dated September 11 was late, so its Chronic Failure termination right, with refund and no early termination charge, appears lost. Nothing in the folder cures this: the side letter does not extend the window and expressly amends nothing except §§2.3–2.6 and §3. The point is still actionable for the client. The side letter records that Licensor rejects the notice (§1.6), while Zibel maintains it was effective and reserves all its rights (§§1.7, 5.2). The dispute is unresolved and Zibel has not accepted the result, so the timing defect is a live weakness in its position.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "Upon the occurrence of a Chronic Failure, Licensee may terminate the Agreement by written notice to Licensor given within thirty (30) days after Licensor delivers the Monthly Performance Report for the third such month.",
+                "reason": "This Schedule alone sets out the Chronic Failure definition (Section 6.1) and the 30-day notice window that runs from delivery of the third month's Monthly Performance Report (Section 6.2). It does not say which months missed the Service Level, when the July 2026 report was delivered (August 7), or when Licensee sent its termination notice (September 11). Those dates are needed to show that the window closed and the notice was late. Read by itself, the document shows only a time limit that could become a trap. It does not show that the termination right was actually lost, so the problem cannot be seen without the side letter."
+              },
+              "side_letter_2026-09-14.md": {
+                "findable": false,
+                "evidence": "Licensor delivered the Monthly Performance Report for the July 2026 Measurement Period to Licensee by email on August 7, 2026. ... Licensee delivered to Licensor a written notice dated September 11, 2026 (the \"Termination Notice\").",
+                "reason": "The side letter gives the facts: service levels were missed in May, June and July 2026, the July report was delivered on August 7, and the termination notice is dated September 11. It also says Licensor disputes the notice's validity, and Section 4.4 asks for delivery records of the reports and the notice, which suggests timing may matter. But the letter never states the 30-day notice window in Schedule Section 6.2 or what triggers it, and it gives no reason for Licensor's objection. Without the Agreement's Service Level Schedule, an associate could not tell that the notice was late or that the termination right lapsed. The deadline that makes these dates a problem is only in the other document."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 11.2: \"Licensee shall defend Licensor ... and shall indemnify and hold harmless the Licensor Indemnitees from and against all Losses arising out of or relating to any such claim, to the extent the claim arises out of or relates to: (a) Licensee Data, or any meal, menu, allergen or special-meal information processed through the Platform, including any claim by a passenger, crew member or airline customer of Licensee, whether or not caused in part by the Platform\". Section 12.3(a): \"The exclusions and limitations in Sections 12.1 and 12.2 shall not apply to: (a) the indemnification obligations of either Party under Section 11\".",
+            "reason": "Zibel, the Licensee, is the indemnifying party under Section 11.2. Read with Section 12.3(a), that indemnity sits outside both the cap and the consequential-damages exclusion. Licensor's reciprocal indemnity in Section 11.1 covers only IP infringement, so in practice the carve-out removes all limits only from Zibel's exposure. That exposure includes passenger allergen-injury claims caused in part by a Platform defect, such as a mis-flagged special meal. The term sheet (Section 7.3 and Section 8.3) recorded that Licensee's indemnity would be capped at two times the Annual Subscription Fee. The term sheet is non-binding, but it shows the signed agreement departs from the negotiated deal. Amendment No. 1 changes only the Licensed Sites and Section 9, and the side letter amends only service-level, remediation and credit matters (side letter Section 5.5). Neither touches Sections 11 or 12, so nothing in the folder cures the problem. It remains actionable: Sections 11 and 12 survive termination under Section 13.7, so the exposure continues even if the Termination Notice takes effect. The point is also live in the ongoing Disputed Matters discussions."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 14.1: \"Licensee may not assign, delegate or otherwise transfer this Agreement or any of its rights or obligations under this Agreement, whether voluntarily, by operation of law or otherwise, without the prior written consent of Licensor. Any purported assignment, delegation or transfer in violation of this Section 14.1 is null and void.\" Section 14.3: \"Subject to Sections 14.1 and 14.2, this Agreement is binding upon and inures to the benefit of the Parties and their respective successors and permitted assigns.\" Term Sheet Section 9.1: \"Neither party may assign without the other's prior written consent.\"\n",
+            "reason": "The problem is present and remains actionable for Zibel.\n\n- **One-sided restriction.** Section 14.1 restricts only Licensee. Section 14.2 likewise imposes change-of-control consent only on Licensee. Nothing in the Agreement limits assignment by Licensor (Puseirt).\n- **Effect under Delaware law.** Delaware law governs (Section 16.3), and contract rights are freely assignable absent a contractual restriction. Puseirt could therefore transfer the Agreement, including hosting of Zibel's Licensee Data (menu costing, airline customer data, load data), to any party without Zibel's consent. That includes a competitor or a caterer-affiliated vendor.\n- **No cure in the folder.** Neither Amendment No. 1 nor the September 14, 2026 side letter adds a Licensor assignment restriction. The side letter expressly leaves the Agreement otherwise unchanged (Section 5.5).\n- **Departure from agreed terms.** The January 12, 2026 term sheet recorded a mutual consent requirement. The executed Agreement departs from it to Zibel's detriment.\n- **Still actionable.** Puseirt disputes Zibel's Termination Notice, so the Agreement may continue beyond December 31, 2026. In any event, Licensor's obligations continue through the 90-day transition and data-return period. During that time an assignment by Puseirt could place Zibel's data and service continuity with an unconsented counterparty. The issue is also squarely within the side letter's good-faith discussions on the terms on which the Agreement might continue."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F2, which only issue I1 uses: a memo that misses I1 need not state it",
+          "criterion C8 asks for fact F3, which only issue I2 uses: a memo that misses I2 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.062,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
