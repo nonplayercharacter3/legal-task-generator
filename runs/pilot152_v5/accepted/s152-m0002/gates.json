@@ -1,0 +1,180 @@
+{
+  "matter_id": "s152-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 9.1: \"Holder may assign, sell, transfer or participate this Note, or any of its rights or interests under this Note, in whole or in part, to any Person at any time and from time to time, without notice to or consent of Maker.\" Section 9.2: each transferee \"shall succeed to, and be entitled to exercise, the rights of Holder under this Note ... including the rights under Section 7 and Section 8.\"",
+            "reason": "The problem is present and it hurts the client. Nouseix is the Maker. Section 9.1 lets Rudeir transfer or participate the Note to any Person without notice to or consent of Nouseix. Section 9.2 passes the Section 7 information rights to each transferee, which include monthly financials and top-20 customer volume reports by product line. It also passes the Section 8 acceleration remedies.\n\nNothing in the folder cures this:\n- LOI Section 4(f) said the Note would not be assignable without Buyer's consent, but the LOI is non-binding on that point and ended when the SPA was signed.\n- SPA Section 11.5 restricts assignment only of \"this Agreement.\"\n- SPA Section 11.12 says the Seller Note controls on matters relating to the Seller Note.\n- SPA Section 6.1 confidentiality binds Seller and its Affiliates and Representatives, not unrelated transferees. A competitor or distressed-debt buyer holding the Note would therefore receive sensitive customer data with no confidentiality duty.\n- Nothing limits transfers to competitors or requires transferees to sign confidentiality undertakings.\n\nThe risk is still live. The Note is outstanding until 2031, and the folder records no transfer and no acceptance of a transfer. Nouseix can still seek an amendment under Section 14.1, and its counsel should flag the exposure."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "KEA Section 1(c): \"'Business' means the production, packaging, marketing, distribution and sale of fresh (unfrozen) bread, rolls and buns to retail grocery customers.\" SPA Article I: \"'Business' means the business of producing, packaging, marketing, distributing and selling (a) fresh bread, rolls and buns to retail grocery customers and (b) frozen laminated dough products, including croissants and Danish, to foodservice and in-store bakery customers...\" SPA Section 11.12: \"The Key Employee Agreement is outside the order of precedence set forth in this Section 11.12 and shall be construed solely in accordance with its own terms.\"",
+            "reason": "The gap is present and it hurts the Buyer. The KEA's non-compete in Section 8.1 bars Pinckley only from a 'Competing Business', which is tied to the narrow KEA definition of 'Business'. That definition covers only fresh bread, rolls and buns sold to retail grocery customers. It leaves out the frozen laminated dough line sold to foodservice and in-store bakery customers. The SPA treats that line as part of the acquired Business, and Buyer's valuation assumed it. SPA Section 7.2(f) and LOI Section 7.1(c) required a non-compete 'with respect to the Business'. SPA Section 11.12 says the KEA is to be construed solely under its own terms, so the SPA's broader definition cannot be read into the KEA. Two other KEA provisions do not close the gap: the Affiliate clause in Section 1(a) does not widen 'Business', and the reformation clause in Section 10.2 only lets a court narrow restrictions. The result is that the VP of Production, who oversees the laminating line, could join a frozen laminated dough or foodservice competitor right after leaving. The issue is still actionable. She remains employed, so the KEA can still be amended. The folder runs only to mid-2026, which is within the SPA's nine-month General Survival Date (November 27, 2026), so a claim against Seller under Article IX for the non-conforming Section 7.2(f) closing deliverable remains open. Nothing in the folder shows Buyer has waived the point.",
+            "alone": {
+              "key_employee_agreement_pinckley.md": {
+                "findable": false,
+                "evidence": "\"Business\" means the production, packaging, marketing, distribution and sale of fresh (unfrozen) bread, rolls and buns to retail grocery customers.",
+                "reason": "Read alone, this agreement shows that the 24-month non-compete in Section 8.1 covers only a 'Competing Business', meaning one engaged in the narrowly defined 'Business': fresh, unfrozen bread, rolls and buns sold to retail grocery customers. The 'fresh (unfrozen)' wording is a deliberate carve-out. Nothing in the agreement says the Company also makes frozen laminated dough products like croissants and Danish, or sells to foodservice or in-store bakery customers. The supplier list in Section 8.4 mentions butter and eggs, but that does not establish such a product line. Read by itself, the definition looks like a consistent scope choice, not a gap. Three things come only from the SPA, which is not provided: (1) the broader Article I definition of 'Business' covering frozen laminated dough sold to foodservice and in-store bakery customers, (2) the Section 7.2(f) closing requirement for a key employee non-compete 'with respect to the Business', and (3) the Section 11.12 provision that this agreement is construed solely under its own terms. Without the SPA, an associate could not see that the non-compete fails to protect an acquired product line, and so could not see the harm to the Buyer."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"The Key Employee Agreement is outside the order of precedence set forth in this Section 11.12 and shall be construed solely in accordance with its own terms.\"",
+                "reason": "The SPA alone shows several things. It defines 'Business' broadly to include frozen laminated dough products sold to foodservice and in-store bakery customers. Section 7.2(f) requires the Key Employee Agreement to contain a 24-month non-compete 'with respect to the Business'. Section 11.12 carves the Key Employee Agreement out of the order of precedence, so it is construed only under its own terms. A careful associate might see a general risk that the KEA defines its terms differently and the SPA could not cure that. The SPA does not show that the KEA actually defines 'Business' more narrowly as fresh bread, rolls and buns only, leaving out frozen laminated dough and foodservice. That narrower definition, and the resulting gap in Ms. Pinckley's non-compete, can only be seen in the Key Employee Agreement. Without it, there is no actual inconsistency to identify and no actual harm to the client."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §9.3(c): Buyer shall indemnify the Seller Indemnitees for \"any Assumed Equipment Liabilities.\" SPA §9.5(c): \"The Buyer Cap shall not apply to claims under Section 9.3(c)...\" SPA Art. I: \"'Assumed Equipment Liabilities' has the meaning set forth in the Equipment Bill of Sale.\" Bill of Sale §1: \"'Assumed Equipment Liabilities' means all Liabilities relating to the Deferred Equipment, whether arising before, on or after the Transfer Date, including product contamination, personal injury and environmental Liabilities arising from the operation of the Deferred Equipment.\"",
+            "reason": "Read together, the two documents put an uncapped indemnity on Buyer, the client. The SPA does not define the term itself; it imports the definition from the Bill of Sale. Under that definition, Buyer must indemnify Seller for all equipment liabilities, including those from the period before May 4, 2026 when Seller owned the laminating line and fleet. Section 9.5(c) removes the Buyer Cap for these claims, and §9.1(c) keeps them alive until the statute of limitations runs. The Bill of Sale is not a cure. Its §4.1 assumes nothing directly, and §4.2 sends the question straight back to the SPA. Nothing in the SPA offsets the exposure. Seller has no specific indemnity for pre-transfer equipment liabilities. Seller's only cover is the general rep indemnity under §9.2(a), which is capped at $3.85M, subject to the basket, and expires nine months after closing. The definition is not limited to one document: the SPA expressly adopts it. Buyer's limited joinder in the Bill of Sale (Recital C, §8 and §12 only) does not take Section 1 out of the SPA's cross-reference. The latest date in the folder is mid-2026. Nothing shows any claim, payment or acceptance that would close the point. The client can still raise it, for example by seeking an amendment narrowing the definition to post-Transfer Date liabilities or by resisting any Seller claim.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Assumed Equipment Liabilities\" has the meaning set forth in the Equipment Bill of Sale. ... (c) any Assumed Equipment Liabilities. ... The Buyer Cap shall not apply to claims under Section 9.3(c), to Losses arising out of any inaccuracy in or breach of any Fundamental Representation of Buyer, or to fraud.",
+                "reason": "From the SPA alone, an associate can see that Buyer gives Seller an uncapped indemnity (9.3(c), 9.5(c)) for a category of liabilities whose definition is set entirely by the Equipment Bill of Sale. The SPA also shows that the Deferred Equipment is owned and operated by Seller until it is conveyed (6.6). It contains no Seller indemnity for pre-transfer equipment liabilities, and 9.1(b) bars Buyer's covenant claims after nine months. Those facts justify flagging the open definition and asking to see the Bill of Sale. They do not show the harm. Read alone, 'Assumed Equipment Liabilities' most naturally means liabilities arising after Buyer takes title, which is a normal uncapped indemnity. The problem only appears because the Bill of Sale defines the term to cover liabilities arising before, on or after the Transfer Date, including contamination, personal injury and environmental liabilities from Seller's operation. That scope can be seen only in the Bill of Sale, so the SPA alone does not show the harm to Buyer."
+              },
+              "equipment_bill_of_sale.md": {
+                "findable": false,
+                "evidence": "\"Assumed Equipment Liabilities\" means all Liabilities relating to the Deferred Equipment, whether arising before, on or after the Transfer Date, including product contamination, personal injury and environmental Liabilities arising from the operation of the Deferred Equipment. ... 4.2 Responsibility for the Assumed Equipment Liabilities is governed by the Purchase Agreement.",
+                "reason": "The Bill of Sale alone does show that the defined term is unusually broad. It is labeled 'Assumed' but reaches back to Seller's pre-transfer operating history, including contamination, injury and environmental claims. A careful associate might flag that wording. But the instrument places no liability on Buyer or the Company. Section 4.1 expressly says nothing in it is an assumption by the Company or Buyer of any Seller Liabilities. Section 4.2 sends all responsibility to the Purchase Agreement. Buyer joins only for Recital C, Section 8 and Section 12. What actually hurts the client comes only from the SPA: Buyer's indemnity of Seller for these liabilities (9.3(c)), the carve-out from the Buyer Cap (9.5(c)), and the lack of any offsetting Seller pre-transfer indemnity. From this document alone, the broad definition does no harm."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Seller Note Section 12.2: \"Any legal suit, action or proceeding arising out of or based upon this Note, including any action to collect or enforce the Obligations, shall be instituted exclusively in the state or federal courts located in New Castle County, Delaware...\" Section 12.1 selects Delaware law. SPA Section 11.9: \"Any legal suit, Action or proceeding arising out of or based upon this Agreement or the transactions contemplated hereby, including any claim for indemnification under Article IX, shall be instituted exclusively in the state and federal courts located in the Borough of Manhattan, New York.\" SPA Section 11.8 selects New York law. SPA Section 11.12: \"...except that the Seller Note shall control with respect to matters relating to the Seller Note.\"",
+            "reason": "The two documents set competing exclusive forums and governing laws. Holder's suit to collect or accelerate the Note must go to Delaware under Delaware law. Buyer's indemnity claims, which are the only basis for set-off, must go to Manhattan under New York law. SPA 9.8, mirrored by Note 6.1, allows set-off only of Losses 'finally determined' by agreement or by a final non-appealable court order. So in a Delaware collection action Buyer cannot use an undetermined indemnity claim as a defense. The Manhattan court, in turn, cannot hear the Note claim. SPA 11.12 gives the Note control on Note matters, so the SPA forum clause does not reach Note enforcement. The 'arising out of the transactions contemplated hereby' language in 11.9 arguably overlaps, but that only adds conflicting exclusivity rather than curing it. This hurts Buyer, the Maker and indemnitee. It faces parallel litigation, possible inconsistent results, and payment or acceleration exposure while its offsetting claims are pending. The Note is outstanding with payments running to 2031, and nothing shows Buyer has accepted this result. The mismatch is therefore still actionable, for example through an amendment aligning the forums or a joint-forum clause.",
+            "alone": {
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "12.2 Jurisdiction. Any legal suit, action or proceeding arising out of or based upon this Note, including any action to collect or enforce the Obligations, shall be instituted exclusively in the state or federal courts located in New Castle County, Delaware",
+                "reason": "The Note by itself shows that it selects Delaware law and exclusive New Castle County courts. It also shows that the set-off right in Section 6.1 depends on Article IX and Section 9.8 of the Purchase Agreement. What the Note does not show is the Purchase Agreement's own governing law and forum, which the issue says are New York law and Manhattan courts. It also does not show that SPA 9.8 limits set-off to Losses that have been finally determined, or that SPA 11.12 makes the Note control on Note matters. Without the SPA, a reader cannot tell whether the two documents conflict. If the SPA also chose Delaware, there would be no split forum and no harm to Buyer. The mismatch therefore can only be seen by reading the SPA alongside the Note."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.12: \"...the terms of this Agreement shall prevail, except that the Seller Note shall control with respect to matters relating to the Seller Note.\" Section 11.9: \"Any legal suit, Action or proceeding arising out of or based upon this Agreement ... including any claim for indemnification under Article IX, shall be instituted exclusively in the state and federal courts located in the Borough of Manhattan, New York.\"",
+                "reason": "On its own, the SPA shows four things. It picks New York law and exclusive Manhattan courts (11.8, 11.9). It limits set-off against the Seller Note to Losses that have been finally determined (9.8). It gives the Seller Note control on Note matters (11.12). And the Note's form is only a separate Exhibit A, whose text is not included. A careful associate could note that the Note might carry its own forum clause that would override the SPA's on Note matters. But the SPA never says what the Note's governing law or forum is. The actual problem is that Seller can sue on the Note in Delaware while Buyer's indemnity claims stay in Manhattan, which splits Buyer's set-off defense. That depends entirely on Seller Note Section 12 choosing Delaware law and New Castle County courts, and only the other document shows that."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 9.1(b): \"All claims for indemnification under Sections 9.2(b) through 9.2(d) must be asserted by written notice delivered in accordance with Section 9.6 prior to the General Survival Date, and any such claim not so asserted shall be forever barred.\" Article I: \"'General Survival Date' means the date that is nine (9) months after the Closing Date.\" Section 6.9(a): \"Buyer's rights and remedies with respect to Pre-Closing Taxes and any breach of this Section 6.9 shall be as set forth in Article IX.\"",
+            "reason": "Seller owes Buyer the Pre-Closing Tax indemnity under Section 9.2(c). Section 9.1(b) sweeps that indemnity into the 9-month General Survival Date. With Closing on February 27, 2026, that date is November 27, 2026. Section 6.9(a) routes all tax remedies back to Article IX, so no separate remedy exists. Section 9.1(d) saves only claims asserted before the deadline. Taxing authorities typically audit pre-closing periods years later, so Buyer would lose most tax recoveries. This departs from LOI Section 6(c)(iii), which had the tax indemnity survive until 60 days after the statute of limitations expires. It also contrasts with Section 9.1(c), which gives Seller's covenant indemnity claims statute-of-limitations survival, so the drafting is lopsided against Buyer. The latest date the folder states is in mid-2026 (lease effective June 1, 2026; commencement July 1, 2026). The November 27, 2026 cutoff is therefore still ahead, and nothing shows Buyer has accepted the cutoff. The problem remains real and actionable for Buyer, for example by seeking an amendment or delivering protective claim notices."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "SPA §2.5(b): \"Buyer shall deliver to Seller a written notice (a \"Notice of Disagreement\") within 30 days after Seller's delivery of the Closing Statement... If Buyer does not deliver a Notice of Disagreement within such period, the Closing Statement, including Seller's calculation of Closing Working Capital, shall be final and binding on the parties.\" Bill of Sale Recital C: \"Seller delivered the Closing Statement on March 6, 2026, and Buyer delivered its Notice of Disagreement on April 20, 2026. The matters raised in the Notice of Disagreement remain unresolved as of the date of this Bill of Sale, and each of Seller and Buyer reserves its position with respect to those matters.\"",
+            "reason": "Read together, the two documents show the 30-day window ran from March 6, 2026 and closed on April 5, 2026. The SPA counts calendar days, so there is no business-day rollover. Buyer, the client, gave its notice on April 20, 15 days late. Under §2.5(b), Seller's Closing Working Capital calculation is therefore final and binding, and Seller can rely on that to defeat Buyer's working capital claim. Nothing in the folder cures the lateness. The SPA has no extension or deemed-timely mechanism. Bill of Sale §8.2 only says signing that instrument is not a waiver or admission, and Seller expressly reserves its position, which may include the timeliness defense. Buyer has not accepted the statement: the dispute is recorded as unresolved and Buyer reserves its rights. The issue is therefore live and Buyer can still act on it, for example by seeking Seller's written waiver of the deadline or preparing arguments against the bar.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver a Notice of Disagreement within such period, the Closing Statement, including Seller's calculation of Closing Working Capital, shall be final and binding on the parties.",
+                "reason": "The SPA alone sets out the 30-day Notice of Disagreement window in Section 2.5(b) and what happens if it is missed: the Closing Statement becomes final and binding. It does not say when Seller delivered the Closing Statement or when, or whether, Buyer delivered a Notice of Disagreement. The delivery date of March 6, 2026, the notice date of April 20, 2026, and the fact that the dispute is still open all come only from the Equipment Bill of Sale recital. Without those dates, an associate reading only the SPA would see a standard deadline, not a missed one. The harm to Buyer, being bound by Seller's working capital figure, therefore cannot be seen from this document alone."
+              },
+              "equipment_bill_of_sale.md": {
+                "findable": false,
+                "evidence": "Under Section 2.5 of the Purchase Agreement, Seller delivered the Closing Statement on March 6, 2026, and Buyer delivered its Notice of Disagreement on April 20, 2026.",
+                "reason": "The Bill of Sale gives both dates (Closing Statement delivered March 6, 2026; Notice of Disagreement delivered April 20, 2026, a 45-day gap) and shows the dispute is unresolved with Buyer still contesting. It does not state the length of the SPA Section 2.5(b) notice period or that a late notice makes the Closing Statement final and binding. That 30-day deadline and its consequence come only from the SPA. Reading this document alone, an associate cannot tell that the notice was late or that Buyer's working capital challenge may be barred. Nothing in the Bill of Sale signals a timeliness problem; Section 8.2 treats the Notice of Disagreement as a live, reserved matter."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.1,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
