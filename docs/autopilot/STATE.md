@@ -5,7 +5,10 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-20 10:25, autopilot iteration 109.
+Last updated: 2026-12-21 16:55, autopilot iteration 110.
+
+**Claude weekly limit hit 2026-12-20 10:25 PST; resets 2026-12-23 20:00 PST.** Every Opus job (generation, judge,
+referee, LAB grading) waits until then. Loop sleeps until 20:10.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -37,12 +40,9 @@ agent. Full definition of done: PROMPT.md.
   accepted, labels 0.00: 16, 0.33: 3, 0.67: 1, 1.00: 1. More unsolved than 97-132 (38 of 86); checked: in every
   unsolved task the always-failed criteria are issue criteria (18 of 20; same as 119-132), attempts ran 42-50 steps
   with every file opened, so Qwen truly misses issues; not a PR #97 effect. v5 accepted folders now 129 (ours 110, lab mate 19).
-- **Lab mate's 508-515 labels + referee, try 2** (PID 658, `runs/lm_label/after_batch.sh`, log `runs/lm_label/run.log`):
-  started 2026-12-20 10:15 after the batch, runs `runs/lm_label/run.sh` (about 4-5 h, expected end about 15:00). Try 1 (12:58-17:2x, log
-  `run1.log`) labelled only s509-m0002 (0.33): 2 solver timeouts, then the Claude session limit at about 15:15 (reset
-  17:20) failed every judge and referee call. Cause: its judge plus the batch's generation and labels on one 5-hour
-  limit. So lab mate labels now run only after a batch, never beside one. It does not commit: when it prints
-  "lm_label: end", commit each `runs/lm_s5xx_v5` by the run-output rule ("Labels and referee drops for lab mate seed ...").
+- **(ended) Lab mate's 508-515 labels + referee, try 2** (PID 658, `runs/lm_label/run.log`, ended 2026-12-20 12:42):
+  labelled s509-m0002 only (0.33, committed 7d3eaa5); every other judge and referee call failed on the weekly limit.
+  17 tasks still pending. After the reset: rerun `runs/lm_label/run.sh` alone (no batch beside it), then commit.
 - **(ended) Batch 119,125-132** (PID 70481, 2026-12-17 16:10 to 2026-12-19 12:49, exit 0): 26 accepted in 9 run
   folders, labels 0.00: 10, 0.33: 10, 0.67: 3, 1.00: 3.
 - **(ended) Batch 114-124** (PID 25475, 2026-12-15 17:33 to 2026-12-17 16:00, exit 1 because s119-m0003 and the
@@ -89,7 +89,8 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. M5: when the lab mate labels end (about 15:00): commit them, then M6 (b) chunk 1 if an A100 comes within about
+2. After the weekly reset (2026-12-23 20:00 PST): batch 141-148 overnight first (generation matters most), then
+   the lab mate 508-515 label rerun the next day; then M6 (b) chunk 1 if an A100 comes within about
    3 h, then batch 141-148 overnight with the same flags (one batch at a time: a second `ltg batch` beside one
    was blocked by the auto-mode check on 2026-12-19). M6 (b) LAB chunks in a gap between batches (one heavy Opus job
    at a time). Next level 1 audit and level 2 stats at about 140 v5 tasks.

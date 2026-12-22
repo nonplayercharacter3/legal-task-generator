@@ -982,3 +982,10 @@ Dated, append-only. One entry per iteration.
   Real difficulty, no defect. v5 folders: 129 (ours 110, lab mate 19).
 - Lab mate labels (PID 658) started 10:15 after the batch; nothing heavy runs beside it. Lab mate has not started
   516-523 (#36 current, open, assigned). Wait file on PID 658.
+
+## 2026-12-21 16:55, iteration 110
+- Lab mate label run try 2 (PID 658) ended 2026-12-20 12:42: only s509-m0002 labelled (0.33); all other judge and
+  referee calls hit the Claude weekly limit (resets 2026-12-23 20:00 PST). Committed the partial reports (7d3eaa5).
+- No Opus work possible until the reset; no batch started. Lab mate: #36 current (516-523), Sirui She nudged him
+  2026-12-21 16:46; he has not started. No open PRs.
+- Wait file: until 2026-12-23 20:10 PST.
