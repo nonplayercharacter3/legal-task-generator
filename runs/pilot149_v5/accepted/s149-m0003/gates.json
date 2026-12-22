@@ -1,0 +1,164 @@
+{
+  "matter_id": "s149-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "\"In consideration of the pricing set out in the Commercial Terms, during the Term and for twenty-four (24) months following the expiration or termination of the Agreement for any reason, Licensee shall not, and shall procure that its Affiliates do not, use, license, develop in-house or procure from any person other than Licensor any manufacturing execution, production analytics or quality inspection software, for use at any facility owned or operated by Licensee or its Affiliates anywhere in the world.\"",
+            "reason": "S-3 puts this restriction on Nailus, the client. It covers every Nailus and Affiliate facility worldwide, including in-house development, and runs for the Term plus 24 months. The license, by contrast, covers only Greenville and Dalton (Item 3). Section 2.5 of the Agreement says any additional facility needs a further Order Form.\n\nThe Agreement body does not cure this. Section 1.4 expressly allows Order Forms to carry special terms. Nothing in the body conflicts with S-3, so the precedence clause in Section 1.3 does not override it. Amendment No. 1 does not touch it.\n\nThe effects on Nailus are serious:\n- The Initial Term is 60 months with auto-renewing 60-month terms, so the restriction is long.\n- Nailus could not replace the software after termination, even termination for Vosand's breach.\n- The post-term bar undercuts the transition rights in Section 13.2 and the replacement-cost recovery in Section 11.2(a).\n\nThis is an ongoing obligation, not a lapsed one, so it remains actionable."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Agreement Section 12.2: \"Upon expiry of the Initial Term, this Agreement shall automatically renew for successive renewal terms (each a \"Renewal Term\"), each equal in length to the Initial Term, unless either party gives the other written notice of non-renewal at least ninety (90) days before the end of the then-current term. A notice of non-renewal is effective only if it is received at least 90 days before the end of the then-current term.\" Order Form, Commercial Terms Item 4: \"sixty (60) months from the Software License Agreement Effective Date.\"",
+            "reason": "The problem is present, and it only shows when the two documents are read together. Section 12.2 ties each Renewal Term to the length of the Initial Term. Order Form Item 4 sets the Initial Term at 60 months. As a result, a missed 90-day non-renewal window locks Nailus, the Licensee, into another five years at the Annual License Fee, which can rise up to 5% a year under Section 5.6. Nailus then gets only one exit window every five years. The non-renewal notice must also be received, not just sent, 90 days before term end. Nothing in the folder cures this. The Order Form is silent on renewal. Amendment No. 1 does not touch Section 12.2. Order Form Item 9 fixes the additional deployment rates only for the Initial Term. The prior draft v2 used 12-month Renewal Terms, so the executed text is materially worse for Nailus. The burden is heavier because Special Term S-3 imposes exclusivity for the Term plus 24 months. The issue is still actionable. The latest date in the folder is December 18, 2026, and the Initial Term runs to March 2031, so no renewal or notice window has lapsed. Nailus can still diary the deadline and seek an amendment shortening Renewal Terms.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Upon expiry of the Initial Term, this Agreement shall automatically renew for successive renewal terms (each a \"Renewal Term\"), each equal in length to the Initial Term, unless either party gives the other written notice of non-renewal at least ninety (90) days before the end of the then-current term.",
+                "reason": "On its own, the Agreement shows that it auto-renews. Each Renewal Term equals the Initial Term, and the only exit is a non-renewal notice received at least 90 days before the term ends. It does not give the length of the Initial Term, which Section 1.1 defines as 'specified in the Order Form'. A reader of this document alone would see an ordinary evergreen clause with a 90-day notice window, a common provision that only harms the client depending on how long each term is. The real problem is that each renewal locks Nailus in for five years and the exit window opens only once every five years. That depends on the Order Form setting the Initial Term at 60 months, which this document does not show."
+              },
+              "order_form_no1.md": {
+                "findable": false,
+                "evidence": "Item 4. Initial Term: \"sixty (60) months from the Software License Agreement Effective Date.\"",
+                "reason": "The Order Form by itself sets a 60-month Initial Term and the Annual License Fee. It says nothing about renewal. It does not show that the Agreement renews automatically, that each Renewal Term equals the Initial Term, or that non-renewal requires 90 days' notice. Those terms are in Agreement Section 12.2, which is not provided. Reading only this document, an associate would see a fixed five-year term with no lock-in risk. The five-year auto-renewal trap appears only when the two documents are read together."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Agreement §11.4: \"The limitations and exclusions in Sections 11.1 and 11.3 do not apply to: ... (c) any liability of either party arising under the Data Processing Addendum\". DPA §9.2: \"Controller shall indemnify, defend and hold harmless Processor ... from and against all claims, demands, suits, fines, penalties, statutory damages, settlements and other Losses arising out of or relating to (a) the Controller Instructions, or (b) the collection of Operator Biometric Data and the lawfulness of the processing of Operator Biometric Data, including any claim by an Authorized User, a class of Authorized Users or a governmental authority...\" DPA §9.4: \"Each party's liability arising out of or in connection with this DPA is subject to Section 11 of the Agreement.\"",
+            "reason": "The problem is present and hurts Nailus. Under the DPA, Nailus is the Controller, so Nailus gives the §9.2 indemnity to Vosand. That indemnity covers biometric-privacy claims, including class actions, statutory damages, fines and penalties. These are the largest exposures in this deal. DPA §9.4 looks like it caps DPA liability by making it subject to Agreement §11. But §11 includes §11.4(c), which removes all DPA liability from both the 12-month fees cap in §11.3 and the indirect and consequential damages exclusion in §11.1. So the cross-reference leads straight back to unlimited liability. The order of precedence does not help, because the Agreement body and the DPA do not conflict; together they produce the uncapped result. The carve-out does protect Nailus against Vosand's processing breaches under DPA §9.1. However, Vosand's main obligations there, such as §6.2 security, are less exposed than Nailus's controller-side biometric collection risk, which lies entirely with Nailus. Nothing in the folder cures or limits this. The Agreement remains in force, so Nailus can still raise the point and seek an amendment, for example a separate cap or a narrower §9.2.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.4(c): \"The limitations and exclusions in Sections 11.1 and 11.3 do not apply to: ... (c) any liability of either party arising under the Data Processing Addendum\"",
+                "reason": "The Agreement shows that the Section 11.4(c) carve-out applies to both parties, so any DPA liability of Nailus would also be uncapped. Section 7.1 also confirms that personal data of shop-floor personnel flows through the operator log-in module. But the Agreement says nothing about what liabilities Nailus takes on under the DPA. It does not show the DPA Section 9.2 indemnity Nailus gives Vosand for its instructions and for the lawfulness of processing Operator Biometric Data (fingerprint log-ins). It does not show that the data is biometric. Nor does it show DPA Section 9.4's cross-reference to Section 11, which routes back to the carve-out. Read alone, 11.4(c) looks mainly protective of Nailus, since Vosand is the processor and Nailus has few obvious obligations under a processing addendum. The harm, an uncapped Nailus indemnity for biometric-data claims, can only be seen with the DPA."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Section 9.2: \"Controller shall indemnify, defend and hold harmless Processor ... from and against all claims, demands, suits, fines, penalties, statutory damages, settlements and other Losses arising out of or relating to (a) the Controller Instructions, or (b) the collection of Operator Biometric Data and the lawfulness of the processing of Operator Biometric Data, including any claim by ... a class of Authorized Users...\" Section 9.4: \"Each party's liability arising out of or in connection with this DPA is subject to Section 11 of the Agreement.\"",
+                "reason": "The DPA alone shows that Nailus gives Vosand a broad, one-sided indemnity for biometric-data claims, including class claims and statutory damages. An associate could flag that as a significant exposure. But the problem described is that this indemnity has no cap. Read alone, Section 9.4 suggests the opposite: DPA liability is subject to Section 11 of the Agreement, which a reader would take to be the liability cap. The fact that Section 11.4(c) of the Agreement carves all DPA liability out of the cap, leaving Nailus's indemnity unlimited, appears only in the Agreement. This document does not show it."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 15.2: \"Licensor may assign this Agreement to any Permitted Assignee without consent.\" Section 1.1: \"'Permitted Assignee' means any Affiliate of Licensor, any successor to all or substantially all of the business or assets of Licensor to which this Agreement relates, or any person that assumes in writing Licensor's obligations under this Agreement.\"",
+            "reason": "The problem is present and still actionable for Nailus. Because the 'Permitted Assignee' definition includes anyone who assumes Licensor's obligations in writing, Vosand can assign to any third party without Nailus's consent or any notice. That includes a competing textile manufacturer. Nailus, by contrast, needs Vosand's consent to assign. The assignee would then hold the Licensee Data, including production data, defect libraries, line performance data and recipes, and Nailus would have no termination right. The prior draft v2 (Section 15.1) excluded competitors and required written notice; both protections were dropped from the signed version. Amendment No. 1 does not touch Section 15.2. The Parent Guaranty does not cure the gap: it guarantees the obligations of 'the Licensor' and only covers changes in the Guarantor's or Licensor's ownership, so it does not stop an assignment to an unaffiliated rival. The confidentiality and data-use terms would bind the assignee, but they do not stop the rival from receiving Nailus's sensitive manufacturing information. No document limits, cures or offsets the risk. Nailus can still raise it, for example by seeking an amendment adding a competitor exclusion, notice, or a termination right."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Amendment §2.1: \"Section 10.1 of the Agreement is deleted in its entirety and replaced with the following: > ### 10.1 Infringement Remedies\" (remedies only). Amendment §2.2 places the defense and indemnity in new \"Section 10.1A Licensor Intellectual Property Defense and Indemnity\". Amendment §2.3 conforms references only in Sections 10.4, 10.5 and 17.10. Amendment §7.1: \"Except as expressly amended by this Amendment, all other terms of the Agreement remain unchanged.\" Agreement §11.4: \"The limitations and exclusions in Sections 11.1 and 11.3 do not apply to: ... (b) Licensor's obligations under Section 10.1\". Agreement §1.3 ranks Amendments first in the order of precedence.",
+            "reason": "The problem is present and hurts Nailus. Before the Amendment, Agreement §11.4(b) took Vosand's IP defense and indemnity in §10.1(a) out of the 12-month-fees cap in §11.3. The Amendment deletes §10.1 and moves the defense and indemnity to new §10.1A, leaving only the modify/replace/refund remedies in §10.1. It does not update §11.4(b). The omission looks pointed: §2.3 expressly extends references in §§10.4, 10.5 and 17.10 to include §10.1A, but says nothing about §11.4. Vosand can therefore argue that §11.4(b) now covers only the remedies in §10.1. On that reading, its defense and indemnity obligation under §10.1A falls back under the §11.3 cap, and possibly the §11.1 exclusion of indirect damages. That would weaken the very protection Nailus asked for, including for Third-Party Components. Nothing in the folder cures this. The Guaranty is co-extensive with Vosand's liability, so it inherits the cap. The issue is still actionable: the Amendment is recent, no Infringement Claim has arisen, and Nailus can seek a corrective amendment to §11.4(b) adding §10.1A.",
+            "alone": {
+              "amendment_no1.md": {
+                "findable": false,
+                "evidence": "Section 2.3 conforms only Sections 10.4, 10.5 and 17.10 to include Section 10.1A. Section 7.1 states: \"Except as expressly amended by this Amendment, all other terms of the Agreement remain unchanged and in full force and effect.\"",
+                "reason": "The Amendment alone shows that Section 10.1 is replaced with remedies only, that defense and indemnity move to a new Section 10.1A, and that only Sections 10.4, 10.5 and 17.10 are conformed. It says nothing about the liability cap: it does not mention Section 11.4, any carve-out tied to 'Section 10.1', or the 12-month-fees cap. An associate might suspect that other cross-references are now stale. But the actual harm depends on the original Agreement: that Section 11.4(b) excludes from the cap 'Licensor's obligations under Section 10.1', that the old 10.1 held the indemnity, and that a cap applies at all. Those facts are only in the Agreement, so the problem cannot be identified from this document alone."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "11.4(b) Licensor's obligations under Section 10.1;",
+                "reason": "Read alone, the Agreement is coherent: Section 10.1(a) contains Vosand's IP defense and indemnity, and Section 11.4(b) removes 'Licensor's obligations under Section 10.1' from the cap. That protects Nailus as written. The problem only appears through Amendment No. 1, which is not in this document. That amendment moves the defense and indemnity into a new Section 10.1A and does not update 11.4(b), so the indemnity falls under the 12-month-fees cap. This document does say Amendments take precedence (Section 1.3) and that cross-references follow amended documents (Section 1.2(f)). But nothing in it shows that 10.1 was restructured or that the carve-out became misaligned."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F6, which only issue I5 uses: a memo that misses I5 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.095,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
