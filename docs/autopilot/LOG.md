@@ -1008,3 +1008,8 @@ Dated, append-only. One entry per iteration.
 - Started the level 1 audit (10 random tasks of seeds 131-147, `--seed 6`) and the lab mate's labels, try 3 (PID 95537):
   no generation is running, and NRP concurrency is 3 in total.
 - Lab mate: #36 open, assigned, order 516-523 current, not started (no branch). No open PRs, no ltg pods or jobs.
+- Level 1 audit of 10 random tasks of seeds 131-147: 9 of 10 clean, PASS (bar 90%). Always-failed criteria: 6 genuine
+  misses, 1 too strict, 0 broken, none refused. Finding: s142-m0003 C3 says the exclusivity covers "every imaging
+  modality", while the definition covers only what the supplier or its affiliates offer, so an accurate memo could
+  fail it; the batch referee had not dropped it. Dropped with `scripts/drop_criteria.py`; the task stays 0 of 3 (C6 is
+  a genuine miss). Summary: `docs/research/referee_audit_v5_s131-147.json`.

@@ -29,7 +29,7 @@ agent. Full definition of done: PROMPT.md.
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
-- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 148 accepted folders (ours 129 over s97-s148, lab mate 19 over 508-515; the "129" written on 2026-12-20 counted 3 twice). Level 2 at 148 PASSES (2026-12-22, LOG). Level 1 audit at 148: running (Running jobs). Split now: train 114, dev 18, test 16, so the final export needs `--ratios` to reach 30 test tasks. Next audit and level 2 at about 200
+- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 148 accepted folders (ours 129 over s97-s148, lab mate 19 over 508-515; the "129" written on 2026-12-20 counted 3 twice). Level 2 at 148 PASSES (2026-12-22, LOG). Level 1 audit at 148 PASSES (2026-12-22): 9 of 10 clean (`docs/research/referee_audit_v5_s131-147.json`); s142-m0003 C3 (too strict) dropped. Split now: train 114, dev 18, test 16, so the final export needs `--ratios` to reach 30 test tasks. Next audit and level 2 at about 200
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
@@ -41,8 +41,6 @@ agent. Full definition of done: PROMPT.md.
 - **RUNNING: lab mate's 508-515 labels + referee, try 3** (PID 95537, started 2026-12-22 08:41, log
   `runs/lm_label/run.log`, 17 tasks pending, no generation beside it). Ends with "lm_label: end"; then commit
   `runs/lm_s5*_v5` by the run-output rule. Expected end: 2026-12-22 night.
-- **Level 1 audit** (PID 94607, started 2026-12-22 08:39, log `runs/audit_v5_s131-147.log`): 10 random tasks of
-  seeds 131-147.
 - **(ended) Batch 133-140** (exit 0, 2026-12-20): 21 of 24 accepted, labels 0.00: 16, 0.33: 3, 0.67: 1, 1.00: 1; checked,
   the unsolved ones are real misses (LOG).
 - **(ended) Batch 119,125-132** (PID 70481, 2026-12-17 16:10 to 2026-12-19 12:49, exit 0): 26 accepted in 9 run
@@ -95,9 +93,10 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. When batch 141-148 ends: start batch 149-156 (same flags) only after the lab mate label run has ended too, since
-   generation beside it hit the 5-hour limit on 2026-12-19. M6 (b) chunk 1 goes in between if an A100 comes within
-   about 3 h.
+2. When batch 141-148 ends (the wait file watches it), do not start a normal batch beside the lab mate label run:
+   that hit the 5-hour limit on 2026-12-19. Either start 149-156 with `--no-label` (generation plus one label run is
+   less load than a normal batch; first check that a later rerun of the same command labels those seeds), or wait for
+   "lm_label: end". M6 (b) chunk 1 goes in after both, if an A100 comes within about 3 h.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
    v5 train tasks, so after M5).
