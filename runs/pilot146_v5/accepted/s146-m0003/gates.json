@@ -1,0 +1,156 @@
+{
+  "matter_id": "s146-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "MSA §3.2: \"During the Term, Customer shall obtain all Covered Services exclusively from Provider within the Territory. Customer shall not, and shall cause its Affiliates not to, engage any other Person to perform Covered Services within the Territory, or perform Covered Services within the Territory for its own account using its own facilities or fleet.\" MSA §1.1: \"'Territory' has the meaning given in the Service Level Schedule.\" SLS §1.2: \"'Territory' means the United States and Canada.\" SLS §1.3 lists only the Edison, NJ and Allentown, PA Facilities.",
+            "reason": "The problem is present and actionable when the MSA and the Service Level Schedule are read together. MSA §3.2 imposes the exclusivity on Trorosk, the client. The MSA takes its definition of Territory from SLS §1.2, which is the United States and Canada. Tonun, however, has only two facilities in NJ and PA. As a result, Trorosk and its Affiliates cannot use any other cold-chain provider, or their own fleet or facilities, anywhere in the US or Canada, even where Tonun has no capacity. The precedence clause in §2.3 does not help, because there is no conflict: the MSA expressly defers to the schedule's definition. Only narrow relief exists. During a Force Majeure Event under §18.2, Trorosk may obtain substitute services. The §3.4 capacity cap at 120% of forecast gives no right to use another provider. Amendment No. 1 and the side letter do not narrow the territory. This matters more now because Trorosk has a pending merger with Kelderwick. A broad affiliate-level exclusivity covering North America could bind the combined group's network. That merger also needs Tonun's consent under §16.2, or Tonun can terminate and claim the Early Termination Fee. Since the agreement runs for a five-year Initial Term, this is a live issue Trorosk can still raise.",
+            "alone": {
+              "01_master_services_agreement_trorosk_tonun.md": {
+                "findable": false,
+                "evidence": "\"Customer shall obtain all Covered Services exclusively from Provider within the Territory.\" (Section 3.2); \"'Territory' has the meaning given in the Service Level Schedule.\" (Section 1.1); \"'Facilities' has the meaning given in the Service Level Schedule.\" (Section 1.1)",
+                "reason": "The MSA shows that Trorosk is bound to an exclusivity obligation covering all Covered Services, including its Affiliates and its own self-performance. It also defines Covered Services broadly. But both 'Territory' and 'Facilities' are defined only by cross-reference to the Service Level Schedule, which was not provided. Read alone, the MSA does not show how far the exclusivity reaches. The harm depends on the Territory being the United States and Canada while Tonun's only facilities are in Edison, NJ and Allentown, PA, and that mismatch appears only in the Schedule. An associate could note that the exclusivity scope depends on an outside definition and should be checked. They could not see from this document that the restriction is overbroad or that it harms Trorosk."
+              },
+              "03_service_level_schedule.md": {
+                "findable": false,
+                "evidence": "**1.2 Territory.** \"**Territory**\" means the United States and Canada.",
+                "reason": "The schedule by itself defines Territory as the United States and Canada and lists only two Provider facilities, Edison, NJ and Allentown, PA. Nowhere in the schedule is there an exclusivity obligation on Customer. The term Territory is defined here but is not used in any operative restriction on Trorosk, and the schedule never says Trorosk must buy services only from Tonun. Read alone, the wide territory looks like a neutral or favourable statement of where Provider serves. The harm, a ban on using any other cold chain provider across North America, comes from MSA Section 3.2's exclusivity covenant tied to this definition through MSA Section 1.1, and that covenant is not in this document. An associate could notice the gap between the territory and the facilities, but could not see that it hurts the client without the MSA."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "DPA Section 12.1: \"This Addendum, and any claim, controversy or dispute arising out of or relating to this Addendum or the Processing of Customer Data under it, whether in contract, tort or otherwise, shall be governed by and construed in accordance with the laws of the State of New Jersey...\" DPA Section 12.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in Mercer County, New Jersey...\" MSA Section 2.3: \"(b) second, with respect to all matters relating to Customer Data, the Data Processing Addendum shall prevail; (c) third, the body of this Agreement.\" MSA Sections 19.1 and 19.2 choose New York law and the exclusive jurisdiction of New York County courts.",
+            "reason": "MSA Section 2.1 makes the DPA part of the Agreement, so the two exclusive governing-law and forum clauses conflict directly. MSA Section 19.1 says the Agreement and all related claims are governed by New York law, with exclusive jurisdiction in New York County. DPA Section 12 sends the Addendum and all claims about Processing of Customer Data to New Jersey law and exclusive jurisdiction in Mercer County. Section 2.3(b) of the MSA gives the DPA priority over the MSA body on all matters relating to Customer Data, so the New York clause cannot override the DPA clause. Nothing else in the folder fixes this. Amendment No. 1 applies MSA Sections 19.1–19.5 only to disputes under the Amendment itself, and the side letter's New York clause covers only the side letter. For Trorosk, this splits its most significant claims against Tonun into a separate law and forum. Those include data breach claims, DPA Section 7.5 cost reimbursement, and the MSA Section 15.3(e) data indemnity. The rest of the relationship stays in New York. One incident, such as a systems compromise that causes temperature Deviations and data loss, could therefore need parallel suits in two exclusive forums under two bodies of law. That brings a risk of inconsistent results and higher cost, plus fights over which clause controls a mixed claim. The contracts are in force, nothing in the folder shows Trorosk accepted this result, and the problem can still be raised and fixed by amendment under Section 19.8.",
+            "alone": {
+              "02_data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "This Addendum, and any claim, controversy or dispute arising out of or relating to this Addendum or the Processing of Customer Data under it, whether in contract, tort or otherwise, shall be governed by and construed in accordance with the laws of the State of New Jersey ... Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in Mercer County, New Jersey",
+                "reason": "The DPA alone shows a New Jersey governing-law clause and an exclusive Mercer County forum clause covering DPA and data-processing disputes. Read by itself, that looks like an ordinary, internally consistent choice-of-law and forum provision. The DPA does not say what law or forum the MSA chooses (New York, MSA 19.1/19.2). It also has no precedence clause; the rule that the DPA prevails over the MSA for Customer Data matters is in MSA 2.3. Without those MSA terms, an associate could not see the conflict, could not see that the conflict goes unresolved in favor of New York, and could not see the resulting split of data-breach claims into a separate law and forum. The harm to the client therefore depends on the MSA, which was not provided."
+              },
+              "01_master_services_agreement_trorosk_tonun.md": {
+                "findable": false,
+                "evidence": "Section 2.3: \"(b) second, with respect to all matters relating to Customer Data, the Data Processing Addendum shall prevail; (c) third, the body of this Agreement\"; Section 19.1: \"...shall be governed by and construed in accordance with the laws of the State of New York\"; Section 19.2: \"...exclusive jurisdiction of the state and federal courts located in New York County, New York\"",
+                "reason": "The MSA alone shows that New York law and New York County courts are chosen, and that the DPA prevails over the MSA body for Customer Data matters. A careful associate might note in general terms that the DPA could override the forum and law clauses for data disputes. But nothing in this document says the DPA has its own governing law or forum clause, or that it picks New Jersey law and Mercer County courts. Without DPA Section 12, there is no actual conflict and no split of data claims into a different law and forum. The harm comes entirely from the unseen DPA."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Amendment No. 1, Section 2.1: \"Section 16.1 of the Agreement is amended by adding the following sentence at the end of that Section: 'Provider may assign this Agreement, in whole or in part, without the consent of Customer, to any Affiliate or to any successor to all or any part of its business or assets.'\" Section 2.2 confirms the rest of Section 16 is not amended.",
+            "reason": "The problem is present and still affects Trorosk. MSA Section 16.1 originally required each party's consent before the other could assign. The Amendment now lets Tonun assign without Trorosk's consent, in whole or in part, to any Affiliate or to any successor to all or any part of its business or assets. MSA Section 2.3 gives Amendments precedence over the MSA body, so this language controls. Nothing in the folder cures or limits it. There is no notice requirement, no written assumption by the assignee, no financial, licensing or regulatory qualification standard, no carve-out for competitors, and no Customer termination right tied to an assignment. Section 14.5 covers only licence loss, critical Service Level failures and regulatory action. The restrictions on Trorosk remain in force: its own consent requirement under Section 16.1, and Section 16.2, which treats a Change of Control of Customer as a deemed assignment and triggers the Early Termination Fee. That asymmetry matters because the side letter shows Trorosk signed a merger agreement on November 12, 2026, while Tonun can freely transfer or split the contract. Through the Section 3.2 exclusivity obligation and the Minimum Spend, Trorosk would stay bound to whoever takes the contract. That assignee would receive Customer Data, including Patient health information under the new patient-direct services. This is an ongoing structural risk, not a lapsed deadline. It remains actionable: Trorosk can seek to amend the clause or raise it in governance, for example alongside the pending merger consent discussions."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "MSA §16.2: \"Any Change of Control of Customer shall require the prior written consent of Provider. A Change of Control of Customer that occurs without the prior written consent of Provider shall be deemed an assignment of this Agreement by Customer in violation of Section 16.1, and Provider may, at its option, terminate this Agreement upon thirty (30) days' written notice to Customer and recover the Early Termination Fee in accordance with Section 14.6.\" Side Letter Recital B: \"Customer has informed Provider that on November 12, 2026, Customer entered into an Agreement and Plan of Merger (the \"Merger Agreement\") with Kelderwick Health Partners, LP and certain of its affiliates. Customer currently expects the transactions contemplated by the Merger Agreement to close in the first quarter of 2027.\"",
+            "reason": "The Kelderwick merger is a Change of Control under clause (b) of the definition, which covers any merger 'whether or not that Party is the surviving entity'. Under §16.2 it therefore needs Tonun's prior written consent. The side letter shows Tonun knows of the merger, but the letter only defers the Year 1 true-up. It grants no consent and gives no waiver. §9.1 says the Agreement is 'otherwise unchanged', §9.4 has each Party reserve all its rights, and §19.8 requires any waiver to be in writing. Nothing else in the folder records a consent request or consent. If the merger closes without consent, Tonun may terminate on 30 days' notice and collect the §14.6 Early Termination Fee. That fee is 50% of the prorated Minimum Spend for the rest of the five-year Initial Term, roughly $7.5M+. Side letter §5.1(c) and §5.3 would also accelerate the Deferred Shortfall on top of the fee. This exposure falls on Trorosk, and Tonun can use it as leverage. It is also asymmetric: Amendment No. 1 lets Tonun assign without Trorosk's consent. Closing is expected in Q1 2027, after the latest folder date, so Trorosk can still act by seeking consent or a waiver before closing.",
+            "alone": {
+              "01_master_services_agreement_trorosk_tonun.md": {
+                "findable": false,
+                "evidence": "Any Change of Control of Customer shall require the prior written consent of Provider. A Change of Control of Customer that occurs without the prior written consent of Provider shall be deemed an assignment of this Agreement by Customer in violation of Section 16.1, and Provider may, at its option, terminate this Agreement upon thirty (30) days' written notice to Customer and recover the Early Termination Fee in accordance with Section 14.6.",
+                "reason": "The MSA alone shows a one-sided change-of-control clause in Section 16.2. Under it, Tonun's consent is needed for any Customer Change of Control, which is defined broadly in Section 1.1 to include any merger whether or not Trorosk survives. A deal without consent lets Tonun terminate and collect an Early Termination Fee. That fee is 50% of the prorated Minimum Spend for the rest of the five-year Initial Term, and Section 17.5 excludes it from the liability cap. An associate could flag this as an unfavorable clause and a risk to watch. The MSA, dated March 1, 2026, does not show that Trorosk has signed a merger agreement with Kelderwick, that a closing is expected in Q1 2027, or that no consent was sought or obtained. Those facts come only from the side letter. Without them the clause is a contingent risk, not a live problem that a pending transaction would trigger."
+              },
+              "04_side_letter_minimum_spend_deferral.md": {
+                "findable": false,
+                "evidence": "Customer has informed Provider that on November 12, 2026, Customer entered into an Agreement and Plan of Merger (the \"Merger Agreement\") with Kelderwick Health Partners, LP and certain of its affiliates. Customer currently expects the transactions contemplated by the Merger Agreement to close in the first quarter of 2027.",
+                "reason": "The side letter shows that a merger is pending and expected to close in Q1 2027. It also shows that the letter does not grant any consent or waiver: Section 9.1 says the Agreement remains unchanged except as expressly set forth, and Section 9.4 reserves each Party's rights. It does not show that the MSA treats a Change of Control of Customer as needing Provider's prior written consent, or that an unconsented one is a prohibited assignment giving Tonun a termination right and the Early Termination Fee. The letter mentions Section 14.6 (Early Termination Fee) and acceleration on termination, but never Section 16.2 or any change-of-control restriction. Without the MSA, an associate could not know that closing the merger would breach the contract or create a termination and fee right. The harm to the client depends on a clause in a document not provided."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.075,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
