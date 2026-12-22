@@ -1,0 +1,162 @@
+{
+  "matter_id": "s155-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 3.4: \"during the Term Licensee shall not, and shall cause each of its Affiliates not to, license, subscribe to, use, deploy, develop or procure any Competing Product at or for any lodging property owned, operated, managed or franchised by Licensee or any of its Affiliates, whether such property is owned, operated, managed or franchised as of the Effective Date or at any time thereafter, located anywhere in the world.\" Section 1.1 defines \"Competing Product\" to include any software providing \"property management, reservation, central reservation or booking-engine, revenue management, point-of-sale, spa or guest messaging functionality for lodging properties.\"",
+            "reason": "The covenant binds the client, Steiton (the Licensee). It reaches well beyond what Kaidurt actually supplies. The license covers only the PMS and direct-booking modules, plus the Messaging Module added by Amendment No. 1, at 12 Licensed Properties. Section 3.4 still bars revenue management, POS, spa and central reservation tools. It applies to every property of every Affiliate, worldwide, now and in future. Amendment No. 1 does not narrow Section 3.4 and expressly leaves the Agreement otherwise unchanged. The Order of Precedence does not cure it either. The problem is live and actionable. The Term runs 36 months from the June 16, 2025 Go-Live Date, with automatic 60-month renewals. The October 14, 2026 notice letter reports a pending merger in which Aldermoor Lodging Partners, a lodging investor and operator, will acquire Holdings, with closing expected in January 2027. After closing, Aldermoor and its lodging portfolio become Affiliates of Steiton. The covenant would then purport to require Aldermoor's hotels to drop or avoid competing PMS, POS and revenue-management systems, and Steiton would be in breach of a covenant it must 'cause' its Affiliates to observe. This limits portfolio growth and best-of-breed sourcing, so it is a real, unresolved risk the client can still address before closing."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SLA §12.4(c): \"The exclusion in Section 12.1 and the cap in Section 12.3 do not apply to: ... (c) Data Protection Losses arising from Licensor's breach of its data security obligations under Section 8.2, Section 8.3, Section 9 or the DPA\"; SLA §1.1: \"'Data Protection Losses' has the meaning given to it in the DPA.\"; DPA §1.1: \"'Data Protection Losses' means fines and penalties imposed on Controller by a Supervisory Authority.\"",
+            "reason": "The problem is present and still actionable. The Agreement expressly imports the DPA's definition, so the two documents do not conflict and the order-of-precedence clause does not help. Under that definition, the only uncapped data-breach exposure is regulatory fines and penalties. Steiton's largest breach costs remain under the 12-month-fees cap (§12.3) and the consequential-damages exclusion (§12.1). Those costs are guest notification, credit monitoring, forensics, card-brand and PCI assessments, and third-party guest claims. Card brands and payment processors are not 'Supervisory Authorities' under the DPA definition, so their assessments are not covered either. Steiton handles hotel guest and payment-card data, so this is a significant exposure. Only gross negligence, willful misconduct or fraud (§12.4(d)) escapes the cap otherwise. The Agreement runs until June 2028 (Initial Term of 36 months from the June 16, 2025 Go-Live Date). Nothing in the folder cures the gap, and Steiton can still seek an Amendment broadening the carve-out.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "\"Data Protection Losses\" has the meaning given to it in the DPA. ... (c) Data Protection Losses arising from Licensor's breach of its data security obligations under Section 8.2, Section 8.3, Section 9 or the DPA",
+                "reason": "The Agreement shows that the cap carve-out in Section 12.4(c) depends on a term defined only in the DPA. A careful associate would note that cross-reference and might flag it for checking. The Agreement does not show what the definition is. Read alone, the carve-out looks broad and favourable to the client. The actual problem is that the DPA limits 'Data Protection Losses' to regulatory fines and penalties, which leaves notification, credit monitoring, forensic costs, PCI assessments and guest claims under the cap. That narrowing comes only from the DPA, which has not been provided. So the harm to the client cannot be seen from this document alone."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "\"Data Protection Losses\" means fines and penalties imposed on Controller by a Supervisory Authority.",
+                "reason": "This DPA alone shows that 'Data Protection Losses' is narrowly defined as regulatory fines and penalties. It also shows that Section 12.1 obliges Processor to reimburse only those losses. Read in isolation, that is a limited but client-favourable reimbursement right. An associate might note it does not cover notification, forensics, card-brand assessments or guest claims, but nothing here makes that gap worse. The DPA does not mention the Agreement's liability cap or the Section 12.4(c) carve-out that borrows this defined term. It also does not show that Section 1.1 of the Agreement imports this definition. The actual problem, that the cap carve-out lifts the cap only for regulatory fines and leaves the client's main breach exposures capped, depends on the License Agreement, which is not provided."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Guaranty Section 14.1: \"This Guaranty and all claims arising out of or relating to it are governed by and construed in accordance with the laws of the State of Washington...\" Section 14.2: \"Guarantor and Beneficiary each irrevocably submit to the exclusive jurisdiction of the state and federal courts located in King County, Washington...\" By contrast, SLA Section 19.1 chooses \"the laws of the State of New York\" and Section 19.2 gives \"exclusive jurisdiction of the state and federal courts located in New York County, New York.\"",
+            "reason": "The mismatch is present and nothing in the folder cures it. The Guaranty is a separate instrument signed by Holdings and Kaidurt. It is not one of the documents ranked in SLA Section 19.5, which covers Amendments, the Agreement, the DPA, the Quality Agreement and the SOW. The Guaranty also does not adopt or defer to the SLA's governing law or forum. Holdings' liability is \"co-extensive\" with the Licensee's (Section 3.4) and is a guaranty of payment, not of collection (Section 3.1). It also extends to performance obligations (Section 2.2). Under Section 2.4, Holdings may raise the Licensee's defenses, such as the Section 6.3 right to withhold disputed amounts. Those defenses arise under New York-law documents, yet a Washington court applying Washington law would decide them in a King County action. Meanwhile any dispute between the Licensee and Kaidurt must be brought in New York County. Kaidurt can therefore sue the client's parent in Washington while the underlying obligations are litigated in New York. That creates a real risk to the client group of parallel proceedings, inconsistent rulings and duplicated cost. The problem is still actionable. The Guaranty can be amended by a written instrument signed by both parties (Section 16.1). The pending Aldermoor transaction, expected to close in January 2027, gives a natural opportunity to renegotiate the Guaranty, for example under Section 9.3 if there is a successor or an assumption."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SLA §14.2: \"Upon expiration of the Initial Term, this Agreement shall renew automatically for successive renewal terms, each equal to the Renewal Period (each, a \"Renewal Term\"), unless either Party gives the other Party written notice of non-renewal at least ninety (90) days before the end of the then-current term.\" SOW §6.1–6.2: \"Initial Term: 36 months from the Go-Live Date.\" / \"Renewal Period: sixty (60) months.\"",
+            "reason": "The problem is present when the two documents are read together. Under SLA §14.2, the Agreement renews automatically for a term 'equal to the Renewal Period,' and SOW §6.2 sets that period at 60 months, longer than the 36-month Initial Term. SOW §5.6 carries the $486,000 annual subscription fee into each Renewal Term, so one missed 90-day notice binds Steiton, the Licensee, to about $2.43 million more in subscription fees over five years, plus the Messaging Module Fee (Amendment §5.7). The renewal is also tied to Steiton's exclusivity covenant in §3.4. Section 19.5 precedence does not help, because there is no conflict: §14.2 defers to the SOW figure, and neither Amendment No. 1 nor any other document changes it. The problem is still actionable. The Go-Live Date was June 16, 2025 (Certificate §7.1), so the Initial Term ends around June 16, 2028 and the non-renewal notice deadline falls in mid-March 2028. That is well after the latest date in the folder (October 14, 2026). Steiton can still calendar the notice, give non-renewal, or negotiate a shorter renewal period, possibly as part of the pending change-of-control consent discussions.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Upon expiration of the Initial Term, this Agreement shall renew automatically for successive renewal terms, each equal to the Renewal Period (each, a \"Renewal Term\"), unless either Party gives the other Party written notice of non-renewal at least ninety (90) days before the end of the then-current term.",
+                "reason": "The license agreement shows only a standard auto-renewal mechanism with a 90-day non-renewal notice. Both the Initial Term and the Renewal Period are defined by reference to the SOW, and the fee amounts are also set in the SOW. Reading this document alone, an associate cannot tell that the renewal period is 60 months, that it is longer than the 36-month initial term, or that it carries $486,000 a year in fees. Those facts are what make the clause harmful to the client, and they come only from the SOW."
+              },
+              "statement_of_work.md": {
+                "findable": false,
+                "evidence": "6.1 Initial Term: 36 months from the Go-Live Date. 6.2 Renewal Period: sixty (60) months.",
+                "reason": "On its own, the SOW shows a 60-month Renewal Period that is longer than the 36-month Initial Term. Section 5.6 also shows that Renewal Terms carry forward the $486,000 annual fee. An associate might note the unusual length. But the SOW never says how renewal happens: whether it is automatic, whether it needs mutual agreement, or what notice either Party must give to stop it. Those mechanics, including the 90-day non-renewal notice and the rule that each renewal term equals the SOW's Renewal Period, appear only in Section 14.2 of the Agreement. Without that provision, it is not visible that one missed notice would bind the client to five more years of fees. If renewal required consent, the 60-month figure would be harmless."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "SLA §17.2: \"Any merger, consolidation or reorganization of Licensee, whether or not Licensee is the surviving entity, and any sale or other transfer ... of a majority of the equity or voting interests of Licensee or of any direct or indirect parent of Licensee, shall be deemed an assignment requiring Licensor's prior written consent under this Section 17 ... Any assignment or deemed assignment made without such consent is void, and Licensor may terminate this Agreement by written notice to Licensee given within ninety (90) days after Licensor becomes aware of the assignment or deemed assignment.\" Notice letter, second paragraph: \"on October 9, 2026, Steiton Holdings Corp. ... entered into a definitive merger agreement with Aldermoor Lodging Partners, L.P. ... Under that agreement, Aldermoor will acquire all of the outstanding equity of Holdings ... Closing is expected to occur in January 2027 ... The Agreement will continue unaffected.\"",
+            "reason": "The two documents together show the problem. Holdings is Steiton's indirect parent (Guaranty Recital B). Aldermoor's acquisition of all of Holdings' equity by reverse triangular merger is a transfer of a majority of the equity of a direct or indirect parent of Licensee. Under §17.2 that is a deemed assignment requiring Kaidurt's prior written consent. The letter only gives notice. It treats the Agreement as continuing unaffected, and §11.4 says no amendment or waiver is proposed. It never asks for consent, and nothing in the folder shows consent was requested or given. Closing is expected in January 2027, after the latest dated document in the folder (October 14, 2026), so the client can still request consent before closing. Kaidurt may not unreasonably withhold consent. If the deal closes without consent, Kaidurt may treat the deemed assignment as void and terminate the Agreement within 90 days, putting at risk the PMS and messaging platform all twelve hotels depend on. This is a real and actionable problem for Steiton.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Any merger, consolidation or reorganization of Licensee, whether or not Licensee is the surviving entity, and any sale or other transfer (in one transaction or a series of related transactions) of a majority of the equity or voting interests of Licensee or of any direct or indirect parent of Licensee, shall be deemed an assignment requiring Licensor's prior written consent under this Section 17, which consent shall not be unreasonably withheld. Any assignment or deemed assignment made without such consent is void, and Licensor may terminate this Agreement by written notice to Licensee given within ninety (90) days after Licensor becomes aware of the assignment or deemed assignment.",
+                "reason": "This document shows only the general change-of-control clause in Section 17.2. A merger or majority equity sale of Licensee or its parent counts as a deemed assignment that needs Kaidurt's consent, and closing without consent makes it void and allows termination. That is a standard anti-assignment provision. The agreement itself does not name Steiton Holdings Corp. as the parent, does not mention any pending transaction with Aldermoor Lodging Partners, and does not show that consent was missing or never requested. The facts that create the problem all come from the October 14, 2026 notice letter: a signed merger agreement under which the parent's equity will be acquired, closing expected in January 2027, and a letter that only gives notice instead of seeking consent. Without that letter, an associate could note a routine consent requirement but could not see that a triggering deal is underway or that the client faces a real termination risk."
+              },
+              "notice_letter_2026-10-14.md": {
+                "findable": false,
+                "evidence": "We are writing to inform you that on October 9, 2026, Steiton Holdings Corp. (\"Holdings\"), Steiton's parent company, entered into a definitive merger agreement with Aldermoor Lodging Partners, L.P. ... Under that agreement, Aldermoor will acquire all of the outstanding equity of Holdings ... Steiton is not a party to the merger agreement, and its own equity will not be transferred. ... The Agreement will continue unaffected",
+                "reason": "The letter by itself shows that Steiton's parent is being acquired, that closing is expected in January 2027, that the letter only gives notice, and that it neither asks for nor records Kaidurt's consent (Section 11.4 says no amendment or waiver is proposed). What it does not show is that the Agreement has any change-of-control or anti-assignment clause that reaches an indirect parent-level transaction. It never cites Section 17.2. It describes itself as sent under Section 18, the notice provision, and frames the deal as leaving the Licensee entity unchanged. Many license agreements are not triggered by a change of control at the parent level. Whether consent is needed, and whether closing without it would void the deal and allow termination, therefore depends on the text of Section 17.2 in the License Agreement, which is not provided. An associate might suspect the issue and check, but could not confirm from this document alone that there is a problem that harms the client."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.072,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

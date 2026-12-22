@@ -1,0 +1,180 @@
+{
+  "matter_id": "s155-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "DPA Section 9.2: \"Distributor shall defend, indemnify and hold harmless Supplier ... from and against all Losses arising from any Personal Data Breach affecting Supplier Personal Data in Distributor's possession or control, including Supplier Personal Data in the possession or control of any Subprocessor of Distributor, whether or not the Personal Data Breach was caused by any act or omission of Distributor or Distributor Personnel. ... Distributor's obligations under this Section 9.2 shall form part of Section 12 of the Agreement.\" Distribution Agreement Section 13.3: \"The limitations in Section 13.1 and Section 13.2 shall not apply to a party's indemnification obligations under Section 12 ...\"",
+            "reason": "The two documents together create the problem. DPA 9.2 makes Roupan, the client, indemnify Troubil for all Losses from any data breach involving Troubil data in Roupan's or its subprocessors' hands, with no fault required. Those Losses expressly include regulatory fines, notification costs, forensic, call-center and credit-monitoring costs, and settlements. Because 9.2 states that it forms part of Section 12, it falls within the Section 13.3 carve-out from both the 12-month-fees cap and the consequential-damages exclusion. Section 2.3 incorporates the DPA into the Agreement. The Section 2.4 precedence rule is unlikely to help Roupan, because the DPA indemnity adds a further indemnity to Section 12 rather than contradicting the gross-negligence indemnity in Section 12.2. The result is that Roupan alone carries uncapped, no-fault exposure for data incidents, including incidents caused by third parties or subprocessors. This undercuts the otherwise balanced mutual carve-out, which mainly benefited Roupan. Nothing in the folder caps, limits or waives this exposure. The Agreement remains in force, and Roupan's November 2026 letter confirms it will keep complying with the DPA, including through any later Fennick system integration. That makes the exposure live and an issue Roupan can still raise, for example in negotiating the change-of-control consent or an amendment.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Distributor shall defend, indemnify and hold harmless Supplier ... from and against all Losses arising from any Personal Data Breach affecting Supplier Personal Data in Distributor's possession or control ... whether or not the Personal Data Breach was caused by any act or omission of Distributor or Distributor Personnel. ... Distributor's obligations under this Section 9.2 shall form part of Section 12 of the Agreement.",
+                "reason": "On its own, the DPA shows that Roupan gives a broad, no-fault data-breach indemnity covering regulatory fines, notification costs and settlements. It also shows that this indemnity is folded into Section 12 of the Agreement. An associate could see from this that the indemnity is onerous. The flagged problem, however, is that the indemnity is uncapped. That depends on the Distribution Agreement. Section 13.2 sets a 12-month-fees cap. Section 13.3 carves Section 12 indemnities out of that cap. Sections 2.3 and 2.4 govern incorporation and precedence. The DPA says nothing about any liability cap or its exceptions. From the DPA alone, an associate cannot tell that placing the indemnity in Section 12 takes it outside the cap, or that Roupan's exposure is unlimited."
+              },
+              "distribution_agreement.md": {
+                "findable": false,
+                "evidence": "The limitations in Section 13.1 and Section 13.2 shall not apply to a party's indemnification obligations under Section 12, to a party's breach of Section 14, or to Losses arising from a party's fraud, gross negligence or willful misconduct.",
+                "reason": "Read alone, the Distribution Agreement shows a mutual carve-out from the liability cap for all Section 12 indemnities. It also shows that the Ancillary Documents, including the Data Processing Addendum, are incorporated into the Agreement (Section 2.3). Within this document, though, Roupan's only indemnity (Section 12.2) is narrow and covers only gross negligence or willful misconduct. So the carve-out mainly benefits Roupan, since it uncaps Troubil's product-liability, IP and recall indemnities. Nothing here creates a no-fault data-breach indemnity from Roupan, and nothing says any DPA obligation forms part of Section 12. That exposure, and the fact that it falls inside the Section 13.3 carve-out, would only appear from DPA Section 9.2, which has not been provided. An associate reading only this document could not see that Roupan faces unlimited no-fault data-breach liability."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Side Letter §6.1: \"This Side Letter and the Agreement as supplemented by this Side Letter, and all claims and disputes arising out of or relating to them, shall be governed by and construed in accordance with the laws of the State of New York...\"; §6.2: \"Each party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York for any action... arising out of or relating to this Side Letter or the Agreement as supplemented by this Side Letter.\" Distribution Agreement §2.4: \"Accordingly, in the event of any conflict between the Side Letter and this Distribution Agreement, the Side Letter shall prevail.\"",
+            "reason": "The problem is present and still actionable. Distribution Agreement §§20.1–20.2 choose Delaware law and exclusive Delaware courts. Side Letter §6 instead picks New York law and exclusive New York County courts. That clause does not cover only the Side Letter's launch terms; it reaches the whole 'Agreement as supplemented,' and §7.1 makes the Side Letter part of the Agreement. Under §2.4 the Side Letter prevails in any conflict, so the New York choice can displace the Delaware choice for the entire distribution relationship. That pulls Roupan, a Wilmington-based Delaware LLC, into Troubil's home law and forum. At a minimum it leaves two competing exclusive-forum clauses, which invites forum fights and parallel litigation. Nothing in the folder cures or limits this. The 'Except as supplemented' language in §1.2 does not help, because Side Letter §6 is itself a supplement. The Side Letter is part of the operative contract set, and the relationship continues as of November 2026, including the pending Fennick change-of-control, where disputes are plausible. Roupan should still raise and resolve the conflict.",
+            "alone": {
+              "side_letter.md": {
+                "findable": false,
+                "evidence": "This Side Letter and the Agreement as supplemented by this Side Letter, and all claims and disputes arising out of or relating to them, shall be governed by and construed in accordance with the laws of the State of New York ... Each party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York",
+                "reason": "The Side Letter alone shows that Section 6 applies New York law and exclusive New York County jurisdiction to the Side Letter and to the Agreement as supplemented. A reader can see this is Troubil's home state (Rochester, NY), not Roupan's (Wilmington, DE). But the Side Letter never says what law or forum the Distribution Agreement itself chooses. Section 1.2 says only that the Agreement otherwise remains in effect. Nothing in the letter tells the reader whether the Agreement already selects New York, which would make Section 6 merely consistent, or selects Delaware, which would create a conflict. The letter also does not say which document prevails in a conflict. The harm described depends on two things found only in the Agreement: its Delaware choice of law and forum in Sections 20.1 and 20.2, and its precedence clause in Section 2.4. Without them, the displacement of Delaware law and the risk of conflicting forum clauses cannot be established from this document."
+              },
+              "distribution_agreement.md": {
+                "findable": false,
+                "evidence": "Accordingly, in the event of any conflict between the Side Letter and this Distribution Agreement, the Side Letter shall prevail.",
+                "reason": "On its own, this document picks Delaware law and exclusive Delaware courts in Sections 20.1 and 20.2, which suits Roupan as a Wilmington-based Delaware LLC. It also says in Section 2.4 that any Side Letter prevails over the Distribution Agreement. That precedence clause is a general risk, since a Side Letter could override the Delaware provisions. But nothing here shows that the Side Letter actually contains a governing law or forum clause, or that it chooses New York law and New York County courts. The actual conflict, and the harm of moving Roupan into Troubil's home law and forum, depends on Side Letter Section 6, which is not in this document. Reading this document alone, an associate could flag the precedence clause as worth checking but could not identify the governing law mismatch."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Agreement §1.1: \"'Products' means the items listed under the heading \"Products\" in the Order Form.\" Agreement §2.1: \"During the Term, Supplier shall not sell Products directly to veterinary practices in the Territory and shall not appoint any other distributor, agent or reseller to sell Products to Customers in the Territory.\" Order Form §2.1: \"The following items are the Products:\" (lists only the CV7-100 and CVHX-200 analyzers). Order Form §3.1, under the separate heading \"CONSUMABLES\": \"The following ClinaVet reagent rotors are available for purchase by Distributor at the prices set out below (the \"Consumables\")\".",
+            "reason": "Read together, the defined term 'Products' covers only the two analyzers. The reagent rotors sit under a separate 'Consumables' heading with their own pricing, tiers and lead times. Roupan's exclusive appointment and Troubil's bar on direct sales and on other distributors in §2.1 therefore do not reach the rotors, which are the recurring-revenue disposables. Troubil could sell rotors directly to clinics where Roupan placed analyzers, or appoint another rotor distributor in the Territory. Nothing in the folder cures this. Recital A mentions reagent rotors, but recitals are not operative. The Quality Agreement, Side Letter and Order Form all treat 'Products' and 'Consumables' as distinct categories, which confirms the narrow scope rather than fixing it. No Order Form amendment or other document extends exclusivity to Consumables. This hurts Roupan, the distributor, and remains actionable while the Agreement is in force: Roupan can seek an amendment under §21.2, and it has leverage around the pending Change of Control consent and renewal discussions.",
+            "alone": {
+              "distribution_agreement.md": {
+                "findable": false,
+                "evidence": "\"Products\" means the items listed under the heading \"Products\" in the Order Form.",
+                "reason": "This agreement defines 'Products' only by reference to the Order Form's 'Products' heading. Section 2.1 ties both the exclusivity grant and Troubil's direct-sale bar to that defined term. Recital A mentions both analyzers and reagent rotors, which suggests the parties expected rotors to be covered. Nothing here shows that rotors are left out. The agreement alone cannot show what the Order Form lists under that heading, or that rotors sit in a separate 'Consumables' section. An associate could note the general risk of a defined term that depends on another document. The actual gap, that exclusivity does not reach the rotors so Troubil can sell them directly to Roupan's clinics, only appears once the Order Form is read."
+              },
+              "order_form.md": {
+                "findable": false,
+                "evidence": "\"**2.1 Products.** The following items are the Products:\" (listing only CV7-100 and CVHX-200), with the reagent rotors placed separately under \"**3.1 Consumables.** The following ClinaVet reagent rotors are available for purchase by Distributor at the prices set out below (the \"**Consumables**\")\"",
+                "reason": "On its own, the Order Form shows that \"Products\" covers only the two analyzers and that the rotors are a separately defined class called \"Consumables.\" It does not show what rights depend on the term \"Products.\" Nothing in the Order Form grants Roupan exclusivity in the Territory or stops Troubil from selling directly to veterinary practices. It also does not say that the Agreement defines \"Products\" by reference to this heading. Without the Agreement's Section 1.1 definition and its Section 2.1 exclusivity and direct-sale restriction, an associate could not see that the split leaves the rotors outside Roupan's exclusivity. The harm to the client comes from the document that was not provided."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Agreement §16.3: \"Any Change of Control of Distributor shall require the prior written consent of Supplier.\" Agreement §15.2(c) lets Supplier terminate \"immediately, if a Change of Control of Distributor occurs without the consent required by Section 16.3, which the parties agree constitutes a material breach of this Agreement that is not capable of cure.\" Letter ¶2.1–2.2: \"Fennick will acquire 100% of the membership interests of Roupan from Roupan's current members ... The Transaction is expected to close on or about January 29, 2027.\"",
+            "reason": "The problem is present and actionable. Under the Agreement's definition, an acquisition of more than 50% of a party's equity is a Change of Control, so Fennick's purchase of 100% of Roupan's membership interests triggers Supplier's prior-consent right in §16.3. Roupan's letter only informs Troubil of the deal. Its §4 stresses that the contracting entity does not change, but that does not matter, because the definition catches equity sales. The letter never asks for consent, and nothing in the folder records Troubil's consent or waiver. Letter §15.2 confirms nothing in it waives any right. If the deal closes without consent, Troubil gets an immediate termination right under §15.2(c), with no cure period, against its exclusive distributor, Roupan. The latest date in the folder is November 16, 2026, and closing is expected around January 29, 2027. Roupan can therefore still seek Troubil's written consent before closing, or make consent a closing condition with Fennick.",
+            "alone": {
+              "distribution_agreement.md": {
+                "findable": false,
+                "evidence": "Section 16.3: \"Any Change of Control of Distributor shall require the prior written consent of Supplier.\" Section 15.2(c): Supplier may terminate \"immediately, if a Change of Control of Distributor occurs without the consent required by Section 16.3, which the parties agree constitutes a material breach of this Agreement that is not capable of cure.\"",
+                "reason": "The agreement alone shows the general risk to Roupan. Any Change of Control needs Troubil's prior written consent. An unconsented one is an incurable material breach that gives Troubil an immediate termination right. An associate could flag this as a harsh provision. The agreement does not show that any Change of Control is actually pending. The Fennick acquisition of 100% of the membership interests, the January 29, 2027 expected closing, and the fact that Roupan's November 16, 2026 letter informed Troubil without asking for consent all come only from the letter, which is not provided. Without the letter, there is no live problem that consent is being missed on a deal about to close."
+              },
+              "roupan_letter_to_troubil_2026-11-16.md": {
+                "findable": false,
+                "evidence": "\"On November 12, 2026, Roupan's members entered into a Membership Interest Purchase Agreement with Fennick Animal Health Holdings, L.P. ... Under that agreement, Fennick will acquire 100% of the membership interests of Roupan\" and \"The Transaction is a sale of membership interests by Roupan's current members. It is not a sale of Roupan's assets, a merger of Roupan into another entity, or an assignment of any of Roupan's contracts.\"",
+                "reason": "The letter shows half the problem. It confirms a pending 100% change in Roupan's ownership with closing expected around January 29, 2027. It is framed as notice only and does not ask for consent. Section 15.2 says it waives nothing. The other half is missing. Nothing in the letter says the Agreement requires Troubil's prior written consent to a Change of Control (Section 16.3). Nothing says closing without consent is a material breach allowing immediate termination with no cure (Section 15.2(c)). The letter cites many Agreement sections but never 16.3 or 15.2(c). Its stress that the deal is 'not an assignment' could make an associate suspicious, but it does not show that a consent right exists or that the client would be harmed. That depends on the Distribution Agreement's terms, which are not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 3.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive five (5) year Renewal Terms (each, a \"Renewal Term\"), unless either party gives the other written notice of non-renewal during the fifteen (15) day period ending one hundred twenty (120) days before the expiration of the Initial Term or the then-current Renewal Term, as applicable.\"",
+            "reason": "The clause appears in Section 3.2 exactly as described. Under Section 3.1 the Initial Term runs three years from April 1, 2025, so it ends about March 31, 2028. The only non-renewal window is therefore roughly mid-November to early December 2027. The latest date in the folder is November 16, 2026, so that window has not opened yet and the issue is still actionable. Roupan should calendar the window or seek an amendment. If Roupan misses the window, it is bound for a five-year Renewal Term. Under Sections 3.3 and 8.3, that term carries forward the Agreement's terms and the final-year Minimum Purchase Commitment (110 units in Contract Year 3 under Order Form Section 4.1) unless the parties agree otherwise in writing. Section 15 gives Roupan no termination for convenience; its only exits are for cause, insolvency, force majeure and Supplier delivery failures under Section 15.3. Nothing in the Ancillary Documents changes the renewal mechanics. The Side Letter changes governing law and forum only, and the pending Fennick transaction does not change Section 3.2. The clause binds both parties alike, but the risk falls mainly on Roupan as the party carrying the purchase commitment."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 1.1: \"'Affiliate' means ... and, in the case of Supplier only, also includes any entity with which Supplier has a distribution, licensing or co-marketing arrangement for veterinary diagnostic products.\" Section 16.1: \"Neither party may assign, delegate or otherwise transfer this Agreement or any of its rights or obligations under this Agreement ... without the prior written consent of the other party, except to an Affiliate.\"",
+            "reason": "Section 16.1 looks mutual, but it relies on the one-sided Affiliate definition. Roupan's carve-out covers only true common-control entities. Troubil's carve-out also covers any entity it has a veterinary diagnostic distribution, licensing or co-marketing arrangement with. Troubil can therefore assign the whole Agreement without Roupan's consent to one of its other distributors, possibly a direct competitor of Roupan. That includes Supplier's rights over Roupan's exclusive appointment, its reports, its Customer data under Sections 4.6, 10.3 and 18.2, and its Confidential Information. The only conditions are a notice within 10 Business Days after the assignment and a written assumption by the assignee. Neither gives Roupan any veto. The same expanded definition widens Section 14.3, which lets Confidential Information be disclosed to Affiliates, and Section 12.1, which defines who Supplier indemnifies. No Ancillary Document fixes this. The Side Letter and the other schedules do not address assignment or the Affiliate definition, and Roupan's November 2026 letter states that it changes nothing. The Agreement is in force and runs to at least March 2028. This is a live risk Roupan can raise, for example by seeking an amendment while Troubil's consent to Roupan's own pending Change of Control is being negotiated."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.077,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

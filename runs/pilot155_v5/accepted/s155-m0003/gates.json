@@ -1,0 +1,162 @@
+{
+  "matter_id": "s155-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 8,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Parent Guaranty §9.1: \"This Guaranty, and any claim, controversy or dispute arising out of or relating to this Guaranty or the Guaranteed Obligations ... is governed by ... the laws of the State of Delaware\"; §9.2: \"Guarantor and Customer each irrevocably submits to the exclusive jurisdiction of the courts of the State of Delaware ... for any action or proceeding arising out of or relating to this Guaranty or the Guaranteed Obligations, and agrees that all such actions and proceedings shall be brought and determined only in those courts.\" Supply Agreement §19.1 says the Agreement and any dispute relating to it is \"governed by ... the laws of the State of New York\". §19.2 says each Party submits \"to the exclusive jurisdiction of the state and federal courts located in New York County, New York.\"",
+            "reason": "The Guaranteed Obligations are Supplier's obligations under the Supply Agreement. The Guaranty extends Delaware law and exclusive Delaware jurisdiction to any dispute \"relating to ... the Guaranteed Obligations.\" The Supply Agreement sends disputes over those same obligations exclusively to New York courts under New York law. The Guaranty is a separate instrument with its own Section 9. It is not listed in the Supply Agreement's order of precedence in §2.3, and nothing in either document reconciles the two clauses. The burden falls on Customer, our client. A dispute over Supplier's breach would have to be litigated against Supplier in New York and against Guarantor in Delaware. Guaranty §2.5 ties Guarantor's liability to Supplier's liability under the Supply Agreement, so Guarantor can contest Supplier's underlying liability again in the second forum, possibly under different law. That creates a risk of inconsistent results and duplicated cost. The Guaranty's no-exhaustion and independent-obligation provisions (§§3.3, 3.4) let Customer sue Guarantor alone, but they do not cure the forum split when Supplier's liability is contested. No document cures, limits or waives the conflict. The client can still act on it, for example by seeking an amendment to align the Guaranty's Section 9 with New York, or by planning its litigation around the split.",
+            "alone": {
+              "parent_guaranty.md": {
+                "findable": false,
+                "evidence": "This Guaranty, and any claim, controversy or dispute arising out of or relating to this Guaranty or the Guaranteed Obligations ... is governed by and shall be construed in accordance with the laws of the State of Delaware ... Guarantor and Customer each irrevocably submits to the exclusive jurisdiction of the courts of the State of Delaware ... for any action or proceeding arising out of or relating to this Guaranty or the Guaranteed Obligations",
+                "reason": "On its own, the Guaranty shows that Section 9 picks Delaware law and exclusive Delaware courts. That choice reaches disputes over the Guaranteed Obligations, meaning Supplier's obligations under the Supply Agreement. Section 2.5 also ties Guarantor's liability to Supplier's liability under the Supply Agreement. A New York-based client choosing Delaware is not a defect by itself. The Guaranty never says what law or forum the Supply Agreement uses, and it nowhere cites Supply Agreement Sections 19.1, 19.2 or 2.3. The actual problem is the split: claims against Supplier must go to New York County under New York law, while claims against Guarantor must go to Delaware under Delaware law. That split only appears once you see the Supply Agreement's New York clauses. An associate reading only this document could not see the mismatch or the risk of split proceedings."
+              },
+              "broulav_brouvais_supply_agreement.md": {
+                "findable": false,
+                "evidence": "19.1 ... governed by and shall be construed in accordance with the laws of the State of New York ... 19.2 Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York ... 20.1 ... Supplier shall cause its parent company, Brouvais Group Holdings, Inc., to execute and deliver to Customer a guaranty of Supplier's obligations under this Agreement in form acceptable to Customer (the \"Parent Guaranty\").",
+                "reason": "The Supply Agreement shows only one side of the conflict. It chooses New York law and New York County exclusive jurisdiction for disputes under it (19.1, 19.2). It requires a Parent Guaranty in a form acceptable to Customer (20.1). It leaves the Guaranty out of the order of precedence in 2.3. Nothing here says the Guaranty picks Delaware law or Delaware courts. If anything, the 'form acceptable to Customer' wording suggests the Guaranty would be drafted to match. The Delaware choice of law and exclusive Delaware forum, which create the split proceedings and the risk of relitigation, appear only in the Guaranty. A reader of this document alone could at most note that it is generally prudent to align the Guaranty's terms. They could not see an actual conflict that harms the client."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Supply Agreement Section 12.3(c): \"The exclusions and limitations in Sections 12.1 and 12.2 do not apply to: ... (c) Supplier's liability arising from a Security Incident.\" First Amendment Section 2.2: \"Section 1.15 of the Agreement is deleted in its entirety and replaced with the following: 1.15 'Security Incident' means any unauthorized acquisition of Student Data resulting from Supplier's gross negligence or willful misconduct.\"",
+            "reason": "The problem is present and hurts the client. Read alone, Section 12.3(c) lifts the 12-month fee cap in Section 12.2 for any unauthorized access to, acquisition of or disclosure of Student Data held by Supplier or its Subprocessors. The First Amendment is an Amendment that ranks first under Section 2.3. It narrows 'Security Incident' to unauthorized acquisition caused by Supplier's gross negligence or willful misconduct. That conduct is already uncapped under Section 12.3(b), so the data-breach carve-out now adds nothing. Ordinary negligent breaches, including Subprocessor breaches, and mere access or disclosure without acquisition now fall back under the 12-month fee cap. At about $14 per Vehicle per month plus hardware, that cap is modest against breach costs. The narrower definition also cuts back Supplier's duty in Section 10.5 to reimburse notification costs and its duty in DPA Section 8 to notify Customer, since both depend on a 'Security Incident.' Nothing in the folder cures or limits this. The First Amendment's recitals describe the changes only as definitional refinements, and Section 9.1 ratifies the Agreement as amended. This is not a lapsed window. It is a continuing allocation of risk for future breaches that the client should raise and renegotiate, so it remains actionable.",
+            "alone": {
+              "broulav_brouvais_supply_agreement.md": {
+                "findable": false,
+                "evidence": "1.15 \"Security Incident\" means any unauthorized access to, acquisition of or disclosure of Student Data in the possession of Supplier or its Subprocessors. ... 12.3 The exclusions and limitations in Sections 12.1 and 12.2 do not apply to: ... (c) Supplier's liability arising from a Security Incident;",
+                "reason": "Read alone, the Supply Agreement protects the client well. Security Incident is defined broadly in Section 1.15 to cover any unauthorized access, acquisition or disclosure of Student Data, including at Subprocessors. Section 12.3(c) removes all such liability from the 12-month fee cap, separately from the gross negligence and willful misconduct carve-out in 12.3(b). The problem depends entirely on the First Amendment, which narrows the definition to acquisitions caused by gross negligence or willful misconduct and, under Section 2.3, takes precedence. That narrowing is what makes 12.3(c) redundant and puts ordinary negligent breaches under the cap. The amendment is not in this document, so an associate reading only this agreement would see full uncapped data-breach protection and no harm to the client."
+              },
+              "first_amendment.md": {
+                "findable": false,
+                "evidence": "2.2 Security Incident. Section 1.15 of the Agreement is deleted in its entirety and replaced with the following: > 1.15 \"Security Incident\" means any unauthorized acquisition of Student Data resulting from Supplier's gross negligence or willful misconduct.",
+                "reason": "The Amendment alone shows that 'Security Incident' is redefined to cover only unauthorized acquisition of Student Data caused by Supplier's gross negligence or willful misconduct. A careful reader would see this as an unusually narrow, supplier-favorable definition. The Amendment does not show the original Section 1.15 wording, which covered access, acquisition or disclosure, including at Subprocessors. It also does not show the liability cap in Section 12.2, the Security Incident carve-out in Section 12.3(c), the separate gross negligence and willful misconduct carve-out in Section 12.3(b), or the precedence clause in Section 2.3. Those Supply Agreement provisions are what make the problem real: the data-breach carve-out becomes redundant, and ordinary negligent breaches fall under the 12-month fee cap. Without them, an associate cannot see that the change wipes out the client's uncapped data-breach protection. The Amendment presents the change as a definitional refinement and never mentions liability."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 3.2: \"At the end of the Initial Term, this Agreement shall renew automatically for successive five (5) year Renewal Terms ... unless either Party delivers written notice of non-renewal to the other Party during the thirty (30) day period ending one hundred eighty (180) days before the expiration of the Initial Term or the then-current Renewal Term. A notice of non-renewal delivered before or after that period shall be of no effect. The terms of this Agreement, including the Fees then in effect, shall continue to apply during each Renewal Term.\"",
+            "reason": "The clause is in Section 3.2 as described, and it works against Broulav. A three-year Initial Term (from July 1, 2025) rolls into five-year Renewal Terms, longer than the original term. The only exit is a 30-day window ending 180 days before expiry, which for the Initial Term is roughly early December 2027 to early January 2028. Any notice outside that window is expressly void. The Fees then in effect carry forward, so there is no price reset in Customer's favor, and Supplier keeps its Section 6.4 annual price-adjustment mechanism. Section 2.1 imposes no minimum purchase obligation, which softens the 'locked into purchases' point. Even so, Customer stays bound for five more years to the Agreement's terms, including the platform subscription structure, the Supplier-favorable Permitted Transfer and assignment terms, and Fees with no reset. Its only other exits are breach, insolvency or chronic service failure. None of the other documents changes Section 3.2: the First Amendment leaves it untouched, and the pricing side letter expressly does not amend the Agreement. The latest date in the folder is June 26, 2026, before the window opens. The issue is therefore live and actionable: Customer can calendar the window or negotiate an Amendment to shorten the renewal term or widen the notice period."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 1.13: \"'Permitted Transfer' means an assignment or transfer of this Agreement by Supplier (a) to an Affiliate of Supplier; (b) to a person that acquires all or substantially all of the assets of Supplier's business line that manufactures or supplies the Products; or (c) to any other person that assumes Supplier's obligations in writing.\" Section 17.2: \"Customer shall not assign or transfer this Agreement ... without the prior written consent of Supplier. Supplier may assign or transfer this Agreement, in whole or in part, without Customer's consent in connection with a Permitted Transfer, and shall give Customer written notice of the assignment within thirty (30) days after it becomes effective.\"",
+            "reason": "The problem is present when the two sections are read together. Clause (c) of the Permitted Transfer definition swallows the consent requirement. Supplier can assign to anyone, including a competing student transportation operator, as long as that person assumes Supplier's obligations in writing. Customer only learns of it after the fact, through notice given within 30 days after the transfer takes effect. Customer itself cannot assign without Supplier's consent, so the restriction is one-sided. The assignee would host Customer Data, including Student Data, route plans and District Contract information, and would control equipment supply. Nothing in the folder cures this. The First Amendment does not touch Sections 1.13 or 17.2. The DPA's subprocessor-objection right does not cover assignment of the Agreement itself. The Parent Guaranty (Section 3.2(g)) keeps the guarantor liable after a permitted assignment, but that only protects credit. It does not address competitor or data-control risk. The Agreement is in its initial term with a five-year auto-renewal, so the issue remains live. Customer can still act on it by negotiating an Amendment."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Supply Agreement §6.4: \"Customer may object to any increase stated in a Price Adjustment Notice by written notice to Supplier delivered within thirty (30) days after its receipt of the Price Adjustment Notice... Any increase stated in a Price Adjustment Notice to which Customer does not object within that period shall be deemed accepted and shall take effect on the date stated in the Price Adjustment Notice.\" Side letter ¶1.1: \"The Notice was delivered by email on February 9, 2026\". Side letter ¶2.1: \"Customer delivered to Supplier an objection letter dated March 27, 2026\".",
+            "reason": "February 9, 2026 was a Monday, so under §18.2(d) the emailed Notice was deemed received that day. The 30-day objection window under §6.4 therefore closed on March 11, 2026. Customer's objection dated March 27, 2026 came about 16 days late. That lets Supplier argue the 8.5% increase on camera units and RFID readers was deemed accepted from April 1, 2026, which would make the accumulating Differential payable. The side letter does not cure this. It is expressly not an Amendment (¶9.1), and it only reserves each Party's rights and defenses (¶6.1). It also contemplates that, if the Interim Period ends by notice under ¶8.1(c), rights will be determined under the Agreement, where the late objection is a weakness for Customer. Customer has not accepted the increase: it continues to dispute it (¶2.3) and is paying pre-adjustment prices without prejudice (¶3.3). The Interim Period remains open and the matter is unresolved as of the latest dates in the folder. The issue is therefore a live exposure Customer needs to address, for example by arguing waiver or estoppel from Supplier's conduct or by negotiating a settlement. It is not settled history.",
+            "alone": {
+              "broulav_brouvais_supply_agreement.md": {
+                "findable": false,
+                "evidence": "Customer may object to any increase stated in a Price Adjustment Notice by written notice to Supplier delivered within thirty (30) days after its receipt of the Price Adjustment Notice. ... Any increase stated in a Price Adjustment Notice to which Customer does not object within that period shall be deemed accepted and shall take effect on the date stated in the Price Adjustment Notice.",
+                "reason": "The Supply Agreement sets out the mechanism. Section 6.4 gives a 30-day objection window and deems any increase accepted if no timely objection is made. Section 18.2 treats an email notice as received when sent on a Business Day. From this alone, an associate could see a general risk: a missed window means a deemed acceptance. The agreement does not contain any of the facts that create the actual problem. It does not mention the February 9, 2026 emailed notice, the 8.5% increase on camera units and RFID readers, or the March 27, 2026 objection letter. Without those dates, nobody can work out that the window closed March 11 or that the objection was 16 days late. The concrete harm to the client depends entirely on the side letter."
+              },
+              "pricing_side_letter.md": {
+                "findable": false,
+                "evidence": "The Notice was delivered by email on February 9, 2026... Customer delivered to Supplier an objection letter dated March 27, 2026 (the \"Objection Letter\")... Customer continues to dispute the Proposed Increase and has not accepted it.",
+                "reason": "The side letter gives the key dates. The Notice was emailed February 9, 2026, and the Objection Letter is dated March 27, 2026, about 46 days later. It also shows the client still disputes the increase and that rights are reserved. It does not state any objection deadline. It does not say that an increase not objected to in time is deemed accepted, or how an email notice is deemed received. Those rules are in Supply Agreement Sections 6.4 and 18.2, which I have not been given. Reading this letter alone, an associate would see a gap of about seven weeks but could not tell whether the objection was late or what follows if it was. The letter treats the objection as a live dispute, with the Interim Period, the escalation process and the reservation of rights. The 30-day window and the deemed-acceptance result come only from the other document."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.072,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
