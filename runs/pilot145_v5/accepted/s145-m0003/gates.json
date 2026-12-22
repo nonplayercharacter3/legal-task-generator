@@ -1,0 +1,174 @@
+{
+  "matter_id": "s145-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 6,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "APA §9.1: \"the Fundamental Representations survive until the date that is 6 years after the Closing Date. For the avoidance of any ambiguity as to scope, the Fundamental Representations include Section 4.9 (Intellectual Property).\" APA §12.10: \"this Agreement shall control over the other Transaction Documents, except that the IP Assignment Agreement shall control as to the Assigned IP.\" IP Assignment Agreement §4.1: \"All representations and warranties of Assignor regarding the Assigned IP, including those in Section 3, shall survive the Assignment Date for six (6) months and shall then expire. No claim for breach of any such representation or warranty may be brought after that expiration...\"",
+            "reason": "The problem is present and hurts Sokour, which as Buyer/Assignee is the party that would bring IP warranty claims. Zenil is both Seller and Assignor. IP Assignment §4.1 is not confined to its own Section 3 warranties: it covers \"all representations and warranties of Assignor regarding the Assigned IP\". That wording reaches Zenil's APA §4.9 representations. APA §12.10 makes the IP Assignment Agreement control \"as to the Assigned IP.\" Read together, the six-month survival can displace the six-year Fundamental Representation survival in APA §9.1. That would cut off IP warranty claims on February 28, 2027. Nothing in either document cures this. The \"avoidance of ambiguity\" sentence in §9.1 only confirms that §4.9 is a Fundamental Representation. It does not override the precedence carve-out. The latest date in the folder is November 20, 2026, so the six-month window is still open. Sokour can still act by seeking a clarifying amendment or by asserting any known IP claims in writing before expiry. The issue is therefore still actionable.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "12.10 Order of Precedence. In the event of any conflict or inconsistency between this Agreement and any other Transaction Document, this Agreement shall control over the other Transaction Documents, except that the IP Assignment Agreement shall control as to the Assigned IP.",
+                "reason": "Read alone, the APA shows that Section 4.9 (Intellectual Property) is a Fundamental Representation surviving 6 years under Section 9.1, which it states twice. It also shows that Section 12.10 gives the IP Assignment Agreement precedence as to the Assigned IP. A careful associate could flag this carve-out as a drafting risk to check. But the APA does not state what the IP Assignment Agreement says about survival. Nothing in this document shows a six-month survival period, any conflict with the six-year period, or a February 28, 2027 cutoff. The harm to Sokour, the six-year IP survival being cut to six months, only becomes visible from Section 4 of the IP Assignment Agreement, which is not provided. On its own, this document supports the opposite reading: IP claims survive 6 years."
+              },
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "All representations and warranties of Assignor regarding the Assigned IP, including those in Section 3, shall survive the Assignment Date for six (6) months and shall then expire.",
+                "reason": "This document shows a six-month survival period for IP representations. Its wording ('all representations and warranties ... regarding the Assigned IP, including those in Section 3') is broad enough that an associate might wonder whether it reaches reps made elsewhere. It does not show the core of the issue. It never says that the APA's Section 4.9 IP reps are Fundamental Representations surviving six years. It also contains no precedence clause making this agreement control 'as to the Assigned IP'. Those terms appear only in the APA (Sections 9.1 and 12.10). Read alone, the six-month period looks like a short survival term for this agreement's own warranties, possibly backed by longer APA protection. It does not show that the client's six-year indemnity coverage is actually cut down. The harm depends on the APA, which is not provided."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "APA §2.5(b): \"Buyer may object to the calculation of the Advance Ticket Receipts in the Closing Statement by delivering a written notice of objection to Seller (an \"Objection Notice\") within forty-five (45) days after Seller delivers the Closing Statement... If Buyer does not deliver an Objection Notice within that period, the Closing Statement shall be final and binding on the Parties.\" Board Consent Recital 2.4: \"Seller delivered the Closing Statement to the Company on September 28, 2026, by email to the Company's General Counsel with a copy by overnight courier.\" Resolution 2, in a consent dated November 20, 2026, directs that the Objection Notice be delivered \"within five (5) Business Days after the date of this consent.\"",
+            "reason": "The problem only shows when the two documents are read together. The APA sets the 45-day objection window but no delivery date. The board consent gives the delivery date but not the window. Forty-five days from September 28, 2026 is November 12, 2026. The board did not authorize the Objection Notice until November 20, and set delivery for up to five Business Days after that, so the objection will be late. Under §2.5(b), the Closing Statement then becomes final and binding. That fixes Advance Ticket Receipts at $3,962,400, which means Sokour owes Seller $252,600 instead of recovering about $473,900, a swing of about $726,500. §9.7(c) carves the §2.5 determination out of indemnification, which blocks a fallback claim there. Nothing in the folder cures the lapse: there is no extension, no waiver by Seller, and no earlier objection. The point is still actionable for Sokour, the Buyer. Sokour has not accepted the result. Recital 2.7 states it \"has not accepted the Closing Statement and has made no payment to Seller,\" and the board formally disputes the calculation. The firm should flag that the planned objection is untimely and address the risk, for example by seeking Seller's agreement or a waiver, or by testing whether delivery was effective under §12.2.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Buyer may object to the calculation of the Advance Ticket Receipts in the Closing Statement by delivering a written notice of objection to Seller (an \"Objection Notice\") within forty-five (45) days after Seller delivers the Closing Statement. ... If Buyer does not deliver an Objection Notice within that period, the Closing Statement shall be final and binding on the Parties.",
+                "reason": "The APA by itself sets out the 45-day objection window in Section 2.5(b) and the consequence of missing it: the Closing Statement becomes final and binding. It also says Seller must deliver the Closing Statement within 30 days after the August 31, 2026 Closing. It does not show when Seller actually delivered the Closing Statement (September 28, 2026). It also does not show that Buyer disputes the advance ticket receipts deduction or when Buyer moved to object (the November 20, 2026 board consent). Without the delivery date and the date of the intended objection, an associate reading only the APA cannot tell that the deadline (November 12, 2026) has passed or that Buyer's objection is late. The APA shows only a deadline mechanism, not a missed deadline."
+              },
+              "sokour_board_consent.md": {
+                "findable": false,
+                "evidence": "\"Seller delivered the Closing Statement to the Company on September 28, 2026, by email to the Company's General Counsel with a copy by overnight courier.\" and \"the Objection Notice shall be delivered to Seller ... within five (5) Business Days after the date of this consent\" (consent dated November 20, 2026).",
+                "reason": "The consent gives the delivery date of the Closing Statement (September 28, 2026), the consent date (November 20, 2026) and a further five-Business-Day delivery period, so the objection would go out roughly 53 to 60 days after delivery. It also shows the Company has not accepted the Closing Statement. It does not state how long Section 2.5(b) gives Buyer to object, and it does not say that a missed deadline makes the Closing Statement final and binding. Nothing in it suggests the board thought the window had closed. Without the 45-day period and its consequence from the Purchase Agreement, an associate reading only this document cannot tell that the authorized objection is late or that the Company has lost its dispute."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Disclosure Schedule, Schedule 4.7(a), item 1: \"Promoter may not assign the agreement, whether voluntarily, by operation of law, by merger, or by sale of all or substantially all of Promoter's assets, without the prior written consent of Venue Operator. If Promoter assigns the agreement without that consent, Venue Operator may terminate the agreement by written notice to Promoter.\" Preliminary Statement 4: \"Any matter disclosed in any section or subsection of this Disclosure Schedule is deemed disclosed for purposes of every other section ... It qualifies each representation and warranty of Seller in the Agreement, whether or not ... a specific cross-reference appears.\" APA Section 4.4: \"Except for the consents listed in Annex B, no consent ... of or to any Person, including ... any counterparty to an Assigned Contract, is required ...\" APA Annex B lists only: \"Written consent of Pulsefare Ticketing Services, LLC ...\"",
+            "reason": "The issue is present and still actionable. The APA makes the Larkspur agreement an Assigned Contract under Section 2.1(b). Under the schedule, that agreement cannot be assigned by an asset sale without Venue Operator's consent. Despite this, Annex B lists only the Pulsefare consent. As a result, neither the Section 3.2(e) closing delivery nor the Section 7.2(c) condition required the Larkspur consent. Closing took place on August 31, 2026, so the Larkspur Pavilion contract, the business's key exclusive venue, passed to Buyer without consent and can be terminated by Venue Operator. Seller does take on the risk of an inaccurate Section 4.4 rep under the Section 9.2(a) indemnity. However, the schedule's blanket cross-qualification lets Seller argue that disclosing the anti-assignment clause qualified Section 4.4. That would leave Sokour without a remedy if Larkspur terminates. The folder shows no cure. The November 20, 2026 board consent notes that Pulsefare consented but says nothing about a Larkspur consent or waiver. Nothing shows Larkspur terminated or that Sokour accepted the result. The 18-month survival period for general reps still runs. Sokour can therefore still seek Larkspur's consent or ratification and preserve an indemnity claim, or a Section 6.7 further-assurances claim, against Seller.",
+            "alone": {
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Assignment: Promoter may not assign the agreement, whether voluntarily, by operation of law, by merger, or by sale of all or substantially all of Promoter's assets, without the prior written consent of Venue Operator. If Promoter assigns the agreement without that consent, Venue Operator may terminate the agreement by written notice to Promoter.",
+                "reason": "On its own, the schedule shows that the Larkspur agreement needs Venue Operator consent to be assigned in an asset sale, and that Venue Operator can terminate if it is assigned without consent. It also shows the cross-qualification language in Preliminary Statement 4. An associate would therefore see that a consent is needed. The schedule does not show whether that consent is a problem. Nothing in it says the Larkspur agreement is an Assigned Contract under Section 2.1(b). It also does not show that Section 4.4 and Annex B list only the Pulsefare consent, or that the Section 7.2(c) closing condition and the covenants leave the Larkspur consent out. Those facts are in the APA. Without them, the consent could just as easily be covered by an APA condition or covenant, which would make it routine. The gap that hurts the client, a required consent that no closing condition or covenant addresses, only appears when the schedule is read with the APA."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Recital A: \"promoting shows at an amphitheater under an exclusive promotion arrangement\"; Annex B lists only: \"Written consent of Pulsefare Ticketing Services, LLC to the assignment by Seller to Buyer of the ticketing services agreement...\"",
+                "reason": "The APA alone shows that the Business includes an exclusive amphitheater promotion arrangement. It shows that Section 2.1(b) assigns every contract listed on Schedule 4.7(a). It shows that Section 4.4 says no consent is needed beyond Annex B, that Annex B lists only the Pulsefare consent, and that Section 7.2(c) conditions closing only on Annex B consents. A careful associate might wonder whether the amphitheater contract needs venue consent. But the APA does not identify the Larkspur agreement, does not say it is listed on Schedule 4.7(a), and does not say it bars assignment, including by sale of substantially all assets, without Venue Operator consent or gives a termination right. It also does not include the Disclosure Schedule preamble that makes each disclosure qualify every representation. On its face, Section 4.4 is a clean Seller representation that would protect Sokour through indemnity. The missing consent and the loss of the Section 4.4 remedy both depend on the Disclosure Schedule, which was not provided."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "IP Assignment Agreement Section 9.1: \"This Agreement, and all claims and causes of action arising out of or relating to this Agreement or the Assigned IP, are governed by and shall be construed in accordance with the laws of the State of Delaware...\" Section 9.2: \"Any legal suit, action or proceeding arising out of or relating to this Agreement or the Assigned IP shall be instituted exclusively in the Court of Chancery of the State of Delaware...\" APA Section 12.9(a): \"Any legal suit, action or proceeding arising out of or relating to this Agreement, the other Transaction Documents or the transactions contemplated by them shall be instituted exclusively in the state or federal courts located in New York County, New York.\" APA Section 12.10: \"...this Agreement shall control over the other Transaction Documents, except that the IP Assignment Agreement shall control as to the Assigned IP.\"",
+            "reason": "The two documents set conflicting exclusive forums and governing laws for the same subject matter. The APA's New York clauses expressly reach the other Transaction Documents and the transactions they contemplate, which includes the IP Assignment Agreement. The IP Assignment Agreement sends all claims relating to it or the Assigned IP exclusively to Delaware under Delaware law. The APA's order-of-precedence clause does not settle the conflict in New York's favour. It makes the IP Assignment Agreement control 'as to the Assigned IP', so arguably Delaware governs any IP piece of a claim. Sokour, as Buyer and indemnified party, would bring a Section 9.2 indemnity claim that combines a Section 4.9 IP breach (a Fundamental Representation with 6-year survival) with other breaches. Seller could use the conflict to split that claim across two forums, or to fight over which forum applies, with a risk of inconsistent rulings. Nothing in the folder cures or waives the conflict. The matter is set at the latest folder date, November 20, 2026. Survival periods remain open: the IP Assignment Agreement's 6-month survival runs to February 28, 2027, and the APA's runs 6 years. The parties can still amend the documents under Section 10.3. The problem is therefore present and actionable for the client.",
+            "alone": {
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement, and all claims and causes of action arising out of or relating to this Agreement or the Assigned IP, are governed by and shall be construed in accordance with the laws of the State of Delaware... Any legal suit, action or proceeding arising out of or relating to this Agreement or the Assigned IP shall be instituted exclusively in the Court of Chancery of the State of Delaware...",
+                "reason": "On its own, this document has an ordinary Delaware governing-law clause and an ordinary exclusive Delaware forum clause. A New York client agreeing to Delaware law and forum is common and is not a defect by itself. The problem only appears next to the APA, which this document does not contain. Specifically, it depends on: (1) APA Sections 12.8 and 12.9 choosing New York law and exclusive New York County courts; (2) APA Section 12.10 making this Agreement control as to the Assigned IP; and (3) indemnity claims under APA Section 4.9 being combined with other breaches. This document mentions the Purchase Agreement but does not state its governing law, forum or precedence terms. An associate reading only this document could not see the conflict between exclusive forums."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"In the event of any conflict or inconsistency between this Agreement and any other Transaction Document, this Agreement shall control over the other Transaction Documents, except that the IP Assignment Agreement shall control as to the Assigned IP.\" (Section 12.10); see also Sections 12.8 (New York law) and 12.9(a) (exclusive New York County forum).",
+                "reason": "Read alone, the APA chooses New York law and the exclusive jurisdiction of the New York County courts. Section 12.10 lets the IP Assignment Agreement override the APA as to the Assigned IP. A careful associate could note that this carve-out leaves room for a conflict. Nothing in the APA, however, shows that the IP Assignment Agreement actually chooses a different law or forum. The Delaware law and Court of Chancery provisions sit in Section 9 of the IP Assignment Agreement, which was not provided. Without that document there is no conflict between two exclusive forums or two governing laws to identify. There is also no basis to conclude that a combined indemnity claim, including one for a Section 4.9 breach, would face split forums and the risk of inconsistent rulings. The core of the problem therefore depends on the unseen document."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Buyer may not assign this Agreement or any of its rights or obligations under it without the prior written consent of Seller. Seller may assign this Agreement or any of its rights or obligations under it to any Person without the consent of Buyer.",
+            "reason": "Section 12.5 is one-sided against Sokour (Buyer). Seller may assign any of its rights or obligations to any Person without Buyer's consent. Nothing in Section 12.5 or elsewhere in the APA keeps Seller liable after it assigns. Those obligations include its Article IX indemnity (cap of $5,775,000 and Purchase Price exposure for Fundamental Representations), its Section 6.6 non-compete and non-solicit, and its rights in the escrow under Section 9.6. No other document in the folder cures this. The IP Assignment Agreement's assignment clause benefits Assignee only and does not cover the APA. The matter is post-closing (board consent dated November 20, 2026), but the indemnity and covenant periods run for years and Seller has not yet assigned. The risk is therefore live and actionable: Sokour could seek an amendment under Section 12.7 requiring its consent or keeping Seller liable after any assignment."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.092,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
