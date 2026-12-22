@@ -1,0 +1,182 @@
+{
+  "matter_id": "s144-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 5,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 12.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive five (5) year Renewal Terms (each, a \"Renewal Term\"). It shall not renew if Licensee delivers to Licensor written notice of non-renewal no earlier than one hundred twenty (120) days, and no later than ninety (90) days, before the expiration of the Initial Term or the then-current Renewal Term.\" Term Sheet §15.2: \"After the Initial Term, the License Agreement will continue for one-year renewal terms.\"",
+            "reason": "The problem is present and still actionable. Section 12.2 renews the Agreement automatically for five-year Renewal Terms, while the term sheet agreed one-year renewals. The provision is also one-sided. Licensee (the client) can escape renewal only through a 30-day window, from 120 to 90 days before expiry. Licensor needs only to give notice at least 90 days before expiry, with no opening date. The term sheet gave either party a simple notice 'at least ninety (90) days' before expiry. The Initial Term runs three years from May 1, 2025, so it expires around May 1, 2028, and Licensee's window falls roughly from early January to early February 2028. Amendment No. 1 (October 6, 2026) does not change Section 12.2 and reserves all rights. If Licensee misses the window, it is locked into five more years of $4,850 per Facility per month across seven Facilities. That exposure is made worse by the Section 4.5 exclusivity covenant and Licensor's Section 6.8 right to raise fees at renewal. The latest date in the folder is October 6, 2026, so the window has not opened or closed. The client can still renegotiate the clause through an amendment, or calendar and use the window."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 4.5: \"During the Term, Licensee and its Affiliates shall not license, purchase, subscribe to, develop, deploy or use, anywhere in the Territory, any software product or service, other than the Software, that has substantially similar functionality to the Software, including software for laundry plant production management, linen inventory tracking or delivery route planning and optimization.\" Section 1.20: \"'Territory' means the entire world.\" Section 1.2 defines Affiliate as any entity that \"directly or indirectly controls, is controlled by, or is under common control with that Party.\"",
+            "reason": "The obligation falls on Rilesk, the client, and on every Affiliate. Read with the worldwide Territory and the broad Affiliate definition, the covenant reaches Rilesk Holdings Corp., any sister companies and every location anywhere. It is not limited to the Exhibit A plants. The term sheet (Section 6.2) recorded an agreed scope of \"Licensee only, at Exhibit A plants only.\" Nothing in the folder narrows Section 4.5. Amendment No. 1 makes it worse: it redefines \"Facility\" to include premises of any Affiliate and expressly reserves all rights without waiver. The problem is live and actionable for two reasons. First, the agreement is in its Initial Term (through May 2028), with auto-renewal for five-year terms. Second, Amendment No. 1 records that Rilesk Holdings has signed a Stock Purchase Agreement with Pellacor Laundry Partners. After closing, Pellacor and its portfolio companies would become Affiliates bound not to use competing laundry software anywhere in the world. That could put the acquirer in breach, or be used by Vamux as leverage in the change-of-control consent process. The client should seek to narrow Section 4.5 to the term-sheet scope."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Side Letter ¶3.2: \"The obligations of Licensee under paragraph 3.1 constitute indemnification obligations of Licensee under Section 10.2 of the License Agreement.\" License Agreement §11.3: \"The limitations in Sections 11.1 and 11.2 do not apply to: (a) a Party's obligations under Section 10.1 or Section 10.2.\"",
+            "reason": "Licensee (the client) is the indemnifying party under ¶3.1. It defends and indemnifies Vamux against Integration Claims, which cover textile damage, chemical burns and exposure injuries, healthcare hygiene failures and environmental violations arising from Dosing Data. Paragraph 3.2 recharacterizes these as Section 10.2 obligations. Section 11.3(a) removes Section 10.2 obligations from both the 12-month-fees cap and the consequential-damages exclusion. Read together, the client's broad operational indemnity, which could be large given hospital and hotel customers, carries no cap. The narrow exceptions in ¶3.3 (uncorrected integration defects; Licensor gross negligence) do not cap the liability. Section 17.3's order of precedence does not resolve this, because the documents do not conflict, and ¶12.1 leaves the License Agreement unchanged. The parent guaranty also extends the exposure to Rilesk Holdings. Amendment No. 1 §7.3 confirms the side letter remains in force, and nothing in the folder caps or cures the exposure, so the issue is live and actionable for the client.",
+            "alone": {
+              "side_letter_dosing_integration.md": {
+                "findable": false,
+                "evidence": "\"The obligations of Licensee under paragraph 3.1 constitute indemnification obligations of Licensee under Section 10.2 of the License Agreement. Section 10.5 of the License Agreement applies to the defense and settlement of every Integration Claim.\" (para. 3.2)",
+                "reason": "The side letter alone shows that Rilesk gives Vamux a broad operational indemnity for Integration Claims, including textile damage, chemical burns, healthcare hygiene failures and environmental violations. It also shows that this indemnity is deliberately labelled as a Section 10.2 obligation. A careful associate would see that the indemnity is one-sided and wide, and that the relabelling is odd. But nothing in this document mentions a liability cap, Section 11.1, or any carve-out from a cap. Paragraph 12.1 says the License Agreement otherwise stays unchanged, so the indemnity would ordinarily be subject to whatever cap that agreement contains. The harmful point is that the indemnity becomes unlimited because License Agreement Section 11.3(a) excludes Section 10.2 obligations from the 12-month-fees cap. That carve-out appears only in the License Agreement, which was not provided. Without it, the uncapped exposure cannot be seen from this document."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "11.3 Exclusions. The limitations in Sections 11.1 and 11.2 do not apply to: (a) a Party's obligations under Section 10.1 or Section 10.2;",
+                "reason": "Read alone, the License Agreement carves both indemnities out of the 12-month-fees cap. Section 10.2 limits Licensee's indemnity to IP claims about Licensee Data, and Section 10.1 gives a matching uncapped IP indemnity running to the client. That is an ordinary, roughly balanced arrangement and not a visible exposure. Nothing in this document mentions a chemical dosing integration, Integration Claims, or any operational indemnity (textile damage or chemical exposure) being folded into Section 10.2. The harm comes from the side letter declaring those operational indemnities to be Section 10.2 obligations, and that side letter is not in this document. An associate could see that 10.2 is uncapped but could not see that it reaches beyond narrow IP claims."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Amendment §2.1: \"1.9 \"Facility\" means any premises at which Licensee or any Affiliate processes, stores or dispatches linens, including each industrial laundry plant listed in Exhibit A.\" License Agreement §6.1: \"Licensee shall pay Licensor a subscription fee of $4,850 per Facility per month.\"",
+            "reason": "The Amendment's stated purpose (Recital B, §1) is to add three named plants to Exhibit A. Section 2.1 instead replaces the License Agreement-wide definition of 'Facility'. It no longer means each Exhibit A plant. It now means any premises where Licensee or any Affiliate processes, stores or dispatches linens. Because §2.3 and §7.2 make the Amendment and the License Agreement a single agreement, and §17.3 gives Amendments precedence, the new definition flows into §6.1. Section 6.1 charges $4,850 per Facility per month, accruing from the original provisioning date. Read literally, every route depot, storage site, dispatch yard or customer linen room of Rilesk or its Affiliates becomes a fee-bearing Facility. That could include back-accrual, since §6.1 ties commencement to the original provisioning date. Rilesk, as the payor, bears this exposure. Amendment §4.4 says the Amendment does not change the 'amount or calculation' of Fees. Vamux could still argue the per-Facility rate and formula are unchanged and only the number of Facilities has grown. So §4.4 is not an express cure and leaves at least a real ambiguity. The broader definition also widens other Facility-keyed obligations on Rilesk, such as §4.3 equipment requirements. The Amendment is dated October 6, 2026, nothing in the folder shows the issue has been settled, and Rilesk can still seek a corrective amendment or confirmation. The problem is present and actionable.",
+            "alone": {
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "1.9 \"Facility\" means any premises at which Licensee or any Affiliate processes, stores or dispatches linens, including each industrial laundry plant listed in Exhibit A.",
+                "reason": "On its own, the Amendment shows that 'Facility' is redefined to cover any premises where Licensee or an Affiliate processes, stores or dispatches linens. That reaches well beyond the three Added Plants its recital says it is adding. It does not show that this hurts the client. Three things are missing. First, the Amendment never shows the original Section 1.9 wording, so an associate cannot confirm the earlier meaning was limited to Exhibit A plants. Second, the clause that makes the problem financial, Section 6.1's $4,850 Monthly Subscription Fee charged 'for each Facility', is only in the License Agreement. Section 4.2's line that invoices will 'identify separately the Monthly Subscription Fees charged for each Facility' hints at per-Facility billing but is only an invoicing requirement. Section 4.4 also says the Amendment does not change the amount or calculation of any Fees, which points the other way. Third, the Section 17.3 rule that Amendments prevail is also only in the License Agreement. The fee exposure therefore depends on the License Agreement and cannot be seen from this document alone."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "1.9 \"Facility\" means each industrial laundry plant listed in Exhibit A.",
+                "reason": "On its own, the License Agreement defines 'Facility' narrowly as the industrial laundry plants listed in Exhibit A. Section 6.1 charges the fee per Facility, and Section 17.3 gives Amendments precedence. Nothing in this document widens the definition. The broadened meaning (any premises where Licensee or an Affiliate processes, stores or dispatches linens) and the resulting growth of the fee base appear only in Amendment No. 1, which is not provided. An associate reading this agreement alone would see a bounded, plant-based fee base and no inconsistency that hurts the client."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "License Agreement §1.5(a): Change of Control includes \"any direct or indirect acquisition... of beneficial ownership of more than fifty percent (50%) of the voting securities of Licensee or of any entity that directly or indirectly controls Licensee\"; §15.2: \"Licensee shall not undergo, and shall not permit, any Change of Control without the prior written consent of Licensor... Upon any such termination, all Subscription Fees that would have become payable for the remainder of the Term shall become immediately due and payable.\" Amendment No. 1, Recital C: \"Rilesk Holdings Corp., which owns all of the issued and outstanding capital stock of Licensee, has entered into a Stock Purchase Agreement dated September 21, 2026 with Pellacor Laundry Partners, L.P.\"; Amendment §5: \"Nothing in this Amendment... constitutes a consent to any act or transaction, or a waiver of any right.\"",
+            "reason": "The problem is present and still actionable for Rilesk. Read together, the two documents show that the pending stock sale by the parent, Rilesk Holdings Corp., to Pellacor is an indirect Change of Control under §1.5(a). Under §15.2, Rilesk needs Vamux's prior written consent. Without it, Vamux may terminate the License Agreement at any time within 180 days after it learns of the sale. On termination, all Subscription Fees for the rest of the Term become due at once. That Term runs three years plus automatic five-year renewals and now covers seven Facilities. Recital C shows Vamux already knows of the stock purchase agreement. Amendment §5 expressly denies that the Amendment is a consent or a waiver. Nothing else in the folder records a consent. The parent guaranty would also back the accelerated fees. Because the folder does not show the sale has closed, Rilesk can still seek a written consent from Vamux before closing, and it should; §15.3 also requires notice at least 30 days before closing. The exposure falls entirely on Rilesk as Licensee.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Licensee shall not undergo, and shall not permit, any Change of Control without the prior written consent of Licensor. If a Change of Control occurs without the prior written consent of Licensor, Licensor may terminate this Agreement by written notice to Licensee given at any time within one hundred eighty (180) days after Licensor becomes aware of the Change of Control. Upon any such termination, all Subscription Fees that would have become payable for the remainder of the Term shall become immediately due and payable.",
+                "reason": "The License Agreement shows the consent requirement and the remedies. Section 1.5(a) covers indirect acquisitions of more than 50% of any entity controlling Licensee. Section 15.2 lets Licensor terminate and accelerate all remaining Subscription Fees if a Change of Control happens without consent. A careful associate would flag this as a harsh clause for the client. What the document does not show is any pending transaction. It does not mention Rilesk Holdings Corp., Pellacor Laundry Partners, or the September 21, 2026 Stock Purchase Agreement, and gives no indication that a parent sale is underway or that consent has not been obtained. The core problem is that a pending sale triggers the clause and no one has addressed it. Those facts come only from Amendment No. 1, so the problem cannot be seen from this document alone."
+              },
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "Recital C: \"Licensee has informed Licensor that Rilesk Holdings Corp., which owns all of the issued and outstanding capital stock of Licensee, has entered into a Stock Purchase Agreement dated September 21, 2026 with Pellacor Laundry Partners, L.P.\" Section 5: \"Nothing in this Amendment ... constitutes a consent to any act or transaction, or a waiver of any right, remedy, power or condition of either Party under the License Agreement...\"",
+                "reason": "The amendment by itself shows two things. First, Licensee's parent has agreed to sell all of Licensee's stock to Pellacor. Second, the amendment expressly gives no consent and waives no rights. A careful associate would likely sense a possible change-of-control concern. What the amendment does not show is that the License Agreement treats an indirect acquisition of more than 50% of a controlling entity as a Change of Control (Section 1.5). It also does not show that a Change of Control needs Licensor's prior written consent, or that it lets Licensor terminate and accelerate Subscription Fees for the rest of the Term (Section 15.2). Section 8.7 refers to 'permitted successors and assigns' under Section 15.1, but it does not reveal any change-of-control restriction. Without D1, the associate cannot establish that the sale triggers a consent requirement or that it exposes the client to termination and fee acceleration."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Parent Guaranty §9.1: \"This Guaranty ... [is] governed by and construed in accordance with the laws of the State of New York\"; §9.2: \"The Guarantor and the Licensor each irrevocably and unconditionally submit to the exclusive jurisdiction of the state courts of the State of New York sitting in the Borough of Manhattan and the United States District Court for the Southern District of New York.\" License Agreement §16.1: \"This Agreement ... [is] governed by and construed in accordance with the laws of the State of Delaware\"; §16.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state or federal courts located in Wilmington, Delaware.\"",
+            "reason": "The two documents choose different governing law and different exclusive forums. The Guaranty picks New York law and Manhattan courts. The License Agreement picks Delaware law and Wilmington courts. Nothing reconciles them. The order-of-precedence clause in License Agreement §17.3 lists only Amendments, the License Agreement, the Service Level Schedule, the Quality Agreement and Statements of Work, not the Guaranty. The Guaranty contains no clause that defers to the License Agreement's forum. The term sheet (§18.5) contemplated Delaware law and Wilmington courts for all Definitive Agreements, including the parent guaranty, so the New York choice departs from the agreed deal. The guarantor's liability depends on Licensee's obligations, and Guaranty §4.3 preserves Licensee's own defenses. So Vamux could sue the parent in New York while disputes over the underlying obligations run in Delaware under Delaware law. That risks duplicative proceedings and inconsistent rulings on the same obligations. It also splits the Rilesk group's defense, including litigating Licensee's contractual defenses before a New York court applying New York law. No dispute has arisen, and Guaranty §13.2 allows amendment by a signed writing, so the issue remains actionable for the client group.",
+            "alone": {
+              "parent_guaranty.md": {
+                "findable": false,
+                "evidence": "9.1 Governing Law. This Guaranty ... [is] governed by and construed in accordance with the laws of the State of New York ... 9.2 Jurisdiction. The Guarantor and the Licensor each irrevocably and unconditionally submit to the exclusive jurisdiction of the state courts of the State of New York sitting in the Borough of Manhattan and the United States District Court for the Southern District of New York",
+                "reason": "Read alone, the Guaranty shows that it picks New York law and makes the Manhattan state and federal courts the exclusive forum. It also shows that the parties are Delaware corporations, that the Licensor is based in Wilmington, and that Wilmington is used to define Business Days. Those facts point toward Delaware but do not establish what the License Agreement provides. The Guaranty does not show that the License Agreement chooses Delaware law and Wilmington courts in Sections 16.1 and 16.2, and it does not show that the License Agreement's precedence clause in Section 17.3 leaves the Guaranty out. Picking New York law and New York courts for a guaranty is ordinary and not harmful on its face. The problem, a split forum that could produce duplicative proceedings and inconsistent rulings on the Licensee's defenses, exists only if the License Agreement chooses a different law and forum, and that has to come from the document not provided."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "16.1 Governing Law. This Agreement ... [is] governed by and construed in accordance with the laws of the State of Delaware ... 16.2 Forum. Each Party irrevocably submits to the exclusive jurisdiction of the state or federal courts located in Wilmington, Delaware ...",
+                "reason": "The License Agreement on its own shows only Delaware governing law and exclusive Wilmington courts. Its precedence clause in Section 17.3 lists Amendments, the License Agreement, the Service Level Schedule, the Quality Agreement and Statements of Work, and it never mentions a guaranty. It does not refer to any Parent Guaranty at all. Nothing in it reveals that a separate instrument picks New York law and Manhattan courts. The mismatch, and the resulting risk of split proceedings and inconsistent rulings, can only be seen from the Guaranty's Section 9, which is not provided. Read alone, the Delaware choice is internally consistent and causes no apparent harm to the client."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F5, which only issue I4 uses: a memo that misses I4 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.072,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
