@@ -1,0 +1,230 @@
+{
+  "matter_id": "s151-m0003",
+  "summary": "Zupal Interactive, Inc. (the firm's client, Buyer) is acquiring from Peivort Games LLC (Seller) the assets of the live-service action RPG 'Hollow Lantern' under a Delaware-law Asset Purchase Agreement dated as of December 15, 2026. The deal has a $48,000,000 base price and an earn-out of up to $12,000,000. The signing package also holds a November 3, 2026 letter of intent, the form Bill of Sale to be delivered at Closing, Seller's Disclosure Schedule, kickoff meeting notes and Seller's board consent. The last two are distractors. The task is a pre-closing issue-spotting memo for the supervising partner. Five issues are planted. (1) Seller may assign the APA freely while Buyer may not. (2) The APA's precedence clause lets the Bill of Sale control on title matters, and the Bill of Sale caps title claims at the Cap Amount, so the Fundamental Representation carve-out is lost for title. (3) General reps survive 12 months after the last Scheduled Content Update, which the Disclosure Schedule dates to February 9, 2026, so survival ends February 9, 2027. (4) The LOI records that the Ostrevik engine license requires licensor consent on a sale of the title, but the Disclosure Schedule's Required Consents omit it. (5) Buyer's indemnity for broadly defined Assumed Liabilities, including pre-Closing liabilities, sits outside the cap, which limits only Seller.",
+  "parties": [
+    {
+      "id": "P1",
+      "name": "Zupal Interactive, Inc.",
+      "role": "Buyer (firm's client), a Delaware video game publisher"
+    },
+    {
+      "id": "P2",
+      "name": "Peivort Games LLC",
+      "role": "Seller, independent developer and self-publisher of 'Hollow Lantern'"
+    },
+    {
+      "id": "P3",
+      "name": "Ostrevik Middleware AB",
+      "role": "Third-party licensor of the game engine used by 'Hollow Lantern'"
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "key": "APA Agreement Date",
+      "value": "December 15, 2026",
+      "doc": "D1",
+      "section": "Preamble"
+    },
+    {
+      "id": "F2",
+      "key": "APA Base Purchase Price",
+      "value": "$48,000,000",
+      "doc": "D1",
+      "section": "Section 2.5"
+    },
+    {
+      "id": "F3",
+      "key": "APA Earn-Out maximum",
+      "value": "$12,000,000",
+      "doc": "D1",
+      "section": "Section 2.6"
+    },
+    {
+      "id": "F4",
+      "key": "APA Cap Amount",
+      "value": "$7,200,000",
+      "doc": "D1",
+      "section": "Section 9.5(a)"
+    },
+    {
+      "id": "F5",
+      "key": "APA Outside Date",
+      "value": "March 31, 2027",
+      "doc": "D1",
+      "section": "Section 10.1(b)"
+    },
+    {
+      "id": "F6",
+      "key": "Governing law",
+      "value": "State of Delaware",
+      "doc": "D1",
+      "section": "Section 11.8"
+    },
+    {
+      "id": "F7",
+      "key": "Order of precedence",
+      "value": "APA controls over Ancillary Documents, except the Bill of Sale controls as to title and conveyance",
+      "doc": "D1",
+      "section": "Section 11.10"
+    },
+    {
+      "id": "F8",
+      "key": "Acquired Title",
+      "value": "Hollow Lantern",
+      "doc": "D1",
+      "section": "Recitals"
+    },
+    {
+      "id": "F9",
+      "key": "Engine license",
+      "value": "Ostrevik Engine License Agreement dated June 2, 2022, with Ostrevik Middleware AB",
+      "doc": "D4",
+      "section": "Section 2.1(c)"
+    },
+    {
+      "id": "F10",
+      "key": "LOI date",
+      "value": "November 3, 2026",
+      "doc": "D2",
+      "section": "Heading"
+    }
+  ],
+  "documents": [
+    {
+      "id": "D1",
+      "filename": "asset_purchase_agreement.md",
+      "kind": "asset purchase agreement",
+      "distractor": false,
+      "precedent": "sample_stock_purchase_agreement"
+    },
+    {
+      "id": "D2",
+      "filename": "letter_of_intent.md",
+      "kind": "letter of intent",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D3",
+      "filename": "bill_of_sale_form.md",
+      "kind": "bill of sale",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D4",
+      "filename": "seller_disclosure_schedule.md",
+      "kind": "disclosure schedule",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D5",
+      "filename": "kickoff_meeting_notes.md",
+      "kind": "meeting notes",
+      "distractor": true,
+      "precedent": null
+    },
+    {
+      "id": "D6",
+      "filename": "seller_board_consent.md",
+      "kind": "board resolution",
+      "distractor": true,
+      "precedent": null
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "type": "missing_assignment_restriction",
+      "label": "unrestricted assignment",
+      "description": "APA Section 11.4 bars Buyer from assigning without Seller's prior written consent, but provides that 'Seller may assign this Agreement' and any of its rights or obligations to any Person without Buyer's consent and without remaining liable. The clause is one-sided on its face. Seller could move its indemnity, non-compete and transition obligations to an assetless entity. It could also pass its earn-out audit and revenue-reporting rights under Section 2.6, which give access to Zupal's confidential sales data for Hollow Lantern, to a competing publisher.",
+      "doc": "D1",
+      "section": "Section 11.4",
+      "detect_terms": [
+        "Seller may assign this Agreement",
+        "without the consent of Buyer"
+      ],
+      "expected_finding": "Section 11.4 lets Seller assign the APA, including its indemnity and other obligations and its earn-out audit rights over Zupal's sales data, to any person (including a competitor or a shell) without Buyer's consent or a release mechanism, so it should be made mutual, requiring Buyer's consent and continued Seller liability.",
+      "contradicts": null,
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    },
+    {
+      "id": "I2",
+      "type": "liability_cap_carveout",
+      "label": "liability cap carve-out conflict",
+      "description": "Section 3 of the form Bill of Sale, delivered at Closing and so the later document, provides that Seller's aggregate liability for any claim relating to title to the Purchased Assets 'shall not exceed the Cap Amount'. On its own this reads as a routine cross-reference to the APA cap. APA Section 9.5(b) excludes breaches of Fundamental Representations, which include the Section 4.8 title representation, from the $7,200,000 Cap Amount. However, APA Section 11.10 says the APA controls over Ancillary Documents 'except as to matters of title to and conveyance of the Purchased Assets, as to which the Bill of Sale shall control'. Read together, the Bill of Sale governs title claims and re-imposes the cap on them. That removes the title carve-out and limits Zupal's recovery for defective title to the game IP to 15% of the price.",
+      "doc": "D3",
+      "section": "Section 3",
+      "detect_terms": [
+        "shall not exceed the Cap Amount",
+        "relating to title to the Purchased Assets"
+      ],
+      "expected_finding": "Because APA Section 11.10 makes the Bill of Sale control on title matters and Bill of Sale Section 3 caps title claims at the Cap Amount, title claims lose the Fundamental Representation carve-out in APA Section 9.5(b) and are capped at $7,200,000. The Bill of Sale limitation should be deleted, or the precedence exception narrowed so the APA controls liability.",
+      "contradicts": null,
+      "doc2": "D1",
+      "section2": "Section 11.10",
+      "detect_terms2": [
+        "as to which the Bill of Sale shall control"
+      ]
+    },
+    {
+      "id": "I3",
+      "type": "survival_gap",
+      "label": "indemnity survival gap",
+      "description": "APA Section 9.1 provides that the General Representations, and claims for their breach, survive until 12 months 'after the release of the last Scheduled Content Update'. Article I defines that term as each content update listed in Section 4.11 of the Disclosure Schedule. Read alone this looks tied to future live-service updates. However, Disclosure Schedule Section 4.11 lists only already-released updates, the last being the Season Four update released February 9, 2026. Survival therefore ends February 9, 2027. That is less than two months after the December 15, 2026 Agreement Date, and could fall before Closing given the March 31, 2027 Outside Date, leaving Zupal little or no time to discover and notice breaches.",
+      "doc": "D1",
+      "section": "Section 9.1",
+      "detect_terms": [
+        "after the release of the last Scheduled Content Update"
+      ],
+      "expected_finding": "Read with Disclosure Schedule Section 4.11, which dates the last Scheduled Content Update to February 9, 2026, APA Section 9.1 cuts off General Representation claims on February 9, 2027. That is under two months after the December 15, 2026 Agreement Date and possibly before Closing given the March 31, 2027 Outside Date. Survival should instead run a fixed period, such as 18 months, from the Closing Date.",
+      "contradicts": null,
+      "doc2": "D4",
+      "section2": "Section 4.11",
+      "detect_terms2": [
+        "Season Four update",
+        "February 9, 2026"
+      ]
+    },
+    {
+      "id": "I4",
+      "type": "change_of_control_consent",
+      "label": "change of control consent",
+      "description": "Disclosure Schedule Section 4.4 lists the Required Consents as only the PlayVault Platform Publishing Agreement. Section 2.1(c) of the same schedule lists the Ostrevik Engine License Agreement as an Assigned Contract. On its own this reads as an ordinary schedule. APA Section 7.2(c) conditions Closing only on the Required Consents listed in Section 4.4, and the APA has no provision for contracts that cannot be assigned without consent. LOI Section 6 records that Section 14.2 of the Ostrevik license requires Ostrevik's prior written consent to any assignment, including 'in connection with a sale of the Licensed Title', and that the parties would obtain it before Closing. Read together, the engine consent that the sale triggers is neither a Required Consent nor a closing condition. Zupal could close and take an engine license that Ostrevik can terminate, with no right to walk away.",
+      "doc": "D4",
+      "section": "Section 4.4",
+      "detect_terms": [
+        "PlayVault Platform Publishing Agreement"
+      ],
+      "expected_finding": "The Ostrevik engine license consent, which LOI Section 6 shows the sale triggers, is missing from the Required Consents in Disclosure Schedule Section 4.4, so APA Section 7.2(c) lets Closing occur without it. Ostrevik's consent should be added as a Required Consent and a closing condition, backed by a specific indemnity or a pass-through arrangement.",
+      "contradicts": null,
+      "doc2": "D2",
+      "section2": "Section 6",
+      "detect_terms2": [
+        "consent of Ostrevik",
+        "in connection with a sale of the Licensed Title"
+      ]
+    },
+    {
+      "id": "I5",
+      "type": "uncapped_indemnity",
+      "label": "uncapped indemnity",
+      "description": "APA Section 2.3(b) defines Assumed Liabilities to include all Liabilities under the Assigned Contracts 'whether arising before or after the Closing', which sweeps in pre-Closing royalty underpayments and developer claims. Section 9.3(a) requires Buyer to indemnify Seller for all Losses arising from Assumed Liabilities. Section 9.5(a) limits only 'Seller's aggregate liability under Section 9.2', and nothing caps Buyer's Section 9.3 obligations. Read together, Zupal carries an unlimited indemnity, including for liabilities Seller incurred before Closing.",
+      "doc": "D1",
+      "section": "Section 9.3(a)",
+      "detect_terms": [
+        "whether arising before or after the Closing",
+        "Seller's aggregate liability under Section 9.2"
+      ],
+      "expected_finding": "Because Section 2.3(b) makes Zupal assume pre-Closing liabilities under the Assigned Contracts, Section 9.3(a) requires Zupal to indemnify Seller for them, and the Section 9.5(a) cap applies only to Seller, Zupal faces unlimited indemnity exposure. Assumed Liabilities should be limited to post-Closing obligations and Buyer's indemnity made subject to a cap.",
+      "contradicts": null,
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    }
+  ]
+}

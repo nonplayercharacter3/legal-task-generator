@@ -1,0 +1,165 @@
+{
+  "matter_id": "s151-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 11.4: \"Buyer may not assign any of its rights or delegate any of its obligations under this Agreement without the prior written consent of Seller. Seller may assign this Agreement, or any of its rights or obligations under this Agreement, in whole or in part, to any Person without the consent of Buyer, and upon any such assignment Seller shall be released from the obligations so assigned.\"",
+            "reason": "The problem is present and hurts the client. Under Section 11.4, Buyer (Zupal) needs Seller's written consent to assign. Seller can assign to any Person without Buyer's consent and is then released from the assigned obligations. Seller owes most of the post-Closing obligations that matter to Buyer: the indemnity in Section 9.2, uncapped for Fundamental Representations and Excluded Liabilities; the non-compete and non-solicit in Section 6.6; confidentiality in Section 6.7; transition services in Section 6.9; and platform transfers and revenue remittance in Section 6.10. Seller could move these to an entity with no assets and walk away free of them. Seller could also assign its earn-out rights under Section 2.6, which include quarterly revenue reports broken down by Platform and access to Buyer's books for audit, to a competing publisher. The confidentiality protection in Section 2.6(f)/6.7 binds Seller and its Affiliates and Representatives, not necessarily an unrelated assignee. Nothing in the other documents fixes this. The LOI (Section 18.3) applied a mutual consent requirement to the LOI itself, so this one-sided clause departs from the parties' earlier approach. The Bill of Sale lets Buyer's successors and assigns benefit but does not limit Seller's right to assign. Section 11.14 (non-recourse) makes the risk worse because it rules out claims against Seller's members. The Agreement is dated December 15, 2026 and has not closed: the Outside Date is March 31, 2027 and amendment is allowed under Section 11.3. Buyer can therefore still renegotiate the clause or limit Seller's assignment right."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Bill of Sale Section 3.4: \"Seller's aggregate liability for any claim relating to title to the Purchased Assets shall not exceed the Cap Amount.\" APA Section 11.10: \"...the statements in the body of this Agreement shall control, except as to matters of title to and conveyance of the Purchased Assets, as to which the Bill of Sale shall control.\" Bill of Sale Section 9.2 also preserves the APA indemnities \"except as set forth in Section 3.\"",
+            "reason": "The two documents together create a real problem for Zupal. Under APA 9.5(b), breaches of Fundamental Representations are excluded from the $7,200,000 Cap Amount, and the Section 4.8 title representation is a Fundamental Representation. Bill of Sale 3.4 caps Seller's liability for any title claim at the Cap Amount. APA 11.10 normally makes the APA control over Ancillary Documents, but it makes the Bill of Sale control on title matters. Bill of Sale 9.2 also expressly carves Section 3 out of its 'no modification' language. Read together, this re-imposes the 15% cap on title claims. That strips Zupal, which is the indemnified party, of uncapped recovery for defective title to the game IP. The Bill of Sale is still an unexecuted form and Closing has not occurred (the Outside Date is March 31, 2027). Zupal can therefore still fix this, for example by deleting 3.4 or conforming it to 9.5(b).",
+            "alone": {
+              "bill_of_sale_form.md": {
+                "findable": false,
+                "evidence": "3.4 Limitation. Seller's aggregate liability for any claim relating to title to the Purchased Assets shall not exceed the Cap Amount.",
+                "reason": "This document shows that Section 3.4 caps Seller's title liability at the Cap Amount. Section 9.2's carve-out ('except as set forth in Section 3') hints that Section 3 may change the Purchase Agreement. A careful associate might flag this as worth checking. The document does not show the two facts that make it harmful. First, it does not show that the APA excludes title (a Fundamental Representation under Section 4.8) from the Cap Amount under Section 9.5(b). Second, it does not show that APA Section 11.10 makes the Bill of Sale control on matters of title. The Cap Amount figure ($7.2M, 15% of price) is also defined only in the APA. Read alone, Section 3.4 could simply restate the APA's own allocation, so the problem cannot be confirmed from this document by itself."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.10: \"...the statements in the body of this Agreement shall control, except as to matters of title to and conveyance of the Purchased Assets, as to which the Bill of Sale shall control.\"",
+                "reason": "From the APA alone, an associate can see that Section 9.5(b) carves breaches of Fundamental Representations, including the Section 4.8 title representation, out of the $7,200,000 cap. The associate can also see that Section 11.10 lets the Bill of Sale override the APA on title matters. That precedence clause is a drafting risk worth noting in general terms. But the APA does not contain the Bill of Sale's text, and Exhibit A is listed only by title. Nothing here shows that the Bill of Sale actually re-imposes the Cap Amount on title claims. That cap language is what removes the title carve-out and limits Zupal's recovery, and it can only be seen in the Bill of Sale."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "APA Section 9.1(b): \"the General Representations shall survive the Closing until the date that is twelve (12) months after the release of the last Scheduled Content Update\". Article I defines \"Scheduled Content Update\" as each update \"listed in Section 4.11 of the Disclosure Schedule\". Disclosure Schedule Section 4.11 lists only released updates, the last being \"Season Four update (\\\"The Long Dark\\\") ... February 9, 2026\".",
+            "reason": "Read together, the two documents fix the survival date for the General Representations at February 9, 2027. That is less than two months after the December 15, 2026 Agreement Date. It could also fall before Closing, because the Outside Date is March 31, 2027 and the parties expect a deferred closing for consents and platform transfers. Under the last paragraph of Section 9.1, no Section 9.2(a) claim on a General Representation can be made after that date. Section 9.10 makes indemnity the exclusive post-Closing remedy. So Zupal, the Buyer and indemnified party, could be left with little or no post-Closing window to find and give notice of breaches. Those breaches would include the financial, IP, compliance and platform representations, which the cap and basket otherwise protect. The LOI and kickoff notes describe the update dates and survival as matters still to be agreed, so this outcome does not appear to have been intended. Nothing in the folder cures or extends the period. Closing has not occurred, so Zupal can still seek an amendment under Section 11.3 or address it before Closing. The problem is real and still actionable.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"the General Representations shall survive the Closing until the date that is twelve (12) months after the release of the last Scheduled Content Update\" (Section 9.1(b)); \"'Scheduled Content Update' means each content update, seasonal update, expansion or other scheduled content release for the Acquired Title listed in Section 4.11 of the Disclosure Schedule.\"",
+                "reason": "From the APA alone, an associate can see that the survival period for General Representations is tied to a date fixed by the Disclosure Schedule, not stated in the agreement. Section 4.11 also refers to both a 'release date or scheduled release date' and to updates 'that has been released', so some listed updates may already be out. That supports a general drafting concern: the survival period is uncertain and depends on the schedule. Read alone, though, the wording ('scheduled content release') points to future live-service updates, which would give a survival period well past Closing. The agreement does not show that every listed update has already been released or that the last one came out on February 9, 2026. Without that, it does not show that survival ends February 9, 2027, which may be before Closing given the March 31, 2027 Outside Date. The fact that makes this a concrete harm to Zupal comes only from Disclosure Schedule Section 4.11, which was not provided."
+              },
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "The Scheduled Content Updates for the Acquired Title, and the release date of each, are as follows: ... 5 | Season Four update (\"The Long Dark\") | ... | February 9, 2026",
+                "reason": "Read alone, the schedule shows that every listed 'Scheduled Content Update' had already been released by the December 15, 2026 Agreement Date, and that the last one came out February 9, 2026. It does not show that the survival period for the General Representations is measured from the release of the last Scheduled Content Update (APA Section 9.1). It also does not show the 12-month length of that period or the March 31, 2027 Outside Date. Without the APA, an associate would see only a list of past releases. Nothing in this document would tell them that the list cuts short the indemnity survival period for Zupal."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Disclosure Schedule Section 4.4: \"The following are the Required Consents: 1. Consent of PlayVault Digital, Inc. to the assignment to Buyer of the PlayVault Platform Publishing Agreement...\" Section 2.1(c), item 3, lists the \"Ostrevik Engine License Agreement dated June 2, 2022, with Ostrevik Middleware AB\" as an Assigned Contract. LOI Section 6.1: \"Section 14.2 of the Ostrevik License prohibits Seller from assigning or transferring the Ostrevik License... without the prior written consent of Ostrevik Middleware AB... This includes any assignment or transfer in connection with a sale of the Licensed Title... The Parties will obtain that consent before the Closing.\"",
+            "reason": "The problem is present and actionable. The LOI records that both parties knew assigning the engine license needs Ostrevik's prior written consent, and that this consent would be obtained before Closing. Yet Section 4.4 of the schedule names only the PlayVault consent as a Required Consent, and Section 2.1(c) still lists the Ostrevik License as an Assigned Contract. Under the APA, \"Required Consents\" means only what Section 4.4 lists. Section 6.3 obliges Seller to pursue only those consents, and the Section 7.2(c) closing condition covers only those consents. The APA has no non-assignable-contract mechanism. The LOI does not fill the gap: its Sections 5 and 6 are expressly non-binding under LOI Section 13.1. Zupal therefore has no clear right to refuse to close if the engine consent is missing. It could take an engine license that Ostrevik can terminate, and the whole Title runs on that engine. Zupal is left with two weaker routes. One is to argue that the Section 4.4 \"no other consents\" representation is inaccurate and so fails the bring-down in Section 7.2(a); Seller can contest whether that failure is material. The other is a post-closing indemnity claim, which is capped at $7.2M and is not an adequate remedy for losing the engine. The Agreement was signed on December 15, 2026 and has not closed; the Outside Date is March 31, 2027. Zupal can still seek an amendment adding the Ostrevik consent as a Required Consent and closing condition.",
+            "alone": {
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "1. Consent of PlayVault Digital, Inc. to the assignment to Buyer of the PlayVault Platform Publishing Agreement dated February 20, 2023, as amended by Amendment No. 1 dated January 8, 2025, under Section 18.3 of that agreement.",
+                "reason": "Section 4.4 of the schedule names PlayVault as the only Required Consent. Section 2.1(c) lists the Ostrevik Engine License Agreement as an Assigned Contract. Section 4.6 says 'None.' Nothing in the schedule says the Ostrevik license needs Ostrevik's consent to an assignment. Read alone, leaving it out looks consistent: the schedule implies no consent is needed, much as the Northgate and Cirrowave contracts need only post-Closing notice. Three facts that make this a problem come only from documents not provided: (1) the LOI's statement that Section 14.2 of the Ostrevik license requires prior written consent to any assignment, including one made in a sale of the title; (2) APA Section 7.2(c), which makes Closing conditional only on the Required Consents; and (3) the APA's lack of any mechanism for contracts that cannot be assigned. An associate reading only this schedule would have no reason to think a needed consent was missing or that Zupal would have no right to walk away."
+              },
+              "letter_of_intent.md": {
+                "findable": false,
+                "evidence": "The Parties acknowledge that the Transaction will require the consent of Ostrevik to the assignment of the Ostrevik License to Buyer. The Parties will obtain that consent before the Closing.",
+                "reason": "The LOI shows only that the Ostrevik License requires consent to assignment and that the parties planned to get that consent before Closing. Section 5(e) of the LOI goes further and lists receipt of all required third-party consents, including the Ostrevik consent, as a closing condition. Read alone, the LOI protects Zupal and shows no problem. The harm comes from the APA and its Disclosure Schedule. Schedule 4.4 omits the Ostrevik consent from the Required Consents. APA Section 7.2(c) conditions Closing only on those listed consents. The APA also has no mechanism for contracts that cannot be assigned without consent. None of this can be seen from the LOI, so the gap that lets Zupal close without the engine consent cannot be found from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 2.3(b): Buyer assumes \"all Liabilities under the Assigned Contracts, whether arising before or after the Closing, including all royalty, revenue share, development fee, milestone and other payment obligations thereunder.\" Section 9.3(a): Buyer shall indemnify the Seller Indemnitees \"from and against all Losses ... arising out of ... (a) any Assumed Liability.\" Section 9.5(a): \"Seller's aggregate liability under Section 9.2 shall not exceed $7,200,000.\"",
+            "reason": "Zupal is the Buyer. Section 2.3(b) makes it assume pre-Closing liabilities under the Assigned Contracts, such as unpaid Ostrevik royalties or contractor fees. Section 9.3(a) then makes Zupal indemnify Seller for all Losses from those liabilities. Section 9.5 caps only Seller's liability under Section 9.2, and nothing in the agreement caps Buyer's obligations under Section 9.3. Section 2.4(d) reinforces the problem: it keeps pending claims as Excluded Liabilities only 'to the extent not arising under an Assigned Contract.' The LOI (Section 2.3) left this allocation open until diligence was done, so nothing in the folder shows the term was an intended, harmless outcome. Seller's Section 4.6 no-breach representation gives Zupal only partial protection. A claim on it would fall under Section 9.2(a), which is subject to the $7.2M cap, the basket and the survival period, while Zupal's own exposure stays uncapped. The agreement was signed December 15, 2026, but Closing has not occurred as of the latest folder date, so the point can still be raised through an amendment or at Closing. It is a real and actionable exposure for Zupal."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F4, which only issue I2 uses: a memo that misses I2 need not state it",
+          "criterion C7 asks for fact F8, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.077,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

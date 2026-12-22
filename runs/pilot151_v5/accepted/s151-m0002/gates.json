@@ -1,0 +1,170 @@
+{
+  "matter_id": "s151-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Agreement Section 11.3(a) carves out of the cap \"(a) Supplier's obligations under Section 10.1\". Amendment No. 1, Section 2.2, provides: \"Section 10.1 of the Agreement is deleted and replaced in its entirety with the following: 10.1 Supplier Insurance...\". Section 2.4 then states: \"The text of Section 10.1 (Indemnification by Supplier) ... is renumbered as Section 10.4\".",
+            "reason": "The problem is present when the two documents are read together. Amendment No. 1 moves Supplier's product liability, IP and recall indemnity from Section 10.1 to Section 10.4, and puts an insurance covenant in Section 10.1. It updates the cross-references in Sections 10.2, 10.3 and the infringement remedies clause (now 10.5) to point to Section 10.4. It does not update Section 11.3(a), which still carves out only \"Section 10.1\". Under Amendment Section 6.1, the Agreement is otherwise unchanged, and under Amendment Section 6.3 and Agreement Section 1.3, the Amendment controls. Read literally, the cap carve-out now covers only the insurance covenant. Supplier's indemnity to Distributor would then fall under the Section 11.2 cap of 12 months' Fees, and possibly the Section 11.1 consequential-damages exclusion, except where Section 11.3(e) applies (gross negligence or willful misconduct). Amendment Section 1.2's renumbering rule covers only references made in the Amendment itself, so it does not fix the Agreement's own Section 11.3(a). This hurts Distributor, the firm's client, because Distributor is the indemnitee for uncapped product liability and IP claims. The Supplier insurance (with Distributor as additional insured) and the Parent Guaranty reduce the practical exposure, but they do not restore the uncapped indemnity. The issue is still actionable: the Amendment is dated December 1, 2026, the Agreement remains in force, and the client can seek a conforming amendment to Section 11.3(a) or put its intended reading on record.",
+            "alone": {
+              "distribution_agreement.md": {
+                "findable": false,
+                "evidence": "11.3(a) Supplier's obligations under Section 10.1;",
+                "reason": "On its own terms, the Agreement carves Supplier's Section 10.1 indemnity (product liability, IP infringement, recall, compliance) out of the Section 11.2 12-month-fees cap. Section 11.3(a) correctly points to that indemnity. Section 1.2(f) and Section 1.3 contemplate amendments taking precedence, but nothing in this document shows that any amendment deletes or renumbers Section 10.1 or leaves 11.3(a) pointing at a different provision. The harm, namely the indemnity falling under the cap because 11.3(a) was not conformed, depends entirely on Amendment No. 1, which was not provided. Read alone, this document protects the client on this point."
+              },
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "The text of Section 10.1 (Indemnification by Supplier) of the Agreement as in effect immediately before the Amendment Effective Date is renumbered as Section 10.4 ... Section 10.1 of the Agreement is deleted and replaced in its entirety with the following: > **10.1 Supplier Insurance.**",
+                "reason": "The Amendment by itself shows that the Supplier indemnity moves from Section 10.1 to Section 10.4, that the insurance covenant takes over the number 10.1, and that the cross-references in Sections 10.2 and 10.3 are updated. A careful associate would see that renumbering could leave stale cross-references elsewhere in the Agreement. The Amendment does not mention Section 11, the liability cap, its 12-months-of-fees amount, or the carve-out in Section 11.3(a) that points to 'Section 10.1'. Without the Distribution Agreement, there is no way to tell that any provision still refers to Section 10.1 or that the Supplier indemnity would now fall under the cap. Read alone, the Amendment looks favourable to Distributor, since it adds insurance and keeps the indemnity. The harm depends on the text of D1 Sections 11.2, 11.3(a) and 1.3."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Agreement §3.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive renewal terms, each equal in length to the Initial Term (each, a \"Renewal Term\"), unless either Party gives the other Party written notice of non-renewal at least thirty (30) days before the expiration of the Initial Term or the then-current Renewal Term.\" Order Form §3.1: \"the Initial Term is Sixty (60) months from the Distribution Agreement Effective Date. The Initial Term therefore runs from September 1, 2026 through August 31, 2031.\"",
+            "reason": "The problem only appears when the two documents are read together. §3.2 ties each Renewal Term's length to the Initial Term, and §3.1 of the Agreement leaves that length to the Order Form. The Order Form sets it at 60 months. As a result, the Agreement automatically rolls into successive five-year terms. Drevouv can stop a renewal only by a written notice given at least 30 days before the end of each five-year term. That is a short window relative to the commitment. The burden falls on Drevouv as Distributor. Each Renewal Term carries forward:\n- the exclusivity obligations;\n- the Minimum Purchase Commitment, which under §6.3 defaults to the final-year level of $6.1M if the parties do not agree;\n- the broad North America non-compete in §5.2, which also runs for 24 months after the Agreement ends.\nMissing a single 30-day window therefore locks Drevouv in for another five years. Nothing in the folder cures this. The Term Sheet, Amendment No. 1 and the side letter do not shorten the renewal length, allow earlier termination for convenience, or add a reminder mechanism. The issue is still actionable. The first non-renewal window does not close until about August 1, 2031, well after the latest date in the folder (December 2026). Drevouv can negotiate a fix, for example in a further amendment, possibly in connection with the pending Ashgrove change of control.",
+            "alone": {
+              "distribution_agreement.md": {
+                "findable": false,
+                "evidence": "Upon expiration of the Initial Term, this Agreement shall automatically renew for successive renewal terms, each equal in length to the Initial Term (each, a \"Renewal Term\"), unless either Party gives the other Party written notice of non-renewal at least thirty (30) days before the expiration of the Initial Term or the then-current Renewal Term.",
+                "reason": "The Distribution Agreement shows the renewal mechanics. Renewal is automatic, each Renewal Term equals the Initial Term in length, and only a 30-day notice window stops it. It does not show how long the Initial Term is, because Section 3.1 says the term is 'stated in the Order Form'. Without that length, the clause reads as a common evergreen provision, and nothing here shows that Drevouv would be locked into successive five-year terms. The harm depends on the 60-month Initial Term set out in the Order Form, which is not provided. An associate might note in general terms that the renewal term mirrors the initial term and the notice window is short. They could not see the actual problem or how serious it is from this document alone."
+              },
+              "order_form.md": {
+                "findable": false,
+                "evidence": "**3.1 Initial Term.** For purposes of Section 3.1 of the Agreement, the Initial Term is Sixty (60) months from the Distribution Agreement Effective Date. The Initial Term therefore runs from September 1, 2026 through August 31, 2031, unless the Agreement is terminated earlier in accordance with its terms.",
+                "reason": "The Order Form sets only the 60-month Initial Term (Sept 1, 2026 – Aug 31, 2031), which was the agreed deal. Read alone, that is not a problem for Drevouv. The Order Form says nothing about renewal. It does not say the Agreement renews automatically, that renewal terms equal the Initial Term, or that non-renewal needs written notice at least 30 days before expiry. Those mechanics are in Section 3.2 of the Distribution Agreement, which was not provided. Without it, an associate could not see that Drevouv is locked into successive five-year renewals with only a short notice window to get out."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Agreement §16.2: \"Any Change of Control of Distributor shall be deemed an assignment of this Agreement and shall require the prior written consent of Supplier. If a Change of Control of Distributor occurs without the prior written consent of Supplier, Supplier may terminate this Agreement upon written notice to Distributor.\" Side Letter Recital C: \"Drevouv Holdings, LLC, the sole member of Distributor, has entered into a Membership Interest Purchase Agreement dated November 2, 2026 with Ashgrove Summit Partners, L.P. Under that agreement, Drevouv Holdings, LLC has agreed to sell 100% of the membership interests in Distributor to Ashgrove Summit Partners, L.P. Closing of that sale is expected to occur on or about February 15, 2027.\" Side Letter §6.9: \"Except as expressly set forth in this Letter Agreement, nothing in this Letter Agreement waives, modifies or amends any provision of the Agreement...\"",
+            "reason": "A sale of 100% of Distributor's membership interests is a Change of Control under §1.1 because it exceeds the 50% threshold. Under §16.2 that sale is a deemed assignment needing Supplier's prior written consent. The side letter records only that Distributor told Supplier about the sale. It deals solely with payment terms, and §6.9 expressly preserves all of Supplier's rights, so it gives no consent and no waiver. Amendment No. 1 changed only Supplier's own right to assign under §16.1 and left §16.2 intact. Nothing else in the folder records Supplier's consent. If the sale closes without consent, Supplier can terminate the exclusive 60-month agreement on notice. That would hurt the client (Distributor) and would also cut off the client's extended payment terms and sell-off rights. Closing is expected around February 15, 2027, which is after the latest date in the folder, so the client can still obtain Supplier's written consent before closing. The issue is present and actionable.",
+            "alone": {
+              "distribution_agreement.md": {
+                "findable": false,
+                "evidence": "Any Change of Control of Distributor shall be deemed an assignment of this Agreement and shall require the prior written consent of Supplier. If a Change of Control of Distributor occurs without the prior written consent of Supplier, Supplier may terminate this Agreement upon written notice to Distributor.",
+                "reason": "The Distribution Agreement alone sets out the change-of-control mechanism. Section 1.1 defines a Change of Control as acquisition of more than 50% of Distributor's equity, and Section 16.2 requires Supplier's prior written consent and lets Supplier terminate if a Change of Control happens without it. Read alone, this is a standard clause with no event triggering it. The agreement does not mention the Membership Interest Purchase Agreement, the planned sale of 100% of the membership interests to Ashgrove Summit Partners, the expected February 2027 closing, or whether consent has been sought or given. The facts that turn the clause into a live risk of termination for the client (a pending sale and no consent) come only from the side letter, which I was not given."
+              },
+              "side_letter_payment_terms.md": {
+                "findable": false,
+                "evidence": "Recital C: \"Drevouv Holdings, LLC, the sole member of Distributor, has entered into a Membership Interest Purchase Agreement dated November 2, 2026 with Ashgrove Summit Partners, L.P. Under that agreement, Drevouv Holdings, LLC has agreed to sell 100% of the membership interests in Distributor to Ashgrove Summit Partners, L.P. Closing of that sale is expected to occur on or about February 15, 2027.\" See also Section 6.9: \"nothing in this Letter Agreement waives, modifies or amends any provision of the Agreement.\"",
+                "reason": "The side letter alone shows a pending sale of 100% of Distributor's equity, expected to close around February 15, 2027. It also shows that the letter grants no waiver and makes no change to the Agreement beyond the payment terms. It does not show that the Agreement treats a change of control as an assignment that needs Supplier's prior written consent. It also does not show that an unconsented change of control lets Supplier terminate. The letter never mentions a change-of-control clause, a consent requirement, or Section 16.2; Section 8.6 refers only generally to Section 16.3 and 'permitted assigns.' A careful associate might suspect a consent issue as a general diligence matter. But the legal trigger and the resulting harm to the client, Supplier's termination right, both depend on Section 16.2 and the Section 1.1 definition in the Distribution Agreement, which is not provided. The problem therefore cannot be confirmed from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Amendment No. 1, Section 3.1 (amending Agreement Section 16.1): \"provided, however, that Supplier may, without Distributor's consent, assign, delegate or otherwise transfer this Agreement, in whole or in part, or any of its rights or obligations under this Agreement, to (a) any Affiliate of Supplier, or (b) any person that acquires, whether by purchase of assets or equity, merger, consolidation, exclusive license or otherwise, all or any part of the Tugeth brand, the Marks or the business relating to any product line included in the Products, including a person that manufactures, distributes or sells products that compete with products distributed by Distributor.\"",
+            "reason": "The proviso runs only in Supplier's favor. It lets Supplier transfer the Agreement, or pieces of it, to an Affiliate or to any acquirer of the brand or of any product line, expressly including a competitor of Distributor. Distributor gets no consent right and no termination right, only notice within 30 days after the assignment takes effect. The restriction on Distributor is unchanged: Section 16.2 still treats a Change of Control of Distributor as an assignment that needs Supplier's consent, which matters given the pending sale to Ashgrove. Under Agreement Section 1.3, amendments prevail over the Agreement, so the original mutual restriction does not cure the proviso. Partial assignment by product line could split Distributor's exclusive relationship across several counterparties, some of them competitors. That would put its exclusivity, its Section 6.5 sell-through and forecast data, and its confidential pricing in a competitor's hands. Two points only partly mitigate this. The Parent Guaranty survives an assignment (Guaranty Section 3.2(f)), and confidentiality obligations would bind the assignee. Neither restores a consent or exit right. Nothing in the folder shows Distributor accepted the result in a way that forecloses action: the amendment is dated December 1, 2026 and its signature blocks are blank. This is a live, one-sided problem for Drevouv to raise."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 5.2: \"During the Term and for a period of twenty-four (24) months after the expiration or termination of this Agreement for any reason, Distributor shall not, and shall cause its Affiliates not to, directly or indirectly, manufacture, distribute, market, sell, represent or otherwise deal in any outdoor apparel, footwear or equipment of any brand other than the Tugeth brand anywhere in North America.\" Term Sheet 5.3–5.5: \"Distributor's non-compete will cover technical waterproof shell outerwear only, within the Territory... The non-compete will apply during the term only, with no post-termination restriction... Distributor may continue to distribute, market and sell all products outside the scope of Section 5.3.\"",
+            "reason": "The covenant binds Distributor, the client. It goes well beyond the agreed term sheet deal in three ways: (1) product scope, covering all outdoor apparel, footwear and equipment rather than only technical waterproof shell outerwear; (2) geography, covering all of North America rather than the eight-state Territory; and (3) duration, adding a 24-month post-termination tail where the term sheet allowed none. This would prohibit Drevouv's existing multi-brand business, which the term sheet expressly preserved. Section 5.4 makes it worse by having Distributor acknowledge that the restrictions are reasonable. Nothing in the folder cures the problem: Amendment No. 1 does not touch Section 5, and the Order Form and Service Level Schedule do not narrow it. The agreement documents are unsigned drafts dated September 1, 2026, with signature blocks blank, so the point can still be raised. Even if they were signed, Drevouv could still seek an amendment or contest enforceability. The upcoming Ashgrove acquisition also brings Affiliates within the restriction, which increases the exposure. The problem is real and still actionable."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 9.1 of the Parent Guaranty provides that it \"is governed by and shall be construed in accordance with the laws of the State of Delaware,\" and Section 9.2 says the parties \"irrevocably submit to the exclusive jurisdiction of the courts of the State of Delaware, and of the United States District Court for the District of Delaware ... and agree that all claims in respect of any such action or proceeding shall be heard and determined in those courts.\" The Distribution Agreement goes the other way: Section 18.1 chooses \"the laws of the State of New York,\" and Section 18.2 requires \"exclusive jurisdiction of the state and federal courts located in New York County, New York.\"",
+            "reason": "The two documents choose different law and different exclusive forums. Because both forum clauses are exclusive, Drevouv cannot bring the guarantor into its New York action against Supplier. It must sue Supplier in New York under New York law and sue Tugeth Brands Holdings separately in Delaware under Delaware law. Nothing in the folder fixes this. Section 1.3 of the Distribution Agreement sets precedence only among amendments, the Agreement, the Service Level Schedule and the Order Form, so it does not reach the guaranty. Section 11.1 of the guaranty calls it a separate instrument. The guarantor's acknowledgment on Amendment No. 1 confirms the guaranty still applies but does not change its law or forum. The problem is made worse by Section 2.5 of the guaranty: the guarantor may raise any defense Supplier could raise, so a Delaware court could rule on New York-law contract questions and reach a result that conflicts with the New York court. Drevouv, as Beneficiary, bears the duplicated cost and the risk of inconsistent results, which weakens the credit support it relied on. The guaranty can still be amended under its Section 11.4, so the issue remains open for the client."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F5 ('Amendments, then Distribution Agreement, then Service Level Schedule, then Order Form'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.065,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
