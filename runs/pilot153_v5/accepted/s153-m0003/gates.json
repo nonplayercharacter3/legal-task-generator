@@ -1,0 +1,165 @@
+{
+  "matter_id": "s153-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 0,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "\"2.5 Exclusivity. During the Term, Licensee shall not, and shall cause its Affiliates not to, anywhere in the world, license, use, develop or acquire, directly or indirectly, any property management, revenue management, channel management, point-of-sale or guest engagement software, or any software that performs functions substantially similar to any of the foregoing, other than the Platform.\" (Amendment No. 1, Section 3.1)",
+            "reason": "The problem is present and it falls on Gavour, the client. Gavour, as Licensee, is the party bound by the covenant. The original Section 2.5 barred only another property management system for front desk, reservations or housekeeping at the Covered Properties. It also expressly carved out non-Covered hotels and non-PMS software, including integrated software. The restatement deletes those carve-outs. It extends the ban worldwide, to revenue management, channel management, POS and guest-engagement software, and to development and acquisition. Yet the Order Form licenses only the Front Desk, Reservations and Housekeeping modules for 18 US hotels, so Gavour cannot even obtain those other categories from the Platform. Under SLA Section 1.3 an Amendment ranks first in precedence, so the restated clause controls. Nothing in the folder cures or limits it. It also binds all Affiliates, and the Affiliate definition covers any entity that Controls Licensee. Gavour's November 16, 2026 letter shows Lindqvist Ridge will acquire Holdings, with closing expected around January 29, 2027. After closing, Lindqvist Ridge, a hospitality-focused PE fund, and its portfolio hotels would become Affiliates bound worldwide. This is a continuing obligation for the rest of the 60-month Term with auto-renewal, not a lapsed window. It remains actionable: Gavour can seek a corrective amendment under Section 17.5 before closing and must manage the breach risk in the meantime."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Guaranty Section 9.1: \"This Guaranty and any non-contractual obligations arising out of or in connection with it shall be governed by and construed in accordance with the laws of England and Wales.\" Section 9.2: \"Each of the Guarantor and the Beneficiary irrevocably agrees that the courts of England and Wales shall have exclusive jurisdiction to settle any dispute or claim arising out of or in connection with this Guaranty...\" License Agreement Section 16.1: \"...shall be governed by and construed in accordance with the laws of the State of Delaware...\" Section 16.2: \"Each Party irrevocably and unconditionally submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware...\"",
+            "reason": "The mismatch is present and nothing in the folder cures it. Gavour is the Beneficiary, so it is the party that must enforce both instruments. The Guaranty's English-law clause and its mutual exclusive English jurisdiction clause bind Gavour itself. Gavour therefore cannot join Tikos Group in a Delaware Chancery action against Tikos, and the Agreement forces any claim against Tikos into Delaware. The Guarantor's liability is measured by Tikos's liability under the Delaware-law Agreement: Section 2.5 links it to the Agreement's limitations, Section 4.7 preserves Tikos's defences and Section 3.4 requires the cure periods to run first. In practice, an English court would have to decide Delaware-law questions on the same breach, with duplicated proceedings, extra cost and a risk of inconsistent results. No amendment, waiver or carve-out (for example, a non-exclusive clause or permission to join the Guarantor in Delaware) changes this. Amendment No. 1 adds Delaware law only for itself. The Guaranty can be amended under its Section 11.2, and its claims are ongoing, so the issue remains actionable for Gavour.",
+            "alone": {
+              "parent_guaranty.md": {
+                "findable": false,
+                "evidence": "This Guaranty and any non-contractual obligations arising out of or in connection with it shall be governed by and construed in accordance with the laws of England and Wales. ... the courts of England and Wales shall have exclusive jurisdiction to settle any dispute or claim arising out of or in connection with this Guaranty",
+                "reason": "The guaranty alone shows that it is governed by English law and that all disputes go exclusively to the English courts. It also shows that the Licensor is a Delaware corporation and that Gavour is a Delaware LLC based in South Carolina, so an associate might suspect the License Agreement points somewhere else. But nothing in this document says what law or forum the License Agreement chooses. Section 1.2 imports Agreement definitions, and Sections 2.5 and 4.7 import the Licensor's defences and limits, but neither states the Agreement's governing law. The problem is the split: Delaware law and the Delaware Court of Chancery for Tikos, versus English law and the London courts for the guarantor, leading to two proceedings and possibly inconsistent results. That split depends on License Agreement Sections 16.1 and 16.2, which are not in this document. On its own terms, an English-law guaranty with English jurisdiction from an English parent is ordinary and does not by itself show harm to Gavour."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "16.2 Exclusive Forum. Each Party irrevocably and unconditionally submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware for any action, suit or proceeding arising out of or relating to this Agreement...",
+                "reason": "The license agreement shows only half of the problem. Section 16.1 picks Delaware law and Section 16.2 gives exclusive jurisdiction to the Delaware Court of Chancery. On their own these are ordinary clauses. The agreement never mentions a parent guaranty, a guarantor, or any English-law forum; its list of agreement documents in Section 1.2 does not include a guaranty. The conflict depends entirely on Parent Guaranty Section 9 (English law and exclusive English courts). That is what would force Gavour to bring split proceedings, so an associate reading this agreement alone could not spot the mismatch or the harm to the client."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "License Agreement §12.3: \"'Excluded Claims' means: (a) each Party's obligations under Section 11; ...\" DPA §9.2: \"Licensee shall defend Licensor ... against any Data Protection Claim to the extent arising out of or relating to Licensee's Instructions ... 'Losses' ... also includes all fines, penalties, assessments and amounts paid in settlement to any Supervisory Authority. Licensee's obligations under this Section 9.2 shall constitute an indemnification obligation under Section 11 of the Agreement.\"",
+            "reason": "The problem is present and hurts Gavour. Gavour is the indemnitor under DPA §9.2, which covers any Data Protection Claim arising from its Instructions. 'Instructions' is defined broadly in DPA §4.1: Gavour's configuration and use of the Platform. The indemnity extends to regulatory fines and penalties. DPA §9.2 deems this indemnity a Section 11 obligation, so it falls within Excluded Claim (a) in §12.3. That takes it outside both the 12-month fees cap in §12.1 and the indirect-damages exclusion in §12.2. Section 1.3 ranks the DPA above the General Terms on Personal Data matters, so the General Terms cannot narrow it. Amendment No. 1 does not change §12 or the DPA, and nothing else in the folder caps or limits this exposure. The two documents cut unevenly. Tikos's matching DPA obligation in §9.1 is a limited cost-reimbursement duty that is not tied into Section 11. Gavour's guest-data indemnity, by contrast, is unlimited. The Agreement remains in its Initial Term, so Gavour can still raise this and seek an amendment under §17.5.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "12.3 Excluded Claims. \"Excluded Claims\" means: (a) each Party's obligations under Section 11; ...",
+                "reason": "On its own, the License Agreement shows that all Section 11 indemnity obligations fall outside the Section 12.1 cap. It also shows that the DPA takes precedence on Personal Data matters (Section 1.3). However, the only Gavour indemnity in Section 11 is the narrow one in Section 11.3, which covers third-party IP claims about Licensee Content. Leaving that uncapped is a normal and mostly low-risk arrangement. Nothing in this document creates a guest-data, data protection or regulatory-fine indemnity from Gavour, or brings one into Section 11. The harmful part comes from DPA Section 9.2: the broad Data Protection Claim indemnity that includes fines, and the statement that it counts as a Section 11 obligation. That document is not provided, so an associate reading only this agreement could not see that Gavour faces uncapped guest-data liability."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Licensee's obligations under this Section 9.2 shall constitute an indemnification obligation under Section 11 of the Agreement.",
+                "reason": "Read alone, the DPA shows that Section 9.2 makes Gavour defend and indemnify Tikos against any Data Protection Claim arising from Gavour's Instructions, with Losses expressly including regulatory fines, penalties and settlements. It also deems this an indemnification obligation under Section 11 of the Agreement. An associate could see that this is a broad, one-sided indemnity that hurts Gavour. The DPA does not show that the indemnity is uncapped. That depends on Agreement Section 12.1, which sets the cap at 12 months' fees, and Section 12.3, which excludes 'obligations under Section 11' from the cap. It also depends on Section 1.3 giving the DPA priority. None of these terms appear in this document. Without them, the effect of the 'Section 11' cross-reference cannot be determined, so the uncapped-liability problem is not findable from the DPA alone."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 14.2: \"Upon expiration of the Initial Term, this Agreement shall renew automatically for successive renewal terms, each equal in length to the Initial Term (each, a \"Renewal Term\"), unless either Party delivers written notice of non-renewal to the other Party during the thirty (30) day period ending one hundred twenty (120) days before the expiration of the then-current Term.\" Section 14.1: \"The subscription to the Platform shall continue for an initial term of 60 months from the Subscription Start Date.\"",
+            "reason": "The problem is present and still actionable for Gavour. Order Form Section 3.4 fixes the Initial Term as April 1, 2026 to March 31, 2031. Under Section 14.2, each Renewal Term is another 60 months. Gavour can stop renewal only by giving notice in a single 30-day window ending 120 days before expiry, roughly early November to early December 2030. If Gavour misses that window, it is locked into five more years at the $486,000 Annual Subscription Fee. That fee can rise under Section 6.6, and if Gavour is terminated for non-payment, Section 14.4 accelerates all remaining Fees. Nothing in the other documents shortens the Renewal Term or widens the window. Amendment No. 1 does not touch Section 14, and the notice letter and other documents do not address it. The window has not yet opened as of the latest folder date (December 2026). This is a live, one-sided-in-effect risk that Gavour can still manage now, by calendaring the window or negotiating shorter renewal terms or a longer notice period."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 17.3: \"Any Change of Control of Licensee shall be deemed an assignment requiring Licensor's prior written consent. For purposes of this Section 17.3, \"Change of Control\" means the acquisition, directly or indirectly, by any person or group of persons acting in concert, whether by purchase, merger, consolidation or otherwise, of more than fifty percent (50%) of the voting securities or other voting ownership interests of Licensee or of any entity Controlling Licensee.\" Notice letter §2.2: \"Lindqvist Ridge has agreed to acquire all of the outstanding membership interests of Gavour Hospitality Holdings, LLC from its current members\"; §3.3: \"no consent or other action is required from Tikos in connection with the Transaction.\"",
+            "reason": "Holdings is Gavour's sole member and so Controls Gavour. Lindqvist Ridge's purchase of 100% of Holdings is therefore a Change of Control under Section 17.3. That section deems it an assignment requiring Tikos's prior written consent. The letter wrongly argues that no consent is needed because the Agreement itself is not transferred, but Section 17.3 expressly reaches upstream equity transfers. If closing happens without consent, the purported assignment is void and Tikos may terminate under Section 14.4(b). Termination would accelerate all Fees for the rest of the 60-month Initial Term, roughly $486,000 a year through March 2031, which is a severe exposure for Gavour. Section 12.3(d) also excludes fee obligations from the liability cap. Nothing in the folder shows that consent was requested or obtained. Closing is expected on or about January 29, 2027, after the latest folder date, so Gavour can still seek Tikos's consent before closing. The problem is present and actionable.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Any Change of Control of Licensee shall be deemed an assignment requiring Licensor's prior written consent.",
+                "reason": "The license agreement alone shows the Change of Control clause in Section 17.3, which also covers an acquisition of an entity Controlling Licensee. It also shows the Section 14.4 termination right with acceleration of all remaining Fees. Read alone, this is a standard restriction and not a live problem. Nothing in this document shows that any acquisition is pending. It does not identify Gavour Hospitality Holdings as the sole member, mention Lindqvist Ridge, or show that Gavour told Tikos no consent is needed. The facts that trigger the clause and the failure to seek consent come only from the November 16, 2026 notice letter."
+              },
+              "gavour_notice_letter.md": {
+                "findable": false,
+                "evidence": "Because Gavour remains the contracting party and the Agreement is not being transferred, no consent or other action is required from Tikos in connection with the Transaction.",
+                "reason": "The letter alone establishes the facts: Lindqvist Ridge has agreed to acquire all membership interests of Holdings, Gavour's sole member and controlling entity, with closing expected on or about January 29, 2027. It also shows Gavour treating the deal as needing no consent and asking for none. What it does not show is any contract term that makes this indirect acquisition a problem. Nothing in the letter says that Section 17.3 treats a Change of Control, including acquisition of an entity Controlling Licensee, as an assignment requiring Licensor's prior written consent. Nor does it mention that Section 14.4 allows termination with all remaining Fees accelerated. The letter refers to Section 17.1, but only for notices. An associate might suspect that a change-of-control clause exists, as such clauses are common. Confirming that consent is required, and that skipping it exposes Gavour to termination and acceleration, depends on the License Agreement, which was not provided."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F7, which only issue I4 uses: a memo that misses I4 need not state it",
+          "criterion C7 asks for fact F2, which only issue I4 uses: a memo that misses I4 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.068,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
