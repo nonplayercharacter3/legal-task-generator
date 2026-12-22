@@ -7,8 +7,8 @@ Keep it under about 150 lines; history goes to LOG.md.
 
 Last updated: 2026-12-21 16:55, autopilot iteration 110.
 
-**Claude weekly limit hit 2026-12-20 10:25 PST; resets 2026-12-23 20:00 PST.** Every Opus job (generation, judge,
-referee, LAB grading) waits until then. Loop sleeps until 20:10.
+**Weekly limit lifted early (2026-12-21 18:05 PST):** Sirui She reset her Claude usage limit; Opus jobs can run now.
+The old limit text in logs (resets 2026-12-23) is stale. Start step 2 of "Next" now.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -89,7 +89,7 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. After the weekly reset (2026-12-23 20:00 PST): batch 141-148 overnight first (generation matters most), then
+2. Now (limit reset 2026-12-21): batch 141-148 overnight first (generation matters most), then
    the lab mate 508-515 label rerun the next day; then M6 (b) chunk 1 if an A100 comes within about
    3 h, then batch 141-148 overnight with the same flags (one batch at a time: a second `ltg batch` beside one
    was blocked by the auto-mode check on 2026-12-19). M6 (b) LAB chunks in a gap between batches (one heavy Opus job
