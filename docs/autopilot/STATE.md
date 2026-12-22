@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-21 18:08, autopilot iteration 111.
+Last updated: 2026-12-22 08:45, autopilot iteration 112.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -29,23 +29,22 @@ agent. Full definition of done: PROMPT.md.
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
-- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 105 accepted folders (ours 86 over s97-s132, lab mate 19 over 508-515). Level 2 at 89 PASSES (2026-12-18, LOG). Level 1 audit at 89 PASSES 2026-12-19: 9 of 10 clean (`docs/research/referee_audit_v5_s109-130.json`); s116-m0003 C2 (too strict) dropped. Next audit and level 2 at about 140
+- [ ] M5 250 tasks on v5, test split at least 30. v5 so far: 148 accepted folders (ours 129 over s97-s148, lab mate 19 over 508-515; the "129" written on 2026-12-20 counted 3 twice). Level 2 at 148 PASSES (2026-12-22, LOG). Level 1 audit at 148: running (Running jobs). Split now: train 114, dev 18, test 16, so the final export needs `--ratios` to reach 30 test tasks. Next audit and level 2 at about 200
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **RUNNING: batch 141-148** (PID 39984, started 2026-12-21 18:04, log `runs/batch_v5_s141-148.log`, expected end about
-  2026-12-22 evening): v5, labels `pilot_nrp_solver.toml`, `--referee-config configs/pilot_generate_v5.toml`,
-  `--retry-wait 5`, commits to `main`. First seeds with the PR #98 drafter rule: check whether `consistency` rejections
-  for added list items stop.
-- **(ended) Batch 133-140** (PID 66697, 2026-12-19 12:57 to 2026-12-20 10:14, exit 0, last commit 002e1d0): 21 of 24
-  accepted, labels 0.00: 16, 0.33: 3, 0.67: 1, 1.00: 1. More unsolved than 97-132 (38 of 86); checked: in every
-  unsolved task the always-failed criteria are issue criteria (18 of 20; same as 119-132), attempts ran 42-50 steps
-  with every file opened, so Qwen truly misses issues; not a PR #97 effect. v5 accepted folders now 129 (ours 110, lab mate 19).
-- **(ended) Lab mate's 508-515 labels + referee, try 2** (PID 658, `runs/lm_label/run.log`, ended 2026-12-20 12:42):
-  labelled s509-m0002 only (0.33, committed 7d3eaa5); every other judge and referee call failed on the weekly limit.
-  17 tasks still pending. After batch 141-148: rerun `runs/lm_label/run.sh` alone (no batch beside it), then commit.
+- **RUNNING: batch 141-148** (PID 39984, log `runs/batch_v5_s141-148.log`): generation ended 2026-12-22 00:20, 22 of
+  24 accepted; only the third label try of s148-m0003 is left (about 2 h), then its referee and commit. Labels so far
+  0.00: 11, 0.33: 3, 0.67: 5, 1.00: 2. The uncommitted `runs/pilot148_v5` edits are its own.
+- **RUNNING: lab mate's 508-515 labels + referee, try 3** (PID 95537, started 2026-12-22 08:41, log
+  `runs/lm_label/run.log`, 17 tasks pending, no generation beside it). Ends with "lm_label: end"; then commit
+  `runs/lm_s5*_v5` by the run-output rule. Expected end: 2026-12-22 night.
+- **Level 1 audit** (PID 94607, started 2026-12-22 08:39, log `runs/audit_v5_s131-147.log`): 10 random tasks of
+  seeds 131-147.
+- **(ended) Batch 133-140** (exit 0, 2026-12-20): 21 of 24 accepted, labels 0.00: 16, 0.33: 3, 0.67: 1, 1.00: 1; checked,
+  the unsolved ones are real misses (LOG).
 - **(ended) Batch 119,125-132** (PID 70481, 2026-12-17 16:10 to 2026-12-19 12:49, exit 0): 26 accepted in 9 run
   folders, labels 0.00: 10, 0.33: 10, 0.67: 3, 1.00: 3.
 - **(ended) Batch 114-124** (PID 25475, 2026-12-15 17:33 to 2026-12-17 16:00, exit 1 because s119-m0003 and the
@@ -61,6 +60,10 @@ agent. Full definition of done: PROMPT.md.
   `n_grading_errors > 0`.
 
 ## M5 rejections (watch list)
+- Seeds 141-148 (2 rejections, read 2026-12-22): s146-m0001 `issue_check`, FALSE: the Order Form defines Final
+  Acceptance as planned, but with 13 words inside the detect term and the matcher allowed 4; fixed by PR #99 (59971f0,
+  now 15). s141-m0002 `issue_check`, correct: I2 (change of control in the TSA) is findable from the TSA alone, the
+  2026-11-17 two-document class. No `consistency` rejection in 24 matters, so the PR #98 drafter rule seems to work.
 - Seeds 133-138 (3 rejections, read 2026-12-20): s133-m0003 and s134-m0003 `consistency`, correct by rule: a
   supporting document added items to a defined list fact (Facilities "together with the loading docks ..."; Products
   "together with related options, accessories ..."). 4th case of the class (s112-m0001, s512-m0002): fixed by drafter
@@ -92,9 +95,9 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. Batch 141-148 is running (Running jobs); no other heavy Opus job beside it. Read its rejections. When it ends:
-   level 1 audit and level 2 stats (v5 passes 140 tasks), then the lab mate's 508-515 labels (`runs/lm_label/run.sh`
-   alone, then commit), then M6 (b) chunk 1 if an A100 comes within about 3 h, then batch 149-156.
+2. When batch 141-148 ends: start batch 149-156 (same flags) only after the lab mate label run has ended too, since
+   generation beside it hit the 5-hour limit on 2026-12-19. M6 (b) chunk 1 goes in between if an A100 comes within
+   about 3 h.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
    v5 train tasks, so after M5).

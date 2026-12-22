@@ -995,3 +995,16 @@ Dated, append-only. One entry per iteration.
   labels, referee config v5, `--retry-wait 5`. First seeds with PR #98. Laptop on AC, 265 GB free.
 - Lab mate label rerun (17 tasks) waits for the batch. Lab mate: #36 open, assigned, order 516-523 current, not started.
   No open PRs, no ltg pods or jobs on the cluster.
+
+## 2026-12-22 08:45, iteration 112
+- Batch 141-148: generation ended 00:20, 22 of 24 accepted; one label (s148-m0003) left after two solver timeouts.
+  Rejections: s146-m0001 `issue_check` FALSE (detect term "means the date of Mechanical Completion" drafted with 13
+  words inserted), s141-m0002 `issue_check` correct (two-document issue findable from the TSA alone). PR #99
+  (59971f0): `has_term` allows 15 inserted words instead of 4. 2,010 terms from v5 documents all match, slowest 0.012 s.
+- v5 accepted folders: 148 (ours 129, lab mate 19; the 129 of iteration 109 should have been 126).
+- Level 2 on all 148 (`scripts/dataset_stats.py`, no model calls): documents median 8 (pass), folder words median 38,752
+  (pass), instruction words median 72 (pass), naming every file 0% (pass), two-document problems 459 of 751 = 61%
+  (pass), industries 30 (pass), checklist median 12 (soft miss, as before). Labelled 129: all-pass 27.7%, items 88.8%.
+- Started the level 1 audit (10 random tasks of seeds 131-147, `--seed 6`) and the lab mate's labels, try 3 (PID 95537):
+  no generation is running, and NRP concurrency is 3 in total.
+- Lab mate: #36 open, assigned, order 516-523 current, not started (no branch). No open PRs, no ltg pods or jobs.
