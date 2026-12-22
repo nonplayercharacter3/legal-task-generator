@@ -989,3 +989,9 @@ Dated, append-only. One entry per iteration.
 - No Opus work possible until the reset; no batch started. Lab mate: #36 current (516-523), Sirui She nudged him
   2026-12-21 16:46; he has not started. No open PRs.
 - Wait file: until 2026-12-23 20:10 PST.
+
+## 2026-12-21 18:08, iteration 111
+- Sirui She reset the weekly limit early. Started batch 141-148 (PID 39984, 18:04, `runs/batch_v5_s141-148.log`): v5,
+  labels, referee config v5, `--retry-wait 5`. First seeds with PR #98. Laptop on AC, 265 GB free.
+- Lab mate label rerun (17 tasks) waits for the batch. Lab mate: #36 open, assigned, order 516-523 current, not started.
+  No open PRs, no ltg pods or jobs on the cluster.

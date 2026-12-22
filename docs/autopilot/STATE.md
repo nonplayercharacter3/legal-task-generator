@@ -5,10 +5,9 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-21 16:55, autopilot iteration 110.
+Last updated: 2026-12-21 18:08, autopilot iteration 111.
 
-**Weekly limit lifted early (2026-12-21 18:05 PST):** Sirui She reset her Claude usage limit; Opus jobs can run now.
-The old limit text in logs (resets 2026-12-23) is stale. Start step 2 of "Next" now.
+**Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -36,13 +35,17 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
+- **RUNNING: batch 141-148** (PID 39984, started 2026-12-21 18:04, log `runs/batch_v5_s141-148.log`, expected end about
+  2026-12-22 evening): v5, labels `pilot_nrp_solver.toml`, `--referee-config configs/pilot_generate_v5.toml`,
+  `--retry-wait 5`, commits to `main`. First seeds with the PR #98 drafter rule: check whether `consistency` rejections
+  for added list items stop.
 - **(ended) Batch 133-140** (PID 66697, 2026-12-19 12:57 to 2026-12-20 10:14, exit 0, last commit 002e1d0): 21 of 24
   accepted, labels 0.00: 16, 0.33: 3, 0.67: 1, 1.00: 1. More unsolved than 97-132 (38 of 86); checked: in every
   unsolved task the always-failed criteria are issue criteria (18 of 20; same as 119-132), attempts ran 42-50 steps
   with every file opened, so Qwen truly misses issues; not a PR #97 effect. v5 accepted folders now 129 (ours 110, lab mate 19).
 - **(ended) Lab mate's 508-515 labels + referee, try 2** (PID 658, `runs/lm_label/run.log`, ended 2026-12-20 12:42):
   labelled s509-m0002 only (0.33, committed 7d3eaa5); every other judge and referee call failed on the weekly limit.
-  17 tasks still pending. After the reset: rerun `runs/lm_label/run.sh` alone (no batch beside it), then commit.
+  17 tasks still pending. After batch 141-148: rerun `runs/lm_label/run.sh` alone (no batch beside it), then commit.
 - **(ended) Batch 119,125-132** (PID 70481, 2026-12-17 16:10 to 2026-12-19 12:49, exit 0): 26 accepted in 9 run
   folders, labels 0.00: 10, 0.33: 10, 0.67: 3, 1.00: 3.
 - **(ended) Batch 114-124** (PID 25475, 2026-12-15 17:33 to 2026-12-17 16:00, exit 1 because s119-m0003 and the
@@ -89,16 +92,14 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. Now (limit reset 2026-12-21): batch 141-148 overnight first (generation matters most), then
-   the lab mate 508-515 label rerun the next day; then M6 (b) chunk 1 if an A100 comes within about
-   3 h, then batch 141-148 overnight with the same flags (one batch at a time: a second `ltg batch` beside one
-   was blocked by the auto-mode check on 2026-12-19). M6 (b) LAB chunks in a gap between batches (one heavy Opus job
-   at a time). Next level 1 audit and level 2 stats at about 140 v5 tasks.
+2. Batch 141-148 is running (Running jobs); no other heavy Opus job beside it. Read its rejections. When it ends:
+   level 1 audit and level 2 stats (v5 passes 140 tasks), then the lab mate's 508-515 labels (`runs/lm_label/run.sh`
+   alone, then commit), then M6 (b) chunk 1 if an A100 comes within about 3 h, then batch 149-156.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
    v5 train tasks, so after M5).
 4. Lab mate: v5 seeds 516-523 `--no-label` (#36, posted 2026-12-19 02:28; he reported 508-515 done 2026-12-19 12:27,
-   19 of 24). His 508-515 labels rerun after batch 133-140 (Running jobs); commit them when it ends. He has not started 516-523 yet (last comment 2026-12-19 12:27 PST).
+   19 of 24). He has not started 516-523 yet (checked 2026-12-21 18:03: no branch; Sirui She reminded him 16:46).
 
 ## Needs Sirui
 - #71 (2026-12-08): laptop slept 12 hours overnight with the lid closed on battery; `SleepDisabled` is 0 again.
