@@ -1,0 +1,143 @@
+{
+  "task_id": "s142-m0003",
+  "split": "train",
+  "practice_area": "commercial_contracts",
+  "agreement_type": "supply agreement",
+  "work_type": "issue_spotting_memo",
+  "jurisdiction": "New York",
+  "instruction": "Our client, Dratouv Imaging Partners, LLC, operates outpatient diagnostic imaging centers in New York and New Jersey and buys equipment from Fagen Medical Systems, Inc. under a supply agreement. The client wants to understand its position under the arrangement. Please review all ten documents in the folder and send me a memo listing each issue you find, where it appears (document and section), why it matters to Dratouv, and your recommended fix.",
+  "documents": [
+    "certificate_of_insurance.md",
+    "data_processing_addendum.md",
+    "mutual_nda.md",
+    "order_form_no_1.md",
+    "parent_guaranty.md",
+    "pricing_side_letter.md",
+    "schedule_2_service_levels.md",
+    "sow_installation_site_prep.md",
+    "supplier_notice_letter.md",
+    "supply_agreement.md"
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "text": "The response finds that Supply Agreement Section 18.2 lets Fagen assign the Agreement to any person, including a competitor, without Dratouv's consent, while Dratouv cannot assign without Fagen's consent. It identifies the location (Supply Agreement Section 18.2), explains why this matters to Dratouv and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Section 18.2",
+        "without Customer's consent",
+        "assign to any person"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The response finds that the Parent Guaranty's German governing law and exclusive Munich forum conflict with the Supply Agreement's New York law and New York County forum, so Dratouv would have to enforce the guaranty in separate proceedings in Germany. It identifies the location (Parent Guaranty Section 9 and/or Supply Agreement Section 20), explains why this matters to Dratouv and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "courts of Munich",
+        "German law",
+        "New York County"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The response finds that the Side Letter's exclusive-purchase covenant, read with the Supply Agreement's definitions of 'Imaging Equipment' and 'Customer Facility', binds Dratouv and its Affiliates to buy every imaging modality from Fagen at any location, far beyond the MRI/CT, New York/New Jersey deal. It identifies the location (Side Letter Section 2 and/or Supply Agreement Section 1), explains why this matters to Dratouv and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "exclusively from Supplier",
+        "all diagnostic imaging modalities",
+        "any Affiliate, wherever located"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "The response finds that the Supply Agreement's broad definition of 'Scheduled Maintenance' (any service activity on at least 24 hours' notice) overrides the Service Level Schedule's narrow Sunday-night window. As a result Fagen can exclude unlimited noticed downtime from the 97% uptime calculation and from service credits. The response identifies the location (Service Level Schedule Section 1.3/Section 2 and/or Supply Agreement Section 1/Section 2.3), explains why this matters to Dratouv and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Scheduled Maintenance",
+        "24 hours' notice",
+        "uptime commitment illusory"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The response finds that the Supply Agreement auto-renews for successive seven-year terms, matching the Order Form's seven-year Initial Term, unless Dratouv gives notice within a single 30-day window between 210 and 180 days before the end of the term. It identifies the location (Supply Agreement Section 3.2), explains why this matters to Dratouv and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Section 3.2",
+        "seven-year renewal terms",
+        "210 and 180 days"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The response finds that Dratouv's indemnity in Order Form No. 1 Section 7, for losses from operation of the Equipment by Customer Personnel, is uncapped, because Supply Agreement Section 14.3 removes Order Form liability from the 12-month fees cap and the Order Form states no cap. It identifies the location (Supply Agreement Section 14.3 and/or Order Form No. 1 Section 7), explains why this matters to Dratouv and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Section 14.3",
+        "uncapped indemnity",
+        "operation of the Equipment by Customer Personnel"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "The response states that Order Form No. 1 covers MRI and CT systems (three MRI and three CT systems).",
+      "kind": "fact",
+      "hints": [
+        "three MRI",
+        "three CT",
+        "MRI and CT systems"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "The response is a memo that lists issues and, for each issue, gives its location (document and section), why it matters to Dratouv, and a recommended fix.",
+      "kind": "format",
+      "hints": [
+        "Memo",
+        "Recommended fix",
+        "Why it matters"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "The response claims that Dratouv's customer indemnity in Order Form No. 1 is limited by the Supply Agreement's 12-month fees liability cap.",
+      "kind": "negative",
+      "hints": [
+        "subject to the Section 14.1 cap",
+        "capped at 12 months' fees"
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "The response claims that the Parent Guaranty is governed by New York law or can be enforced in the New York County courts.",
+      "kind": "negative",
+      "hints": [
+        "guaranty governed by New York law",
+        "enforce guaranty in New York"
+      ]
+    },
+    {
+      "id": "C11",
+      "text": "The response claims that the Service Level Schedule's Sunday-night eight-hour window controls what counts as Scheduled Maintenance for the uptime calculation.",
+      "kind": "negative",
+      "hints": [
+        "Schedule definition controls",
+        "Sunday 10:00 p.m. to 5:00 a.m. window applies"
+      ]
+    },
+    {
+      "id": "C12",
+      "text": "The response claims that the Side Letter's exclusivity covers only MRI and CT systems.",
+      "kind": "negative",
+      "hints": [
+        "exclusivity limited to MRI and CT",
+        "only the Order Form equipment"
+      ]
+    }
+  ],
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true
+}
