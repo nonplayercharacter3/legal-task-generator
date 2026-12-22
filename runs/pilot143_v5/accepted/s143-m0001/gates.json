@@ -1,0 +1,146 @@
+{
+  "matter_id": "s143-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 9.5(b): \"The obligations of Buyer under Section 9.3 shall not be subject to the Cap, the Deductible or any other limitation.\" Section 9.5(a) by contrast caps Seller: \"The aggregate amount of all Losses for which Seller shall be liable under Section 9.2 shall not exceed $2,300,000 (the \"Cap\").\" LOI Paragraph 5.4: \"Each Party's aggregate indemnification liability would be capped at 12.5% of the purchase price, applying equally to Buyer and Seller.\"",
+            "reason": "The problem is present and hurts Movath, the Buyer. Seller's indemnity under 9.2 is subject to a $184,000 deductible and a $2,300,000 cap. The $2,300,000 figure is exactly 12.5% of the $18,400,000 price, so it tracks the LOI for Seller only. Buyer's indemnity under 9.3 has no limit at all. That indemnity covers more than Assumed Liabilities: it reaches any breach of Buyer's representations or covenants and any post-Closing operation of the Purchased Assets or the Business. This contradicts the LOI's agreed reciprocal 12.5% cap. The LOI is non-binding on this point, but it shows the asymmetry departs from the deal terms. No other document in the folder cures or limits Buyer's exposure. The Escrow Agreement and Bill of Sale do not alter Article IX, and Bill of Sale §9.2 expressly preserves it. Closing occurred on August 3, 2026, but the exposure is not a lapsed window. It continues after Closing and is especially live now that a post-closing dispute with Seller is under way, as the board consent shows. It remains a real, actionable risk for Movath."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Escrow Agreement Section 11.4: \"This Agreement, and any claim, controversy or dispute arising out of or relating to this Agreement, the Escrow Account or the holding, investment or release of the Escrow Funds, including any dispute between Buyer and Seller as to their respective entitlement to any Escrow Funds, shall be governed by and construed in accordance with the laws of the State of Delaware ... Each party to this Agreement irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ...\" APA Section 11.8 says the opposite: \"any claim, controversy or dispute arising out of or relating to this Agreement or any Transaction Document ... shall be governed by ... the laws of the State of New York ... exclusive jurisdiction of the state or federal courts located in New York County.\" APA Section 11.10 then provides: \"this Agreement shall control, except that the Escrow Agreement shall control as to the holding and release of the Escrow Fund.\"",
+            "reason": "The two documents conflict. The Escrow Agreement is a Transaction Document. APA 11.8 sends all Transaction Document disputes to New York law and New York County courts. Escrow 11.4 sends escrow-release disputes, expressly including Buyer–Seller entitlement disputes, to Delaware law and exclusive Delaware Chancery jurisdiction. APA 11.10 does not resolve the conflict: its carve-out makes the Escrow Agreement control on holding and release of the Escrow Fund, which arguably gives effect to the Delaware clause. This hurts Movath, the Buyer. APA 9.6 makes the $1,840,000 escrow the first source for its indemnity recovery, and a contested release needs a Final Order or Joint Written Instructions (Escrow 4.2, 4.4). Movath could therefore have to prove its Article IX indemnity rights under New York law in New York, then litigate release in Delaware Chancery. That risks parallel proceedings, inconsistent results and forum motions. The issue is still actionable. The Release Date is 18 months after the August 3, 2026 closing, around February 2028. No escrow claim or dispute has yet arisen as of the latest folder date (November 2026). The parties can fix the conflict by amendment under Escrow 11.2 or APA 11.7, or plan for it before any Claim Notice. The board's ratification of the Escrow Agreement did not accept any outcome of a dispute."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "TSA Section 12.4: \"Either party may assign this Agreement, in whole or in part, or delegate or subcontract the performance of any of its obligations or of any Services, to any of its Affiliates without the consent of the other party.\" Disclosure Schedule Section 8.3(b): \"Pellwick wholly owns Kestrune Event Furnishings, LLC. Kestrune Event Furnishings, LLC rents banquet chairs, tables and lounge furniture to event customers in the New York metropolitan area.\"",
+            "reason": "The problem is present and actionable for Movath. TSA 1.1 defines Affiliate by common control, so Kestrune, a sister company under Pellwick, qualifies. The Disclosure Schedule shows Kestrune is a direct competitor of Movath. TSA 2.6 bars subcontracting without Recipient's consent \"except as permitted by Section 12.4\", so it does not close the gap. Drosaix could therefore assign or subcontract the dispatch, routing and Event Order Database hosting Services to Kestrune without asking Movath. That would put Movath's customer orders, routing and inventory data in a competitor's hands. Sections 7.2 and 8 (use and confidentiality limits) and the rule that assignment does not relieve the assignor are remedies after the fact; they do not stop the transfer. APA 11.5 restricts assignment of the APA only. APA 5.4 allows Seller to use the information to perform the Transaction Documents, which would cover performance through an affiliate. The 12.4 right is mutual, but the risk falls on Movath as Recipient and data owner. The TSA term runs six months from the August 3, 2026 Closing, to about February 3, 2027. The latest date in the folder is November 9, 2026, so the Services are still running. Movath can still seek an amendment or a written consent requirement for assignment to competing affiliates.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Either party may assign this Agreement, in whole or in part, or delegate or subcontract the performance of any of its obligations or of any Services, to any of its Affiliates without the consent of the other party.",
+                "reason": "On its own, the TSA shows that Section 12.4 lets Provider assign the agreement, or delegate or subcontract any Service, to an Affiliate without Movath's consent. That carve-out overrides the consent requirement for subcontractors in Section 2.6. Section 1.1 defines Affiliate by common control, and the Services cover dispatch, routing and hosting of Movath's customer and order data. An associate could flag this as a general drafting risk. However, the TSA never identifies Provider's parent or sister companies, and nothing in it suggests any Drosaix Affiliate competes with Movath. The TSA also offers some protection: Recipient Data stays Movath's Confidential Information, use is limited to providing the Services (Sections 7.2 and 8), and the assignor remains liable. So the concrete harm, that the data can go to a direct competitor (Kestrune, a sister company under Pellwick), depends on the Disclosure Schedule's ownership facts, which this document does not contain."
+              },
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Pellwick wholly owns Kestrune Event Furnishings, LLC. Kestrune Event Furnishings, LLC rents banquet chairs, tables and lounge furniture to event customers in the New York metropolitan area.",
+                "reason": "On its own, the disclosure schedule shows that Kestrune is a sister company of Seller under common control of Pellwick and that it competes with Buyer's business. It says nothing about a Transition Services Agreement. It does not show what services Drosaix will provide after Closing, such as dispatch, routing or database hosting. It also does not show any clause letting either party assign the agreement or delegate services to Affiliates without consent. Having a competitor affiliate is only background. The harm to Movath depends on TSA Sections 12.4 and 1.1 and on the scope of the TSA services, none of which appear in this document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "APA §2.6(c): \"If Buyer disagrees with any item in the Closing Statement, Buyer shall deliver to Seller a written notice of disagreement within thirty (30) days after receipt of the Closing Statement ... If Buyer does not deliver a Notice of Disagreement within that period, the Closing Statement and the Final Adjustment Amount set out in it shall be final and binding on the Parties.\" Board Written Consent (dated November 9, 2026), Recital 1.3: \"The Company received Seller's Closing Statement on September 18, 2026\"; Recital 1.7: \"The Board does not accept the Closing Statement or the Final Adjustment Amount set out in it ... the officers of the Company be authorized and directed to deliver to Seller a written notice disputing Seller's calculation.\"",
+            "reason": "Movath is Buyer, so the notice obligation under §2.6(c) is Movath's. Read together, the documents show the problem. Receipt on September 18, 2026 started the 30-day window, which closed on October 18, 2026. The board did not authorize a Notice of Disagreement until November 9, 2026, the latest date in the folder, and nothing shows a notice was delivered earlier. Under §2.6(c), Seller can argue that the Closing Statement, and its Final Adjustment Amount requiring a payment from Movath, is final and binding. That would cut off the Independent Accountant process. §9.8 carves price-adjustment resolution out of indemnity, and §9.5(e) bars double recovery, which may also block recovering the disputed amounts through indemnification. This is still actionable. Movath has not accepted the result: there is no payment and no signed acceptance, and the board consent expressly records its objection and its intent to contest. Counsel therefore needs to address the lapsed window, for example by challenging whether the Closing Statement complied with §2.6(b), or by arguing waiver, estoppel or fraud. Nothing in the documents cures or limits the deadline.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver a Notice of Disagreement within that period, the Closing Statement and the Final Adjustment Amount set out in it shall be final and binding on the Parties.",
+                "reason": "The APA alone sets out the 30-day notice-of-disagreement window in Section 2.6(c) and says that missing it makes the Closing Statement final and binding. It does not say when the Closing Statement was delivered, and it does not say that Buyer disputes the figures or when it acted. The receipt date of September 18, 2026 and the board's dispute authorized on November 9, 2026 come only from the board consent. Without those facts, a reader cannot tell that the window has expired or that Buyer missed it. From the APA alone, the clause looks like a standard, workable mechanism."
+              },
+              "movath_board_written_consent.md": {
+                "findable": false,
+                "evidence": "The Company received Seller's Closing Statement on September 18, 2026 (the \"**Closing Statement**\"). ... the Chief Executive Officer and the Chief Financial Officer of the Company ... are authorized and directed to deliver to Seller, on behalf of the Company, a written Notice of Disagreement under Section 2.6(c) of the Purchase Agreement.",
+                "reason": "The consent establishes the facts that matter on its side. Movath received the Closing Statement on September 18, 2026. As of November 9, 2026, no Notice of Disagreement had been sent, because the consent only now authorizes one and says it will be filed 'once delivered.' The consent also shows Movath disputes the figures and faces a payment to Seller if they stand. What it does not say is how long Section 2.6(c) allows for a notice of disagreement, or that the Closing Statement becomes final and binding if no notice is given. It treats a dispute as still open and gives no sign that any deadline has passed. A careful associate might suspect timing trouble from the roughly seven-week gap, but the 30-day period and its final-and-binding effect come only from the APA. Without the APA, this document does not show that the window closed on October 18 or that Movath lost its right to dispute."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F4, which only issue I2 uses: a memo that misses I2 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

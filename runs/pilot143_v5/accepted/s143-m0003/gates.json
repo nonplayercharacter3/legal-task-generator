@@ -1,0 +1,176 @@
+{
+  "matter_id": "s143-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Supply Agreement §2.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive renewal terms, each equal in length to the Initial Term (each, a \"Renewal Term\"), unless either Party gives the other Party written notice of non-renewal at least forty-five (45) days before the end of the then-current term.\" Order Form §1.1: \"For purposes of Section 2.1 of the Supply Agreement, the Initial Term is sixty (60) months from the Supply Agreement Effective Date.\"",
+            "reason": "Read together, the two documents roll the Agreement over automatically for successive five-year terms. Section 2.2 ties each Renewal Term to the length of the Initial Term, and the Order Form fixes that length at 60 months. Section 2.2 also says each renewal runs on the Contract Documents then in effect. That carries forward Rogaind's 350,000-yard annual minimum purchase commitment and the shortfall payments under Order Form §3. It also extends the Side Letter's worldwide exclusivity, which runs for the Term plus 24 months. Missing a single 45-day notice window would lock Rogaind, the Customer, into another five years of minimum purchases and exclusivity. Nothing in the folder cures or limits this. The notice right is mutual, but that does not reduce Rogaind's exposure. The issue is still actionable: the Initial Term ends February 28, 2031, so the opt-out window, which closes around mid-January 2031, remains open as of the folder's latest date in late 2026. Rogaind can still diary the deadline or negotiate a shorter renewal length, which is especially worth doing given the pending Alderpeak merger.",
+            "alone": {
+              "01_supply_agreement.md": {
+                "findable": false,
+                "evidence": "Upon expiration of the Initial Term, this Agreement shall automatically renew for successive renewal terms, each equal in length to the Initial Term (each, a \"Renewal Term\"), unless either Party gives the other Party written notice of non-renewal at least forty-five (45) days before the end of the then-current term.",
+                "reason": "On its own, the Supply Agreement shows three things. Renewal is automatic. Each Renewal Term is as long as the Initial Term. The opt-out notice is due 45 days before the term ends. Section 2.2 also carries the terms of the Contract Documents into each renewal, and Section 3.2 adds an annual minimum purchase commitment. An associate could therefore flag a general evergreen risk. What the document does not show is how long the Initial Term is, because Section 2.1 defers that to the Order Form. It also does not show the size of the minimum commitment, which Section 3.2 sets in Order Form Section 3. The actual problem is a five-year automatic rollover with a 350,000-yard annual minimum each year and an opt-out deadline around January 14, 2031. Those facts depend on the Order Form's 60-month term and its quantity. Without them, the length of the lock-in and the harm to Rogaind cannot be seen from this document alone."
+              },
+              "05_order_form.md": {
+                "findable": false,
+                "evidence": "Initial Term | Sixty (60) months from the Supply Agreement Effective Date | Section 1",
+                "reason": "The Order Form alone sets a 60-month Initial Term starting March 1, 2026 and a 350,000-yard annual minimum purchase commitment per Contract Year. It does not contain any renewal mechanism. It does not say the agreement renews automatically, that renewal terms equal the Initial Term, or that there is a 45-day notice deadline. Those terms appear only in Supply Agreement Section 2.2. A reader of this document alone sees a fixed five-year term with a minimum commitment, which is a commercially negotiated term and not an evident problem. The risk of repeated five-year lock-ins only arises when Section 2.2 is combined with this term length."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Side Letter Section 2.1: \"During the Term and for twenty-four (24) months thereafter, Customer shall not, and shall cause its Affiliates not to, directly or indirectly, purchase, develop or source, anywhere in the world, any waterproof, water-resistant or windproof fabric, membrane, laminate or coating from any person other than Supplier.\"",
+            "reason": "The covenant binds Rogaind, the client. It is far broader than the deal. Under Supply Agreement Section 1.1, 'Products' covers only TX-3L laminate for the alpine shell jacket line. Section 2.1, however, bars Rogaind and its Affiliates from sourcing any waterproof, water-resistant or windproof fabric, membrane, laminate or coating from anyone else. That ban applies worldwide, across all product lines, and for 24 months after the Term.\n\nThe rest of the folder makes it worse rather than curing it:\n- Section 2.2 adds 'indirect sourcing' through contractors and finished goods.\n- Section 2.3 only gives Supplier a right to bid. It is not an exception.\n- Section 2.7 lets Supplier seek an injunction without posting a bond.\n- Section 2.8 makes the covenant survive termination.\n- Supply Agreement Section 17.3 ranks the Side Letter first in precedence, so no other document narrows it.\n\nThe Affiliate reach is live and actionable. The October 5, 2026 notice letter shows Rogaind has signed a merger agreement with Alderpeak, a holding company that owns outdoor brands, with closing expected in Q1 2027. After closing, Alderpeak and its portfolio brands would be Rogaind Affiliates and fall within the covenant. Nothing in the folder records any waiver, amendment or limitation of the covenant. It remains a current and serious exposure for Rogaind, both in negotiating with Tevaix (including any Change of Control consent under Section 16.2) and in disclosure to Alderpeak."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Service Level Schedule Section 1.1: \"'Delivery Date' means, for each Purchase Order, the date that is the Standard Lead Time following Supplier's acceptance of the Purchase Order under Section 4.4 of the Supply Agreement.\" and \"'Standard Lead Time' means one hundred twenty (120) days.\" Supply Agreement Section 1.1: \"'Delivery Date' means the delivery date stated in the applicable Purchase Order.\" Section 1.3: \"Capitalized terms defined in any Schedule or other Contract Document have the meanings given to them in that Schedule or Contract Document, and those meanings apply throughout this Agreement, including in the body of this Agreement.\" Section 17.3: \"the Service Level Schedule shall prevail over the body of this Agreement\".",
+            "reason": "The problem is present and still actionable. The two documents define 'Delivery Date' differently. The Supply Agreement uses the date stated in the Purchase Order. The Schedule uses a fixed date 120 days after Tevaix accepts the order. The Schedule's definition opens with 'In this Schedule', but that wording does not confine it. Supply Agreement Section 1.3 itself imports Schedule definitions into the body of the Agreement, and Section 17.3 makes the Schedule prevail in any conflict. So this is not a definition scoped to one document being stretched into another; the Agreement expressly carries it over. Read together, the 120-day date can displace the PO-stated date throughout the Agreement. That includes Section 5.2 (time of the essence), Section 5.3 (cancellation and cover after 10 days), Section 5.6 (early shipments) and the on-time delivery service credits. Tevaix, which bears the delivery obligation, could argue it is not late until 120 days after acceptance, whatever date Rogaind's Purchase Order states. That weakens Rogaind's protection of its seasonal launch dates. Nothing in the folder cures or limits the conflict. The agreement is in force and orders are outstanding, so Rogaind can still seek an amendment or clarification under Section 17.6.",
+            "alone": {
+              "03_service_level_schedule.md": {
+                "findable": false,
+                "evidence": "\"Delivery Date\" means, for each Purchase Order, the date that is the Standard Lead Time following Supplier's acceptance of the Purchase Order under Section 4.4 of the Supply Agreement. ... \"Standard Lead Time\" means one hundred twenty (120) days.",
+                "reason": "This Schedule alone shows that 'Delivery Date' is a fixed 120 days after Supplier accepts an order, with no reference to any date stated in the Purchase Order. An associate might fairly ask whether a 120-day benchmark is too loose for SL-1 and the Section 5.3 late-delivery credits. But the issue is a conflict between two definitions, and that is not visible here. Several pieces come only from the Supply Agreement: (1) its Section 1.1 defines 'Delivery Date' as the date stated in the Purchase Order; (2) its Section 1.3 applies Schedule-defined terms throughout the Agreement; (3) its Section 17.3 makes this Schedule prevail in a conflict; (4) its Section 5.3 gives the cancel-and-cover right after 10 days' delay. From this document alone, the definition looks like a self-contained measurement convention for service levels. Section 1.2 even suggests the Schedule defers to the Supply Agreement for its own terms. Nothing here shows that the definition displaces the Purchase Order date or guts Rogaind's cancellation and cover rights."
+              },
+              "01_supply_agreement.md": {
+                "findable": false,
+                "evidence": "\"Delivery Date\" means the delivery date stated in the applicable Purchase Order.\" / 1.3: \"Capitalized terms defined in any Schedule or other Contract Document have the meanings given to them in that Schedule or Contract Document, and those meanings apply throughout this Agreement, including in the body of this Agreement.\" / 17.3: \"...the Service Level Schedule shall prevail over the body of this Agreement...\"",
+                "reason": "The Supply Agreement alone shows the risky structure. Section 1.3 lets a schedule's definitions apply throughout the Agreement, and Section 17.3 ranks the Service Level Schedule above the body. A careful associate might flag in general terms that a schedule could override defined terms. However, this document defines 'Delivery Date' only as the Purchase Order date, and on its own terms Section 5.3's cancel-and-cover right protects Rogaind. The actual problem depends on the Service Level Schedule redefining 'Delivery Date' as 120 days after Supplier's acceptance, which lets Tevaix deliver late without triggering Rogaind's remedies. That redefinition is not in this document, so the conflict and its harm to Rogaind cannot be seen from it alone."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Guaranty §9.1: \"This Guaranty ... shall be governed by and construed in accordance with the laws of the State of New York...\"; §9.2: \"Each of the Guarantor and the Beneficiary irrevocably submits to the exclusive jurisdiction of the Supreme Court of the State of New York sitting in the County of New York and the United States District Court for the Southern District of New York ... and agrees that all claims in respect of any such action or proceeding shall be heard and determined only in those courts.\" Supply Agreement §18.1: \"This Agreement and the other Contract Documents ... shall be governed by and construed in accordance with the laws of the State of Delaware\"; §18.2: \"Each Party irrevocably submits to the exclusive jurisdiction of state or federal courts in New Castle County, Delaware ... and agrees that all claims ... shall be heard and determined only in those courts.\"",
+            "reason": "The problem is present and still actionable for Rogaind. Each clause makes its forum exclusive, so a claim against the Supplier must go to Delaware under Delaware law, and a claim against the Guarantor must go to New York under New York law. The Parent Guaranty is not a Contract Document under the Supply Agreement's definition, and the Guarantor is not a party to it. Supply Agreement §§17.3 and 18 therefore cannot pull the guaranty into Delaware, and nothing in the guaranty aligns the forums or binds the Guarantor to a Delaware judgment. Guaranty §3.3 lets the Guarantor raise any Obligor Defense the Supplier could raise. That means Rogaind may have to litigate the Supplier's underlying liability twice, in two courts under two bodies of law, with a risk of inconsistent results. Guaranty §§2.3 and 3.5 let Rogaind sue the Guarantor alone, which softens the problem but does not cure it, because the merits can still be relitigated in New York. Nothing in the folder shows the mismatch was intended or accepted as harmless. Rogaind can still seek an amendment under Guaranty §11.2 to align the forums and add a clause binding the Guarantor to judgments against the Supplier.",
+            "alone": {
+              "02_parent_guaranty.md": {
+                "findable": false,
+                "evidence": "This Guaranty ... shall be governed by and construed in accordance with the laws of the State of New York ... Each of the Guarantor and the Beneficiary irrevocably submits to the exclusive jurisdiction of the Supreme Court of the State of New York sitting in the County of New York and the United States District Court for the Southern District of New York (Sections 9.1 and 9.2)",
+                "reason": "Read alone, the guaranty shows that it uses New York law and gives New York County courts exclusive jurisdiction. That is an ordinary, workable forum clause, and nothing in this document says what law or forum the Supply Agreement chooses. The guaranty does point to the Supply Agreement for defined terms (1.1) and for Obligor Defenses (3.3), so a careful associate might think it worth checking. Still, the actual problem depends on the Supply Agreement choosing Delaware law and exclusive Delaware courts in Sections 18.1 and 18.2. That fact is not in this document. Without it, this document alone does not show a mismatch, split proceedings, inconsistent results, or the guarantor arguing the underlying liability again."
+              },
+              "01_supply_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement and the other Contract Documents, and all claims or causes of action, whether in contract, tort or otherwise, arising out of or relating to them, shall be governed by and construed in accordance with the laws of the State of Delaware... Each Party irrevocably submits to the exclusive jurisdiction of state or federal courts in New Castle County, Delaware...",
+                "reason": "The Supply Agreement shows only its own side of the issue. Sections 18.1 and 18.2 choose Delaware law and exclusive New Castle County jurisdiction. Section 15.3 requires a Parent Guaranty from Tevaix Group Holdings Ltd. The Parent Guaranty is not listed as a Contract Document, so the Section 17.3 precedence clause would not reach it. A careful associate might note that this agreement does not control which law and forum govern the guaranty. But nothing here says the guaranty picks New York law and New York County courts, or any law that differs from Delaware. The guaranty could just as well choose Delaware. The actual problem, split proceedings under different laws and the guarantor relitigating liability, depends entirely on Parent Guaranty Section 9, which is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Supply Agreement §16.2: \"Any Change of Control of Customer shall be deemed an assignment of this Agreement for purposes of Section 16.1 and shall require the prior written consent of Supplier. A Change of Control of Customer effected without the prior written consent of Supplier shall constitute a material breach of this Agreement, and Supplier may terminate this Agreement upon written notice to Customer.\" Notice letter: \"Merger Sub will merge with and into Rogaind, and Rogaind will continue as the surviving corporation and a wholly owned subsidiary of Alderpeak ... It is expected to close in the first quarter of 2027.\" and \"This letter is provided for information only, as a courtesy to a key supply partner, and no action is required of Tevaix in connection with it.\"",
+            "reason": "Alderpeak will acquire all of Rogaind's voting securities, so the deal meets limb (a) of the Change of Control definition (more than 50% of voting securities). The reverse triangular structure does not avoid this, because limb (a) turns on ownership, not on which entity survives. Under §16.2 the merger therefore needs Tevaix's prior written consent. Rogaind's October 5, 2026 letter does not ask for that consent. It says the letter is for information only and that no action is required of Tevaix, and its reservation paragraph confirms that no Contract Document is waived or modified. Nothing in the folder records any consent. If closing happens without consent, Tevaix gets a material-breach termination right. That would hurt Rogaind badly: TX-3L is its only laminate, and Side Letter §2.1 bars Rogaind from sourcing any waterproof fabric elsewhere during the Term and for 24 months after. Closing is expected in Q1 2027, which is after the latest date in the folder, so the problem is still actionable. Rogaind can request and obtain Tevaix's written consent before closing.",
+            "alone": {
+              "01_supply_agreement.md": {
+                "findable": false,
+                "evidence": "Any Change of Control of Customer shall be deemed an assignment of this Agreement for purposes of Section 16.1 and shall require the prior written consent of Supplier. A Change of Control of Customer effected without the prior written consent of Supplier shall constitute a material breach of this Agreement, and Supplier may terminate this Agreement upon written notice to Customer.",
+                "reason": "Read alone, the Supply Agreement shows a one-sided consent clause. A Change of Control of Rogaind needs Tevaix's prior written consent, and going ahead without it is a material breach that lets Tevaix terminate. An associate could flag this as a general risk term that cuts against the client. The Agreement does not show that a Change of Control is pending. It says nothing of the merger agreement with Alderpeak, the expected Q1 2027 closing, or Rogaind's notice saying no action is required of Tevaix, which shows consent was never requested. The live problem is an imminent unconsented Change of Control that would let Tevaix terminate supply of the TX-3L laminate. That depends on facts found only in the October 5, 2026 notice letter."
+              },
+              "04_notice_letter_rogaind_to_tevaix.md": {
+                "findable": false,
+                "evidence": "This letter is provided for information only, as a courtesy to a key supply partner, and no action is required of Tevaix in connection with it.",
+                "reason": "On its own, the letter shows that Rogaind has signed a merger under which it will become a wholly owned subsidiary of Alderpeak, with closing expected in Q1 2027. It also shows that Rogaind treats the notice as informational and has not asked for Tevaix's consent. It even stresses that, because the deal is a reverse triangular merger, Rogaind stays the Customer. What the letter does not show is that the Supply Agreement treats a Change of Control of Customer as an assignment needing Supplier's prior written consent, or that closing without consent is a material breach allowing termination. It never mentions Section 16.2, any consent requirement, or any termination right. A careful associate might suspect a change-of-control clause could exist and want to check. But the problem itself, that a required consent has not been obtained and Tevaix could terminate, depends on the terms of Section 16.2 in a document not provided. Read alone, this is an ordinary deal notice."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F7 ('Side Letter; Service Level Schedule; Supply Agreement body; Order Form; Statement of Work'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.105,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

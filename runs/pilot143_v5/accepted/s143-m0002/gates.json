@@ -1,0 +1,174 @@
+{
+  "matter_id": "s143-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA §9.5(a): \"The aggregate amount of all Losses for which Seller shall be liable pursuant to this Article IX or any Side Letter shall not exceed $8,400,000 (the \"Cap\").\" SPA §9.5(b): \"The limitations set forth in Section 9.5(a) and Section 9.5(c) shall not apply to claims under Section 9.2(c)...\" Side Letter ¶2(a): \"The Reimbursement Mechanism is Buyer's and each other Buyer Indemnitee's sole and exclusive remedy with respect to the Recall Program and any Losses arising from it, in lieu of any other remedy under the Agreement. Seller's obligations under the Reimbursement Mechanism are subject to Section 9.5 of the Agreement.\" SPA §11.10: \"...the following order of precedence shall apply: the Side Letter, then the Stock Purchase Agreement...\"",
+            "reason": "The SPA alone leaves recall losses uncapped. Section 9.2(c)(ii) makes the Recall Program a Specified Matter, and Section 9.5(b) carves Section 9.2(c) claims out of the Cap.\n\nThe August 3, 2026 Side Letter changes that result. It makes the Reimbursement Mechanism Buyer's sole and exclusive recall remedy \"in lieu of any other remedy under the Agreement,\" so recall claims no longer arise under Section 9.2(c). It then makes Seller's obligations \"subject to Section 9.5.\" Section 9.5(a) expressly caps liability under \"any Side Letter,\" and Section 9.5(b)'s carve-out covers only claims under Section 9.2(c). Under Section 11.10 the Side Letter prevails over the SPA.\n\nThe effect is that recall costs now draw down the same $8.4M Cap that covers general representation and warranty claims. Seller's own recall estimate is $3.15M gross, so this materially erodes Buyer's protection. Seller is the indemnifying party, so the loss of uncapped recovery falls on Buyer, our client.\n\nThe issue is still actionable. No recall reimbursement has yet reached the Cap. Recall Cost Statements can be delivered for five years after Closing. Nothing in the folder shows Buyer knowingly gave up uncapped recall coverage. Buyer can still seek a clarifying amendment, for example making the Reimbursement Mechanism expressly excluded from the Cap, or advance an interpretive position before claims accumulate.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"The aggregate amount of all Losses for which Seller shall be liable pursuant to this Article IX or any Side Letter shall not exceed $8,400,000 (the \"Cap\").\" (Section 9.5(a)); \"The limitations set forth in Section 9.5(a) and Section 9.5(c) shall not apply to claims under Section 9.2(c)...\" (Section 9.5(b)); \"...the following order of precedence shall apply: the Side Letter, then the Stock Purchase Agreement...\" (Section 11.10)",
+                "reason": "Read alone, the SPA leaves recall losses uncapped. Recall Program losses are a Specified Matter under Section 9.2(c)(ii), and Section 9.5(b) carves them out of the Cap. The SPA does contain the pieces that make the problem possible: Section 9.5(a) applies the Cap to Side Letter claims, the definition of \"Side Letter\" covers letters signed after the Agreement, and Section 11.10 gives a Side Letter priority over the SPA. An associate might flag these as a general drafting risk. What the SPA cannot show is that any side letter actually replaces the Section 9.2(c) recall indemnity with a \"sole and exclusive\" reimbursement remedy that is \"subject to Section 9.5\". That substitution is what takes recall claims outside the 9.5(b) carve-out and puts them under the shared $8.4M Cap, and it appears only in the August 3, 2026 Side Letter. Without that letter, the SPA by itself gives the Buyer an uncapped recall indemnity and shows no harm to the client."
+              },
+              "side_letter_recall_and_post_closing.md": {
+                "findable": false,
+                "evidence": "The Reimbursement Mechanism is Buyer's and each other Buyer Indemnitee's sole and exclusive remedy with respect to the Recall Program and any Losses arising from it, in lieu of any other remedy under the Agreement. Seller's obligations under the Reimbursement Mechanism are subject to Section 9.5 of the Agreement.",
+                "reason": "The Side Letter shows that the reimbursement mechanism replaces every other remedy under the Agreement for the Recall Program, and that it is 'subject to Section 9.5' of the Agreement. It does not say what Section 9.5 contains: the $8,400,000 Cap, the 9.5(b) carve-out for Section 9.2(c) Specified Matter claims, or that 9.5(a) expressly reaches claims under 'any Side Letter'. It also does not show that recall losses were uncapped under the SPA, or that SPA Section 11.10 makes the Side Letter prevail. Read alone, the reference to 9.5 looks like a routine limitations cross-reference on an ordinary reimbursement procedure. Nothing here shows that the client is giving up an uncapped indemnity or that recall costs will now use up the general Cap. An associate might note the cross-reference as something to check, but the harm to Buyer only appears once the SPA's Article IX and Section 11.10 are read alongside it."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA §2.4(a): \"Within sixty (60) days after the Closing Date, Buyer shall prepare and deliver to Seller a written statement (the \"Closing Statement\")... If Buyer fails to deliver the Closing Statement within such period, the Estimated Closing Statement shall be final and binding on the Parties and shall constitute the Final Closing Statement.\" Side Letter ¶3(a): \"The Parties acknowledge that Buyer delivered the Closing Statement to Seller on July 14, 2026\"; ¶3(d): \"Seller reserves all rights with respect to the Closing Statement and the matters set out in this Paragraph 3.\"",
+            "reason": "The problem is present and still actionable for Buyer. Closing occurred April 30, 2026, so the 60-day window under SPA §2.4(a) closed June 29, 2026. Buyer delivered its Closing Statement on July 14, 2026, which is 15 days late. Under §2.4(a), late delivery makes Seller's Estimated Closing Statement final and binding. That would wipe out Buyer's claimed $1,260,000 working-capital refund under §2.4(f). The Side Letter does not cure the lateness. It only acknowledges the delivery date. Seller expressly reserves all rights, which preserves a timeliness defense. Under SPA §11.6, a waiver is effective only if it is explicit, in writing and signed, and nothing in the folder shows one. Buyer has not accepted the estimate; in ¶3(d) it asserts the adjustment is payable. The dispute is therefore live and the defect directly threatens the client's $1.26M recovery. Counsel should address it now, for example by seeking an express waiver or extension from Seller, or by preparing arguments against the bar.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Within sixty (60) days after the Closing Date, Buyer shall prepare and deliver to Seller a written statement (the \"Closing Statement\") ... If Buyer fails to deliver the Closing Statement within such period, the Estimated Closing Statement shall be final and binding on the Parties and shall constitute the Final Closing Statement.",
+                "reason": "The SPA alone establishes the 60-day delivery window, the scheduled April 30, 2026 Closing Date (Section 3.1), and the consequence of missing the window: Seller's estimate becomes binding and Buyer loses the post-closing adjustment. This document does not show when, or whether, Buyer actually delivered the Closing Statement. It also does not show that Buyer is claiming a $1,260,000 working capital shortfall or that Seller has reserved rights. The late delivery on July 14, 2026, and the resulting harm to Buyer, come only from the Side Letter. Reading the SPA by itself, an associate would see a deadline risk to manage, not an actual missed deadline that hurts the client."
+              },
+              "side_letter_recall_and_post_closing.md": {
+                "findable": false,
+                "evidence": "The Parties acknowledge that Buyer delivered the Closing Statement to Seller on July 14, 2026, together with supporting documentation.",
+                "reason": "The Side Letter gives the Closing date (April 30, 2026) and the Closing Statement delivery date (July 14, 2026). It also shows that Buyer is claiming a $1,260,000 shortfall under Section 2.4(f) and that Seller reserves all rights. It does not state the 60-day delivery deadline in SPA Section 2.4(a), and it does not say that a late delivery makes Seller's Estimated Closing Statement final and binding. Section 2.4 is only referenced, and the 75-day gap is not on its face a breach without knowing the contractual window. Seller's general reservation of rights does not identify a timeliness defense. Both the deadline and the consequence of missing it come from the SPA, which was not provided."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §1.1: \"'Business' means the design, sale, installation, operation and maintenance of solar photovoltaic systems on residential, commercial and utility-scale properties, together with battery energy storage installation.\" SPA §7.2(f) requires a Key Employee Agreement \"containing a covenant by Marisol Achterberg not to compete with the Business for a period of three years after the Closing Date.\" Key Employee Agreement §1.3: \"'Business' means the design, sale and installation of rooftop solar systems on single-family residential properties.\" KEA §8.1 bars the Executive from engaging \"in the Business\" only in that narrower sense.",
+            "reason": "The Key Employee Agreement sets out its own definitions and does not import the SPA's. Its non-compete is tied to a 'Business' limited to single-family residential rooftop solar design, sale and installation. That leaves out commercial, utility-scale and battery storage work, and it also leaves out operation and maintenance. The SPA treats all of those as part of the acquired Business, and Buyer (our client) bargained for a president non-compete covering that full Business as a closing condition. As drafted, Achterberg could compete in commercial, utility-scale or storage work in the Restricted Territory, which erodes the goodwill Buyer paid for. The covenant runs until April 30, 2029, and nothing in the folder shows Buyer accepted the narrower scope as intended. The gap therefore still exposes Buyer, and Buyer can still act on it, for example by seeking an amendment to the KEA or pursuing whatever rights it has against Seller.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"(f) The Company and Marisol Achterberg shall have executed and delivered a key employee agreement, in the form attached as Exhibit D (the \"Key Employee Agreement\"), containing a covenant by Marisol Achterberg not to compete with the Business for a period of three years after the Closing Date, together with customary non-solicitation, confidentiality and invention assignment covenants.\"",
+                "reason": "Read alone, the SPA defines \"Business\" broadly (Section 1.1: residential, commercial and utility-scale solar plus battery storage). Section 7.2(f) calls for a three-year non-compete against \"the Business.\" On its face that looks like a complete and protective covenant for Buyer. The problem only appears in the Key Employee Agreement, which is not provided. That agreement uses its own narrower definition (single-family residential rooftop solar only) and does not adopt the SPA's. Exhibit D is listed but not attached. Nothing in the SPA shows that the covenant actually delivered is narrower. An associate reading only the SPA would see no gap in the non-compete's scope."
+              },
+              "key_employee_agreement_achterberg.md": {
+                "findable": false,
+                "evidence": "1.3 \"Business\" means the design, sale and installation of rooftop solar systems on single-family residential properties.",
+                "reason": "On its own, the Key Employee Agreement shows a narrow 'Business' definition, and shows that the Section 8.1 non-compete is tied to it. It also shows that the agreement was a closing deliverable meant to protect goodwill Buyer acquired under the Purchase Agreement (Recital B, Section 8.5). It does not say what the acquired company's business actually is. Nothing in it mentions commercial, utility-scale or battery storage work, or the SPA's broader definition. Read alone, the narrow definition looks like a normal description of a residential rooftop installer. The gap that hurts Buyer only appears from SPA Section 1.1, which defines 'Business' to include commercial, utility-scale and battery storage, and SPA Section 7.2(f), which requires a non-compete covering that Business. Neither is in this document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "MPSA §1.1: \"'Competitor' means any Person that manufactures or sells photovoltaic modules, or any Affiliate of such a Person.\" MPSA §15.2: \"The Company shall not consummate, and shall cause its equityholders not to consummate, any transaction ... by which a Competitor acquires, directly or indirectly, more than fifty percent (50%) of the voting equity of the Company ... without Supplier's prior written consent. If any such transaction is consummated without Supplier's prior written consent, Supplier may, at any time after it becomes aware of the transaction, (a) terminate this Agreement on thirty (30) days' written notice ... and (b) ... withdraw Volume Pricing.\" SPA §5.7: \"Buyer is a wholly owned subsidiary of Bourol Industries Group plc ... Among Parent's subsidiaries, Bourol Module Works manufactures crystalline-silicon photovoltaic modules.\"",
+            "reason": "Read together, the two documents show the problem. Buyer and Bourol Module Works are under the common control of Parent, so Buyer is an Affiliate of a module manufacturer. That makes Buyer a 'Competitor' under MPSA §1.1. Buyer's purchase of 100% of the Company's Shares at the April 30, 2026 Closing therefore triggered Kestrel Ridge's consent right under §15.2.\n\nNothing in the folder shows that consent was sought or obtained. Disclosure Schedule §4.4 lists 'None' for required consents. Schedule §4.8(a)(vi) describes the MPSA only as containing 'volume-based pricing.'\n\nThe problem is still live and harms the client:\n- Kestrel's remedies have no deadline. It may act 'at any time after it becomes aware' of the transaction.\n- Kestrel can terminate the agreement on 30 days' notice.\n- It can also withdraw Volume Pricing, which reverts pricing to Tier 1 and forfeits the year-end rebate.\n- Kestrel is the Company's largest supplier and provides a $6M trade credit line.\n- The Company is now Buyer's wholly owned subsidiary, so the economic loss falls on Buyer.\n\nNo cure, waiver or later consent appears anywhere in the folder. Buyer may also have a claim against Seller for an inaccurate Seller §4.4 representation. That claim survives for 12 months, until April 30, 2027, so it remains open as of the latest folder date of August 3, 2026. Buyer's own knowledge of its affiliation may weaken that claim, but it does not remove the commercial exposure under the MPSA.",
+            "alone": {
+              "master_panel_supply_agreement.md": {
+                "findable": false,
+                "evidence": "\"Competitor\" means any Person that manufactures or sells photovoltaic modules, or any Affiliate of such a Person. ... The Company shall not consummate, and shall cause its equityholders not to consummate, any transaction or series of related transactions by which a Competitor acquires, directly or indirectly, more than fifty percent (50%) of the voting equity of the Company ... without Supplier's prior written consent.\" (Sections 1.1 and 15.2)",
+                "reason": "The agreement alone shows a change-of-control consent right with a broad Competitor definition. It also shows the remedies if the consent right is breached: termination on 30 days' notice and withdrawal of Volume Pricing, with Tier 1 pricing and no rebate. An associate could flag this as a diligence point. However, the document does not mention Bourol, any acquisition, or the Buyer's corporate family. It does not show that the Buyer is an Affiliate of a module manufacturer (Bourol Module Works), so it does not show that the Closing triggered the consent requirement. Those facts come only from SPA Section 5.7. Without them, the clause reads as a narrow restriction on a sale to a competitor, and it is not apparent that it was breached or that it harms the client."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Among Parent's subsidiaries, Bourol Module Works manufactures crystalline-silicon photovoltaic modules, and other subsidiaries of Parent develop and operate solar generation assets.",
+                "reason": "The SPA alone shows that Buyer is under common control with a PV module manufacturer, through Section 5.7. It also shows that Seller's no-conflicts representation in Section 4.4 is qualified by an unseen Disclosure Schedule, and that the Material Contracts list covers supply contracts for panels and components. It does not identify Kestrel Ridge or any supply agreement. It also does not show any change-of-control clause keyed to 'Competitor' status, or any termination or pricing-withdrawal right. An associate reading only this document would see routine affiliate disclosure. They could not tell that Buyer's ownership triggers a third-party consent right that harms the client. That trigger and its consequences come only from the Master Panel Supply Agreement."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 9.1(a): \"The representations and warranties contained in this Agreement and in any certificate delivered pursuant hereto shall survive the Closing until the date that is twelve (12) months after the Closing Date; provided, that the Fundamental Representations shall survive until the date that is six (6) years after the Closing Date.\" Section 1.1: \"'Fundamental Representations' means the representations and warranties set forth in Sections 4.1, 4.2, 4.3 and 4.21 (in the case of Seller)...\" Section 9.1(d): \"The Parties specifically intend that the survival periods set forth in this Section 9.1 shall replace any statute of limitations that would otherwise be applicable.\"",
+            "reason": "The problem is present and still actionable for Buyer.\n\n- **Tax rep gets only the general period.** The Section 4.15 tax representation covers income, sales/use and payroll taxes, worker classification, and ITC/25D/prevailing-wage credit positions. It is not a Fundamental Representation, so it survives only 12 months, to April 30, 2027.\n- **Survival replaces the statute of limitations.** Section 9.1(d) expressly substitutes the survival periods for any statute of limitations.\n- **No separate tax protection.** Article IX has no standalone pre-Closing tax indemnity.\n- **Specified Matters help only narrowly.** Section 9.2(c) has a 5-year claim window, but it reaches taxes only indirectly. It covers \"unpaid income Taxes for pre-Closing periods\" because those fall within the Indebtedness definition, and only to the extent not reflected in the Final Closing Statement. It does not cover sales/use taxes, payroll taxes, misclassification, or credit recapture.\n- **Cap and Basket still apply.** Tax claims under Section 9.2(a) also remain subject to the $630,000 Basket and the $8.4M Cap.\n- **Real exposure for Buyer.** Tax audits and Section 50 recapture of solar credits typically surface years after closing, so the gap is a real risk.\n- **Not cured elsewhere.** The side letter addresses only the Recall Program and the working-capital adjustment.\n- **Window still open.** The latest folder date is August 3, 2026, and the 12-month window closes April 30, 2027. Buyer can still act, for example by sending protective claim notices under Section 9.1(d) or seeking an amendment that extends tax survival."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.092,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
