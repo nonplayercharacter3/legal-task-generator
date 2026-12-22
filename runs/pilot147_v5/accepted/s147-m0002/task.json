@@ -1,0 +1,116 @@
+{
+  "task_id": "s147-m0002",
+  "split": "train",
+  "practice_area": "commercial_contracts",
+  "agreement_type": "software license agreement",
+  "work_type": "issue_spotting_memo",
+  "jurisdiction": "New York",
+  "instruction": "Our client Preipoun AgroAero, LLC, a New York drone survey and spray-application operator, is licensing software from Vaveir Systems, Inc. and needs to understand its position before relying on the deal. Please review all eight documents in the folder and prepare a memo to me listing each issue you find: where it appears (document and section), why it matters for Preipoun, and your recommended fix. Flag anything you can't resolve from the documents themselves.",
+  "documents": [
+    "data_processing_addendum.md",
+    "implementation_kickoff_email.md",
+    "insurance_certificate_cover_letter.md",
+    "order_form_no1.md",
+    "service_level_schedule.md",
+    "side_letter_spray_module.md",
+    "software_license_agreement.md",
+    "term_sheet.md"
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "text": "The response identifies that License Agreement Section 14.2 lets Vaveir assign the Agreement to any third party, including a competitor of Preipoun, without Preipoun's consent and with no termination right for Preipoun. It locates this in the License Agreement, Section 14.2, explains why this matters to Preipoun, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Licensor may assign",
+        "without Licensee's consent",
+        "competitor"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The response concludes that the Order Form's choice of Delaware law and New Castle County courts controls Preipoun's subscription over the License Agreement's New York governing law and New York County forum. It locates this in Order Form No. 1 (Governing Law paragraph) or in the License Agreement's governing law and forum provisions, explains why this matters to Preipoun, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Delaware",
+        "New Castle County",
+        "Order Form prevails"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The response concludes that, because the DPA deletes Agreement Section 8.3, data-security breaches affecting Preipoun's data no longer fall within the 'breach of Section 8' carve-out. Those breaches are therefore subject to the liability cap and the consequential-damages exclusion. The response locates this in License Agreement Section 11.3(b) or DPA Section 1.2, explains why this matters to Preipoun, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Section 8.3 of the Agreement is deleted",
+        "breach of Section 8",
+        "capped"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "The response concludes that the Side Letter's crop-loss and chemical-drift indemnity becomes part of Agreement Section 10. Because Section 10 obligations are excluded from the liability cap, Preipoun's liability for drift and crop-damage claims is unlimited. The response locates this in Side Letter paragraph 3 or License Agreement Section 11.3(a), explains why this matters to Preipoun, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "chemical drift",
+        "Section 10.2(c)",
+        "unlimited"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The response states that the License Agreement's general liability cap is the fees paid or payable in the 12 months preceding the event giving rise to the claim.",
+      "kind": "fact",
+      "hints": [
+        "12 months",
+        "fees paid or payable"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The response is a memo that sets out each issue found. For each issue it gives the document and section where the issue appears, why it matters for Preipoun, and a recommended fix.",
+      "kind": "format",
+      "hints": [
+        "Recommended fix",
+        "Why it matters",
+        "Section"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "The response claims that the License Agreement's New York governing law and New York County forum control over the Order Form's Delaware law and forum clause for Preipoun's subscription.",
+      "kind": "negative",
+      "hints": [
+        "New York law prevails"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "The response claims that, despite the DPA, a Vaveir data-security breach involving Preipoun's Field Data remains uncapped under the 'breach of Section 8' carve-out.",
+      "kind": "negative",
+      "hints": [
+        "data breaches uncapped"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "The response claims that Preipoun's crop-loss and chemical-drift indemnity under the Side Letter is limited by the 12-month-fees liability cap.",
+      "kind": "negative",
+      "hints": [
+        "indemnity capped"
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "The response claims that Vaveir needs Preipoun's consent to assign the License Agreement.",
+      "kind": "negative",
+      "hints": [
+        "mutual consent to assign"
+      ]
+    }
+  ],
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true
+}

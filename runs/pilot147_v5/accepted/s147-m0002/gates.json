@@ -1,0 +1,146 @@
+{
+  "matter_id": "s147-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 14.2: \"Licensee may not assign or transfer this Agreement, or any of its rights or obligations under this Agreement, whether by operation of law, merger, change of control or otherwise, without Licensor's prior written consent. Licensor may assign this Agreement, in whole or in part, or any of its rights or obligations under it, to any third party upon written notice to Licensee and without Licensee's consent.\"",
+            "reason": "Section 14.2 is one-sided. Preipoun needs Vaveir's consent to assign, but Vaveir may assign to anyone, in whole or in part, on notice alone. Nothing in the Agreement excludes competitors or requires the assignee to be financially or technically capable. Nothing gives Preipoun a termination right on assignment or on Vaveir's change of control: Section 13 allows termination only for cause, insolvency, chronic SLA failure or force majeure. No other document in the folder cures this. The DPA, SLS and Order Form are silent on Vaveir's assignment. Side Letter ¶11.5 limits assignment of the Side Letter only, and it ties that to Section 14 rather than restricting it. The term sheet listed assignment only as a customary term to be agreed. Section 8's data protections would bind a successor under Section 14.3. Even so, an assignee such as a competing drone operator would host and process Preipoun's Field Data and grower-customer information, and Preipoun would remain bound to the 36-month term at $486,000 a year. The Agreement runs until 2029 and nothing shows Vaveir has assigned, so the point is still live. Preipoun can seek an amendment under Section 16.7, such as a competitor exclusion or a termination right on assignment."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Order Form Section 9: \"This Order Form, and the Agreement as it applies to the subscriptions and services ordered under this Order Form, and all claims and disputes arising out of or relating to any of them, whether in contract, tort or otherwise, are governed by and construed in accordance with the laws of the State of Delaware ... Each party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New Castle County, Delaware ...\"",
+            "reason": "The problem is present. Agreement Sections 15.1–15.2 choose New York law and exclusive New York County courts, as the Term Sheet (Sections 17.1–17.2) contemplated. Order Form Section 9 instead chooses Delaware law and exclusive New Castle County courts. It applies to the Order Form and to the Agreement as it applies to the subscriptions ordered, which in practice means the whole relationship. Under Agreement Section 1.3, the Order Form takes precedence over the Agreement body, so the Delaware choice controls. The Delaware clause is not a definition limited to this Order Form; it expressly reaches the Agreement. No document cures it. The Side Letter (11.3), DPA (12.2) and SLS (10.2) all point back to Agreement Section 15, which sets up competing forum clauses rather than fixing the conflict, and the Side Letter does not amend Order Form Section 9. The result hurts Preipoun, a New York operator, because disputes over its only subscription must be litigated in Vaveir's home forum. That displaces the negotiated New York law and forum. Nothing in the folder shows Preipoun accepted this as a past event, and it can still be fixed by amendment under Section 16.7, so the issue is actionable."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Agreement §11.3(b): \"The exclusions in Section 11.1 and the limitation in Section 11.2 shall not apply to: ... (b) a party's breach of Section 8 or Section 9\". DPA §1.2: \"With effect from the DPA Effective Date, Section 8.3 of the Agreement is deleted, and Licensor's obligations for the security of Customer Data, and for the notification and handling of Security Incidents, are set out exclusively in Section 6, Section 7 and Annex 2 of this DPA.\"",
+            "reason": "Read alone, §11.3(b) leaves Vaveir uncapped, with consequential damages recoverable, for breach of its data-security duties in §8.3, which is favourable to Preipoun. The DPA was signed the same day, forms part of the Agreement and prevails over the Agreement body under §1.3. It deletes §8.3 and moves all security and Security Incident duties 'exclusively' into the DPA. A failure of security measures or breach notification is now a breach of DPA §§6–7, not of 'Section 8'. Vaveir can therefore argue that a Security Incident affecting Preipoun's Field Data falls outside the §11.3(b) carve-out. On that reading, the 12-month-fees cap and the exclusion of consequential and lost-profit damages apply, absent gross negligence or willful misconduct. Notification costs and Grower Customer claims are typical consequential losses. Preipoun has one counter-argument: DPA §1.2 redirects §8.1's reference to §8.3 to the DPA. That route is indirect and contestable, and the DPA's 'exclusively' language and precedence support Vaveir. So the carve-out Preipoun bargained for (the term sheet records its push for a higher cap on data claims) is at real risk. Nothing in the folder cures this. The Agreement continues, so Preipoun can still act on it, for example by seeking an amendment that adds DPA breaches to §11.3(b).",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.3(b): \"The exclusions in Section 11.1 and the limitation in Section 11.2 shall not apply to: ... (b) a party's breach of Section 8 or Section 9;\" and Section 1.3: \"...the following order of precedence applies: the Side Letter, then the Order Form, then the DPA, then the Service Level Schedule, then the Agreement body...\"",
+                "reason": "Read alone, this document helps Preipoun. Section 8.3 sets out detailed security duties, including encryption, SOC 2, and 48-hour incident notice. Section 11.3(b) takes any breach of Section 8 out of both the 12-month-fees cap and the consequential-damages exclusion, so Vaveir's liability for a Security Incident looks uncapped. The document does show that the DPA prevails over the Agreement body under Section 1.3 and that the DPA can be amended. That makes the carve-out vulnerable in theory. Nothing here says the DPA deletes Section 8.3 or moves security obligations out of Section 8. The key fact, DPA Section 1.2 deleting Section 8.3 and making the DPA the exclusive source of security obligations, is only in the DPA. Without it, an associate cannot see that data-security breaches fall outside the carve-out and become capped."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "With effect from the DPA Effective Date, Section 8.3 of the Agreement is deleted, and Licensor's obligations for the security of Customer Data, and for the notification and handling of Security Incidents, are set out exclusively in Section 6, Section 7 and Annex 2 of this DPA.",
+                "reason": "On its own, the DPA shows that Section 8.3 of the Agreement is deleted and that security obligations now sit only in the DPA. It does not show the liability provisions. Nothing here shows that Section 11.3(b) of the Agreement removes breaches of Section 8 from the 12-month-fees cap and from the consequential-damages exclusion. It also does not show that the DPA prevails over the Agreement body under Section 1.3. The DPA has no liability or cap clause at all, so a reader cannot tell that moving the security terms out of Section 8 takes data-security breaches outside an uncapped carve-out. Read alone, the clause looks like a routine consolidation of security terms that gives Preipoun stronger protections (48-hour notice, audits). The harm to the client only appears when it is read together with the Agreement's limitation-of-liability section."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Side Letter para. 3.1(c) inserts into Section 10.2 of the Agreement a new Licensee indemnity for \"(c) any Application Operation performed by or on behalf of Licensee using a Prescription Map, including any Third-Party Claim for crop loss, chemical drift, off-target deposition, damage to crops, livestock, apiaries, water, real property or personal property, bodily injury or death, environmental contamination...\" Agreement Section 11.3 provides: \"The exclusions in Section 11.1 and the limitation in Section 11.2 shall not apply to: (a) a party's obligations under Section 10\".",
+            "reason": "Preipoun is the party giving this indemnity, and Vaveir is the party protected by it. The Side Letter places the new drift and crop-loss indemnity inside Section 10 of the Agreement. Section 11.3(a) carves all Section 10 obligations out of two protections: the fees-based cap in Section 11.2 and the exclusion in Section 11.1, which would otherwise exclude \"loss of crops or yield\". The Side Letter says nothing about liability limits. Under Section 1.3 the Side Letter ranks first in precedence. Paragraph 3.3 makes the indemnity survive the Beta Period, and it applies to every Application Operation using a Prescription Map, even after the beta ends. Read together, the documents leave Preipoun with unlimited exposure to multi-field drift and crop-loss claims. That exposure has no link to the fees, and it is not limited to Preipoun's own fault: it would cover claims caused by defects in the Module, which is provided \"as is\". Nothing in the folder cures or limits this. The exposure applies to future operations, so it remains actionable: Preipoun can negotiate a cap or a carve-back, or decline or terminate beta use.",
+            "alone": {
+              "side_letter_spray_module.md": {
+                "findable": false,
+                "evidence": "\"(c) any Application Operation performed by or on behalf of Licensee using a Prescription Map, including any Third-Party Claim for crop loss, chemical drift, off-target deposition, damage to crops, livestock, apiaries, water, real property or personal property, bodily injury or death, environmental contamination...\"",
+                "reason": "Read alone, the Side Letter shows that Preipoun takes on a broad, one-way drift and crop-loss indemnity in favour of Vaveir. It also shows that this indemnity is inserted into Section 10 of the Agreement and survives the end of the Beta Period (para 3.3). That is a plausible risk allocation for an operator. The letter does not mention Section 11, any liability cap, the consequential-damages exclusion, or any carve-out for Section 10 obligations. The point that makes this a serious problem is that Agreement Section 11.3(a) excludes Section 10 obligations from the cap and from the consequential-damages exclusion, which leaves the exposure unlimited and unrelated to fees. That point is only in the Agreement, so an associate reading this letter alone could not see that the indemnity is uncapped."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "11.3 Exceptions. The exclusions in Section 11.1 and the limitation in Section 11.2 shall not apply to: (a) a party's obligations under Section 10;",
+                "reason": "On its own, the Agreement shows that any indemnity in Section 10 is excluded from both the liability cap and the consequential-damages exclusion. It also shows that Side Letters rank first under Section 1.3. But Licensee's indemnity in Section 10.2 here is narrow and within its control. It covers only IP and privacy claims about Customer Data and Licensee's own illegal use under Section 3.1(h). Nothing in this document creates an obligation to indemnify Vaveir for crop loss, chemical drift or property damage from aerial applications. That obligation is added only by the April 20, 2026 Side Letter's new Section 10.2(c). Read alone, the uncapped Section 11.3(a) carve-out looks mutual and mainly favourable to Licensee, since it protects Licensee's IP indemnity claims against Vaveir. The unlimited drift and crop-loss exposure, which is the actual harm, appears only when this document is read with the Side Letter."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F3, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.07,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

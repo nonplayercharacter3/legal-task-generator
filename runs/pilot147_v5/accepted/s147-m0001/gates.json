@@ -1,0 +1,159 @@
+{
+  "matter_id": "s147-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 12.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive renewal terms of 36 months each (each, a \"Renewal Term\"), unless either party delivers written notice of non-renewal to the other party not more than one hundred twenty (120) days and not less than ninety (90) days before the expiration of the Initial Term or the then-current Renewal Term. The terms and conditions of this Agreement, including the Annual License Fee under Section 5.1, apply during each Renewal Term.\"",
+            "reason": "Section 12.2 renews the Agreement automatically for 36-month terms at the unchanged $412,000 Annual License Fee. Mekeis can only stop this by giving notice inside a 30-day window. The Initial Term runs from July 1, 2024 to June 30, 2027, so the window is roughly March 2 to April 1, 2027. That is after the latest date in the folder (the October 14, 2026 notice letter), so the window is still open. Mekeis's attempted termination for Chronic Failure does not moot the issue. SLS Section 5.2 requires that notice within 30 days after the last day of the third failing month (August 31, 2026), which means by about September 30, 2026. The letter is dated October 14, 2026 and appears untimely, so Foguv may contest the termination. If it fails, Mekeis stays bound and must still serve a protective non-renewal notice in the March–April 2027 window. Missing it would lock Mekeis, a dissatisfied licensee, into three more years at $412,000 a year. The problem is visible on the face of the clause, nothing in the folder cures it, and it remains actionable."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Schedule §5.2: \"Upon a Chronic Failure, Customer may terminate the Agreement, in whole, by written notice delivered to Licensor in accordance with Section 16.1 of the Agreement within thirty (30) days after the last day of the third consecutive calendar month in which Availability falls below 99.5%.\" Notice letter, dated October 14, 2026, ¶3.1–3.2: \"Availability fell below 99.5% in each of three consecutive calendar months, June, July and August 2026 ... Accordingly, under Section 5.2 of the Schedule and Section 12.5 of the Agreement, Mekeis hereby terminates the Agreement, in whole, for Chronic Failure.\"",
+            "reason": "The problem is present and still actionable for Mekeis.\n\n- **The window.** The third consecutive failing month the letter relies on is August 2026. The 30-day window under §5.2 therefore closed on September 30, 2026.\n- **The notice is late.** Mekeis's notice is dated October 14, 2026, and was sent by overnight courier. Under §16.1 it is effective only on receipt, so it was at least 14 days late.\n- **Nothing in the folder cures this.** The letter never addresses the deadline. It relies on no later run of failing months; September 2026 Availability is not stated. It invokes no alternative ground, such as material breach with a cure notice under §12.3 or force majeure under §16.3.\n- **Mekeis bears the risk.** The deadline is Mekeis's own condition for exercising its termination right. Foguv can argue the termination is ineffective. Mekeis's demands rest on that termination: the $206,000 refund, a free 90-day transition period and an end to payment obligations. If Mekeis acts on them, it faces a wrongful-termination or repudiation claim.\n- **The matter is still open.** The matter is set at the folder's latest date, October 14, 2026, and the stated termination date of December 31, 2026 has not yet passed. Nothing shows Mekeis has accepted that the termination failed. Mekeis can still act, for example by confirming whether September 2026 also missed 99.5% and serving a fresh notice, or by serving a §12.3 breach notice.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "Upon a Chronic Failure, Customer may terminate the Agreement, in whole, by written notice delivered to Licensor in accordance with Section 16.1 of the Agreement within thirty (30) days after the last day of the third consecutive calendar month in which Availability falls below 99.5%.",
+                "reason": "This Schedule alone shows the 30-day notice window in Section 5.2 that limits Mekeis's right to terminate for Chronic Failure. It does not say which months fell short of the Availability Commitment, whether or when Mekeis sent a termination notice, or what that notice said. The facts that make this a problem all come from the notice letter: failures in June, July and August 2026, the window closing on September 30, 2026, and the notice dated October 14, 2026. Without that letter, an associate would see only a time limit to keep in mind, not a missed deadline or an ineffective termination."
+              },
+              "mekeis_notice_letter.md": {
+                "findable": false,
+                "evidence": "\"As required by Section 5.2 of the Schedule, Mekeis specifies December 31, 2026 as the effective date of termination ... The Termination Date is after the date on which Foguv will receive this notice and within ninety (90) days after that date.\"",
+                "reason": "On its own, the letter shows that it is dated October 14, 2026, that it relies on availability failures in June, July and August 2026, and that it declares the Agreement terminated for Chronic Failure under Section 5.2 of the Schedule. It does not state or suggest any deadline for giving the notice. The only Section 5.2 timing rule it cites concerns the effective date (within 90 days after receipt), and the letter appears to meet that rule. The 30-day window after the last failing month comes only from the Service Level Schedule, which I was not given. Without it, an associate could not tell that the notice was 14 days late or that the termination may be ineffective. The flaw cannot be found from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SLA Section 1.1 defines \"Customer Data\" as content \"manually entered or uploaded by Authorized Users into the Platform\" and separately defines \"Integration Data\" as \"all data, information and records transmitted automatically to the Platform through the Milk Route Integration, including ... farm identifiers and associated member-farm records.\" DPA Section 1.1 states \"'Customer Data' has the meaning given in the Agreement\" and that \"'Personal Data' means any information contained in Customer Data.\" DPA Section 2.1 states \"Processor shall Process Customer Data only on Customer's documented instructions, including in respect of Personal Data.\" DPA Annex 1, item 5, states that the Personal Data \"consists principally of member-farm operator records that Processor receives through the milk-collection route integration from Customer's member-farm master records system, tanker telematics devices and on-farm bulk-tank monitoring equipment,\" including names, addresses, GPS coordinates and bank account numbers.",
+            "reason": "The two documents do not fit together. The SLA keeps Customer Data and Integration Data as separate defined terms. The DPA imports the SLA's narrow 'Customer Data' definition and ties everything to it: Personal Data, Security Incident, the processing restrictions in Section 2, the field-level encryption of bank details in Section 4.3, the 48-hour breach notice in Section 7, data subject assistance, subprocessor controls, and NIST-standard deletion and subprocessor deletion in Section 11. Yet Annex 1 says the in-scope personal data is mainly data received automatically through the Milk Route Integration, which is Integration Data. Read literally, the DPA's operative protections do not reach the member-farm personal data it was meant to cover. The SLA cures this only in part. Sections 6.3, 6.4, 7 and 12.6(e) do cover Integration Data. But the DPA-specific protections have no equivalent in the SLA: the 48-hour breach notice, encryption of bank account numbers, data subject request handling, subprocessor objection and flow-down, NIST deletion and subprocessor deletion certification. The 'Data Claims' cap also turns partly on DPA breach. This hurts Mekeis, the controller, which is responsible for member-farm privacy compliance. It is still actionable. Mekeis's termination takes effect December 31, 2026, the transition period runs to March 31, 2027, and the 60-day export window and deletion follow after that. Throughout, Foguv will keep processing this personal data and must then delete it and certify deletion, including across subprocessors, as the October 14, 2026 letter requests under Annex 3. Mekeis should therefore get the gap fixed, or obtain written confirmation that the DPA applies to Integration Data.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Section 6.6: \"The parties' respective obligations with respect to the Processing of personal data in connection with the Services are set out in the Data Processing Addendum.\"",
+                "reason": "This document defines 'Customer Data' (manually entered or uploaded) and 'Integration Data' (transmitted automatically through the Milk Route Integration) as separate terms. It consistently names both wherever protection is given: ownership in 6.1, use restrictions in 6.3, security in 6.4, backups in 6.5, export in 6.7, confidentiality in 7.1 and 7.6, and deletion in 12.6. Read alone, the split hurts nothing. Section 6.6 passes personal-data obligations to the DPA, and Exhibit C is not attached. The problem only appears from the DPA itself: that it ties its processing, security, breach-notification and deletion duties to 'Customer Data' alone, and that its Annex 1 names integration-sourced member-farm personal data as the data in scope. Neither fact appears in this document, so an associate could not see the gap or the harm to Mekeis from it alone."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "\"Customer Data\" has the meaning given in the Agreement. ... The Personal Data Processed under this DPA consists principally of member-farm operator records that Processor receives through the milk-collection route integration from Customer's member-farm master records system, tanker telematics devices and on-farm bulk-tank monitoring equipment.",
+                "reason": "The DPA borrows the definition of \"Customer Data\" from the Agreement. It also defines \"Personal Data\" as information \"contained in Customer Data\" and ties all of its operative obligations to Customer Data. Annex 1 describes the in-scope personal data as data received through the milk-collection route integration. Nothing in this document says that integration-fed data falls outside \"Customer Data.\" Read alone, the DPA looks internally consistent and appears to cover the Annex 1 data. The gap only appears from the Software License Agreement's Section 1.1. That section limits \"Customer Data\" to manually entered or uploaded data and puts automatically transmitted data in a separate \"Integration Data\" category. A careful associate holding only the DPA might choose to check the cross-referenced definition, but could not see the gap or the harm to the client without the other document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Side Letter §4.1: \"This Side Letter and the Agreement, and any dispute, claim or controversy arising out of or relating to the Agreement or this Side Letter ... shall be governed by and construed in accordance with the laws of the State of New York\"; §4.2: \"Any action, suit or proceeding arising out of or relating to the Agreement or this Side Letter shall be brought exclusively in the state or federal courts located in New York County, New York.\" Agreement §14.3: \"amendments and side letters signed by both parties shall prevail over this License Agreement and the other Contract Documents to the extent of any conflict or inconsistency.\"",
+            "reason": "The problem is present. Agreement §§15.1–15.2 choose Delaware law and the exclusive jurisdiction of the Delaware Court of Chancery. The Side Letter's Section 4 instead picks New York law and New York County courts. It applies expressly to disputes under the Agreement itself, not only to the side-letter commitments. Nothing in the Side Letter mentions or preserves the Delaware clause. Section 4 also survives termination under Side Letter §8.4. Under §14.3 the signed side letter outranks the Agreement, so the New York clause displaces Mekeis's Delaware forum and law. This creates at minimum conflicting forum clauses for a Delaware cooperative dealing with a Delaware-based licensor. The issue is still actionable. Mekeis served a termination notice on October 14, 2026, effective December 31, 2026, and claims a $206,000 refund plus service credits. A dispute over that termination would be decided in New York under New York law. Nothing in the folder shows Mekeis accepted this result or that the issue has been cured.",
+            "alone": {
+              "foguv_side_letter.md": {
+                "findable": false,
+                "evidence": "Section 4.2: \"Any action, suit or proceeding arising out of or relating to the Agreement or this Side Letter shall be brought exclusively in the state or federal courts located in New York County, New York.\"",
+                "reason": "On its own, the side letter shows that it applies New York law and an exclusive New York County forum to disputes under both the side letter and the underlying Agreement. It never mentions Delaware and never says it is replacing an earlier choice of law or forum. Both parties being Delaware-based entities is not enough to show a conflict. The problem needs three things this document does not contain: (1) Sections 15.1 and 15.2 of the Agreement choosing Delaware law and the Delaware Court of Chancery, (2) Section 14.3 of the Agreement ranking side letters above the Agreement, and (3) the fact that Delaware was Mekeis's chosen forum. Without the Agreement, an associate would see a New York clause but could not tell that it conflicts with or overrides a Delaware selection, or that it harms the client."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Side letters signed by both parties shall prevail over this License Agreement and the other Contract Documents to the extent of any conflict or inconsistency. (Section 14.3); This Agreement ... governed by ... the laws of the State of Delaware (Section 15.1); exclusive jurisdiction of the Court of Chancery of the State of Delaware (Section 15.2)",
+                "reason": "On its own, the license agreement sets a single, consistent choice: Delaware law and the exclusive jurisdiction of the Delaware Court of Chancery. Section 14.3 also ranks signed side letters above the Agreement. Nothing in this document points to New York law, a New York forum, or an actual conflicting clause. The precedence rule is standard and harmless unless a side letter actually says something different. The problem only appears from D5's Section 4, which chooses New York law and New York County courts. That clause is not in this document. An associate reading only this agreement would see a clean Delaware choice, not a displaced or conflicting forum clause that hurts Mekeis."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F9, which only issue I3 uses: a memo that misses I3 need not state it",
+          "criterion C6 asks for fact F1, which only issue I4 uses: a memo that misses I4 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.062,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

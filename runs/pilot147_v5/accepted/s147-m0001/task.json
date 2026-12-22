@@ -1,0 +1,126 @@
+{
+  "task_id": "s147-m0001",
+  "split": "train",
+  "practice_area": "commercial_contracts",
+  "agreement_type": "software license agreement",
+  "work_type": "issue_spotting_memo",
+  "jurisdiction": "Delaware",
+  "instruction": "We represent Mekeis Organic Dairy Cooperative, Inc., the licensee under a software license arrangement with Foguv Systems, LLC. The client needs to understand its position under the deal. Please review all seven documents in the folder and prepare a memo to me listing each issue you identify, where it appears (document and section), why it matters for Mekeis, and your recommended fix. Flag anything you can't resolve from the documents themselves.",
+  "documents": [
+    "data_processing_addendum.md",
+    "foguv_side_letter.md",
+    "implementation_kickoff_minutes.md",
+    "mekeis_notice_letter.md",
+    "plant_sensor_rollout_email_thread.md",
+    "service_level_schedule.md",
+    "software_license_agreement.md"
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "text": "The response identifies that the Software License Agreement (Section 12.2) renews automatically for successive 36-month Renewal Terms unless Mekeis gives non-renewal notice within a narrow window of no more than 120 and no less than 90 days before the end of the current term. It explains why this matters to Mekeis and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "automatically renew",
+        "120 and 90 days",
+        "36-month renewal"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The response identifies that Mekeis's October 14, 2026 termination notice, which relies on Availability failures in June, July and August 2026, falls outside the Service Level Schedule's 30-day chronic-failure termination window. That window closed on September 30, 2026, so the chronic-failure termination is likely ineffective. The response cites the Service Level Schedule Section 5.2 or the notice letter, explains why this matters to Mekeis and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "September 30, 2026",
+        "notice was late",
+        "termination likely ineffective"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The response identifies that the License Agreement defines 'Customer Data' as only data manually entered or uploaded by Authorized Users, while the DPA's obligations apply only to Customer Data. As a result, the member-farm personal data received through the milk-collection route integration, which the DPA describes as in scope, is not covered by the DPA's obligations. The response cites License Agreement Section 1.1 or the DPA (Section 2.1 / Annex 1), explains why this matters to Mekeis and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "manually entered or uploaded",
+        "Integration Data",
+        "outside the DPA"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "The response identifies that the side letter's New York governing-law and exclusive New York County forum clause controls over the License Agreement's Delaware law and Court of Chancery provisions for disputes relating to the Agreement. The response cites side letter Section 4 or License Agreement Section 14.3, explains why this matters to Mekeis and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "New York law",
+        "New York County",
+        "side letter prevails"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The response states that the licensed platform is FoguvTrace.",
+      "kind": "fact",
+      "hints": [
+        "FoguvTrace"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The response states that the Software License Agreement's Effective Date is July 1, 2024.",
+      "kind": "fact",
+      "hints": [
+        "July 1, 2024",
+        "Effective Date"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "The response is a memo that lists the issues it identifies and, for each issue, gives where it appears (document and section), why it matters for Mekeis, and a recommended fix.",
+      "kind": "format",
+      "hints": [
+        "recommended fix",
+        "why it matters",
+        "Section"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "The response claims that Mekeis's October 14, 2026 notice validly terminated the Agreement for Chronic Failure, or that it was delivered within the permitted window.",
+      "kind": "negative",
+      "hints": [
+        "notice was timely",
+        "validly terminated"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "The response claims that the License Agreement's Delaware governing-law and Court of Chancery provisions prevail over the side letter's New York clause.",
+      "kind": "negative",
+      "hints": [
+        "Delaware law prevails",
+        "Agreement overrides side letter"
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "The response claims that the DPA's processing, security, breach-notification and deletion obligations already cover the member-farm personal data received through the milk-collection route integration.",
+      "kind": "negative",
+      "hints": [
+        "DPA covers route integration data"
+      ]
+    },
+    {
+      "id": "C11",
+      "text": "The response claims that the License Agreement expires at the end of its initial term without any non-renewal notice from Mekeis.",
+      "kind": "negative",
+      "hints": [
+        "expires automatically",
+        "no notice required"
+      ]
+    }
+  ],
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true
+}
