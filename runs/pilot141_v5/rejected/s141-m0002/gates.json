@@ -1,0 +1,120 @@
+{
+  "matter_id": "s141-m0002",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I2\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I2"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA §2.4(b): \"Buyer may deliver to Seller a written notice (a \"Notice of Disagreement\") within 45 days after delivery of the Closing Statement... If Buyer does not deliver a Notice of Disagreement within such period, the Closing Statement and each of the calculations set forth therein shall be final and binding on the parties.\" Letter ¶1 (dated December 16, 2026): \"Seller delivered its Closing Statement under Section 2.4(a)... Buyer received them on October 23, 2026... This letter is Buyer's Notice of Disagreement under Section 2.4(b) of the Agreement.\"",
+            "reason": "The 45-day window in §2.4(b) runs from delivery of the Closing Statement, counted in calendar days. Taking Buyer's own stated receipt date of October 23, 2026, the window closed on December 7, 2026. If delivery was earlier than receipt, it closed earlier still. Bailais's Notice of Disagreement is dated December 16, 2026, nine days late. Under §2.4(b), the Closing Statement is then final and binding. That would lock in Seller's figures, including the black mass valuation, and leave Bailais owing Seller $1,038,000 instead of claiming $4,514,000 from Seller. §9.8(e) and §9.9 also limit any attempt to recover the same amounts through indemnity. Nothing in the folder records an extension, a waiver by Seller, or an agreed later delivery date, so nothing cures the lateness. The obligation to give the notice sits with Buyer, so the default harms the client. The point is still actionable. The letter shows Bailais continues to dispute the figures and has not accepted the result, and the matter date is December 2026. Counsel should assess Seller's timeliness defense and possible responses, such as the actual delivery date, waiver or estoppel, or Seller's own compliance with §2.4(a)'s 60-day deadline and documentation requirements.",
+            "alone": {
+              "stock_purchase_agreement_bailais_travan.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver a Notice of Disagreement within such period, the Closing Statement and each of the calculations set forth therein shall be final and binding on the parties.",
+                "reason": "From the SPA alone you can see the 45-day window in Section 2.4(b), and that missing it makes Seller's Closing Statement final and binding, including the black mass valuation in Net Working Capital. That consequence is bad for Buyer. The SPA does not show when the Closing Statement was delivered (October 23, 2026), and it does not show when Buyer sent its objection (the December 16, 2026 letter). Without those two dates, an associate could only flag the deadline as a general risk. They could not tell that it had already passed, nine days before Buyer's letter. That timing is the actual problem, and it depends on the other document."
+              },
+              "letter_bailais_to_travan_closing_statement_dispute.md": {
+                "findable": false,
+                "evidence": "Seller delivered its Closing Statement under Section 2.4(a) of the Agreement, together with a summary workbook and a schedule of black mass lots. Buyer received them on October 23, 2026. ... This letter is Buyer's Notice of Disagreement under Section 2.4(b) of the Agreement.",
+                "reason": "The letter shows only half the timing problem. It says Buyer received the Closing Statement on October 23, 2026, it is dated December 16, 2026 (54 days later), and it presents itself as the Section 2.4(b) Notice of Disagreement. It never says how long Buyer has to object under Section 2.4(b), and it never says what happens if Buyer misses the deadline. Both the 45-day period and the rule that the Closing Statement becomes final and binding are in the SPA, which I was not given. Reading this letter alone, an associate could not tell whether the notice was late. The letter neither concedes nor suggests any lateness, so the harm to the client cannot be seen without the SPA."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": false,
+            "evidence": "TSA §12.2(c): Provider may terminate this Agreement, in whole or in part, by written notice to Recipient \"on 30 days' written notice, if there is a Change of Control of Recipient without the prior written consent of Provider.\" SPA §6.7: \"Seller shall cause the Transition Services Agreement to remain in full force and effect following the Closing in accordance with its terms, and Seller shall continue to provide the services described therein to the Company on the terms set forth therein.\"",
+            "reason": "findable from transition_services_agreement_travan_oxbend.md alone, so it does not need two documents",
+            "alone": {
+              "transition_services_agreement_travan_oxbend.md": {
+                "findable": true,
+                "evidence": "Section 12.2: \"Provider may terminate this Agreement, in whole or in part, by written notice to Recipient: ... (c) on 30 days' written notice, if there is a Change of Control of Recipient without the prior written consent of Provider.\" Section 1.1 defines \"Change of Control\" as any Person \"other than Provider or any of its Affiliates\" acquiring \"more than 50% of the outstanding voting securities of Recipient.\"",
+                "reason": "The client's stated role is buyer of all of Oxbend's stock. That acquisition plainly falls within the TSA's Change of Control definition. The TSA alone shows that Travan may then terminate, on 30 days' notice and without Provider's prior written consent, the IT, environmental permitting and hazardous-waste transport services. Schedule B prices these at $156,500 per month, and Recipients rely on them to operate their regulated facilities. A careful associate reviewing the TSA for the client would flag that, absent Travan's written consent, closing gives Travan a termination right and leverage that hurts the buyer. The TSA alone does not show three things: (1) that SPA Section 6.7 relies on the TSA continuing 'in accordance with its terms'; (2) that the SPA contains no consent or waiver; and (3) that there is a purchase price dispute in which Travan can use this leverage. Those points add context and confirm that no consent was obtained. But the core problem, that the client's acquisition triggers Travan's right to cut off critical services, is visible from this document and the client's role."
+              },
+              "stock_purchase_agreement_bailais_travan.md": {
+                "findable": false,
+                "evidence": "Section 6.7: \"Seller shall cause the Transition Services Agreement to remain in full force and effect following the Closing in accordance with its terms, and Seller shall continue to provide the services described therein to the Company on the terms set forth therein.\"",
+                "reason": "The SPA alone shows that the Company relies on a Seller-provided TSA dated January 2, 2026 for IT, environmental permitting and hazardous-waste transport services. It also shows that Section 6.7 preserves the TSA only 'in accordance with its terms' and that the SPA has no express consent or waiver tied to the change of control. A careful associate could note a general risk that the TSA's own terms might let Seller exit. What the SPA does not show is that the TSA contains any change-of-control termination right at all: the 30-day termination in Section 12.2, the >50% voting-securities trigger, and the prior-written-consent requirement. Those facts are what make Section 6.7's 'in accordance with its terms' language harmful to Buyer, and they appear only in the TSA, which I have not been given."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §9.1: \"The representations and warranties of Seller contained in this Agreement, other than the Fundamental Representations, including the representations and warranties set forth in Section 4.15 (Environmental Matters), shall survive the Closing until the Escrow Release Date.\" Escrow Agreement §4.1: \"The \\\"Escrow Release Date\\\" is the date that is six (6) months after the Closing Date.\" The Escrow Agreement defines the Closing Date as September 30, 2026.",
+            "reason": "The two documents together cut off Buyer's claims under every non-fundamental representation on March 30, 2027. That includes the §4.15 representations on lead, lithium and electrolyte releases, groundwater and RCRA compliance at the Gallatin battery-recycling site. The SPA fixes no survival period of its own. It borrows the Escrow Agreement's six-month release date, and §9.1 bars any claim not noticed before that date. Nothing in the folder cures this. There is no standalone environmental indemnity. §9.2(e) covers only the Excluded Pilot Equipment. Fundamental and Tax representations get longer survival, but environmental representations are expressly excluded from it. The burden falls on Buyer, our client, because Buyer is the indemnified party that must give notice in time. Six months is short for contamination at a battery-recycling site to come to light through sampling or regulator inspection. The latest date in the folder is December 16, 2026, so the window is still open. The issue remains actionable: Buyer should press for an extension or a special environmental indemnity, and should commission sampling and serve Claim Notices before March 30, 2027.",
+            "alone": {
+              "stock_purchase_agreement_bailais_travan.md": {
+                "findable": false,
+                "evidence": "\"Escrow Release Date\" has the meaning set forth in the Escrow Agreement. ... The representations and warranties of Seller contained in this Agreement, other than the Fundamental Representations, including the representations and warranties set forth in Section 4.15 (Environmental Matters), shall survive the Closing until the Escrow Release Date.",
+                "reason": "The SPA alone shows that the environmental and other non-fundamental representations survive only until the Escrow Release Date, and that claims must be noticed before that date. It also shows the Closing is set for September 30, 2026. But the SPA never says when the Escrow Release Date falls. It points to the Escrow Agreement for that, and Schedule 4.10 and the Disclosure Schedule do not fill the gap either. A careful associate reading only the SPA could flag that the survival period is set by another document and should be checked. They could not see that the window is just six months (ending March 30, 2027), and the six-month length is the source of the harm to Bailais. That fact is only in the Escrow Agreement, so the problem cannot be found from this document alone."
+              },
+              "escrow_agreement_lindqvist.md": {
+                "findable": false,
+                "evidence": "Section 4.1: \"The \"Escrow Release Date\" is the date that is six (6) months after the Closing Date.\" Section 4.3(a): \"At any time before the Escrow Release Date, Buyer may deliver to the Escrow Agent and Seller a written notice (a \"Claim Notice\")...\"",
+                "reason": "Standing alone, this document shows a six-month escrow, from the September 30, 2026 closing to about March 30, 2027. It also shows that Claim Notices against the escrowed $18.6M must be delivered before that date. That is a normal escrow release mechanic and only limits access to the escrow fund. The document does not say when Seller's representations stop surviving, how long environmental indemnity claims can be brought, or that recovery is limited to the escrow. Nothing here mentions environmental representations, the Gallatin facilities, or that the SPA ties the survival period to the Escrow Release Date. The harm (non-fundamental reps, including the environmental reps, dying after six months) comes entirely from SPA Sections 9.1 and 1.1, which are not provided. So an associate reading only this agreement could not see the survival gap."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "TSA §8.1: \"Recipient shall indemnify, defend and hold harmless Provider and its Affiliates ... from and against all Losses arising out of or relating to Hazardous Materials, including spent lithium-ion cells and black mass, transported, stored or disposed of by Provider for Recipient under this Agreement, including any Release, fire or thermal event during loading, transport, transfer or unloading, and any investigation or remediation at any receiving or disposal facility, regardless of whether caused by the negligence of Provider.\" TSA §8.4: \"This Section 8.4 shall not apply to obligations under Section 8.1 or to Recipient's obligation to pay Service Fees and Pass-Through Costs.\"",
+            "reason": "The problem is present and still actionable. Section 8.1 is a one-way indemnity: only Recipient (Oxbend) gives it, and it covers Provider's own negligence. Provider's only indemnity, in §8.2, is limited to its willful misconduct. Section 8.4 caps each Party's liability at 12 months of Service Fees but carves out §8.1. Because only Oxbend has obligations under §8.1, the carve-out lifts the cap for Oxbend alone, while Travan's liability (for example, for negligent transport) stays capped. Oxbend is now Bailais's wholly owned subsidiary, so this unlimited exposure for thermal events, spills and disposal-site remediation during Travan's transport falls economically on the client. Nothing in the SPA cures it. SPA §6.7 actually requires the TSA to remain in force on its terms after Closing. The Seller's release in SPA §6.13 expressly preserves rights under the Ancillary Agreements, including the TSA. The Seller indemnities in SPA §9.2 cover breaches of reps and covenants, Closing Indebtedness, Taxes and the pilot equipment; they do not cover TSA losses from post-closing shipments. The SPA's order-of-precedence clause is not triggered, because the SPA has no conflicting term. The TSA runs to December 31, 2027 and Travan continues hauling Hazardous Materials under it, so the risk is live. Bailais can still act, for example by negotiating an amendment or using Recipient's 60-day termination for convenience right under TSA §12.3."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Escrow Agreement §10.6(a)-(b): \"This Agreement, and all claims or causes of action ... that may be based on, arise out of or relate to this Agreement, the Escrow Funds or the performance of the parties under this Agreement, shall be governed by and construed in accordance with the laws of the State of Delaware ... Each party irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ... in any action, suit or proceeding arising out of or relating to this Agreement or the Escrow Funds.\" SPA §11.8(a)-(b): \"...including claims for indemnification under Article IX, shall be governed by ... the laws of the State of New York\" and \"Each party irrevocably submits to the exclusive jurisdiction of the state or federal courts located in New York County, New York.\" SPA §11.12: \"the Escrow Agreement governs the holding, investment and release of the Escrow Funds.\"",
+            "reason": "The two documents conflict when read together. Buyer's Article IX indemnity claims, and its Section 2.5 adjustment recovery, must be brought in New York under New York law. Any dispute over releasing the $18.6M Escrow Funds falls under the Escrow Agreement's exclusive Delaware Chancery forum and Delaware law. SPA §11.12 does not resolve this. Its general rule that the SPA prevails is carved back for the escrow, since \"the Escrow Agreement governs the holding, investment and release of the Escrow Funds.\" So two exclusive forums apply to one recovery path. SPA §9.7 makes the escrow Buyer's first source of recovery. The Escrow Agreement's \"Final Order\" mechanism (§4.4, any court of competent jurisdiction) may let a New York judgment be presented to the agent. It does not remove the exclusive Delaware forum for contested release disputes. Buyer therefore faces possible parallel proceedings and delay. The issue remains actionable. The matter is set at December 2026, the Escrow Release Date (about March 31, 2027) has not passed, the purchase price dispute that may be paid from escrow is pending, and the documents can still be amended or the issue planned around.",
+            "alone": {
+              "escrow_agreement_lindqvist.md": {
+                "findable": false,
+                "evidence": "Each party irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ... in any action, suit or proceeding arising out of or relating to this Agreement or the Escrow Funds.",
+                "reason": "On its own, this document shows that Section 10.6 picks Delaware law and exclusive Delaware Chancery jurisdiction for escrow disputes. It also shows that release of a Pending Claim Amount depends on Joint Written Instructions or a Final Order on indemnity claims under Article IX of the Purchase Agreement. It does not show that the Purchase Agreement selects New York law and exclusive New York County courts for indemnity claims. It also does not show the SPA precedence clause that carves escrow release out to the Escrow Agreement. A Delaware forum for escrow matters is not a problem by itself. The split forum and the risk of parallel, inconsistent proceedings come from the SPA's conflicting Section 11.8, which is not in this document."
+              },
+              "stock_purchase_agreement_bailais_travan.md": {
+                "findable": false,
+                "evidence": "Section 11.12: \"provided, however, that the Escrow Agreement governs the holding, investment and release of the Escrow Funds.\" Section 11.8(b): \"Each party irrevocably submits to the exclusive jurisdiction of the state or federal courts located in New York County, New York...\"",
+                "reason": "The SPA alone shows that New York law and the New York County courts govern all disputes, including Article IX indemnity claims. It also shows that the Escrow Agreement controls release of the Escrow Funds, and that Buyer's indemnity recovery runs first through the $18,600,000 escrow (Sections 2.3 and 9.7). A careful associate might note that this carve-out could import a different forum or governing law for escrow-release disputes. However, the SPA does not say what law or forum the Escrow Agreement chooses. Escrow Agreement Section 10.6 is where Delaware law and the Delaware Court of Chancery appear. Without that clause there is no actual mismatch, so no split proceedings or risk of inconsistent rulings can be shown. The harmful conflict depends on the document not provided."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}
