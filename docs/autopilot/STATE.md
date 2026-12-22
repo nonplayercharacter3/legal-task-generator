@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-22 08:45, autopilot iteration 112.
+Last updated: 2026-12-22 10:00, autopilot iteration 113.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -35,20 +35,16 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **RUNNING: batch 141-148** (PID 39984, log `runs/batch_v5_s141-148.log`): generation ended 2026-12-22 00:20, 22 of
-  24 accepted; only the third label try of s148-m0003 is left (about 2 h), then its referee and commit. Labels so far
-  0.00: 11, 0.33: 3, 0.67: 5, 1.00: 2. The uncommitted `runs/pilot148_v5` edits are its own.
+- **RUNNING: batch 149-156, `--no-label`** (PID 97548, started 2026-12-22 09:54, log `runs/batch_v5_s149-156.log`):
+  generation only, because the lab mate label run is beside it. Expected end: 2026-12-22 evening. Its tasks stay
+  `label_pending`; see Next 2 for the command that labels them.
+- **(ended) Batch 141-148** (exit 0, 2026-12-22 09:53): 22 of 24 accepted, labels 0.00: 11, 0.33: 4, 0.67: 5, 1.00: 2;
+  rejections read (below).
 - **RUNNING: lab mate's 508-515 labels + referee, try 3** (PID 95537, started 2026-12-22 08:41, log
   `runs/lm_label/run.log`, 17 tasks pending, no generation beside it). Ends with "lm_label: end"; then commit
   `runs/lm_s5*_v5` by the run-output rule. Expected end: 2026-12-22 night.
-- **(ended) Batch 133-140** (exit 0, 2026-12-20): 21 of 24 accepted, labels 0.00: 16, 0.33: 3, 0.67: 1, 1.00: 1; checked,
-  the unsolved ones are real misses (LOG).
-- **(ended) Batch 119,125-132** (PID 70481, 2026-12-17 16:10 to 2026-12-19 12:49, exit 0): 26 accepted in 9 run
-  folders, labels 0.00: 10, 0.33: 10, 0.67: 3, 1.00: 3.
-- **(ended) Batch 114-124** (PID 25475, 2026-12-15 17:33 to 2026-12-17 16:00, exit 1 because s119-m0003 and the
-  s122-m0003 referee stayed in error): 26 accepted, labels 0.00: 12, 0.33: 8, 0.67: 3, 1.00: 1 (s119 not labelled).
-  **s122-m0003 and s127-m0003 have no referee verdict:** Opus's safeguards refuse their referee prompt every time (`[reasoning_extraction]`, reproduced by hand); since PR #96 (059b6f8) a refusal is cached as `refused` and the run's other tasks still get their drops (s122 rerun: no drops due). Not rephrasing around it. Old note:
-  so its criteria stay as labelled. One case; if refusals recur, make `_referee` stop retrying on that message.
+- **s122-m0003 and s127-m0003 have no referee verdict** (Opus's safeguards refuse their referee prompt; PR #96 caches it
+  as `refused`). Their criteria stay as labelled; not rephrasing around it.
 - **M6 (b) stopped, not running.** Try 6 got an A100 at 2026-12-14 00:10 after about 40 h Pending (so the cluster can
   schedule it; the two-day rule is not hit), but the laptop slept on battery right after, the script's model-list wait
   ran out across the sleep, and it printed "adapter not served" at 01:11 and deleted the pod (log
@@ -68,45 +64,29 @@ agent. Full definition of done: PROMPT.md.
   rule PR #98 (a5461df, from seed 141). s137-m0002 `leak_check`: ledger writer named a file
   `closing_side_letter_lease_guarantee.md`, holding I4's detect term "Lease Guarantee"; 2nd case with s115-m0001;
   prompt already forbids it; if a 3rd: check filenames against detect terms in `validate_ledger` with a ledger retry.
-- Seeds 114-124 (6 rejections, read 2026-12-17): s120-m0001 `rubric_tests` FALSE: the judge's reply on a complete
-  gold left out negative criteria C9-C12 (also s38-m0003 once); fix PR #90 merged 24d43b9 (ask again once for skipped criteria).
-  Correct: s114-m0002 `issue_check` (drafter scoped the narrow definition "In this Schedule", defusing I5);
-  s114-m0003 `consistency` (the APA adds a 30-day extension of the LOI's 60-day exclusivity, F7; deal event that
-  changes the value); s123-m0003 `issue_check` (I6 findable from the disclosure schedule alone, 2026-11-17 class);
-  s121-m0003 `ledger_schema` (issues contradict facts in their own document: 3rd case with s98-m0002, s112-m0003, of
-  about 80 v5 matters, cheap, before drafting; still not fixed). s115-m0001 `leak_check`, borderline: the ledger
-  writer named the file `side_letter_street_date_protocol.md`, which holds I5's detect term "Street Date Protocol";
-  one case, watch.
-- s113-m0002 `issue_check`, correct: I6 (Severity 1 defined as all facilities at once in the Agreement vs any
-  facility in the SLA schedule) is findable from the Agreement alone; the 2026-11-17 two-document class, kept a rejection.
-- s112-m0001 `consistency`, correct (2026-11-18 rule): the SPA's Business IP definition added "(other than the
-  Company)", which narrows the ledger's F9; one case of the meaning-changing-qualifier class.
-- s112-m0003 `ledger_schema`, correct: the ledger writer marked I1 and I2 as contradicting facts in their own document.
-  Same class as s98-m0002 (2 of about 50 v5 matters, cheap: no drafting yet). Fix (a repair round) only if it grows.
-- s110-m0001 `rubric_tests`, FALSE: gold failed format criterion C8 ("for each issue it raises, gives the location
-  (document and section)...") because the judge applied it to an "Other observations" aside with no section. First
-  gold failure on a format criterion in v3-v5; not fixed (one case). If it recurs: the rubric writer scopes format
-  criteria to the memo's issues, or the answer writer gives every aside a location.
+- Older rejections (seeds 110-124) are in LOG.md, iteration 113. Classes still open, each to fix only if it grows:
+  `ledger_schema` issues contradicting facts in their own document (3 of about 80); a filename holding a detect term
+  (2 cases); a gold failing a format criterion on an aside (s110-m0001, 1 case).
 
 ## M3/M4 numbers
 - In `docs/research/lab_harness.md` and LOG.md (moved out of STATE.md 2026-12-15 to keep it short).
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. When batch 141-148 ends (the wait file watches it), do not start a normal batch beside the lab mate label run:
-   that hit the 5-hour limit on 2026-12-19. Either start 149-156 with `--no-label` (generation plus one label run is
-   less load than a normal batch; first check that a later rerun of the same command labels those seeds), or wait for
-   "lm_label: end". M6 (b) chunk 1 goes in after both, if an A100 comes within about 3 h.
+2. When batch 149-156 ends: read its rejections, then wait for "lm_label: end" in `runs/lm_label/run.log` and commit
+   `runs/lm_s5*_v5`. Then label 149-156 by running the same `ltg batch` command without `--no-label`, with
+   `--label-config configs/pilot_nrp_solver.toml --referee-config configs/pilot_generate_v5.toml` (finished seeds are
+   not regenerated, only pending labels run). A normal batch beside a label run hit the 5-hour limit on 2026-12-19.
+   M6 (b) chunk 1 goes in when nothing else is running, if an A100 comes within about 3 h.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
    v5 train tasks, so after M5).
 4. Lab mate: v5 seeds 516-523 `--no-label` (#36, posted 2026-12-19 02:28; he reported 508-515 done 2026-12-19 12:27,
-   19 of 24). He has not started 516-523 yet (checked 2026-12-21 18:03: no branch; Sirui She reminded him 16:46).
+   19 of 24). He has not started 516-523 yet (checked 2026-12-22 09:54: no branch; Sirui She reminded him 2026-12-21 16:46).
 
 ## Needs Sirui
-- #71 (2026-12-08): laptop slept 12 hours overnight with the lid closed on battery; `SleepDisabled` is 0 again.
-  Asked: lid open and charger in, or `sudo pmset -a disablesleep 1`. Close after a night without sleep.
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
+- #71 closed 2026-12-22: a full night without sleep (2026-12-21 to 22, on AC). `SleepDisabled` is still 0: keep the lid open.
 - #56 closed 2026-12-03: batches now resume by themselves after the laptop sleeps (PR #60); lid open still saves hours.
 - #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.
 - When all jobs are done for good: remind Sirui She to undo `sudo pmset -a disablesleep 0` (#44, closed 2026-11-21).

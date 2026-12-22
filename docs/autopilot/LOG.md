@@ -1013,3 +1013,44 @@ Dated, append-only. One entry per iteration.
   modality", while the definition covers only what the supplier or its affiliates offer, so an accurate memo could
   fail it; the batch referee had not dropped it. Dropped with `scripts/drop_criteria.py`; the task stays 0 of 3 (C6 is
   a genuine miss). Summary: `docs/research/referee_audit_v5_s131-147.json`.
+
+## 2026-12-22 10:00, iteration 113
+- Batch 141-148 ended 09:53, exit 0: 22 of 24 accepted, labels 0.00: 11, 0.33: 4, 0.67: 5, 1.00: 2. s148-m0003 labelled
+  0.00 on its third try. The referee dropped one too-strict criterion in seed 148 (s148-m0002 C3); 2 of 3 clean.
+- Started batch 149-156 with `--no-label` (PID 97548, 09:54), first seeds with PR #99. Read in `ltg/batch.py` that a
+  rerun without `--no-label` skips finished seeds and labels the pending tasks, so nothing is lost by deferring.
+- Lab mate label run try 3 (PID 95537) still going: s509-m0003 labelled 0.00, s508-m0002 timed out (it stays pending
+  for the next try), seed 510 in progress. The uncommitted `runs/lm_s508_v5` and `runs/lm_s509_v5` edits are its own.
+- Lab mate: #36 open, assigned, order 516-523 current, not started (no branch). No open PRs, no ltg pods or jobs.
+- #71 closed: `pmset -g log` shows no sleep since 2026-12-21 12:37, so the batch ran through the night.
+- Moved here from STATE.md to keep it short:
+
+- **(ended) Batch 133-140** (exit 0, 2026-12-20): 21 of 24 accepted, labels 0.00: 16, 0.33: 3, 0.67: 1, 1.00: 1; checked,
+  the unsolved ones are real misses (LOG).
+- **(ended) Batch 119,125-132** (PID 70481, 2026-12-17 16:10 to 2026-12-19 12:49, exit 0): 26 accepted in 9 run
+  folders, labels 0.00: 10, 0.33: 10, 0.67: 3, 1.00: 3.
+- **(ended) Batch 114-124** (PID 25475, 2026-12-15 17:33 to 2026-12-17 16:00, exit 1 because s119-m0003 and the
+  s122-m0003 referee stayed in error): 26 accepted, labels 0.00: 12, 0.33: 8, 0.67: 3, 1.00: 1 (s119 not labelled).
+  **s122-m0003 and s127-m0003 have no referee verdict:** Opus's safeguards refuse their referee prompt every time (`[reasoning_extraction]`, reproduced by hand); since PR #96 (059b6f8) a refusal is cached as `refused` and the run's other tasks still get their drops (s122 rerun: no drops due). Not rephrasing around it. Old note:
+  so its criteria stay as labelled. One case; if refusals recur, make `_referee` stop retrying on that message.
+- Seeds 114-124 (6 rejections, read 2026-12-17): s120-m0001 `rubric_tests` FALSE: the judge's reply on a complete
+  gold left out negative criteria C9-C12 (also s38-m0003 once); fix PR #90 merged 24d43b9 (ask again once for skipped criteria).
+  Correct: s114-m0002 `issue_check` (drafter scoped the narrow definition "In this Schedule", defusing I5);
+  s114-m0003 `consistency` (the APA adds a 30-day extension of the LOI's 60-day exclusivity, F7; deal event that
+  changes the value); s123-m0003 `issue_check` (I6 findable from the disclosure schedule alone, 2026-11-17 class);
+  s121-m0003 `ledger_schema` (issues contradict facts in their own document: 3rd case with s98-m0002, s112-m0003, of
+  about 80 v5 matters, cheap, before drafting; still not fixed). s115-m0001 `leak_check`, borderline: the ledger
+  writer named the file `side_letter_street_date_protocol.md`, which holds I5's detect term "Street Date Protocol";
+  one case, watch.
+- s113-m0002 `issue_check`, correct: I6 (Severity 1 defined as all facilities at once in the Agreement vs any
+  facility in the SLA schedule) is findable from the Agreement alone; the 2026-11-17 two-document class, kept a rejection.
+- s112-m0001 `consistency`, correct (2026-11-18 rule): the SPA's Business IP definition added "(other than the
+  Company)", which narrows the ledger's F9; one case of the meaning-changing-qualifier class.
+- s112-m0003 `ledger_schema`, correct: the ledger writer marked I1 and I2 as contradicting facts in their own document.
+  Same class as s98-m0002 (2 of about 50 v5 matters, cheap: no drafting yet). Fix (a repair round) only if it grows.
+- s110-m0001 `rubric_tests`, FALSE: gold failed format criterion C8 ("for each issue it raises, gives the location
+  (document and section)...") because the judge applied it to an "Other observations" aside with no section. First
+  gold failure on a format criterion in v3-v5; not fixed (one case). If it recurs: the rubric writer scopes format
+  criteria to the memo's issues, or the answer writer gives every aside a location.
+- #71 (2026-12-08): laptop slept 12 hours overnight with the lid closed on battery; `SleepDisabled` is 0 again.
+  Asked: lid open and charger in, or `sudo pmset -a disablesleep 1`. Close after a night without sleep.
