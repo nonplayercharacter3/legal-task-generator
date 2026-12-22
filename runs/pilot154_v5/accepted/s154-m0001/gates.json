@@ -1,0 +1,196 @@
+{
+  "matter_id": "s154-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Seller Note §9.1: \"This Note, and all claims and causes of action ... arising out of or relating to this Note, shall be governed by and construed in accordance with the laws of the State of New York\"; §9.2: proceedings \"shall be instituted exclusively in the courts of the State of New York sitting in New York County or the United States District Court for the Southern District of New York ... This includes any suit, action or proceeding concerning ... any exercise of set-off or withholding under Section 6.\" APA §10.9(b): \"Any legal suit, action, proceeding or dispute arising out of or relating to this Agreement or the transactions contemplated hereby shall be instituted exclusively in the Court of Chancery of the State of Delaware.\"",
+            "reason": "The problem is present and is still actionable for Buyer. The Seller Note sends every dispute under it, expressly including set-off and withholding, to New York courts under New York law. APA §10.9 sends every dispute 'relating to ... the transactions contemplated hereby' to Delaware Chancery under Delaware law. That second category covers the §2.3(b) set-off and the Article IX indemnity claims on which any set-off depends. APA §10.12 ranks only the Side Letter, the APA and the Disclosure Schedule, so it does not resolve a conflict with the Note. Nothing else in the folder cures the conflict. The result is that Seller could sue for non-payment in New York while Buyer's indemnity entitlement has to be decided in Chancery. Buyer would face parallel proceedings, possibly inconsistent rulings and a fight over forum. That lands on the set-off, which the Board describes as an 'important source of recovery'. As of the folder's latest date the Closing has not occurred and the Note is unsigned (Issue Date blank). Buyer can therefore still conform the forum clauses before issuing the Note.",
+            "alone": {
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "Section 9.2: \"Any legal suit, action or proceeding arising out of or relating to this Note shall be instituted exclusively in the courts of the State of New York sitting in New York County or the United States District Court for the Southern District of New York... This includes any suit, action or proceeding concerning the payment of principal or interest, the acceleration of this Note, or any exercise of set-off or withholding under Section 6.\"",
+                "reason": "The Note alone shows that it is governed by New York law and that every dispute under it, including set-off, goes exclusively to New York courts. It also shows that the set-off right comes from Section 2.3(b) and Article IX of the Purchase Agreement. It does not show what law or forum the APA chooses. Nothing in the Note says the APA selects Delaware law and the Court of Chancery, and the Note has no precedence clause tying it to the APA. Read alone, the New York clause is an ordinary, internally consistent choice-of-law and forum provision. The conflict, and the risk of parallel proceedings and inconsistent rulings on the indemnity claim behind the set-off, only appears once the APA's Section 10.9 and 10.12 are read, and that document is not provided."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Any legal suit, action, proceeding or dispute arising out of or relating to this Agreement or the transactions contemplated hereby shall be instituted exclusively in the Court of Chancery of the State of Delaware ... In the event of any conflict or inconsistency among the following documents, the documents shall control in the following order of precedence: the Side Letter, then this Agreement, then the Disclosure Schedule.",
+                "reason": "The APA alone shows that it picks Delaware law and exclusive Chancery jurisdiction (Section 10.9). It also shows that set-off against the Seller Note is a key recovery source for Buyer (Sections 2.3(b) and 9.7(b)). And it shows that the order-of-precedence clause leaves out the Seller Note, even though the Note is a separate Transaction Document 'substantially in the form attached as Exhibit B.' What the APA does not show is that the Seller Note picks New York law and New York County courts, including for set-off disputes. A reader of the APA alone has no reason to think the Note picks a different forum. The conflict, and the risk of parallel proceedings that hurts Buyer, exists only because of the Note's Section 9, which is not in this document. A careful associate might list 'check the Note's governing law' as a diligence item, but could not identify the actual mismatch."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Key Employee Agreement Section 1.1: \"'Business' means the preparation, packaging and delivery of meals and snacks for service to passengers aboard commercial aircraft.\" Section 8.1 bars Executive from any Person \"that engages in the Business\", and Section 8.2 bars soliciting Customers \"in the Business\". APA Section 1.1, by contrast: \"'Business' means inflight passenger catering, crew meal provisioning, and galley and bar provisioning for commercial airlines.\"",
+            "reason": "The Key Employee Agreement limits 'Business' to meals and snacks for passengers. Its covenants depend on that term: the Section 8.1 non-compete, the Section 8.2 customer non-solicit and the Section 8.3 employee non-solicit (employees \"engaged in the Business\"). None of them clearly reaches crew meal provisioning or galley and bar provisioning. Both lines are part of the business Buyer is acquiring under the APA. Crew meals are served to Northfork under a $3.1M agreement and run from Kitchen 3. Galley and bar work is done for Ardent Sky and at Kitchen 2. Seller's own non-compete in APA Section 6.8 uses the broader APA definition, which shows the narrower wording in the Key Employee Agreement is a gap, not a deliberate carve-out. This hurts Buyer, the firm's client: Vasquez-Hale, the key operations executive, could leave and compete or solicit in those lines. The problem is still actionable. Closing has not occurred, and the Key Employee Agreement has not yet been signed; the integration notes say it is ready for execution at Closing with no changes discussed. Buyer can conform the definition before signing.",
+            "alone": {
+              "key_employee_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business\" means the preparation, packaging and delivery of meals and snacks for service to passengers aboard commercial aircraft.",
+                "reason": "This agreement shows that the restrictive covenants in Section 8 rest on a narrow 'Business' definition limited to passenger meals and snacks. Nothing in the document says the acquired business also includes crew meal provisioning or galley and bar provisioning. The recitals refer only generally to Seller's 'regional airline catering business' and its flight kitchens, and that language is internally consistent with the passenger-meal definition. To see that the covenants leave out lines Buyer is paying for, one needs the APA's broader Section 1.1 definition, which is in a document not provided. So the gap, and the harm to the client, cannot be seen from this document alone."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business\" means inflight passenger catering, crew meal provisioning, and galley and bar provisioning for commercial airlines, as conducted by Seller as of the date of this Agreement and as of the Closing Date.",
+                "reason": "The APA alone shows only the broad definition of 'Business': passenger catering, crew meal provisioning, and galley and bar provisioning. It also shows that Vasquez-Hale's Key Employee Agreement is a material inducement and a closing condition (Recital C, Section 7.2(f)). The APA does not set out the Key Employee Agreement's own definition of 'Business' or the scope of its non-competition and non-solicitation covenants. Exhibit C is referenced but not included. Nothing in this document shows that those covenants are narrower than the acquired Business or leave out crew meal and galley/bar provisioning. The gap can only be seen in the Key Employee Agreement, which has not been provided."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Side Letter Paragraph 3.1: \"Section 9.5(b) of the Agreement is amended and restated in its entirety to read as follows: '(b) The limitations set forth in Section 9.4 and Section 9.5(a) shall not apply to Losses arising from Fraud or from any breach of a Fundamental Representation. The aggregate liability of Seller for Losses arising from any inaccuracy in or breach of any Fundamental Representation shall not exceed the Purchase Price...'\" The original APA Section 9.5(b) also carved out \"Losses arising from Excluded Liabilities, including Pre-Closing Food Safety Liabilities.\"",
+            "reason": "APA Section 9.5(a) caps all Seller liability under Section 9.2 at $3,600,000, and Section 9.2(c) covers Excluded Liabilities. The original Section 9.5(b) took Excluded Liabilities, including Pre-Closing Food Safety Liabilities, out of the cap. Paragraph 3.1 of the Side Letter restates 9.5(b) 'in its entirety' and lists only Fraud and Fundamental Representations. Paragraph 3.3 confirms Article IX is otherwise unchanged. APA Section 10.12 makes the Side Letter prevail over the APA. Read together, Seller's indemnity for liabilities Buyer never assumed is now capped at $3,600,000. Those liabilities include pre-closing food-borne illness and Food Safety Law violations, which matter given the October 2026 FDA Form 483 at Kitchen 1. This hurts Buyer, the client and the indemnified party, and runs against the LOI's agreed deal. It is still actionable. The board consent (Nov. 9, 2026) and the meeting notes (Nov. 18, 2026) show Closing has not occurred and is targeted for late December 2026 or January 2027. The board also directed officers to negotiate protection on food safety matters. The Side Letter can be amended by a signed writing under Paragraph 9.3. The board's general ratification of the Side Letter does not show an informed acceptance of the cap on Excluded Liabilities, so Buyer can still raise and fix it before Closing.",
+            "alone": {
+              "side_letter.md": {
+                "findable": false,
+                "evidence": "\"(b) The limitations set forth in Section 9.4 and Section 9.5(a) shall not apply to Losses arising from Fraud or from any breach of a Fundamental Representation.\"",
+                "reason": "The side letter alone shows that Section 9.5(b) is amended and restated 'in its entirety', and that the new text carves out only Fraud and Fundamental Representations from the 9.4/9.5(a) limitations. It also shows the Side Letter is the 'Side Letter' for Section 10.12 purposes. It does not show four things needed to see the harm: (1) what Section 9.5(a) caps or at what amount (10% of the Purchase Price, $3,600,000); (2) that Section 9.2(c) brings Excluded Liabilities, including Pre-Closing Food Safety Liabilities, within the indemnity subject to that cap; (3) that the original Section 9.5(b) carved Excluded Liabilities out of the cap, so the restatement silently drops a Buyer protection; and (4) that Section 10.12 makes the Side Letter prevail. Read alone, the restatement looks like a neutral or even Buyer-friendly clarification. Seeing that it removes the Excluded Liabilities carve-out to Buyer's detriment requires the APA."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "The limitations set forth in Section 9.4 and Section 9.5(a) shall not apply to Losses arising from Fraud, to Losses arising from any inaccuracy in or breach of any Fundamental Representation, or to Losses arising from Excluded Liabilities, including Pre-Closing Food Safety Liabilities.",
+                "reason": "Read alone, the APA protects Buyer here: Section 9.5(b) expressly carves Excluded Liabilities, including Pre-Closing Food Safety Liabilities, out of the $3,600,000 cap. Section 10.12 says any Side Letter takes precedence over the APA, and 'Side Letter' is defined as a later amending letter. That creates a general risk, but the APA does not show that any side letter exists or what it says. The actual problem, that the September 3, 2026 Side Letter restates Section 9.5(b) without the Excluded Liabilities carve-out and so caps Seller's indemnity for pre-closing liabilities at $3.6M, can only be seen in the Side Letter."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "APA Section 6.5: \"If Buyer does not deliver to Seller written notice of objection to such Schedule Supplement, or written notice of termination of this Agreement under Section 8.1(b), within ten (10) Business Days after delivery of such Schedule Supplement, then the Schedule Supplement shall be deemed to have cured any inaccuracy in or breach of any representation or warranty disclosed therein for purposes of the conditions set forth in Section 7.2 and for purposes of the indemnification provided in Article IX.\" Board Consent Recital G: \"As of the date of this consent, the Company has not delivered any notice to Seller in response to Schedule Supplement No. 1, whether of objection, of termination or otherwise.\" Resolution 2: \"the Board does not accept that the FDA Observations ... have been cured by Schedule Supplement No. 1.\"",
+            "reason": "The problem is present and still actionable. Seller delivered Schedule Supplement No. 1 on Thursday, October 15, 2026. It disclosed the FDA Form 483 observations at Kitchen 1 against the Sections 3.12(a) and 3.13 representations. Ten Business Days, with no Wilmington bank holiday in that span, ends on October 29, 2026. Buyer gave no objection or termination notice. Under Section 6.5, the FDA findings are therefore deemed cured for the Section 7.2 closing conditions and for Article IX indemnity. That deemed cure also defeats the uncapped Excluded Liability and Pre-Closing Food Safety route as to the rep breach. Section 9.9 does not help, because the cure is contractual. This hurts Buyer, the client, directly. It loses its walk right and its indemnity claim on a significant food-safety problem at the main kitchen. The window has lapsed, but the client has not accepted the result. The November 9 Board consent expressly refuses to accept the cure and directs officers to dispute it and negotiate protection (specific indemnity, price reduction, larger escrow, or remediation). Closing has not occurred, and the Outside Date of January 29, 2027 has not passed. The issue therefore remains open for negotiation or dispute and has not been foreclosed by acquiescence.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver to Seller written notice of objection to such Schedule Supplement, or written notice of termination of this Agreement under Section 8.1(b), within ten (10) Business Days after delivery of such Schedule Supplement, then the Schedule Supplement shall be deemed to have cured any inaccuracy in or breach of any representation or warranty disclosed therein for purposes of the conditions set forth in Section 7.2 and for purposes of the indemnification provided in Article IX.",
+                "reason": "The APA alone shows the deemed-cure mechanism in Section 6.5 and the Business Day definition. It also shows the general risk that this mechanism poses to Buyer. It does not show that any Schedule Supplement was delivered, its date (October 15, 2026), its content (the FDA Form 483 observations), or that Buyer failed to object within ten Business Days. Those facts come only from Buyer's board consent (D3). Without them, an associate could flag Section 6.5 as an unfavorable clause but could not see that the window has actually expired and that a specific food-safety breach is now arguably cured."
+              },
+              "buyer_board_consent.md": {
+                "findable": false,
+                "evidence": "G. As of the date of this consent, the Company has not delivered any notice to Seller in response to Schedule Supplement No. 1, whether of objection, of termination or otherwise.",
+                "reason": "On its own, the consent shows that Seller delivered Schedule Supplement No. 1 under Section 6.5 on October 15, 2026, and that Buyer sent no notice of objection or termination by November 9. It also shows the Board refusing to accept that the FDA Observations are cured. The words \"objection\" and \"termination\" and the cure language suggest a notice mechanism exists, but the consent never says what it is. It does not state that Section 6.5 sets a ten-Business-Day window for objection. It does not say that silence is deemed to cure the inaccuracy for purposes of Section 7.2 and Article IX. It does not define Business Days. Without the APA text, an associate cannot tell whether a deadline has passed, when it ran, or that the missed notice is deemed to cure the FDA findings to Buyer's detriment. Those facts come only from the Purchase Agreement."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Schedule 3.4: \"The following consents, approvals and notices are the Required Consents: 1. Airport authority concession consent ... 2. Flight-kitchen landlord consent ... No other consent, approval or notice is required.\" LOI Section 5.2: \"Seller has advised Buyer that, under its terms, the Cobaltline Master Catering Agreement may not be assigned by Seller, whether by operation of law, in connection with a sale of all or substantially all of the assets of the Business or otherwise, without the prior written consent of Cobaltline.\"",
+            "reason": "The problem is present and still actionable for Buyer.\n\n- **The gap.** Seller told Buyer in the LOI that assigning the Cobaltline Master Catering Agreement requires Cobaltline's prior written consent. That agreement is Assigned Contract A-1 and produced 52.9% of FY2025 revenue. Schedule 3.4 nonetheless lists only the Tri-County and Corlett consents and says no other consent is required.\n- **No closing condition.** APA §7.2(c) conditions Buyer's obligation to close only on the consents listed on Schedule 3.4. Seller's efforts covenant in §6.6 likewise covers only those Persons.\n- **No sign of the consent in the folder.** The November 2026 board consent and integration notes track only the two scheduled consents. Customer outreach is limited to a joint announcement letter.\n- **Cure via schedule supplement is unavailable.** A §6.5 Schedule Supplement covers only matters first arising or first known after signing. Seller knew of this requirement before signing.\n- **Bring-down condition is a partial fallback only.** Buyer may argue §7.2(a) (reps true in all material respects at Closing). That route rests on proving a misstatement rather than on an express condition.\n- **Recovery is capped.** After the Side Letter restated §9.5(b), a breach of §3.4 is a general representation subject to the $270,000 basket and the $3.6M cap. That is far below the value of a contract worth about $22M a year.\n- **Still open.** Closing has not occurred and the Outside Date is January 29, 2027. Buyer can still require the Cobaltline consent to be added as a scheduled Required Consent and closing condition, or obtain a special indemnity.",
+            "alone": {
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "No other consent, approval or notice is required.",
+                "reason": "This schedule lists the Cobaltline Master Catering Agreement as an Assigned Contract (A-1) and as the largest customer at about 52.9% of revenue. Schedule 3.4 names only the airport authority and landlord consents and says no other consent is required. Nothing in this document says the Cobaltline agreement needs Cobaltline's consent to assign. That fact comes from Section 5 of the Letter of Intent. The point that APA Section 7.2(c) conditions closing only on Schedule 3.4 consents also comes from the APA, not from here. Read alone, the schedule shows a clean consent representation; an associate might wonder about a large customer contract with no listed consent, but could not see the problem from this document."
+              },
+              "letter_of_intent.md": {
+                "findable": false,
+                "evidence": "Seller has advised Buyer that, under its terms, the Cobaltline Master Catering Agreement may not be assigned by Seller, whether by operation of law, in connection with a sale of all or substantially all of the assets of the Business or otherwise, without the prior written consent of Cobaltline.",
+                "reason": "The LOI shows that the Cobaltline agreement, which Seller says brings in slightly more than half of the Business's revenue, needs Cobaltline's prior written consent to be assigned in an asset sale. It does not show any problem in how that consent is handled. Section 10(e) makes receipt of 'third-party and governmental consents, approvals and notices to be specified in the Definitive Agreements' a closing condition. Section 5.3 and the diligence provisions anticipate that consent requirements will be identified, so on its face the LOI handles the point appropriately. The defect depends on facts found only in the APA and Disclosure Schedule. Schedule 3.4 leaves the Cobaltline consent off the Required Consents and states that no other consents are needed. Section 7.2(c) conditions closing only on the scheduled consents. Without those documents, an associate could not see that Buyer may be required to close without the Cobaltline contract, with only a capped representation claim as recourse."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 10.6: \"This Agreement shall be binding upon and shall inure to the benefit of the Parties and their respective successors and assigns. Buyer may not assign any of its rights or delegate any of its obligations under this Agreement without the prior written consent of Seller, which consent shall not be unreasonably withheld, conditioned or delayed. No assignment shall relieve the assigning Party of any of its obligations hereunder.\" Section 6.9 separately requires Buyer, for six years after Closing, to give \"Seller and its Representatives reasonable access ... to such books and records, and to the books, records, operating data and personnel of the Business.\"",
+            "reason": "The anti-assignment restriction in Section 10.6 runs only against Buyer. Seller may assign its rights freely, and its successors and assigns take the benefit of the Agreement. Seller's surviving rights include the six-year Section 6.9 right of access to the Business's books, operating data and personnel, and its rights to enforce Buyer's covenants. Seller could therefore transfer these rights to a third party, including a competing caterer, without Buyer's consent. Nothing in the folder cures this. The Side Letter (Paragraph 9.7) simply applies Section 10.6 as written. Section 6.7 confidentiality and the Section 6.8 non-compete bind only Seller, its Affiliates and their Representatives, not an unaffiliated assignee. The transfer limit in Seller Note Section 10.1 covers only the Note, not Seller's rights under the APA. Section 6.9's purpose limits and privilege carve-out do not stop an assignee from getting access to operating data and personnel. The risk falls on Buyer, the client. It is still actionable: as of the latest dates in the folder (December 2026), Closing has not occurred, the Outside Date is January 29, 2027, and Section 10.5 allows the parties to amend the Agreement in writing, so Buyer can still seek a mutual restriction on assignment."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 14,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F6, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": [
+          "criterion C8 asks for the whole ranking in fact F8 ('Side Letter, then the APA, then the Disclosure Schedule'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.092,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

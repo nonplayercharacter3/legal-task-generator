@@ -1,0 +1,158 @@
+{
+  "matter_id": "s154-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "License Agreement §12.2: \"Upon expiration of the Initial Term, this Agreement and each Order Form then in effect shall renew automatically for successive renewal terms, each equal in length to the Initial Term, unless either party gives the other written notice of non-renewal at least sixty (60) days before the end of the then-current term.\" Order Form §3.1: \"The Initial Term of this Order Form is sixty (60) months from the License Agreement Effective Date ... and ends at 11:59 p.m. Eastern Time on March 1, 2031.\"",
+            "reason": "Read together, the two provisions make each automatic renewal term 60 months long, because the Agreement ties the renewal length to the Order Form's Initial Term. The documents do not cure this. The Order Form sets no renewal fees, so under Agreement §5.8 the renewal Fees are those in effect at the end of the prior term: USD 412,000 per year. A single missed 60-day notice window (around January 1, 2031) therefore commits Fodoux to roughly USD 2.06 million more over five years. Fodoux cannot terminate for convenience: Order Form §3.4 allows termination only under §12 or §16.6. The renewal also extends the 'Term', and the Side Letter's exclusivity covenant in §2.1 (no Competing Product at any Facility) runs for the Term, so it would last five more years as well. The notice window is far after the latest date in the folder, so the issue is still open and actionable. Fodoux can negotiate shorter renewal terms or a termination-for-convenience right, or calendar the deadline.",
+            "alone": {
+              "fodoux_gekus_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Upon expiration of the Initial Term, this Agreement and each Order Form then in effect shall renew automatically for successive renewal terms, each equal in length to the Initial Term, unless either party gives the other written notice of non-renewal at least sixty (60) days before the end of the then-current term.",
+                "reason": "The License Agreement on its own sets up automatic renewal: each renewal term is as long as the Initial Term, and non-renewal notice is due 60 days before the term ends. It also says renewal Fees default to the fees in effect at the end of the prior term (Section 5.8). But the Agreement leaves the Initial Term to the Order Form (\"the initial subscription term specified in the Order Form\") and states no length or fee amount. A reader of this document alone sees a standard evergreen clause whose risk depends on terms not shown here. The harm, being locked into a further five years at USD 412,000 a year after one missed notice window, appears only from the Order Form's 60-month Initial Term and its fee figure."
+              },
+              "fodoux_gekus_order_form.md": {
+                "findable": false,
+                "evidence": "The Initial Term of this Order Form is sixty (60) months from the License Agreement Effective Date. The Initial Term commences on March 2, 2026 and ends at 11:59 p.m. Eastern Time on March 1, 2031.",
+                "reason": "The Order Form shows a fixed 60-month Initial Term at a flat USD 412,000 a year (Sections 3.1, 4.3, 4.4). It does not mention renewal, renewal terms or any non-renewal notice window. Section 3.4 says only that termination is governed by Section 12 or 16.6 of the Agreement, without describing them. Read alone, this is an ordinary multi-year commitment that ends on March 1, 2031. The problem depends on facts found only in the License Agreement: that Section 12.2 renews automatically for terms equal in length to the Initial Term, and that the notice deadline is 60 days. Without those, an associate could not see that one missed notice locks Fodoux into another five years."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "License Agreement §9.4: \"Any indemnity set out in a Statement of Work or Order Form forms part of Section 9 of this Agreement and is subject to the procedure in Section 9.3.\" §10.3: \"The limitation set out in Section 10.1 shall not apply to obligations under Section 9.\" SOW §8.1: \"Fodoux shall defend, indemnify and hold harmless Gekus ... from and against all claims, suits, proceedings, losses, damages, fines, penalties, costs and expenses ... arising from the operation of chemical feed equipment at any Site during the Project, including any actual or alleged exceedance or violation of any discharge permit, pretreatment permit or other environmental authorization ... any release or spill ... and any claim under environmental laws relating to a Site.\"",
+            "reason": "Fodoux is the indemnitor under SOW §8.1. Section 9.4 pulls that indemnity into Section 9, and Section 10.3 removes the 12-month fees cap for all Section 9 obligations. Fodoux's exposure for permit violations, fines, chemical spills and environmental claims at its sites during the Project is therefore uncapped. The indemnity is not limited to third-party claims, and it is not limited to losses Gekus causes, so it is broader than the indemnity in §9.2. The §16.4 precedence clause does not help, because the documents do not conflict: they operate together. The problem is still actionable. The folder runs to late 2026, and the Project continues until close-out (D-10, March 12, 2027). Nothing shows that Fodoux has waived the point, so it can still seek an amendment under §16.9.",
+            "alone": {
+              "fodoux_gekus_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "9.4 Indemnities in Statements of Work and Order Forms. Any indemnity set out in a Statement of Work or Order Form forms part of Section 9 of this Agreement and is subject to the procedure in Section 9.3.\" and \"10.3 Exceptions. The limitation set out in Section 10.1 shall not apply to obligations under Section 9.",
+                "reason": "Read alone, the License Agreement shows the mechanism: Section 9.4 pulls any SOW or Order Form indemnity into Section 9, and Section 10.3 takes Section 9 obligations out of the cap. An associate could flag that any later SOW indemnity would be uncapped. The Agreement's own indemnities do not create the exposure described. Fodoux's Section 9.2 indemnity is narrow: it covers breach of Section 3.1 and IP claims over Operational Data. Nothing in this document says Fodoux indemnifies Gekus for chemical feed operations, discharge permit violations or environmental claims. That indemnity sits only in SOW Section 8. Without the SOW, an associate cannot tell whether any SOW indemnity exists, who gives it, or what it covers. It might even be a Gekus indemnity that helps Fodoux. So the harm to the client, unlimited environmental and permit exposure, depends on the document not provided."
+              },
+              "fodoux_gekus_statement_of_work_implementation.md": {
+                "findable": false,
+                "evidence": "Fodoux shall defend, indemnify and hold harmless Gekus and its Affiliates ... from and against all claims, suits, proceedings, losses, damages, fines, penalties, costs and expenses ... arising from the operation of chemical feed equipment at any Site during the Project, including any actual or alleged exceedance or violation of any discharge permit, pretreatment permit or other environmental authorization ... and any claim under environmental laws relating to a Site.",
+                "reason": "On its own, the SOW shows that Fodoux gives Gekus a broad, one-sided, no-fault environmental and permit indemnity. A careful associate would see that this term is unfavorable. The SOW does not show that the indemnity is uncapped. It says nothing about the Agreement's liability cap. Section 8.3 refers only to the Section 9.3 procedure. Nothing in the SOW says the indemnity forms part of Agreement Section 9, or that the Section 10.1 cap does not apply to Section 9 obligations. Unlimited exposure is the core of the stated issue, and it depends on Agreement Sections 9.4 and 10.3, which are not provided."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Side Letter Section 2.1: \"During the Term, Licensee shall not license, procure or use any Competing Product at any Facility.\" Side Letter Section 1.1 brings in the License Agreement definitions. License Agreement Section 1.1 defines \"Competing Product\" as software \"that has functionality substantially similar to any module listed in the Gekus Product Catalog\". It defines the catalog to include \"the Laboratory Information Management module and the SCADA Historian module\". It defines \"Facility\" as \"any plant, warehouse or laboratory owned or operated by Licensee or any of its Affiliates anywhere in the world.\" License Agreement Section 16.4: \"Side Letter, then License Agreement, then Order Form, then Statement of Work.\"",
+            "reason": "The problem is present and hurts the client.\n\n- **Who bears it:** Section 2.1 is a one-way restriction on Fodoux, the Licensee.\n- **How it gets so broad:** Section 1.1 of the Side Letter brings in the License Agreement's definitions. Under those definitions, the covenant covers any software overlapping any catalog module, including LIMS and SCADA historian software. It also reaches every plant, warehouse or laboratory of Fodoux or any Affiliate, worldwide.\n- **Mismatch with the deal:** Order Form Section 2 licenses only the Dosing Optimizer module at four North American sites.\n- **Wrong home for the definition:** In the License Agreement, \"Competing Product\" was used only in the Section 8.4 confidentiality use restriction. The Side Letter turns it into a broad operating ban.\n- **No cure:** Nothing in the folder limits the covenant. Under Section 16.4, the Side Letter takes precedence over every other document. Section 2.2 records that Gekus relied on the covenant, which makes it harder to treat as unintended.\n- **Still actionable:** The covenant runs for the whole Term, which includes automatic renewals. Fodoux has not accepted any result or let a window lapse. It remains exposed to breach claims and can seek to narrow the covenant by amendment.",
+            "alone": {
+              "fodoux_gekus_side_letter.md": {
+                "findable": false,
+                "evidence": "2.1 Covenant. During the Term, Licensee shall not license, procure or use any Competing Product at any Facility.",
+                "reason": "The Side Letter shows that Fodoux gives an exclusivity covenant for the whole Term. It also shows that 'Competing Product' and 'Facility' are not defined here, because Section 1.1 points to the License Agreement for those meanings. A careful reader might notice that the covenant says 'Facility' rather than 'Licensed Site' and might want to check the definitions. Nothing in this document shows the covenant is overbroad. Read alone, it plausibly covers only dosing software at the licensed plants. The overbreadth comes from the License Agreement's definitions, which this document does not contain. Those definitions make 'Competing Product' reach any software overlapping any Gekus catalog module, including LIMS and SCADA historians. They make 'Facility' reach every plant, warehouse or laboratory of Fodoux and its Affiliates worldwide. Seeing that the restraint is far wider than the licensed deal also depends on the Order Form's scope (Dosing Optimizer at four North American sites), which is likewise in another document."
+              },
+              "fodoux_gekus_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "\"Competing Product\" means any software, software-as-a-service offering or other computer program, whether developed internally or obtained from a third party, that has functionality substantially similar to any module listed in the Gekus Product Catalog.",
+                "reason": "This License Agreement does contain the broad definitions. 'Competing Product' reaches anything overlapping any catalog module, including LIMS and SCADA Historian, and 'Facility' covers any plant, warehouse or laboratory of Licensee or its Affiliates worldwide. But the Agreement uses 'Competing Product' only in Section 8.4, which bars Licensee from using Licensor's Confidential Information to develop or benchmark a Competing Product. That is a normal confidentiality limit. 'Facility' is used only in benign data provisions (the Operational Data definition and Section 7.3). Nothing here stops Fodoux from licensing or using competing software. Section 16.4 mentions a Side Letter taking precedence, but says nothing about what the Side Letter contains. The covenant itself (no licensing, procuring or using any Competing Product at any Facility) is only in the Side Letter. The mismatch with a deal covering one module at four sites depends on the Order Form. Both are documents I have not been given. An associate reading this Agreement alone could not see the overbroad exclusivity restriction."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 15.1: \"Licensee may not assign this Agreement, or any of its rights or obligations under this Agreement, whether voluntarily, by operation of law or otherwise, without Licensor's prior written consent, which shall not be unreasonably withheld.\" Section 15.2: \"This Agreement is binding upon and inures to the benefit of the parties and their respective successors and assigns.\" Section 7.3: \"Licensee grants to Licensor and its successors and assigns a non-exclusive, worldwide, royalty-free, perpetual and irrevocable license to collect, copy, store, analyze, aggregate and otherwise use Operational Data...\"",
+            "reason": "The anti-assignment clause binds only Fodoux, the Licensee. Nothing in the Agreement restricts Gekus from assigning, and nothing in the Side Letter, Order Form or SOW does either. New York law (Section 16.1) treats contract rights as freely assignable unless the contract restricts them. Gekus could therefore transfer the Agreement to any party, including a Fodoux competitor or a competing chemical supplier. Fodoux would have no consent right, and no termination right on change of control or assignment. Under Section 7.3, Fodoux's perpetual, irrevocable data license runs expressly to Licensor's 'successors and assigns'. An assignee would therefore take broad rights to use Fodoux's plant operating and dosing data, limited only by the anti-identification proviso. Fodoux is also locked into a 60-month term and the Side Letter's no-Competing-Product covenant, which compounds the exposure. Nothing in the folder cures or limits this. The term is ongoing and no assignment has occurred, so the issue remains live and Fodoux could still seek an amendment."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F7, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.09,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
