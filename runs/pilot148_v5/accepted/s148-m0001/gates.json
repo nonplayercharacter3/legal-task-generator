@@ -1,0 +1,177 @@
+{
+  "matter_id": "s148-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 5,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "APA Section 9.1: \"The representations and warranties of Seller contained in this Agreement, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date (as defined in the Escrow Agreement).\" Escrow Agreement Section 1.1: \"'Escrow Release Date' means the ninetieth (90th) day following the Closing Date or, if that day is not a Business Day, the next Business Day.\"",
+            "reason": "Read together, these provisions end survival of all non-fundamental Seller representations on December 29, 2026, 90 days after the September 30, 2026 Closing. Under Disclosure Schedule 1.1, only Sections 4.1, 4.2 and 4.4 are fundamental. So the 90-day window covers the reps on elevator-safety compliance (4.10), condition of assets (4.8), Assigned Service Contracts (4.9), inventory, financial statements and the rest. Under Escrow Agreement 3.3, the $1,840,000 escrow is released to Seller on the same date, less only pending Claim Notices. Buyer is the indemnified party, so the short window hurts the client. It loses both its indemnity claims and its first-source security long before breaches typically surface through periodic inspections, callbacks or contract renewals. Nothing in the folder extends the date or records a claim. The 9.5(c) carve-outs for Fundamental Representations and Excluded Liabilities do not cure the problem for general rep breaches. The latest date in the folder is December 7, 2026, so the window is still open. Buyer can still act: it can serve Claim Notices or 9.1 claim notices before December 29, or negotiate an amendment extending survival and the escrow term.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "The representations and warranties of Seller contained in this Agreement, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date (as defined in the Escrow Agreement).",
+                "reason": "The APA shows that survival of the general representations is tied to the Escrow Release Date. It also shows that this term is defined only in the Escrow Agreement. Nothing in the APA states or suggests how long the escrow lasts: there is no day count, month count or release mechanics. Read alone, the clause looks like an ordinary escrow-linked survival period, which is often 12 to 18 months. The problem is that survival ends 90 days after Closing (December 29, 2026), too soon to discover breaches of the elevator-safety, equipment and contract representations. That depends entirely on the 90-day definition in Section 1.1 of the Escrow Agreement, which this document does not provide. An associate could flag that the survival period cannot be confirmed from the APA, but could not see from this document that the period is short or that it harms the Buyer."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Escrow Release Date\" means the ninetieth (90th) day following the Closing Date or, if that day is not a Business Day, the next Business Day.",
+                "reason": "From this document alone, an associate can see that the escrow releases to Seller about 90 days after the September 30, 2026 Closing. Only amounts covered by Claim Notices delivered by then are kept back (Section 3.3). That is a short escrow period and limits Buyer's security. But this agreement does not say how long the Purchase Agreement representations survive, and it does not tie the survival period to the Escrow Release Date. The core problem is that Buyer's indemnity claims for general representations (code compliance, equipment condition, Assigned Service Contracts) expire on December 29, 2026, not just the escrow security. That depends on APA Section 9.1 adopting this definition, which cannot be seen here. Read alone, Buyer could still assume it has unsecured indemnity claims after the escrow releases."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "APA §1.1: \"'Fundamental Representations' means the representations and warranties of Seller designated as fundamental in Section 1.1 of the Disclosure Schedule.\" APA §9.5(c): \"The limitations in Sections 9.5(a) and 9.5(b) shall not apply to Losses arising out of or resulting from (i) any inaccuracy in or breach of any Fundamental Representation...\" Disclosure Schedule §1.1: \"the following representations and warranties of Seller are designated as fundamental: Sections 4.1, 4.2 and 4.4 of the Agreement.\"",
+            "reason": "The problem is present and hurts Buyer, the firm's client. Seller is the party that gives the §4.7 title representation and owes the indemnity for its breach. The APA leaves the fundamental list to the Disclosure Schedule, and that schedule names only organization (4.1), authority (4.2) and brokers (4.4). Title to Purchased Assets (4.7) is left out. As a result, a breach of the title rep covering the Assigned Service Contracts, Vehicles, Inventory and Dispatch Systems is subject to the $1,840,000 Cap and the $92,000 Deductible. The problem is compounded by §9.1. Non-fundamental reps survive only until the Escrow Release Date, which the Escrow Agreement sets at 90 days after Closing (about December 29, 2026). Under the Excluded Liability carve-out, liens securing Seller indebtedness (§2.4(g)) and pre-Closing ownership liabilities (§2.4(a)) may be recoverable without the Cap. That carve-out is only a partial fix, because a third-party ownership claim to core assets is not clearly an Excluded Liability. Nothing in the folder cures the gap or shows Buyer chose it knowingly. The latest date in the folder is December 7, 2026, and the survival window has not yet closed. The issue therefore remains actionable: Buyer can preserve title claims by notice before the Escrow Release Date, and can pursue an amendment or a written agreement with Seller.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Fundamental Representations\" means the representations and warranties of Seller designated as fundamental in Section 1.1 of the Disclosure Schedule.",
+                "reason": "The APA alone shows the $1,840,000 Cap in 9.5(a). It shows that 9.5(c) carves breaches of Fundamental Representations out of the Cap, and that 9.1 gives those representations extended survival. It also shows that Section 4.7 is the title representation. But the APA does not say which representations are fundamental; it leaves that list to Section 1.1 of the Disclosure Schedule. Nothing in the APA shows that title (4.7) was left off the list. Only the Disclosure Schedule shows that just 4.1, 4.2 and 4.4 were designated. An associate reading only the APA could flag the cross-reference as something to check. They could not see that a title breach is actually subject to the Cap, which is the harm to Buyer."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "For purposes of the definition of \"Fundamental Representations\" in Section 1.1 of the Agreement, the following representations and warranties of Seller are designated as fundamental: Sections 4.1, 4.2 and 4.4 of the Agreement.",
+                "reason": "The schedule shows only that Sections 4.1, 4.2 and 4.4 are designated as fundamental. It names representations by number only and has no Section 4.7 disclosure, so a reader cannot tell from it that the title representation (Section 4.7) was left out. It also says nothing about what fundamental status does: it does not show the $1,840,000 Cap, the Section 9.5(c) carve-out from the Cap for Fundamental Representations, or the extended survival in Section 9.1. Without the APA, an associate could not see that a title breach falls under the Cap, or that this hurts Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Seller Note §7(c): \"Any Person or group of Persons acting in concert, other than Persons that hold such voting power on the date of this Note, acquires, directly or indirectly, by merger, consolidation, purchase of equity interests or otherwise, beneficial ownership of more than fifty percent (50%) of the voting power of Maker or of any entity that controls Maker, without the prior written consent of Holder.\" Key Employee Agreement §3(b): \"Holdings has entered into an Agreement and Plan of Merger, dated September 18, 2026 ... with Pellcrest Capital Partners IV, L.P. ... The Merger Agreement provides for the acquisition of Zouvirt Holdings, Inc. by Pellcrest Capital Partners IV, L.P. by way of merger.\" Recital A of the same agreement: \"Holdings is the sole member of the Company.\"",
+            "reason": "The problem is present and still actionable for Buyer. Holdings is Maker's sole member, so it is an entity that controls Maker. Pellcrest did not hold any voting power on the Note date (September 30, 2026). The merger was signed before then but is still pending. When it closes, Pellcrest will acquire more than 50% of Holdings' voting power 'by merger'. The carve-out for existing holders does not apply. Unless Glairain gives prior written consent, that is an Event of Default under §7(c). Under §8.1, Holder may then accelerate the full $3.5M Note. The §9.5 standstill applies only during a Payment Blockage Period, so it gives no general protection. Nothing in the folder shows consent was sought or obtained, including the December 7, 2026 board consent. Buyer is the Maker and bears the default risk. Acceleration would cost it the four-year amortization. It would also undercut the practical value of its set-off right, while working-capital and indemnity claims against Seller remain unresolved. Buyer can still seek Glairain's consent before the merger closes.",
+            "alone": {
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "Any Person or group of Persons acting in concert, other than Persons that hold such voting power on the date of this Note, acquires, directly or indirectly, by merger, consolidation, purchase of equity interests or otherwise, beneficial ownership of more than fifty percent (50%) of the voting power of Maker or of any entity that controls Maker, without the prior written consent of Holder",
+                "reason": "Read alone, the Note shows a standard change-of-control Event of Default in Section 7(c). It covers indirect acquisitions of any entity that controls Maker, and under Section 8.1 it lets Holder accelerate the full balance. Nothing in the Note identifies Maker's parent (Zouvirt Holdings, Inc.). It does not mention the pending Pellcrest merger agreement of September 18, 2026, or any planned parent-level transaction. An associate reading only this document would see an ordinary acceleration clause and no actual or pending trigger. The facts that turn it into a live problem for the client come only from the Key Employee Agreement: Holdings is the sole member of Buyer, and Holdings is about to be acquired."
+              },
+              "key_employee_agreement.md": {
+                "findable": false,
+                "evidence": "Holdings has entered into an Agreement and Plan of Merger, dated September 18, 2026 (the \"Merger Agreement\"), with Pellcrest Capital Partners IV, L.P. and its acquisition subsidiary. The Merger Agreement provides for the acquisition of Zouvirt Holdings, Inc. by Pellcrest Capital Partners IV, L.P. by way of merger (the \"Holdings Transaction\").",
+                "reason": "Read alone, the Key Employee Agreement shows three things. Holdings is Buyer's sole member. A merger is pending under which Pellcrest will acquire Holdings. Buyer will pay a retention bonus when that merger closes. So it shows an upcoming indirect change of control of Buyer. It does not mention the Seller Note, any $3,500,000 deferred payment, any change-of-control Event of Default, any consent requirement in Glairain's favor, or any acceleration or set-off right. Nothing in it makes an ownership change at the parent level a breach or default that harms Buyer. The only reference to Glairain consents is Section 11(a), which concerns waiver of the Executive's restrictions. The harm to the client depends on Section 7(c) of the Seller Note, which is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Seller Note §12.1: \"This Note, and all claims or causes of action ... arising out of or relating to this Note, shall be governed by and construed in accordance with the laws of the State of New Jersey...\" §12.2: \"Maker and Holder irrevocably submit to the exclusive jurisdiction of the Superior Court of New Jersey, Bergen County, in any Action arising out of or relating to this Note, including any Action for the payment or enforcement of this Note and any dispute regarding any right of set-off against amounts payable under this Note.\" APA §12.8 picks New York law and the exclusive New York County courts. APA §12.10: \"...this Agreement shall control over the Ancillary Agreements, except that the Seller Note shall control as to payment, set-off and enforcement of the Seller Note.\"",
+            "reason": "Buyer is the Maker of the Note. Its main protection is the set-off right: it can set indemnifiable Losses and working-capital amounts against Note payments under Note §6.1 and APA §9.8. Note §12 sends any set-off dispute and any enforcement action to Bergen County, under New Jersey law. The indemnity merits under APA Article IX belong exclusively in New York County, under New York law. The precedence clause in APA §12.10 does not cure the conflict, because it expressly gives the Note control over set-off and enforcement. So whenever Buyer sets off or withholds, Seller can sue on the Note in its home forum. Buyer would then have to litigate the same indemnity merits in New York, risking split proceedings and inconsistent results. This is live and still actionable. The working-capital dispute was pending as of December 7, 2026. The first Note payment is due December 31, 2026, and the board has directed review of available set-offs. Nothing in the folder shows the conflict was waived or resolved."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "APA §2.6(b): \"If Buyer disagrees with any item in the Closing Statement, Buyer may deliver to Seller a written notice of disagreement ... within thirty (30) days after Buyer's receipt of the Closing Statement (the \"Review Period\"). If Buyer does not deliver a Notice of Disagreement within the Review Period, the Closing Statement shall be final and binding on the Parties.\" Board Consent Recital 1.4: \"The Company received Seller's Closing Statement on October 23, 2026.\" Recital 1.6: \"The Company's Notice of Disagreement was delivered to Seller on December 2, 2026.\"",
+            "reason": "Read together, the documents show the 30-day Review Period ran from receipt on October 23, 2026 and closed on November 22, 2026. Buyer's Notice of Disagreement was delivered on December 2, 2026, ten days late. Under §2.6(b), Seller's Closing Statement therefore becomes final and binding against Buyer. That statement shows NWC of $428,300 and a $15,700 payment from Buyer to Seller. Buyer's own figure is $131,900, which would mean Seller owes Buyer $280,700, so roughly $296,400 of value is at stake. Nothing in the folder cures the lateness. No document records a waiver or extension, and §12.11 requires any waiver to be in a signed writing. §12.15 makes time of the essence. Seller's December 4 email expressly reserves all rights rather than conceding timeliness. The point is still actionable: the board consent rejects the Closing Statement and resolves to contest the Disputed Items, so Buyer has not accepted the result. This leaves room for strategy, such as seeking a written waiver or extension from Seller or building an excuse argument. The issue also bears on the December 31, 2026 Seller Note payment, because §9.8 set-off depends on a §2.6(d) amount being owed to Buyer.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver a Notice of Disagreement within the Review Period, the Closing Statement shall be final and binding on the Parties.",
+                "reason": "The APA alone sets out the 30-day Review Period in Section 2.6(b) and the rule that the Closing Statement becomes final and binding if no timely Notice of Disagreement is delivered. Read by itself, that is a standard purchase price adjustment clause. The APA does not say when Buyer received the Closing Statement or when Buyer delivered its Notice of Disagreement. Both dates (October 23 and December 2, 2026) come only from the board consent, which I was not given. Without those dates, an associate cannot tell that the window has closed or that the objection was late. So the harm to Buyer, being bound by Seller's net working capital and deferred revenue figures, cannot be seen from this document alone."
+              },
+              "buyer_board_consent.md": {
+                "findable": false,
+                "evidence": "The Company received Seller's Closing Statement on October 23, 2026. ... The Company's Notice of Disagreement was delivered to Seller on December 2, 2026.",
+                "reason": "The consent gives both dates: receipt of the Closing Statement on October 23, 2026 and delivery of the Notice of Disagreement on December 2, 2026, which is 40 days later. It also shows the Company is still contesting the Disputed Items and that Seller's counsel 'reserves all of its rights,' which hints at a possible timeliness objection. But the consent never states how long the Company had to object or what happens if it misses the deadline. It refers to Section 2.6 only generally and nowhere says the window is 30 days or that a late notice makes the Closing Statement final and binding. Those terms appear only in the APA. A gap of 40 days might be suspicious, but it would be timely under a common 45- or 60-day window. Without the APA, an associate cannot tell that the notice was late or that the client is bound by Seller's figures."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F3, which only issue I3 uses: a memo that misses I3 need not state it",
+          "criterion C7 asks for fact F5, which only issue I2 uses: a memo that misses I2 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.075,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

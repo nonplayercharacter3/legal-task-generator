@@ -1,0 +1,168 @@
+{
+  "matter_id": "s148-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "MSA §10.3(b): \"The exclusions and limitations in Sections 10.1 and 10.2 do not apply to: ... (b) Provider's breach of Section 8;\" read with Amendment No. 1 §2.3: \"From the Amendment Effective Date, references in the Agreement to Section 8 of the MSA, or to \"Section 8\" where used in the MSA, mean Section 8 as amended and restated by Section 2.1 of this Amendment.\" Amendment §2.2 also states that \"The provisions of Section 8 of the MSA as in effect immediately before the Amendment Effective Date are relocated to new Section 15.\"",
+            "reason": "The problem is present and hurts Kuband. Before the amendment, the §10.3(b) carve-out took Stugev's PHI obligations out of the cap. Those were HIPAA safeguards, breach notification and reimbursement of breach costs. Amendment No. 1 moved those obligations to new §15. Under §2.3, references to \"Section 8\" now mean only the narrow Information Security Program clause. The conforming amendments in §3 re-pointed §§6.10, 7.1, 14.4, 16.2 and 17.5 to Section 15, but left §10.3(b) unchanged. The omission therefore looks deliberate, or at least it is unambiguous and cannot be cured by interpretation. As a result, Stugev's breaches of the PHI and breach-notification obligations, including §15.9 breach-cost reimbursement, now fall under the 12-month fee cap in §10.2. They also fall under the §10.1 exclusion of indirect damages. Nothing else in the folder restores the carve-out. DPA §10.1 expressly subjects DPA liability to MSA §10. The §11.1 indemnity covers only third-party IP infringement and bodily-injury or property claims, not breach costs. §2.4 of the amendment preserves the obligations themselves but not their uncapped status. The Letter Agreement (§8.2) makes no other modification. The issue is still actionable: the Agreement remains in force, and Kuband can seek a corrective amendment to §10.3(b), particularly given the pending Larchfield transaction and the ongoing dispute.",
+            "alone": {
+              "kuband_stugev_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "10.3 Exclusions. The exclusions and limitations in Sections 10.1 and 10.2 do not apply to: ... (b) Provider's breach of Section 8;",
+                "reason": "Read by itself, the MSA works in Kuband's favour. Section 10.3(b) lifts the 12-month fee cap for Provider's breach of Section 8, and Section 8 currently contains the full set of PHI, HIPAA safeguard, breach-notification and breach-cost reimbursement obligations (8.1–8.12). The carve-out therefore covers exactly what Kuband would want. Section 15 is only '[RESERVED]', and nothing here moves or narrows Section 8. The harm depends entirely on Amendment No. 1, which is not provided: it restates Section 8 as a narrow security-program clause, moves the PHI and breach provisions to a new Section 15, and redirects references to Section 8. Without that document, an associate reading only the MSA would see no gap in the carve-out."
+              },
+              "kuband_stugev_amendment_no_1.md": {
+                "findable": false,
+                "evidence": "2.3 References to Section 8. From the Amendment Effective Date, references in the Agreement to Section 8 of the MSA, or to \"Section 8\" where used in the MSA, mean Section 8 as amended and restated by Section 2.1 of this Amendment.",
+                "reason": "On its own, the Amendment shows three things. It moves the PHI, breach-notification and breach-cost reimbursement obligations out of old Section 8 and into new Section 15. It replaces Section 8 with a narrower security-program clause. Section 2.3 then makes every remaining reference to \"Section 8\" point to the new, narrower clause. It also lists conforming changes only for Sections 6.10, 7.1, 14.4, 16.2 and 17.5. What it never mentions is Section 10, the liability cap (10.2), or any carve-out in 10.3(b) that refers to \"Provider's breach of Section 8\". So the reader cannot tell that a cap carve-out depends on the Section 8 reference, and cannot tell that PHI breaches now fall under the 12-month fee cap. Nor does it show that the DPA and the indemnities fail to restore that protection. Section 15.9 reimbursement even looks favourable to Kuband when read alone. A careful associate might ask whether other references to Section 8 were missed, but the actual problem and its harm to the client can only be seen from the MSA's Section 10 (and DPA Section 10 and MSA Section 11)."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "MSA §16.3: \"Any Change of Control of Customer requires Provider's prior written consent. That consent is effective only if given in a writing signed by an authorized officer of Provider and expressly referencing this Section 16.3... If a Change of Control of Customer occurs without Provider's consent given in accordance with this Section 16.3, Provider may... terminate the Agreement and all Order Forms and Statements of Work... In that event Customer shall pay Provider the Early Termination Fee under each Order Form so terminated.\" Side Letter Recital A: \"Under it, Larchfield will acquire 100% of Customer's equity (the \"Larchfield Transaction\"). Closing of the Larchfield Transaction is expected to occur on February 26, 2027.\" Side Letter §8.2: \"Except as expressly set out in Sections 2 and 4, the Agreement remains unmodified and in full force and effect.\"",
+            "reason": "The Larchfield Transaction is a Change of Control under limb (a) of the MSA definition, because Larchfield acquires more than 50% of Customer's equity. Stugev knows about the deal, and the Side Letter is built around it. Even so, the Side Letter only grants post-closing pricing. It does not reference §16.3 or grant consent. Section 8.2 confirms that nothing else in the Agreement is modified, and §8.3 applies the express-waiver rule in MSA §17.6. Stugev's knowledge and its pricing concession therefore cannot be argued to be consent. No compliant consent appears anywhere in the folder. Closing is expected on February 26, 2027, after the latest folder date, so the issue is still prospective and actionable: Kuband can seek a §16.3-compliant consent before closing. If it does not, Stugev gets a 180-day right to terminate the whole Agreement, including the SOW and Order Form No. 001, and to claim the Early Termination Fee. That fee could equal the remaining recurring Fees at about $57,400 per month. This gives Stugev leverage in its existing dispute over Kuband's SLA termination notice, which Stugev has rejected. This is a real and current risk to the client.",
+            "alone": {
+              "kuband_stugev_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "If a Change of Control of Customer occurs without Provider's consent given in accordance with this Section 16.3, Provider may, by written notice given to Customer at any time within one hundred eighty (180) days after Provider becomes aware of the Change of Control, terminate the Agreement and all Order Forms and Statements of Work, effective on the date stated in the notice. In that event Customer shall pay Provider the Early Termination Fee under each Order Form so terminated...",
+                "reason": "Read alone, the MSA contains a strict change-of-control clause. Section 16.3 requires Provider's prior written consent, signed by an officer and expressly referencing Section 16.3. Without that consent, Provider may terminate everything and collect Early Termination Fees. Section 17.6 requires waivers to be in writing and express. A careful associate could flag this clause as onerous in the abstract. But nothing in the MSA mentions the Larchfield acquisition or any pending deal. It also does not show that no compliant consent has been obtained. The facts that make this a live problem that hurts the client come only from the Side Letter: the Equity Purchase Agreement, the 100% equity sale, the expected February 2027 closing, and the absence of any consent referencing Section 16.3."
+              },
+              "kuband_stugev_side_letter_2026-11-20.md": {
+                "findable": false,
+                "evidence": "Recital A: \"Customer, its equity holders and Larchfield Oral Health Partners, LP (\"Larchfield\") have entered into an Equity Purchase Agreement dated November 3, 2026 ... Under it, Larchfield will acquire 100% of Customer's equity (the \"Larchfield Transaction\").\" Section 8.2: \"Except as expressly set out in Sections 2 and 4, the Agreement remains unmodified and in full force and effect.\"",
+                "reason": "This document alone shows that Larchfield will buy 100% of Kuband's equity, with closing expected February 26, 2027. It also shows that the letter changes only the pricing terms and leaves the rest of the Agreement unmodified. It mentions the Early Termination Fee only in the dispute over Kuband's SLA termination notice. Nowhere does it say the MSA requires Provider's prior written consent to a Change of Control, that the consent must expressly reference Section 16.3, or that Provider may terminate all Order Forms and collect the Early Termination Fee if consent is missing. An associate might, as a precaution, check the MSA for a change-of-control clause. But the actual problem, that closing will trigger Stugev's consent and termination right, comes only from MSA Section 16.3 (and Section 17.6 on waivers), which is not in this document. Read alone, the letter is a pricing concession that assumes the relationship continues after closing."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SLA Schedule §5.2: \"Customer must give that notice no later than 30 days after the last day of the second such calendar month. If Customer does not give notice within that period, Customer's right to terminate under this Section 5.2 lapses with respect to those months.\" Side Letter §3.1: Provider acknowledges Monthly Availability of \"(a) 98.2% for the calendar month of August 2026; and (b) 97.6% for the calendar month of September 2026.\" Side Letter §3.5: \"Provider acknowledges receipt of Customer's written notice dated November 12, 2026 ... Provider rejects that notice.\"",
+            "reason": "The problem is present and still actionable. Availability was below 99.0% in two consecutive months, August and September 2026, so §5.2 was triggered. The 30-day notice window closed on October 30, 2026. Kuband's notice dated November 12, 2026 was 13 days late. Under §5.2 the right lapses for those months, and §5.4 makes Service Credits and the §5.2 termination right Customer's sole and exclusive remedies for Availability failures. Provider has rejected the notice and preserves its claim to the Early Termination Fee, which equals the remaining recurring Fees on a 36-month term at about $57,400 per month. That is a serious exposure for Kuband. Kuband has not accepted the result. Side Letter §3.6 records that it maintains the notice is valid, and §3.7 reserves both parties' rights, says the Service Credits are no admission, and allows referral to dispute resolution. The issue therefore remains live, and counsel must address it, for example by preparing arguments or a negotiated exit and by assessing Early Termination Fee exposure ahead of the Larchfield closing.",
+            "alone": {
+              "kuband_stugev_service_level_schedule.md": {
+                "findable": false,
+                "evidence": "Customer must give that notice no later than 30 days after the last day of the second such calendar month. If Customer does not give notice within that period, Customer's right to terminate under this Section 5.2 lapses with respect to those months.",
+                "reason": "The SLA Schedule alone establishes the 30-day notice window, the lapse consequence, and (via Section 5.4) that credits and this termination right are the sole remedies. A careful reader could flag the short window as a risk in general. However, it states no failure months, no availability figures, and no notice date. The facts that make this a live problem come only from the Side Letter: the August/September 2026 shortfalls, the October 30, 2026 deadline those imply, and Kuband's November 12, 2026 notice arriving 13 days late. Without them, no actual missed deadline or harm to the client can be seen."
+              },
+              "kuband_stugev_side_letter_2026-11-20.md": {
+                "findable": false,
+                "evidence": "Provider acknowledges receipt of Customer's written notice dated November 12, 2026. In that notice, Customer stated that it terminates Order Form No. 001 under Section 5.2 of the SLA Schedule, effective March 12, 2027, by reason of the Monthly Availability for August 2026 and September 2026. Provider rejects that notice.",
+                "reason": "The Side Letter alone shows several things: availability failures in August and September 2026 (98.2% and 97.6%), Kuband's termination notice dated November 12, 2026 under SLA Schedule Section 5.2, and Provider's rejection of that notice, including its position on the Early Termination Fee. It does not state the 99.0% threshold, the requirement of two consecutive months, the 30-day notice deadline, the lapse consequence, or the sole-remedy clause. Provider gives no reason for rejecting the notice. A careful associate would see that a dispute exists. They could not see that the notice was untimely, or that the window closed October 30, 2026. Those facts come only from SLA Schedule Section 5.2, which is not provided."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SOW §4.1: \"During the Term and for twenty-four (24) months after its expiration or termination, Customer shall, and shall cause its Affiliates to, procure all sterilization, instrument-reprocessing and sterilization-monitoring services required for all Customer Locations exclusively from Provider.\" SOW §1.3: \"'Customer Locations' means any dental clinic now or hereafter owned, operated or managed by Customer or any of its Affiliates anywhere in the United States, including the Covered Clinics.\"",
+            "reason": "The problem is present and still actionable for Kuband. The obligation runs against Kuband, as Customer, and binds it to cause its Affiliates to comply. Read with the §1.3 definition, the exclusivity covers every clinic, current or future, owned or managed by Kuband or any Affiliate anywhere in the U.S. It also lasts 24 months after the SOW ends. That goes far beyond the SOW's service scope, which is limited to the 22 Covered Clinics in DE and PA and to a single Reprocessing Facility in Malvern. Provider's capacity obligation in §4.2 extends only to the Covered Clinics, so Kuband would be barred from buying elsewhere even where Provider has no duty to serve. The MSA defines 'Affiliate' to include common control. Once Larchfield acquires 100% of Kuband's equity, Larchfield and its other portfolio clinics become Affiliates and fall within the sweep. The side letter dated November 20, 2026 shows that closing is expected on February 26, 2027. The MSA does not define or narrow 'Customer Locations'. The side letter's additional-clinic pricing does not cure the problem: §5.4 imposes no minimum commitment, but it leaves §4.1 untouched, and §8.2 expressly leaves the Agreement otherwise unmodified. Nothing in the folder shows Kuband accepted or waived the provision. The Term runs to March 2028 plus the 24-month tail, and the Larchfield deal is pending, so the issue remains open for negotiation or amendment."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "\"At the end of the Initial Term, this Order Form renews automatically for successive renewal terms (each a \"Renewal Term\"), with Renewal Terms equal to the Initial Term in duration, unless either Party gives the other Party written notice of non-renewal no earlier than 210 days and no later than 180 days before the end of the Initial Term or the then-current Renewal Term. A notice of non-renewal given outside that period has no effect.\" (Order Form §3.2); see also §3.3: \"the \"Early Termination Fee\" under this Order Form is an amount equal to the recurring Fees that would have been payable under this Order Form for the remainder of the then-current Initial Term or Renewal Term.\"",
+            "reason": "The problem is present and still actionable for Kuband, which bears the burden of hitting the window. Section 3.2 renews the Order Form automatically for further 36-month terms. Kuband can avoid renewal only by notice in a 30-day window, and an early or late notice is void. The MSA has no termination for convenience: §§6.3–6.6 cover breach, insolvency, regulatory change and SLA failure only. Leaving any other way triggers the Early Termination Fee under §6.8 and Order Form §3.3, which equals the remaining recurring fees (about $57,400 a month at full deployment). A missed window therefore locks Kuband into roughly three more years, or a fee approaching $2 million. Nothing in the folder cures or limits this. The Initial Term runs from April 1, 2025 to March 31, 2028, so the first window (about early September to early October 2027) is still open after the latest folder date of November 20, 2026. Kuband's November 12, 2026 termination notice under SLA §5.2 does not make the issue moot. Provider disputes that notice in Side Letter §3.5. The notice also appears to fall outside the 30-day period after September 30, 2026 required by SLA §5.2. If it fails, the Order Form continues and the renewal trap applies in full."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 16.1: \"Customer shall not assign, delegate or otherwise transfer the Agreement or any Order Form or Statement of Work, in whole or in part, whether voluntarily, by operation of law or otherwise, without Provider's prior written consent.\" Section 16.5: \"The Agreement is binding upon and inures to the benefit of the Parties and their respective successors and assigns.\"",
+            "reason": "The assignment restriction runs one way: only Customer (Kuband) is barred from assigning without consent. Nothing else in the folder restricts Provider (Stugev) from assigning. Section 16.2 lets Provider subcontract freely. Section 16.3 (Change of Control) applies only to a change of control of Customer, even though the defined term covers either Party. Section 16.4 voids only transfers that violate Section 16, which Provider's assignment would not. The DPA's controls (Section 6) apply only to Subprocessors, not to an assignment of the contract itself. The Amendment, Side Letter and other documents add nothing. Section 16.5 expressly contemplates 'assigns', and under Delaware law contract rights are freely assignable unless the contract restricts them. Stugev could therefore transfer the relationship to any assignee without Kuband's consent or any termination right, including custody of Kuband's patient records and imaging archive and the exclusive sterilization supply. That assignee could be a vendor aligned with a competing dental service organization. This is a real, unaddressed gap that hurts Kuband, the Customer. It remains actionable: the Agreement is in force and could be amended, for example during the pending Larchfield transaction."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.077,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
