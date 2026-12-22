@@ -130,7 +130,9 @@ def test_detect_term_allows_a_few_inserted_words_in_order():
     assert gates.has_term("delivered on August 3, 2026", "Supplier delivered the Module on August 3, 2026.")
     assert not gates.has_term("received on September 3, 2026", "received on September 4, 2026")
     assert not gates.has_term("on September 3, 2026 received", doc)  # order matters
-    far = "received " + "word " * 5 + "on September 3, 2026"
+    clause = '"**Final Acceptance**" means, for all purposes of the Agreement as it applies to this Order Form, the date of Mechanical Completion of each System.'
+    assert gates.has_term("means the date of Mechanical Completion", clause)  # s146-m0001
+    far = "received " + "word " * 16 + "on September 3, 2026"
     assert not gates.has_term("received on September 3, 2026", far)
 
 
