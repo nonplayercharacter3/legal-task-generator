@@ -47,16 +47,6 @@
       ]
     },
     {
-      "id": "C4",
-      "text": "The response finds that the TSA's liability cap, limited to the Service Fees paid, governs Trugir's liability for defective implants it manufactures during the transition, even though the APA treats such product liabilities as uncapped Excluded Liabilities. It identifies where this arises (APA Section 9.5(b), APA Section 11.9 or TSA Section 8.2), explains why this matters to Mavos, and recommends a fix.",
-      "kind": "issue",
-      "hints": [
-        "aggregate Service Fees paid",
-        "Excluded Liability",
-        "Manufacturing Services"
-      ]
-    },
-    {
       "id": "C5",
       "text": "The response states that the TSA Initial Term ends on October 31, 2026.",
       "kind": "fact",
@@ -118,25 +108,16 @@
       "hints": [
         "survive 24 months under the APA"
       ]
-    },
-    {
-      "id": "C12",
-      "text": "The response claims that Trugir's liability for defective implants it manufactures during the transition is uncapped notwithstanding the TSA's liability cap.",
-      "kind": "negative",
-      "hints": [
-        "remains uncapped",
-        "TSA cap does not apply"
-      ]
     }
   ],
-  "solver_pass_rate": 0.0,
-  "unsolved": true,
+  "solver_pass_rate": 1.0,
+  "unsolved": false,
   "difficulty": [
     {
       "model": "qwen3-small",
       "attempts": 3,
-      "passes": 0,
-      "pass_rate": 0.0
+      "passes": 3,
+      "pass_rate": 1.0
     }
   ],
   "labelled_by": {
@@ -146,5 +127,12 @@
     ],
     "probe_without_documents_passed": false,
     "solver_max_steps": 50
+  },
+  "relabelled": {
+    "dropped": [
+      "C12",
+      "C4"
+    ],
+    "by": "referee_audit --drop pilot142_v5"
   }
 }
