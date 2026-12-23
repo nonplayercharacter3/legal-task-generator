@@ -1107,6 +1107,6 @@ Decisions moved from STATE.md (2026-12-03 to 2026-12-08):
   resumed by themselves at 03:42; no restart needed.
 - PR #105 (prompt cache for the answer writer) reviewed, 186 tests pass on its head, CI green, merged as 8ae18d1.
   PR #107 retargeted from `perf/prompt-cache` to `main`; still on hold, as is #106.
-- Read 6 of the new rejections plus s516-m0003 (STATE.md, watch list): 6 correct, s516-m0003 open because its documents
+- Read the 6 new rejections (STATE.md, watch list): 5 correct, s516-m0003 open because its documents
   are not in the repo.
 - Counts at 04:09: `main` 178 accepted v5 tasks, plus 9 on #103 and 18 on #101.

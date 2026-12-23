@@ -80,7 +80,7 @@ agent. Full definition of done: PROMPT.md.
   `n_grading_errors > 0`.
 
 ## M5 rejections (watch list)
-- Seeds 157-160, 168 (partly) and the lab mate's 516-522 (7 rejections, read 2026-12-23). `issue_check`, two-document
+- Seeds 157-160, 168 (partly) and the lab mate's 516-522 (6 rejections, read 2026-12-23). `issue_check`, two-document
   issue findable from one document, correct: s168-m0001 I3, s517-m0002 I5, both `defined_term_inconsistency` where the
   second document alone shows the gap. The class is still growing: tighten the ledger writer after M5. `consistency`,
   correct: s159-m0001 F6 (cap looks back from the event, not the claim), s518-m0002 F4 (drafter added a proviso to the
