@@ -2,8 +2,9 @@
 # The pod downloads this public repo at REF (code and the committed run folders, no ConfigMap), runs `ltg export`
 # over RUNS, then deploy/nautilus/train_sft.py. Adapters and log.jsonl go to PVC ltg-hf-cache under OUT, where the
 # vLLM eval pod (vllm-qwen.yaml) can serve them; base weights (about 54 GB) download to the pod's own disk.
-# Defaults are arm B (v1 control, 63 train and 5 dev tasks, at most about 25k tokens, so plain mode at 32k).
-# Arm A: set RUNS to the passing version's folders, OUT=/cache/ltg-sft/arm-a, SEQ=65536, OFFLOAD=1, memory 112Gi.
+# Defaults are arm B (v1 control, 64 train and 5 dev tasks, longest 34,057 tokens in the solver format, so plain mode at 36k).
+# Arm A: set RUNS to the passing version's folders, OUT=/cache/ltg-sft/arm-a, SEQ=92160 (once fit test 6 passes; longest v5 task
+# 91,217 tokens), OFFLOAD=1, memory 160Gi, and a longer activeDeadlineSeconds (about 10M tokens per epoch).
 # The export is `--format solver` (the labeller's memo prompt) and training is thinking off, both since 2026-12-23:
 # adapter arm-b-v1 was trained before that on the plain format and is not comparable; retrain arm B into a new OUT.
 # A task longer than SEQ stops the Job (DROP_OK=1 trains without it): v5 needs more than 64k, see pilot_finetune.md.
@@ -50,7 +51,7 @@ spec:
             - {name: RUNS, value: "runs/pilot*_nrp runs/pilot12_vllm runs/pilot*_gen"}
             - {name: MODEL, value: Qwen/Qwen3.8-27B}
             - {name: OUT, value: /cache/ltg-sft/arm-b-v1-solver}  # a new folder: an OUT with epochs in it resumes after them
-            - {name: SEQ, value: "32768"}
+            - {name: SEQ, value: "36864"}
             - {name: PYTORCH_ALLOC_CONF, value: "expandable_segments:True"}  # fit test 4 lost 18 GiB to fragmentation
             - {name: EPOCHS, value: "3"}
             - {name: ACCUM, value: "8"}
