@@ -1,0 +1,168 @@
+{
+  "matter_id": "s171-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "D1 §18.2: \"Any direct or indirect Change of Control of Distributor, including a Change of Control of any entity that Controls Distributor, is deemed an assignment of this Agreement by Distributor for the purposes of Section 18.1 and requires Supplier's prior written consent... If a Change of Control occurs without Supplier's prior written consent, Supplier may terminate this Agreement by giving Distributor not less than thirty (30) days' written notice.\" D3 Recital C: \"Guarantor, its shareholders and Ostrander Maritime Partners LP entered into a share purchase agreement dated 9 October 2026. Under that agreement, Ostrander Maritime Partners LP has agreed to acquire all of the issued shares of Guarantor...\"",
+            "reason": "Under D3 Recital B, Faidaisk Holdings is Distributor's sole member, so it Controls Distributor. Ostrander's purchase of all of Holdings' shares is therefore an indirect Change of Control of Distributor under limb (a) of the definition and under §18.2. That deems the sale an assignment requiring Supplier's prior written consent. If the sale closes without consent, Supplier may terminate on 30 days' notice. That would cost the client its five-year exclusive appointment, which runs to 2029, in the middle of the 2027 drydock build-up. The recital shows Supplier knows about the sale, but knowledge is not written consent. Guaranty §14.1 says it does not amend, vary or waive any provision of the Distribution Agreement. Agreement §23.1 requires any waiver to be in writing and signed. Nothing else in the folder records a consent request or a consent: not the amendment, not the QBR notes, not the order form. The share purchase agreement is still pending closing as of the latest folder date, so the client can still seek Supplier's consent before closing. The problem is real and actionable.",
+            "alone": {
+              "distribution_agreement_faidaisk_tripel.md": {
+                "findable": false,
+                "evidence": "Any direct or indirect Change of Control of Distributor, including a Change of Control of any entity that Controls Distributor, is deemed an assignment of this Agreement by Distributor for the purposes of Section 18.1 and requires Supplier's prior written consent. ... If a Change of Control occurs without Supplier's prior written consent, Supplier may terminate this Agreement by giving Distributor not less than thirty (30) days' written notice.",
+                "reason": "The distribution agreement alone shows the consent requirement and Supplier's 30-day termination right for any direct or indirect Change of Control of Distributor, including at the parent level. Read by itself, that is a standard clause. The agreement does not identify Distributor's parent and does not mention any pending sale, share purchase agreement, Faidaisk Holdings or Ostrander Maritime Partners. Those facts appear only in the guaranty recital (D3), which I have not been given. Without D3, an associate could not see that a triggering Change of Control is under way and that Faidaisk's exclusive distributorship is therefore exposed to termination."
+              },
+              "parent_guaranty_faidaisk_holdings.md": {
+                "findable": false,
+                "evidence": "Guarantor, its shareholders and Ostrander Maritime Partners LP entered into a share purchase agreement dated 9 October 2026. Under that agreement, Ostrander Maritime Partners LP has agreed to acquire all of the issued shares of Guarantor, subject to the satisfaction or waiver of the conditions to closing set out in it.",
+                "reason": "On its own, the guaranty shows that Distributor's sole parent has agreed to be sold to Ostrander, which would indirectly change who controls Distributor. It also says it does not amend the Distribution Agreement (Section 14.1). It does not say that the Distribution Agreement treats an indirect change of control as an assignment, requires Supplier's prior written consent, or lets Supplier terminate on 30 days' notice. Section 15.2 cites only Section 18.1 of the Distribution Agreement, on Supplier's assignment, and has nothing on change of control. The guaranty also has no change-of-control default or consent provision of its own. An associate reading only this document would see a pending parent sale but could not tell that it triggers a consent requirement or a termination right that hurts the client. That piece comes from Section 18.2 of the Distribution Agreement."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "DPA Section 12.1: \"This DPA, and any dispute or claim arising out of or in connection with it ... shall be governed by and construed in accordance with the laws of England and Wales.\" DPA Section 12.2: \"Each Party irrevocably agrees that the courts of England shall have exclusive jurisdiction to settle any dispute or claim arising out of or in connection with this DPA ... including any claim under Section 11.1.\" Distribution Agreement Section 21.2: \"The state and federal courts located in the Borough of Manhattan, New York, New York have exclusive jurisdiction over any suit, action or proceeding arising out of or in connection with this Agreement.\"",
+            "reason": "The problem is present and the client can still act on it. The DPA picks English law and exclusive English courts, and expressly extends that forum to DPA indemnity claims. The Distribution Agreement picks New York law and exclusive Manhattan courts for anything 'arising out of or in connection with' it. Section 20.3 does not settle the conflict in New York's favour, because it gives the DPA priority for personal data processing. Nothing else in the folder cures the clash either. DPA 11.2 borrows the Agreement's indemnity procedure and DPA 11.3 borrows its liability cap, which pulls the two documents together without fixing a single forum. Both parties are US companies, and the Distributor is based in Houston. So a data-related or DPA indemnity dispute could split off into English proceedings under English law, running alongside the New York litigation of related distribution disputes. That means cost, parallel proceedings and a risk of inconsistent results for the client. There is no sign the split was meant to be harmless, and it can be addressed by amendment under Section 20.4."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 3.2: \"At the end of the Initial Term, this Agreement shall renew automatically for successive five-year Renewal Terms (each, a \"Renewal Term\") unless either Party gives the other Party written notice of non-renewal no earlier than 120 days and no later than 90 days before the end of the then-current Initial Term or Renewal Term. A notice of non-renewal given outside that period has no effect, and this Agreement shall renew in accordance with this Section 3.2.\" Compare Term Sheet 5.2–5.3: \"renew automatically for successive renewal terms of one year each\" and \"Either Party may prevent renewal by giving the other written notice of non-renewal at least 60 days before expiry.\"",
+            "reason": "The executed agreement departs from the agreed commercial deal in two ways. The term sheet provided one-year renewals that could be stopped on at least 60 days' notice. Section 3.2 instead imposes five-year renewal terms and a 30-day opt-out window, and any notice outside that window is void. This hurts the Distributor in particular. It is bound by the Section 4.3 non-compete covering all marine coatings across North America, Central America and the Caribbean. It also faces escalating 5% minimum purchase requirements under Exhibit B in each renewal year. So one missed window locks it in for five more years. The term sheet is non-binding, so the issue cannot be cured by enforcing it, but it does show the clause was not the bargained-for term. Nothing in the folder cures the point: Amendment No. 1 leaves Section 3 untouched. The issue is still actionable. The Initial Term runs to 1 March 2029, so the first window (roughly November 2028) has not opened as of the latest folder date (October 2026). The client can still diary the window, use it, or seek an amendment under Section 20.4."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 4.3: \"During the Term, Distributor shall not, and shall cause its Affiliates not to, directly or indirectly, manufacture, distribute, sell, market, promote or act as agent or representative for any marine coatings, paints or surface treatment products, from any source other than Supplier, anywhere in North America, Central America or the Caribbean.\" Compare Term Sheet 3.2: \"Distributor will not distribute or sell competing antifouling hull coatings within the Territory\". Compare also Term Sheet 3.3, which places Distributor's chandlery business in \"coatings and paints other than antifouling hull coatings\" and its supply to \"customers at ports outside the Territory\" \"outside the scope of the appointment and of Section 3.2.\"",
+            "reason": "Section 4.3 binds the client, which is the Distributor. It covers every kind of marine coating, paint and surface treatment, not just antifouling hull coatings. It also applies across North America, Central America and the Caribbean, while the grant covers only the Gulf Coast Territory (Brownsville to Key West). The non-binding term sheet recorded a deal that was narrower: antifouling only, Territory only, with an express carve-out for the client's general chandlery business and its business outside the Territory. Nothing in the folder cures or limits this. Amendment No. 1 does not touch Section 4.3. Section 4.5 is only an acknowledgement. The Section 19.3 force majeure sourcing right is narrow. The QBR notes cannot amend the Agreement. The covenant runs for the whole Term, which is ongoing, so it still restricts the client's existing non-antifouling paint business and its sales outside the Territory today. The client can still act on it, either by renegotiating or by challenging the clause as broader than needed to protect the Supplier."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Agreement s.14.3(c): \"The limitations and exclusions in Sections 14.1 and 14.2 do not apply to: ... (c) any amounts payable under the Service Level Schedule\". Service Level Schedule s.6.2: \"Distributor shall pay to Supplier, as an amount payable under this Schedule, all Losses incurred by Supplier or any of its Affiliates arising out of or relating to Application Claims.\"",
+            "reason": "The problem is present, and it is still actionable for the client.\n\n1. **The two provisions combine.** Section 14.3(c) of the Agreement removes 'any amounts payable under the Service Level Schedule' from both the 12-month fee cap (s.14.1) and the consequential-loss exclusion (s.14.2). Section 6.2 of the Schedule expressly labels Distributor's payment of Supplier's Losses from Application Claims as 'an amount payable under this Schedule'. Read together, Distributor's indemnity for Application Claims falls outside the cap and the exclusion.\n\n2. **The exposure is large.** Application Claims expressly include premature fouling, fuel performance penalties, charterparty speed and consumption claims, off-hire, loss of hire, and re-docking and re-coating costs. 'Losses' includes attorneys' fees. Liability of that kind can far exceed 12 months of fees.\n\n3. **Distributor bears the obligation, so it hurts the client.** It is Distributor (the client) who pays Supplier under s.6.2. Section 14.3(c) looks client-favourable because it covers service credits owed by Supplier. In practice those credits are already capped at 30% of a $12,500 monthly fee, and they are applied as invoice credits rather than paid as liability.\n\n4. **Nothing in the folder cures it.**\n   - The order-of-precedence clause (s.20.3) does not help, because the two documents do not conflict; they interlock.\n   - Amendment No. 1 restated Section 13 only and left Section 14 and the Schedule unchanged.\n   - Supplier controls Application Claims, owing only consultation (Schedule s.6.3), and invoices Losses as incurred under s.6.2.\n   - The QBR notes do not amend the documents.\n\n5. **It remains actionable.** The Agreement is in force, and the client can seek to renegotiate the cap carve-out or the s.6.2 indemnity.",
+            "alone": {
+              "distribution_agreement_faidaisk_tripel.md": {
+                "findable": false,
+                "evidence": "14.3 Exclusions. The limitations and exclusions in Sections 14.1 and 14.2 do not apply to: ... (c) any amounts payable under the Service Level Schedule;",
+                "reason": "This agreement shows only that 'any amounts payable under the Service Level Schedule' sit outside the liability cap and the consequential-damages exclusion. The carve-out is two-way on its face. Read alone, it looks like it mainly protects the Distributor by leaving service credits or similar amounts owed by Supplier uncapped. Nothing here says the Distributor owes anything under the Schedule. Nothing here shows a Distributor indemnity for Application Claims arising from drydock application supervision. The Distributor's only indemnity in this document, Section 13.2, is capped under 14.1. Section 9.4 says drydock application support is Supplier's obligation provided under the Schedule. That makes it less likely an associate would expect Distributor-side liabilities there. The harmful part, that the Schedule makes the Distributor pay Supplier all Losses from Application Claims as an amount payable under the Schedule, appears only in the Service Level Schedule. An associate might flag the carve-out as open-ended and want to see the Schedule. But they could not tell from this document that it leaves the client with an uncapped indemnity."
+              },
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "Distributor shall pay to Supplier, as an amount payable under this Schedule, all Losses incurred by Supplier or any of its Affiliates arising out of or relating to Application Claims.",
+                "reason": "This Schedule alone shows that Section 6.2 makes the client pay Supplier for all Losses from vessel-owner Application Claims arising from its drydock supervision. The definition of Application Claim shows those claims can be very large: fouling, fuel penalties, off-hire and re-docking. It also oddly labels the indemnity 'an amount payable under this Schedule.' But the Schedule has no liability cap of its own, and it incorporates the Agreement (Sections 1.1, 4.5 and 11.1). A careful associate would therefore assume the Agreement's cap limits this indemnity. The problem is that the indemnity escapes the cap entirely, and that depends on Agreement Section 14.3(c) excluding 'amounts payable under the Service Level Schedule' from the cap. That provision is not in this document. Without it, the significance of the 'payable under this Schedule' wording, and the client's unlimited exposure, cannot be seen."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Agreement Section 14.3(b) excludes from the cap \"Supplier's obligations under Section 13.1\". Amendment No. 1 Section 3.1: \"Section 13 is deleted in its entirety and replaced with the following: ... 13.1 Regulatory Indemnity by Supplier ... 13.2 Product Claims Indemnity by Supplier.\" Amendment Section 7.1: \"Except as expressly amended by this Amendment, the Agreement remains unchanged.\"",
+            "reason": "In the original Agreement, Section 14.3(b) kept Supplier's Product Claims indemnity uncapped. That indemnity covers vessel, hull and drydock damage and bodily injury caused by defective coatings. Amendment No. 1 restates Section 13: the new Section 13.1 is the narrow Regulatory Claims indemnity, and the Product Claims indemnity moves to Section 13.2. The Amendment does not touch Section 14.3. Section 7.1 of the Amendment, together with the single-instrument reading in Section 7.3, means Section 14.3(b) now carves out only the Regulatory Claims indemnity. Supplier's Product Claims indemnity therefore falls under the Section 14.1 cap of 12 months' amounts paid or payable by Distributor. Distributor (the client) is the indemnified party, so it bears any vessel-damage Product Claim losses above that cap. Section 14.2 treats indemnified third-party Losses as direct damages, so they are not separately excluded, but they are still capped. Nothing in the folder cures this. Section 2.2 of the Amendment preserves only the definitions, not the carve-out. The meeting notes expressly do not amend the Agreement. The Amendment took effect on 1 October 2026 and can be corrected by a further amendment, so the issue is current and actionable.",
+            "alone": {
+              "distribution_agreement_faidaisk_tripel.md": {
+                "findable": false,
+                "evidence": "14.3 Exclusions. The limitations and exclusions in Sections 14.1 and 14.2 do not apply to: ... (b) Supplier's obligations under Section 13.1;",
+                "reason": "Read alone, this agreement works in the client's favour. Section 13.1 is the Supplier's Product Claims indemnity, which covers vessel damage, and Section 14.3(b) carves it out of the 12-month-fees cap. The cross-reference is correct and the Distributor is protected. The problem only appears because a later amendment (D2) deletes and renumbers Section 13: Product Claims move to 13.2 and 13.1 becomes a narrow Regulatory Claims indemnity, while 14.3(b) is left pointing at 13.1. That renumbering is not in this document. From this document alone, an associate could not see that the carve-out has been redirected or that Product Claims losses would fall under the cap."
+              },
+              "amendment_no1_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "3.1 Deletion and Replacement. With effect from the Amendment Effective Date, Section 13 is deleted in its entirety and replaced with the following: ... 13.1 Regulatory Indemnity by Supplier ... 13.2 Product Claims Indemnity by Supplier.",
+                "reason": "The amendment shows that Section 13 is renumbered. The new 13.1 covers Regulatory Claims and Product Claims move to 13.2. Section 7.1 keeps every other part of the Agreement unchanged. The amendment never mentions Section 14.3(b), a liability cap, or any carve-out that cross-refers to Section 13.1. A careful associate might suspect that renumbering could break cross-references elsewhere. But the amendment alone does not show that a cap exists, that it is limited to 12 months' fees, or that its carve-out names Section 13.1. Those facts are what move Product Claims under the cap and hurt the client, and they come only from the original Agreement. Read alone, the amendment looks favourable to the Distributor."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.07,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
