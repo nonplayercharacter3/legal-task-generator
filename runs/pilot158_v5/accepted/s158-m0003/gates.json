@@ -1,0 +1,170 @@
+{
+  "matter_id": "s158-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 12.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive three (3) year renewal terms ... unless either Party delivers written notice of non-renewal to the other Party not more than two hundred ten (210) days and not fewer than one hundred eighty (180) days before the expiration of the then-current Initial Term or Renewal Term.\" The Term Sheet (Section 7.2) instead provided: \"the Definitive Agreement will continue for one-year renewal terms, unless either Party gives the other not less than ninety (90) days' written notice of non-renewal.\"",
+            "reason": "The signed MSA renews automatically for three-year terms. Veinosk, the Customer, can escape only by giving notice inside a narrow 30-day window. That departs from the term sheet's one-year renewals with a simple 90-day notice. The term sheet is non-binding, but it shows the bargained position. The final clause locks Veinosk into exclusivity with Dumes (Section 3.4) for three more years if the window is missed.\n\nThe March 18, 2026 termination notice does not make this moot. That notice relies on a Chronic SLA Failure in the quarter ended December 31, 2025. Schedule Section 4.3 requires notice within 60 days after quarter-end, which was about March 1, 2026, and says the right is otherwise 'waived.' The notice was sent March 18, so the termination is vulnerable to challenge, and the MSA may continue.\n\nThe Initial Term runs to June 1, 2027. The non-renewal window falls roughly November 3 to December 3, 2026. That is after the latest date the folder states (March 18, 2026), so the window is still open. The issue remains live and actionable for Veinosk, both as a fallback exit and as a drafting problem."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Service Level Schedule §1.1: \"'Temperature Excursion' means any deviation of the temperature in a Storage Zone outside the range of 2°C to 8°C lasting more than sixty (60) consecutive minutes, as recorded by Provider's facility monitoring system.\" MSA §10.4(d): the exclusions and limitations do not apply to \"Provider's liability for loss of or damage to Product resulting from a Temperature Excursion.\" MSA §1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Service Level Schedule.\"",
+            "reason": "The signed MSA does not define Temperature Excursion. The April 2024 draft defined it broadly to cover any deviation while Product was with Provider or its carriers, including deviations shown by data loggers, but that definition was dropped from the final text. MSA §1.2 therefore imports the Schedule's narrow definition, which covers only Storage Zone deviations lasting more than 60 minutes and recorded by Provider's own monitoring system. The §1.3 precedence clause does not help because the MSA has no competing definition. As a result, Product losses from in-transit excursions, from excursions shorter than 60 minutes, and from excursions shown only by shipment loggers are not carved out. They fall back under §10.3, which caps liability at Service Fees paid in the prior 12 months. That cap is small: it excludes Pass-Through Charges, which are the largest spend component. Under MSA §7.4 Provider bears the risk of Product loss through to delivery, so this cut-back hurts Veinosk as the claimant. Veinosk can still act on it. The Transition Period runs to August 28, 2026 and involves cold-chain transfers of Zelvantra to the successor provider. Sections 7 and 10 survive termination, and loss claims can be noticed within 90 days under §7.5. Nothing in the folder shows Veinosk has accepted a capped outcome.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "\"Temperature Excursion\" means any deviation of the temperature in a Storage Zone outside the range of 2°C to 8°C lasting more than sixty (60) consecutive minutes, as recorded by Provider's facility monitoring system.",
+                "reason": "The Schedule alone shows a narrow definition of Temperature Excursion: it covers only Storage Zones, needs a deviation longer than 60 minutes, and must be recorded by the facility monitoring system. It also points Product loss to MSA Section 7 (Section 3.5). The Schedule does not show the liability cap, the Section 10.4(d) carve-out tied to Temperature Excursions, that the MSA leaves the term undefined, or that MSA Section 1.2 imports Schedule definitions. Read alone, the narrow definition only limits when the 4% Service Credit and the excursion handling procedures apply. That is a normal service-level scope and does not show any harm to the client's recovery for lost Product. The problem, that in-transit, short, and logger-only losses fall back under the cap, depends on MSA terms that are not in this document."
+              },
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 10.4(d): \"Provider's liability for loss of or damage to Product resulting from a Temperature Excursion.\" Section 1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Service Level Schedule.\"",
+                "reason": "From the MSA alone, an associate can see three things. First, the Section 10.4(d) carve-out from the cap depends on the term 'Temperature Excursion'. Second, the MSA never defines that term. Third, Section 1.2 imports the meaning from the Service Level Schedule, which is not attached. The MSA also extends Provider's custody responsibility to carriers through delivery (Section 7.4), so a broad reading of the carve-out would cover in-transit losses. What the MSA cannot show is how the Service Level Schedule defines the term. The narrow definition (storage-zone only, 2-8°C, more than 60 consecutive minutes, recorded by the facility monitoring system) is what pushes in-transit, short-duration and data-logger-only losses back under the cap. Without that definition, the associate can only flag a dependency on another document, not the actual narrowing that harms Veinosk."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Schedule Section 4.3: \"Customer may terminate the Agreement, without liability for terminating, by written notice to Provider delivered within sixty (60) days after the end of the calendar quarter in which the Chronic SLA Failure occurred. If Customer does not deliver notice within that period, Customer's right to terminate for the Chronic SLA Failure in that calendar quarter is waived.\" Termination letter dated March 18, 2026, ¶1.3: \"Veinosk terminates the Agreement for the Chronic SLA Failure that occurred in the calendar quarter ended December 31, 2025.\"",
+            "reason": "The Chronic SLA Failure the letter relies on occurred in the quarter ended December 31, 2025, so the 60-day notice window closed on March 1, 2026. The letter is dated March 18, 2026 and was sent by courier and certified mail, so it was delivered about 17 days late. Under Schedule 4.3 the right to terminate for that quarter is then expressly waived. The general no-waiver clause in MSA 15.8 does not save Veinosk, because the specific waiver term in 4.3 governs. That leaves Veinosk exposed: Dumes can treat the notice as invalid, or as a wrongful termination or repudiation. That would undermine the 'without liability for terminating' protection and Veinosk's April 30, 2026 Termination Date, at a time when Veinosk has already selected a successor provider and is exclusive to Dumes under MSA 3.4. The latest date in the folder is the letter's date, and nothing shows Dumes accepted the termination or that Veinosk abandoned its position. The issue is therefore still live and actionable. Veinosk may need to rely on a different ground, such as MSA 12.3 material breach with its cure period, or a later quarter's Chronic SLA Failure.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "If Customer does not deliver notice within that period, Customer's right to terminate for the Chronic SLA Failure in that calendar quarter is waived.",
+                "reason": "The schedule alone sets out the 60-day notice window after quarter end and the waiver that follows if it is missed. It is a trap for the client, but on its own face it is just a deadline. The problem only exists once you know the termination letter's date (March 18, 2026) and which quarter it relied on (Q4 2025, deadline March 1, 2026). Both facts are in the termination letter, which was not provided. Nothing in this document shows that notice was given late or that any termination happened at all."
+              },
+              "veinosk_termination_notice_2026-03-18.md": {
+                "findable": false,
+                "evidence": "Schedule Section 4.3 entitles Veinosk to terminate the Agreement on a Chronic SLA Failure, without liability for terminating, by written notice to Provider. This letter is that notice.",
+                "reason": "The letter shows that the March 18, 2026 notice terminates for a Chronic SLA Failure in the quarter ended December 31, 2025, about 77 days after that quarter ended. It never says Schedule Section 4.3 requires notice within sixty days after the quarter ends, or that the right is otherwise waived. The only timing rule it gives is the 30-day minimum before the Termination Date, which the letter meets. Without the Schedule's sixty-day deadline and waiver language, a reader of this letter alone would see no lateness problem and no harm to Veinosk."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 3.4: \"During the Term, Customer shall not, and shall cause its Affiliates not to, engage any third party to provide services similar to the Services for any Covered Product in the Territory.\" Section 1.1: \"'Covered Product' means (a) Zelvantra (velisotamab), in all presentations, strengths and package configurations, and (b) any other product marketed by Customer or its Affiliates that requires refrigerated storage\" and \"'Territory' means worldwide.\" The term sheet, by contrast, provides: \"Exclusive Product. Zelvantra only.\" and \"Territory. United States only.\"",
+            "reason": "The exclusivity covenant binds Veinosk, the client, and its Affiliates. Read with the 1.1 definitions, it bars them from using any other cold-chain logistics provider for any present or future refrigerated product, anywhere in the world, for the whole Term. That goes well beyond the agreed deal. The term sheet limited exclusivity to Zelvantra in the United States, and the April 2024 draft MSA did the same. Nothing in the MSA or the Service Level Schedule narrows it. The issue is still live. The Term continues at least until the April 30, 2026 Termination Date, and Veinosk has already selected a successor provider. More seriously, Veinosk's termination right may itself be lost. Schedule 4.3 requires notice within 60 days after the end of the quarter, which for the quarter ended December 31, 2025 means by about March 1, 2026. The termination notice is dated March 18, 2026, and Schedule 4.3 says an untimely notice waives the right. If the termination fails, the Agreement continues and auto-renews in 3-year terms. Veinosk would then remain bound by worldwide, portfolio-wide exclusivity, and moving to its successor provider would breach Section 3.4. This is a real, actionable risk for the client."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 9.2: \"Customer shall defend, indemnify and hold harmless Provider ... from and against all Losses arising out of any Third-Party Claim arising out of any Product, including any product liability claim, regardless of cause, except to the extent caused by the gross negligence or willful misconduct of Provider.\" Section 10.4(a): \"The exclusions and limitations in Sections 10.1 and 10.3 do not apply to: (a) a Party's obligations under Section 9\".",
+            "reason": "Read together, these two sections leave Veinosk (the Customer and indemnitor) with an unlimited obligation for any product liability claim. That includes patient injury claims caused by Dumes's ordinary negligence in storing or shipping Zelvantra. Only Dumes's gross negligence or willful misconduct is carved out, and Section 10.4(a) removes both the cap and the consequential-damages exclusion for Section 9 obligations. Dumes's reciprocal indemnity in Section 9.1 covers its own negligence, but it does not cure the problem. At best it conflicts with the express \"regardless of cause\" language in 9.2, which creates an ambiguity a court could resolve against Veinosk. The April 2024 draft, by contrast, carved Provider negligence and breach out of the Customer indemnity, which shows how far the signed text drifted against Veinosk. The issue is still actionable. Section 12.8 makes Section 9 survive termination. Dumes keeps storing and shipping Product until the April 30, 2026 Termination Date and through the transition period ending August 28, 2026. Claims tied to lots Dumes handled can still arise. Nothing in the folder shows that Veinosk has accepted or released this exposure."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "MSA §10.3: \"each Party's total aggregate liability arising out of or relating to this Agreement ... shall not exceed the Service Fees paid by Customer in the 12 months before the claim.\" MSA §1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Service Level Schedule.\" SLS §1.1: \"'Service Fees' means the monthly storage and handling fees payable by Customer under the pricing exhibit ... net of Service Credits and excluding Pass-Through Charges.\"",
+            "reason": "MSA §5.1 defines the broad term 'Fees', which includes Pass-Through Charges. The cap in §10.3, however, uses 'Service Fees', which the MSA never defines. Through MSA §1.2 that term takes the SLS §1.1 meaning: storage and handling fees only, net of Service Credits and excluding Pass-Through Charges. The order-of-precedence clause in §1.3 does not help, because the MSA has no competing definition of 'Service Fees' to override the SLS one. The term sheet (§10.3) expected Pass-Through Charges such as freight and packaging to be the largest part of Veinosk's spend, and it proposed a cap on all amounts paid, including those charges. The signed cap base is therefore much smaller than agreed and is further reduced by the Service Credits Dumes owes. The cap is mutual, but in practice it hurts Veinosk, the party with claims against Dumes. The §10.4 carve-outs do not cover most of those claims. Product loss is carved out only for a 'Temperature Excursion', and the SLS defines that as a storage-zone deviation, so transit and other product losses stay capped. Damages for SLA and OTIF failures and other breaches are also capped. The issue is still live: Veinosk has terminated for Chronic SLA Failure, expressly reserved its right to damages, and faces transfers of inventory during the transition, so the cap will govern its recovery.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 10.3: \"each Party's total aggregate liability arising out of or relating to this Agreement ... shall not exceed the Service Fees paid by Customer in the 12 months before the claim.\" Section 1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Service Level Schedule.\"",
+                "reason": "From the MSA alone, an associate can see that the cap in Section 10.3 uses 'Service Fees', a term the MSA never defines. That term differs from 'Fees', which Section 5.1 defines broadly to include Pass-Through Charges. Under Section 1.2, the meaning of 'Service Fees' comes from the Service Level Schedule. That is a visible drafting flag. However, the MSA does not show what 'Service Fees' means. Nothing in it shows that the term is net of Service Credits or excludes Pass-Through Charges, or that the cap base is therefore much smaller than total spend. Whether this hurts Veinosk depends entirely on the Service Level Schedule definition, which is not provided. It also depends on the term sheet comparison, which is not provided either. The MSA alone shows an undefined term, not the harmful narrowing of the cap."
+              },
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "\"Service Fees\" means the monthly storage and handling fees payable by Customer under the pricing exhibit attached to this Schedule as Exhibit A, net of Service Credits and excluding Pass-Through Charges.",
+                "reason": "On its own, this Schedule defines Service Fees narrowly: storage and handling only, net of Service Credits, excluding Pass-Through Charges. Read in the Schedule, this definition sets the base for Service Credits, which is unremarkable. The document does not show that the MSA's Section 10.3 liability cap is measured by Service Fees. It does not show that the MSA leaves Service Fees undefined, so that under MSA Section 1.2 the term takes this Schedule's meaning. It does not show that MSA Section 5.1 defines a broader term, Fees. It also says nothing about a term sheet promising a cap on all amounts paid. The harm to Veinosk, a shrunken liability cap, only appears with the MSA in hand."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F5, which only issue I6 uses: a memo that misses I6 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.075,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

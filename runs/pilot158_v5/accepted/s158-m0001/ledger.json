@@ -1,0 +1,249 @@
+{
+  "matter_id": "s158-m0001",
+  "summary": "Prevaith Thermal Systems, Inc. (Buyer, the firm's client) acquired the data center liquid cooling business of Raimus Climate Technologies, LLC (Seller) under a New York-law Asset Purchase Agreement signed March 9, 2026, for $148,500,000. Closing occurred April 30, 2026. The business covers coolant distribution units, rear-door heat exchangers, direct-to-chip cold plates and immersion cooling tanks. The folder holds six documents: the APA; a side letter signed with the APA covering product definitions, inventory transfer and delayed-consent customer contracts; an IP Assignment Agreement signed at Closing; a Transition Services Agreement under which Raimus provides field service, ERP and warehousing support for nine months; a closing press release; and Prevaith board resolutions. The partner wants an issue-spotting memo. Six issues are planted: (1) a one-sided assignment right for Raimus in the TSA; (2) an IP Assignment liability clause that, through the APA's precedence rule, puts IP infringement losses back under the APA cap; (3) a Delaware law and forum clause in the TSA that splits disputes away from the APA's New York law and forum; (4) an APA survival clause that ends indemnity for pre-closing product warranty liabilities long before the five-year warranty runs out; (5) a side-letter redefinition of 'Cooling Products' that guts the APA non-compete; and (6) an uncapped TSA indemnity under which Prevaith covers Raimus's own ordinary negligence.",
+  "parties": [
+    {
+      "id": "P1",
+      "name": "Prevaith Thermal Systems, Inc.",
+      "role": "Buyer under the Asset Purchase Agreement; Assignee under the IP Assignment Agreement; Recipient under the Transition Services Agreement (firm's client)"
+    },
+    {
+      "id": "P2",
+      "name": "Raimus Climate Technologies, LLC",
+      "role": "Seller under the Asset Purchase Agreement; Assignor under the IP Assignment Agreement; Provider under the Transition Services Agreement"
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "key": "Asset Purchase Agreement signing date",
+      "value": "March 9, 2026",
+      "doc": "D1",
+      "section": "Preamble"
+    },
+    {
+      "id": "F2",
+      "key": "Closing Date",
+      "value": "April 30, 2026",
+      "doc": "D3",
+      "section": "Preamble"
+    },
+    {
+      "id": "F3",
+      "key": "Purchase Price",
+      "value": "$148,500,000",
+      "doc": "D1",
+      "section": "Section 2.5"
+    },
+    {
+      "id": "F4",
+      "key": "Cap Amount (Asset Purchase Agreement)",
+      "value": "$17,820,000",
+      "doc": "D1",
+      "section": "Section 9.4(a)"
+    },
+    {
+      "id": "F5",
+      "key": "Asset Purchase Agreement governing law",
+      "value": "State of New York",
+      "doc": "D1",
+      "section": "Section 11.6"
+    },
+    {
+      "id": "F6",
+      "key": "Asset Purchase Agreement forum",
+      "value": "State and federal courts located in New York County, New York (exclusive)",
+      "doc": "D1",
+      "section": "Section 11.7"
+    },
+    {
+      "id": "F7",
+      "key": "Order of precedence",
+      "value": "Ancillary Agreement controls as to its subject matter; otherwise the Asset Purchase Agreement controls",
+      "doc": "D1",
+      "section": "Section 11.10"
+    },
+    {
+      "id": "F8",
+      "key": "Cooling Products (Asset Purchase Agreement definition)",
+      "value": "Coolant distribution units, rear-door heat exchangers, direct-to-chip cold plates and immersion cooling tanks for data centers",
+      "doc": "D1",
+      "section": "Section 1.1"
+    },
+    {
+      "id": "F9",
+      "key": "Transition Services Agreement term",
+      "value": "Nine months after the Closing Date",
+      "doc": "D4",
+      "section": "Section 2.1"
+    },
+    {
+      "id": "F10",
+      "key": "Seller standard product warranty period",
+      "value": "Five years from commissioning",
+      "doc": "D1",
+      "section": "Section 4.15"
+    }
+  ],
+  "documents": [
+    {
+      "id": "D1",
+      "filename": "asset_purchase_agreement.md",
+      "kind": "asset purchase agreement",
+      "distractor": false,
+      "precedent": "sample_stock_purchase_agreement"
+    },
+    {
+      "id": "D2",
+      "filename": "side_letter.md",
+      "kind": "side letter",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D3",
+      "filename": "ip_assignment_agreement.md",
+      "kind": "IP assignment agreement",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D4",
+      "filename": "transition_services_agreement.md",
+      "kind": "transition services agreement",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D5",
+      "filename": "press_release.md",
+      "kind": "press release",
+      "distractor": true,
+      "precedent": null
+    },
+    {
+      "id": "D6",
+      "filename": "prevaith_board_resolutions.md",
+      "kind": "board resolutions approving the transaction",
+      "distractor": true,
+      "precedent": null
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "type": "missing_assignment_restriction",
+      "label": "unrestricted assignment",
+      "description": "TSA Section 12.3 lets Raimus, as Provider, assign the TSA or delegate any of its obligations, in whole or in part, to any Person without Prevaith's consent. Prevaith, as Recipient, may not assign without Raimus's consent. The TSA gives the Provider access to Prevaith's customer sites, service tickets, pricing and ERP data, and it covers field service on cooling equipment at customer data centers. Raimus could therefore hand the TSA to a competing cooling vendor or to an unqualified subcontractor during the nine-month term. APA Section 11.4 restricts assignment only of the APA itself, so it does not reach the TSA. APA Section 11.10 makes the TSA control as to its own subject matter in any event.",
+      "doc": "D4",
+      "section": "Section 12.3",
+      "detect_terms": [
+        "without the consent of Recipient",
+        "to any Person"
+      ],
+      "expected_finding": "TSA Section 12.3 lets Raimus assign or delegate the TSA to any Person, including a Prevaith competitor, without Prevaith's consent, exposing Prevaith's customer sites and confidential operating data, so it should be made mutual and require Prevaith's prior written consent, with any assignment to a competitor barred outright.",
+      "contradicts": null,
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    },
+    {
+      "id": "I2",
+      "type": "liability_cap_carveout",
+      "label": "liability cap carve-out conflict",
+      "description": "APA Section 9.4(a) caps Seller's indemnity liability at the Cap Amount of $17,820,000. Section 9.4(c) excludes from that cap Losses arising from Fraud, breach of Fundamental Representations, Excluded Liabilities and IP Infringement Claims. APA Section 11.10 provides that an Ancillary Agreement controls with respect to its subject matter. The IP Assignment Agreement, signed at Closing on April 30, 2026, states in Section 6 that Assignor's aggregate liability arising out of or relating to the Assigned IP, including any claim that the Assigned IP infringes third-party rights, whether under that agreement, the Purchase Agreement or otherwise, shall not exceed the Cap Amount. Read alone, the IP Assignment clause looks like a routine conforming cap, and the APA alone keeps infringement uncapped. Read together, the IP Assignment controls the IP subject matter through Section 11.10, so it removes the IP Infringement Claims carve-out. Prevaith's recovery for third-party patent claims against the acquired cooling products is then limited to $17,820,000.",
+      "doc": "D3",
+      "section": "Section 6",
+      "detect_terms": [
+        "shall not exceed the Cap Amount",
+        "whether under this Agreement, the Purchase Agreement or otherwise"
+      ],
+      "expected_finding": "Because APA Section 11.10 lets the IP Assignment Agreement control its subject matter, IP Assignment Section 6 subjects IP Infringement Claims to the $17,820,000 Cap Amount and overrides the APA Section 9.4(c) carve-out, so Section 6 should be amended to preserve the Section 9.4(c) exclusions expressly.",
+      "contradicts": null,
+      "doc2": "D1",
+      "section2": "Section 9.4(c); Section 11.10",
+      "detect_terms2": [
+        "IP Infringement Claims",
+        "shall control with respect to its subject matter"
+      ]
+    },
+    {
+      "id": "I3",
+      "type": "governing_law_mismatch",
+      "label": "governing law mismatch",
+      "description": "APA Sections 11.6 and 11.7 choose New York law and the exclusive jurisdiction of state and federal courts in New York County for disputes relating to the APA, any Ancillary Agreement or the Transactions. TSA Section 13.1 chooses Delaware law and the exclusive jurisdiction of the Delaware Court of Chancery for disputes relating to the TSA or the Services. Each clause is ordinary on its own. APA Section 11.10 gives the TSA control over its own subject matter, so TSA disputes go to Delaware under Delaware law while APA indemnity claims stay in New York. Many disputes will arise from the same transition facts, such as failed field service or records handover. Those disputes would be split across two forums and two bodies of law, with a risk of inconsistent results. Raimus would also get a Delaware forum and Delaware law for the uncapped TSA indemnity.",
+      "doc": "D4",
+      "section": "Section 13.1",
+      "detect_terms": [
+        "laws of the State of Delaware",
+        "Court of Chancery"
+      ],
+      "expected_finding": "TSA Section 13.1's Delaware law and exclusive Court of Chancery forum conflict with the APA's New York law and New York County forum, and through APA Section 11.10 the TSA clause controls TSA disputes, splitting related claims across forums and laws, so the TSA should be conformed to New York law and the APA forum.",
+      "contradicts": [
+        "F5",
+        "F6"
+      ],
+      "doc2": "D1",
+      "section2": "Sections 11.6 and 11.7",
+      "detect_terms2": [
+        "laws of the State of New York",
+        "New York County"
+      ]
+    },
+    {
+      "id": "I4",
+      "type": "survival_gap",
+      "label": "indemnity survival gap",
+      "description": "APA Section 2.4 makes product warranty liabilities for Units sold before Closing an Excluded Liability, and Section 9.2(c) has Seller indemnify Prevaith for Excluded Liabilities. Section 4.15 states that Seller's standard product warranty runs five (5) years from commissioning. Section 9.1, however, provides that all claims for indemnification under Section 9.2 survive only until twelve (12) months after the Closing Date. Only the Fundamental Representations get a longer period, and that extension does not cover the Excluded Liabilities indemnity. New York courts enforce contractual survival periods as agreed limitation periods. Read together, these provisions mean warranty claims on pre-closing units that surface in years two through five carry no indemnity recourse. Customers holding assigned contracts will look to Prevaith, which now services the installed base.",
+      "doc": "D1",
+      "section": "Section 9.1; Section 4.15",
+      "detect_terms": [
+        "twelve (12) months after the Closing Date",
+        "all claims for indemnification under Section 9.2",
+        "five (5) years from commissioning"
+      ],
+      "expected_finding": "Under APA Section 9.1, the Section 9.2(c) indemnity for Excluded Liabilities, including warranty liabilities on pre-closing Units, expires twelve months after Closing although the Section 4.15 warranties run five years from commissioning, leaving Prevaith without recourse for later claims, so the Excluded Liabilities indemnity should survive indefinitely or at least until the warranties expire.",
+      "contradicts": null,
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    },
+    {
+      "id": "I5",
+      "type": "defined_term_inconsistency",
+      "label": "defined term inconsistency",
+      "description": "APA Section 6.7 bars Seller for five years from any Competing Business, defined as the design, manufacture or sale of Cooling Products. APA Section 1.1 defines Cooling Products to include CDUs, rear-door heat exchangers, direct-to-chip cold plates and immersion cooling tanks. The Side Letter, signed with the APA on March 9, 2026, states in paragraph 1 that 'As used in the Purchase Agreement and this letter', Cooling Products means coolant distribution units and rear-door heat exchangers. It states that paragraph 1 amends Section 1.1 of the Purchase Agreement. On its own, the Side Letter definition reads like an inventory-scope definition, and the APA alone carries a broad non-compete. Read together, the amended definition flows into Section 6.7. Raimus is then free to make and sell direct-to-chip cold plates and immersion tanks, the core growth lines Prevaith paid for, in direct competition with Prevaith.",
+      "doc": "D2",
+      "section": "Paragraph 1",
+      "detect_terms": [
+        "As used in the Purchase Agreement and this letter",
+        "means coolant distribution units and rear-door heat exchangers"
+      ],
+      "expected_finding": "The Side Letter's amended definition of Cooling Products, which expressly governs the Purchase Agreement, drops direct-to-chip cold plates and immersion cooling tanks and so narrows the APA Section 6.7 non-compete, leaving Raimus free to compete in those product lines, so the Side Letter definition should be limited to the inventory paragraph or the APA definition restored.",
+      "contradicts": "F8",
+      "doc2": "D1",
+      "section2": "Section 6.7",
+      "detect_terms2": [
+        "Competing Business",
+        "design, manufacture or sale of Cooling Products"
+      ]
+    },
+    {
+      "id": "I6",
+      "type": "uncapped_indemnity",
+      "label": "uncapped indemnity",
+      "description": "TSA Section 8.1 requires Prevaith, as Recipient, to indemnify Raimus for all Losses arising out of or relating to the Services or their receipt. This expressly includes Losses arising from the ordinary negligence of Provider and excepts only Provider's gross negligence or willful misconduct. Raimus's own indemnity in Section 8.2 is limited to its gross negligence or willful misconduct. Section 8.4 caps each Party's liability at fees paid, but states that the limitation shall not apply to a Party's obligations under Section 8.1 or Section 8.2. The cap exclusion applies to both parties alike, but read with the asymmetric scope of Section 8.1 it leaves Prevaith with unlimited liability for Raimus's own negligent field service on customers' cooling systems. A cooling outage at a hyperscale data center can destroy server hardware and trigger customer claims far exceeding the TSA fees.",
+      "doc": "D4",
+      "section": "Section 8.1; Section 8.4",
+      "detect_terms": [
+        "including Losses arising from the ordinary negligence of Provider",
+        "shall not apply to a Party's obligations under Section 8.1"
+      ],
+      "expected_finding": "TSA Section 8.1 makes Prevaith indemnify Raimus for Losses caused by Raimus's own ordinary negligence in performing the Services, and Section 8.4 removes that indemnity from the fee cap, exposing Prevaith to unlimited liability, so the indemnity should exclude Provider negligence and be made subject to a cap.",
+      "contradicts": null,
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    }
+  ]
+}

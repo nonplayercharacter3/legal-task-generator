@@ -1,0 +1,243 @@
+{
+  "matter_id": "s158-m0003",
+  "summary": "Veinosk Therapeutics, Inc., a specialty pharmaceutical company that markets Zelvantra (velisotamab), a refrigerated biologic for a rare disease, engaged Dumes Cold Chain Services, LLC under a Master Services Agreement effective June 1, 2024. Dumes provides temperature-controlled warehousing, order fulfilment and distribution of Zelvantra to specialty pharmacies. The folder holds:\n- the MSA;\n- a Service Level Schedule, whose definitions the MSA picks up for capitalized terms it does not define itself;\n- the signed non-binding term sheet;\n- a March 18, 2026 letter from Veinosk purporting to terminate for a Chronic SLA Failure in Q4 2025;\n- an April 2024 superseded draft of the MSA;\n- the parties' earlier mutual confidentiality agreement.\nThe supervising partner wants an issue-spotting memo for Veinosk, the customer. Six problems are planted:\n- a three-year auto-renewal with a 30-day opt-out window;\n- a carve-out from the liability cap for Product loss from Temperature Excursions, which the Schedule's narrow definition of that term guts;\n- an untimely termination notice;\n- exclusivity that reaches every refrigerated product worldwide;\n- an uncapped customer product indemnity that covers Dumes's own negligence;\n- a liability cap measured by 'Service Fees', which the Schedule defines to exclude pass-through freight and packaging charges.",
+  "parties": [
+    {
+      "id": "P1",
+      "name": "Veinosk Therapeutics, Inc.",
+      "role": "Customer; specialty pharmaceutical company and marketer of Zelvantra; the firm's client"
+    },
+    {
+      "id": "P2",
+      "name": "Dumes Cold Chain Services, LLC",
+      "role": "Provider; third-party logistics provider of temperature-controlled storage, fulfilment and specialty-pharmacy distribution"
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "key": "MSA Effective Date",
+      "value": "June 1, 2024",
+      "doc": "D1",
+      "section": "Preamble"
+    },
+    {
+      "id": "F2",
+      "key": "MSA Initial Term",
+      "value": "three years from the MSA Effective Date",
+      "doc": "D1",
+      "section": "12.1"
+    },
+    {
+      "id": "F3",
+      "key": "MSA governing law",
+      "value": "State of New York",
+      "doc": "D1",
+      "section": "14.1"
+    },
+    {
+      "id": "F4",
+      "key": "MSA order of precedence",
+      "value": "MSA, then Service Level Schedule, then any Statement of Work",
+      "doc": "D1",
+      "section": "1.3"
+    },
+    {
+      "id": "F5",
+      "key": "MSA liability cap",
+      "value": "Service Fees paid by Customer in the 12 months before the claim",
+      "doc": "D1",
+      "section": "10.3"
+    },
+    {
+      "id": "F6",
+      "key": "Term sheet renewal term",
+      "value": "one-year renewal terms",
+      "doc": "D4",
+      "section": "Term and Renewal"
+    },
+    {
+      "id": "F7",
+      "key": "Term sheet exclusive product",
+      "value": "Zelvantra only",
+      "doc": "D4",
+      "section": "Exclusivity"
+    },
+    {
+      "id": "F8",
+      "key": "Term sheet exclusivity territory",
+      "value": "United States only",
+      "doc": "D4",
+      "section": "Exclusivity"
+    },
+    {
+      "id": "F9",
+      "key": "Term sheet liability cap base",
+      "value": "all amounts paid in prior 12 months, including pass-through charges",
+      "doc": "D4",
+      "section": "Liability"
+    },
+    {
+      "id": "F10",
+      "key": "Chronic SLA Failure",
+      "value": "On-Time In-Full below target in any two months of a calendar quarter",
+      "doc": "D2",
+      "section": "4.1"
+    }
+  ],
+  "documents": [
+    {
+      "id": "D1",
+      "filename": "master_services_agreement.md",
+      "kind": "master services agreement",
+      "distractor": false,
+      "precedent": "sample_services_agreement"
+    },
+    {
+      "id": "D2",
+      "filename": "service_level_schedule.md",
+      "kind": "service level schedule",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D3",
+      "filename": "veinosk_termination_notice_2026-03-18.md",
+      "kind": "notice letter",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D4",
+      "filename": "term_sheet.md",
+      "kind": "term sheet",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D5",
+      "filename": "msa_prior_draft_2024-04.md",
+      "kind": "prior draft",
+      "distractor": true,
+      "precedent": "sample_services_agreement"
+    },
+    {
+      "id": "D6",
+      "filename": "mutual_confidentiality_agreement.md",
+      "kind": "mutual confidentiality agreement",
+      "distractor": true,
+      "precedent": null
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "type": "auto_renewal",
+      "label": "automatic renewal",
+      "description": "MSA Section 12.2 renews the Agreement automatically for successive three-year renewal terms. The only way out is a non-renewal notice delivered not more than 210 and not fewer than 180 days before the current term expires, a 30-day window. This locks Veinosk into Dumes for three more years at a time if the window is missed. The signed term sheet (D4) contemplated only one-year renewal terms.",
+      "doc": "D1",
+      "section": "12.2",
+      "detect_terms": [
+        "successive three (3) year renewal terms",
+        "not more than two hundred ten (210) days"
+      ],
+      "expected_finding": "MSA Section 12.2 auto-renews for three-year terms unless Veinosk gives notice in a narrow 30-day window 210 to 180 days before expiry, departing from the term sheet's one-year renewals, so Veinosk should negotiate one-year renewals and a broader opt-out window (or calendar the window).",
+      "contradicts": "F6",
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    },
+    {
+      "id": "I2",
+      "type": "liability_cap_carveout",
+      "label": "liability cap carve-out conflict",
+      "description": "MSA Section 10.4(d) carves out of the liability cap Provider's liability for loss of or damage to Product resulting from a Temperature Excursion. The MSA never defines Temperature Excursion. MSA Section 1.2 gives undefined capitalized terms the meanings in the Service Level Schedule. Service Level Schedule Section 1.1 defines Temperature Excursion as a storage-zone deviation outside 2°C to 8°C lasting more than 60 consecutive minutes, as recorded by Provider's facility monitoring system. Read together, the following losses fall back under the cap:\n- loss of Zelvantra from in-transit excursions;\n- loss from excursions shorter than 60 minutes;\n- loss from excursions shown only by shipment data loggers.\nThese are losses the carve-out appears to protect in full. The MSA-first precedence clause does not cure this because the MSA contains no competing definition.",
+      "doc": "D2",
+      "section": "1.1",
+      "detect_terms": [
+        "more than sixty (60) consecutive minutes",
+        "Provider's facility monitoring system"
+      ],
+      "expected_finding": "Because MSA Section 1.2 imports the Service Level Schedule's narrow Temperature Excursion definition into the Section 10.4(d) carve-out, losses of Zelvantra from in-transit, short-duration or logger-detected excursions are subject to the liability cap, so Veinosk should define Temperature Excursion in the MSA to cover any deviation outside labeled storage conditions at any point in Dumes's custody, however detected.",
+      "contradicts": null,
+      "doc2": "D1",
+      "section2": "10.4(d)",
+      "detect_terms2": [
+        "resulting from a Temperature Excursion"
+      ]
+    },
+    {
+      "id": "I3",
+      "type": "expired_notice_window",
+      "label": "expired notice window",
+      "description": "Service Level Schedule Section 4.3 lets Customer terminate for a Chronic SLA Failure only by written notice delivered within sixty days after the end of the calendar quarter in which the failure occurred. Otherwise the right for that quarter is waived. Veinosk's termination letter (D3), dated March 18, 2026, terminates for the Chronic SLA Failure in the quarter ended December 31, 2025. The deadline for that quarter was March 1, 2026, so the letter was 17 days late. The letter records Veinosk's position that it validly terminated, and nothing shows Dumes has accepted the termination, so the point remains open and must be addressed.",
+      "doc": "D2",
+      "section": "4.3",
+      "detect_terms": [
+        "within sixty (60) days after the end of the calendar quarter"
+      ],
+      "expected_finding": "Veinosk's March 18, 2026 notice came after the March 1, 2026 deadline for the Q4 2025 Chronic SLA Failure, so its termination right for that quarter is waived and the notice is ineffective, exposing Veinosk to a wrongful-termination claim unless it reserves rights and re-grounds termination on a timely basis such as a later-quarter failure or material breach.",
+      "contradicts": null,
+      "doc2": "D3",
+      "section2": "Body",
+      "detect_terms2": [
+        "quarter ended December 31, 2025"
+      ]
+    },
+    {
+      "id": "I4",
+      "type": "exclusivity_scope",
+      "label": "overbroad exclusivity",
+      "description": "MSA Section 3.4 bars Veinosk and its Affiliates from engaging any third party for services similar to the Services for any Covered Product in the Territory. MSA Section 1.1 defines Covered Product as Zelvantra and any other product marketed by Customer or its Affiliates that requires refrigerated storage. It defines Territory as worldwide. Read together, these provisions extend exclusivity to Veinosk's entire present and future cold-chain portfolio in every country. The term sheet (D4) limited exclusivity to Zelvantra in the United States.",
+      "doc": "D1",
+      "section": "3.4 and 1.1",
+      "detect_terms": [
+        "requires refrigerated storage",
+        "services similar to the Services"
+      ],
+      "expected_finding": "Read with the Section 1.1 definitions of Covered Product and Territory, the Section 3.4 exclusivity covers every refrigerated product of Veinosk and its Affiliates worldwide rather than Zelvantra in the United States as agreed in the term sheet, so the definitions should be narrowed to Zelvantra and the United States.",
+      "contradicts": [
+        "F7",
+        "F8"
+      ],
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    },
+    {
+      "id": "I5",
+      "type": "uncapped_indemnity",
+      "label": "uncapped indemnity",
+      "description": "MSA Section 9.2 requires Veinosk to indemnify Provider Indemnitees for all Losses arising out of any Product, including product liability claims, regardless of cause. The only exception is to the extent caused by the gross negligence or willful misconduct of Provider. MSA Section 10.4(a) excludes a party's obligations under Section 9 from both the liability cap and the consequential-damages exclusion. Read together, Veinosk carries unlimited liability for patient injury claims caused by Dumes's ordinary negligence in storing or shipping Zelvantra.",
+      "doc": "D1",
+      "section": "9.2 and 10.4(a)",
+      "detect_terms": [
+        "regardless of cause",
+        "gross negligence or willful misconduct of Provider"
+      ],
+      "expected_finding": "Because Section 10.4(a) removes Section 9 obligations from the cap, Veinosk's Section 9.2 product indemnity is unlimited and covers claims caused by Dumes's ordinary negligence, so the indemnity should exclude Losses caused by Provider's negligence or breach and be subject to a cap.",
+      "contradicts": null,
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    },
+    {
+      "id": "I6",
+      "type": "defined_term_inconsistency",
+      "label": "defined term inconsistency",
+      "description": "MSA Section 5.1 defines Fees to include storage, handling and Pass-Through Charges such as freight and cold-chain packaging. However, the Section 10.3 liability cap is measured by the Service Fees paid by Customer in the prior 12 months, and the MSA does not define Service Fees. Under MSA Section 1.2, Service Fees therefore takes its meaning from Service Level Schedule Section 1.1. That section defines Service Fees as monthly storage and handling fees net of Service Credits and excluding Pass-Through Charges. The cap base thus excludes the largest component of Veinosk's spend. Veinosk's recoverable damages against Dumes are far smaller than the term sheet's cap on all amounts paid in the prior 12 months. Precedence does not cure this because the MSA contains no competing definition of Service Fees.",
+      "doc": "D1",
+      "section": "10.3",
+      "detect_terms": [
+        "Service Fees paid by Customer"
+      ],
+      "expected_finding": "The Section 10.3 cap uses 'Service Fees', which through MSA Section 1.2 takes the Service Level Schedule meaning that excludes Pass-Through Charges and nets out Service Credits, shrinking Veinosk's recovery below the term sheet's cap on all amounts paid, so the cap should reference 'Fees' as defined in MSA Section 5.1.",
+      "contradicts": "F9",
+      "doc2": "D2",
+      "section2": "1.1",
+      "detect_terms2": [
+        "excluding Pass-Through Charges"
+      ]
+    }
+  ]
+}
