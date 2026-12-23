@@ -1,0 +1,147 @@
+{
+  "task_id": "s522-m0002",
+  "split": "train",
+  "practice_area": "commercial_contracts",
+  "agreement_type": "software license agreement",
+  "work_type": "issue_spotting_memo",
+  "jurisdiction": "New York",
+  "instruction": "We act for Bodux Imaging Systems, Inc., an MRI scanner manufacturer licensing software from Zarun Software Ltd. Bodux needs a clear picture of where it stands under the license arrangement. Please review all nine documents in the folder and send me a memo that lists each issue you find, where it appears (document and section), why it matters for Bodux, and your recommended fix. Keep it practical; the client will act on it.",
+  "documents": [
+    "bodux_notice_letter_2026-10-14.md",
+    "bodux_zarun_software_license_agreement.md",
+    "data_processing_addendum.md",
+    "license_agreement_prior_draft_v3.md",
+    "quality_agreement.md",
+    "service_level_schedule.md",
+    "side_letter_fee_and_term.md",
+    "zarun_certificate_of_insurance.md",
+    "zarun_parent_guaranty.md"
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "text": "The response identifies that the exclusivity restriction in License Agreement Section 2.6 is overbroad: it covers image-reconstruction software for every medical imaging modality worldwide and runs two years past the Term, although Section 2.1 licenses only MRI Covered Scanners in the United States and Canada. It locates the issue in the License Agreement (Section 2.6 or 2.1), explains why this matters to Bodux, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "any medical imaging modality",
+        "anywhere in the world",
+        "two years after the Term"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The response identifies that the Side Letter, which prevails over the License Agreement, replaces the one-year renewals on 90 days' notice with automatic five-year renewals. Bodux can avoid these only by giving notice within a 30-day window ending 180 days before expiry. It locates the issue in the Side Letter (Section 2) or the License Agreement (Section 12.2 or 1.3), explains why this matters to Bodux, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "five-year renewal",
+        "30-day window ending 180 days before expiry",
+        "Side Letter prevails"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The response identifies that the Service Level Schedule's narrow 'Critical Defect' definition overrides the License Agreement's broad definition, because the Schedule has precedence on defect remediation. That definition requires the defect to be multi-site and reproducible by Zarun. As a result, a single-site scanner outage gets only the slower Major resolution time. The response locates the issue in the Service Level Schedule (Section 1) or the License Agreement (Section 1.1 or 1.3), explains why this matters to Bodux, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "more than one Customer Site",
+        "Critical Defect",
+        "10 Business Days"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "The response identifies that the Parent Guaranty's English governing law and exclusive English forum do not match the License Agreement's New York law and exclusive New York County forum. As a result, Bodux could have to litigate the guaranteed obligations in two places under two laws. It locates the issue in the Parent Guaranty (Section 9) or the License Agreement (Section 17), explains why this matters to Bodux, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "laws of England and Wales",
+        "courts of England",
+        "New York County"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The response identifies the Kestrelline merger disclosed in the 14 October 2026 letter as a Change of Control under the License Agreement. Under the Agreement, a Change of Control requires Zarun's prior written consent, which has not been obtained, so Zarun could terminate the license after closing. It locates the issue in the License Agreement (Section 15.2) or the notice letter, explains why this matters to Bodux, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "Change of Control",
+        "prior written consent",
+        "Kestrelline"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The response identifies that Bodux's 14 October 2026 objection to the fee increase fell outside Section 4.4's 30-day dispute window. Bodux received the Fee Adjustment Notice on 2 September 2026, so the 9% increase is likely deemed accepted. It locates the issue in the License Agreement (Section 4.4) or the notice letter, explains why this matters to Bodux, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "30 days after receipt",
+        "2 September 2026",
+        "deemed accepted"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "The response states that the Side Letter takes precedence over the License Agreement.",
+      "kind": "fact",
+      "hints": [
+        "Side Letter prevails",
+        "order of precedence"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "The response states that the License Agreement is governed by New York law.",
+      "kind": "fact",
+      "hints": [
+        "New York law",
+        "laws of the State of New York"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "The response is a memo that, for each issue, gives the document and section where it appears, why it matters for Bodux, and a recommended fix.",
+      "kind": "format",
+      "hints": [
+        "Location",
+        "Why it matters",
+        "Recommended fix"
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "The response claims that Bodux's 14 October 2026 objection to the Fee Adjustment Notice was timely under License Agreement Section 4.4.",
+      "kind": "negative",
+      "hints": [
+        "objection was timely"
+      ]
+    },
+    {
+      "id": "C11",
+      "text": "The response claims that the License Agreement renews only for one-year terms that Bodux can end by giving 90 days' notice before expiry.",
+      "kind": "negative",
+      "hints": [
+        "one-year renewal",
+        "90 days' notice"
+      ]
+    },
+    {
+      "id": "C12",
+      "text": "The response claims that Bodux's pending merger with Kestrelline does not require Zarun's consent under the License Agreement.",
+      "kind": "negative",
+      "hints": [
+        "no consent required"
+      ]
+    },
+    {
+      "id": "C13",
+      "text": "The response claims that License Agreement Section 2.1 grants Bodux an exclusive license.",
+      "kind": "negative",
+      "hints": [
+        "exclusive license"
+      ]
+    }
+  ],
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true
+}

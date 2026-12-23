@@ -1,0 +1,184 @@
+{
+  "matter_id": "s522-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 7,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 2.6: \"During the Term and for two (2) years thereafter, Licensee shall not, and shall cause its Affiliates not to, directly or indirectly, develop, license, acquire or distribute any software that performs image reconstruction, denoising or enhancement for any medical imaging modality anywhere in the world, other than the Licensed Software.\" Section 2.1, by contrast, grants only \"a non-exclusive ... license ... to: (a) install, embed and integrate the Licensed Software in Covered Scanners ... for distribution in the United States and Canada (the \"Territory\")\", and Section 2.7 adds: \"Nothing in this Agreement restricts Licensor from licensing the Licensed Software to any third party.\"",
+            "reason": "Read together, the two sections show the problem. Section 2.1 limits the license to MRI Covered Scanners in the US and Canada and makes it non-exclusive. Section 2.7 confirms that Zarun stays free to license competitors, so Zarun gives nothing in return. Yet Section 2.6 binds Bodux and its Affiliates on every point that matters: all imaging modalities (CT, X-ray, ultrasound), worldwide, and for two years after the Term. Section 12.7 expressly lists Section 2.6 among the provisions that survive expiry or termination. Nothing in the other documents narrows or cures the clause. The Side Letter changes only renewal and the first-year royalty, and the Quality Agreement and Data Processing Addendum do not address it. The Side Letter actually makes things worse: its 5-year auto-renewals, with a narrow non-renewal window, lengthen the Term and therefore the restraint. The risk is also live and growing. The 14 October 2026 letter discloses Bodux's pending merger into Kestrelline Diagnostics, expected to close in Q1 2027. After closing, Kestrelline and its group become Bodux 'Affiliates' that Bodux must 'cause' to comply, which exposes any of their reconstruction or denoising products to breach claims. Under New York's reasonableness test the clause is overbroad relative to Zarun's legitimate interests, but until it is challenged or renegotiated it remains an actionable breach risk for Bodux."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Paragraph 2.1: \"The renewal of the Agreement shall be governed by this paragraph 2 in place of Section 12.2. On expiry of the Initial Term, and on expiry of each Renewal Term, the Agreement shall automatically renew for a further term of five (5) years (each a \"Renewal Term\"). Renewal shall not occur if either party delivers to the other party written notice of non-renewal within the thirty (30) day period ending one hundred eighty (180) days before expiry of the then-current term (the \"Non-Renewal Window\").\" Paragraph 2.3: \"A notice of non-renewal received before or after the Non-Renewal Window does not prevent the renewal of the Agreement under paragraph 2.1.\"",
+            "reason": "The problem is present. Section 12.2 of the License Agreement gives one-year renewals that either party can stop on 90 days' notice. Paragraph 2 of the Side Letter replaces that with automatic five-year renewals. Bodux can stop renewal only with a notice received inside a 30-day window ending 180 days before expiry, and a notice received early or late is ineffective. The Side Letter ranks first in the order of precedence under Section 1.3, so its terms govern.\n\nThe result hurts Bodux. If it misses the window, it is locked in for five years at royalties Zarun can raise by up to 10% each Contract Year under Section 4.4, and the Section 2.6 non-compete runs throughout the Term. Zarun has already served a 9% increase, which Bodux disputes. Bodux is also merging with Kestrelline, so flexibility to exit matters.\n\nThe issue is still actionable. The Initial Term expires on 1 March 2028, so the first Non-Renewal Window falls in roughly August to early September 2027. The latest date in the folder is October 2026. Nothing shows Bodux has waived or accepted the renewal mechanics.\n\nOne point of wording: the Side Letter says \"in place of Section 12.2\" rather than \"notwithstanding Section 12.2\". The effect is the same."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SLS §1.1: \"'Critical Defect' means a Defect that renders the Licensed Software inoperable across all Covered Scanners at more than one Customer Site and that Licensor can reproduce in its reference environment.\" and \"'Major Defect' means any Defect that is not a Critical Defect.\" License Agreement §1.1: \"'Critical Defect' means any Defect that renders any Covered Scanner unable to acquire or display diagnostic images.\" License Agreement §8.2: \"Licensor shall acknowledge, respond to and resolve each Critical Defect, and each other Defect, within the response and resolution times set out in the Service Level Schedule.\" License Agreement §1.3 ranks \"(c) the Service Level Schedule\" above \"(d) the body of this Agreement.\"",
+            "reason": "The problem is present and real for Bodux. The License Agreement defines a Critical Defect broadly, covering any single scanner that cannot acquire or display diagnostic images. Section 8.2 of the License Agreement does not set its own resolution times. It sends Critical Defects to the Schedule's response and resolution times. The Schedule keys those times to its own much narrower definition, which requires the software to be inoperable across all Covered Scanners at more than one Customer Site and the defect to be reproducible by Zarun. The Schedule also ranks above the body of the License Agreement under §1.3. As a result, a scanner that is down at one hospital, or a defect Zarun cannot reproduce, becomes a Major Defect. It then gets 10 Business Days for resolution instead of 24 hours, with lower service credits. It also does not count toward the §10.6 persistent-failure trigger, which is limited to Critical Defects. Nothing in the folder cures this. The interim protection in §4.4 lasts only while a Severity Level dispute is escalated and does not change the definition. The point does not rest on a scoped definition rewriting another document, because the operative service levels live in the Schedule itself. Zarun is the party bound by the resolution obligations, so the narrow definition hurts Bodux, exposing it to customer claims and disruption to patient care. The Agreement is still in force and the §14.3 annual review is available, so the issue remains actionable.",
+            "alone": {
+              "service_level_schedule.md": {
+                "findable": false,
+                "evidence": "\"Critical Defect\" means a Defect that renders the Licensed Software inoperable across all Covered Scanners at more than one Customer Site and that Licensor can reproduce in its reference environment. ... \"Major Defect\" means any Defect that is not a Critical Defect.",
+                "reason": "On its own, this Schedule shows a narrow Critical Defect definition that a careful associate could see is unfavorable to Bodux. A single-site outage, or a defect Zarun cannot reproduce, falls into Major Defect, which gets 10 Business Days instead of 24 hours. What the Schedule does not show is the issue as described, which is an inconsistency between defined terms. Section 1.1 only says that capitalized terms not defined here take their License Agreement meanings. Nothing in the Schedule reveals that the License Agreement defines Critical Defect differently and more broadly (any Covered Scanner unable to acquire or display diagnostic images). Section 2.3 refers precedence to Section 1.3 of the License Agreement without saying which document prevails. So the conflicting definition and the rule that makes the Schedule's narrow definition control both come from the License Agreement, which was not provided."
+              },
+              "bodux_zarun_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "\"Critical Defect\" means any Defect that renders any Covered Scanner unable to acquire or display diagnostic images. ... In the event of any conflict or inconsistency among the Agreement Documents, the following order of precedence shall apply, in descending order: (a) the Side Letter; (b) the Data Processing Addendum; (c) the Service Level Schedule; (d) the body of this Agreement; and (e) the Quality Agreement.",
+                "reason": "This document by itself gives a broad, Licensee-friendly definition of Critical Defect (Section 1.1). Section 8.2 ties resolution times to the Service Level Schedule. Section 1.3 ranks the Service Level Schedule above the body of the Agreement. A careful reader could therefore see a general risk: the SLS sits higher in the order and could override the definition. But nothing here shows that the SLS actually defines Critical Defect differently. The narrower version (inoperable across all scanners at more than one site, reproducible by Licensor) appears only in the SLS. So do the 24-hour and 10-Business-Day resolution tiers. Without that document there is no conflict to identify and no visible harm to Bodux."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Guaranty Clause 9.1: \"This Guaranty ... shall be governed by and construed in accordance with the laws of England and Wales.\" Clause 9.2: \"The Guarantor and the Beneficiary each irrevocably agree to submit to the exclusive jurisdiction of the courts of England to settle any dispute or claim ... arising out of or in connection with this Guaranty.\" License Agreement Section 17.1 chooses \"the laws of the State of New York,\" and Section 17.2 provides: \"Each party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York.\"",
+            "reason": "The two documents point disputes in different directions. The License Agreement sends disputes over Zarun Software's obligations to the New York courts under New York law. The Guaranty sends any claim against Zarun Group Holdings plc exclusively to the English courts under English law. Nothing in the folder reconciles them. Section 1.3 of the License Agreement sets an order of precedence, but its list of 'Agreement Documents' leaves out the Parent Guaranty. The Guaranty's own clauses only partly help Bodux. Clause 2.4 makes the guarantor a principal obligor, and Clause 4.2 waives any requirement that Bodux first proceed against the Licensor. But Clause 2.5 caps the guarantor's liability at what the Licensor would owe under the License Agreement. That means an English court would still have to decide the Licensor's liability under New York law, while any direct claim against the Licensor must be brought in New York. Clause 6.5 makes Bodux's certificate of the amount due only prima facie evidence, which does not settle disputed liability. The burden falls on Bodux as Beneficiary: it faces parallel proceedings, extra cost and delay, and the risk of inconsistent results on the guaranteed obligation. This is a live drafting defect, not a lapsed deadline. Bodux has expressly reserved its rights under the Parent Guaranty (notice letter, para 6.1), and it could raise the point now, for example in renegotiation around the pending Kestrelline merger consent.",
+            "alone": {
+              "zarun_parent_guaranty.md": {
+                "findable": false,
+                "evidence": "This Guaranty, and any dispute or claim ... shall be governed by and construed in accordance with the laws of England and Wales. ... The Guarantor and the Beneficiary each irrevocably agree to submit to the exclusive jurisdiction of the courts of England to settle any dispute or claim ... arising out of or in connection with this Guaranty",
+                "reason": "The Guaranty alone shows only that it is governed by English law and that the English courts have exclusive jurisdiction. That may be inconvenient for a New York client, but it is not by itself the problem described. The harm is having to prove Zarun's breach in New York under New York law and then sue the guarantor separately in England under a different law, with the risk of inconsistent results. That depends on Sections 17.1 and 17.2 of the License Agreement choosing New York law and New York County courts. It also depends on Section 1.3 of that agreement not reconciling the two documents. The Guaranty never states the License Agreement's governing law or forum. It only cross-refers to other License Agreement terms, such as Business Day, Section 4.7 and Section 12.4. So the conflicting half of the mismatch comes from the document we have not been given."
+              },
+              "bodux_zarun_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "\"Agreement Documents\" means this Agreement, the Side Letter, the Data Processing Addendum, the Service Level Schedule and the Quality Agreement. ... Section 17.1: \"This Agreement ... shall be governed by and construed in accordance with the laws of the State of New York\"; Section 17.2: \"Each party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York\"",
+                "reason": "The License Agreement shows three things. Zarun Group Holdings plc gives a separate Parent Guaranty (Recital C and the definition). The Guaranty is not listed among the Agreement Documents or in the Section 1.3 order of precedence. The Agreement itself chooses New York law and exclusive New York courts. It says nothing about which law or forum governs the Guaranty. Nothing in this document indicates that the Guaranty chooses English law and English courts. Without that, a reader cannot see the conflict, or the harm to Bodux of having to sue in two forums under two laws. At most, an associate might note that the guarantor is English and that the Guaranty sits outside the precedence clause, and ask to check its terms. The actual mismatch depends on Section 9 of the Guaranty, which is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 15.2: \"A Change of Control of either party shall be deemed an assignment of this Agreement by that party and shall require the other party's prior written consent. If a Change of Control of a party occurs without the other party's prior written consent, the other party, as the non-consenting party, may terminate this Agreement upon written notice to the party that has undergone the Change of Control.\" Section 1.1 defines Change of Control to include \"any merger ... involving that party after which that party becomes a subsidiary of another entity.\" Notice letter Section 3.1: \"that merger subsidiary will merge with and into Bodux, with Bodux surviving the merger as a wholly owned subsidiary of Kestrelline.\" Section 3.2: \"Closing is currently expected to occur in the first quarter of 2027.\"",
+            "reason": "Read together, the two documents show the problem. The reverse triangular merger signed on 29 September 2026 makes Bodux a wholly owned subsidiary of Kestrelline. That is a Change of Control under both limb (a) (Kestrelline acquires more than 50% of Bodux's voting securities) and limb (b) (merger after which Bodux becomes a subsidiary). Section 15.2 deems this an assignment, which needs Zarun's prior written consent. If the deal closes without consent, Zarun may terminate the license. The notice letter only mentions the merger \"for Zarun's information\" and does not ask for consent. Nothing in the folder records that consent was requested or given. No Agreement Document carves out this kind of transaction: the Side Letter keeps Zarun's 15.2 termination right in its paragraph 2.6, and Section 15.3 voids transfers made in breach. Bodux bears the risk. Its MRI product line depends on the license, and Zarun has leverage because of the open fee dispute. Closing is expected in Q1 2027, after the latest dated event in the folder, so Bodux can still seek Zarun's consent before closing. The issue is live and actionable.",
+            "alone": {
+              "bodux_zarun_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "15.2 Change of Control. A Change of Control of either party shall be deemed an assignment of this Agreement by that party and shall require the other party's prior written consent. If a Change of Control of a party occurs without the other party's prior written consent, the other party, as the non-consenting party, may terminate this Agreement upon written notice to the party that has undergone the Change of Control.",
+                "reason": "On its own, the license agreement sets up the mechanism. Section 15.2 is a mutual change-of-control consent and termination right. Section 1.1 defines Change of Control to include a merger after which a party becomes a subsidiary. An associate could flag this as a general risk clause. The agreement does not show that Bodux has signed a merger with Kestrelline or that it will become a wholly owned subsidiary. It also says nothing about a closing timeline or whether Zarun's consent has been sought. Those facts come from the 14 October 2026 notice letter (D6). Without that letter, there is no triggering transaction, so the specific problem cannot be seen. That problem is a pending Bodux merger that would let Zarun terminate the license without consent. The fee-dispute leverage also depends on facts outside this document."
+              },
+              "bodux_notice_letter_2026-10-14.md": {
+                "findable": false,
+                "evidence": "Under the Agreement and Plan of Merger, that merger subsidiary will merge with and into Bodux, with Bodux surviving the merger as a wholly owned subsidiary of Kestrelline.",
+                "reason": "The letter discloses the Kestrelline merger and that Bodux will become a wholly owned subsidiary, with closing expected in Q1 2027. It presents this only as a 'corporate update' for information. It does not mention any change of control clause, any consent requirement, or any termination right for Zarun. Nothing in the letter cites Section 15.2 or a Change of Control definition. Seeing that the merger needs Zarun's prior written consent and that closing without it would let Zarun terminate depends on Sections 15.2 and 1.1 of the Agreement, which are not in this document. An associate might suspect such a clause exists, but this document alone does not show the problem or the harm to Bodux."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Agreement §4.4: \"Licensee may dispute a Fee Adjustment Notice only by written notice delivered to Licensor within thirty (30) days after its receipt... Any Fee Adjustment Notice not disputed in accordance with this Section 4.4 shall be deemed accepted and binding on Licensee from the Contract Year stated in it.\" Notice letter §1.1 / Annex B: \"Bodux received Zarun's letter headed 'Fee Adjustment Notice: LumaRecon Royalty'... on 2 September 2026\"; the dispute notice is dated 14 October 2026.",
+            "reason": "Bodux is the Licensee and bears the 30-day dispute obligation. Bodux received the notice on 2 September 2026, so the window closed on 2 October 2026. The 14 October dispute is 42 days after receipt, so under §4.4 the 9% increase (to US$20,165 from 1 March 2027) is presumptively deemed accepted and binding. The Fee Adjustment Notice itself appears valid: 9% is within the 10% cap, and it was given more than 90 days before the 1 March 2027 Contract Year. No other document cures the lapse. The Side Letter does not alter §4.4, and §18.8 (no waiver) does not revive an expired contractual window. The point is still actionable. Bodux has not accepted the increase: its letter disputes it, reserves its rights and states it has paid nothing at the new rate. The increase does not take effect until 1 March 2027. Because the contractual dispute right is likely time-barred, Bodux needs a negotiated or other fix. The issue appears only when the two documents are read together: the Agreement sets the window but has no dates, and the letter gives the dates but not the window.",
+            "alone": {
+              "bodux_zarun_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Licensee may dispute a Fee Adjustment Notice only by written notice delivered to Licensor within thirty (30) days after its receipt, and the period for any such dispute shall be thirty (30) days after receipt of the Fee Adjustment Notice. Any Fee Adjustment Notice not disputed in accordance with this Section 4.4 shall be deemed accepted and binding on Licensee from the Contract Year stated in it.",
+                "reason": "The license agreement by itself sets up the mechanism: a 30-day dispute window after receipt of a Fee Adjustment Notice, and deemed acceptance if no timely dispute is made. It does not show that Zarun ever sent a Fee Adjustment Notice, when Bodux received it (2 September 2026), the size of the increase (9%), or when Bodux objected (14 October 2026). Without those facts from the notice letter, an associate reading only this agreement could flag the short, harsh deemed-acceptance clause as a general risk. They could not see that Bodux actually missed the window and is presumptively bound by the increase."
+              },
+              "bodux_notice_letter_2026-10-14.md": {
+                "findable": false,
+                "evidence": "Bodux received Zarun's letter headed \"Fee Adjustment Notice: LumaRecon Royalty\" (the \"Fee Adjustment Notice\") on 2 September 2026. ... This letter is Bodux's written notice of dispute of the Fee Adjustment Notice under Section 4.4.",
+                "reason": "The letter shows the dates: Zarun's notice was received on 2 September 2026, and Bodux's dispute notice is dated 14 October 2026, 42 days later. It also confirms that the dispute is made under Section 4.4. But the letter never says that Section 4.4 limits a dispute to 30 days after receipt, or that a notice not disputed in time is deemed accepted. The only Section 4.4 terms it describes are the 10% cap and the once-per-Contract-Year limit. Nothing in it suggests the dispute is late. Without the Agreement's text (D1), an associate could not tell that the window had closed or that the increase is presumptively binding on Bodux."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C8 asks for fact F8, which only issue I4 uses: a memo that misses I4 need not state it"
+        ],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F10 ('Side Letter; Data Processing Addendum; Service Level Schedule; body of Agreement; Quality Agreement'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C6"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.072,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
