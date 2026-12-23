@@ -1,0 +1,162 @@
+{
+  "matter_id": "s162-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA §1.1: \"'Losses' means any and all losses, damages, liabilities ... including ... diminution in value, and lost profits (including lost rental revenue)\". SPA §8.4(b): \"The Indemnity Escrow Fund shall be the sole and exclusive source of recovery of the Buyer Indemnitees for any Losses under Section 8.2(a) arising out of any inaccuracy in or breach of any representation or warranty other than the Fundamental Representations\". SPA §10.12: \"the Escrow Agreement shall control with respect to the terms governing the release of the Indemnity Escrow Fund\". Escrow Agreement §1.1: \"'Losses' means, for purposes of this Agreement, out-of-pocket losses ... excluding any diminution in value, lost profits, loss of revenue ...\". Escrow Agreement §5.1: \"The Escrow Agent shall release funds from the Indemnity Escrow Fund to Buyer only to the extent of Losses\".",
+            "reason": "The problem is present and hurts Buyer, the client. Seller gives the indemnity, and Buyer is the party trying to recover. For breaches of non-Fundamental representations, such as §3.11(c) on fleet condition (the route named in Side Letter ¶7.3), the SPA lets Buyer recover lost rental revenue and diminution in value. It then makes the escrow the only source of that recovery. The Escrow Agreement, which §10.12 makes controlling for release terms, allows release only for out-of-pocket Losses and excludes lost profits, lost revenue and diminution in value. That limit applies even under a Final Order or Joint Written Instructions. This is not simply a definition scoped to one document being read into another. The SPA itself hands release mechanics to the Escrow Agreement, so the narrower escrow definition actually limits what Buyer can collect from its sole source of recovery. The result is that the SPA's broader damages measure is effectively unrecoverable. The issue is still actionable. Closing was August 31, 2026, the escrow Release Date is August 2027, and the Fleet Report shows Buyer is already incurring sub-rental costs and constrained bookings. Buyer can still seek an amendment to the Escrow Agreement (§12.1) or otherwise address the gap before making claims.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Losses\" means any and all losses, damages, liabilities ... diminution in value, and lost profits (including lost rental revenue) ... The Indemnity Escrow Fund shall be the sole and exclusive source of recovery ... (Section 8.4(b)); \"the Escrow Agreement shall control with respect to the terms governing the release of the Indemnity Escrow Fund\" (Section 10.12(a)).",
+                "reason": "The SPA alone shows three things. Its broad Losses definition includes diminution in value and lost rental revenue. The escrow fund is the exclusive source of recovery for non-Fundamental rep breaches. The Escrow Agreement controls release of the escrow fund. A careful associate might flag that 10.12(a) gives the Escrow Agreement power over release terms, but that is a generic diligence point. The SPA does not show that the Escrow Agreement narrows 'Losses' to out-of-pocket damages or that Section 5.1 limits releases to Losses as defined there. The actual conflict, and the harm to Buyer from being unable to recover lost profits and diminution in value from the only permitted source, depends on the Escrow Agreement's terms, which are not in this document."
+              },
+              "indemnity_escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Losses\" means, for purposes of this Agreement, out-of-pocket losses, damages, liabilities, ... actually paid or incurred by a Buyer Indemnitee, excluding any diminution in value, lost profits, loss of revenue, loss of business opportunity, and consequential, special, indirect, punitive or exemplary damages, whether or not foreseeable.\" / 5.1: \"The Escrow Agent shall release funds from the Indemnity Escrow Fund to Buyer only to the extent of Losses in respect of a claim made by a Claim Notice...\"",
+                "reason": "This document shows only part of the problem. It defines 'Losses' narrowly for its own purposes, excluding diminution in value, lost profits and lost revenue. Section 5.1 limits escrow releases to Buyer to 'Losses' as defined here. A careful associate would see that Buyer cannot recover those categories from the escrow. That alone is not clearly harmful. The document does not show that the SPA defines Losses more broadly. It also does not show that SPA 8.4(b) makes the escrow the sole and exclusive source of recovery for non-Fundamental representation breaches, or that SPA 10.12 makes this agreement control escrow releases. Without those terms, Buyer could simply pursue Seller directly under the SPA for amounts the escrow cannot pay. The conflict, and the resulting loss of Buyer's main damages measure for lost rental revenue, only appears when this document is read with the SPA."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA §8.1: \"the representations and warranties contained herein (other than the Fundamental Representations) shall survive the Closing and shall remain in full force and effect until the date that is eighteen (18) months following the Closing Date.\" SPA §8.4(b): \"The Indemnity Escrow Fund shall be the sole and exclusive source of recovery of the Buyer Indemnitees for any Losses under Section 8.2(a) arising out of any inaccuracy in or breach of any representation or warranty other than the Fundamental Representations.\" Escrow Agreement §4.2: \"Within five (5) Business Days after the date that is twelve (12) months after the Closing Date (the \"Release Date\"), the Escrow Agent shall release to Seller the then remaining balance of the Indemnity Escrow Fund, less the Pending Claim Amount as of the Release Date.\" Escrow Agreement §5.2 also requires a Claim Notice \"on or before the Release Date.\"",
+            "reason": "Buyer, the client, is the indemnified party. Its recovery for breaches of general representations is limited to the escrow, which is its sole source under §8.4(b). SPA §10.12 makes the Escrow Agreement control the release terms. The escrow pays out to Seller about 12 months after the August 31, 2026 Closing, and §5.2 bars claim notices after the Release Date. So any general representation claim that first comes to light in months 13–18 has no source of recovery, even though the survival clause nominally preserves it. The effective survival period is 12 months, not 18. Nothing in the folder cures or limits this. The Side Letter covers only fleet-condition claims noticed within 30 days, and nothing stated reconciles the two periods. The latest date in the folder is October 12, 2026, and the Release Date (around August 31, 2027) has not passed. Buyer can still act: it can seek an amendment to extend the escrow term, or diligence and notice claims before the Release Date. The problem is present and actionable.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 8.1: \"the representations and warranties contained herein (other than the Fundamental Representations) shall survive the Closing and shall remain in full force and effect until the date that is eighteen (18) months following the Closing Date.\" Section 10.12: \"the Escrow Agreement shall control with respect to the terms governing the release of the Indemnity Escrow Fund.\"",
+                "reason": "The SPA alone shows three things: an 18-month survival period for general representations (8.1), the Indemnity Escrow Fund as the sole source of recovery for those claims (8.4(b)), and the Escrow Agreement controlling release of that fund (2.4, 10.12). An associate could see the structural risk that an early escrow release would leave claims without a source of recovery. But the SPA never states a release date or schedule for the fund. The fact that creates the gap, the full release to Seller twelve months after Closing in Escrow Agreement Section 4.2, appears only in the Escrow Agreement, which was not provided (Exhibit A is only referenced). Without that term, the mismatch and its harm to Buyer cannot be confirmed from this document."
+              },
+              "indemnity_escrow_agreement.md": {
+                "findable": false,
+                "evidence": "Within five (5) Business Days after the date that is twelve (12) months after the Closing Date (the \"Release Date\"), the Escrow Agent shall release to Seller the then remaining balance of the Indemnity Escrow Fund, less the Pending Claim Amount as of the Release Date.",
+                "reason": "This document shows that the fund is released to Seller twelve months after Closing, less pending claims. It also shows that Claim Notices must be delivered on or before the Release Date (Section 5.2). It does not state how long the general representations survive under the Purchase Agreement. It does not say the escrow is the exclusive source of recovery for those claims (SPA 8.4(b)). It does not say the Escrow Agreement controls release terms over the SPA (SPA 10.12). A 12-month escrow is a common market term, and on its own it looks unremarkable. The gap only appears once you know the survival period is 18 months and that recovery is limited to the escrow. Both facts come from the Purchase Agreement, which was not provided."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Side Letter ¶3.1: \"Buyer may deliver a Fleet Condition Notice to Seller within thirty (30) days after the date of the Fleet Bill of Sale. If Buyer does not deliver a Fleet Condition Notice to Seller within that period, then, upon the expiration of the Notice Period: (a) the Fleet Items shall be deemed accepted ... (b) Buyer ... shall be deemed to have waived any claim under this Letter Agreement or the Purchase Agreement relating to the physical condition of the Fleet Items; and (c) the entire Fleet Holdback Amount shall become payable to Seller.\" The Fleet Bill of Sale is dated \"as of August 3, 2026.\" In the Board Consent dated October 12, 2026, the board resolves that the officers are \"authorized and directed ... to deliver the Fleet Condition Notice to Seller\" and \"to withhold the Fleet Holdback Amount of $600,000 from Seller.\"",
+            "reason": "The Notice Period ran 30 calendar days from August 3, 2026 and closed on September 2, 2026. The latest date in the folder is October 12, 2026. On that date the Buyer's board was still directing that the notice be delivered, so no notice was given within the window. Under ¶3.1, the lapse means the Fleet Items are deemed accepted and Buyer has waived its physical-condition claims under both the Side Letter and the Purchase Agreement. That waiver may also reach the §3.11(c) indemnity route referenced in ¶7.3. The full $600,000 holdback became payable within 5 Business Days of the window closing. The Side Letter forms part of the Purchase Agreement (¶12.1; SPA §10.12), and ¶3.4 permits only one notice, so nothing elsewhere in the folder cures the lapse. This harms the client: Buyer bears the notice obligation, and the board's plan to withhold the holdback now risks Buyer breaching its payment obligation under ¶7.1. The client has not accepted the result. It has paid nothing and has recorded its dispute over 412 chairs and 38 tables. The issue is therefore still live for counsel to address, for example by arguing that missing items fall outside a 'physical condition' waiver, negotiating with Seller, or managing the exposure from withholding the holdback.",
+            "alone": {
+              "fleet_side_letter.md": {
+                "findable": false,
+                "evidence": "Buyer may deliver a Fleet Condition Notice to Seller within thirty (30) days after the date of the Fleet Bill of Sale. If Buyer does not deliver a Fleet Condition Notice to Seller within that period, then, upon the expiration of the Notice Period: (a) the Fleet Items shall be deemed accepted ... (b) Buyer ... shall be deemed to have waived any claim ... relating to the physical condition of the Fleet Items; and (c) the entire Fleet Holdback Amount shall become payable to Seller",
+                "reason": "The Side Letter by itself sets up the 30-day notice window and the deemed-acceptance, waiver and holdback-release consequences. It also shows the risk that comes with this design. But it does not give the date of the Fleet Bill of Sale, which is August 3, 2026, so the window's start and end dates cannot be worked out from it. Nor does it show that Buyer failed to deliver a notice before the window closed, or that Buyer believes the fleet is damaged (412 chairs and 38 tables, recorded in the October 12 Board Consent). An associate reading only this letter would see a short deadline with harsh results if missed, not an actual lapse that hurts the client."
+              },
+              "buyer_board_consent_post_closing.md": {
+                "findable": false,
+                "evidence": "RESOLVED FURTHER, that the Chief Executive Officer, the Chief Financial Officer and the General Counsel of the Corporation ... are hereby authorized and directed ... to deliver the Fleet Condition Notice to Seller in accordance with the Side Letter.",
+                "reason": "The consent, dated October 12, 2026, shows three things. The Fleet Condition Notice had not yet been delivered. The Fleet Bill of Sale transfer happened sometime before the August 31, 2026 Closing. Buyer disputes the fleet's condition and plans to withhold the $600,000 Fleet Holdback. What the consent does not give is the thirty-day notice window, the August 3, 2026 date of the Fleet Bill of Sale, or the rule that missing the window means deemed acceptance, waiver and release of the holdback. The consent actually treats delivering the notice 'in accordance with the Side Letter' as still available. Reading this document alone, an associate could not tell that the deadline had already passed or that the client had lost its rights. Those elements come from the Side Letter and the Bill of Sale."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Seller Note §9.1: \"This Note ... shall be governed by and construed in accordance with the laws of the State of New York\"; §9.2: \"Any legal suit, action or proceeding arising out of or relating to this Note, including any suit, action or proceeding concerning the payment, set-off, withholding, acceleration or enforcement of any amount under this Note, shall be instituted exclusively in the courts of the State of New York sitting in New York County or the United States District Court for the Southern District of New York.\" Compare SPA §10.8 (Delaware law), §10.9 (\"exclusively in the Court of Chancery of the State of Delaware\"), and §10.12 (\"the Seller Note shall control with respect to its governing law, its forum for the resolution of disputes and its payment terms\").",
+            "reason": "The split is real and works against Buyer, the client. Under Note §5.1 and SPA §8.6, Buyer may set off Fundamental Representation and Special Indemnity losses against the Note, but only once those losses are \"finally determined\" by written agreement or by a final, non-appealable court order. The indemnity claim belongs in Delaware Chancery under Delaware law (SPA §§10.8–10.9). Note §9.2, however, sends any dispute over set-off, withholding or acceleration to New York, and SPA §10.12 makes the Note's forum and law control. As a result, Seller could sue in New York to collect withheld payments or argue that Buyer did not withhold in good faith. Buyer would face parallel proceedings and possibly inconsistent results. The good-faith safe harbor in Note §5.3 depends on a finding the New York court would make before Delaware decides the underlying claim, so it does not cure the problem. The issue is still actionable. The Note can be amended by a written instrument (§13.1). No set-off dispute has arisen yet. Buyer's board is already directing set-off review before each payment, and the first payment is due December 31, 2026 (Board Consent §3.3)."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 6.3: \"If Assignee undergoes a Change of Control of Assignee without Assignor's prior written consent, then, at Assignor's election exercised by written notice to Assignee at any time thereafter, all right, title and interest in and to the Assigned Designs and the Assigned Rights shall revert to Assignor.\" Section 1.1 defines \"Change of Control\" as a transfer of more than fifty percent (50%) of the outstanding voting stock of Assignee. SPA Schedule 3.5 lists only: \"Consent of the landlord under the Lease of the Company's warehouse and distribution facility.\"",
+            "reason": "The problem is present and still actionable. Oakhurst (the Company) is the Assignee. Lenil sold 100% of Oakhurst's stock to Zumaisk, and the board consent and press release confirm the deal closed on August 31, 2026. That sale is a Change of Control under Section 1.1. Nothing in the folder shows the designer's prior written consent. SPA Schedule 3.5 omits that consent, and the Section 7.2(c) closing condition covers only the Schedule 3.5 consents, so the deal closed without it. Section 6.3 lets the Assignor elect reversion 'at any time thereafter'. On that election, Oakhurst must reassign the designs, return the Deliverables and stop renting the Arden Products within 90 days, with no refund of the fee or royalties. Section 10.2 confirms this reversion is the one exception to the absolute assignment. The exposure therefore remains open against the client's subsidiary. Buyer's recourse is a claim for breach of the SPA Section 3.4/3.5 and 3.10 representations. Those are not Fundamental Representations, so under SPA Section 8.4(a)-(b) the claim is subject to the Basket and limited to the $3.85M Indemnity Escrow Fund. The Escrow Agreement's narrower definition of Losses, which excludes lost profits and diminution in value, cuts the recovery further. Nothing in the documents cures, waives or limits the reversion right."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.083,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
