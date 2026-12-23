@@ -14,7 +14,7 @@ from typing import Any, Callable
 
 from . import prompts
 from .decontam import BloomIndex
-from .models import ModelClient, call_json, render_input
+from .models import ModelClient, call_json, cuts_after, render_input
 from .schema import Answers, Ledger, MatterSpec, Rubric, bundling_errors, split_issue_errors, validate_answers, validate_instruction, validate_ledger, validate_rubric
 from .solver import Solution, solve
 from .stages import Documents, judge, judge_with_reasons
@@ -342,18 +342,16 @@ def issue_check(client: ModelClient, ledger: Ledger, docs: Documents, show_terms
         if missing_terms:
             results.append({"issue": i.id, "present": False, "missing_terms": missing_terms})
             continue
-        issue = {"label": i.label, "description": i.description, "section": i.section}
+        # Every document in one fixed order, then the issue: the prompts for a matter's issues share everything up to
+        # the last document, so each call after the first reads the folder from the prompt cache.
+        issue = {"label": i.label, "description": i.description, "document": fname[i.doc], "section": i.section}
         if show_terms:
             issue["detect_terms"] = i.detect_terms
         if i.doc2:
+            issue["second_document"] = fname[i.doc2]
             issue["section_of_second_document"] = i.section2
-            second = {"filename": fname[i.doc2], "content": docs.get(fname[i.doc2], "")}
-        used = {fname[d] for d in i.docs()}
-        others = [{"filename": n, "content": c} for n, c in docs.items() if n not in used]
-        payload = {"client": party, "document": {"filename": fname[i.doc], "content": content}, "other_documents": others, "issue": issue}
-        if i.doc2:
-            payload["second_document"] = second
-        out = call_json(client, "issue_verifier", prompts.ISSUE_VERIFIER, render_input(payload))
+        user = render_input({"client": party, "documents": [{"filename": n, "content": c} for n, c in docs.items()], "issue": issue})
+        out = call_json(client, "issue_verifier", prompts.ISSUE_VERIFIER, user, cuts=cuts_after(user, list(docs.values()))[-1:])
         # The reason goes to gates.json too: round 12's s12-m0002 was rejected here and its grounds were not on disk.
         r = {"issue": i.id, "present": bool(out.get("present")), "evidence": out.get("evidence", ""), "reason": out.get("reason", "")}
         if i.doc2 and r["present"]:

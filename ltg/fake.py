@@ -258,7 +258,8 @@ class FakeModel:
         return {"results": [{"id": x["id"], "same": words(x["ledger"]) == words(x["document"]), "reason": ""} for x in p["pairs"]]}
 
     def _issue_verifier(self, p: dict) -> dict:
-        content = p["document"]["content"] + (p["second_document"]["content"] if "second_document" in p else "")
+        by_name = {d["filename"]: d["content"] for d in p["documents"]}
+        content = by_name[p["issue"]["document"]] + by_name.get(p["issue"].get("second_document"), "")
         lib = next((v for v in ISSUE_LIBRARY.values() if v["label"] == p["issue"]["label"]), {})
         terms = p["issue"].get("detect_terms") or lib.get("detect_terms", [])
         present = bool(terms) and all(t.lower() in content.lower() for t in terms)
