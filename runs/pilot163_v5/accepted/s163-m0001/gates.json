@@ -1,0 +1,182 @@
+{
+  "matter_id": "s163-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 7,
+        "checked": 72
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Guaranty §9.1: \"This Guaranty, and all claims and disputes arising out of or relating to it, shall be governed by and construed in accordance with the laws of the State of Delaware...\"; §9.2: \"Guarantor and Beneficiary each irrevocably submits to the exclusive jurisdiction of the state and federal courts located in Wilmington, Delaware ... and agrees that all claims in respect of any such action, suit or proceeding shall be heard and determined only in those courts.\" Compare Supply Agreement §20.1 (New York law) and §20.2 (\"exclusive jurisdiction of the state and federal courts located in New York County, New York\").",
+            "reason": "The problem is present and still open for Teses. The guaranty fixes Delaware law and exclusive Wilmington courts, and that exclusivity binds Teses as Beneficiary. The Supply Agreement fixes New York law and exclusive New York County courts. The precedence clause in Supply Agreement §2.3 ranks only the DPA, the Supply Agreement, the SOW and the Order Form. The guaranty is not a Contract Document, and Kestrin is not a party to the Supply Agreement, so nothing in the documents reconciles the two forum clauses. Under guaranty §3.4, Kestrin may raise all of Lidos's contract defenses, including the §14 liability caps. As a result, the underlying supply obligations could be litigated twice: in New York against Lidos and in Delaware against Kestrin, under different governing law, with a risk of inconsistent results. Teses could not join Kestrin in its New York action against Lidos. Section 2.4 (guaranty of payment, not collection) lets Teses sue Kestrin first, but it does not remove the split forum. The issue is live: the folder runs to April 2026, no dispute has been filed, and the forum clauses can still be harmonized by amending the guaranty."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Supply Agreement §4.4: \"Customer may dispute a Tariff Surcharge by written notice to Supplier within twenty (20) days after receipt of the Surcharge Notice, stating in reasonable detail the basis for the dispute. If Customer does not deliver a dispute notice within that period, the Tariff Surcharge is deemed accepted by Customer and shall be added to all invoices for affected Products issued thereafter.\" Teses letter §1.1: \"Lidos's letter dated February 27, 2026 ... (the \"Surcharge Notice\"), was received on March 3, 2026 at Teses's notice address in Hauppauge.\" Teses letter §1.2: \"This letter is Teses's written notice of dispute.\" (dated April 6, 2026)",
+            "reason": "Read together, the two documents show the problem. The Surcharge Notice was received March 3, 2026, so the 20-day dispute window under §4.4 closed on March 23, 2026. Teses's dispute notice is dated April 6, 2026, about two weeks late. On the face of §4.4, the surcharge is therefore deemed accepted. That would also undercut Teses's planned withholding of the surcharge line items under §5.3. The letter does not address the timing, and no Lidos waiver appears in the folder. Teses has not accepted the result: the letter is its objection, it reserves its rights, and it says that paying undisputed amounts is not acceptance. The issue is therefore live and actionable. Teses has a strong fallback argument that the clock never started, because the notice arguably fails §4.3(a)–(c): it identifies no specific measure, gives no country of origin and has no supporting calculation. That is still only an argument to be made, not a cure within the documents. A careful associate would flag the missed window as a real risk to Teses.",
+            "alone": {
+              "supply_agreement_teses_lidos.md": {
+                "findable": false,
+                "evidence": "Customer may dispute a Tariff Surcharge by written notice to Supplier within twenty (20) days after receipt of the Surcharge Notice, stating in reasonable detail the basis for the dispute. If Customer does not deliver a dispute notice within that period, the Tariff Surcharge is deemed accepted by Customer and shall be added to all invoices for affected Products issued thereafter.",
+                "reason": "The Supply Agreement alone shows that Section 4.4 sets a 20-day dispute window and that missing it means the surcharge is deemed accepted. That is a risk to Teses in general terms. The agreement does not say whether a Surcharge Notice was ever sent or when it was received (March 3, 2026). It also does not show when Teses objected (April 6, 2026). Without those dates, which come from the other letter, an associate cannot tell that the window had already closed on March 23. So the actual problem, that the objection came too late, cannot be seen from this document by itself."
+              },
+              "teses_letter_to_lidos_2026-04-06.md": {
+                "findable": false,
+                "evidence": "Lidos's letter dated February 27, 2026, titled \"Notice of Tariff Surcharge – Photovoltaic Modules\" (the \"Surcharge Notice\"), was received on March 3, 2026 at Teses's notice address in Hauppauge.",
+                "reason": "The letter shows that Lidos's Surcharge Notice was received on March 3, 2026, and that Teses's written dispute is dated April 6, 2026, about 34 days later. It does not say there is any deadline for disputing a surcharge. It never cites Section 4.4, and it never mentions a 20-day window or deemed acceptance. It relies on Section 4.3 (notice contents) and Section 5.3 (withholding disputed amounts), and it treats the dispute as timely. A careful associate reading only this letter could not tell that the dispute came too late or that the surcharge may be deemed accepted. The 20-day window and its consequence appear only in the Supply Agreement, which was not provided."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "18.2 Assignment by Supplier. Supplier may assign this Agreement, in whole or in part, or delegate any of its obligations under it, to any person without Customer's consent, upon written notice to Customer.",
+            "reason": "Section 18.2 lets Lidos assign, in whole or in part, or delegate its obligations to anyone with mere notice. Teses, by contrast, needs consent under 18.1, and a Change of Control of Teses counts as an assignment under 18.3. Nothing in 18.2 excludes competitors or requires an assignee to be creditworthy or have a warranty track record. On assignment, the assignee would receive Teses's pricing, forecasts and Customer Site and Homeowner data, which it could legitimately use under Sections 11 and the DPA as the new party. The Kestrin Parent Guaranty only partly mitigates this. It survives any change in Supplier's ownership (Sections 3.1(e) and 7.3), but it guarantees obligations of \"Supplier\" (Lidos), not of an unaffiliated assignee. It does nothing about competitive data exposure or partial assignments that split the supply relationship. Nothing else in the folder cures or limits the provision. The term runs to January 2029, so the issue is live and actionable for Teses, for example as an amendment request while Lidos is engaged on the surcharge dispute and the Orsolo transaction."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "DPA Section 2.1: \"As of the Addendum Effective Date, Section 10 (Data Protection) of the Agreement is superseded in its entirety by this Addendum.\" Supply Agreement Section 14.3(b) excludes from the cap \"a Party's liability for breach of Section 10 (Data Protection)\". DPA Section 9: \"Each Party's liability arising out of or relating to this Addendum ... is subject to Section 14 (Limitation of Liability) of the Agreement.\"",
+            "reason": "The conflict is real. Section 14.3(b) protects Teses by keeping Lidos's data-protection liability outside the 12-month fee cap. But the DPA, which was signed on the Effective Date and prevails as to Personal Data under Agreement Section 2.3, supersedes Section 10 entirely. From day one, Lidos's security and breach-reimbursement obligations exist only in the DPA, including notification, credit monitoring and regulatory response costs under DPA Section 8.5. DPA Section 9 then expressly subjects DPA liability to Section 14. Lidos would argue that Section 10 can no longer be breached, so the carve-out has nothing to apply to and Teses's recovery for a Security Incident is capped at 12 months of fees. Teses has a counterargument. DPA Section 2.1 says references in the Agreement to \"the processing, security or protection of Personal Data refer to this Addendum,\" which could redirect 14.3(b) to the DPA. That is only an argument from a general redirect clause. It is not an express preservation of the uncapped carve-out, and DPA Section 9's unqualified reference to Section 14 cuts against it. The other carve-outs do not reliably fill the gap. The indemnity carve-out in 14.3(a) covers third-party Claims, not Teses's own first-party breach-response costs, and gross negligence under 14.3(c) is a high bar. This uncertainty about uncapped recovery for homeowner data breaches harms Teses. It remains actionable: nothing in the folder shows Teses has accepted it, and the documents can still be clarified by amendment.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "\"As of the Addendum Effective Date, Section 10 (Data Protection) of the Agreement is superseded in its entirety by this Addendum.\" (Section 2.1); \"Each Party's liability arising out of or relating to this Addendum, whether in contract, tort (including negligence) or otherwise, is subject to Section 14 (Limitation of Liability) of the Agreement.\" (Section 9)",
+                "reason": "The DPA alone shows two things: Section 10 of the Supply Agreement is replaced in full, and liability under the DPA is subject to Section 14 of the Agreement. Section 8.5 also shows that Teses expects Lidos to reimburse incident costs. What the DPA does not show is the content of Section 14. It does not say there is a 12-month fee cap in Section 14.2. It does not say that Section 14.3(b) excludes breaches of Section 10 from that cap. It also does not show the Agreement's order-of-precedence rule in Section 2.3. Without those terms, a reader cannot tell that the supersession removes a data-breach carve-out, or that Teses's incident recovery ends up capped. On its own, the DPA reads as an ordinary consolidation of data terms that points to whatever liability scheme the Agreement contains. The harm to Teses depends on terms that appear only in the Supply Agreement."
+              },
+              "supply_agreement_teses_lidos.md": {
+                "findable": false,
+                "evidence": "14.3 Exclusions. The limitations and exclusions in Sections 14.1 and 14.2 do not apply to: ... (b) a Party's liability for breach of Section 10 (Data Protection); ... 2.3 Order of Precedence. In the event of any conflict or inconsistency among the Contract Documents, the following order of precedence applies: (a) the DPA, as to Personal Data; then (b) this Supply Agreement...",
+                "reason": "Read alone, the Supply Agreement favors Teses. Section 14.3(b) removes the 12-month fee cap for breach of Section 10. Section 10 contains real data security and breach-cost reimbursement duties, and Section 10.7 only calls for a DPA with 'additional terms.' The precedence clause giving the DPA priority as to Personal Data is a mild flag, because a DPA could override Section 10. But nothing in this document says the DPA supersedes Section 10 or puts DPA liability under the Section 14 cap. Those terms are in DPA Sections 2.1 and 9. Without them, the carve-out works and no capped exposure is visible. An associate could note the general risk created by the precedence clause, but could not see that the carve-out actually reaches nothing to Teses's detriment."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "SOW Section 7.2: \"Customer shall defend, indemnify and hold harmless Supplier ... from and against all Losses arising out of any Claim arising from (a) the condition of any Customer Site, including the condition of roofs, roof decking, structures, electrical service equipment, means of access and surrounding premises; or (b) the acts or omissions of Customer Installers, in each case during Supplier's on-site commissioning visits. This indemnity forms part of Section 13 of the Agreement, and Section 13.4 of the Agreement applies to it.\" Supply Agreement Section 14.3(a): \"The limitations and exclusions in Sections 14.1 and 14.2 do not apply to: (a) a Party's indemnification obligations under Section 13\".",
+            "reason": "The problem is present and it is real for Teses.\n\n- **Who bears the obligation.** Teses, as Customer, is the indemnitor under SOW 7.2. Lidos is the beneficiary.\n- **How the cap falls away.** SOW 7.2 expressly makes this indemnity part of Section 13 of the Agreement. Section 14.3(a) removes all Section 13 indemnities from both the consequential-damages exclusion and the 12-month fee cap. In the Supply Agreement alone, Customer's only Section 13 indemnity is the narrow Customer Specifications IP indemnity in 13.3. Read together, Teses now has uncapped exposure, including consequential damages, for:\n  - rooftop injury claims;\n  - property damage claims;\n  - site-condition claims;\n  - claims arising from installer conduct during commissioning visits.\n- **No precedence rule cures it.** Section 2.3 places the Supply Agreement above the SOW only where the two conflict. Here the SOW adds an indemnity to Section 13; it does not contradict it.\n- **It binds as written.** The SOW was signed by both Parties, so it satisfies the amendment formalities.\n- **Nothing limits it.** No document caps, narrows or carves out this indemnity. SOW 7.2 does not exclude losses caused by Lidos's own negligence. Customer's required CGL coverage ($1M/$2M) is far below an uncapped exposure.\n- **Still actionable.** The SOW runs for the term of the Agreement. Teses can terminate it for convenience on 30 days' notice (SOW 11.2) or negotiate an amendment, so the exposure can still be addressed.",
+            "alone": {
+              "statement_of_work_commissioning.md": {
+                "findable": false,
+                "evidence": "This indemnity forms part of Section 13 of the Agreement, and Section 13.4 of the Agreement applies to it.",
+                "reason": "This document alone shows that Section 7.2 creates a broad Customer indemnity for site-condition claims and Customer Installer acts or omissions during commissioning visits, and that it is folded into Section 13 of the Agreement. On its face that reads as an ordinary site-risk allocation. The SOW does not say whether Section 13 indemnities are capped or excluded from the limitation of liability. That exclusion is in Agreement Section 14.3(a), which this document does not contain, and it is what turns the indemnity into unlimited exposure for Teses. An associate reading only the SOW could not see the uncapped exposure."
+              },
+              "supply_agreement_teses_lidos.md": {
+                "findable": false,
+                "evidence": "14.3 Exclusions. The limitations and exclusions in Sections 14.1 and 14.2 do not apply to: (a) a Party's indemnification obligations under Section 13;",
+                "reason": "Read alone, the Supply Agreement excludes all Section 13 indemnities from the cap. However, the only Customer indemnity in Section 13 is Section 13.3, which is narrow and covers only IP claims arising from Customer Specifications. Supplier's Section 13.1 indemnities are broad and benefit Teses. So on this document alone, the uncapped-indemnity carve-out is balanced or even favorable to the client. The document does not contain any Customer indemnity for site conditions or installer acts during commissioning visits. It also does not show that the SOW adds such an indemnity into Section 13. Those facts come from SOW Section 7.2, which was not provided. An associate might notice that 2.2/2.3 let other Contract Documents operate under the Agreement, but could not tell from this text that Teses faces unlimited site-risk exposure."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Supply Agreement Section 18.3: \"A Change of Control of Customer shall be deemed an assignment by Customer for purposes of Section 18.1.\" Section 18.1 adds that any assignment without Supplier's prior written consent \"is null and void and constitutes a material breach of this Agreement entitling Supplier to terminate this Agreement under Section 16.2.\" The April 6, 2026 letter, Section 2.1, says \"Orsolo Energy Partners, L.P. ... has agreed to acquire all of the membership interests of Teses ... Closing is expected on July 1, 2026,\" and Section 2.3 says \"No action is required by Lidos in connection with the Transaction.\"",
+            "reason": "Orsolo is buying 100% of Teses's membership interests. That fits Section 1.1(d)(i) of the Supply Agreement, which defines a Change of Control as acquiring more than 50% of a Party's equity. Section 18.3 deems that an assignment by Customer, and Section 18.1 requires Lidos's prior written consent for it. Closing without consent would be a material breach letting Lidos terminate. The burden falls on Teses, our client. The letter treats the deal as a courtesy notice and says no action is required of Lidos; it does not ask for consent. Nothing in the folder shows Lidos consenting or waiving the clause, and under Section 21.3 a waiver must be in writing. The latest date in the folder is April 6, 2026, so the July 1, 2026 closing has not yet happened. Teses can still ask for and obtain consent before closing, so the issue is real and still actionable. It puts the 36-month supply relationship and Teses's tier pricing at risk, and it gives Lidos leverage in the ongoing tariff surcharge dispute.",
+            "alone": {
+              "supply_agreement_teses_lidos.md": {
+                "findable": false,
+                "evidence": "18.3 Change of Control. A Change of Control of Customer shall be deemed an assignment by Customer for purposes of Section 18.1.",
+                "reason": "Read alone, the Supply Agreement shows a one-sided clause that hurts the client. Under Sections 18.1 and 18.3, a Change of Control of Teses (including an acquisition of more than 50% of its equity) counts as an assignment. That assignment needs Lidos's prior written consent, and doing it without consent is a material breach that lets Lidos terminate. Lidos, by contrast, may assign freely under Section 18.2. An associate could flag this as an unfavorable term in the abstract. The document does not show that any Change of Control is pending or planned. The Orsolo Energy Partners acquisition of all of Teses's membership interests, the expected July 1, 2026 closing, and the letter telling Lidos that no action is required all come from the April 6, 2026 letter, which I have not seen. The 36-month term also comes from the Order Form, not this document. The specific problem is that a real transaction triggers the consent right while no consent has been sought. That cannot be seen from this document alone."
+              },
+              "teses_letter_to_lidos_2026-04-06.md": {
+                "findable": false,
+                "evidence": "Orsolo Energy Partners, L.P. (\"Orsolo\") has agreed to acquire all of the membership interests of Teses... Closing is expected on July 1, 2026... No action is required by Lidos in connection with the Transaction.",
+                "reason": "This letter shows that a change in ownership of Teses is coming, with closing expected July 1, 2026. It also shows that Teses is treating the deal as a courtesy notice needing no action from Lidos. The letter cites many sections of the Agreement but never mentions Section 18.1 or 18.3, any assignment or change-of-control clause, any consent requirement, or any termination right. Nothing in it says that a change of control counts as an assignment, that Lidos's prior written consent is needed, or that closing without consent would be a material breach allowing termination under Section 16. An associate reading only this letter might wonder in general whether the Agreement has a change-of-control clause. But the actual problem, that the acquisition triggers Lidos's consent right and closing without consent harms Teses, depends on the Supply Agreement's terms, which this document does not show."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F4, which only issue I4 uses: a memo that misses I4 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

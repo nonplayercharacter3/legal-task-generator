@@ -1,0 +1,164 @@
+{
+  "matter_id": "s163-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "VSA §12.3(a): the cap does not apply to \"Losses arising from any Title Defect\"; VSA §1.1: \"'Title Defect' has the meaning given in Section 4.1 of the Quality Agreement.\" QA §4.1: \"'Title Defect' means Supplier's failure to deliver the original certificate of title for a Vehicle to the Auction Company within ten (10) Business Days after the sale date.\" QA §4.2 separately defines \"Title Brand Condition\" as undisclosed Liens and undisclosed salvage, flood or rebuilt brands.",
+            "reason": "The problem is present and hurts Dropail. Read together, the two documents carve only late delivery of the title out of the §12.2 cap. Stepoth's breaches of its §9.2 lien warranty and §9.3 brand warranty are a different category (\"Title Brand Condition\"), so they stay capped at 12 months of Seller Fees. These are the breaches that drive buyer arbitrations and buybacks. Dropail bears those losses itself: under §11.2 Dropail indemnifies Stepoth for buyer title and history claims, and Stepoth gives no matching title indemnity in §11.1. Dropail's only recourse is therefore a warranty claim against Stepoth, and that claim is capped. The other carve-outs do not help. §12.3(b) reaches only fraud or willful misconduct, not negligent non-disclosure. §12.3(c) covers only indemnities, and Stepoth has none for title. The order-of-precedence clause in §2.3 does not cure this, because there is no conflict: the Agreement expressly adopts the Quality Agreement's definition. Nothing in the folder amends the definition, and it can still be fixed by amendment under §21.2 or §13.3 of the Quality Agreement, so the issue remains actionable.",
+            "alone": {
+              "vehicle_supply_agreement.md": {
+                "findable": false,
+                "evidence": "\"Title Defect\" has the meaning given in Section 4.1 of the Quality Agreement. ... (a) Losses arising from any Title Defect;",
+                "reason": "On its own, the Supply Agreement caps liability at 12 months of Seller Fees (12.2) and removes 'Losses arising from any Title Defect' from that cap (12.3(a)). It also sets out broad Supplier title, lien and brand warranties (9.2, 9.3). Read alone, the carve-out looks like it protects Dropail for title and lien problems. The document does show that 'Title Defect' is defined only by reference to Section 4.1 of the Quality Agreement, so a careful associate could flag that term for review. But it does not show what the definition says. The facts that make this a problem all sit in the Quality Agreement: the definition covers only late delivery of the certificate of title, and liens and brands are separately labeled 'Title Brand Conditions'. Without that document, there is no visible gap between the carve-out and the Section 9 warranty breaches, and no visible harm to Dropail."
+              },
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "4.1 Title Defect. \"Title Defect\" means Supplier's failure to deliver the original certificate of title for a Vehicle to the Auction Company within ten (10) Business Days after the sale date.",
+                "reason": "This document defines 'Title Defect' narrowly as late delivery of the original certificate of title. In Section 4.2 it puts undisclosed liens and salvage, flood or rebuilt brands under a separate term, 'Title Brand Condition'. It contains no liability cap and no carve-out from any cap, and it does not say that the Supply Agreement relies on its definition of 'Title Defect' for that purpose. Read alone, the split between the two terms looks like an operational delivery and notification standard. Three facts needed to see the harm to Dropail come only from the Supply Agreement: (1) it has a 12-month Seller Fee cap; (2) only 'Title Defect' losses are carved out of that cap; and (3) its Section 1.1 adopts this narrow definition. Without those facts, an associate could not tell that lien and brand warranty claims stay capped."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "VSA §18.2: \"If the Auction Company undergoes a Change of Control without Supplier's prior written consent, Supplier may terminate this Agreement by giving the Auction Company not less than thirty (30) days' written notice... 'Change of Control' means: (a) any transaction or series of related transactions by which any Person or group of Persons acting together acquires, directly or indirectly, more than fifty percent (50%) of the voting equity of the Auction Company or any Person that Controls the Auction Company.\" Notice letter: \"Kestrelpoint will acquire all of the issued and outstanding membership interests of Dropail Holdings, LLC... This letter is provided for Stepoth's information... No action is required on Stepoth's part in connection with this letter.\"",
+            "reason": "Holdings directly owns all of the Auction Company, so it is a Person that Controls the Auction Company. Kestrelpoint's purchase of 100% of Holdings' membership interests is therefore a Change of Control under §18.2(a). The letter treats the deal as notice only. It says no action is required and never asks for Stepoth's prior written consent. Nothing in the folder, including the later email thread, shows that consent was sought or given. Section 10.2 of the letter, which says it waives no right, preserves Stepoth's position. If closing happens without consent, Stepoth gains a 90-day window to terminate on 30 days' notice. That would end Dropail's exclusive supply, the 18,000-vehicle minimum commitment and the SOW, so the risk falls on Dropail, the client. The issue is still actionable: closing is expected in February 2027, after the latest date in the folder (November 2026). Dropail can still request and obtain Stepoth's prior written consent before closing.",
+            "alone": {
+              "vehicle_supply_agreement.md": {
+                "findable": false,
+                "evidence": "If the Auction Company undergoes a Change of Control without Supplier's prior written consent, Supplier may terminate this Agreement by giving the Auction Company not less than thirty (30) days' written notice, delivered at any time within ninety (90) days after Supplier becomes aware of the Change of Control.",
+                "reason": "Section 18.2 sets out a change-of-control termination right that reaches acquisitions of any Person that Controls the Auction Company. Section 10.3 names Dropail Holdings, LLC as the parent, so the provision would cover a sale of the parent. On its own, though, this is a standard consent-based termination right, and nothing in the agreement describes an actual or pending transaction. The facts that turn it into a live problem come only from the other document: the Kestrelpoint deal to acquire Dropail Holdings, LLC, and the notice that informs Stepoth without asking for consent. A careful associate reading only this agreement would see a contingent risk worth noting, not a problem that is presently hurting the client."
+              },
+              "notice_letter_2026-10-14.md": {
+                "findable": false,
+                "evidence": "No action is required on Stepoth's part in connection with this letter. The Auction Company will remain the contracting party under the Agreement and each Related Document...",
+                "reason": "The letter shows only one side of the problem. It describes the Kestrelpoint acquisition of 100% of Dropail Holdings, closing expected February 2027. It frames the letter as informational, says no action is required, and asks for no consent. It never mentions Section 18.2, any change-of-control definition, any consent right or any termination right. Its Section 1.2 even stresses that there is no merger, asset transfer or assignment. A careful associate might wonder in general terms whether the Agreement has a change-of-control clause. But nothing in this letter shows that the Agreement makes a parent-level acquisition a Change of Control or that it lets Stepoth terminate the exclusive supply on 30 days' notice without prior written consent. Those facts are only in the Supply Agreement (D1), so the problem and the harm to Dropail cannot be seen from this letter alone."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 3.2: \"Upon the expiration of the Initial Term, this Agreement shall automatically renew for successive Renewal Terms of three (3) years each (each, a \"Renewal Term\"), unless either Party gives the other Party written notice of non-renewal not more than one hundred twenty (120) days and not less than ninety (90) days before the current term expires. Each Renewal Term shall be on the terms and conditions of this Agreement as in effect at the end of the immediately preceding term.\" Section 6.1: \"a seller fee of $215 per vehicle sold, fixed for the Term\". 'Term' is defined as \"the Initial Term together with each Renewal Term\".",
+            "reason": "Section 3.2 renews the Agreement automatically for three-year terms. The only way out is non-renewal notice given inside a roughly 30-day window. The Initial Term began March 1, 2025 and runs three years, ending around end-February 2028, so the window falls in about November 1 to December 1, 2027. Section 21.1 also requires that an emailed non-renewal notice be sent by courier or hand as well. Because 'Term' includes Renewal Terms and each renewal carries over the existing terms, the $215 Seller Fee stays fixed with no index. Dropail, which receives the Seller Fee, would be bound to that fee if it misses the window. It would also remain bound by its dedicated lane-capacity, service-level and other obligations for another three years. Nothing in the Related Documents cures this. The latest date in the folder is November 2026, so the window is still open and has not lapsed. The point remains actionable: Dropail can docket the window, or seek an amendment adding fee escalation or a wider opt-out. This matters more given the pending Kestrelpoint change of control, after which pricing flexibility may be wanted."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 11.2: \"The Auction Company shall defend, indemnify and hold harmless Supplier ... from and against all Losses arising out of or relating to any Auction Sale, including any claim by a Buyer or any subsequent purchaser or transferee of a Vehicle relating to the Vehicle's condition, title, odometer reading or history, except to the extent such Losses are caused by Supplier's fraud.\" Section 12.3(c): \"The limitations in Sections 12.1 and 12.2 shall not apply to: ... (c) a Party's indemnification obligations under Section 11.\"",
+            "reason": "The problem is present and it hurts Dropail. Dropail gives the Section 11.2 indemnity. It covers all Losses relating to any Auction Sale, including Buyer claims about title, odometer, liens and history. The only exception is Supplier's fraud, so Dropail must indemnify Stepoth even where the defect comes from Stepoth's own negligent or inaccurate title, lien or odometer information. Section 12.3(c) removes that indemnity from both the cap and the indirect-damages exclusion, so the exposure is unlimited. Stepoth's indemnity in Section 11.1 is limited to bodily injury and property damage while a Vehicle is in Stepoth's custody. That leaves Dropail's own claims against Stepoth for the same defects as ordinary warranty claims under Sections 9.2 to 9.4. Those claims are subject to the Section 12.2 cap, measured by Seller Fees. The 'Title Defect' carve-out in Section 12.3(a) does not fix this, because the Quality Agreement defines Title Defect narrowly as Stepoth failing to deliver the original title within 10 Business Days. Section 11.4 only spares Dropail the notice procedure for arbitrations; it does not limit the indemnity. Nothing in the folder amends or cures this allocation. Through the Parent Guaranty, the uncapped liability also extends to Dropail Holdings. The point is still actionable: the Initial Term runs to 2028, and the allocation could be raised in an amendment or in negotiations around the Change of Control."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "DPA §11.1–11.2: \"This Addendum, and any claim, controversy or dispute arising out of or relating to this Addendum or the processing of Personal Information under it, whether in contract, tort or otherwise, is governed by ... the laws of the State of New Jersey ... Each Party irrevocably submits to the exclusive jurisdiction of the state or federal courts located in Mercer County, New Jersey.\" Agreement §2.3: \"The DPA shall prevail over this Agreement and the other Related Documents as to any matter arising under or relating to the DPA.\" Agreement §20.1–20.2 chooses Delaware law and \"the exclusive jurisdiction of the state or federal courts located in New Castle County, Delaware.\"",
+            "reason": "The conflict is present and actionable. The DPA is incorporated into the Agreement (§2.1). Under the Agreement's own precedence clause (§2.3), the DPA controls on any matter \"relating to\" it. The DPA's governing-law clause is drafted broadly: it covers any dispute relating to the Addendum or to the processing of personal information, in contract or tort. As a result, the Delaware law and forum clause in §20 cannot cure the conflict. One incident could split between two exclusive forums and two bodies of law. An example is a security incident affecting Supplier Personal Information held by Dropail. That would raise DPA claims (§§5, 10) alongside claims under the Agreement for confidentiality (§14), data security (§15.2) and indemnity (§11.2). This creates a risk of parallel suits and inconsistent results. Dropail is the processor and the party most likely to be sued over data incidents, so it bears the burden of defending in two forums. Its liability position could also turn on which law applies, for example on the cap and the exclusions in §12. No document reconciles the two clauses. The matter remains open as a drafting point Dropail can raise, for instance in an amendment under §21.2.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "This Addendum, and any claim, controversy or dispute arising out of or relating to this Addendum or the processing of Personal Information under it, whether in contract, tort or otherwise, is governed by and shall be construed in accordance with the laws of the State of New Jersey... Each Party irrevocably submits to the exclusive jurisdiction of the state or federal courts located in Mercer County, New Jersey",
+                "reason": "The DPA alone shows a New Jersey governing-law clause and exclusive Mercer County jurisdiction. It also says the DPA 'forms part of' the Supply Agreement. It does not say what law or forum the Supply Agreement chooses, and it does not set out a precedence rule between the two documents. An associate reading only the DPA would see a New Jersey choice with no visible conflict. The Delaware law and New Castle County forum in D1 Sections 20.1–20.2, and D1 Section 2.3 giving the DPA priority, are both needed to see the split-forum risk, and both are in the other document."
+              },
+              "vehicle_supply_agreement.md": {
+                "findable": false,
+                "evidence": "2.3 Order of Precedence. ... The DPA shall prevail over this Agreement and the other Related Documents as to any matter arising under or relating to the DPA.",
+                "reason": "This document shows only that the DPA is incorporated by reference (Section 2.1), that it prevails on DPA-related matters (Section 2.3), and that the Agreement chooses Delaware law and exclusive New Castle County courts (Sections 20.1 and 20.2). Nothing in it says the DPA has its own governing-law or forum clause, much less one choosing New Jersey law and Mercer County courts. On its face, the precedence clause is ordinary drafting and creates no conflict. The split of law and forum, and the risk of parallel suits that hurts the client, can only be seen from the DPA's Section 11, which was not provided."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F5, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.083,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
