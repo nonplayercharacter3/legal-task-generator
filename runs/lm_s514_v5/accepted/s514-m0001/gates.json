@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "train",
-  "solver_pass_rate": null,
-  "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "solver_pass_rate": 0.0,
+  "unsolved": true,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 0,
+      "pass_rate": 0.0
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -174,8 +188,79 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 0.0,
+        "unsolved": true,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 0,
+            "pass_rate": 0.0
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C6"
+              ],
+              "steps": 48,
+              "files_opened": [
+                "01_master_services_agreement.md",
+                "02_order_form.md",
+                "03_term_sheet.md",
+                "04_service_level_schedule.md",
+                "05_amendment_no_1.md",
+                "06_statement_of_work_data_migration.md",
+                "07_data_processing_addendum.md",
+                "08_side_letter.md",
+                "09_mutual_nda.md",
+                "10_vendor_security_questionnaire.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C5",
+                "C6"
+              ],
+              "steps": 48,
+              "files_opened": [
+                "01_master_services_agreement.md",
+                "02_order_form.md",
+                "03_term_sheet.md",
+                "04_service_level_schedule.md",
+                "05_amendment_no_1.md",
+                "06_statement_of_work_data_migration.md",
+                "07_data_processing_addendum.md",
+                "08_side_letter.md",
+                "09_mutual_nda.md",
+                "10_vendor_security_questionnaire.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C6"
+              ],
+              "steps": 50,
+              "files_opened": [
+                "01_master_services_agreement.md",
+                "02_order_form.md",
+                "03_term_sheet.md",
+                "04_service_level_schedule.md",
+                "05_amendment_no_1.md",
+                "06_statement_of_work_data_migration.md",
+                "07_data_processing_addendum.md",
+                "08_side_letter.md",
+                "09_mutual_nda.md",
+                "10_vendor_security_questionnaire.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
