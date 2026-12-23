@@ -26,8 +26,14 @@ Last updated: 2026-12-23 08:45, autopilot iteration 116.
 - **PR #105** (prompt cache, answer writer): merged 2026-12-23 (8ae18d1). Batches started after that use it; A and B do not.
 - **PR #106** (gold memo header): the export filter is safe now; its one `ANSWER_WRITER` line changes v5's gold, so
   merge after M5 reaches 250. Rebuild any handoff export after the merge (168 of 177 gold memos had `[Associate]`).
-- **PR #107** (issue verifier and drafter laid out for the cache; now based on `main`): **do not merge before 250, and not
-  before Sirui She has read the two flipped verdicts in its description.** Not neutral: 74 of 76 verdicts as stored.
+- **PR #107** (issue verifier and drafter laid out for the cache): **merged 2026-12-23 (3aaa1f7) on Sirui She's word**, before
+  250: she read the two flipped verdicts (s114-m0002 I2, s141-m0002 I2) and found both sound. Not neutral (74 of 76
+  verdicts as stored) and the 3-matter round was not run, so read the `issue_check` rejections and the drafter's
+  output of the first seeds generated after the merge. Batches restarted after it use the new layout.
+- **PR #108** (free checks before paid calls: leaky file names rejected before drafting, detect terms and parties
+  before any verifier call): merged 2026-12-23 (064cdaf). `issue_check` details may now carry `not_verified`.
+- **PR #109** (M6: `ltg export --format solver`, thinking off in training, no silent drop over SEQ): open. Fit test 4
+  ran out of memory at 82k and 98k tokens on one A100 (not conclusive, see the PR comment); v5 reaches 91.2k tokens.
 - **M6 arm A, new finding (real Qwen tokenizer, 177 v5 tasks):** 76 exceed `train_sft.py`'s 64k cap (median 60.5k,
   p90 76.1k, max 84.9k), 35 of them unsolved, so arm A as planned would train on about 57% of v5 and lose the longest
   tasks. Over 80k: 5. Before arm A: run the fit test at about 86k tokens; if it does not fit one A100, ask Sirui She.
