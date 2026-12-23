@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-23 04:10, autopilot iteration 115.
+Last updated: 2026-12-23 08:45, autopilot iteration 116.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -61,14 +61,14 @@ agent. Full definition of done: PROMPT.md.
 
 ## Running jobs
 - **RUNNING: batch A, seeds 157-164, `--no-label`** (PID 40848, started 2026-12-22 18:28, log
-  `runs/batch_v5_s157-164.log`), main checkout, commits to `main`. At 04:06: seeds 157-160 done (10 of 12), 161 running. Expected end: 2026-12-23 evening (the 5-hour limit cost 00:30-03:42 or more).
+  `runs/batch_v5_s157-164.log`), main checkout, commits to `main`. At 08:43: seeds 157-160 done (10 of 12), 161 resumed after the 5-hour limit (04:28-08:42). Expected end: 2026-12-24.
 - **RUNNING: batch B, seeds 165-172, `--no-label`** (PID 40880, started 18:28, log
-  `~/Projects/ltg-batch2/runs/batch_v5_s165-172.log`), branch `batch/v5-s165-172`, PR #103. 165-167 done (9 of 9), 168 running. Same expected end.
-- **RUNNING: labels and referee for the lab mate's 508-515** (PID 41406, started 18:29, log
-  `runs/label_lm_s508-515.log`, lock `runs/.batch-label.lock`): the 13 tasks the earlier run left pending. It is `ltg batch`, so
-  it waits out usage limits and commits by itself. It waited out the usage limit and resumed at 03:42; 508, 511 and 512 are committed. The modified
-  `runs/lm_s513_v5` to `lm_s515_v5` files in the checkout are its live output: leave them alone. Expected end: 2026-12-23 morning.
-- (ended) Batch 149-156, exit 0, 18:16: 20 of 24 accepted, not labelled yet (Next 1).
+  `~/Projects/ltg-batch2/runs/batch_v5_s165-172.log`), branch `batch/v5-s165-172`, PR #103. 165-168 done (10 of 12), 169 resumed at 08:42. Same expected end.
+- **RUNNING: labels and referee for 149-156 (20 tasks)** (PID 97243, started 2026-12-23 08:43, log
+  `runs/label_v5_s149-156.log`, lock `runs/.batch-label.lock`). It commits by itself; modified `runs/pilot149_v5` to
+  `pilot156_v5` files in the checkout are its live output: leave them alone. Expected end: 2026-12-23 afternoon or
+  evening (a guess; depends on usage limits and the battery).
+- (ended) Labels for the lab mate's 508-515, exit 0, 08:43: 19 of 19 labelled (0.00: 6, 0.33: 8, 0.67: 3, 1.00: 2).
 - **s122-m0003 and s127-m0003 have no referee verdict** (Opus's safeguards refuse their referee prompt; PR #96 caches it
   as `refused`). Their criteria stay as labelled; not rephrasing around it.
 - **M6 (b) stopped, not running.** Try 6 got an A100 at 2026-12-14 00:10 after about 40 h Pending (so the cluster can
@@ -91,17 +91,7 @@ agent. Full definition of done: PROMPT.md.
   `issue_check`, two-document issues findable from one document (with s141-m0002, 4 in the last 48 matters: the class
   is growing; if batches A and B add more, tighten the ledger writer after M5, not midway through v5). s152-m0001
   `ledger_schema`: an issue contradicts a fact in its own document (4th case).
-- Seeds 141-148 (2 rejections, read 2026-12-22): s146-m0001 `issue_check`, FALSE: the Order Form defines Final
-  Acceptance as planned, but with 13 words inside the detect term and the matcher allowed 4; fixed by PR #99 (59971f0,
-  now 15). s141-m0002 `issue_check`, correct: I2 (change of control in the TSA) is findable from the TSA alone, the
-  2026-11-17 two-document class. No `consistency` rejection in 24 matters, so the PR #98 drafter rule seems to work.
-- Seeds 133-138 (3 rejections, read 2026-12-20): s133-m0003 and s134-m0003 `consistency`, correct by rule: a
-  supporting document added items to a defined list fact (Facilities "together with the loading docks ..."; Products
-  "together with related options, accessories ..."). 4th case of the class (s112-m0001, s512-m0002): fixed by drafter
-  rule PR #98 (a5461df, from seed 141). s137-m0002 `leak_check`: ledger writer named a file
-  `closing_side_letter_lease_guarantee.md`, holding I4's detect term "Lease Guarantee"; 2nd case with s115-m0001;
-  prompt already forbids it; if a 3rd: check filenames against detect terms in `validate_ledger` with a ledger retry.
-- Older rejections (seeds 110-124) are in LOG.md, iteration 113. Classes still open, each to fix only if it grows:
+- Older rejections are in LOG.md (seeds 110-124: iteration 113; 133-148: iteration 116). Classes still open, each to fix only if it grows:
   `ledger_schema` issues contradicting facts in their own document (3 of about 80); a filename holding a detect term
   (2 cases); a gold failing a format criterion on an aside (s110-m0001, 1 case).
 
@@ -110,20 +100,21 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. When the 508-515 label run ends: check its log and that all 19 are labelled, then label 149-156 (20 tasks) with
-   `ltg batch --config configs/pilot_generate_v5.toml --seeds 149-156 --out-pattern "runs/pilot{seed}_v5" --label-config
-   configs/pilot_nrp_solver.toml --referee-config configs/pilot_generate_v5.toml --label-parallel 3 --retry-wait 5 --lock
-   runs/.batch-label.lock --author ...` (finished seeds are not regenerated). It runs beside batches A and B. Then
-   157-172 the same way once committed, and the lab mate's 516-523 once PR #101 is complete and merged.
+2. When the 149-156 label run ends: check its log and that all 20 are labelled. Then label 157-164 with the same command
+   and new `--seeds` once batch A has ended (`ltg batch --config configs/pilot_generate_v5.toml --seeds 157-164
+   --out-pattern "runs/pilot{seed}_v5" --label-config configs/pilot_nrp_solver.toml --referee-config
+   configs/pilot_generate_v5.toml --label-parallel 3 --retry-wait 5 --lock runs/.batch-label.lock --author ...`), then
+   165-172 once #103 is merged and its run files copied, and the lab mate's 516-523 once #101 is complete and merged.
+   If #101 is merged before batch A ends, label 516-523 first.
    M6 (b) chunk 1 goes in when nothing else is running, if an A100 comes within about 3 h.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
    v5 train tasks, so after M5).
-4. Lab mate: seeds 516-523 running since 2026-12-22 16:08 (516-522 in PR #101, 18 of 21; 523 not in at 04:09).
+4. Lab mate: seeds 516-523 running since 2026-12-22 16:08 (516-522 in PR #101, 18 of 21; 523 not in at 08:41).
    Rejections read. Merge #101 when seed 523 is in, then label 516-523.
 
 ## Needs Sirui
-- **#71 reopened 2026-12-22 18:35: laptop on battery with three jobs running (70%, about 7 h left at 04:09 on 2026-12-23).** Charger in, lid open.
+- **#71 reopened 2026-12-22 18:35: laptop on battery with three jobs running (37%, about 4 h 40 min left at 08:41 on 2026-12-23, so it runs out around 13:00; commented on the issue).** Charger in, lid open.
   Close it once `pmset -g batt` says AC.
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - #56 closed 2026-12-03: batches now resume by themselves after the laptop sleeps (PR #60); lid open still saves hours.
@@ -137,26 +128,12 @@ agent. Full definition of done: PROMPT.md.
 - 2026-12-22: `referee_audit.py --drop` skips tasks without labels (PR #102). The earlier 508-515 run hit the usage
   limit; its referee then judged 13 unlabelled tasks without memos and cut 7 rubrics. Those rubrics were restored
   before anything was committed, and the 13 verdicts are redone after labelling.
-- 2026-12-20: drafter rule against added items in list facts (PR #98) after 4 correct-but-wasted `consistency`
-  rejections; prompt only, tightens the existing "exactly as given" rule, so v5 stays the evaluated version.
-- 2026-12-19: label retries reuse finished solver attempts (PR #97): attempts are independent draws, so keeping
-  the ones that finished does not bias the label, and a timeout no longer costs a whole task's hour.
-- 2026-12-15 (Sirui She): PR #89: generation never waits for labels, and `--label-parallel 2` labels two seeds at once
-  (2 x concurrency 2 = 4 tasks, under NRP's 8). After #88 alone, seed 114 waited an hour (12:37-13:39) on seed 112's
-  one-task relabel. Labelling also calls the Opus judge, but lightly; generation stays the one heavy Opus job.
-- 2026-12-15 (Sirui She): speed up M5. (1) PR #88: `ltg batch` labels a seed while the next one generates (labelling
-  took about 75% of a seed's time, Opus idle); still one heavy Opus job, since labelling runs Qwen. (2) Batches from
-  seed 117 pass `--retry-wait 5` (the 30-minute wait after NRP timeouts cost 30 to 90 min in 3 of seeds 109-112).
-  Expected: about 1 to 1.5 h per seed instead of 2.5 to 3, so M5 in about a week instead of two.
-- 2026-12-14: lab mate's order changed from labelling v2 seeds 500-507 (no reply since 2026-11-23, and v2 tasks do
-  not count toward the 250) to a v5 batch, seeds 508-515, `--no-label`; we label and referee his tasks.
-- 2026-12-14: length-matched all-pass computed exactly (math.comb), not by 20,000 draws (which moved about a point by seed).
 - 2026-12-13 (Sirui She, #77 option A): level 3 all-pass is read length-matched; v5 passes M4; no v6.
 - 2026-12-11: M6 (b)+(c) base = M3's tag `s1` LAB scores (NRP qwen3-small is the pod's checkpoint; same harness,
   reasoning low, judge); only the adapter is run, saving about 1,750 Opus calls. Re-run the base on the pod only if
   the adapter's change is borderline.
 - Decisions from 2026-11-17 to 2026-11-29: moved to LOG.md (iteration 97).
-- Decisions from 2026-12-03 to 2026-12-08: moved to LOG.md (iteration 114).
+- Decisions from 2026-12-03 to 2026-12-08: moved to LOG.md (iteration 114); 2026-12-14 to 2026-12-20: iteration 116.
 
 ## Lab mate
 - GitHub `aarushnarayanan`, collaborator since 2026-11-17. Work order: **body of issue #36** (assigned to him),

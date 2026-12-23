@@ -1110,3 +1110,37 @@ Decisions moved from STATE.md (2026-12-03 to 2026-12-08):
 - Read the 6 new rejections (STATE.md, watch list): 5 correct, s516-m0003 open because its documents
   are not in the repo.
 - Counts at 04:09: `main` 178 accepted v5 tasks, plus 9 on #103 and 18 on #101.
+
+## 2026-12-23 08:45, iteration 116
+
+- The 5-hour limit stopped all three jobs from about 04:28 to 08:42; all resumed by themselves.
+- Lab mate's 508-515: label run ended, exit 0, 19 of 19 labelled (0.00: 6, 0.33: 8, 0.67: 3, 1.00: 2).
+- Started the 149-156 label run (PID 97243, 20 tasks). v5 on `main`: 178 accepted at the last count (04:09).
+- Laptop on battery at 37%, about 4 h 40 min left: commented on #71 with the deadline.
+- PR #101 still lacks seed 523; #103 has 165-168. Nothing to merge.
+
+Moved from STATE.md (rejections of seeds 133-148, decisions 2026-12-14 to 2026-12-20):
+- Seeds 141-148 (2 rejections, read 2026-12-22): s146-m0001 `issue_check`, FALSE: the Order Form defines Final
+  Acceptance as planned, but with 13 words inside the detect term and the matcher allowed 4; fixed by PR #99 (59971f0,
+  now 15). s141-m0002 `issue_check`, correct: I2 (change of control in the TSA) is findable from the TSA alone, the
+  2026-11-17 two-document class. No `consistency` rejection in 24 matters, so the PR #98 drafter rule seems to work.
+- Seeds 133-138 (3 rejections, read 2026-12-20): s133-m0003 and s134-m0003 `consistency`, correct by rule: a
+  supporting document added items to a defined list fact (Facilities "together with the loading docks ..."; Products
+  "together with related options, accessories ..."). 4th case of the class (s112-m0001, s512-m0002): fixed by drafter
+  rule PR #98 (a5461df, from seed 141). s137-m0002 `leak_check`: ledger writer named a file
+  `closing_side_letter_lease_guarantee.md`, holding I4's detect term "Lease Guarantee"; 2nd case with s115-m0001;
+  prompt already forbids it; if a 3rd: check filenames against detect terms in `validate_ledger` with a ledger retry.
+- 2026-12-20: drafter rule against added items in list facts (PR #98) after 4 correct-but-wasted `consistency`
+  rejections; prompt only, tightens the existing "exactly as given" rule, so v5 stays the evaluated version.
+- 2026-12-19: label retries reuse finished solver attempts (PR #97): attempts are independent draws, so keeping
+  the ones that finished does not bias the label, and a timeout no longer costs a whole task's hour.
+- 2026-12-15 (Sirui She): PR #89: generation never waits for labels, and `--label-parallel 2` labels two seeds at once
+  (2 x concurrency 2 = 4 tasks, under NRP's 8). After #88 alone, seed 114 waited an hour (12:37-13:39) on seed 112's
+  one-task relabel. Labelling also calls the Opus judge, but lightly; generation stays the one heavy Opus job.
+- 2026-12-15 (Sirui She): speed up M5. (1) PR #88: `ltg batch` labels a seed while the next one generates (labelling
+  took about 75% of a seed's time, Opus idle); still one heavy Opus job, since labelling runs Qwen. (2) Batches from
+  seed 117 pass `--retry-wait 5` (the 30-minute wait after NRP timeouts cost 30 to 90 min in 3 of seeds 109-112).
+  Expected: about 1 to 1.5 h per seed instead of 2.5 to 3, so M5 in about a week instead of two.
+- 2026-12-14: lab mate's order changed from labelling v2 seeds 500-507 (no reply since 2026-11-23, and v2 tasks do
+  not count toward the 250) to a v5 batch, seeds 508-515, `--no-label`; we label and referee his tasks.
+- 2026-12-14: length-matched all-pass computed exactly (math.comb), not by 20,000 draws (which moved about a point by seed).
