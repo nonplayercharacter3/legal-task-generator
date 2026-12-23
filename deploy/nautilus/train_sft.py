@@ -10,10 +10,12 @@ checkpointing, batch 1; plain mode fits 32k tokens on one A100 80GB, OFFLOAD=1 (
 import contextlib, glob, json, os, random, time
 import bitsandbytes, torch, torch.nn.functional as F, transformers
 from peft import LoraConfig, PeftModel, get_peft_model
+from torch.utils.checkpoint import checkpoint
 
 MODEL, DATA, OUT = os.environ["MODEL"], os.environ["DATA"], os.environ["OUT"]
 SEQ, EPOCHS, ACCUM, LR = int(os.environ["SEQ"]), int(os.environ["EPOCHS"]), int(os.environ["ACCUM"]), float(os.environ["LR"])
 OFFLOAD = os.environ.get("OFFLOAD") == "1"
+CHUNK = 2048  # memo tokens per piece of the loss
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -84,8 +86,13 @@ opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=L
 
 def memo_loss(r):
     ids = torch.tensor([r["ids"]], device="cuda")
-    logits = model(input_ids=ids, logits_to_keep=r["memo"] + 1, use_cache=False).logits[:, :-1].float()
-    return F.cross_entropy(logits.reshape(-1, logits.size(-1)), ids[:, -r["memo"]:].reshape(-1))
+    # The memo's float32 logits over the 248k vocabulary took 7.6 GiB in one piece (fit test 4, out of memory), so the
+    # loss runs in chunks that are recomputed in backward. fit-test.yaml checks it equals the one-piece loss.
+    base = model.get_base_model()  # LoRA layers sit inside it
+    hidden = base.model(input_ids=ids, use_cache=False).last_hidden_state[0, -r["memo"] - 1:-1]
+    part = lambda h, y: F.cross_entropy(base.lm_head(h).float(), y, reduction="sum")
+    return sum(checkpoint(part, h, y, use_reentrant=False)
+               for h, y in zip(hidden.split(CHUNK), ids[0, -r["memo"]:].split(CHUNK))) / r["memo"]
 
 
 def offload():
