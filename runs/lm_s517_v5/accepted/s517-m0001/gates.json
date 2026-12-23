@@ -1,0 +1,162 @@
+{
+  "matter_id": "s517-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 9.1(b): \"The obligations of Seller under Sections 9.2(b), 9.2(c) and 9.2(d) shall survive until the General Survival Date.\" Section 1.1: \"'General Survival Date' means the date that is 12 months after the Closing Date.\" Section 9.2(c) covers \"any Pre-Closing Product Liability Claims,\" defined as claims \"whether such Action is asserted before or after the Closing.\"\n\nRelevant Section 9.1(c): \"any claim asserted ... in writing ... prior to the expiration of the applicable survival period shall not thereafter be barred.\"",
+            "reason": "The problem is present and it hurts Buyer. Seller gives the Section 9.2(c) indemnity, and Buyer is the indemnitee, so the short survival period limits Buyer's own protection. Section 9.1(b) cuts the product-liability special indemnity off 12 months after Closing. Orthopedic implant failures (loosening, fracture, dislocation) usually appear years after implantation, so most covered claims will arise after that date.\n\nSection 9.1(c) does not cure this. It only preserves claims noticed before expiry, and a claim that has not yet arisen cannot be noticed. Nothing else in the SPA extends the period. The Seller Note's set-off and withholding rights depend on Article IX claims and so add nothing. The TSA also adds nothing, and its Section 8.2 points the other way, with Recipient indemnifying Provider.\n\nThe risk is concrete. Schedule Supplement No. 1 reports an estimated 1,172 recalled Aurex shells already implanted, and claims from those would largely surface after the 12-month window.\n\nThe issue is still actionable. Closing is targeted for January 7, 2027 and had not occurred as of the latest dated document (December 21, 2026). Buyer's September 25, 2026 letter expressly reserves its 9.2(c) rights. Buyer can still seek an amendment extending survival for 9.2(c) to at least the statute of limitations."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "TSA Section 8.2: \"Recipient shall indemnify, defend and hold harmless Provider and its Affiliates ... from and against any and all Losses incurred by any Provider Indemnitee arising out of or relating to the Services or Recipient's use or receipt of the Services. This includes any Losses arising out of or relating to: (a) the sterilization, storage, handling, shipment or distribution of any Company Product; (b) the receipt, investigation, evaluation or reporting of any Complaint; or (c) any Action by a patient, surgeon, hospital, distributor, payor or Governmental Authority relating to any Company Product. Recipient has no obligation under this Section 8.2 to the extent a Loss is finally determined to have resulted from the gross negligence or willful misconduct of a Provider Indemnitee. The obligations of Recipient under this Section 8.2 shall not be subject to Section 8.4 or to any other limitation on liability set forth in this Agreement.\"",
+            "reason": "The problem is present and hurts the client. The indemnitor is the Company (Recipient), which Buyer will own after Closing. It must indemnify Seller (Provider) for all Losses tied to the Services, including Seller's own ordinary negligence in sterilization, warehousing and complaint handling. The only carve-out is Provider's gross negligence or willful misconduct. Recipient's obligation is expressly excluded from any cap.\n\nBy contrast, Section 8.4 caps Provider's total liability at fees paid and excludes consequential damages. Provider's own indemnity in Section 8.1 covers only gross negligence or willful misconduct.\n\nNothing in the folder cures this:\n- SPA Section 9.5 caps only Buyer's SPA Section 9.3 obligations, not the TSA.\n- SPA Section 9.2(c) covers only Pre-Closing Product Liability Claims, so it does not reach losses from post-Closing Services.\n- SPA Section 11.9 says each Ancillary Agreement controls the services it covers, so the TSA terms govern.\n\nThe issue is still actionable. The email thread (latest date December 21, 2026) shows Closing is set for January 7, 2027. The TSA signature pages are held in escrow and have not been released, so Buyer can still renegotiate Section 8.2 before Closing."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "IP Assignment Agreement §1.1: \"'Business' means the design, manufacture and sale of hip and knee joint reconstruction implants.\" and \"'Assigned IP' means all Intellectual Property owned or purported to be owned by Assignor or any of its Affiliates (other than Assignee) as of the Effective Date that is used or held for use in the Business.\" SPA §1.1: \"'Business' means the design, manufacture and sale of orthopedic implants, including joint reconstruction, spinal fusion and trauma fixation products.\" SPA §11.9: \"The Purchase Agreement controls over the Ancillary Agreements, except each Ancillary Agreement controls the conveyance it covers.\"",
+            "reason": "The IP Assignment Agreement is the only instrument that moves Seller-held IP to the Company, and it uses its own narrower definition of 'Business' (hip and knee only). Section 2.1 therefore conveys only Seller-held IP used in hip and knee implants. The Company also sells the Varan spinal fusion and Corrin trauma fixation lines (Disclosure Schedule §4.15(b)). Any Seller-held patents, know-how or regulatory files for those lines fall outside 'Assigned IP'. SPA §11.9 makes the Ancillary Agreement control the conveyance it covers, so the broader SPA definition does not widen the assignment. This is not a scoped definition being read into another document; the gap comes from what each document conveys and what each one backstops. The SPA has no separate covenant to transfer other Business IP. Its §4.12 representation covers only Company-owned IP. Meanwhile the Intercompany Trademark and Technology License, the Company's existing access to Seller IP, terminates at Closing under Recital B and SPA §6.10. The Company would therefore lose rights to Seller-held spinal and trauma IP, which hurts Buyer, the client. Closing is set for January 7, 2027 and the IP Assignment is still unsigned and held in escrow, so Buyer can still fix the definition before Closing.",
+            "alone": {
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business\" means the design, manufacture and sale of hip and knee joint reconstruction implants.",
+                "reason": "This document limits 'Business' to hip and knee joint reconstruction implants and assigns only Seller-held IP 'used or held for use in the Business.' Nothing in it suggests the Company also has spinal fusion or trauma fixation product lines. Schedule A lists only hip and knee patents, so it is consistent with the narrow definition. Section 1.1 says undefined capitalized terms take their Purchase Agreement meanings, but 'Business' is defined here, so that sentence shows no conflict on its own. Three things needed to see the gap appear only in the SPA: (i) its broader 'Business' definition covering spine and trauma, (ii) Section 11.9 making the Ancillary Agreement control the conveyance, and (iii) the lack of any separate transfer covenant or IP representation covering that IP. Read alone, the definition looks ordinary, and an associate could not tell that the spinal and trauma IP is left out to the Buyer's detriment."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"The Purchase Agreement controls over the Ancillary Agreements, except each Ancillary Agreement controls the conveyance or services it covers.\" (Section 11.9); \"'Business' means the design, manufacture and sale of orthopedic implants, including joint reconstruction, spinal fusion and trauma fixation products.\" (Section 1.1)",
+                "reason": "The SPA alone shows several things. 'Business' is defined broadly to cover joint reconstruction, spinal fusion and trauma fixation. Seller-held IP reaches the Company through a separate IP Assignment Agreement (Section 3.2(a)(iii)). Section 11.9 makes each Ancillary Agreement control the conveyance it covers. Section 4.12 represents only on Company-owned IP, and there is no standalone SPA covenant to transfer Seller-held Business IP. A careful associate could therefore see a structural dependency: what Seller IP is conveyed turns entirely on the ancillary document. That is only a general diligence point, not the problem itself. The actual defect is that the IP Assignment Agreement defines 'Business' as limited to hip and knee joint reconstruction, so Seller-held spinal and trauma IP is not conveyed. That definition exists only in the IP Assignment Agreement, which I have not been given. On its own terms, the SPA's broad 'Business' definition favors the Buyer, so the SPA alone does not show the mismatch or any resulting harm to the client."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SPA §6.6: \"If Buyer does not deliver such written notice of termination within ten (10) Business Days after delivery of such Schedule Supplement, Buyer shall be deemed to have waived (a) its right to terminate this Agreement under Section 10.1 with respect to such matter and (b) its right to indemnification under Section 9.2(a) with respect to such matter, and the Disclosure Schedule shall be deemed amended by such Schedule Supplement for all purposes of this Agreement, including for purposes of Section 7.2(a) and Article IX.\" Schedule Supplement No. 1: \"This Schedule Supplement No. 1 was delivered to Buyer on September 1, 2026, by Seller under Section 6.6 of the Agreement.\"",
+            "reason": "The problem is present and still actionable for Buyer. Supplement No. 1 was delivered on Tuesday, September 1, 2026. Counting ten Business Days and excluding Labor Day (September 7, a New York bank holiday), Buyer's window to terminate closed on September 16, 2026. Buyer sent no termination notice. Its letter of September 25 is expressly not a termination and came after the window had closed. Under §6.6 that silence means Buyer is deemed to have waived: (a) its §10.1 termination right for the Aurex recall; and (b) its §9.2(a) indemnity for that matter. The Disclosure Schedule is also deemed amended for §7.2(a) and Article IX. This is serious for Buyer: rep-breach indemnity is lost for $2.4–3.1M or more of recall costs, the inventory write-off and the related liabilities. The letter's reliance on §11.7 (waivers must be in writing) does not cure the problem, because §11.7 itself carves out \"except as provided in Section 6.6.\" Buyer may argue the matter did not \"first aris[e] after the date hereof\" (the defect dates from February–May 2026), so §6.6 does not apply. That is only a contested argument; nothing in the documents removes the risk. Buyer has not accepted the result: its letter objects, reserves rights, and says continued performance is without prejudice. Closing is set for January 7, 2027, after the latest date in the folder (December 21, 2026). Buyer can therefore still deal with the point before Closing, for example by a written amendment or a special indemnity in exchange for proceeding. The §9.2(c) product-liability indemnity is not affected by the waiver, but it does not cover the lost §9.2(a) rights.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver such written notice of termination within ten (10) Business Days after delivery of such Schedule Supplement, Buyer shall be deemed to have waived (a) its right to terminate this Agreement under Section 10.1 with respect to such matter and (b) its right to indemnification under Section 9.2(a) with respect to such matter, and the Disclosure Schedule shall be deemed amended by such Schedule Supplement for all purposes of this Agreement, including for purposes of Section 7.2(a) and Article IX.",
+                "reason": "The SPA alone shows that Section 6.6 is a harsh deemed-waiver mechanism that works against Buyer: if Buyer stays silent for 10 Business Days after a supplement, it loses both its termination right and its 9.2(a) indemnity for the disclosed matter. A careful associate could flag that general risk from the SPA. What the SPA does not show is any actual supplement (the Aurex recall field-action supplement), the date it was delivered (September 1, 2026), or Buyer's September 25 letter that was not a termination notice and came after the window had closed. The specific problem, that the window has already run and the waiver has arguably already taken effect on a recall matter, depends entirely on facts from the Disclosure Schedule supplement and the Buyer letter, which are not in this document."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "This Schedule Supplement No. 1 was delivered to Buyer on September 1, 2026, by Seller under Section 6.6 of the Agreement.",
+                "reason": "This document alone fixes the delivery date of the supplement (September 1, 2026) and shows the supplement was delivered under SPA Section 6.6. It also shows the supplement discloses a significant recall. It does not show what Section 6.6 says. Nothing here mentions the ten-Business-Day response window, the requirement of a written termination notice, or the deemed waiver of Section 10.1 termination rights and Section 9.2(a) indemnification rights. Preliminary Statement 6 says only that the schedule 'may be supplemented or amended in accordance with Section 6.6.' Without the SPA, an associate could not tell that silence after delivery forfeits Buyer's rights, so the harm to the client is not visible from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Disclosure Schedule Section 4.9(a)(iii), Item 1: \"Pellwyn is the sole qualified source of the titanium alloy bar specified in the design history files and device master records supporting the Company's 510(k) clearances for its hip, knee, spinal fusion and trauma fixation implants... Under Section 14.2 of the agreement, any change of control of the Company requires the prior written consent of Pellwyn. If a change of control occurs without that consent, Pellwyn may terminate this Agreement upon thirty (30) days' prior written notice to the Company.\" SPA Section 1.1: \"'Required Consents' means the consent of Wexcombe Industrial Partners LP, as landlord under the Warsaw Lease, to the consummation of the transactions contemplated by this Agreement.\"",
+            "reason": "Buyer bears the risk here. Pellwyn is the sole qualified titanium source behind every 510(k) product line, and its termination right on a change of control is disclosed. That disclosure qualifies the SPA 4.9(c) and 4.4 representations, so a post-Closing termination by Pellwyn would not support an indemnity claim under Section 9.2(a). The SPA does not cover the gap elsewhere. 'Required Consents' is limited to Wexcombe. The Section 7.2(d) closing condition and the Section 3.2(a)(xi) deliverable therefore reach only the landlord consent. The Section 6.4 efforts covenant reaches only third parties 'described in Section 4.4 of the Disclosure Schedule'. Section 4.4 lists only the Warsaw Lease and the credit agreement. Pellwyn appears in 4.9(a)(iii), and the 4.9 consents note only refers back to it. The schedule's cross-disclosure language applies to Article IV representations, not to covenants. The closing thread and checklist v.8 (December 21, 2026) list only the Wexcombe consent as evidence of consent, and nothing in the folder shows Pellwyn's consent has been sought. Closing is targeted for January 7, 2027, so Buyer can still act: it can demand that Seller obtain Pellwyn's consent, add it as a condition or Required Consent by amendment, or negotiate a special indemnity. The problem is present and actionable.",
+            "alone": {
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Under Section 14.2 of the agreement, any change of control of the Company requires the prior written consent of Pellwyn. If a change of control occurs without that consent, Pellwyn may terminate this Agreement upon thirty (30) days' prior written notice to the Company.",
+                "reason": "The schedule shows that Pellwyn is the sole qualified source of titanium bar for the Company's 510(k)-cleared implants. It also shows that a change of control needs Pellwyn's consent, and that without it Pellwyn can terminate on 30 days' notice. An associate would flag this as a consent to track. But the schedule treats it as an ordinary disclosure that qualifies the representations. It does not show the actual problem: the SPA's definition of 'Required Consents' covers only the Wexcombe lease consent. Because of that, Seller's covenant to obtain consents (Section 6.4) and Buyer's closing condition (Section 7.2(d)) never reach Pellwyn, and Buyer is left with no closing protection and no indemnity remedy. That gap is only visible in the SPA. From the schedule alone, Buyer could reasonably assume the Pellwyn consent is a closing deliverable."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Required Consents\" means the consent of Wexcombe Industrial Partners LP, as landlord under the Warsaw Lease, to the consummation of the transactions contemplated by this Agreement.",
+                "reason": "The SPA alone shows that Required Consents covers only the Wexcombe landlord consent. The Section 6.4 covenant to obtain consents and the Section 7.2(d) closing condition reach only that consent. Section 4.9(c) is qualified by whatever the Disclosure Schedule lists. The SPA does not mention Pellwyn Titanium Alloys or any sole-source supplier. It also shows no Material Contract that needs counterparty consent on a change of control or allows termination without it. Only the Disclosure Schedule reveals that a critical sole-source supply agreement has a consent requirement left out of the Required Consents. Read alone, the SPA shows a narrow consent definition but not a specific unprotected consent that harms Buyer."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.122,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
