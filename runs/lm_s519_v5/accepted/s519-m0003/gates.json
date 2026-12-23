@@ -1,0 +1,180 @@
+{
+  "matter_id": "s519-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Seller Note §10.2: \"Maker and Holder each irrevocably and unconditionally submit to the exclusive jurisdiction of the Court of Chancery of the State of Delaware in any action or proceeding arising out of or relating to this Note, including any action concerning the payment, withholding or set-off of any amount under it.\" (§10.1 picks Delaware law.) APA §11.4: \"...any Ancillary Agreement or the transactions contemplated by them, shall be governed by ... the internal Laws of the State of New York ... Each Party irrevocably submits to the exclusive jurisdiction of the state or federal courts sitting in New York County.\" APA §11.13: \"In any conflict between the provisions of this Agreement and the provisions of any Ancillary Agreement, the Ancillary Agreement shall control over this Agreement.\"",
+            "reason": "The problem is present and still actionable for Napeisk.\n\n1. **Two clashing forum and law clauses.** The APA names the Seller Note as an Ancillary Agreement. APA §11.4 sends Ancillary Agreement disputes to New York law and exclusive New York County courts. Seller Note §10 picks Delaware law and the exclusive jurisdiction of the Delaware Court of Chancery. Because APA §11.13 says the Ancillary Agreement controls in a conflict, the Note's Delaware clause wins for Note disputes.\n\n2. **The set-off dispute lands in Delaware.** Note §10.2 expressly covers actions \"concerning the payment, withholding or set-off\" of Note amounts. So a fight over Napeisk withholding Note payments goes to Delaware under Delaware law. Napeisk's right to withhold comes from APA §9.7 and Note §6.\n\n3. **The indemnity claim stays in New York.** Whether Napeisk's indemnity claim is valid, and the amount of its Losses, is an APA Article IX question. That question remains in New York courts under New York law. Fraud under the APA is also defined by New York law.\n\n4. **Why this hurts Napeisk.** Napeisk is the party exercising set-off. If it withholds payment, Brobert can sue on the Note in Delaware while the indemnity claim is decided in New York. Napeisk then faces parallel proceedings, duplicate costs and possibly inconsistent results. It also cannot consolidate the two disputes in one forum.\n\n5. **Nothing in the folder fixes it.** No document cures, carves out or reconciles the conflict.\n\n6. **Still open.** The Note was issued October 30, 2026, and no dispute has arisen yet. The Note can be amended by a written instrument signed by both parties (Note §11.3), so the issue remains live.",
+            "alone": {
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "Maker and Holder each irrevocably and unconditionally submit to the exclusive jurisdiction of the Court of Chancery of the State of Delaware in any action or proceeding arising out of or relating to this Note, including any action concerning the payment, withholding or set-off of any amount under it.",
+                "reason": "On its own, the Note shows a Delaware governing-law clause (Section 10.1) and exclusive Delaware Chancery jurisdiction (Section 10.2) that expressly covers set-off disputes. It also ties the set-off right to Losses claimed under Article IX of the Purchase Agreement. Read alone, that is an ordinary and internally consistent choice for a note payable to a Delaware LLC. The Note does not say which law or forum governs the APA or the underlying indemnity claims. It also does not contain the APA's rule that the Ancillary Agreement controls in a conflict. An associate reading only the Note could not see that indemnity claims must go to New York courts under New York law. Without that, there is no visible split of one dispute across two forums and two laws, and so no visible harm to Napeisk. Those parts of the problem come from APA Sections 11.4 and 11.13."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement, and all claims or causes of action ... that may be based upon, arise out of or relate to this Agreement, any Ancillary Agreement or the transactions contemplated by them, shall be governed by and construed in accordance with the internal Laws of the State of New York... In any conflict between the provisions of this Agreement and the provisions of any Ancillary Agreement, the Ancillary Agreement shall control over this Agreement.",
+                "reason": "The APA alone shows three things. Section 11.4 sends disputes under the APA and every Ancillary Agreement, including the Seller Note, to New York law and New York County courts. Section 11.13 lets any Ancillary Agreement override the APA in a conflict. Section 9.7(b) ties the indemnity set-off to the Seller Note. An associate could note that 11.13 is a general risk, because any ancillary forum clause would override 11.4. But nothing in this document shows the Note actually choosing Delaware law and the Court of Chancery. Read alone, the APA points the opposite way: it brings Note disputes into New York, so no split appears. The split forum, and the harm to Napeisk of litigating set-off in Delaware while indemnity claims go to New York, depends on the Note's Section 10, which is in the other document."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "APA §9.1: \"The representations and warranties of Seller contained in this Agreement and in any certificate delivered under this Agreement, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date.\" The APA defines \"Escrow Release Date\" as having \"the meaning given to it in the Escrow Agreement\", and Escrow Agreement §4.2 provides: \"The 'Escrow Release Date' means the date that is one hundred twenty (120) days after the Closing Date.\" The Closing Date is October 30, 2026.",
+            "reason": "Read together, the two documents cut off every non-Fundamental Seller representation about February 27, 2027. That includes §4.7 (condition of assets), §4.8 (inventory), §4.9(c) (customer contract performance), §4.11 (product warranty), §4.4 (financials), §4.13 and §4.14. Pre-Closing covenants also expire then. The Basket and Cap would still apply within that window. In architectural glass, latent defects typically surface over years. The Disclosure Schedule itself shows years-old IG seal failures (Fairbrook units installed in 2019) and an undetermined spontaneous-breakage claim on non-heat-soaked tempered lites (Brightwater). The cure is only partial. Warranty claims on products Seller sold before Closing are Excluded Liabilities under §9.2(c), and that indemnity is outside the rep survival limit and outside the Cap. But defective Inventory or work in process that Napeisk finishes and sells after Closing, latent equipment defects, and misstatements in the financials or contract-performance reps lose recourse after 120 days. A claim notice must be served before that date to survive. Nothing in the folder extends the period, makes it intentional, or turns it to Napeisk's advantage. As of the latest folder date (October 30, 2026), the window has not closed. So the client can still act: serve claim notices before the release date, or negotiate a longer survival period or a separate escrow term. This is a live, actionable gap for Napeisk.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "The representations and warranties of Seller contained in this Agreement and in any certificate delivered under this Agreement, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date.",
+                "reason": "The APA ties survival of the general representations, including product warranty (4.11), inventory (4.8), condition of assets (4.7) and customer contracts (4.9(c)), to the 'Escrow Release Date', but it defines that term only by reference to the Escrow Agreement ('has the meaning given to it in the Escrow Agreement'). Nothing in the APA gives the date or the length of the escrow period. Read alone, survival matched to the escrow term is a common and neutral structure. Only the Escrow Agreement's 120-day release date shows that the survival period is too short to catch latent glass defects. The APA also does not state the October 30, 2026 Closing Date. An associate reading this document alone could flag the term as something to check, but could not see that it actually hurts Napeisk."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "Section 4.2: \"The \"Escrow Release Date\" means the date that is one hundred twenty (120) days after the Closing Date.\" Section 4.1(a): \"At any time before the Escrow Release Date, Buyer may deliver to Seller and the Escrow Agent a written notice (a \"Claim Notice\")...\"",
+                "reason": "This document shows only that the $3.5 million escrow releases to Seller 120 days after the October 30, 2026 Closing, with amounts held back for claims noticed before then. A reader could see that the escrow security is short-lived. Nothing here says that Seller's representations or indemnity obligations end on that date. Section 1.2 also confirms the Escrow Agent is not bound by the Purchase Agreement. Read alone, Buyer could still pursue indemnity directly against Seller under Article IX after the escrow is released. The actual harm comes from APA Section 9.1, which ties survival of all non-Fundamental Representations to the Escrow Release Date, so they expire after 120 days. That provision is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Schedule 4.5(a)(1): \"Section 14.2 of the Ostrel Supply Agreement provides that Seller may not assign the Ostrel Supply Agreement ... without the prior written consent of Ostrel\" and \"Under Section 11.1(d) of the Ostrel Supply Agreement, Ostrel may terminate the Ostrel Supply Agreement on 30 days' written notice if Seller assigns it, or attempts to assign it, without that consent.\" APA Annex C lists only: \"1. Consent of Carrow Equipment Finance, Inc. ... 2. Consent of Westmark Capital Leasing LLC ...\" APA Section 6.5 limits Seller's efforts covenant to \"the third parties listed on Annex C (the \"Third-Party Consents\")\". Section 7.2(c) conditions closing only on \"each of the Third-Party Consents.\"",
+            "reason": "Reading the schedule and the APA together shows the gap. Schedule 4.5 discloses that the Ostrel Supply Agreement needs Ostrel's consent to assign and that Ostrel may terminate if it is assigned without it. Under APA Section 11.14 that disclosure qualifies Seller's Section 4.5 no-consents representation, so Napeisk has no indemnity claim for breach of that representation. The Ostrel agreement is item 1 on Annex A (Assigned Contracts). Ostrel supplied about 71-74% of the Business's float glass and is its top supplier (Schedule 4.18(b)). Yet Annex C names only the Carrow and Westmark equipment leases. As a result, Seller's Section 6.5 efforts covenant and the Section 7.2(c) closing condition never reached Ostrel. The APA also has no clause under which Seller holds a non-assigned contract for Buyer's benefit. The board consent recites only the Annex C consents and the landlord consent, and closing occurred on October 30, 2026. Nothing in the folder shows Ostrel consented, so Napeisk took assignment of its critical supply contract while Ostrel holds a termination right. This is not a lapsed or accepted matter: the termination exposure continues. Napeisk can still act by approaching Ostrel for consent or a waiver, and by invoking Seller's further-assurances covenant in Section 6.12. It is a live, material problem for the client.",
+            "alone": {
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Under Section 11.1(d) of the Ostrel Supply Agreement, Ostrel may terminate the Ostrel Supply Agreement on 30 days' written notice if Seller assigns it, or attempts to assign it, without that consent.",
+                "reason": "Read alone, the schedule shows three things. The Ostrel Supply Agreement needs Ostrel's prior written consent to be assigned, and an asset sale counts as an assignment. Ostrel may terminate if the agreement is assigned without consent. Ostrel supplies about 74% of the Business's float glass. That is an ordinary consent disclosure, and an associate would simply note that the consent must be obtained. The schedule does not show that the APA's consent covenant (Section 6.5) and closing condition (Section 7.2(c)) reach only the consents listed on Annex C, which leaves out Ostrel. It does not show that the APA has no clause under which Seller holds non-assigned contracts for Buyer. It also does not show that the consent was never obtained or that closing went ahead without it. The harm to Napeisk comes from the APA's gap and the closing record, which are not in this document."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 4.5: \"No consent, approval, waiver or authorization of, or notice to, any Person is required under any Assigned Contract or Permit in connection with the execution, delivery and performance by Seller of this Agreement or the assignment of any Assigned Contract to Buyer, and no Assigned Contract may be terminated, modified or accelerated by the counterparty by reason of such assignment.\"",
+                "reason": "What the APA shows by itself: the Ostrel Low-Iron Float Glass Supply Agreement is Assigned Contract No. 1 on Annex A. Annex C lists only the Carrow and Westmark equipment-lease consents, so the efforts covenant (6.5) and the closing condition (7.2(c)) do not reach Ostrel. There is also no clause under which Seller holds non-assigned contracts for Buyer. What the APA does not show is that Ostrel's consent is actually required. Section 4.5 states the opposite: no assignment consent is needed and no Assigned Contract can be terminated because of the assignment. That representation is indemnifiable, so read alone the APA leaves Napeisk protected. The anti-assignment clause and Ostrel's termination right, and the fact that disclosure against 4.5 removes the indemnity claim, come only from Schedule 4.5 of the Disclosure Schedule. Without that schedule, an associate would see at most a general drafting gap, not a live risk that Napeisk's key supply contract can be terminated."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "IP Assignment Agreement §5.2: \"Assignor's aggregate liability for all claims arising out of or relating to the Assigned IP, whether under this Agreement, the Purchase Agreement or otherwise, other than claims arising from Fraud, shall not exceed the Cap Amount.\" APA §9.5(b): \"The Basket and the Cap Amount shall not apply to Losses arising from Fraud or from any inaccuracy in or breach of any of the Fundamental Representations...\" APA definition of Fundamental Representations includes \"Section 4.10 (Intellectual Property)\". APA §11.13: \"In any conflict between the provisions of this Agreement and the provisions of any Ancillary Agreement, the Ancillary Agreement shall control over this Agreement.\"",
+            "reason": "The problem is present and it hurts Napeisk, which is the indemnified Buyer and Assignee. Under the APA, a breach of the Section 4.10 IP representations is a Fundamental Representation claim. It sits outside the $4,850,000 Cap Amount, is limited only by the Purchase Price and survives six years. Section 5.2 of the IP Assignment Agreement does not cap only claims under that agreement. It expressly reaches claims \"under ... the Purchase Agreement or otherwise\" and carves out only Fraud, not Fundamental Representations. The IP Assignment Agreement is an Ancillary Agreement, so APA §11.13 makes it control in a conflict. That cuts Seller's exposure for title and ownership defects in the core coating, laminating and edge-seal patents and trade secrets from up to $48.5M down to $4.85M. Section 5.2 also makes the IP representations the 'sole and exclusive remedy' for the Assigned IP. Nothing in the folder cures or limits this result. Section 5.4 and Section 2.4 do not restore the carve-out, and no later amendment or side letter does either. The cap governs future indemnity claims during the six-year survival period, so it remains a live, actionable issue for the client, for example through clarification, amendment or claim strategy.",
+            "alone": {
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "Section 5.2: \"Assignor's aggregate liability for all claims arising out of or relating to the Assigned IP, whether under this Agreement, the Purchase Agreement or otherwise, other than claims arising from Fraud, shall not exceed the Cap Amount.\"",
+                "reason": "This document alone shows that the IP Assignment caps all IP-related claims at the Cap Amount, including claims under the Purchase Agreement, with only Fraud carved out. It also makes the IP reps the sole and exclusive remedy. On its face, though, this reads as a routine cap tied to the deal cap. The document does not show three things needed for the problem. First, that APA Section 9.5(b) exempts breaches of Fundamental Representations from the cap. Second, that Section 4.10 (IP) is a Fundamental Representation, so the APA would otherwise give uncapped IP recourse. Third, that APA Section 11.13 makes the Ancillary Agreement control in a conflict. The Cap Amount is not stated here either. Without the APA, an associate cannot tell that this clause strips away uncapped protection Napeisk already had. The harm to the client depends on the other document."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"The Basket and the Cap Amount shall not apply to Losses arising from Fraud or from any inaccuracy in or breach of any of the Fundamental Representations\" (Section 9.5(b)); \"In any conflict between the provisions of this Agreement and the provisions of any Ancillary Agreement, the Ancillary Agreement shall control over this Agreement.\" (Section 11.13)",
+                "reason": "Read alone, the APA favors Napeisk on this point. Section 4.10 (Intellectual Property) is a Fundamental Representation, and Section 9.5(b) excludes Fundamental Representation breaches from the $4,850,000 Cap Amount, subject only to a Purchase Price ceiling. Section 11.13 does let Ancillary Agreements control in a conflict, and an associate might note that as a general risk. But nothing in the APA shows that any Ancillary Agreement actually conflicts with the IP carve-out. The harm depends on IP Assignment Agreement Section 5.2, which makes its IP reps the sole remedy and caps the assignor's liability at the Cap Amount, and that document was not provided. From this document alone, an associate would conclude Napeisk has uncapped IP protection, not that it has lost it."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 8.2: \"Recipient shall indemnify, defend and hold harmless Provider and its Affiliates ... from and against all Losses, including Losses arising from third-party claims, arising out of or relating to the Services, except to the extent caused by the gross negligence or willful misconduct of Provider.\" Section 9.1: \"Each Party's aggregate liability arising out of or relating to this Agreement ... shall not exceed the total Fees paid under this Agreement, except for obligations under Section 8.\"",
+            "reason": "Section 8.1 makes Provider (Brobert) indemnify only for its gross negligence or willful misconduct. Section 8.2 makes Recipient (Napeisk, the client) indemnify Provider for all Losses relating to the Services, carving out only Provider's gross negligence or willful misconduct. That means Napeisk covers losses caused by Brobert's ordinary negligence in tempering. Section 9.1 removes the Fees cap for Section 8 obligations, so Napeisk's indemnity is uncapped. Section 9.2 also preserves amounts payable to third parties under Section 8. Meanwhile, Brobert's direct liability to Napeisk for defective tempering is limited to the Fees paid, and consequential damages and lost profits are excluded. Nothing elsewhere in the folder cures this. APA Section 11.13 says the Ancillary Agreements control in any conflict, and APA Section 2.6(a) Excluded Liabilities do not override the specific TSA allocation. The risk is real: the Disclosure Schedule already shows spontaneous-breakage claims on tempered lites. The TSA is effective October 30, 2026, and Services continue, so the exposure is live. Napeisk could still seek an amendment under TSA Section 12.6 and should manage the risk, so the problem remains actionable."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 12.3: \"Recipient may not assign this Agreement, or delegate any of its obligations under it, without Provider's prior written consent. Provider may assign this Agreement, in whole or in part, without the consent of Recipient, to any Person, including any acquirer of Provider's retained residential glass business.\"",
+            "reason": "The clause is one-sided and is a real, open problem for Napeisk.\n\n- **What the clause allows.** Brobert, as Provider, can assign the TSA in whole or in part to any Person without Napeisk's consent. Napeisk, as Recipient, cannot assign without Brobert's consent.\n- **What the assignee would handle.** It would run the Tempering Services and ERP Services and process Recipient Data. Under Section 1.1, Recipient Data includes customer orders, project specifications, shop drawings, cutting lists, pricing data and financial data.\n- **No other document cures this.**\n  - APA Section 6.8 restricts only Seller and its Affiliates. It does not bind an unaffiliated assignee.\n  - APA Section 6.7 confidentiality binds Seller and its Affiliates.\n  - TSA Sections 7 and 10 would pass to an assignee, but they do not stop a competitor from being the counterparty. Nor do they keep it from the operational exposure that comes with performing the services.\n  - Section 2.5 controls subcontracting of Tempering Services, but an assignment bypasses it.\n  - Neither the board consent nor any other document gives Napeisk a consent or termination right on a change of Provider.\n- **Still actionable.** The TSA is dated October 30, 2026. Its Service Periods run 9 and 12 months, so it remains in force at the latest folder date. Napeisk can still seek an amendment, for example requiring its consent to any assignment to a competitor, or a right to terminate if Brobert assigns."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.098,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

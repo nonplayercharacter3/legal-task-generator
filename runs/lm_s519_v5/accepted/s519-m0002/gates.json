@@ -1,0 +1,168 @@
+{
+  "matter_id": "s519-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Seller Note §9.2: \"Any legal suit, Action or proceeding arising out of or relating to this Note must be instituted exclusively in the courts of the State of New Jersey sitting in Bergen County, New Jersey.\" §9.1 also makes the Note governed by New Jersey law. On the other side, APA §11.8(b) requires that \"Any legal suit, Action or proceeding arising out of or based on this Agreement, the Ancillary Agreements or the Transactions must be instituted exclusively in the courts of the State of New York sitting in Westchester County or the United States District Court for the Southern District of New York.\" APA §11.12 adds: \"Each Ancillary Agreement prevails over this Agreement on the matters it specifically addresses.\"",
+            "reason": "The Note's Section 9 expressly chooses New Jersey law and an exclusive Bergen County forum. The APA (§11.8) chooses New York law and an exclusive Westchester/SDNY forum for disputes under the APA, the Ancillary Agreements and the Transactions. Because the Note is an Ancillary Agreement (Note §11.9) and specifically addresses its own forum, APA §11.12 lets the Note's New Jersey clause prevail for Note disputes. The indemnity claims behind Titith's setoff rights (APA §§9.2, 9.7; Note §5) remain under New York law in New York courts. So a single dispute over whether Titith may withhold Note payments would be split. Nemox could sue in New Jersey on non-payment and seek acceleration under Note §8 and the Default Rate. Meanwhile Titith's indemnity entitlement, which decides whether the setoff was justified, would have to be decided in New York. Titith is the Maker and the indemnified party, so it bears the burden of fighting in two forums and the risk of inconsistent results. The good-faith setoff carve-outs in Note §§5.3 and 7.1(a) reduce the risk but do not cure it, because whether Titith acted in good faith and whether the claim is valid would still be argued in different courts. This is still actionable. The Note runs to 2031, the folder's latest date is October 2026, and Titith has a live indemnity reservation in its October 27, 2026 letter that could lead to setoff. Titith can seek an amendment under Note §11.5 to align the forum before any setoff."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "TSA §8.2: \"Titith shall indemnify, defend and hold harmless Nemox ... from and against all Losses arising out of or relating to (a) the ownership, maintenance, use or operation of the Transferred Vehicles ... under the Nemox Operating Authority during the Transition Period, including any vehicle accident, bodily injury, death or property damage claim ...\" TSA §8.4: \"The indemnification obligations of Titith under Section 8.2 are subject to the limitations set forth in Section 9.5 of the Purchase Agreement.\" APA §9.5(a): \"The aggregate liability of Buyer for Losses under Section 9.3(a) shall not exceed the Buyer Cap.\"",
+            "reason": "The problem is present and hurts Titith. Titith is the indemnifying party under TSA §8.2, and that indemnity covers bus accident, injury and death claims against Nemox's operating authority. TSA §8.4 looks like it imports a cap, but the only cap in APA §9.5 that applies to Buyer is §9.5(a). That clause caps only Losses under §9.3(a), which covers breaches of Buyer's representations. A TSA §8.2 operational indemnity is not a §9.3(a) claim, so the Buyer Cap never applies. The rest of §9.5 sets no dollar ceiling: (b) concerns Seller, and (d) through (f) deal with insurance offset, punitive damages and mitigation. TSA §8.5 also says the indemnity is not limited by the insurance required under §6. APA §11.12 lets the TSA prevail on its own subject matter, so nothing else caps the exposure. The result is unlimited liability for Titith that the cross-reference appears to limit but does not. This is still actionable. The Transition Period runs to at least February 15, 2027, which is after the latest date in the folder, and transition-period claims stay live under §§9.3 and 8 survival. Nothing in the folder shows Titith accepting the result, so it can still seek an amendment or a clarified cap.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Section 8.4: \"The indemnification obligations of Titith under Section 8.2 are subject to the limitations set forth in Section 9.5 of the Purchase Agreement.\"",
+                "reason": "The TSA alone shows that Section 8.2 makes Titith indemnify Nemox for all Losses from operating the Transferred Vehicles under the Nemox Operating Authority, including accident and injury claims. Section 8.4 says that obligation is subject to Section 9.5 of the Purchase Agreement, and Section 8.5 says it is not limited by insurance. On its face, Section 8.4 looks like a real cap. Seeing that it limits nothing requires the APA: Section 9.5(a) caps only Buyer Losses under Section 9.3(a), which covers Buyer rep breaches, and Section 11.12 lets the TSA govern its own subject matter. A reader of the TSA alone would assume a cap exists and could not see that the indemnity is effectively unlimited."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.5(a): \"The aggregate liability of Buyer for Losses under Section 9.3(a) shall not exceed the Buyer Cap.\"",
+                "reason": "On its own, the APA shows that the Buyer Cap covers only Section 9.3(a) claims for breaches of Buyer's representations. Buyer's indemnities under 9.3(b) and 9.3(c) have no cap. It also shows that Seller's operating authority and NYSDOT certificate are made available through the TSA (2.2(e)) and that the TSA prevails on its own subject matter (11.12). What the APA does not show is the problem itself. It contains no indemnity from Titith to Nemox for operating the vehicles under Nemox's authority during the Transition Period. It also has no TSA clause tying that indemnity to 'the limitations in Section 9.5', so there is no cap that appears to apply but fails to. Both the uncapped transition-period exposure and the cross-reference that does nothing come only from the TSA."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "APA Section 9.1: \"the representations and warranties of Seller contained in this Agreement, other than the Fundamental Representations, survive the Closing until the Escrow Release Date.\" Escrow Agreement Section 1.1: \"'Escrow Release Date' means June 30 next following the Closing Date.\"",
+            "reason": "The two provisions together set a short survival period. The APA ties survival of Seller's general representations to the Escrow Release Date but does not define that date. The Escrow Agreement defines it as June 30 following the August 14, 2026 Closing, which is June 30, 2027, about 10.5 months after closing. The LOI's agreed 18-month survival is not carried into either document. Under Section 1.1 of the Escrow Agreement, the escrow is also released on that date, after holding back only pending Claim Notices. As a result, Titith, the Buyer and indemnified party, loses both its claims for breach of general representations and its escrow security before a full school year and audit cycle has run. That cuts against Titith in particular, because it has already reserved rights under Sections 4.7, 4.8 and 4.12. No document cures this: Section 11.12 makes the Escrow Agreement prevail on the matters it specifically addresses. The issue is still actionable. The latest date in the folder is October 27, 2026, and June 30, 2027 has not passed. Titith can seek an amendment or make sure Claim Notices and Section 9.4 notices are delivered before the date.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Subject to the limitations and other provisions of this Agreement, the representations and warranties of Seller contained in this Agreement, other than the Fundamental Representations, survive the Closing until the Escrow Release Date.",
+                "reason": "The APA shows that general rep survival is tied to the Escrow Release Date and that this term \"has the meaning set forth in the Escrow Agreement.\" The APA itself states no date or length for it. A careful associate could note that survival is defined by cross-reference and flag it for checking. But the APA alone does not show that the period is short. The June 30, 2027 date (about 10.5 months after closing) comes only from the Escrow Agreement. The agreed 18-month period comes only from the LOI. So the harm to Titith cannot be seen from this document by itself."
+              },
+              "indemnity_escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Escrow Release Date\" means June 30 next following the Closing Date.",
+                "reason": "This document shows only that the escrow is released, and that Claim Notices must be delivered, by June 30 after closing. With an August 14, 2026 closing, that is about 10.5 months. On its own this is a short escrow claim window. It does not mean Titith's indemnity claims expire. Section 2.3 ties the escrow to Article IX of the Purchase Agreement. Nothing here says how long Seller's representations survive, or that their survival is linked to the Escrow Release Date. An associate reading this document alone would assume the APA sets its own survival period, and that period could be longer than the escrow and leave unsecured claims available after release. The harmful result is that general representation claims expire at the same moment as the escrow. That depends on APA Section 9.1, which pegs survival to the Escrow Release Date, and that section is not in this document. This document also does not show the 18-month survival period agreed in the LOI."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "APA §2.5(b): \"If Buyer disagrees with the Closing Proration Statement, Buyer may deliver a written notice to Seller (a \"Notice of Disagreement\") within thirty (30) days after Seller's delivery of the Closing Proration Statement... If Buyer does not deliver a Notice of Disagreement within that period, the Closing Proration Statement and the Net Proration Amount stated in it will be final and binding on the Parties.\" Dispute letter (October 27, 2026): \"...Nemox's Closing Proration Statement dated September 17, 2026, which was delivered to us on September 18, 2026 (the \"Statement\")... this letter is Titith's Notice of Disagreement under Section 2.5(b) of the Agreement.\"",
+            "reason": "The problem is present and still actionable for Titith (Buyer). Under APA §2.5(b), Titith's 30-day window to deliver a Notice of Disagreement ran from delivery of the Statement on September 18, 2026. It therefore closed on October 18, 2026. Titith's letter is dated October 27, 2026, nine days late. On the face of §2.5(b), the Statement and its $392,603 Net Proration Amount are final and binding, and every item not disputed in a timely notice is binding. That gives Nemox a strong argument to refuse the $915,413 Titith now claims: $547,413 of prepaid route revenue and $368,000 of fleet-count credits. Nothing in the folder cures the lateness. There is no extension, no written waiver by Nemox (§11.4 requires a signed writing), and no tolling. Nor is this history the client has accepted. The letter expressly disputes the Statement and reserves Titith's rights, and nothing shows Titith has taken payment of, or agreed to, the Statement amount. The exposure therefore needs to be addressed now. Options include seeking Nemox's written agreement to treat the notice as timely, relying on the reserved Article IX indemnification claims (for example, a Section 4.7 breach for the four vehicles lacking current certificates or under out-of-service designations), or arguing other theories. The $915,413 at stake makes this a material problem for the client.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver a Notice of Disagreement within that period, the Closing Proration Statement and the Net Proration Amount stated in it will be final and binding on the Parties.",
+                "reason": "The APA alone shows the 30-day Notice of Disagreement window in Section 2.5(b) and that missing it makes the Closing Proration Statement final and binding. It also shows that the fleet-count and prepaid route revenue items are credits to Buyer. It does not say when Seller delivered the statement or when, or whether, Titith sent a Notice of Disagreement. Those facts (delivery on September 18, 2026, and the dispute letter dated October 27, 2026) come only from the other document. A reader of the APA alone could not tell that the window had expired or that Titith's dispute is late."
+              },
+              "titith_closing_statement_dispute_letter.md": {
+                "findable": false,
+                "evidence": "\"...Nemox's Closing Proration Statement dated September 17, 2026, which was delivered to us on September 18, 2026 (the \"Statement\")... this letter is Titith's Notice of Disagreement under Section 2.5(b) of the Agreement.\" The letter is dated October 27, 2026.",
+                "reason": "The letter establishes that the Statement was delivered on September 18, 2026, that the Notice of Disagreement is dated October 27, 2026 (39 days later), and that it is given under Section 2.5(b). It never states the length of the Section 2.5(b) notice period, or that an untimely notice makes the Statement final and binding. Nothing in the letter says the notice is late or that any deadline applies. The thirty-day window and the final-and-binding consequence come only from the APA, which is not provided. A careful associate reading only this letter would see a gap of about five and a half weeks. Without the APA, they could not tell whether the window was missed or whether Titith is harmed."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Schedule 6.8: \"'Restricted Area' means the area within the geographic boundaries of the following school districts, as those boundaries exist on the Closing Date: 1. Brewster Central School District; 2. Carmel Central School District; 3. Mahopac Central School District; 4. North Salem Central School District; and 5. Pawling Central School District.\" Compare LOI Section 7.1, which covers student transportation services \"to any school, school district or board of cooperative educational services in Westchester, Putnam and Dutchess Counties, New York.\"",
+            "reason": "The problem is present and it hurts the client. APA Section 6.8(a) restricts Seller only \"in the Restricted Area.\" APA Section 1.1 then hands the whole meaning of that term to Schedule 6.8. Nemox prepared and delivered Schedule 6.8, and it shrinks the territory to the five assigned districts. The LOI deal was all of Westchester, Putnam and Dutchess Counties, and LOI Section 7.3 says Titith would not proceed without that covenant. The Board consent confirms the deal rationale as expansion across Putnam, northern Westchester and Dutchess Counties.\n\nThe covenant protects Titith. As written, Nemox may bid on or serve every other district in those counties for the next five years.\n\nNothing in the folder cures this:\n- Section 11.12 (APA prevails over the Schedules) does not help, because there is no conflict: the APA adopts the Schedule definition.\n- The severability and reformation language in Section 6.8(d) only narrows a covenant; it cannot expand one.\n- The customer non-solicit in Section 6.8(a)(iii) protects only existing relationships with Buyer. It does not stop Nemox from competing for new districts.\n\nThe point is still actionable. The Restricted Period has just begun, the folder shows no acceptance of the narrower scope, and Titith can still pursue an amendment, reformation, or a claim relating to the agreed deal terms."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 6.1: \"Nemox may assign this letter agreement, in whole or in part, and any or all of its rights and obligations as licensor under it, including its rights under Section 3, to any Person without the consent of Titith. Nemox may also sell, convey, mortgage or otherwise transfer the Brewster Depot, in whole or in part, to any Person without the consent of Titith.\" Section 3.1: \"Nemox and its Representatives may enter the Brewster Depot, including the Licensed Premises, at any time to inspect ... This right extends to the maintenance garage, the parts room, the dispatch trailer, the driver break room and the parking yard, including the Transferred Vehicles and any other vehicles parked there.\"",
+            "reason": "The problem is present and still actionable for Titith. Section 6.1 lets Nemox transfer the licensor position, expressly including its Section 3 entry rights, to any Person. The only requirement is notice after the fact. Titith, by contrast, cannot assign without Nemox's consent under Section 6.2. Section 3.1 access is unlimited in time and covers the dispatch trailer and the parked fleet. Section 3.2 purposes include anything \"related to its ownership\"; Section 3.3 only requires following safety rules and not moving buses. Nothing in the folder cures this. The APA's assignment restriction in Section 11.6 covers only the APA. The APA non-compete (6.8) and confidentiality covenant (6.1) bind only Seller and its Affiliates, not an unrelated transferee. APA 11.12 also makes the side letter prevail on matters it specifically addresses. A competing school bus contractor could therefore take the depot or licensor role and gain on-site access to Titith's fleet, dispatch and route operations for a license running to June 30, 2029. Titith depends on the depot for the Assigned Route Contracts. This is a live risk to raise, for example by seeking an amendment to restrict transfers to competitors and to bind any transferee to confidentiality and non-compete terms."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.068,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
