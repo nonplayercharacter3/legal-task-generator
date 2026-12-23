@@ -22,6 +22,19 @@ Last updated: 2026-12-22 18:35, autopilot iteration 114.
    Never generate, label or edit his folders while they exist only on his branch. Merge his batch PRs in seed order
    once a batch is complete. Never push to his branches.
 
+**Review #104 (outside reviewer t2ance) worked through on 2026-12-23 (Sirui She's session). Three PRs, rules for each:**
+- **PR #105** (prompt cache, answer writer; no prompt text change): merge when CI is green. Takes effect for batches
+  started after the merge. `calls.jsonl` then records `cached_tokens`.
+- **PR #106** (gold memo header): the export filter is safe now; its one `ANSWER_WRITER` line changes v5's gold, so
+  merge after M5 reaches 250. Rebuild any handoff export after the merge (168 of 177 gold memos had `[Associate]`).
+- **PR #107** (issue verifier and drafter laid out for the cache; stacked on #105): **do not merge before 250, and not
+  before Sirui She has read the two flipped verdicts in its description.** Not neutral: 74 of 76 verdicts as stored.
+- **M6 arm A, new finding (real Qwen tokenizer, 177 v5 tasks):** 76 exceed `train_sft.py`'s 64k cap (median 60.5k,
+  p90 76.1k, max 84.9k), 35 of them unsolved, so arm A as planned would train on about 57% of v5 and lose the longest
+  tasks. Over 80k: 5. Before arm A: run the fit test at about 86k tokens; if it does not fit one A100, ask Sirui She.
+- #104's judge "12.9% errors" are usage limits and one expired login (64 of 64 in `calls.jsonl`), not a judge defect.
+- A reply to #104 is drafted for Sirui She to post; do not answer it yourself.
+
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
 to be sound, LAB-like and useful for training (EVALUATION.md), at least 250 of them, handed to the lab's post-training
