@@ -9,6 +9,25 @@ Last updated: 2026-12-22 10:00, autopilot iteration 113.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
+**Speed-up to 250 (2026-12-22 18:20, Sirui She; she raised her Claude limit). Do this when batch 149-156 ends:**
+1. Two generation batches at once, `--no-label`, same flags as 149-156:
+   - Batch A: seeds 157-164 in the main checkout, commits to `main` as usual (`runs/batch_v5_s157-164.log`).
+   - Batch B: seeds 165-172 in its own worktree, `git worktree add ~/Projects/ltg-batch2 -b batch/v5-s165-172 main`
+     (there, not under `ltg-wt/`: `reference_dirs = ["../harvey-labs"]` resolves from the working folder). In it,
+     `ln -s ~/Projects/legal-task-generator/.venv .venv`, `mkdir runs && ln -s ~/Projects/legal-task-generator/runs/.decontam_cache runs/.decontam_cache`,
+     then run with `--branch batch/v5-s165-172` (it cannot commit to `main` from a worktree; it opens one PR). Merge
+     that PR when the batch ends, then remove the worktree and branch.
+2. One label pass for everything pending (149-172 once committed, the lab mate's tasks once merged) with
+   `--label-parallel 3` (3 x concurrency 2 = 6 NRP requests, the cap). Not beside another label run.
+3. Commit the lab mate's 508-515 labels (`lm_label: end` at 18:00) first, by the run-output rule.
+4. **PR #100 (lab mate, check roles to Sonnet): do not merge before M5 reaches 250.** v5's levels 1-3 passed with
+   those roles on Opus; changing them mid-dataset changes v5. Say so on the PR; revisit after M5.
+5. **Do not collide with the lab mate.** He now runs `runs/lm_autopilot.sh` nonstop: v5 seeds 516 up in batches of 8,
+   branches `lm/v5-s<a>-<b>`, folders `runs/lm_s<seed>_v5`, one PR per batch (#101 is 516-523). Our seeds stay below
+   500 (next free after 172: 173). Never generate, label or edit his folders while they exist only on his branch:
+   label them only after his PR is merged into `main`. Merge his batch PRs in seed order (his loop stacks each
+   branch on the previous one). Never push to his branches.
+
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
 to be sound, LAB-like and useful for training (EVALUATION.md), at least 250 of them, handed to the lab's post-training
