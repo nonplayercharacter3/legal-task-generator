@@ -1,7 +1,7 @@
 """M6 training (docs/autopilot/pilot_finetune.md): QLoRA SFT of a Qwen 27B base on an `ltg export` folder.
 
 Runs inside the Job in deploy/nautilus/train-sft.yaml. Reads $DATA/train.jsonl and $DATA/dev.jsonl (never test.jsonl),
-trains with loss on the assistant turn (the gold memo) only, and after each epoch saves the LoRA adapter to
+trains with loss on the assistant turn (the gold memo) only, thinking off in the chat template, and after each epoch saves the LoRA adapter to
 $OUT/epoch<n>/ and the mean dev loss to $OUT/log.jsonl. A restarted Job resumes after the last saved epoch.
 Setup measured by fit test 3 (2026-12-11): 4-bit NF4 base, LoRA r16 on every language-model linear layer, gradient
 checkpointing, batch 1; plain mode fits 32k tokens on one A100 80GB, OFFLOAD=1 (TRL activation offloading) fits 64k.
@@ -30,11 +30,14 @@ tok = transformers.AutoTokenizer.from_pretrained(MODEL)
 def encode(row):
     msgs = row["messages"]
     assert msgs[-1]["role"] == "assistant"
-    prompt = tok.apply_chat_template(msgs[:-1], tokenize=False, add_generation_prompt=True)
-    full = tok.apply_chat_template(msgs, tokenize=False)
-    assert full.startswith(prompt), (prompt[-200:], full[len(prompt) - 200:len(prompt) + 50])
-    # Tokenize the two parts apart: the prompt ends "<think>\n" and the memo starts "\n</think>", which merge into one
-    # token if tokenized together. Apart, the prompt tokens are exactly what the model sees at inference.
+    # Thinking off in the template: the prompt then ends with the empty "<think>\n\n</think>" block and carries no
+    # reasoning-effort line, exactly what `handoff_evaluate.py --no-think` sends, and the loss covers the memo alone.
+    # Until 2026-12-23 the prompt ended "<think>\n" and the target began "\n</think>", which trained the adapter to
+    # close a thinking block it was asked to use (#104, part 2): adapters trained that way are not comparable.
+    prompt = tok.apply_chat_template(msgs[:-1], tokenize=False, add_generation_prompt=True, enable_thinking=False)
+    full = tok.apply_chat_template(msgs, tokenize=False, enable_thinking=False)
+    assert full.startswith(prompt) and prompt.rstrip().endswith("</think>"), (prompt[-200:], full[len(prompt) - 200:len(prompt) + 50])
+    # Tokenize the two parts apart, so the prompt tokens are exactly what the model sees at inference.
     p = tok(prompt, add_special_tokens=False)["input_ids"]
     ids = p + tok(full[len(prompt):], add_special_tokens=False)["input_ids"]
     return {"id": row["eval"]["task_id"], "ids": ids, "memo": len(ids) - len(p)}
@@ -44,8 +47,13 @@ def load(name):
     rows = [encode(json.loads(line)) for line in open(f"{DATA}/{name}.jsonl")]
     kept = [r for r in rows if len(r["ids"]) <= SEQ]  # never truncate: cutting documents changes the task
     lens = sorted(len(r["ids"]) for r in rows)
+    dropped = {r["id"]: len(r["ids"]) for r in rows if len(r["ids"]) > SEQ}
     log(event="data", split=name, rows=len(rows), kept=len(kept), tokens_min=lens[0], tokens_max=lens[-1],
-        memo_max=max(r["memo"] for r in rows), total_tokens=sum(lens))
+        memo_max=max(r["memo"] for r in rows), total_tokens=sum(lens), dropped=dropped)
+    # The longest tasks are the hardest and the closest to LAB (76 of 177 v5 tasks were over 64k): leaving them out
+    # is a choice someone makes with DROP_OK=1, not something the cap does quietly.
+    if dropped and os.environ.get("DROP_OK") != "1":
+        raise SystemExit(f"{len(dropped)} of {len(rows)} {name} tasks are over SEQ={SEQ} (longest {lens[-1]}): raise SEQ or set DROP_OK=1")
     return kept
 
 

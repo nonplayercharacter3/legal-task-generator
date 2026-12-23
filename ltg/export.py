@@ -1,7 +1,7 @@
 """Export tasks as JSONL training data, one file per split, optionally one difficulty band of one model.
 
 Each line: `messages` (system, user = instruction plus every document, assistant = gold memo) for supervised
-fine-tuning, and `eval` (task metadata, rubric and difficulty labels) so reward-based training can grade a response.
+fine-tuning (`fmt="solver"`: the user turn is the agentic solver's own memo prompt after it has read every page), and `eval` (task metadata, rubric and difficulty labels) so reward-based training can grade a response.
 The ledger, the planted issues, judge hints and the flawed answer are never written: they would leak the answers.
 """
 
@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 from . import prompts
+from .solver import memo_input, read_all
 from .splits import assign_split
 
 SPLITS = ("train", "dev", "test")
@@ -55,14 +56,28 @@ def parse_ratios(text: str) -> dict[str, float]:
     return dict(zip(SPLITS, vals))
 
 
-def example(matter: Path, labels: list[dict], split: str | None = None) -> dict:
+FORMATS = ("plain", "solver")
+
+
+def example(matter: Path, labels: list[dict], split: str | None = None, fmt: str = "plain") -> dict:
     task = json.loads((matter / "task.json").read_text())
-    docs = "\n\n".join(f"### {name}\n\n{(matter / 'docs' / name).read_text()}" for name in sorted(task["documents"]))
+    if fmt == "solver":
+        # What `ltg label` sends when the solver writes its memo: same system prompt, same JSON transcript, the
+        # documents in the order and page size the labeller used. The plain format pastes the folder in one block,
+        # which no evaluation of ours or LAB's does (#104, part 2).
+        done = matter / "stages_done.json"
+        names = json.loads(done.read_text())["docs"] if done.exists() else sorted(task["documents"])
+        folder = {n: (matter / "docs" / n).read_text(encoding="utf-8") for n in names}
+        page_chars = _settings(matter.parent.parent).get("gates", {}).get("solver_page_chars", 6000)
+        user = memo_input(task["instruction"], folder, read_all(folder, page_chars))
+    else:
+        docs = "\n\n".join(f"### {name}\n\n{(matter / 'docs' / name).read_text()}" for name in sorted(task["documents"]))
+        user = f"{task['instruction']}\n\n## Documents\n\n{docs}"
     criteria = json.loads((matter / "rubric.json").read_text())["criteria"]
     return {
         "messages": [
             {"role": "system", "content": prompts.SOLVER_WRITE},
-            {"role": "user", "content": f"{task['instruction']}\n\n## Documents\n\n{docs}"},
+            {"role": "user", "content": user},
             {"role": "assistant", "content": json.loads((matter / "answers.json").read_text())["gold"]},
         ],
         "eval": {
@@ -80,7 +95,7 @@ def example(matter: Path, labels: list[dict], split: str | None = None) -> dict:
 
 def export(runs: list[str], out: str, model: str | None = None, min_pass: float = 0.0, max_pass: float = 1.0,
            include_unsolved: bool = False, include_held: bool = False, include_pending: bool = False,
-           ratios: dict[str, float] | None = None) -> dict:
+           ratios: dict[str, float] | None = None, fmt: str = "plain") -> dict:
     """Write <out>/{train,dev,test}.jsonl from every matter folder holding a task.json (accepted, or relabelled
     under rejected/). A task held by a person (`hold: {"reason", "by"}` in task.json) is left out unless
     `include_held`, and one still waiting for `ltg label` (`label_pending`: no label, no leak probe) unless
@@ -121,7 +136,7 @@ def export(runs: list[str], out: str, model: str | None = None, min_pass: float 
         if ratios is not None:
             split = assign_split(task["task_id"], ratios, settings.get("splits", {}).get("salt", "ltg-v0"))
             moved += split != task["split"]
-        ex = example(matter, labels, split)
+        ex = example(matter, labels, split, fmt)
         lines[ex["eval"]["split"]].append(json.dumps(ex, ensure_ascii=False))
     Path(out).mkdir(parents=True, exist_ok=True)
     for s, ls in lines.items():
