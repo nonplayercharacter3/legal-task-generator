@@ -86,7 +86,7 @@ agent. Full definition of done: PROMPT.md.
 - (ended) Labels for the lab mate's 508-515, exit 0, 08:43: 19 of 19 labelled (0.00: 6, 0.33: 8, 0.67: 3, 1.00: 2).
 - **s122-m0003 and s127-m0003 have no referee verdict** (Opus's safeguards refuse their referee prompt; PR #96 caches it
   as `refused`). Their criteria stay as labelled; not rephrasing around it.
-- M6 (b) with the old adapter: dropped (see the #104 section). `runs/m6/eval_b.sh` is ready for the retrained one.
+- M6 (b) with the old adapter: dropped (see the #104 section). `runs/m6/eval_b.sh` works, but point it at the retrained adapter (`arm-b-v1-solver`) and a new LAB tag first.
 
 ## M5 rejections (watch list)
 - Seeds 157-160, 168 (partly) and the lab mate's 516-522 (6 rejections, read 2026-12-23). `issue_check`, two-document
@@ -115,7 +115,7 @@ agent. Full definition of done: PROMPT.md.
    configs/pilot_generate_v5.toml --label-parallel 3 --retry-wait 5 --lock runs/.batch-label.lock --author ...`), then
    165-172 once #103 is merged and its run files copied, and the lab mate's 516-523 once #101 is complete and merged.
    If #101 is merged before batch A ends, label 516-523 first.
- 3. M6: read fit test 5, merge #110, then retrain arm B (`deploy/nautilus/train-sft.yaml` from `main`; no Opus use, so it
+3. M6: read fit test 5, merge #110, then retrain arm B (`deploy/nautilus/train-sft.yaml` from `main`; no Opus use, so it
    can run beside the batches). Then the adapter on LAB in 3 daytime chunks against M3's `s1` base scores. Arm A after M5.
 4. Lab mate: seeds 516-523 running since 2026-12-22 16:08 (516-522 in PR #101, 18 of 21; 523 not in at 08:41).
    Rejections read. Merge #101 when seed 523 is in, then label 516-523.
