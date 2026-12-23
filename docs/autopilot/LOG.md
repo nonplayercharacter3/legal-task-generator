@@ -1054,3 +1054,49 @@ Dated, append-only. One entry per iteration.
   criteria to the memo's issues, or the answer writer gives every aside a location.
 - #71 (2026-12-08): laptop slept 12 hours overnight with the lid closed on battery; `SleepDisabled` is 0 again.
   Asked: lid open and charger in, or `sudo pmset -a disablesleep 1`. Close after a night without sleep.
+
+## 2026-12-22 18:35, iteration 114
+
+- Batch 149-156 ended 18:16, exit 0: 20 of 24 accepted (3, 2, 3, 2, 3, 3, 3, 1). All 4 rejections read, all correct
+  (STATE.md watch list).
+- Lab mate labels 508-515 were NOT complete although the log said "lm_label: end": 6 labelled, 13 pending. The third
+  label try hit the Claude session limit at 12:31, and the throwaway `runs/lm_label/run.sh` went on to the referee.
+  The referee judged the 13 without memos and cut 7 `rubric.json` files, then failed on the missing `difficulty`.
+  Restored the 7 rubrics from `rubric.original.json` (identical to HEAD), moved the 13 verdicts to
+  `runs/_trash/2026-12-22/referee_before_labels/`. Committed the 6 good labels (72f2ddc): 0.67, 0.33, 0.00, 0.33, 0.33, 0.67.
+- Fix PR #102: `--drop` skips pending tasks before any call, `relabel` refuses one before writing; the new test fails
+  without the fix. The throwaway script is replaced by `ltg batch`, which waits out limits.
+- Started batch A (157-164, PID 40848), batch B (165-172, PID 40880, worktree `~/Projects/ltg-batch2`) and the rest of
+  the 508-515 labels (PID 41406).
+- Lab mate: seeds 516-518 on PR #101 use the same settings as ours apart from the seed (checked settings.json).
+  Commented on #100 (hold until 250), rewrote the start block of #36.
+- v5 on `main`: 168 accepted, 136 labelled at 18:31. Laptop on battery at 50%: reopened #71.
+
+Decisions moved from STATE.md (2026-12-03 to 2026-12-08):
+- 2026-12-08 (Sirui She), v6 rule: if v5 passes level 3 but misses level 1 on items that demand a background fact or
+  one route, run one more cycle (v6) aimed at that class (the rubric writer and/or the batch referee dropping such
+  items), measured fresh like v5, without waiting for her. If v5 misses level 3 again (a third time), open a
+  `needs-sirui` issue and do not start v6: the comparison itself needs rethinking (e.g. a larger LAB sample).
+- 2026-12-08 (Sirui She): level 1 for v5 audits at least 10 random accepted v5 tasks after the batch's drops (still
+  within EVALUATION.md's "10%, at least 3"; the 90% bar is unchanged): 4 tasks let one item decide it. The M4
+  write-up also reports the batch referee's drop rate per seed (tasks with a drop, items dropped, by problem kind).
+  Seed 99 had a drop in 3 of 3 tasks (5 items: background-fact and one-route), which v5 does not target; if the
+  audit fails on that class again, it is the next defect class to fix.
+- 2026-12-08: run the M6 fit test now, during the batch: it uses the GPU only, no Claude usage. Model facts from its
+  HF config: `qwen3_5`, hybrid linear and full attention, native context 262k (no YaRN), vocab 248k (loss on the memo only).
+- 2026-12-07 (Sirui She): the lab plans to train Qwen 27B, the labelling model; no second labeller is needed. The
+  handoff targets Qwen 27B. M6 pilot trains Qwen 27B itself (QLoRA, 64k; fit order in
+  `pilot_finetune.md`), with Qwen3-4B only as the fallback if 27B does not fit.
+- 2026-12-07: v4 fails M4 (level 3 items 8.4 points out). Cycle 3 = v5 targets the one criterion class behind
+  the miss (format criteria demanding the addressee). Not editing v4 rubrics after the fact: v5 is measured fresh.
+- 2026-12-05 (Sirui She): the v3 0.4-point items miss is NOT a pass; EVALUATION.md level 3 bars stay as written and
+  v4 decides M4. The pooled items comparison is noise-limited at 20 tasks (pulled up by LAB's 40-90 criterion
+  rubrics): report the per-task mean beside it as a second view, never as a replacement bar. If v4 lands just outside
+  on pooled items, grow the LAB and ours samples rather than waive the bar.
+- 2026-12-03: v3 fails M4 (level 1 at 5 of 8 clean; level 3 items 0.4 points out). Cycle 2 = v4: more negative
+  criteria (grows the checklist without new fact criteria) plus the referee drop step in every batch. The 0.4-point
+  miss is inside the noise, but the bar is the bar; not relaxing EVALUATION.md alone.
+- 2026-12-03: `--drop` also drops unfair criteria the solver sometimes passed (PR #63): a correct memo can fail them.
+- 2026-12-03: the v3 batch 87-94 stopped after seed 87 so the batch after the v4 round is all v4.
+- 2026-12-03: unfair fact criteria are handled by a referee ruling on always-failed criteria after labelling (PR #62),
+  not another prompt rule: the prompt already forbids them and the warn checks do not predict them.
