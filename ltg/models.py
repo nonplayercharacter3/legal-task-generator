@@ -41,6 +41,7 @@ class CallRecord:
     seconds: float
     input_tokens: int | None = None
     output_tokens: int | None = None
+    cached_tokens: int | None = None  # the part of input_tokens read from the prompt cache (Claude backend)
     ok: bool = True
     error: str | None = None
 
@@ -225,6 +226,9 @@ class RoleRouter:
     def complete(self, role: str, system: str, user: str) -> str:
         return self.routes.get(role, self.default).complete(role, system, user)
 
+    def complete_cached(self, role: str, system: str, user: str, cuts: list[int]) -> str:
+        return _complete(self.routes.get(role, self.default), role, system, user, cuts)
+
     def model_for(self, role: str) -> str:
         m = getattr(self.routes.get(role, self.default), "model_for", None)
         return m(role) if m else ""
@@ -257,7 +261,25 @@ class ClaudeAgentClient:
         return self.models.get(role, self.default_model)
 
     def complete(self, role: str, system: str, user: str) -> str:
+        return self.complete_cached(role, system, user, [])
+
+    def complete_cached(self, role: str, system: str, user: str, cuts: list[int]) -> str:
+        """As `complete`, with `user` sent as several text blocks split at `cuts` and a cache breakpoint on the last
+        one before the final cut: a later call whose prompt starts with the same text up to any cut reads that part
+        from the prompt cache (measured 2026-12-23: 58.8k of 59.2k tokens read on the second call). The model sees
+        the same text either way."""
         sdk, model = self.sdk, self.model_for(role)
+        prompt: Any = user
+        parts = [user[a:b] for a, b in zip([0, *cuts], [*cuts, len(user)]) if a < b]
+        if len(parts) > 1:
+            blocks = [{"type": "text", "text": t} for t in parts]
+            # 1h, as Claude Code's own breakpoints: a shorter ttl after a longer one is refused
+            blocks[-2]["cache_control"] = {"type": "ephemeral", "ttl": "1h"}
+
+            async def prompt_stream():
+                yield {"type": "user", "message": {"role": "user", "content": blocks}, "parent_tool_use_id": None, "session_id": "ltg"}
+
+            prompt = prompt_stream()
         options = sdk.ClaudeAgentOptions(
             system_prompt=system,  # a string replaces Claude Code's own system prompt
             model=model,
@@ -270,7 +292,7 @@ class ClaudeAgentClient:
 
         async def run():
             texts, stop, result = [], None, None
-            async for m in sdk.query(prompt=user, options=options):
+            async for m in sdk.query(prompt=prompt, options=options):
                 if isinstance(m, sdk.AssistantMessage):
                     texts += [b.text for b in m.content if isinstance(b, sdk.TextBlock)]
                     stop = m.stop_reason or stop
@@ -297,6 +319,7 @@ class ClaudeAgentClient:
                 seconds=round(time.time() - t0, 2),
                 input_tokens=sum(usage.get(k) or 0 for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")),
                 output_tokens=usage.get("output_tokens"),
+                cached_tokens=usage.get("cache_read_input_tokens"),
             )
         )
         return _THINK.sub("", result.result or text).strip()
@@ -359,9 +382,28 @@ def parse_json(text: str) -> Any:
 _WHOLE_FENCE = re.compile(r"^```[\w-]*\n(.*)\n```$", re.S)
 
 
-def call_text(client: ModelClient, role: str, system: str, user: str) -> str:
+def cuts_after(user: str, texts: list[str]) -> list[int]:
+    """Offsets in a rendered input just after each of `texts` (payload string values, in the order they appear):
+    where sibling calls that share the text up to there may split the prompt for the cache."""
+    cuts, pos = [], 0
+    for t in texts:
+        enc = json.dumps(t, ensure_ascii=False)
+        i = user.find(enc, pos)
+        if i < 0:
+            break
+        pos = i + len(enc)
+        cuts.append(pos)
+    return cuts
+
+
+def _complete(client: ModelClient, role: str, system: str, user: str, cuts: list[int] | None) -> str:
+    cached = getattr(client, "complete_cached", None) if cuts else None
+    return cached(role, system, user, cuts) if cached else client.complete(role, system, user)
+
+
+def call_text(client: ModelClient, role: str, system: str, user: str, cuts: list[int] | None = None) -> str:
     """Call a model for long free text (a document or memo). Raw text, not a JSON string, so escaping can't break."""
-    out = client.complete(role, system, user).strip()
+    out = _complete(client, role, system, user, cuts).strip()
     m = _WHOLE_FENCE.match(out)
     out = (m.group(1) if m else out).strip()
     if not out:
@@ -369,12 +411,12 @@ def call_text(client: ModelClient, role: str, system: str, user: str) -> str:
     return out
 
 
-def call_json(client: ModelClient, role: str, system: str, user: str, retries: int = 1) -> dict[str, Any]:
+def call_json(client: ModelClient, role: str, system: str, user: str, retries: int = 1, cuts: list[int] | None = None) -> dict[str, Any]:
     """Call a model and parse a JSON object, retrying once with a reminder on bad output."""
     prompt = user
     last = ""
     for _ in range(retries + 1):
-        out = client.complete(role, system, prompt)
+        out = _complete(client, role, system, prompt, cuts)
         try:
             obj = parse_json(out)
             if isinstance(obj, dict):

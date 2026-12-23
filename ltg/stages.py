@@ -13,7 +13,7 @@ import random
 
 from . import prompts
 from .config import SpecCfg
-from .models import ModelClient, call_json, call_text, render_input
+from .models import ModelClient, call_json, call_text, cuts_after, render_input
 from .schema import Answers, Ledger, MatterSpec, Rubric, bundling_errors, drop_distractor_negatives, split_issue_errors, validate_instruction, validate_ledger, validate_rubric
 from .sources import Precedent
 from .taxonomy import (
@@ -200,8 +200,13 @@ def write_answers(client: ModelClient, ledger: Ledger, instruction: str, rubric:
         "rubric": rubric.to_dict(),
         "documents": [{"filename": f, "content": c} for f, c in docs.items()],
     }
-    gold = call_text(client, "answer_writer", prompts.ANSWER_WRITER, render_input({**payload, "write": "gold"}))
-    flawed = call_text(client, "answer_writer", prompts.ANSWER_WRITER, render_input({**payload, "write": "flawed", "omit_issue": omit}))
+    # The two prompts differ only after the documents: the second call reads everything before from the prompt cache.
+    def write(**what: str) -> str:
+        user = render_input({**payload, **what})
+        return call_text(client, "answer_writer", prompts.ANSWER_WRITER, user, cuts=cuts_after(user, list(docs.values()))[-1:])
+
+    gold = write(write="gold")
+    flawed = write(write="flawed", omit_issue=omit)
     return Answers(gold=gold, flawed=flawed, flawed_omits=[omit])
 
 

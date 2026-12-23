@@ -19,7 +19,7 @@ from .test_openai_compat import ROLE_BY_SYSTEM
 def stub_sdk(fake, stop_reason="end_turn", is_error=False, hang=False):
     """A stand-in for `claude_agent_sdk` that answers with the fake model and records every options object."""
     sdk = types.ModuleType("claude_agent_sdk")
-    sdk.calls = []
+    sdk.calls, sdk.cached = [], []
 
     @dataclass
     class ClaudeAgentOptions:
@@ -51,6 +51,10 @@ def stub_sdk(fake, stop_reason="end_turn", is_error=False, hang=False):
         sdk.calls.append(options)
         if hang:  # the network went away and the call never returns
             await asyncio.sleep(3600)
+        if not isinstance(prompt, str):  # a prompt split into blocks for the cache: the model reads them joined
+            blocks = [b async for m in prompt for b in m["message"]["content"]]
+            sdk.cached.append([("cache_control" in b) for b in blocks])
+            prompt = "".join(b["text"] for b in blocks)
         text = fake.complete(ROLE_BY_SYSTEM[options.system_prompt], options.system_prompt, prompt)
         yield AssistantMessage([TextBlock("<think>planning</think>" + text)], stop_reason)
         yield ResultMessage(subtype="error_during_execution" if is_error else "success", is_error=is_error, result=None,
@@ -70,6 +74,8 @@ def test_pipeline_runs_through_the_agent_sdk_with_nothing_but_the_payload(tmp_pa
     assert rep["errors"] == 0 and rep["candidates"] == 2
     assert rep["model_calls"]["solver"]["input_tokens"] > 0
     assert {o.model for o in sdk.calls} == {"sonnet", "opus"}
+    # the answer writer splits its prompt after the documents, with one cache breakpoint on the shared part
+    assert sdk.cached and all(c == [True, False] for c in sdk.cached)
     for o in sdk.calls:  # every call: no tools, no local settings or MCP servers, one turn, an empty folder
         assert o.tools == [] and o.setting_sources == [] and o.strict_mcp_config and o.max_turns == 1
         assert os.listdir(o.cwd) == []
