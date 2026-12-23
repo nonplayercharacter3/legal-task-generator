@@ -1176,3 +1176,17 @@ Moved from STATE.md (rejections):
   `issue_check`, two-document issues findable from one document (with s141-m0002, 4 in the last 48 matters: the class
   is growing; if batches A and B add more, tighten the ledger writer after M5, not midway through v5). s152-m0001
   `ledger_schema`: an issue contradicts a fact in its own document (4th case).
+
+## 2026-12-23 15:45, iteration 119
+
+- Fit test 6 (log in `runs/m6/fit_test6.log`) ran out of memory at 92,160 tokens, not on the task itself: FLA tries every
+  variant of its attention kernels on the first backward, and a variant with a large stack makes the CUDA driver reserve
+  gigabytes on a GPU that was already full. The tuning key has no sequence length, so PR #113 (a52407d, 188 tests, CI
+  green) does one 4,096-token backward first. By arithmetic from test 5, 92,160 should then fit with a few GiB to spare;
+  not measured yet. Fit test 7 submitted 15:37, with an autocast run at 98,304 as fallback: the 6.38 GiB request that
+  failed in test 5 is a float32 copy of the MLP width (17,408 x 4 bytes x 98,304), which peft makes only outside autocast.
+- Arm B retrain runs: epoch 1 train 0.850, dev 0.779, 31 min, 51.2 GiB peak, GPU use 100%.
+- s164-m0001 read (correct), and the first 15 matters with PR #107's layout compared with the 38 before: same size and shape.
+- Lab mate: nothing since seed 522 (23:32 on 2026-12-22). #36 rewritten with one command for 523 to 531, run on the fake
+  backend in a scratch clone first.
+- Laptop on battery again; #71 reopened.

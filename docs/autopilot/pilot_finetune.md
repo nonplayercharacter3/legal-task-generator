@@ -49,7 +49,7 @@ order holds: one GPU, plain at 32k (arm B, v1 tasks up to about 25k tokens), off
 the chunked loss equals the one-piece loss (12.9655 both). With offloading, 81,920 tokens fit (64.8 GiB peak, 118 s for
 the second step); 98,304 ran out (6.38 GiB asked, 5.79 free). Real token counts in the solver format: v5 (198 tasks)
 longest 91,217, 20 over 81,920, none over 92,160; arm B (78 v1 tasks) longest 34,057, so it trains at 36,864 in plain
-mode. Fit test 6 tries 92,160 and 94,208.
+mode. Fit test 6 ran out of memory at 92,160 while tuning the attention kernels, not on the task itself; fit test 7 tunes them on a short backward first (PR #113) and tries 92,160, 94,208 and, with autocast, 98,304.
 
 ## Method
 QLoRA SFT (4-bit NF4 base, bf16 compute; rank 16, alpha 32, all linear layers), loss on the assistant turn only, learning rate 1e-4, 3 epochs,
