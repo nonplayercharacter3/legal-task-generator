@@ -55,6 +55,8 @@ data:
         print("loss check: plain", a, "chunked", b, flush=True)
         assert abs(a - b) < 1e-2 * a
         del logits
+    # as in train_sft.py: tune the linear-attention kernels on a short backward, while the GPU is empty
+    memo_loss(ids, 1024).backward(); opt.zero_grad(set_to_none=True)
     def offload_ctx():
         try:
             from trl.models.activation_offloading import get_act_offloading_ctx_manager
@@ -69,15 +71,16 @@ data:
             for step in range(2):
                 t = time.time()
                 ids = torch.randint(1000, vocab - 1000, (1, seq), device="cuda")
-                how, ctx = offload_ctx() if mode == "offload" else ("none", contextlib.nullcontext())
+                how, ctx = offload_ctx() if mode != "plain" else ("none", contextlib.nullcontext())
                 run["offload"] = how
-                with ctx:
+                # "autocast": offload, and LoRA inputs stay bf16 (peft copies them to float32 outside autocast)
+                with ctx, torch.autocast("cuda", dtype=torch.bfloat16, enabled=mode == "autocast"):
                     loss = memo_loss(ids, MEMO)
                     loss.backward()
                 opt.step(); opt.zero_grad(set_to_none=True); torch.cuda.synchronize()
                 run[f"step{step}_seconds"] = round(time.time() - t, 1)
             run["ok"] = True
-        except torch.OutOfMemoryError as e:
+        except RuntimeError as e:  # Triton raises a plain RuntimeError when it runs out
             run["ok"], run["error"] = False, str(e)[:300]
             opt.zero_grad(set_to_none=True)
             loss = None
@@ -118,9 +121,11 @@ spec:
             # tasks; 88 over 64k), so arm A needs SEQ 98304. Fit test 3 ran "plain:16384,plain:32768,plain:65536,offload:65536", MEMO 4096.
             # It ran out of memory at both lengths with the memo's logits in one piece (62.6 and 68.2 GiB peak, 18 GiB
             # lost to fragmentation). Fit test 5: loss in chunks, expandable segments, same lengths:
-            # losses equal, 82k fits (64.8 GiB peak), 98k misses by about 0.6 GiB. Fit test 6: just above v5's longest task.
+            # losses equal, 82k fits (64.8 GiB peak), 98k misses by about 0.6 GiB. Fit test 6: just above v5's longest task;
+            # out of memory at 92,160 while tuning the kernels. Fit test 7: kernels tuned on a short backward first;
+            # "autocast" at 98k is the fallback if tasks get longer.
             - {name: PYTORCH_ALLOC_CONF, value: "expandable_segments:True"}
-            - {name: RUNS, value: "offload:92160,offload:94208"}
+            - {name: RUNS, value: "offload:92160,offload:94208,autocast:98304"}
             - {name: MEMO, value: "8192"}
             - {name: HF_HOME, value: /work/huggingface}
           resources:

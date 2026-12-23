@@ -102,6 +102,13 @@ def offload():
     return get_act_offloading_ctx_manager(model)
 
 
+# The linear-attention kernels are tuned on their first backward, and trying the variants makes the CUDA driver reserve
+# gigabytes of stack: at 92k tokens that ran out of memory (fit test 6). The tuning does not depend on length, so do it
+# on a short piece while the GPU is empty. No optimizer step, the gradients are thrown away.
+memo_loss({"ids": train[0]["ids"][:4096], "memo": 1024}).backward()
+opt.zero_grad(set_to_none=True)
+torch.cuda.empty_cache()
+
 for epoch in range(start + 1, EPOCHS + 1):
     order = train[:]
     random.Random(epoch).shuffle(order)
