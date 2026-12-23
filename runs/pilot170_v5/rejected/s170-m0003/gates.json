@@ -1,0 +1,102 @@
+{
+  "matter_id": "s170-m0003",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I2\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I2"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 9.2(c): \"Seller's obligations under this Section 9.2(c) shall survive the Closing for the same period as the representations and warranties in Section 4.11, subject to the final sentence of Section 9.1 as to claims made before the end of such period.\" Section 9.1: \"The representations and warranties contained in this Agreement shall survive the Closing until 15 months after the Closing Date; provided that the Fundamental Representations shall survive until 60 days after the expiration of the applicable statute of limitations.\" Section 1.1: \"'Fundamental Representations' means the representations and warranties set forth in Sections 4.1, 4.2, 4.3 and 4.4.\"",
+            "reason": "The problem is present and hurts Buyer, the client. Seller gives the Pre-Closing Tax indemnity, and Section 9.2(c) ties its survival to the Section 4.11 tax representations. Section 4.11 is not listed as a Fundamental Representation, so it falls under the general 15-month survival period. With Closing on September 30, 2026, the tax indemnity ends on December 30, 2027. That is the same date as the escrow Release Date. Federal and state assessment periods for pre-closing tax years generally run three years or more from filing. Section 9.1 expressly invokes 10 Del. C. § 8106(c) to replace the statutory limitations period with these contractual periods. Nothing in the documents cures this. The Cap carve-out for Section 9.2(c) removes the dollar limit but does not extend time. The Indebtedness and Working Capital adjustments cover only tax liabilities accrued at Closing, not later audit assessments. The only protection, the final sentence of Section 9.1, saves claims noticed before month 15, not assessments that arrive afterward. The risk is still actionable: the folder's latest dates are in late December 2026 and January 2027, so the indemnity window is open. Buyer can still seek an amendment under Section 11.4 or plan protective claim notices before December 30, 2027."
+          },
+          {
+            "issue": "I2",
+            "present": false,
+            "evidence": "SPA §9.5(a): \"The aggregate amount of all Losses for which Seller shall be liable pursuant to Section 9.2(a) and Section 9.2(d) shall not exceed an amount equal to the Indemnity Escrow Amount (the \"Cap\"); provided, however, that the Cap shall not apply to Losses arising from Fraud, any inaccuracy in or breach of any Fundamental Representation, Section 9.2(c) or the Specified Matter.\" SPA §1.1: \"\"Specified Matter\" has the meaning set forth in the Escrow Agreement.\" Escrow Agreement §1.1: \"\"Specified Matter\" means the matters described in the CVB Notice of Deficiency dated May 19, 2026 issued to the Company in respect of the Company's FelineCheck FeLV/FIV rapid test, limited to Lot FL-2207, including the Company's response thereto and any CVB action taken with respect to such lot.\"",
+            "reason": "findable from stock_purchase_agreement.md alone, so it does not need two documents",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": true,
+                "evidence": "Section 9.5(a): \"The aggregate amount of all Losses for which Seller shall be liable pursuant to Section 9.2(a) and Section 9.2(d) shall not exceed an amount equal to the Indemnity Escrow Amount (the \"Cap\"); provided, however, that the Cap shall not apply to Losses arising from Fraud, any inaccuracy in or breach of any Fundamental Representation, Section 9.2(c) or the Specified Matter.\"",
+                "reason": "Contrary to the issue's premise, the SPA does not read as if the CVB special indemnity is uncapped. Section 9.5(a) expressly names Section 9.2(d) as subject to the $5,100,000 Cap, in the same pool as Section 9.2(a) representation claims. The carve-out list names Section 9.2(c) by section number but omits Section 9.2(d). Its only possible relief is 'the Specified Matter,' which Section 1.1 defines solely by reference to the Escrow Agreement. A careful buyer's associate reading only the SPA can see three things. First, CVB Inquiry Losses, broadly defined to include recalls, stop-sales and license suspension, are capped at the escrow amount and share that cap with general representation claims. Second, the carve-out must be narrower than the full CVB Inquiry, or listing 9.2(d) inside the Cap would be pointless. Third, its scope is left to a document not yet in hand. That harm to the Buyer is visible on the face of the SPA. What the SPA alone does not show is the precise narrow content of the Specified Matter definition: the May 19, 2026 Notice of Deficiency limited to Lot FL-2207. Confirming exactly how little the carve-out covers requires the Escrow Agreement."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Specified Matter\" means the matters described in the CVB Notice of Deficiency dated May 19, 2026 issued to the Company in respect of the Company's FelineCheck FeLV/FIV rapid test, limited to Lot FL-2207, including the Company's response thereto and any CVB action taken with respect to such lot.",
+                "reason": "The escrow agreement does define the Specified Matter narrowly, limiting it to Lot FL-2207. Read alone, though, that definition only controls how claims are kept back and released from the escrow (Sections 3.1 and 4.4). Nothing in this document mentions a liability cap or a cap carve-out. It does not mention the broader 'CVB Inquiry' special indemnity in SPA Section 9.2(d), and it does not say the SPA borrows this definition. The harm depends on SPA terms this document does not contain: Section 9.5(a) caps liability at the Indemnity Escrow Amount, the Specified Matter is carved out of that cap, and the CVB Inquiry indemnity is defined more broadly. Only with those terms does the narrow definition shrink the uncapped exposure and push other CVB losses under the $5.1M cap. Read alone, the definition looks like an ordinary description of the escrow's scope."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §2.5(b): \"Buyer may deliver to Seller a written notice (a 'Notice of Disagreement') within 30 days after Seller delivers the Closing Statement ... If Buyer does not deliver a Notice of Disagreement within such period, the Closing Statement and the calculations set forth therein shall be final and binding on the parties.\" Side letter ¶1.1: \"Seller delivered the Closing Statement on November 10, 2026.\" Side letter ¶1.2: \"Buyer delivered its Notice of Disagreement to Seller on December 16, 2026.\" Side letter ¶4.1: \"Nothing in this letter waives, extends or modifies any period, deadline, procedure or other term under the Purchase Agreement.\"",
+            "reason": "The two documents read together show the problem. Seller emailed the Closing Statement on November 10, 2026, and under SPA §11.2 an email is deemed given that day. The 30-day window therefore closed on December 10, 2026, and Buyer's December 16 notice was six days late. By the terms of §2.5(b), the Closing Statement then becomes final and binding. That would prevent Buyer from disputing $1,074,750 of working capital and inventory reserve adjustments. Section 2.5(f) also bars recovering those amounts under Article IX. The side letter does not cure the lapse. Paragraph 4.1 expressly preserves every SPA deadline, and Seller countersigned only as to receipt and procedural arrangements, reserving all its defenses (¶¶4.2, 11.2). Nothing in the folder shows Buyer accepted the Closing Statement: it is actively disputing it and reserving its rights. The matter is current, as of December 2026. The issue hurts the client (Buyer) and remains live and actionable: Buyer should seek a written waiver or extension from Seller, or develop arguments around timeliness.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver a Notice of Disagreement within such period, the Closing Statement and the calculations set forth therein shall be final and binding on the parties.",
+                "reason": "The SPA alone shows the mechanism. Section 2.5(b) sets a 30-day window after the Closing Statement is delivered, and the statement becomes final and binding if no Notice of Disagreement arrives in time. Section 2.5(a) requires the Closing Statement within 45 days after Closing. The SPA does not show the Closing Date, when Seller delivered the Closing Statement (November 10, 2026), or when Buyer delivered its Notice of Disagreement (December 16, 2026). It also does not show that Buyer disputes working capital and inventory reserves, or that a later side letter declines to extend any period. Without those dates, an associate reading only the SPA could see a general deadline risk but could not tell that the window has closed or that Buyer's notice was late."
+              },
+              "side_letter_closing_statement.md": {
+                "findable": false,
+                "evidence": "Seller delivered the Closing Statement on November 10, 2026. ... Buyer delivered its Notice of Disagreement to Seller on December 16, 2026. ... Nothing in this letter waives, extends or modifies any period, deadline, procedure or other term under the Purchase Agreement.",
+                "reason": "The letter alone gives the delivery dates (November 10 and December 16, 36 days apart) and says it does not extend any deadline under the Purchase Agreement. It does not state the length of the period for a Notice of Disagreement or what happens if that period is missed. The 30-day window and the rule that the Closing Statement then becomes 'final and binding' come only from SPA Section 2.5(b), which is not in this document. The letter cites Section 2.5(b) only for access to working papers. Elsewhere it treats the dispute as live, proposing discussions and an Independent Accountant process. Without the SPA, an associate could note that a deadline probably exists, but could not tell that the notice was late or that this harms the client."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Escrow Agreement §9.3: \"This Agreement shall be governed by and construed in accordance with the laws of the State of New York ... Each of Buyer, Seller and the Escrow Agent irrevocably and unconditionally submits to the exclusive jurisdiction of the state and federal courts located in the Borough of Manhattan ... including any dispute between Buyer and Seller regarding any Claim Notice, any Objection Notice or the release of any Escrow Funds.\" SPA §11.9: \"Each party irrevocably and unconditionally submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ... in any action, suit or proceeding arising out of or relating to this Agreement, the Ancillary Agreements ...\" SPA §11.12: \"the terms of this Agreement shall prevail, except that the Escrow Agreement controls as to the release of Escrow Funds.\"",
+            "reason": "The two documents set out conflicting exclusive forums and governing laws for the same Buyer–Seller dispute. The Escrow Agreement is an Ancillary Agreement under the SPA. SPA §11.8 chooses Delaware law and §11.9 gives Delaware Chancery exclusive jurisdiction over disputes under the Ancillary Agreements. Escrow §9.3 instead sends Buyer–Seller disputes over Claim Notices, Objection Notices and escrow release exclusively to Manhattan courts under New York law. The SPA's precedence clause does not resolve the conflict. Its carve-out makes the Escrow Agreement control 'as to the release of Escrow Funds', which arguably preserves the New York forum for exactly the release disputes the Buyer most cares about. A contested indemnity claim could therefore split: Seller's liability would go to Delaware Chancery and release of the $5.1M escrow to New York. That exposes Buyer to parallel proceedings, inconsistent rulings and delay. Payment from the escrow also requires Joint Written Instructions or a Final Order, so the delay falls on Buyer's primary recovery source. The problem is still actionable. The escrow runs to December 30, 2027, no claim has been determined, and the parties could still amend §9.3 or agree a coordinated forum.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement shall be governed by and construed in accordance with the laws of the State of New York ... submits to the exclusive jurisdiction of the state and federal courts located in the Borough of Manhattan ... including any dispute between Buyer and Seller regarding any Claim Notice, any Objection Notice or the release of any Escrow Funds",
+                "reason": "This document shows only one half of the conflict. Section 9.3 chooses New York law and gives Manhattan courts exclusive jurisdiction, including over Buyer–Seller disputes about Claim Notices, objections and release of the escrow. Read alone, that is a routine escrow forum clause. It is internally consistent and does not by itself hurt Buyer. Nothing here says the Purchase Agreement chooses Delaware law or gives Delaware Chancery exclusive jurisdiction. Nothing here sets out the SPA precedence clause under which the Escrow Agreement controls the release of Escrow Funds. The split forum, and the risk of parallel proceedings and inconsistent rulings, appears only once those SPA provisions are known. They come from the document not provided."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.12: \"In the event of any conflict or inconsistency between the terms of this Agreement and the terms of any Ancillary Agreement, the terms of this Agreement shall prevail, except that the Escrow Agreement controls as to the release of Escrow Funds.\"",
+                "reason": "The SPA alone shows three relevant terms. Section 11.8 picks Delaware law. Section 11.9 gives the Delaware Court of Chancery exclusive jurisdiction over disputes under the SPA and the Ancillary Agreements. Section 11.12 lets the Escrow Agreement control the release of Escrow Funds. It does not show that the Escrow Agreement chooses New York law or exclusive Manhattan courts. That conflicting choice is what splits a contested indemnity claim between Delaware (liability) and New York (escrow release) and creates the risk of parallel proceedings, inconsistent rulings and delay. A careful associate could flag the Section 11.12 carve-out as worth checking. They could not tell from this document alone that it creates a governing-law or forum conflict that hurts Buyer, because that depends on the Escrow Agreement, which was not provided."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}
