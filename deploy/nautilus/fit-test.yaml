@@ -117,9 +117,10 @@ spec:
             # Fit test 4 (2026-12-23): v5 in `ltg export --format solver` is up to 91.2k tokens (real tokenizer, 177
             # tasks; 88 over 64k), so arm A needs SEQ 98304. Fit test 3 ran "plain:16384,plain:32768,plain:65536,offload:65536", MEMO 4096.
             # It ran out of memory at both lengths with the memo's logits in one piece (62.6 and 68.2 GiB peak, 18 GiB
-            # lost to fragmentation). Fit test 5: loss in chunks, expandable segments, same lengths.
+            # lost to fragmentation). Fit test 5: loss in chunks, expandable segments, same lengths:
+            # losses equal, 82k fits (64.8 GiB peak), 98k misses by about 0.6 GiB. Fit test 6: just above v5's longest task.
             - {name: PYTORCH_ALLOC_CONF, value: "expandable_segments:True"}
-            - {name: RUNS, value: "offload:81920,offload:98304"}
+            - {name: RUNS, value: "offload:92160,offload:94208"}
             - {name: MEMO, value: "8192"}
             - {name: HF_HOME, value: /work/huggingface}
           resources:
