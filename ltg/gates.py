@@ -115,13 +115,16 @@ def _bare(s) -> str:
 
 
 def _paragraph(text: str, value: str) -> str:
-    """The paragraph of `text` that states `value` (as `_words` sees both), or `value` itself if none does."""
+    """Every paragraph of `text` that states `value` (as `_words` sees both), or `value` itself if none does.
+
+    All of them, not the first: "thirty-six (36) months" is the initial term in 13.1 and the renewal term in 13.2, and
+    showing the matcher 13.1 alone rejected a sound task (s169-m0001).
+    """
     want = _words(_plain(value))
-    for para in text.split("\n\n"):
-        # ponytail: a paragraph over 3,000 characters (a run-on schedule) is not sent; the bare value goes instead
-        if want.strip() and want in _words(_plain(para)) and len(para) <= 3000:
-            return para.strip()
-    return value
+    hits = [p.strip() for p in text.split("\n\n") if want.strip() and want in _words(_plain(p))]
+    shown = "\n\n".join(hits)
+    # ponytail: over 3,000 characters (a run-on schedule, a value stated all over) the bare value goes instead
+    return shown if hits and len(shown) <= 3000 else value
 
 
 def _names(ledger: Ledger) -> dict[str, str]:
