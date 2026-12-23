@@ -124,13 +124,11 @@ def _paragraph(text: str, value: str) -> str:
     return value
 
 
-def leak_check(instruction: str, ledger: Ledger, docs: Documents, name_files: bool = True, max_words: int = 0) -> GateResult:
-    """Nothing the solver sees outside the document text may name an issue or quote its multi-word detect terms.
+def _names(ledger: Ledger) -> dict[str, str]:
+    return {d.filename: f"{d.filename} {d.kind}" for d in ledger.documents}
 
-    That covers the instruction, and the filenames and document kinds, which the ledger writer chose while
-    knowing the issues. Documents must not carry HTML comments: drafter notes the solver would read.
-    """
-    visible = {"instruction": instruction, **{d.filename: f"{d.filename} {d.kind}" for d in ledger.documents}}
+
+def _leak_hits(ledger: Ledger, visible: dict[str, str]) -> list[dict]:
     hits = []
     for where, text in visible.items():
         name = _words(where.rsplit(".", 1)[0]) if where != "instruction" else None
@@ -140,6 +138,24 @@ def leak_check(instruction: str, ledger: Ledger, docs: Documents, name_files: bo
                     continue  # a detect term that is this document's own name ("Dethwick Employment Agreement") hints nothing
                 if _words(phrase).strip() and _words(phrase) in _words(text):
                     hits.append({"issue": i.id, "phrase": phrase, "in": where})
+    return hits
+
+
+def leaky_names(ledger: Ledger) -> GateResult:
+    """The part of `leak_check` that needs only the ledger: a file name or document kind that names an issue. The
+    orchestrator runs it before drafting, since no draft can cure it (s115-m0001 and s137-m0002 were drafted and
+    checked in full, about 1.1M Opus input tokens each, before `leak_check` rejected them for their file names)."""
+    hits = _leak_hits(ledger, _names(ledger))
+    return GateResult("leak_check", not hits, {"hits": hits, "html_comments": [], "empty": False, "before_drafting": True})
+
+
+def leak_check(instruction: str, ledger: Ledger, docs: Documents, name_files: bool = True, max_words: int = 0) -> GateResult:
+    """Nothing the solver sees outside the document text may name an issue or quote its multi-word detect terms.
+
+    That covers the instruction, and the filenames and document kinds, which the ledger writer chose while
+    knowing the issues. Documents must not carry HTML comments: drafter notes the solver would read.
+    """
+    hits = _leak_hits(ledger, {"instruction": instruction, **_names(ledger)})
     comments = sorted(n for n, c in docs.items() if "<!--" in c)
     form = validate_instruction(instruction, ledger, name_files, max_words)  # file names, length (v2 settings only)
     passed = bool(instruction.strip()) and not hits and not comments and not form
@@ -333,15 +349,19 @@ def issue_check(client: ModelClient, ledger: Ledger, docs: Documents, show_terms
     # Whether an issue hurts the client depends on which side the client is on: a narrower indemnity carve-out
     # helps a supplier that gives most of the indemnities (round 5 planted one as a supplier's problem).
     party = {"name": ledger.parties[0].name, "role": ledger.parties[0].role}
+    # The checks that cost nothing run for every issue first: if one fails the matter is rejected whatever the
+    # verifier says, and each verifier call re-reads the whole folder (about 100k tokens in v5).
     results = []
     for i in ledger.issues:
-        content = docs.get(fname[i.doc], "")
-        missing_terms = [t for t in i.detect_terms if not has_term(t, content)]
+        missing_terms = [t for t in i.detect_terms if not has_term(t, docs.get(fname[i.doc], ""))]
         if i.doc2:
             missing_terms += [t for t in i.detect_terms2 if not has_term(t, docs.get(fname.get(i.doc2, ""), ""))]
         if missing_terms:
             results.append({"issue": i.id, "present": False, "missing_terms": missing_terms})
-            continue
+    # s9-m0002: issue I1 rested on a sale to a buyer no document names, so a solver could only guess it. T31 found
+    # it on 1 of 95 real matters and nowhere else, so it rejects.
+    absent = [{"issue": i.id, **p} for i in ledger.issues for p in parties_absent(f"{i.description} {i.expected_finding}", ledger, docs)]
+    for i in ledger.issues if not results and not absent else []:
         # Every document in one fixed order, then the issue: the prompts for a matter's issues share everything up to
         # the last document, so each call after the first reads the folder from the prompt cache.
         issue = {"label": i.label, "description": i.description, "document": fname[i.doc], "section": i.section}
@@ -368,10 +388,9 @@ def issue_check(client: ModelClient, ledger: Ledger, docs: Documents, show_terms
                 r["reason"] = f"findable from {', '.join(giveaways)} alone, so it does not need two documents"
         results.append(r)
     missing = [r["issue"] for r in results if not r["present"]]
-    # s9-m0002: issue I1 rested on a sale to a buyer no document names, so a solver could only guess it. T31 found
-    # it on 1 of 95 real matters and nowhere else, so it rejects.
-    absent = [{"issue": i.id, **p} for i in ledger.issues for p in parties_absent(f"{i.description} {i.expected_finding}", ledger, docs)]
     details = {"missing": missing, "results": results, "absent_parties": absent}
+    if len(results) < len(ledger.issues):
+        details["not_verified"] = [i.id for i in ledger.issues if i.id not in {r["issue"] for r in results}]
     if absent:
         details["reason"] = "; ".join(f"{a['issue']} needs party {a['party']} ({a['name']}), which no document mentions" for a in absent)
     return GateResult("issue_check", not missing and not absent, details)

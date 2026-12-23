@@ -69,16 +69,6 @@
       ]
     },
     {
-      "id": "C6",
-      "text": "The response finds that the Seller Note defines 'Adjustment Amount' as covering only the working capital shortfall, narrower than the SPA definition, so underestimated Closing Indebtedness and Transaction Expenses cannot reduce the Note and cannot be recovered by Trinav. It identifies the location (Seller Note Section 1 or Section 3.2, or SPA Section 2.4(e) or 2.4(f)), explains why this matters to Trinav, and recommends a fix.",
-      "kind": "issue",
-      "hints": [
-        "Adjustment Amount",
-        "Indebtedness and Transaction Expenses",
-        "solely by reduction of the Note Amount"
-      ]
-    },
-    {
       "id": "C7",
       "text": "The response states that the Seller Note's principal amount is $9,000,000.",
       "kind": "fact",
@@ -133,8 +123,28 @@
       ]
     }
   ],
-  "solver_pass_rate": null,
-  "unsolved": false,
-  "difficulty": [],
-  "label_pending": true
+  "solver_pass_rate": 0.0,
+  "unsolved": true,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 0,
+      "pass_rate": 0.0
+    }
+  ],
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
+  "relabelled": {
+    "dropped": [
+      "C6"
+    ],
+    "by": "referee_audit --drop lm_s513_v5"
+  }
 }

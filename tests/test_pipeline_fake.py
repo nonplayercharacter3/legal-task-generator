@@ -830,3 +830,17 @@ def test_format_addressee_key_reaches_the_rubric_writer(tmp_path):
     fake = RecordingFake(seed=5)
     Pipeline(load_config(None, {"run": {"out_dir": str(tmp_path / "b"), "n_matters": 1, "seed": 5}}), client=fake).run()
     assert "no_addressee" not in fake.payloads["rubric_writer"][0]
+
+
+def test_a_matter_a_free_check_rejects_costs_no_further_model_calls(tmp_path):
+    # A file name that names an issue: no draft can cure it, so nothing is drafted (s115-m0001, s137-m0002).
+    cfg = load_config(None, {"run": {"out_dir": str(tmp_path / "a"), "n_matters": 2}, "fake": {"fault": "leaky_filename"}})
+    rep = Pipeline(cfg).run()
+    assert {m["failed_gate"] for m in rep["matters"]} == {"leak_check"} and "drafter" not in rep["model_calls"]
+    # A detect term missing from its document rejects the matter whatever the verifier says, so it is not asked.
+    cfg = load_config(None, {"run": {"out_dir": str(tmp_path / "b"), "n_matters": 2}, "fake": {"fault": "drop_issue"}})
+    rep = Pipeline(cfg).run()
+    assert {m["failed_gate"] for m in rep["matters"]} == {"issue_check"} and "issue_verifier" not in rep["model_calls"]
+    g = json.loads(next((tmp_path / "b" / "rejected").iterdir()).joinpath("gates.json").read_text())["gates"]
+    d = next(x for x in g if x["name"] == "issue_check")["details"]
+    assert d["missing"] and d["not_verified"] and not set(d["missing"]) & set(d["not_verified"])

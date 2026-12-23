@@ -182,6 +182,9 @@ class Pipeline:
             ledger: Ledger = stage("ledger", lambda: stages.write_ledger(self.client, spec, chosen, cfg.sources.precedent_chars),
                                    lambda v: _write(work / "ledger.json", v.to_dict()), lambda: Ledger.from_dict(_read(work / "ledger.json")))
             check(gates.ledger_schema(ledger, spec))
+            names = gates.leaky_names(ledger)
+            if not names.passed:  # recorded only when it rejects; `leak_check` proper runs after the instruction
+                check(names)
 
             # Stage 2: build the task from the ledger
             docs = stage("documents", lambda: stages.draft_documents(self.client, ledger, {p.id: p for p in chosen}, cfg.sources.precedent_chars,
