@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-22 18:35, autopilot iteration 114.
+Last updated: 2026-12-23 04:10, autopilot iteration 115.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -23,11 +23,10 @@ Last updated: 2026-12-22 18:35, autopilot iteration 114.
    once a batch is complete. Never push to his branches.
 
 **Review #104 (outside reviewer t2ance) worked through on 2026-12-23 (Sirui She's session). Three PRs, rules for each:**
-- **PR #105** (prompt cache, answer writer; no prompt text change): merge when CI is green. Takes effect for batches
-  started after the merge. `calls.jsonl` then records `cached_tokens`.
+- **PR #105** (prompt cache, answer writer): merged 2026-12-23 (8ae18d1). Batches started after that use it; A and B do not.
 - **PR #106** (gold memo header): the export filter is safe now; its one `ANSWER_WRITER` line changes v5's gold, so
   merge after M5 reaches 250. Rebuild any handoff export after the merge (168 of 177 gold memos had `[Associate]`).
-- **PR #107** (issue verifier and drafter laid out for the cache; stacked on #105): **do not merge before 250, and not
+- **PR #107** (issue verifier and drafter laid out for the cache; now based on `main`): **do not merge before 250, and not
   before Sirui She has read the two flipped verdicts in its description.** Not neutral: 74 of 76 verdicts as stored.
 - **M6 arm A, new finding (real Qwen tokenizer, 177 v5 tasks):** 76 exceed `train_sft.py`'s 64k cap (median 60.5k,
   p90 76.1k, max 84.9k), 35 of them unsolved, so arm A as planned would train on about 57% of v5 and lose the longest
@@ -55,19 +54,20 @@ agent. Full definition of done: PROMPT.md.
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
-- [ ] M5 250 tasks on v5, test split at least 30. v5 on `main`: **168 accepted** (ours 149 over s97-s156, lab mate 19 over 508-515), 136 labelled, 32 pending at 18:31. Split: train 133, dev 19, test 16, so the final export needs `--ratios` to reach 30 test tasks. Level 1 and level 2 at 148 PASS (2026-12-22, LOG); next audit and level 2 at about 200, which batches A and B should reach
+- [ ] M5 250 tasks on v5, test split at least 30. v5 on `main` at 04:09 on 2026-12-23: **178 accepted**; also committed on open PRs: 9 on #103 (batch B) and 18 on #101 (lab mate), so 205 in all. Split: train 133, dev 19, test 16, so the final export needs `--ratios` to reach 30 test tasks. Level 1 and level 2 at 148 PASS (2026-12-22, LOG); **next audit and level 2 are due as soon as #101 and #103 are merged** (over 200 then)
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
 - **RUNNING: batch A, seeds 157-164, `--no-label`** (PID 40848, started 2026-12-22 18:28, log
-  `runs/batch_v5_s157-164.log`), main checkout, commits to `main`. Expected end: 2026-12-23 morning.
+  `runs/batch_v5_s157-164.log`), main checkout, commits to `main`. At 04:06: seeds 157-160 done (10 of 12), 161 running. Expected end: 2026-12-23 evening (the 5-hour limit cost 00:30-03:42 or more).
 - **RUNNING: batch B, seeds 165-172, `--no-label`** (PID 40880, started 18:28, log
-  `~/Projects/ltg-batch2/runs/batch_v5_s165-172.log`), branch `batch/v5-s165-172`. Same expected end.
+  `~/Projects/ltg-batch2/runs/batch_v5_s165-172.log`), branch `batch/v5-s165-172`, PR #103. 165-167 done (9 of 9), 168 running. Same expected end.
 - **RUNNING: labels and referee for the lab mate's 508-515** (PID 41406, started 18:29, log
   `runs/label_lm_s508-515.log`, lock `runs/.batch-label.lock`): the 13 tasks the earlier run left pending. It is `ltg batch`, so
-  it waits out usage limits and commits by itself. Expected end: 2026-12-22 about 22:00.
+  it waits out usage limits and commits by itself. It waited out the usage limit and resumed at 03:42; 508, 511 and 512 are committed. The modified
+  `runs/lm_s513_v5` to `lm_s515_v5` files in the checkout are its live output: leave them alone. Expected end: 2026-12-23 morning.
 - (ended) Batch 149-156, exit 0, 18:16: 20 of 24 accepted, not labelled yet (Next 1).
 - **s122-m0003 and s127-m0003 have no referee verdict** (Opus's safeguards refuse their referee prompt; PR #96 caches it
   as `refused`). Their criteria stay as labelled; not rephrasing around it.
@@ -80,6 +80,13 @@ agent. Full definition of done: PROMPT.md.
   `n_grading_errors > 0`.
 
 ## M5 rejections (watch list)
+- Seeds 157-160, 168 (partly) and the lab mate's 516-522 (7 rejections, read 2026-12-23). `issue_check`, two-document
+  issue findable from one document, correct: s168-m0001 I3, s517-m0002 I5, both `defined_term_inconsistency` where the
+  second document alone shows the gap. The class is still growing: tighten the ledger writer after M5. `consistency`,
+  correct: s159-m0001 F6 (cap looks back from the event, not the claim), s518-m0002 F4 (drafter added a proviso to the
+  order of precedence; 2nd case with s515-m0003 F8). `rubric_tests`, correct: s158-m0002 C7, a fact only the omitted issue
+  uses (as s16-m0001). s516-m0003 `issue_check`: detect term "liability under Section 9.3(a)" not found verbatim;
+  **cause open**, the documents are only on the lab mate's machine, so it may be a false rejection.
 - Seeds 149-156 (4 rejections, read 2026-12-22, all correct): s150-m0003 I5, s156-m0001 I6 and s156-m0002 I3
   `issue_check`, two-document issues findable from one document (with s141-m0002, 4 in the last 48 matters: the class
   is growing; if batches A and B add more, tighten the ledger writer after M5, not midway through v5). s152-m0001
@@ -112,11 +119,11 @@ agent. Full definition of done: PROMPT.md.
 3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
    compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
    v5 train tasks, so after M5).
-4. Lab mate: seeds 516-523 running since 2026-12-22 16:08 (516-518 in PR #101, 2 of 3 each, settings identical to
-   ours). Read his rejections and merge #101 when all 8 seeds are in.
+4. Lab mate: seeds 516-523 running since 2026-12-22 16:08 (516-522 in PR #101, 18 of 21; 523 not in at 04:09).
+   Rejections read. Merge #101 when seed 523 is in, then label 516-523.
 
 ## Needs Sirui
-- **#71 reopened 2026-12-22 18:35: laptop on battery (50%, about 2 h left) with three jobs running.** Charger in, lid open.
+- **#71 reopened 2026-12-22 18:35: laptop on battery with three jobs running (70%, about 7 h left at 04:09 on 2026-12-23).** Charger in, lid open.
   Close it once `pmset -g batt` says AC.
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - #56 closed 2026-12-03: batches now resume by themselves after the laptop sleeps (PR #60); lid open still saves hours.

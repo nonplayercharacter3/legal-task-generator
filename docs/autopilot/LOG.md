@@ -1100,3 +1100,13 @@ Decisions moved from STATE.md (2026-12-03 to 2026-12-08):
 - 2026-12-03: the v3 batch 87-94 stopped after seed 87 so the batch after the v4 round is all v4.
 - 2026-12-03: unfair fact criteria are handled by a referee ruling on always-failed criteria after labelling (PR #62),
   not another prompt rule: the prompt already forbids them and the warn checks do not predict them.
+
+## 2026-12-23 04:10, iteration 115
+
+- The loop hit the 5-hour limit from 00:34 to 03:35 (7 empty starts). Batches A and B and the label run all waited and
+  resumed by themselves at 03:42; no restart needed.
+- PR #105 (prompt cache for the answer writer) reviewed, 186 tests pass on its head, CI green, merged as 8ae18d1.
+  PR #107 retargeted from `perf/prompt-cache` to `main`; still on hold, as is #106.
+- Read 6 of the new rejections plus s516-m0003 (STATE.md, watch list): 6 correct, s516-m0003 open because its documents
+  are not in the repo.
+- Counts at 04:09: `main` 178 accepted v5 tasks, plus 9 on #103 and 18 on #101.
