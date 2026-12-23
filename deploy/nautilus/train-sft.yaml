@@ -4,6 +4,9 @@
 # vLLM eval pod (vllm-qwen.yaml) can serve them; base weights (about 54 GB) download to the pod's own disk.
 # Defaults are arm B (v1 control, 63 train and 5 dev tasks, at most about 25k tokens, so plain mode at 32k).
 # Arm A: set RUNS to the passing version's folders, OUT=/cache/ltg-sft/arm-a, SEQ=65536, OFFLOAD=1, memory 112Gi.
+# The export is `--format solver` (the labeller's memo prompt) and training is thinking off, both since 2026-12-23:
+# adapter arm-b-v1 was trained before that on the plain format and is not comparable; retrain arm B into a new OUT.
+# A task longer than SEQ stops the Job (DROP_OK=1 trains without it): v5 needs more than 64k, see pilot_finetune.md.
 #
 # A Job whose command ends on its own (NRP rule: no sleep anywhere). backoffLimit 1: a preempted pod retries and
 # resumes after the last saved epoch.
@@ -40,7 +43,7 @@ spec:
               mkdir -p /work/src
               python -c "import io, sys, tarfile, urllib.request; tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen(sys.argv[1]).read())).extractall('/work/src')" "https://codeload.github.com/nonplayercharacter3/legal-task-generator/tar.gz/$REF"
               cd /work/src/legal-task-generator-*
-              python -m ltg export --runs $RUNS --out /work/data --include-unsolved --include-held --include-pending
+              python -m ltg export --runs $RUNS --out /work/data --include-unsolved --include-held --include-pending --format solver
               DATA=/work/data python deploy/nautilus/train_sft.py
           env:
             - {name: REF, value: main}
