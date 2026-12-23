@@ -1,0 +1,126 @@
+{
+  "matter_id": "s168-m0001",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I3\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I3"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 3.1: \"Section 12.4(b) of the Agreement is amended by inserting the words \"to the extent involving Personal Data\" immediately after the words \"a party's breach of Section 9 (Confidentiality)\", so that Section 12.4(b) of the Agreement reads in its entirety as follows: (b) a party's breach of Section 9 (Confidentiality) to the extent involving Personal Data;\"",
+            "reason": "Under the original Supply Agreement, Section 12.4(b) removed any breach of Section 9 from both the consequential-damages exclusion (12.1) and the fee-based cap (12.3). Section 9.1 defines Keiteir's Confidential Information to include its Formulation Data, meaning its PTFE lamination and coating recipes. Keiteir must disclose that data to Praron under Quality Agreement Section 8.1. Amendment Section 3 narrows the carve-out to breaches involving Personal Data. As a result, Praron's misuse or disclosure of Formulation Data is now subject to the lost-profits and consequential-damages bar and to a cap of 12 months' fees. Lost profits and consequential losses are the main damages from trade-secret misappropriation, so the cap guts Keiteir's monetary remedy. Equitable relief under 9.8 is unaffected, but it does not replace damages. The Personal Data that keeps uncapped treatment is mainly Praron's data held by Keiteir as processor under the DPA. That leaves the residual uncapped exposure largely on Keiteir. Nothing else in the folder cures this: Amendment 3.2 confirms the rest of Section 12 is unchanged, and Annex 1 repeats the narrowed text. The change shifts risk against the client. It is a live term of the Agreement on which the firm can advise, for example by seeking a corrective amendment."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Quality Agreement §14: \"This Quality Agreement, and any dispute, claim or controversy arising out of or relating to it or regarding the conformity of any Product to the Specifications, are governed by and construed in accordance with the laws of the Commonwealth of Pennsylvania ... Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in Allegheny County, Pennsylvania for any action or proceeding arising out of or relating to this Quality Agreement or regarding Product conformity.\" Supply Agreement §1.3: \"the Quality Agreement controls with respect to quality, product conformance and warranty matters.\" Supply Agreement §18.1 selects Delaware law and Wilmington courts.",
+            "reason": "The problem is present and still actionable. Supply Agreement §1.3 gives the Quality Agreement priority on conformance and warranty matters. As a result, QA §14's Pennsylvania law and exclusive Allegheny County forum override the Supply Agreement's Delaware law and Wilmington forum for conformity and warranty disputes. These are the claims Keiteir, as supplier, is most likely to face, and they would be heard in Praron's home forum. All other claims would stay in Delaware, which creates a risk of split proceedings. The precedence clause makes the problem worse rather than curing it. Amendment No. 1 (§10.3) expressly leaves the Quality Agreement unamended, so nothing in the folder resolves the conflict. Because the QA remains in force, Keiteir can still seek to renegotiate the clause.",
+            "alone": {
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "This Quality Agreement, and any dispute, claim or controversy arising out of or relating to it or regarding the conformity of any Product to the Specifications, are governed by and construed in accordance with the laws of the Commonwealth of Pennsylvania ... Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in Allegheny County, Pennsylvania",
+                "reason": "This document alone shows that Section 14 sends conformity disputes to Pennsylvania law and to the courts of Allegheny County, which is Praron's home forum. That is somewhat unfavorable to Keiteir, a Delaware LLC based in South Carolina. It does not show the problem actually described. The Supply Agreement's choice of Delaware law and a Wilmington forum (Section 18.1) is not in this document. Neither is the precedence clause (Section 1.3) that makes the Quality Agreement control on quality, conformance and warranty matters. Without both, the reader cannot see the conflict, the split between Pennsylvania and Delaware proceedings, or that the precedence clause makes the Pennsylvania clause prevail. Read alone, Section 14 looks like an ordinary choice-of-law and forum clause."
+              },
+              "supply_agreement_keiteir_praron.md": {
+                "findable": false,
+                "evidence": "In the event of any conflict or inconsistency among them, the following order of precedence applies: DPA (personal data); Quality Agreement (quality, conformance, warranty); Agreement body; Service Level Schedule; Purchase Orders.",
+                "reason": "On its own, the Supply Agreement chooses Delaware law and the Wilmington courts in Section 18.1. Section 1.3 says the Quality Agreement controls on quality, conformance and warranty matters. A careful associate might wonder whether the Quality Agreement contains different terms. But nothing here shows that the Quality Agreement has its own governing-law or forum clause, much less that it picks Pennsylvania law and the Allegheny County courts. That conflicting clause, which sends warranty and conformance disputes to Praron's home forum and risks split proceedings, is in the Quality Agreement, which was not provided. This document alone shows only a standard precedence clause and a Delaware choice of law and forum, with no visible conflict that hurts the client."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": false,
+            "evidence": "Supply Agreement §1.1: \"'Specifications' means Supplier's fabric technical data sheets for the Products set out in Exhibit A, together with any additional requirements designated as Specifications in the Quality Agreement.\" Quality Agreement §3.2: \"Praron's Filter Media Performance Standard PFMS-7, as revised by Praron from time to time, is designated as part of the Specifications. PFMS-7 sets out ... requirements for filtration efficiency, residual pressure drop, dust cake release, dimensional stability after pulse-jet cleaning cycles, and seam and cuff integrity under Praron's standard conditioning and test protocols.\"",
+            "reason": "findable from quality_agreement.md alone, so it does not need two documents",
+            "alone": {
+              "supply_agreement_keiteir_praron.md": {
+                "findable": false,
+                "evidence": "\"Specifications\" means Supplier's fabric technical data sheets for the Products set out in Exhibit A, together with any additional requirements designated as Specifications in the Quality Agreement.",
+                "reason": "On its own, the Supply Agreement contains only an open cross-reference that allows the Quality Agreement to add requirements to the 'Specifications'. It also gives the Quality Agreement priority on warranty matters (Section 1.3) and ties the 18-month warranty and the field removal and reinstallation remedy to the Specifications (Sections 10.1 and 10.3). A careful associate might note that this leaves room for the definition to be expanded later. Nothing in this document shows that the room has actually been used. It does not show that the Specifications pick up Praron's PFMS-7, that PFMS-7 is a performance standard for assembled filters that depends on Praron's sewing and bag design, or that Praron can revise it unilaterally. Those facts are what turn a routine cross-reference into a harmful widening of Keiteir's warranty, and they appear only in Quality Agreement Section 3.2."
+              },
+              "quality_agreement.md": {
+                "findable": true,
+                "evidence": "Section 3.2: \"Praron's Filter Media Performance Standard PFMS-7, as revised by Praron from time to time, is designated as part of the Specifications. PFMS-7 sets out Praron's requirements for filter media used in its baghouse filter bags, including requirements for filtration efficiency, residual pressure drop, dust cake release, dimensional stability after pulse-jet cleaning cycles, and seam and cuff integrity under Praron's standard conditioning and test protocols.\"",
+                "reason": "This document alone shows the core problem. It adds to the Specifications a customer standard that Praron can revise on its own. That standard covers assembled-bag features that depend on Praron's sewing and bag design, such as seam and cuff integrity and pulse-jet performance. The document also shows the harm to Keiteir. Under Section 7.3 and Schedule 4, Keiteir must certify on every CoC that each Lot conforms to the Specifications. Under Section 3.5, Keiteir cannot ship nonconforming Product without a deviation. Sections 9.2, 9.6, 13.4 and 15.1 expose Keiteir to rejection and to Defect and warranty claims measured against the Specifications. A careful associate would see that Keiteir's conformance obligation now reaches factors it does not control and can be changed unilaterally. Some details do need the Supply Agreement: the 18-month warranty term, the Section 10.3 remedy covering field removal and reinstallation costs, the Section 1.3 priority rule, and the exact definition in Section 1.1. Those details make the exposure larger, but they are not needed to recognize the problem or that it hurts Keiteir."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Supply Agreement §16.2: \"Any Change of Control of Supplier is deemed an assignment of this Agreement by Supplier and requires Customer's prior written consent. Customer's consent under this Section 16.2 is effective only if given in a writing that expressly refers to this Section 16.2 and is signed by an officer of Customer.\" Amendment No. 1, Recital C: \"Under the Membership Interest Purchase Agreement, Keiteir Holdings, Inc. has agreed to sell all of the issued and outstanding membership interests in Supplier to Ardent Loom Partners. Closing of that transaction is expected to occur in the first quarter of 2027.\"",
+            "reason": "The planned sale of 100% of Keiteir's membership interests is a Change of Control under clause (a) of the definition. Under §16.2 that sale is deemed an assignment and needs Praron's prior written consent. The consent counts only if it is in a writing that expressly refers to §16.2 and is signed by a Praron officer. Amendment No. 1 discloses the transaction in its Recitals but grants no consent and never mentions §16.2. Its operative changes cover only forecasts, VMI, labeling, invoicing, insurance certificates, notices and §12.4. Section 10.5 confirms there is no waiver except as expressly stated. No other document in the folder supplies the consent. If closing happens as planned without it, Praron can terminate immediately at any time within 180 days after learning of the Change of Control. Praron can also recover 12 months of cover costs from Keiteir, the firm's client. Closing is expected in Q1 2027, after the latest date in the folder, so this is still actionable. Keiteir can obtain a compliant §16.2 consent before closing.",
+            "alone": {
+              "supply_agreement_keiteir_praron.md": {
+                "findable": false,
+                "evidence": "Any Change of Control of Supplier is deemed an assignment of this Agreement by Supplier and requires Customer's prior written consent. Customer's consent under this Section 16.2 is effective only if given in a writing that expressly refers to this Section 16.2 and is signed by an officer of Customer.",
+                "reason": "The Supply Agreement alone sets out the risk mechanism. Section 16.2 treats a Change of Control of Keiteir as an assignment. It requires an officer-signed consent that expressly refers to Section 16.2. Without that consent, Praron may terminate and recover 12 months of cover costs. The Change of Control definition covers a sale of more than 50% of membership interests. This document does not show that any Change of Control is pending or planned. The September 14, 2026 Membership Interest Purchase Agreement selling Keiteir to Ardent Loom Partners, and the expected Q1 2027 closing, appear only in the Recitals of Amendment No. 1. The fact that no qualifying consent was given also comes from that other document. Reading this agreement alone, an associate would see an ordinary, somewhat customer-favorable change-of-control clause, but no actual problem that hurts the client."
+              },
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "Keiteir Holdings, Inc. has agreed to sell all of the issued and outstanding membership interests in Supplier to Ardent Loom Partners. Closing of that transaction is expected to occur in the first quarter of 2027.",
+                "reason": "The amendment by itself shows that a change of control of Keiteir is pending, with closing expected in Q1 2027. It also shows that the amendment does not refer to Section 16.2 and grants no consent. It does not show that the Supply Agreement treats a change of control as an assignment. It does not show that consent must be in a writing that expressly refers to Section 16.2 and is signed by a Praron officer. It does not show that Praron may terminate immediately or recover 12 months of cover costs. Those terms are only in the Supply Agreement, which I was not given. Without it, an associate could flag the sale as something to check, but could not establish that the client is harmed."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Supply Agreement §12.4: \"The exclusions and limitations in Section 12.1 and Section 12.3 do not apply to: (a) a party's obligations under Section 11 (Indemnification)\". DPA §8.2: \"Supplier's obligations under this Section 8 are deemed indemnification obligations under Section 11 of the Agreement, and the procedure set out in Section 11.5 of the Agreement applies to any claim for defense or indemnification under this Section 8.\"",
+            "reason": "The problem is present and hurts Keiteir.\n\n- **Who bears the obligation:** Keiteir, as Supplier, is the indemnitor under DPA §8.1. It covers all Losses from any Security Incident affecting Customer Personal Data in the Supplier Systems, including regulatory fines, forensic and notification costs, credit monitoring and third-party claims.\n- **How the two documents combine:** DPA §8.2 deems these obligations to be \"indemnification obligations under Section 11 of the Agreement.\" The data-breach indemnity therefore falls within the §12.4(a) carve-out from the §12.3 cap (12 months' Fees). It is also outside the §12.1 consequential-damages exclusion. Keiteir's exposure is uncapped.\n- **Nothing in the body overrides it:** Agreement §1.3 gives the DPA precedence on personal-data matters.\n- **Amendment No. 1 does not cure it:** It amended only §12.4(b), adding an uncapped carve-out for confidentiality breaches involving Personal Data, which compounds rather than limits the exposure. It states the rest of Section 12 is unchanged and that it does not amend the DPA.\n- **Still actionable:** The Agreement and DPA remain in force within the five-year Initial Term. Keiteir can still seek an amendment, for example a separate super-cap for data-breach losses. That is particularly relevant ahead of the Ardent Loom change-of-control process, where uncapped liabilities will draw scrutiny.",
+            "alone": {
+              "supply_agreement_keiteir_praron.md": {
+                "findable": false,
+                "evidence": "12.4 Exclusions. The exclusions and limitations in Section 12.1 and Section 12.3 do not apply to: (a) a party's obligations under Section 11 (Indemnification);",
+                "reason": "Read alone, the Supply Agreement uncaps only the Section 11 indemnities. Section 11 covers third-party IP infringement and bodily injury or property damage, which is a market-standard carve-out. Section 1.3 gives the DPA precedence on personal data, and Section 13.1(d) requires Keiteir to carry cyber insurance. Neither shows that Keiteir owes any data-breach indemnity, or that such an indemnity would count as a Section 11 obligation. The harmful step is DPA Section 8, which creates a broad Security Incident indemnity and deems it an indemnification obligation under Section 11. That step exists only in the DPA, which was not provided. Without it, an associate could not see that the data-breach exposure is uncapped."
+              },
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Supplier's obligations under this Section 8 are deemed indemnification obligations under Section 11 of the Agreement, and the procedure set out in Section 11.5 of the Agreement applies to any claim for defense or indemnification under this Section 8.",
+                "reason": "On its own, the DPA shows that Keiteir gives a broad data-breach indemnity in Section 8.1. It covers regulatory fines, investigation and notification costs, credit monitoring and third-party claims. The DPA also deems this indemnity a Section 11 obligation under the Agreement. Read alone, that deeming sentence looks like a procedural cross-reference to the Section 11.5 claims process. The DPA says nothing about any liability cap in Section 12.3, the carve-out in Section 12.4(a) that excludes Section 11 obligations from that cap, or the precedence rule in Section 1.3. Those terms are what make the indemnity uncapped, and they appear only in the Supply Agreement. An associate could see that the indemnity is broad and unfavorable to Keiteir, but could not tell from this document that it escapes the liability cap."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 2.2: \"Upon expiry of the Initial Term, this Agreement will renew automatically for successive three-year Renewal Terms (each, a \"Renewal Term\"), unless either Party delivers written notice of non-renewal to the other Party no earlier than 120 days and no later than 90 days before the expiry of the Initial Term or the then-current Renewal Term. A notice of non-renewal delivered outside that period is of no effect.\" Section 6.2: \"The prices set out in Exhibit B are fixed for the Initial Term and any Renewal Term, subject only to adjustment in accordance with Section 6.3.\" Section 6.3: \"no adjustment under this Section 6.3 will increase or decrease the prices by more than two percent (2%) in any year.\"",
+            "reason": "The problem is present and actionable for Keiteir. Section 2.2 gives only a 30-day window, and any notice outside it is void. Missing the window renews the agreement for three years. Section 6.2 carries the fixed Exhibit B pricing into every Renewal Term. Section 6.3 caps the index adjustment at 2% a year, which may not track PTFE and para-aramid input costs. That burden falls on Keiteir as the supplier. Amendment No. 1 changes neither Section 2.2 nor Sections 6.2 and 6.3. No other document in the folder cures or limits the problem. The Initial Term runs to about March 1, 2030, so the window has not yet opened and lapsed as of the folder's latest date (October 2026). Keiteir can still diarize the window or negotiate changes, for example around the pending Change of Control."
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}
