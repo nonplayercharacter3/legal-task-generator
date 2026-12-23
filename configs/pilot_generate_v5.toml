@@ -32,7 +32,23 @@ concurrency = 2
 
 [backend]
 kind = "claude_sdk"
-default_model = "opus"              # ledger, drafting, rubric, answers, gate checks and the judge
+default_model = "opus"              # ledger, drafting, instructions, rubric and answers: what the task says
+
+# Cost check, seeds 119 to 140 (22 seeds, 66 candidate matters, from each run's report.json "model_calls"): of
+# 7.96M Opus output tokens, the drafter alone is 62% (4.95M) and the extraction/verification checks below are only
+# 8% (0.64M) despite being 38% of Opus calls (720 of 1,877): short JSON verdicts, not long documents. Routing them
+# to Sonnet instead cuts roughly a third of a round's Opus calls, which is what actually runs out first ("Opus uses
+# subscription limits several times faster than Sonnet", above) and drives the usage-limit waits `ltg batch` sleeps
+# through. These four never decide what the task says, only whether a drafted value or planted issue matches the
+# ledger, so a weaker model here does not touch task content; nothing needs rechecking against the ledger_schema,
+# consistency or issue_check gates for tasks already generated. `judge` stays on Opus for now: it both grades
+# rubric_tests (a quality gate) and labels difficulty in `ltg label`, and the project measured a model change there
+# before (`scripts/judge_leniency.py`, hints on vs off) rather than assume it is neutral; do the same before moving it.
+[backend.models]
+fact_extractor = "sonnet"       # consistency: copies a stated value, does not judge it
+fact_matcher = "sonnet"         # consistency: same/different value, two short strings
+issue_verifier = "sonnet"       # issue_check: is the planted problem present and still actionable
+issue_solo_verifier = "sonnet" # issue_check: findable from one document of a two-document issue alone
 
 # The solver is NRP's hosted Qwen3.8-27B (alias qwen3-small): dense and about the size of the model we plan to train,
 # so the difficulty check measures that kind of model rather than Haiku. Free for non-commercial research.
