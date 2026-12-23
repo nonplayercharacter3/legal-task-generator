@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-23 08:45, autopilot iteration 116.
+Last updated: 2026-12-23 14:25, autopilot iteration 117.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -32,11 +32,14 @@ Last updated: 2026-12-23 08:45, autopilot iteration 116.
   output of the first seeds generated after the merge. Batches restarted after it use the new layout.
 - **PR #108** (free checks before paid calls: leaky file names rejected before drafting, detect terms and parties
   before any verifier call): merged 2026-12-23 (064cdaf). `issue_check` details may now carry `not_verified`.
-- **PR #109** (M6: `ltg export --format solver`, thinking off in training, no silent drop over SEQ): open. Fit test 4
-  ran out of memory at 82k and 98k tokens on one A100 (not conclusive, see the PR comment); v5 reaches 91.2k tokens.
-- **M6 arm A, new finding (real Qwen tokenizer, 177 v5 tasks):** 76 exceed `train_sft.py`'s 64k cap (median 60.5k,
-  p90 76.1k, max 84.9k), 35 of them unsolved, so arm A as planned would train on about 57% of v5 and lose the longest
-  tasks. Over 80k: 5. Before arm A: run the fit test at about 86k tokens; if it does not fit one A100, ask Sirui She.
+- **PR #109** (M6: `ltg export --format solver`, thinking off in training, no silent drop over SEQ): merged 2026-12-23
+  (91148f9). v5 in that format reaches 91.2k tokens, so arm A needs `SEQ=98304`.
+- **PR #110** (memo loss in chunks, less memory fragmentation; arm B's retrain gets its own `OUT`): open, tests pass
+  locally, waits for fit test 5 (Running jobs).
+- **M6 arm A:** 88 of 177 v5 tasks are over 64k tokens in the solver format. If fit test 5 fails at 98,304 too: two
+  A100s (fit order step 2 in `pilot_finetune.md`), or training without the longest tasks (`DROP_OK=1`), which Sirui She decides.
+- Arm B must be retrained on the new format before it is compared with arm A (about 1.5 h, one A100); so M6 (b) with
+  the old adapter `arm-b-v1` is no longer worth its Opus grading. Do not run it.
 - #104's judge "12.9% errors" are usage limits and one expired login (64 of 64 in `calls.jsonl`), not a judge defect.
 - A reply to #104 is drafted for Sirui She to post; do not answer it yourself.
 
@@ -66,29 +69,24 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **Restart 2026-12-23 14:17 (Sirui She's session).** The laptop ran out of battery at about 12:55 and rebooted at
-  12:59; all three jobs and the autopilot loop died. Restarted with resume, same commands, laptop on AC. New PIDs:
-  batch A **11692** (resumed at seed 162), batch B **11694** (resumed at seed 170; its worktree now has `main` merged,
-  so PR #105, #107 and #108 apply to 170-172), labels 149-156 **11693**. The PIDs and times in the three lines below
-  are from before the outage. Seeds 162 to 164 and 170 to 172 are the first generated with PR #107's layout.
-- **RUNNING: batch A, seeds 157-164, `--no-label`** (PID 40848, started 2026-12-22 18:28, log
-  `runs/batch_v5_s157-164.log`), main checkout, commits to `main`. At 08:43: seeds 157-160 done (10 of 12), 161 resumed after the 5-hour limit (04:28-08:42). Expected end: 2026-12-24.
-- **RUNNING: batch B, seeds 165-172, `--no-label`** (PID 40880, started 18:28, log
-  `~/Projects/ltg-batch2/runs/batch_v5_s165-172.log`), branch `batch/v5-s165-172`, PR #103. 165-168 done (10 of 12), 169 resumed at 08:42. Same expected end.
-- **RUNNING: labels and referee for 149-156 (20 tasks)** (PID 97243, started 2026-12-23 08:43, log
-  `runs/label_v5_s149-156.log`, lock `runs/.batch-label.lock`). It commits by itself; modified `runs/pilot149_v5` to
-  `pilot156_v5` files in the checkout are its live output: leave them alone. Expected end: 2026-12-23 afternoon or
-  evening (a guess; depends on usage limits and the battery).
+- Laptop battery ran out at about 12:55 on 2026-12-23; all jobs restarted with resume at 14:17, now on AC power.
+- **RUNNING: fit test 5** (Kubernetes Job `ltg-fit-test`, started 14:21, was Pending for an A100 at 14:22; takes about
+  8 min once it starts, gives up at 20:21). Read: `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loss check|RESULT"`.
+  The "loss check" line must show equal losses. Then: save the log to `runs/m6/fit_test5.log`, comment on PR #110,
+  write the numbers into `pilot_finetune.md`, merge #110 if the losses match, and delete the Job
+  (`kubectl delete -n ecepxie -f deploy/nautilus/fit-test.yaml`).
+- **RUNNING: batch A, seeds 157-164, `--no-label`** (PID 11692, log `runs/batch_v5_s157-164.log`), main checkout,
+  commits to `main`. At 14:18: 157-161 done, 162 resumed. Expected end: 2026-12-24.
+- **RUNNING: batch B, seeds 165-172, `--no-label`** (PID 11694, log
+  `~/Projects/ltg-batch2/runs/batch_v5_s165-172.log`), branch `batch/v5-s165-172`, PR #103. At 14:18: 165-169 done, 170
+  resumed. Same expected end. Seeds 162-164 and 170-172 are the first with PR #107's prompt layout.
+- **RUNNING: labels and referee for 149-156 (20 tasks)** (PID 11693, log `runs/label_v5_s149-156.log`, lock
+  `runs/.batch-label.lock`). It commits by itself; modified `runs/pilot149_v5` to `pilot156_v5` files in the checkout
+  are its live output: leave them alone. Expected end: 2026-12-23 night (a guess).
 - (ended) Labels for the lab mate's 508-515, exit 0, 08:43: 19 of 19 labelled (0.00: 6, 0.33: 8, 0.67: 3, 1.00: 2).
 - **s122-m0003 and s127-m0003 have no referee verdict** (Opus's safeguards refuse their referee prompt; PR #96 caches it
   as `refused`). Their criteria stay as labelled; not rephrasing around it.
-- **M6 (b) stopped, not running.** Try 6 got an A100 at 2026-12-14 00:10 after about 40 h Pending (so the cluster can
-  schedule it; the two-day rule is not hit), but the laptop slept on battery right after, the script's model-list wait
-  ran out across the sleep, and it printed "adapter not served" at 01:11 and deleted the pod (log
-  `runs/m6/eval_b1f.log`). Cause is laptop sleep, not vLLM. Done 2026-12-14 21:10: `runs/m6/eval_b.sh` now waits for AC power before
-  applying the pod and deletes it if on battery at "ready", and saves `kubectl logs` when the adapter is not served.
-  Next try after the generation hold lifts and between batches (LAB grading is Opus-heavy): chunks 1-3 as planned (8, 12 (b), 10 (c)). Before a rerun, delete any m6b `scores.json` with
-  `n_grading_errors > 0`.
+- M6 (b) with the old adapter: dropped (see the #104 section). `runs/m6/eval_b.sh` is ready for the retrained one.
 
 ## M5 rejections (watch list)
 - Seeds 157-160, 168 (partly) and the lab mate's 516-522 (6 rejections, read 2026-12-23). `issue_check`, two-document
@@ -117,16 +115,13 @@ agent. Full definition of done: PROMPT.md.
    configs/pilot_generate_v5.toml --label-parallel 3 --retry-wait 5 --lock runs/.batch-label.lock --author ...`), then
    165-172 once #103 is merged and its run files copied, and the lab mate's 516-523 once #101 is complete and merged.
    If #101 is merged before batch A ends, label 516-523 first.
-   M6 (b) chunk 1 goes in when nothing else is running, if an A100 comes within about 3 h.
-3. M6 arm B: (a) written into `pilot_finetune.md`. (b)+(c): adapter on LAB in 3 daytime chunks (Running jobs),
-   compared with M3's `s1` base scores; then write the arm B result into `docs/research/` and decide arm A (needs 150
-   v5 train tasks, so after M5).
+ 3. M6: read fit test 5, merge #110, then retrain arm B (`deploy/nautilus/train-sft.yaml` from `main`; no Opus use, so it
+   can run beside the batches). Then the adapter on LAB in 3 daytime chunks against M3's `s1` base scores. Arm A after M5.
 4. Lab mate: seeds 516-523 running since 2026-12-22 16:08 (516-522 in PR #101, 18 of 21; 523 not in at 08:41).
    Rejections read. Merge #101 when seed 523 is in, then label 516-523.
 
 ## Needs Sirui
-- **#71 reopened 2026-12-22 18:35: laptop on battery with three jobs running (37%, about 4 h 40 min left at 08:41 on 2026-12-23, so it runs out around 13:00; commented on the issue).** Charger in, lid open.
-  Close it once `pmset -g batt` says AC.
+- Nothing open. #71 closed 2026-12-23 (laptop on AC again).
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - #56 closed 2026-12-03: batches now resume by themselves after the laptop sleeps (PR #60); lid open still saves hours.
 - #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.
@@ -134,6 +129,7 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-23: M6 (b) with the old adapter dropped; arm B is retrained on the solver format first, else it cannot be compared with arm A.
 - 2026-12-22: labels do not wait for batches A and B: 149-156 are labelled next, one label run at a time, so NRP is
   not idle overnight. The judge's Opus use is light, and `ltg batch` waits out a limit by itself.
 - 2026-12-22: `referee_audit.py --drop` skips tasks without labels (PR #102). The earlier 508-515 run hit the usage

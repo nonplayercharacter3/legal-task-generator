@@ -1144,3 +1144,16 @@ Moved from STATE.md (rejections of seeds 133-148, decisions 2026-12-14 to 2026-1
 - 2026-12-14: lab mate's order changed from labelling v2 seeds 500-507 (no reply since 2026-11-23, and v2 tasks do
   not count toward the 250) to a v5 batch, seeds 508-515, `--no-label`; we label and referee his tasks.
 - 2026-12-14: length-matched all-pass computed exactly (math.comb), not by 20,000 draws (which moved about a point by seed).
+
+## 2026-12-23 14:25, iteration 117
+
+- All three jobs alive after the battery outage (restarted 14:17); laptop on AC, #71 closed.
+- PR #109 reviewed (187 tests, CI green) and merged, 91148f9.
+- Fit test 4 log saved to `runs/m6/fit_test4.log`, its Job deleted. PR #110: the memo loss in 2,048-token chunks
+  recomputed in backward, `PYTORCH_ALLOC_CONF=expandable_segments:True`, and a new default `OUT` for arm B (the old one
+  holds three finished epochs, so a retrain would have trained nothing). 188 tests pass. Fit test 5 submitted 14:21,
+  82k and 98k tokens; it first checks on the real model that the chunked loss equals the one-piece loss.
+- Decision: M6 (b) with the old adapter `arm-b-v1` dropped, since #109 changed the training format and it would not be
+  comparable with arm A. Arm B is retrained first.
+- PR #101 still lacks seed 523. Old M6 (b) record: try 6 got an A100 on 2026-12-14 after about 40 h Pending, and failed
+  because the laptop slept, not because of vLLM; `eval_b.sh` now waits for AC power and saves the pod log.
