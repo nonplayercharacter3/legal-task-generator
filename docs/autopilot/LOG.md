@@ -1157,3 +1157,22 @@ Moved from STATE.md (rejections of seeds 133-148, decisions 2026-12-14 to 2026-1
   comparable with arm A. Arm B is retrained first.
 - PR #101 still lacks seed 523. Old M6 (b) record: try 6 got an A100 on 2026-12-14 after about 40 h Pending, and failed
   because the laptop slept, not because of vLLM; `eval_b.sh` now waits for AC power and saves the pod log.
+
+## 2026-12-23 14:55, iteration 118
+
+- Fit test 5 read (log in `runs/m6/fit_test5.log`): chunked loss equal to the plain loss, 82k tokens fit, 98k missed by
+  about 0.6 GiB. PR #110 merged (188 tests, CI green), the finished Job deleted.
+- Token counts with the real tokenizer (tokenizers 0.22; 1.0.0 dropped the API): v5's longest task is 91,217, so 92,160
+  would hold all of arm A. Fit test 6 submitted at 92,160 and 94,208.
+- The same count showed one arm B task at 34,057 tokens, over the Job's 32,768 cap, which stops the run by design. PR #111
+  raised the cap to 36,864. Arm B retrain submitted 14:49 into `arm-b-v1-solver`.
+- Rejections of seeds 161-170 read (STATE.md): one false, s169-m0001. PR #112: `_paragraph` returned only the first
+  paragraph stating a value. Real Opus matcher on that case with the fix: same 3 of 3; with a wrong ledger value
+  (24 months), different 2 of 2.
+- PR #101 still lacks seed 523. Batches A (seed 163) and B (seed 171) and the 149-156 labels are running.
+
+Moved from STATE.md (rejections):
+- Seeds 149-156 (4 rejections, read 2026-12-22, all correct): s150-m0003 I5, s156-m0001 I6 and s156-m0002 I3
+  `issue_check`, two-document issues findable from one document (with s141-m0002, 4 in the last 48 matters: the class
+  is growing; if batches A and B add more, tighten the ledger writer after M5, not midway through v5). s152-m0001
+  `ledger_schema`: an issue contradicts a fact in its own document (4th case).

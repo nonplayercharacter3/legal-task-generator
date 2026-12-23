@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-23 14:25, autopilot iteration 117.
+Last updated: 2026-12-23 14:55, autopilot iteration 118.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -34,10 +34,14 @@ Last updated: 2026-12-23 14:25, autopilot iteration 117.
   before any verifier call): merged 2026-12-23 (064cdaf). `issue_check` details may now carry `not_verified`.
 - **PR #109** (M6: `ltg export --format solver`, thinking off in training, no silent drop over SEQ): merged 2026-12-23
   (91148f9). v5 in that format reaches 91.2k tokens, so arm A needs `SEQ=98304`.
-- **PR #110** (memo loss in chunks, less memory fragmentation; arm B's retrain gets its own `OUT`): open, tests pass
-  locally, waits for fit test 5 (Running jobs).
-- **M6 arm A:** 88 of 177 v5 tasks are over 64k tokens in the solver format. If fit test 5 fails at 98,304 too: two
-  A100s (fit order step 2 in `pilot_finetune.md`), or training without the longest tasks (`DROP_OK=1`), which Sirui She decides.
+- **PR #110** (memo loss in chunks, less memory fragmentation; arm B's retrain gets its own `OUT`): merged 2026-12-23
+  (5961b1b). Fit test 5: losses equal; 81,920 tokens fit (64.8 GiB peak), 98,304 missed by about 0.6 GiB.
+- **PR #111** (arm B at `SEQ=36864`): merged. One arm B task is 34,057 tokens in the solver format and would have
+  stopped the Job at the old 32,768.
+- **M6 arm A:** v5's longest task is 91,217 tokens (198 tasks counted; 20 over 81,920, none over 92,160). Fit test 6
+  tries 92,160 and 94,208. If 92,160 fits: one A100, every task kept. If not: two A100s, or `DROP_OK=1`, which Sirui She
+  decides. Arm A is about 10M tokens per epoch, roughly 12 to 14 h for 3 epochs, so before it runs it needs a longer
+  `activeDeadlineSeconds` and a save inside the epoch (`train_sft.py` resumes only from whole epochs).
 - Arm B must be retrained on the new format before it is compared with arm A (about 1.5 h, one A100); so M6 (b) with
   the old adapter `arm-b-v1` is no longer worth its Opus grading. Do not run it.
 - #104's judge "12.9% errors" are usage limits and one expired login (64 of 64 in `calls.jsonl`), not a judge defect.
@@ -63,18 +67,21 @@ agent. Full definition of done: PROMPT.md.
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
-- [ ] M5 250 tasks on v5, test split at least 30. v5 on `main` at 04:09 on 2026-12-23: **178 accepted**; also committed on open PRs: 9 on #103 (batch B) and 18 on #101 (lab mate), so 205 in all. Split: train 133, dev 19, test 16, so the final export needs `--ratios` to reach 30 test tasks. Level 1 and level 2 at 148 PASS (2026-12-22, LOG); **next audit and level 2 are due as soon as #101 and #103 are merged** (over 200 then)
+- [ ] M5 250 tasks on v5, test split at least 30. v5 on `main` at 14:55 on 2026-12-23: **184 accepted**; also on open PRs: 14 on #103 (batch B) and 18 on #101 (lab mate), so 216 in all. Split: train 133, dev 19, test 16, so the final export needs `--ratios` to reach 30 test tasks. Level 1 and level 2 at 148 PASS (2026-12-22, LOG); **next audit and level 2 are due as soon as #101 and #103 are merged** (over 200 then)
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
 - Laptop battery ran out at about 12:55 on 2026-12-23; all jobs restarted with resume at 14:17, now on AC power.
-- **RUNNING: fit test 5** (Kubernetes Job `ltg-fit-test`, started 14:21, was Pending for an A100 at 14:22; takes about
-  8 min once it starts, gives up at 20:21). Read: `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loss check|RESULT"`.
-  The "loss check" line must show equal losses. Then: save the log to `runs/m6/fit_test5.log`, comment on PR #110,
-  write the numbers into `pilot_finetune.md`, merge #110 if the losses match, and delete the Job
-  (`kubectl delete -n ecepxie -f deploy/nautilus/fit-test.yaml`).
+- **QUEUED: fit test 6** (Job `ltg-fit-test`, 92,160 then 94,208 tokens, container starting at 14:52, about 15 min once it
+  runs, gives up at about 20:46). Read: `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loss check|RESULT"`. Then save
+  the log to `runs/m6/fit_test6.log`, put the numbers into `pilot_finetune.md`, delete the Job and its ConfigMap.
+- **QUEUED: arm B retrain** (Job `ltg-train-sft`, submitted 14:49, Pending for an A100 at 14:52, about 1.5 h once it runs,
+  gives up at about 02:49). Adapters go to `/cache/ltg-sft/arm-b-v1-solver/epoch{1,2,3}`. Read:
+  `kubectl logs -n ecepxie job/ltg-train-sft | grep event`. In its first minutes check GPU use is over 40%
+  (`kubectl exec -n ecepxie job/ltg-train-sft -- nvidia-smi`) and that the first steps' `peak_gib` is under 78. When
+  done: copy the events into LOG.md, delete the Job.
 - **RUNNING: batch A, seeds 157-164, `--no-label`** (PID 11692, log `runs/batch_v5_s157-164.log`), main checkout,
   commits to `main`. At 14:18: 157-161 done, 162 resumed. Expected end: 2026-12-24.
 - **RUNNING: batch B, seeds 165-172, `--no-label`** (PID 11694, log
@@ -89,6 +96,11 @@ agent. Full definition of done: PROMPT.md.
 - M6 (b) with the old adapter: dropped (see the #104 section). `runs/m6/eval_b.sh` works, but point it at the retrained adapter (`arm-b-v1-solver`) and a new LAB tag first.
 
 ## M5 rejections (watch list)
+- Seeds 161-170 (4 rejections, read 2026-12-23). **s169-m0001 `consistency`, FALSE**: initial and renewal term are both
+  36 months, and the matcher was shown only the first clause with that value; fixed by PR #112 (0b4d182), which the
+  running batches do not have yet (they loaded the old code). `issue_check`, correct: s168-m0001 I3 and s170-m0003 I2,
+  two-document issues findable from one document; s168-m0003 I2, the drafter wrote "except to an Affiliate" for a
+  carve-out meant to allow Affiliates, so the issue turned in the client's favour (new class, 1 case).
 - Seeds 157-160, 168 (partly) and the lab mate's 516-522 (6 rejections, read 2026-12-23). `issue_check`, two-document
   issue findable from one document, correct: s168-m0001 I3, s517-m0002 I5, both `defined_term_inconsistency` where the
   second document alone shows the gap. The class is still growing: tighten the ledger writer after M5. `consistency`,
@@ -96,11 +108,7 @@ agent. Full definition of done: PROMPT.md.
   order of precedence; 2nd case with s515-m0003 F8). `rubric_tests`, correct: s158-m0002 C7, a fact only the omitted issue
   uses (as s16-m0001). s516-m0003 `issue_check`: detect term "liability under Section 9.3(a)" not found verbatim;
   **cause open**, the documents are only on the lab mate's machine, so it may be a false rejection.
-- Seeds 149-156 (4 rejections, read 2026-12-22, all correct): s150-m0003 I5, s156-m0001 I6 and s156-m0002 I3
-  `issue_check`, two-document issues findable from one document (with s141-m0002, 4 in the last 48 matters: the class
-  is growing; if batches A and B add more, tighten the ledger writer after M5, not midway through v5). s152-m0001
-  `ledger_schema`: an issue contradicts a fact in its own document (4th case).
-- Older rejections are in LOG.md (seeds 110-124: iteration 113; 133-148: iteration 116). Classes still open, each to fix only if it grows:
+- Older rejections are in LOG.md (seeds 110-124: iteration 113; 133-148: iteration 116; 149-156: iteration 118). Classes still open, each to fix only if it grows:
   `ledger_schema` issues contradicting facts in their own document (3 of about 80); a filename holding a detect term
   (2 cases); a gold failing a format criterion on an aside (s110-m0001, 1 case).
 
@@ -115,8 +123,7 @@ agent. Full definition of done: PROMPT.md.
    configs/pilot_generate_v5.toml --label-parallel 3 --retry-wait 5 --lock runs/.batch-label.lock --author ...`), then
    165-172 once #103 is merged and its run files copied, and the lab mate's 516-523 once #101 is complete and merged.
    If #101 is merged before batch A ends, label 516-523 first.
-3. M6: read fit test 5, merge #110, then retrain arm B (`deploy/nautilus/train-sft.yaml` from `main`; no Opus use, so it
-   can run beside the batches). Then the adapter on LAB in 3 daytime chunks against M3's `s1` base scores. Arm A after M5.
+3. M6: read fit test 6 and the arm B retrain (Running jobs). Then the adapter on LAB in 3 daytime chunks against M3's `s1` base scores. Arm A after M5.
 4. Lab mate: seeds 516-523 running since 2026-12-22 16:08 (516-522 in PR #101, 18 of 21; 523 not in at 08:41).
    Rejections read. Merge #101 when seed 523 is in, then label 516-523.
 
