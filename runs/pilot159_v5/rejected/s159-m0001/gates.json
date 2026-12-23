@@ -1,0 +1,42 @@
+{
+  "matter_id": "s159-m0001",
+  "accepted": false,
+  "failed_gate": "consistency",
+  "reason": "mismatches: [{\"fact\": \"F6\", \"key\": \"Supply Agreement liability cap\", \"filename\": \"padel_zisend_supply_agreement.md\", \"ledger\": \"Fees paid or payable in the 12 months preceding the claim\", \"document\": \"SHALL NOT EXCEED THE FEES PAID OR PAYABLE BY BUYER UNDER THIS AGREEMENT IN THE TWELVE (12) MONTHS PRECEDING THE",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": false,
+      "details": {
+        "mismatches": [
+          {
+            "fact": "F6",
+            "key": "Supply Agreement liability cap",
+            "filename": "padel_zisend_supply_agreement.md",
+            "ledger": "Fees paid or payable in the 12 months preceding the claim",
+            "document": "SHALL NOT EXCEED THE FEES PAID OR PAYABLE BY BUYER UNDER THIS AGREEMENT IN THE TWELVE (12) MONTHS PRECEDING THE EVENT GIVING RISE TO THE CLAIM",
+            "matcher": [
+              "Both cap liability at fees paid or payable over 12 months, but the start of the lookback differs. The answer key counts back from the claim; the document counts back from the event giving rise to the claim. These dates can be far apart, so the cap amount can differ.",
+              "Both cap liability at fees paid or payable in a 12-month lookback, but they anchor that window differently. The answer key measures the 12 months before the claim; the document measures the 12 months before the event giving rise to the claim. Claims are often made well after the event, so the two anchors can cover different periods and produce different cap amounts. Lawyers negotiate this point in liability caps. The document's additions ('by Buyer', the Section 12.3 carve-out) are compatible detail."
+            ]
+          }
+        ],
+        "reworded": 3,
+        "checked": 70
+      }
+    }
+  ]
+}

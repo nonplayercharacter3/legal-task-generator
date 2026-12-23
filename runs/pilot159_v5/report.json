@@ -1,0 +1,188 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 2,
+  "errors": 0,
+  "resumed": 0,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 2,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 2,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s159-m0001",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F6\", \"key\": \"Supply Agreement liability cap\", \"filename\": \"padel_zisend_supply_agreement.md\", \"ledger\": \"Fees paid or payable in the 12 months preceding the claim\", \"document\": \"SHALL NOT EXCEED THE FEES PAID OR PAYABLE BY BUYER UNDER THIS AGREEMENT IN THE TWELVE (12) MONTHS PRECEDING THE",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    },
+    {
+      "matter_id": "s159-m0002",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s159-m0003",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    }
+  ],
+  "model_calls": {
+    "ledger_writer": {
+      "calls": 4,
+      "input_tokens": 20994,
+      "output_tokens": 53635,
+      "errors": 0
+    },
+    "drafter": {
+      "calls": 21,
+      "input_tokens": 1001658,
+      "output_tokens": 276918,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 3,
+      "input_tokens": 274333,
+      "output_tokens": 9774,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 9,
+      "input_tokens": 781842,
+      "output_tokens": 7919,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 12,
+      "input_tokens": 212933,
+      "output_tokens": 6764,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 3,
+      "input_tokens": 5256,
+      "output_tokens": 1300,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 2,
+      "input_tokens": 2595,
+      "output_tokens": 305,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 2,
+      "input_tokens": 14649,
+      "output_tokens": 5106,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 4,
+      "input_tokens": 374564,
+      "output_tokens": 31574,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 6,
+      "input_tokens": 45754,
+      "output_tokens": 5062,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "precision agriculture drones": 1,
+      "commercial laundry services": 1,
+      "commercial bakery": 1
+    },
+    "agreement_types": {
+      "supply agreement": 1,
+      "distribution agreement": 1,
+      "stock purchase agreement": 1
+    },
+    "issue_types": {
+      "auto_renewal": 2,
+      "governing_law_mismatch": 2,
+      "liability_cap_carveout": 2,
+      "expired_notice_window": 2,
+      "exclusivity_scope": 2,
+      "defined_term_inconsistency": 1,
+      "uncapped_indemnity": 1,
+      "change_of_control_consent": 1,
+      "survival_gap": 1,
+      "missing_assignment_restriction": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}
