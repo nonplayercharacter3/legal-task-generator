@@ -257,6 +257,10 @@ def test_consistency_shows_the_matcher_the_whole_paragraph_of_a_value_in_its_own
     assert gates.consistency(seen, ledger, {"a.md": "# 12. Precedence\n\n" + para + "\n\n# 13. Notices", "b.md": para}).passed
     assert [p["document"] for p in seen.matched] == [para, first]  # its own document only; elsewhere the bare value
     assert gates._paragraph("Notice within 145 days.\n\nOther.", "45 days") == "45 days"  # whole words only
+    # s169-m0001: the initial term and the renewal term are both 36 months; the matcher must see the renewal clause too.
+    terms = "13.1 Initial term of thirty-six (36) months.\n\n13.2 Renewal terms of thirty-six (36) months each."
+    assert gates._paragraph(terms, "thirty-six (36) months") == terms
+    assert gates._paragraph(terms + "x" * 3000, "thirty-six (36) months") == "thirty-six (36) months"
 
 
 def test_consistency_tells_the_matcher_which_instrument_numbers_each_value():
