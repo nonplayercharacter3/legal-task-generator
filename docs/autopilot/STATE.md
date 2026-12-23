@@ -66,6 +66,11 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
+- **Restart 2026-12-23 14:17 (Sirui She's session).** The laptop ran out of battery at about 12:55 and rebooted at
+  12:59; all three jobs and the autopilot loop died. Restarted with resume, same commands, laptop on AC. New PIDs:
+  batch A **11692** (resumed at seed 162), batch B **11694** (resumed at seed 170; its worktree now has `main` merged,
+  so PR #105, #107 and #108 apply to 170-172), labels 149-156 **11693**. The PIDs and times in the three lines below
+  are from before the outage. Seeds 162 to 164 and 170 to 172 are the first generated with PR #107's layout.
 - **RUNNING: batch A, seeds 157-164, `--no-label`** (PID 40848, started 2026-12-22 18:28, log
   `runs/batch_v5_s157-164.log`), main checkout, commits to `main`. At 08:43: seeds 157-160 done (10 of 12), 161 resumed after the 5-hour limit (04:28-08:42). Expected end: 2026-12-24.
 - **RUNNING: batch B, seeds 165-172, `--no-label`** (PID 40880, started 18:28, log
