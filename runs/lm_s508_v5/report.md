@@ -13,7 +13,7 @@ Backend: `claude_sdk`. Accepted **2 of 3** candidate matters.
 | rubric_trace | 2 | 2 | 0 | 0 |
 | rubric_tests | 2 | 2 | 0 | 0 |
 | decontamination | 2 | 2 | 0 | 0 |
-| solver_check | 2 | 0 | 0 | 2 |
+| solver_check | 2 | 2 | 0 | 0 |
 
 ## Difficulty
 
@@ -21,16 +21,17 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
+| qwen3-small | 2 | 0.00: 1, 0.67: 1 |
 
-**2 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+**1 accepted task(s) are marked unsolved (no attempt passed): check they are not broken.**
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
 | s508-m0001 | rejected at consistency |  |  | mismatches: [{"fact": "F4", "key": "Products", "filename": "certificate_of_insurance_pedaind.md", "ledger": "Battery-grade lithium carbonate and nickel sulfate  |
-| s508-m0002 | accepted (label pending) | train |  |  |
-| s508-m0003 | accepted (label pending) | train |  |  |
+| s508-m0002 | accepted (unsolved) | train | qwen3-small 0.00 |  |
+| s508-m0003 | accepted | train | qwen3-small 0.67 |  |
 
 ## Variety
 
@@ -51,7 +52,7 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 2 | 2682 | 289 | 0 |
 | issue_solo_verifier | 8 | 139791 | 4086 | 0 |
 | issue_verifier | 8 | 815715 | 7305 | 0 |
-| judge | 24 | 121389 | 12835 | 10 |
+| judge | 36 | 239048 | 23240 | 12 |
 | ledger_writer | 3 | 15670 | 44677 | 0 |
 | rubric_writer | 2 | 15190 | 4338 | 0 |
-| solver | 322 | 9042232 | 315969 | 7 |
+| solver | 468 | 13366681 | 437785 | 12 |

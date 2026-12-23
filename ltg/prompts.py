@@ -177,9 +177,9 @@ Affiliate definition's control test when the fact is the Change of Control thres
 Reply with ONLY a JSON object: {"results": [{"id": str, "same": bool, "other_provision": bool, "reason": str}]}"""
 
 ISSUE_VERIFIER = """You check whether a specific legal problem is present in a document.
-You receive the firm's client (name and role), one document, the other documents in the matter folder, and a
-description of a problem that is supposed to appear in a given section of that one document. Facts it depends on may be stated in the other documents.
-If a `second_document` is given, the problem needs both documents read together (the section in the second one is
+You receive the firm's client (name and role), every document in the matter folder, and a description of a problem
+that is supposed to appear in a given section of one of them: the issue's `document` names that one document. Facts it depends on may be stated in the other documents.
+If the issue names a `second_document`, the problem needs both documents read together (the section in the second one is
 `section_of_second_document`): judge it from the two together.
 Answer whether a careful associate reading this document could find that problem there, and whether it is a real
 problem for the client. Answer false if the problem is absent, or if the documents cure it, limit it expressly, make

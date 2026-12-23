@@ -1,0 +1,170 @@
+{
+  "matter_id": "s157-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "TSA §8.1: \"Recipient shall indemnify, defend and hold harmless Provider and its Affiliates ... from and against any and all Losses incurred by any Provider Indemnified Party arising out of or relating to the Services or this Agreement, except to the extent such Losses are caused by Provider's gross negligence or willful misconduct.\" TSA §8.3: \"The aggregate liability of each party ... shall not exceed the total Fees paid by Recipient under this Agreement. ... The limitations in this Section 8.3 shall not apply to Recipient's obligations under Section 8.1 ...\"",
+            "reason": "The problem is present and still actionable for the client.\n\n- **Who carries the exposure.** The Recipient (the Company Buyer is acquiring) gives the indemnity. Buyer must cause the Recipient to perform it (§10.1). The Provider (Seller) is the protected party.\n\n- **It reaches Seller's own ordinary negligence.** The only exception is Provider's gross negligence or willful misconduct. So the Company must indemnify Seller for losses from Seller's own ordinary negligence, such as a negligently cleared Salmonella-positive or aflatoxin-contaminated lot. That includes third-party claims, recall costs and regulatory fines.\n\n- **The indemnity is uncapped.** §8.3 removes the cap and the consequential-damages exclusion for Recipient's §8.1 obligations.\n\n- **Seller's side is limited.** Seller indemnifies only for its gross negligence or willful misconduct (§8.2), and its liability is capped at Fees paid.\n\n- **No other document cures it.**\n  - SPA §9.2(d) and the §9.5(b) cap carve-out (as amended by the Side Letter) cover only recalls of pre-Closing products or recalls started before Closing. They do not reach post-Closing testing under the TSA.\n  - SPA Article IX does not address TSA indemnities, so the SPA's order-of-precedence clause (§11.4) has no conflict to resolve.\n  - Nothing in the folder shows Buyer accepted or waived this term.\n\n- **Timing.** The TSA is to be signed at Closing, and Closing had not yet occurred as of the latest folder date, so the term can still be negotiated."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 8.1: \"Holder may sell, assign, pledge or otherwise transfer this Note, in whole or in part, and any of its rights under this Note, to any Person without the consent of Maker.\" Section 8.2: \"the transferee succeeds to all rights of Holder under this Note to the extent of the interest transferred, including the rights under Section 6 and Section 7, and is 'Holder' for all purposes of this Note.\"",
+            "reason": "The Note lets Seller transfer it to anyone without Buyer's consent, so a competitor could become Holder.\n\n- **Information rights pass with it.** Section 6.1(b) requires monthly SKU-level reports with units sold, gross sales, trade spend, net sales, COGS and gross margin. Section 6.5 ties those rights to the holder from time to time, and Section 8.2 passes them to any transferee. A transferee also gets the Section 7 default and acceleration rights.\n- **The only limit is securities-law compliance** (Section 8.4). There is no carve-out for competitors.\n- **The Note has no confidentiality covenant.** SPA Section 6.5 binds only Seller, its Affiliates and Representatives, not a third-party transferee.\n- **The SPA restriction does not reach the Note.** SPA Section 11.6 restricts assignment of \"this Agreement\" only.\n- **No conflict for the SPA to override.** SPA Section 11.4 makes the SPA prevail over Ancillary Agreements only where they conflict, and here there is none.\n- **The non-compete does not cover it.** SPA Section 6.11 restricts Seller's own competitive activity, not who may hold the Note.\n\nBuyer is the Maker and bears the reporting duty, so the exposure falls on the client. The Note is a closing form that has not yet been signed, so the point can still be negotiated."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Seller Note §10.1–10.2: \"This Note, and all claims and causes of action arising out of or relating to it, are governed by and construed in accordance with the laws of the State of Texas... Any legal suit, action or proceeding arising out of or relating to this Note shall be instituted exclusively in the state courts of the State of Texas sitting in Harris County, Texas, or the United States District Court for the Southern District of Texas.\" SPA §11.4: \"provided, however, that any dispute arising under or relating to an Ancillary Agreement shall be governed by the governing law and forum provisions of such Ancillary Agreement.\" SPA §2.5: \"Buyer shall be entitled to set off against amounts due under the Seller Note any amount to which any Buyer Indemnified Party is entitled under Article IX.\"",
+            "reason": "The problem is present and actionable for Buyer. The SPA chooses Delaware law and exclusive Chancery jurisdiction (§§11.8–11.9). The Seller Note is a defined Ancillary Agreement, and the §11.4 proviso sends any dispute 'arising under or relating to' it to the Note's own Texas law and Harris County forum. The indemnity claim that creates the set-off right must therefore be decided in Delaware under Delaware law. Any dispute over Buyer withholding Note payments under that set-off would go to Texas courts under Texas law. The Note itself contains no set-off clause and states that Maker 'unconditionally promises to pay', while §7.1(a) makes non-payment of principal an immediate Event of Default. A Texas court applying the Note alone could treat the withholding as a default. That exposes Buyer, the maker bearing the payment obligation, to parallel proceedings, inconsistent rulings and possible acceleration. Nothing in the folder cures this: the Escrow Agreement and Side Letter do not address it. The Note is still unsigned and issues at Closing, so the provision can still be renegotiated.",
+            "alone": {
+              "seller_promissory_note.md": {
+                "findable": false,
+                "evidence": "This Note, and all claims and causes of action arising out of or relating to it, are governed by and construed in accordance with the laws of the State of Texas ... Any legal suit, action or proceeding arising out of or relating to this Note shall be instituted exclusively in the state courts of the State of Texas sitting in Harris County, Texas, or the United States District Court for the Southern District of Texas, Houston Division.",
+                "reason": "The Note by itself shows Texas governing law and exclusive Harris County jurisdiction (Section 10). It also contains an unconditional promise to pay (Section 1.1) and says nothing about set-off. A Texas choice looks somewhat unusual given that the parties are in Delaware, Missouri and Kansas, but it is ordinary, enforceable note drafting and creates no harm on its own. The problem depends entirely on SPA terms this document does not contain: the SPA's choice of Delaware law and Chancery jurisdiction (Sections 11.8 and 11.9), Buyer's set-off right against the Note (Section 2.5), and the Section 11.4 proviso that defers to an Ancillary Agreement's own governing law and forum. Without those terms, an associate cannot see the split-forum conflict, the inconsistent outcomes, or the risk that withholding Note payments for set-off triggers a default."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"In the event of any conflict or inconsistency between the provisions of this Agreement and the provisions of any other Ancillary Agreement, this Agreement shall prevail; provided, however, that any dispute arising under or relating to an Ancillary Agreement shall be governed by the governing law and forum provisions of such Ancillary Agreement.\" (Section 11.4)",
+                "reason": "The SPA by itself shows several relevant pieces. It picks Delaware law and exclusive Chancery jurisdiction (Sections 11.8 and 11.9). It gives Buyer a set-off right against the Seller Note (Section 2.5). It includes the Seller Note in the 'Ancillary Agreements' definition. And Section 11.4 carves out Ancillary Agreement disputes so they follow that agreement's own governing law and forum. A careful associate could flag this carve-out as a general drafting risk. What the SPA does not show is that the Seller Note actually chooses different law and a different forum (Texas law, Harris County courts). If the Note also chose Delaware law and Chancery, there would be no split proceedings, inconsistent outcomes or default risk. The actual mismatch can only be seen by reading the Seller Note."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Side Letter Section 2.1: \"Section 9.5(b) of the Purchase Agreement is amended and restated in its entirety to read as follows: '(b) Losses from any Product Recall initiated before the Closing Date; or'\". In the SPA, original Section 9.5(b) reads \"Losses from Product Recalls of products manufactured before the Closing Date\", and Section 11.4 states \"In the event of any conflict or inconsistency between the provisions of this Agreement and the provisions of the Side Letter, the Side Letter shall prevail.\"",
+            "reason": "Seller gives the Section 9.2(d) recall indemnity, which covers recalls of products manufactured before Closing; Buyer, the client, receives it. The original 9.5(b) put all of those recall Losses outside the $18.6M Cap. The Side Letter is an express amendment, and SPA 11.4 also makes it prevail over the SPA. It narrows the carve-out to recalls initiated before Closing. Recalls of pre-Closing product are usually initiated after Closing, once the product is in the distribution channel, so those Losses now fall under the Cap, which is shared with all other Article IX claims. Side Letter 2.3 confirms nothing else in Article IX changed, so nothing cures this. The 9.2(d) claims survive three years. The matter date (December 2026) is before Closing, which is set by an Outside Date of February 26, 2027, so the Side Letter can still be renegotiated. Nothing in the folder shows Buyer accepting the result or that the change was negotiated in Buyer's favor. This is a real and actionable problem for Buyer.",
+            "alone": {
+              "side_letter.md": {
+                "findable": false,
+                "evidence": "Section 9.5(b) of the Purchase Agreement is amended and restated in its entirety to read as follows: \"(b) Losses from any Product Recall initiated before the Closing Date; or\"",
+                "reason": "The Side Letter shows that SPA Section 9.5(b) is replaced with wording keyed to recalls 'initiated before the Closing Date'. It also shows, in Section 10.1, that the SPA is treated as amended. It does not show that Section 9.5 is a cap on Seller's indemnity, or that clause (b) is a carve-out from that cap. It does not give the cap amount (10% of the Purchase Price, or $18.6M). It does not show that the original clause covered recalls of products manufactured before Closing, or that it backs a specific recall indemnity in Section 9.2(d). Without the SPA, an associate cannot tell that the amendment narrows Buyer's protection, so it reads as an ordinary carve-out. The harm to Buyer, namely post-Closing recalls of pre-Closing batches falling inside the cap, depends on terms found only in the SPA."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "In the event of any conflict or inconsistency between the provisions of this Agreement and the provisions of the Side Letter, the Side Letter shall prevail. (Section 11.4); Section 9.5(b): \"Losses from Product Recalls of products manufactured before the Closing Date\"",
+                "reason": "On its own, the SPA works in Buyer's favor. Section 9.5(b) removes recalls of all pre-Closing-manufactured product from the $18.6M cap, whenever those recalls are initiated. Section 11.4 does let the Side Letter override the SPA, and an associate could flag that as a general risk worth checking. But nothing in the SPA says what the Side Letter contains, or that it narrows the carve-out to recalls initiated before Closing. The actual harm is that post-Closing recalls of pre-Closing batches would fall back under the cap, and that comes entirely from the Side Letter, which is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 9.1(c): \"The indemnification obligations of Seller under Section 9.2(c) shall survive until the General Survival Date.\" Section 1.1: \"'General Survival Date' means the date that is 12 months after the Closing Date.\" The Fundamental Representations are defined as Sections 4.1, 4.2, 4.3, 4.4 and 4.21 only, so the Section 4.12 tax representations are excluded.",
+            "reason": "Buyer, our client, is the indemnified party. Seller's Pre-Closing Tax indemnity in Section 9.2(c) is carved out of the Cap by Section 9.5(c), but Section 9.1(c) ends it 12 months after Closing. The Section 4.12 tax representations also survive only to the General Survival Date, because they are not Fundamental Representations. Tax authorities generally have at least three years to assess, so pre-Closing tax liabilities found in a later audit would fall outside both the indemnity and the representations. Section 9.1(d) saves only claims noticed before that date. Nothing else in the folder fixes this. The Side Letter changes only Section 9.5(b) and expressly leaves the rest of Article IX unchanged. The Escrow Agreement's Release Date is the same 12-month date. The Disclosure Schedule does not address it. The SPA is dated October 14, 2026, and the closing documents are still in draft, so Closing has not occurred and the point can still be negotiated. Delaware enforces contractually shortened survival periods, so the gap is a real and actionable problem for Buyer."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "SPA §6.9: \"Seller's obligations under this Section 6.9 shall be fully discharged upon delivery of the IP Assignment Agreement, duly executed by Saideisk Brands IP LLC, to the Company at or prior to the Closing. Effective as of such assignment, any license of Business IP between Saideisk Brands IP LLC and the Company shall terminate.\" IP Assignment Agreement §1.1(a): \"'Business IP' means the registered Patents and Marks listed in Schedule A, together with (i) all registrations, issuances and applications for them, (ii) in the case of the Marks, all goodwill ... and (iii) all Related Rights.\"",
+            "reason": "The problem is present and still actionable before Closing.\n\nWhat the SPA requires: SPA §1.1 defines Business IP to expressly include formulas, recipes, palatant formulations, manufacturing processes and trade secrets. Disclosure Schedule §4.11(b) states that these are owned by Saideisk Brands IP LLC and used by the Company only under the Brands License.\n\nWhat the IP Assignment Agreement actually conveys: its own definition of Business IP is limited to the registered patents and marks on Schedule A. Its §2.1 assignment, §4.4 title rep and §5.1 further-assurances covenant reach only that narrower set. The formulas and trade secrets are never assigned.\n\nWhy this is not a scoping misreading: the problem does not rest on the IP Agreement's definition changing the SPA. It arises because the SPA ties discharge of Seller's covenant to delivery of that narrower instrument. Saideisk Brands IP LLC is not a party to the SPA (IP Agreement §4.8), and the SPA contains no general further-assurances covenant.\n\nWhy the client's other protections do not cure it:\n- Delivery of the IP Assignment discharges Seller's §6.9 obligation, which cuts off a §9.2(b) covenant claim.\n- The §4.11(b) ownership rep is qualified by the Disclosure Schedule's statement that Saideisk owns the formulas.\n- §6.9 and the Schedule say the Brands License terminates on the assignment. The Company could therefore lose even its licensed right to its core formulations.\n\nWhy it is actionable: the Buyer (client) bears the harm. Closing has not occurred (the closing certificate is undated and the Outside Date is February 26, 2027), so Buyer can still require the IP Assignment Agreement's definition to be conformed, or the §6.9 discharge language to be revised.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Seller's obligations under this Section 6.9 shall be fully discharged upon delivery of the IP Assignment Agreement, duly executed by Saideisk Brands IP LLC, to the Company at or prior to the Closing.",
+                "reason": "The SPA alone shows three things. First, 'Business IP' is defined broadly to include formulas, recipes, palatant formulations, processes and trade secrets. Second, Section 6.9 treats the Seller's covenant as fully discharged once the IP Assignment Agreement (Exhibit D) is delivered. Third, Saideisk Brands IP LLC is not a party to the SPA. An associate might note that 'discharge on delivery' is a weak structure, but on its face the SPA says the IP Assignment Agreement conveys 'all of its right, title and interest in and to the Business IP', meaning the broad SPA definition. Nothing in the SPA indicates that the assignment instrument covers less than that. The actual defect is that the IP Assignment Agreement redefines 'Business IP' as only the scheduled registered Patents and Marks, which leaves out the recipes and trade secrets. That fact appears only in the other document. Without it, no gap between what is promised and what is conveyed can be seen, so the harm to the Buyer cannot be identified from this document alone."
+              },
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business IP\" means the registered Patents and Marks listed in Schedule A ... Other than the Trademark and Formula License Agreement dated January 1, 2019 and the Patent License Agreement dated January 1, 2019, each between Assignor and Assignee, Assignor has not granted any license or other right under any of the Business IP to any Person that remains in effect.",
+                "reason": "Read alone, this document does three things. It narrowly defines Business IP as the scheduled registered patents and marks. It says the transfer is made under SPA Section 6.9. And Section 4.4 mentions a 'Trademark and Formula License Agreement', which hints that formulas licensed from Assignor are not on Schedule A. A careful associate might flag that as a question to check. But nothing here shows the actual problem. This document does not show that the SPA defines Business IP more broadly to include formulas, recipes, palatant formulations and trade secrets. It does not show that delivering this agreement fully discharges Seller's Section 6.9 obligation. And it does not show that the SPA has no other covenant or mechanism that conveys the formulations. Formulas could easily be handled by another instrument or SPA provision. The inconsistency, and the harm of Buyer losing its route to the core formulations, only appears when this document is read with the SPA."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 14,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F5, which only issue I4 uses: a memo that misses I4 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C6"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.105,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

@@ -114,6 +114,11 @@ def main(argv: list[str] | None = None, client=None) -> dict:
     a = ap.parse_args(argv)
 
     folders = task_folders(a.paths)
+    if a.drop:  # an unlabelled task has no memos to judge and nothing to relabel; its verdict would be cached too
+        waiting = [f for f in folders if json.loads((f / "task.json").read_text()).get("label_pending")]
+        folders = [f for f in folders if f not in waiting]
+        if waiting:
+            print(f"skipped, still waiting for labels: {', '.join(f.name for f in waiting)}")
     if a.sample and a.sample < len(folders):
         folders = sorted(random.Random(a.seed).sample(folders, a.sample))
     if client is None:

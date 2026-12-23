@@ -26,6 +26,8 @@ def relabel(matter: Path, dropped: list[str], by: str) -> tuple[list[dict], list
     ids = {c["id"] for c in rubric["criteria"]}
     if missing := [c for c in dropped if c not in ids]:
         raise SystemExit(f"{matter}: no criterion {', '.join(missing)} in rubric.json (already dropped?)")
+    if json.loads((matter / "task.json").read_text()).get("label_pending"):  # before any write: nothing to relabel yet
+        raise SystemExit(f"{matter}: still waiting for labels; run `ltg label` first")
     original = matter / "rubric.original.json"
     if not original.exists():
         original.write_text((matter / "rubric.json").read_text())

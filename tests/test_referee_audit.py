@@ -4,8 +4,11 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from drop_criteria import relabel  # noqa: E402
 from referee_audit import main as audit_main  # noqa: E402
 from ltg.models import extract_input  # noqa: E402
 
@@ -30,6 +33,7 @@ def _task(root: Path) -> Path:
     (t / "instruction.md").write_text("Review the folder.")
     (t / "ledger.json").write_text(json.dumps({"facts": [], "issues": []}))
     (t / "rubric.json").write_text(json.dumps({"criteria": [{"id": "C1"}, {"id": "C2"}]}))
+    (t / "task.json").write_text(json.dumps({"rubric": [{"id": "C1"}, {"id": "C2"}]}))
     runs = [{"failed_criteria": ["C1", "C2"]}, {"failed_criteria": ["C2"]}]
     (t / "gates.json").write_text(json.dumps({"gates": [{"name": "solver_check", "details": {"runs": {"q": runs}}}]}))
     return t
@@ -100,3 +104,16 @@ def test_a_safeguards_refusal_skips_that_task_and_is_cached(tmp_path):
     assert s["refused"] == ["run/s1-m0001"] and s["dropped"] == {} and s["clean"] == 0
     audit_main(args, client=stub)
     assert len(stub.seen) == 1  # cached: not asked again
+
+
+def test_drop_leaves_a_task_still_waiting_for_labels_untouched(tmp_path):
+    """2026-12-22: a label run hit the usage limit, and the referee cut rubric.json before failing on the missing label."""
+    t = _task(tmp_path)
+    (t / "task.json").write_text(json.dumps({"rubric": [{"id": "C1"}, {"id": "C2"}], "label_pending": True}))
+    before = {p: p.read_text() for p in t.rglob("*") if p.is_file()}
+    stub = Stub(unfair=["C1"])
+    s = audit_main(["unused.toml", str(tmp_path / "out"), str(tmp_path / "run"), "--drop"], client=stub)
+    assert s["tasks"] == 0 and stub.seen == []  # no call, so no verdict without memos is cached
+    with pytest.raises(SystemExit):
+        relabel(t, ["C1"], "by hand")
+    assert {p: p.read_text() for p in t.rglob("*") if p.is_file()} == before

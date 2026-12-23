@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "dev",
-  "solver_pass_rate": null,
+  "solver_pass_rate": 1.0,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 3,
+      "pass_rate": 1.0
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -163,8 +177,68 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 1.0,
+        "unsolved": false,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 3,
+            "pass_rate": 1.0
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 46,
+              "files_opened": [
+                "certificate_of_insurance_zogert.md",
+                "data_processing_addendum.md",
+                "kickoff_meeting_notes.md",
+                "parent_guaranty_zogert_holdings.md",
+                "service_level_schedule.md",
+                "statement_of_work_2026_2027_program.md",
+                "supply_agreement_droukosk_zogert.md",
+                "term_sheet_pv_supply.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C8"
+              ],
+              "steps": 45,
+              "files_opened": [
+                "certificate_of_insurance_zogert.md",
+                "data_processing_addendum.md",
+                "kickoff_meeting_notes.md",
+                "parent_guaranty_zogert_holdings.md",
+                "service_level_schedule.md",
+                "statement_of_work_2026_2027_program.md",
+                "supply_agreement_droukosk_zogert.md",
+                "term_sheet_pv_supply.md"
+              ]
+            },
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 46,
+              "files_opened": [
+                "certificate_of_insurance_zogert.md",
+                "data_processing_addendum.md",
+                "kickoff_meeting_notes.md",
+                "parent_guaranty_zogert_holdings.md",
+                "service_level_schedule.md",
+                "statement_of_work_2026_2027_program.md",
+                "supply_agreement_droukosk_zogert.md",
+                "term_sheet_pv_supply.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
