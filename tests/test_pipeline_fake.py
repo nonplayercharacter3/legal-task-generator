@@ -98,9 +98,13 @@ def test_isolation_solver_and_instruction_writer_never_see_the_answer_key(cfg):
     for p in fake.payloads["issue_verifier"]:  # judges blind; detect terms are checked in code
         assert "detect_terms" not in p["issue"]
         assert set(p["client"]) == {"name", "role"}  # whom an issue hurts depends on the client's side
+        # the whole folder first, the issue last: a matter's issues share the prompt up to the last document (cache)
+        assert list(p) == ["client", "documents", "issue"]
+        assert p["issue"]["document"] in {d["filename"] for d in p["documents"]}
     for p in fake.payloads["drafter"]:  # later drafts see earlier ones, never anything beyond the ledger
         assert set(p) == {"ledger", "document", "precedent", "drafted"}
         assert p["document"]["filename"] not in {d["filename"] for d in p["drafted"]}
+        assert list(p)[:2] == ["ledger", "drafted"]  # the stable part first: each prompt starts with the one before (cache)
 
 
 def test_leak_check_flags_an_instruction_that_names_an_issue():

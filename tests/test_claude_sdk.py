@@ -74,8 +74,8 @@ def test_pipeline_runs_through_the_agent_sdk_with_nothing_but_the_payload(tmp_pa
     assert rep["errors"] == 0 and rep["candidates"] == 2
     assert rep["model_calls"]["solver"]["input_tokens"] > 0
     assert {o.model for o in sdk.calls} == {"sonnet", "opus"}
-    # the answer writer splits its prompt after the documents, with one cache breakpoint on the shared part
-    assert sdk.cached and all(c == [True, False] for c in sdk.cached)
+    # answer writer, issue verifier and drafter split their prompts, with one cache breakpoint, on the last shared block
+    assert sdk.cached and all(c[-2:] == [True, False] and sum(c) == 1 for c in sdk.cached)
     for o in sdk.calls:  # every call: no tools, no local settings or MCP servers, one turn, an empty folder
         assert o.tools == [] and o.setting_sources == [] and o.strict_mcp_config and o.max_turns == 1
         assert os.listdir(o.cwd) == []
