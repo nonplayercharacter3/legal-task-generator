@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "train",
-  "solver_pass_rate": null,
+  "solver_pass_rate": 0.333,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 1,
+      "pass_rate": 0.333
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -174,8 +188,67 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 0.333,
+        "unsolved": false,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 1,
+            "pass_rate": 0.333
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C3",
+                "C5",
+                "C7"
+              ],
+              "steps": 33,
+              "files_opened": [
+                "amended_restated_order_form.md",
+                "data_processing_addendum.md",
+                "mutual_nda_aug2025.md",
+                "quality_agreement.md",
+                "seirous_besund_supply_agreement.md",
+                "supply_agreement_draft_v2_oct2025.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C3",
+                "C5"
+              ],
+              "steps": 34,
+              "files_opened": [
+                "amended_restated_order_form.md",
+                "data_processing_addendum.md",
+                "mutual_nda_aug2025.md",
+                "quality_agreement.md",
+                "seirous_besund_supply_agreement.md",
+                "supply_agreement_draft_v2_oct2025.md"
+              ]
+            },
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 34,
+              "files_opened": [
+                "amended_restated_order_form.md",
+                "data_processing_addendum.md",
+                "mutual_nda_aug2025.md",
+                "quality_agreement.md",
+                "seirous_besund_supply_agreement.md",
+                "supply_agreement_draft_v2_oct2025.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
