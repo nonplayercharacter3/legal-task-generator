@@ -49,8 +49,9 @@ spec:
             - {name: REF, value: main}
             - {name: RUNS, value: "runs/pilot*_nrp runs/pilot12_vllm runs/pilot*_gen"}
             - {name: MODEL, value: Qwen/Qwen3.8-27B}
-            - {name: OUT, value: /cache/ltg-sft/arm-b-v1}
+            - {name: OUT, value: /cache/ltg-sft/arm-b-v1-solver}  # a new folder: an OUT with epochs in it resumes after them
             - {name: SEQ, value: "32768"}
+            - {name: PYTORCH_ALLOC_CONF, value: "expandable_segments:True"}  # fit test 4 lost 18 GiB to fragmentation
             - {name: EPOCHS, value: "3"}
             - {name: ACCUM, value: "8"}
             - {name: LR, value: "1e-4"}
