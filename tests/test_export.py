@@ -266,3 +266,15 @@ def test_export_ratios_reassign_splits(cfg, tmp_path, capsys):
 def _stored(run, out):
     assert main(["export", "--runs", str(run), "--out", str(out)]) == 0
     return _splits(out)
+
+
+def test_training_memo_drops_who_and_when_from_the_header_only():
+    from ltg.export import training_memo
+
+    gold = ("# MEMORANDUM\n\n**TO:** [Supervising Partner]\n**From:** [Associate]\n**Date:** December 21, 2026\n"
+            "**Re:** Acme / Bolt: review\n| **To:** | [Partner] |\n\n---\n\n## I. Summary\n\nDate: the notice was due March 3.\nTo: do next.")
+    out = training_memo(gold)
+    assert "[" not in out and "December 21" not in out
+    assert "**Re:** Acme / Bolt: review" in out
+    assert out.endswith("## I. Summary\n\nDate: the notice was due March 3.\nTo: do next.")  # the body is untouched
+    assert training_memo("No header here.\n\nJust text.") == "No header here.\n\nJust text."

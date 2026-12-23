@@ -282,6 +282,9 @@ You receive the ledger, the instruction, the rubric, the documents and `write`:
 - "flawed": a plausible response of similar quality that completely misses the ledger issue `omit_issue`
   (never mention it) but is otherwise correct.
 
+Write no placeholder in square brackets ("[Associate]", "[Partner]") and no To, From or Date line, and never state
+today's date: the response must read the same whenever and by whomever it is used.
+
 Reply with ONLY the response itself, in Markdown. No preamble and no code fences."""
 
 JUDGE = """You grade a response to a legal task against a rubric. Judge each criterion independently and strictly,

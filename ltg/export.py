@@ -8,6 +8,7 @@ The ledger, the planted issues, judge hints and the flawed answer are never writ
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from . import prompts
@@ -55,6 +56,18 @@ def parse_ratios(text: str) -> dict[str, float]:
     return dict(zip(SPLITS, vals))
 
 
+_WHO_WHEN = re.compile(r"^[|\s*]*(to|from|date)\b[*\s]*:", re.I)
+
+
+def training_memo(gold: str) -> str:
+    """The gold memo without its To, From and Date header lines: 168 of 177 v5 memos carry "[Associate]" or
+    "[Supervising Partner]" there, and the date is the day the generator ran, which a model trained on the memo would
+    learn to write. answers.json keeps the memo as written."""
+    lines = gold.splitlines()
+    body = next((i for i, ln in enumerate(lines) if ln.startswith("## ") or ln.strip() == "---"), len(lines))
+    return "\n".join([ln for ln in lines[:body] if not _WHO_WHEN.match(ln)] + lines[body:])
+
+
 def example(matter: Path, labels: list[dict], split: str | None = None) -> dict:
     task = json.loads((matter / "task.json").read_text())
     docs = "\n\n".join(f"### {name}\n\n{(matter / 'docs' / name).read_text()}" for name in sorted(task["documents"]))
@@ -63,7 +76,7 @@ def example(matter: Path, labels: list[dict], split: str | None = None) -> dict:
         "messages": [
             {"role": "system", "content": prompts.SOLVER_WRITE},
             {"role": "user", "content": f"{task['instruction']}\n\n## Documents\n\n{docs}"},
-            {"role": "assistant", "content": json.loads((matter / "answers.json").read_text())["gold"]},
+            {"role": "assistant", "content": training_memo(json.loads((matter / "answers.json").read_text())["gold"])},
         ],
         "eval": {
             "task_id": task_id(matter),
