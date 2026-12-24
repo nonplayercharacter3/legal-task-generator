@@ -1263,3 +1263,10 @@ Moved from STATE.md (rejections):
   `build_handoff.py` takes `--format`. Trial build over v5: 188 train, 31 dev, 31 test with `--ratios 0.76,0.10,0.14`.
 - PR #117 merged: the training Job used the stored splits (18 of 250 tasks change split under the final ratios), lost a whole epoch when
   preempted, and had a 12-hour deadline for about 18 hours of training. All three fixed. Resume checked on a tiny CPU model, not on a GPU.
+
+## 2026-12-24 09:55, iteration 125
+- M6 (b) chunk 1: the pod had been Pending since 01:00. The scheduler listed 5 allowed nodes, 4 without a free A100 and 4 short of CPU, so
+  one node probably had a card but not 8 CPUs. Stopped the script, deleted our Pending pod, and restarted it with 4 CPUs and only node-1-4
+  excluded (`runs/m6/eval_b.sh`, local). 7 nodes are allowed now; still Pending a minute later. 4 CPUs has not been tried with vLLM yet.
+- Labels 165-172: 19 of 20 labelled at 09:46, the last one running. No failures in the chain.
+- Lab mate: nothing new on PR #115 since seed 528 (02:49). Issue #36 matches STATE.md.

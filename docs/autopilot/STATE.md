@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-24 06:55, autopilot iteration 124.
+Last updated: 2026-12-24 09:55, autopilot iteration 125.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -59,7 +59,7 @@ agent. Full definition of done: PROMPT.md.
   mate's, 508-523), all on `main`; his 524-531 come on top as a margin (524: 2, 525: 1 so far). Still open: labels for 165-180 and
   516-523, the second referee pass, a fresh level 1 audit (the last was 8 of 10, bar 9; Next 3), the export with `--ratios`
   (stored splits: 200 train, 25 dev, 25 test). Level 2 at 209 PASS.
-- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
+- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB waiting for a GPU, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
@@ -69,12 +69,12 @@ agent. Full definition of done: PROMPT.md.
   epochs, dev loss 0.779, 0.747, 0.736, so epoch 3 is best; adapters in `/cache/ltg-sft/arm-b-v1-solver/epoch{1,2,3}`, log
   `runs/m6/train_arm_b_solver.log`. No ltg pods or jobs on the cluster.
 - (ended) Batch A, seeds 173-180, exit 0, 00:56 on 2026-12-24: 20 of 24 accepted (1, 3, 2, 3, 2, 3, 3, 3).
-- **WAITING: M6 (b) chunk 1** (PID 85624, log `runs/m6/eval_b2_chunk1.log`, started 01:00): `runs/m6/eval_b.sh 8`, adapter
-  `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. At 06:40 its pod `ltg-vllm-qwen` was still Pending (no free A100 on the 5 us-west nodes it may
-  use; our quota is fine, 8 of 12). The script leaves out node-1-3, node-1-4 and node-2-2 since 2026-12-11 (CUDA error 919), but a colleague's
-  training ran on node-2-2 today. If still Pending at the next restart of the script, take those three off `BAD`. The script deletes the
-  pod at the end; if the script is dead, delete the pod by hand.
-- **RUNNING: label chain** (PID 86903, `runs/label_chain.sh`, log `runs/label_chain.log`): on 165-172 since 04:58 (PID 95274, log
+- **WAITING: M6 (b) chunk 1** (PID 7958, log `runs/m6/eval_b2_chunk1.log`, restarted 09:50): `runs/m6/eval_b.sh 8`, adapter
+  `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. The first pod waited almost 9 hours for a free A100 and never started. The new one asks for 4 CPUs
+  instead of 8 (one node seemed to have a free card but too few CPUs) and may also use node-1-3 and node-2-2, where colleagues' GPU jobs run now;
+  only node-1-4 is left out. If a node fails, the script leaves it out and tries again. Still Pending at 09:52. The script deletes the pod at
+  the end; if the script is dead, delete the pod by hand. If it has not started by 2026-12-26 01:00 (two days), open a `needs-sirui` issue.
+- **RUNNING: label chain** (PID 86903, `runs/label_chain.sh`, log `runs/label_chain.log`): on the last task of 165-172 at 09:46 (log
   `runs/label_v5_s165-172.log`), then the lab mate's 516-523, then 173-180. About 8 hours a group, so done about 2026-12-25 05:00 (a guess).
   Some NRP solver calls time out after 10 minutes (about 2%); the batch retries by itself, up to 12 tries. It stops at the first group that
   fails. Modified `runs/pilot165_v5` to `pilot172_v5` files in the checkout are its live output: leave them alone.
