@@ -1,0 +1,177 @@
+{
+  "matter_id": "s174-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 11.2: \"Customer shall defend, indemnify and hold harmless Supplier and its Affiliates ... from and against all Losses arising out of or relating to any Show at which Equipment is used. This obligation includes Claims for bodily injury, death and damage to property brought by attendees, performers, crew members, Venue personnel or any other person. Customer's obligations under this Section 11.2 shall not be subject to Section 12.1 or any other limitation of liability in this Agreement.\" Compare Section 11.1: \"Supplier's obligations under this Section 11.1 are subject to Section 12.1.\"",
+            "reason": "The problem is present and still actionable for Lipiv, which is the indemnitor here.\n\n- **Scope of Lipiv's indemnity.** Section 11.2 makes Lipiv indemnify Draibosk for all show-related Losses, with no limit. It has no carve-out for Draibosk's own negligence, its Equipment failures or its Crew's acts.\n- **Draibosk's reciprocal indemnity.** Section 11.1 covers only IP infringement and is expressly capped under Section 12.1.\n- **Nothing in the other documents cures it.**\n  - Section 12.2(b) removes the cap for Safety Failures. That only uncaps Draibosk's direct liability; it does not narrow Lipiv's indemnity.\n  - The First Amendment narrows \"Safety Failure\" to the Quality Agreement definition: failures during Show Hours, while under Supplier control, and only for staging, roof and truss. That shrinks even that offset.\n  - Draibosk's insurance and the additional-insured status do not limit or reallocate the contractual indemnity. Section 11.4 says insurance is not a limit.\n  - Under the Section 20.6 order of precedence, the Supply Agreement prevails over the other documents.\n- **Effect.** Lipiv bears uncapped exposure for attendee, performer and crew injury claims, including those caused by Draibosk.\n- **Still actionable.** The Agreement runs through 2029 with renewal, and the parties have shown they can amend it, as the November 2026 amendment did. Lipiv can therefore still negotiate a fault-based or mutual indemnity."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Supply Agreement §3.2: \"Upon expiry of the Initial Term, this Agreement shall automatically renew for a successive renewal term equal in length to the Initial Term (each, a \"Renewal Term\")... Renewal shall not occur if either party gives the other written notice of non-renewal at least ninety (90) days before expiry of the then-current term.\" Order Form No. 1 §2.1: \"The Initial Term is four (4) Touring Seasons, 2026 through 2029.\" Order Form §4.1: \"The Minimum Annual Commitment is $3,200,000 in Fees per Contract Year.\"",
+            "reason": "The problem is present and only appears when the two documents are read together. Section 3.2 of the Supply Agreement sets the renewal length by reference to the Initial Term but does not state that length. 'Initial Term' is defined in §1.1 as the term stated in Order Form No. 1, and §2.1 of the Order Form sets it at four Touring Seasons. Section 3.3 then carries the terms of each Order Form, including the Minimum Annual Commitment, into each Renewal Term. The renewal right belongs to both parties, so it binds Lipiv as Customer. If Lipiv misses one 90-day non-renewal notice, it is committed to four more seasons, or about $12.8 million in minimum Fees, plus permitted CPI rate increases. The Early Termination Fee in §1.1 is also measured by the Contract Years remaining in the then-current term, which increases the exposure if Lipiv later tries to exit. Nothing in the folder cures or limits this. The First Amendment, the Side Letter and the other documents leave §3.2 unchanged. There is a further point against Lipiv: the Initial Term is stated in Touring Seasons but begins on the Effective Date, so its exact expiry date, and therefore the notice deadline, is uncertain. The issue is still actionable. The latest date in the folder is December 21, 2026, and the non-renewal window falls near the end of the 2029 season, so Lipiv can still calendar the notice or negotiate a shorter renewal term.",
+            "alone": {
+              "supply_agreement_lipiv_draibosk.md": {
+                "findable": false,
+                "evidence": "Upon expiry of the Initial Term, this Agreement shall automatically renew for a successive renewal term equal in length to the Initial Term (each, a \"Renewal Term\")... Renewal shall not occur if either party gives the other written notice of non-renewal at least ninety (90) days before expiry of the then-current term.",
+                "reason": "On its own, the Supply Agreement shows the mechanics. Section 3.2 makes the renewal term mirror the Initial Term, and Section 3.3 carries the Minimum Annual Commitment into each Renewal Term. It does not show how long the Initial Term is or how large the commitment is. 'Initial Term' is defined only as 'the initial term stated in Order Form No. 1', and the Minimum Annual Commitment is 'as set out in an Order Form.' Nothing here reveals the four-Touring-Season length or the $3,200,000 annual minimum. Both are needed to see that one missed 90-day notice binds Lipiv to another four seasons and about $12.8 million in minimum Fees. A reader of this document alone sees an ordinary-looking evergreen clause of unknown length and cost, not the harmful lock-in."
+              },
+              "order_form_no_1_touring_equipment.md": {
+                "findable": false,
+                "evidence": "\"The Initial Term is four (4) Touring Seasons, 2026 through 2029.\" / \"The Minimum Annual Commitment is $3,200,000 in Fees per Contract Year.\"",
+                "reason": "The order form alone sets a four-season Initial Term and a $3.2M per-Contract-Year minimum commitment, but it says nothing about renewal. It has no automatic renewal clause, no renewal term length, and no non-renewal notice deadline. The harmful result, that one missed 90-day notice locks Lipiv into another four-season term with about $12.8M in minimums, depends on Supply Agreement Section 3.2 providing for automatic renewals equal in length to the Initial Term. That clause is not in this document. A careful associate reading only this order form would see a large commitment over a fixed term, not a renewal trap."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Quality Agreement §1.3: \"'Equipment' means the staging decks, roof systems and truss listed in Annex A.\" Supply Agreement §8.1: \"Supplier shall perform inspection, load-testing and certification of Equipment only as set out in, and with respect to the items covered by, the Quality Agreement.\" Supply Agreement §1.1, by contrast, defines Equipment to include \"ground-support towers, flown LED video arrays, barricade and rigging hardware.\"",
+            "reason": "The problem is present and hurts Lipiv. The Supply Agreement itself, in §8.1, limits Draibosk's inspection, load-testing and certification duties to the items the Quality Agreement covers. So this is not a definition scoped to one document being read into another. The Supply Agreement deliberately adopts the Quality Agreement's narrower scope, and the order of precedence in §20.6 does not restore the broader §1.1 meaning.\n\nUnder the Quality Agreement, the pre-tour inspection, load-in inspection, pre-show load testing (Annex B), daily inspection, quarantine and annual certification duties apply only to staging decks, roof systems and truss. Flown LED arrays, ground-support towers, chain hoists and rigging hardware, and barricade fall outside them.\n\nThe gap is wider because of the First Amendment. It made \"Safety Failure\" take the Quality Agreement's meaning, which is tied to QA-defined Equipment. As a result, a structural failure of a flown LED array or tower may also fall outside:\n- the uncapped liability carve-out in §12.2(b); and\n- Lipiv's termination right in §18.3(a).\n\nOther provisions do not fill the gap. The general workmanlike standard in §6.1 and the engineering documentation obligation in §8.4 do not impose inspection or load-test duties. Nothing in the folder fixes the issue.\n\nThe issue is still actionable. The agreements remain in force through 2029. The 2027 tour LLP-27A, which includes flown LED arrays and about 52 hoists, has not started. Annex A can be expanded by written instrument under QA §11.3, or the parties can amend the agreements.",
+            "alone": {
+              "quality_agreement_rigging_safety.md": {
+                "findable": false,
+                "evidence": "\"Equipment\" means the staging decks, roof systems and truss listed in Annex A.",
+                "reason": "On its own, the Quality Agreement shows that Equipment is defined narrowly (Section 1.3 and Annex A) and that every inspection, load-test, certification and quarantine duty attaches to that defined term. It does not show that Draibosk also supplies ground-support towers, flown LED video arrays or barricade. Nothing in it mentions those items, and a narrow scope is not a defect in itself. The gap appears only when this is read with Supply Agreement Section 1.1, which defines Equipment more broadly, and Section 8.1, which limits Draibosk's inspection and certification duties to what the Quality Agreement covers. Recital B and Section 1.10 refer to the Agreement, but they do not reveal either the broader definition or the limiting effect of Section 8.1. An associate reading only this document would not see that high-risk rigged items fall outside any safety-inspection duty."
+              },
+              "supply_agreement_lipiv_draibosk.md": {
+                "findable": false,
+                "evidence": "Supplier shall perform inspection, load-testing and certification of Equipment only as set out in, and with respect to the items covered by, the Quality Agreement.",
+                "reason": "On its own, the Supply Agreement defines Equipment broadly in Section 1.1, covering ground-support towers, flown LED video arrays and barricade. It also limits Draibosk's inspection, load-testing and certification duties in Section 8.1 to the items covered by the Quality Agreement. A careful associate would flag that dependency as a risk. But this document does not say which items the Quality Agreement covers, and nothing in it shows that the LED arrays and towers are left out. The actual gap depends on Quality Agreement Section 1.3 and Annex A, which limit coverage to staging decks, roof systems and truss, and that document is not provided. Without it, there is no visible inconsistency and no confirmed harm to the client."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "First Amendment §2.1: \"Section 1.1 of the Agreement is amended by deleting the definition of \\\"Safety Failure\\\" in its entirety and replacing it with the following: \\\"Safety Failure\\\" has the meaning given in the Quality Agreement.\" Quality Agreement §1.5: \"\\\"Safety Failure\\\" means a structural failure of Equipment, including the collapse, buckling, fracture or uncontrolled movement of any load-bearing component, occurring during Show Hours while the Equipment is under Supplier's operational control.\"",
+            "reason": "The problem is present and hurts the client. The original Supply Agreement definition covered any structural failure of Equipment, \"whether it occurs during load-in, rigging, a Show or load-out\". Losses from such a failure were carved out of the Section 12.1 cap (12-months' Fees) by Section 12.2(b), and out of the consequential-damages exclusion by Section 12.3.\n\nThe signed First Amendment replaces that definition with the Quality Agreement's. That definition is limited to:\n- failures during Show Hours (doors to audience exit, plus rehearsal in performance configuration); and\n- Equipment under Supplier's operational control.\n\nThe Quality Agreement's own \"Equipment\" definition (§1.3) is also limited to staging decks, roof systems and truss. That further shrinks the carve-out by excluding LED arrays, towers and rigging hardware.\n\nAs a result, collapses during load-in, rigging and load-out, when Draibosk's crew is working the rig, now fall under the cap and the consequential-damages exclusion. The same narrowing weakens Lipiv's termination right under Section 18.3(a).\n\nThe Amendment is a signed amendment that prevails under Section 20.6. It expressly adopts the Quality Agreement definition, so no precedence rule restores the original scope.\n\nThe liability cap protects Supplier. Lipiv's own Show indemnity under Section 11.2 stays uncapped. So the change shifts risk onto the client.\n\nThe Amendment is dated November 9, 2026 and no incident has occurred, so Lipiv can still renegotiate or correct the definition. The point remains actionable.",
+            "alone": {
+              "first_amendment_supply_agreement.md": {
+                "findable": false,
+                "evidence": "Section 1.1 of the Agreement is amended by deleting the definition of \"Safety Failure\" in its entirety and replacing it with the following: > \"**Safety Failure**\" has the meaning given in the Quality Agreement.",
+                "reason": "This document shows only that the Safety Failure definition was replaced with a cross-reference to the Quality Agreement. It does not reproduce the original definition, which covered any structural failure of Equipment. It does not mention the Section 12.2(b) carve-out from the liability cap. It does not show what the Quality Agreement says, which is that Safety Failure is limited to Show Hours while the Equipment is under Supplier's operational control. Read alone, the change looks like a conforming change. An associate could flag that the meaning of the term now depends on another document and should be checked, but could not see that the definition has been narrowed or that load-in, rigging and load-out collapses now fall under the cap. That harm depends on the Quality Agreement's text, which is not provided."
+              },
+              "quality_agreement_rigging_safety.md": {
+                "findable": false,
+                "evidence": "\"Safety Failure\" means a structural failure of Equipment, including the collapse, buckling, fracture or uncontrolled movement of any load-bearing component, occurring during Show Hours while the Equipment is under Supplier's operational control.",
+                "reason": "This document shows a narrow Safety Failure definition limited to Show Hours, which leaves out load-in, rigging and load-out. Here, though, the term only triggers incident-response duties: immediate response, notification, an engineer's investigation and return to service. Nothing in this document ties Safety Failure to a liability cap or a carve-out, or shows it replacing a broader definition. The harm depends on facts only the other documents supply: Supply Agreement Section 12.2(b) uses Safety Failure to carve losses out of the Section 12.1 cap, and the First Amendment imports this narrow definition into the Supply Agreement and prevails under the order of precedence. An associate reading this document alone could see that the definition is narrow, but not that it cuts back the client's uncapped recovery."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Supply Agreement §17.2: \"A Change of Control of Customer shall be deemed an assignment of this Agreement for purposes of this Section 17.2.\" First Amendment Recital B: \"On October 28, 2026, Parent entered into an Agreement and Plan of Merger with Kelvane Entertainment Group, Inc. ... with Parent surviving the merger as a wholly owned subsidiary of Kelvane Entertainment Group, Inc.\" First Amendment §6.3: \"Nothing in this Amendment constitutes a consent to, or a waiver of, any right, remedy, power or provision of the Agreement.\"",
+            "reason": "The problem is present and still actionable for Lipiv. Lipiv Holdings, Inc. is Lipiv's sole member, so it controls Lipiv. The merger moves 100% of Lipiv Holdings' voting securities to Kelvane. That is an indirect transfer of more than 50% of the voting securities of an entity controlling Customer, which is a Change of Control under clause (a) of the definition. Section 17.2 deems that a Change of Control is an assignment needing Draibosk's prior written consent. The Amendment records that Draibosk was told about the transaction, but its no-consent clause (§6.3; the issue cites it as §5.3) rules out reading the Amendment as consent. No other document in the folder gives consent. If the merger closes without consent, §17.3 lets Draibosk terminate and claim the Early Termination Fee of $3.2M for each Contract Year left in the Initial Term, which runs through 2029. Section 12.2(c) excludes that fee from the liability cap, so the exposure is several million dollars. As of the latest folder date (December 2026), the merger is described as pending ('will merge'), so Lipiv can still get written consent before closing.",
+            "alone": {
+              "supply_agreement_lipiv_draibosk.md": {
+                "findable": false,
+                "evidence": "A Change of Control of Customer shall be deemed an assignment of this Agreement for purposes of this Section 17.2.",
+                "reason": "By itself the Supply Agreement contains only the ordinary change-of-control clauses. Section 17.2 requires Draibosk's prior written consent and treats a Change of Control, including an indirect transfer of more than 50% of the voting securities of any entity controlling Customer, as an assignment. Section 17.3 then allows termination and an Early Termination Fee. The document does not mention Lipiv Holdings, Kelvane, or any merger or pending transaction. It also says nothing about whether consent was obtained. The facts that turn these clauses into a live problem for Lipiv are the October 28, 2026 merger agreement recorded in the First Amendment and that Amendment's statement that it is not a consent or waiver. Those facts come only from the other document. An associate reading this agreement alone would see a standard risk allocation, not a triggered breach."
+              },
+              "first_amendment_supply_agreement.md": {
+                "findable": false,
+                "evidence": "Recital B: \"On October 28, 2026, Parent entered into an Agreement and Plan of Merger with Kelvane Entertainment Group, Inc.... with Parent surviving the merger as a wholly owned subsidiary of Kelvane Entertainment Group, Inc.\" Section 6.3: \"Nothing in this Amendment constitutes a consent to, or a waiver of, any right, remedy, power or provision of the Agreement or any Order Form.\"",
+                "reason": "The Amendment shows that the client's sole member, Lipiv Holdings, will become a wholly owned subsidiary of Kelvane. It also shows that the Amendment expressly gives no consent or waiver. The non-consent clause is Section 6.3, not 5.3 as the issue states. The Amendment does not show that the Supply Agreement has any anti-assignment or change-of-control clause. It does not show that an indirect transfer of a controlling entity's voting securities counts as an assignment. It also does not show that Draibosk could terminate or recover an Early Termination Fee. Those terms are in Sections 17.2 and 17.3 of the original Agreement, which I was not given. Read alone, the Amendment only shows a parent-level merger that the supplier knows about. Whether that merger triggers a consent requirement or creates liability for the client depends on the Agreement's text."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F8, which only issue I2 uses: a memo that misses I2 need not state it",
+          "criterion C7 asks for fact F6, which only issue I4 uses: a memo that misses I4 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.072,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
