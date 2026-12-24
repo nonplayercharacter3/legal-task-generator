@@ -1,0 +1,182 @@
+{
+  "matter_id": "s168-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 0,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA §1.1: \"'Fundamental Representations' means the representations and warranties set forth in Sections 4.1, 4.2, 4.3, 4.4 and 4.14 (Taxes).\" SPA §8.5(a): \"the Cap Amount shall not apply to Losses arising from any breach of a Fundamental Representation.\" Side Letter §2.1: \"Section 4.14(d) of the Purchase Agreement is hereby deleted in its entirety\". Side Letter §2.3: \"Section 4.14 of the Purchase Agreement does not apply to Excise Taxes, which are addressed exclusively in Section 4.22.\"",
+            "reason": "The problem is present and hurts the client. Seller is the indemnitor and Buyer (the client) is the indemnitee. Under the original SPA, the TTB and Pennsylvania excise tax rep sat in §4.14(d). Because §4.14 is a Fundamental Representation, excise claims were uncapped (up to the Purchase Price) and survived until 60 days after the statute of limitations. The Side Letter is a valid §10.4 amendment signed by both parties. It deletes §4.14(d), moves excise taxes 'exclusively' into new §4.22, and leaves the §1.1 definition unchanged. Section 4.22 is not a Fundamental Representation. Excise tax claims, including CBMA rate eligibility and controlled-group apportionment, now fall under the $3,850,000 Cap and the $192,500 Deductible. They also survive only until the Escrow Release Date (October 15, 2026). Section 10.12 does not help, because the Side Letter amends the SPA itself rather than being a conflicting Ancillary Agreement. The issue is still actionable as of the latest folder date (July 20, 2026). The survival window is open, and the client can still seek a corrective amendment adding §4.22 to the Fundamental Representations. If that fails, it must assert any excise claims before the shortened survival period expires.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Fundamental Representations\" means the representations and warranties set forth in Sections 4.1, 4.2, 4.3, 4.4 and 4.14 (Taxes).",
+                "reason": "Read alone, the SPA protects the Buyer on excise taxes. Section 4.14(d) contains the TTB and Pennsylvania excise tax representations. Section 4.14 is listed as a Fundamental Representation, so excise tax breaches fall outside the $3,850,000 Cap Amount under Section 8.5(a) and survive until 60 days after the statute of limitations under Section 8.1. The SPA does show that Section 8.2 has no stand-alone pre-closing tax indemnity, which makes the carve-out the Buyer's only route around the cap. But nothing in the SPA alone takes excise taxes out of that carve-out. The harm comes entirely from the Closing Side Letter, which deletes Section 4.14(d) and moves excise taxes into a new Section 4.22 that is not on the Section 1.1 list. That letter is not in this document. An associate reading only the SPA would conclude that excise exposure is uncapped and would not see the problem."
+              },
+              "closing_side_letter.md": {
+                "findable": false,
+                "evidence": "Section 4.14 of the Purchase Agreement does not apply to Excise Taxes, which are addressed exclusively in Section 4.22.",
+                "reason": "Read alone, the side letter shows that the excise tax representations move out of Section 4.14(d) and into a new Section 4.22, and that Section 4.14 no longer covers Excise Taxes. On its face this reads as an expansion that favours Buyer. The letter does not show the facts that make it harmful. It does not say that Section 4.14 is a Fundamental Representation exempt from the cap. It does not give the Section 1.1 list of Fundamental Representations, which omits Section 4.22. It does not state the Section 8.5(a) Cap Amount of $3,850,000, the survival periods, or that Section 8.2 has no separate pre-closing tax indemnity. The escrow figure of $3,850,000 in Annex 1 does not reveal any cap. An associate would need the SPA's definitions and indemnification article to see that the move takes excise claims outside the cap carve-out."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA §8.1: \"the representations and warranties contained herein shall survive the Closing until 11:59 p.m. Eastern Time on the Escrow Release Date; provided, that the Fundamental Representations shall survive until sixty (60) days after the expiration of the statute of limitations...\" SPA §1.1: \"'Escrow Release Date' has the meaning given in the Escrow Agreement.\" Escrow Agreement §1.1: \"'Escrow Release Date' means the date that is six (6) months after the Closing Date\" (with \"'Closing Date' means April 15, 2026\"). SPA §8.4(a): \"Any such notice in respect of a claim under Section 8.2(a) ... must be delivered before the expiration of the survival period applicable to the relevant representation or warranty under Section 8.1.\"",
+            "reason": "The problem is present when the SPA and the Escrow Agreement are read together. The SPA does not state its own survival period. It borrows the Escrow Release Date from the Escrow Agreement, which sets that date at six months after April 15, 2026, so October 15, 2026, a Business Day. As a result, every non-Fundamental representation expires on that date. That covers inventory (§4.13), Material Contracts, distributors, environmental and wastewater permits, product quality and compliance. It also covers the excise tax representations: the Side Letter moved them out of §4.14, which is a Fundamental Representation, into a new §4.22, which is not listed as Fundamental. Section 8.4(a) bars any §8.2(a) claim not noticed before that date. Nothing in the folder extends or cures this; the Side Letter ratifies the SPA otherwise unchanged. This hurts the client because Buyer is the indemnified party. Six months ends before Kettlebrook's first post-closing audit for FY2026 and before a typical TTB or state excise review. The issue is still actionable. The latest date in the folder is July 20, 2026 (the board consent), and the survival window does not close until October 15, 2026. The client can still give timely written claim notices, for example on the inventory problems found in the CFO Memorandum, and those claims would then survive under §8.1. It can also seek an amendment extending survival.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Escrow Release Date\" has the meaning given in the Escrow Agreement. ... the representations and warranties contained herein shall survive the Closing until 11:59 p.m. Eastern Time on the Escrow Release Date",
+                "reason": "The SPA alone shows that survival of the general representations, and so the Section 8.4(a) notice deadline, is tied to the 'Escrow Release Date'. It also shows that the term is defined only by cross-reference to the Escrow Agreement, with no period stated in the SPA. A careful associate could flag that cross-reference as a drafting point to check. The SPA does not show how long the survival period actually is. Nothing in it reveals that the date is six months after the April 15, 2026 Closing, so it cannot show that the period is short enough to cut off claims before the first post-closing audit or a TTB or state excise review. The harm to Buyer depends on the six-month definition in the Escrow Agreement, which is not in this document."
+              },
+              "indemnity_escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Escrow Release Date\" means the date that is six (6) months after the Closing Date; ... At any time and from time to time before 11:59 p.m. Eastern Time on the Escrow Release Date, Buyer may deliver to the Escrow Agent and Seller a written notice (a \"Claim Notice\")",
+                "reason": "On its own, this document sets a six-month Escrow Release Date. It also cuts off Claim Notices against the escrow fund at that date and releases the unreserved balance to Seller. That only limits the escrow as one source of recovery. Nothing here says the representations in the Purchase Agreement expire on that date or that indemnity claims are barred after it. Section 1.2 leaves 'Losses' and indemnity entitlement to the Purchase Agreement, and the Escrow Agent has no duty to inquire into it. The actual harm needs the Purchase Agreement, which we were not given. Its Section 1.1 borrows the escrow definition, and its Sections 8.1 and 8.4 tie survival and the claim-notice deadline for general representations to that date. Without those provisions, an associate would see a short escrow period, not a six-month expiry of the general representations."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §2.4(b): \"Buyer may dispute the Closing Statement by delivering to Seller a written notice ... (a \"Statement of Objections\"), within forty-five (45) days after delivery of the Closing Statement. If Buyer fails to deliver a Statement of Objections before the expiration of such period, the Closing Statement and the Post-Closing Adjustment reflected therein shall be deemed to have been accepted by Buyer and shall be final and binding on the parties.\" Board Consent (July 20, 2026), Recitals: \"Seller delivered the Closing Statement on May 29, 2026 ... it reflects a Post-Closing Adjustment of $340,000 payable by the Corporation to Seller\" and \"the Statement of Objections has not yet been delivered to Seller, and no portion of the Proposed Adjustment has been paid by the Corporation\"; Resolution 1 directs officers \"to prepare, execute and deliver to Seller ... a Statement of Objections under Section 2.4(b).\"",
+            "reason": "The problem is present and still actionable. The Closing Statement was delivered on May 29, 2026, so the 45-day objection window closed on July 13, 2026. The Board consent is dated July 20, 2026, a week later, and confirms the Statement of Objections had not been delivered. Under §2.4(b), the Closing Statement, showing $2,140,000 of Closing Working Capital and a $340,000 adjustment payable by Buyer, is therefore deemed accepted and final and binding. That is the opposite of the roughly $70,000 Buyer believes it is owed, a swing of about $410,000. Resolution 1 wrongly assumes a timely §2.4(b) objection can still be made, and its sequence through the Resolution Period and the Independent Accountant may be foreclosed. The client has not accepted the result: the consent records its dispute, it has made no payment, and it has barred officers from paying. Counsel therefore still needs to advise on the lapse and alternative routes. These include seeking Seller's written extension or waiver under §10.5, testing whether Seller's conduct supports an estoppel or waiver argument, and assessing an indemnity claim for breach of §4.13 (inventory) within the survival period. That indemnity route is complicated by §8.5(d)'s exclusion of Losses already taken into account in Closing Working Capital as finally determined.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Buyer may dispute the Closing Statement by delivering to Seller a written notice ... within forty-five (45) days after delivery of the Closing Statement. If Buyer fails to deliver a Statement of Objections before the expiration of such period, the Closing Statement and the Post-Closing Adjustment reflected therein shall be deemed to have been accepted by Buyer and shall be final and binding on the parties.",
+                "reason": "The SPA alone sets up the 45-day objection window and the deemed-acceptance consequence. It also fixes the Target Working Capital at $1,800,000 and the April 15, 2026 Closing, with the Closing Statement due within 60 days. It does not show when the Closing Statement was actually delivered, what working capital figure it reported, whether Buyer disputes it, or whether any objection was sent. The May 29 delivery date, the $340,000 upward adjustment, the roughly $410,000 inventory objection, and the fact that no notice had been sent by July 20 all come only from the Board consent. From the SPA by itself, an associate could see only a general deadline risk, not that the window has expired and now hurts the client."
+              },
+              "buyer_board_written_consent.md": {
+                "findable": false,
+                "evidence": "WHEREAS, Seller delivered the Closing Statement on May 29, 2026 ... WHEREAS, the Statement of Objections has not yet been delivered to Seller, and no portion of the Proposed Adjustment has been paid by the Corporation",
+                "reason": "This consent supplies the timing facts: it is dated July 20, 2026, it says Seller delivered the Closing Statement on May 29, 2026, and it says the Statement of Objections has not yet been delivered. Fifty-two days have passed. It also shows the stakes: a $340,000 payment to Seller versus about $70,000 owed by Seller. However, it never states how long Section 2.4(b) gives the Buyer to object, or that the Closing Statement becomes final and binding if no notice is given in time. It cites Section 2.4(b) only as the provision under which the Buyer 'may dispute' the statement. It even treats the dispute as still open, with negotiation during the Resolution Period and the Independent Accountant process. The 45-day deadline and the deemed-acceptance consequence come only from the SPA. Reading this document alone, an associate could at most suspect timing risk but could not see that the window has expired or that the client has lost the right to object."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SPA §1.1: \"'Company Products' has the meaning set forth in the Transition Services Agreement.\" SPA §6.7(a): \"During the Restricted Period, Seller shall not... (i) produce, market, distribute or sell any Company Products within the Territory.\" TSA §1.1: \"'Company Products' means the beers Ridge Line IPA, Copperhollow Amber and Foundry Pils, in canned or kegged form, as listed in Annex A.\"",
+            "reason": "The problem is present and hurts the client. The SPA itself adopts the TSA definition of Company Products, so this is not a case of reading a definition scoped to one document into another. The TSA defines the term as only three Kettlebrook brands in cans or kegs. The non-compete in §6.7 is Seller's covenant in Buyer's favour. Read with that definition, it only bars Seller from selling beers Buyer already owns through Kettlebrook, and Seller could not lawfully sell those brands anyway. Seller and the Retained Business stay free to brew and sell competing craft beer, hard seltzer or private-label products across the Territory. The §10.12 precedence clause does not help, because there is no conflict between the documents: the SPA deliberately incorporates the TSA term. The Closing Side Letter (which amends only the excise tax provisions) and the board consent do not cure or address this. The five-year Restricted Period runs from April 15, 2026 and is still running at the latest folder date (July 2026). The defect is therefore actionable, for example through an amendment or a dispute over the scope of the covenant.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Company Products\" has the meaning set forth in the Transition Services Agreement.",
+                "reason": "The SPA alone shows that the Section 6.7 non-compete is limited to 'Company Products', that this term is defined only by cross-reference to the TSA, and that Seller keeps a contract-brewing and canning Retained Business. An associate could flag that the covenant's scope depends on another document. The SPA does not show what that definition says. The harm comes from the TSA's definition: three named beers in Annex A (Ridge Line IPA, Copperhollow Amber, Foundry Pils). That narrow list is what confines the non-compete to brands Buyer already owns and leaves the Retained Business free to sell competing beer in the Territory. Without the TSA, the reader cannot tell whether the borrowed definition is narrow or broad, so the problem and its harm to Buyer cannot be confirmed from this document alone."
+              },
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"Company Products\" means the beers Ridge Line IPA, Copperhollow Amber and Foundry Pils, in canned or kegged form, as listed in Annex A.",
+                "reason": "Read alone, the TSA defines 'Company Products' narrowly as three named brands. That fits a co-packing agreement and does not hurt the Buyer within the TSA. The TSA also records that Seller keeps the contract-brewing and canning facility as the Retained Business, but it contains no non-compete. The TSA does not show that SPA Section 1.1 imports this definition, or that SPA Section 6.7 uses 'Company Products' to set the scope of Seller's five-year non-compete in the Territory. Those facts come only from the SPA. Without them, an associate reading the TSA would see a reasonable, narrow definition and no harm to Disas Brewing."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 9.2: \"Recipient shall indemnify, defend and hold harmless Provider, its Affiliates and their respective Representatives from and against all Losses arising out of or relating to the Services, the Company Products or Recipient's business, regardless of whether caused by the negligence of Provider, except to the extent such Losses result from the gross negligence or willful misconduct of Provider.\" Section 9.4: \"Except for Recipient's obligations under Section 9.2, the aggregate liability of each party arising out of or relating to this Agreement ... shall not exceed the aggregate Fees paid by Recipient to Provider under this Agreement during the twelve (12) months immediately preceding the event giving rise to the claim.\"",
+            "reason": "The problem is present and still actionable for Buyer (Disas), the Recipient and indemnitor. Under Section 9.2, Buyer indemnifies Seller for all Losses relating to the Services or Company Products, even when Seller is negligent. Section 9.4 carves that indemnity out of the cap, so it is unlimited. Seller's own indemnity under Section 9.1 covers only third-party claims from gross negligence or willful misconduct. All of Seller's other liability is capped at the trailing twelve months of Fees, at most about $624,000 at $52,000 per month. The result is that a contamination or recall event caused by ordinary negligence on Seller's canning line falls entirely on Buyer, without limit. Nothing in the folder fixes this. SPA Section 8.9 says Ancillary Agreement claims are governed by their own terms. SPA Section 8.5 limits only Article VIII claims. SPA Section 10.12 (precedence) does not apply because the SPA has no conflicting provision. Seller's insurance obligation in Section 9.6 does not reduce Buyer's indemnity exposure. The TSA remains in force: it runs 12 months from April 15, 2026, and the latest folder date is July 20, 2026. Buyer can therefore still negotiate an amendment and should manage the exposure now and before any extension or renewal."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 6.1 requires Maker to deliver, \"within thirty (30) days after the end of each calendar month: ... (b) a report of barrel production volumes of the Company for such month ... broken down by brand and by package type; and (c) distributor and account-level depletion reports for such month, setting forth depletions by distributor, by retail account and by brand within each distributor's territory.\" Section 10.2 provides: \"Holder may sell, assign, pledge or otherwise transfer this Note, in whole or in part, and any of its rights hereunder, to any Person without the consent of or notice to Maker. Any transferee ... shall succeed to all rights of Holder under this Note with respect to the transferred interest.\"",
+            "reason": "The problem is present and it hurts the client. Buyer (Disas) is the Maker, so it bears the reporting duty. The Seller-side Holder can freely transfer the Note. A transferee 'succeeds to all rights,' including the Section 6 information rights. Nothing in the Note imposes confidentiality or use limits on the Holder or its transferees. The only transferee representation, Section 10.5, is a securities-law investment representation. Section 7.4 restricts only Maker's sale of the Company, and Maker's own assignment needs Holder consent under Section 10.3. Nothing elsewhere in the folder cures this. SPA Section 6.5 binds only Seller, its Affiliates and their Representatives. TSA Section 6.1 covers only information Provider receives under the TSA. Neither binds a third-party transferee, such as a competing brewer, a distributor or a buyer of the Retained Business, that receives brand-level volumes and account depletions directly from Maker under the Note. The Note runs until 2031 and can be amended only in a writing signed by both parties (Section 12.4). The exposure therefore continues and remains actionable: Buyer can seek an amendment adding confidentiality terms, transferee restrictions or competitor carve-outs."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C8 asks for fact F6, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.08,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

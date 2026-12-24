@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "train",
-  "solver_pass_rate": null,
+  "solver_pass_rate": 0.333,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 1,
+      "pass_rate": 0.333
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -154,8 +168,67 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 0.333,
+        "unsolved": false,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 1,
+            "pass_rate": 0.333
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 36,
+              "files_opened": [
+                "albany_warehouse_office_lease.md",
+                "first_amendment_distribution_agreement.md",
+                "mutual_nda_stinal_toulus.md",
+                "sow_launch_merchandising.md",
+                "stinal_notice_letter.md",
+                "stinal_toulus_distribution_agreement.md",
+                "toulus_side_letter_coop_marketing.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C2"
+              ],
+              "steps": 36,
+              "files_opened": [
+                "albany_warehouse_office_lease.md",
+                "first_amendment_distribution_agreement.md",
+                "mutual_nda_stinal_toulus.md",
+                "sow_launch_merchandising.md",
+                "stinal_notice_letter.md",
+                "stinal_toulus_distribution_agreement.md",
+                "toulus_side_letter_coop_marketing.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C2"
+              ],
+              "steps": 36,
+              "files_opened": [
+                "albany_warehouse_office_lease.md",
+                "first_amendment_distribution_agreement.md",
+                "mutual_nda_stinal_toulus.md",
+                "sow_launch_merchandising.md",
+                "stinal_notice_letter.md",
+                "stinal_toulus_distribution_agreement.md",
+                "toulus_side_letter_coop_marketing.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

@@ -1,0 +1,182 @@
+{
+  "matter_id": "s176-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "\"On expiry of the Initial Term, this Order Form renews automatically for successive sixty (60) month Renewal Terms (each a \"Renewal Term\"). Either Party may prevent renewal only by giving the other Party written notice of non-renewal during the thirty (30) day period ending one hundred eighty (180) days before the expiry of the Initial Term or the then-current Renewal Term. A notice of non-renewal given at any other time is of no effect.\" (Order Form No. 1, Section 3.2)",
+            "reason": "The problem is present and still actionable for Glounax. The Initial Term runs 36 months from the April 1, 2025 Production Start Date, so it ends March 31, 2028. The only valid non-renewal window is the 30 days ending 180 days before that date, roughly early September to early October 2027. A notice given at any other time is void. Missing the window renews the Order Form for five years, which is far longer than the 36-month initial term. Throughout those renewal years Prouloul may issue annual Price Adjustment Notices under Section 5.2. Those adjustments take effect as deemed accepted unless Glounax disputes each one within 30 days. Nothing else in the folder cures this. MSA Section 3.3 keeps the MSA in force for any Order Form still running. MSA Section 20.4 gives the Order Form precedence over the MSA. The side letter and Amendment No. 1 leave Section 3.2 unchanged. Early termination is limited to the for-cause grounds in MSA Section 18 and force majeure under Section 19.3. The latest date in the folder is May 14, 2026, so the 2027 window has not yet opened. Glounax can still calendar it, negotiate a shorter renewal term or a wider notice window by Amendment, or serve notice on time."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "DPA §11.1: \"This DPA, and any claim or dispute arising out of or relating to this DPA or to the Processing of Personal Data under the Agreement, including Subscriber Data Processed in connection with the home-delivery fulfilment Services, whether in contract, tort or otherwise, are governed by and construed in accordance with the laws of the State of Wisconsin...\" DPA §11.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state or federal courts located in Dane County, Wisconsin...\" MSA §20.4: \"Accordingly, with respect to its subject matter, the DPA shall prevail over this Agreement.\"",
+            "reason": "The conflict is real and remains actionable for Glounax. The MSA (§§20.1–20.2) sends all claims relating to the Agreement or the Services to Delaware law and an exclusive New Castle County forum. DPA §11 reaches beyond the DPA itself to any dispute 'relating to the Processing of Personal Data under the Agreement', including fulfilment subscriber data, and sends those claims to Wisconsin law and an exclusive Dane County forum. MSA §20.4 makes the DPA prevail on its subject matter, so the MSA does not resolve the conflict; it confirms the Wisconsin carve-out. A single fulfilment incident could therefore be split across two exclusive forums and two bodies of law. Examples are a data breach combined with delivery or contamination failures, or Recall traceability claims that involve subscriber records. Glounax would face parallel proceedings, inconsistent results and higher costs. It would also be litigating the data piece in Prouloul's home county. Nothing in the folder cures or waives this. The contracts remain in force as of the latest date in the folder (May 2026), so Glounax can still seek an amendment.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "This DPA, and any claim or dispute arising out of or relating to this DPA or to the Processing of Personal Data under the Agreement, including Subscriber Data Processed in connection with the home-delivery fulfilment Services, whether in contract, tort or otherwise, are governed by and construed in accordance with the laws of the State of Wisconsin... Each Party irrevocably submits to the exclusive jurisdiction of the state or federal courts located in Dane County, Wisconsin",
+                "reason": "The DPA alone shows a Wisconsin governing-law clause and an exclusive Dane County forum that reach broadly, covering any dispute about Processing under the Agreement. On its face this is an ordinary choice for a Wisconsin processor and creates no conflict. The document does not show that the MSA picks Delaware law and an exclusive New Castle County forum (MSA §§20.1–20.2). It also does not show that MSA §20.4 makes the DPA prevail. Both facts are needed to see the split-forum risk, and neither can be found in this DPA."
+              },
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"Accordingly, with respect to its subject matter, the DPA shall prevail over this Agreement, and the Quality Agreement shall prevail over this Agreement with respect to quality and food safety procedures.\"",
+                "reason": "The MSA alone shows Delaware governing law covering all claims, including tort (Section 20.1), and an exclusive New Castle County, Delaware forum (Section 20.2). It also shows that the DPA governs Subscriber Data processing (Section 16.1) and prevails over the MSA on its subject matter (Section 20.4). Nothing in the MSA says the DPA picks a different governing law or forum. The DPA could just as well be silent or also choose Delaware. The actual conflict depends on DPA Section 11 choosing Wisconsin law and exclusive Dane County courts, and that is in a document not provided. Without it, a careful associate could at most flag the general risk of a precedence clause deferring to an unseen document. They could not see the split forums or the harm to the client."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Amendment No. 1, Section 2.1: \"1.6 'Contamination Event' means any adulteration (within the meaning of 21 U.S.C. § 342 or equivalent Applicable Law) affecting a Product while the Product is in Provider's custody that results in a Recall mandated by order of the U.S. Food and Drug Administration or a state department of agriculture.\" MSA Section 12.3(c) removes from the cap \"all Losses arising from a Contamination Event.\" MSA Section 7.8 makes Provider's recall-cost reimbursement \"Subject to Section 12.\"",
+            "reason": "The problem is present and it hurts Glounax. The original MSA definition covered any adulteration, pathogen, foreign material, allergen or pasteurization failure in Provider's custody, and all Losses from those events sat outside both the 12-month-fees cap and the exclusion of consequential damages. Amendment No. 1 restates the definition in full. It now covers only adulteration that leads to a recall ordered by the FDA or a state department of agriculture. Nothing in the amendment adjusts Section 12, and Section 2.5 says the MSA is otherwise unchanged. MSA Section 20.4 ranks Amendments above the MSA, so the narrower definition controls. As a result, a voluntary recall run by Glounax under its sole recall authority in Section 7.7 does not fall within the carve-out, even if Prouloul caused the problem through a pasteurization failure or pathogen contamination. Glounax's claim against Prouloul for its own costs would then be limited to the Section 12.2 cap: notification, retrieval, destruction, replacement product and retailer chargebacks under Section 7.8. Lost profits would also be barred under Section 12.1. Glounax could still argue gross negligence under Section 12.3(b) or rely on the third-party indemnity carve-out in Section 12.3(a), but those routes do not cover its own first-party recall losses in an ordinary negligence case. The same narrowing also weakens Glounax's immediate termination right in Section 18.3(a) and the force majeure exclusion in Section 19.1(d). The amendment is signed, but nothing in the folder shows a loss has occurred or that Glounax accepted this result knowingly. The Agreement and Order Form remain in force, so this is a live risk the client can still address, for example by negotiating a corrective amendment.",
+            "alone": {
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "1.6 \"Contamination Event\" means any adulteration (within the meaning of 21 U.S.C. § 342 or equivalent Applicable Law) affecting a Product while the Product is in Provider's custody that results in a Recall mandated by order of the U.S. Food and Drug Administration or a state department of agriculture.",
+                "reason": "This amendment shows that Section 1.6 of the MSA is restated so that a Contamination Event requires a Recall ordered by the FDA or a state department of agriculture. A careful reader could tell that voluntary recalls no longer qualify. The amendment does not give the original, broader definition, so it does not show that the term was narrowed. It also never mentions Section 12, the 12-month-fees cap, or the Section 12.3(c) carve-out for Contamination Event Losses. Nor does it state the MSA's order-of-precedence clause. Without the MSA, the reader cannot see that the changed definition moves Glounax's recall, destruction and chargeback losses from uncapped to capped. Whether and how the change hurts the client depends entirely on how the MSA uses the term."
+              },
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "12.3 Exclusions. The exclusion in Section 12.1 and the cap in Section 12.2 do not apply to: ... (c) all Losses arising from a Contamination Event;",
+                "reason": "Read alone, the MSA protects the client. Section 1.6 defines Contamination Event broadly: any adulteration, pathogen, foreign material, allergen or pasteurization failure while the Product is in Provider's custody. Section 12.3(c) removes all such Losses from the 12-month-fees cap. So Glounax's recall, destruction and chargeback costs from a Prouloul pasteurization failure would be uncapped under this document. Section 20.4 does give Amendments precedence over the MSA, but that is only a general ordering rule. The harm comes from Amendment No. 1, which narrows the definition to adulteration leading to an FDA- or state-ordered Recall. That document has not been provided. Without it, nothing here shows the carve-out has been narrowed or that voluntary recalls fall back under the cap."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Order Form No. 1 §5.3: \"Customer may dispute a Price Adjustment Notice by written notice to Provider given within thirty (30) days after receipt of the Price Adjustment Notice. If Customer does not give a dispute notice within that period, the adjustment set out in the Price Adjustment Notice is deemed accepted by Customer and takes effect on the effective date stated in the Price Adjustment Notice.\" Glounax letter ¶1.1: \"Glounax received the Price Adjustment Notice on April 2, 2026, by courier at our Minneapolis office, with a copy sent by email to legal@glounaxcreamery.com.\" The letter is dated May 14, 2026.",
+            "reason": "Glounax admits it received the notice on April 2, 2026. Thirty days from that date ran out on May 2, 2026. The Order Form has no business-day roll-over or other extension, so the May 14, 2026 dispute notice is 12 days late on its face. Under §5.3's deeming language, the 11% Processing Fee increase is deemed accepted and takes effect June 1, 2026. That defeats the letter's premise that the existing Fees continue and that any change needs an Amendment. Glounax bears the dispute-notice obligation and the late notice harms Glounax. Neither document shows this alone: the window is in the Order Form and the receipt date is in the letter. The problem is still actionable. Nothing in the folder shows Glounax accepted the increase: it has not paid at the new rate, the increase is not yet effective, and the letter expressly objects. Counsel should flag the exposure now and build alternative grounds. These include challenging whether the notice validly triggered §5.3 at all: it may lack the \"reasonable detail\" required by §5.2(c), and a notice dated March 31, 2026 may have been delivered before the first twelve months ended. Glounax should not rely on the late §5.3 dispute.",
+            "alone": {
+              "order_form_no_1.md": {
+                "findable": false,
+                "evidence": "Customer may dispute a Price Adjustment Notice by written notice to Provider given within thirty (30) days after receipt of the Price Adjustment Notice. If Customer does not give a dispute notice within that period, the adjustment set out in the Price Adjustment Notice is deemed accepted by Customer and takes effect on the effective date stated in the Price Adjustment Notice.",
+                "reason": "The Order Form sets out the 30-day dispute window and the deemed-acceptance consequence. That mechanism is harsh, but on its face it is a standard term. This document does not show that any Price Adjustment Notice was actually delivered. It also does not show the April 2, 2026 receipt date, the 11% Processing Fee increase, or the date of Glounax's objection (May 14, 2026). Without those facts from the objection letter, an associate could not tell that the window was missed or that the increase was deemed accepted against the client."
+              },
+              "glounax_letter_2026-05-14.md": {
+                "findable": false,
+                "evidence": "Glounax received the Price Adjustment Notice on April 2, 2026... Please treat this letter as Customer's written notice disputing the Price Adjustment Notice under Section 5.3 of Order Form No. 1",
+                "reason": "The letter shows that the notice was received on April 2, 2026, that the letter is dated May 14, 2026, and that Glounax relies on Section 5.3 of Order Form No. 1 as its dispute mechanism. It does not say how long Section 5.3 allows for a dispute. It also does not say that failing to dispute in time causes the increase to be deemed accepted. Without the 30-day window and the deemed-acceptance consequence, which appear only in Order Form No. 1, an associate reading this letter alone could not tell that the objection was late or that the client is harmed by the delay."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Side Letter §2.1: \"Customer agrees to procure exclusively from Provider all processing and packaging services for Covered Products sold in the Territory during the initial term of Order Form No. 1 (the \"Exclusivity Period\").\" Side Letter §1.1 says undefined terms take their Agreement meanings, and MSA §1.7 defines \"Covered Products\" as \"all dairy products and dairy alternatives marketed under Customer Marks, including fluid milk, cultured products, cream, butter and plant-based products, whether now existing or developed during the Term.\" MSA §1.28 defines \"Territory\" as \"the United States and Canada.\"",
+            "reason": "Side Letter §1.1 expressly imports the MSA definitions, so this is not a definition from one document being stretched into another. Read together, the two documents bind Glounax to use Provider exclusively for every Customer-branded dairy and dairy-alternative product (yogurt, kefir, cream, butter, plant-based) across the US and Canada. The agreed deal was much narrower. Term Sheet §8.2–8.4 limited exclusivity to organic fluid milk in WI, MN, IA and IL, and expressly carved out cultured, non-fluid and plant-based products. The side letter makes the breadth worse in three ways: §2.2 extends the bar to Affiliates and licensees and to owning a facility; §2.3 forbids engaging any third party for a new Covered Product while terms are negotiated; and §2.7 lets Provider withhold the Discount Credit if Glounax breaches. Nothing in the folder narrows this. MSA §20.4 ranks side letters above the MSA and Order Forms, and the term sheet is non-binding (§1.3). The exclusivity runs for the initial term of Order Form No. 1, from April 1, 2025 to about March 31, 2028. It is therefore still in force at the folder's latest date (May 14, 2026). Glounax's ongoing product launches (kefir, possible butter or plant-based lines) and any expansion outside the four states stay restricted. This is a live problem for the client that should be raised or renegotiated.",
+            "alone": {
+              "side_letter_volume_discount.md": {
+                "findable": false,
+                "evidence": "Customer agrees to procure exclusively from Provider all processing and packaging services for Covered Products sold in the Territory during the initial term of Order Form No. 1 (the \"Exclusivity Period\").",
+                "reason": "The side letter alone shows that Glounax gives an exclusive supply commitment for \"Covered Products\" in the \"Territory\". Section 1.1 says those terms take their meanings from the Agreement. Section 2.3 also hints that the scope can reach products not yet in any Order Form. However, the side letter never defines Covered Products or Territory. The overreach comes from the MSA definitions: all dairy and dairy-alternative products under Customer Marks, across the United States and Canada. The narrower deal it departs from (organic fluid milk in four states) is in the term sheet. Neither appears in this document. An associate reading only the side letter could note that the scope is open-ended and should be checked. They could not see that it actually covers yogurt, kefir, butter and plant-based lines in two countries, or that this goes beyond the negotiated deal."
+              },
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "1.7 \"Covered Products\" means all dairy products and dairy alternatives marketed under Customer Marks, including fluid milk, cultured products, cream, butter and plant-based products, whether now existing or developed during the Term. ... 1.28 \"Territory\" means the United States and Canada.",
+                "reason": "On its own, the MSA contains no exclusivity obligation on Glounax. It defines broad Covered Products and Territory terms, but in the MSA these only set the scope of the Services, which is ordinary and not harmful. Section 20.4 gives side letters precedence over the MSA, but no side letter appears here. The harm comes from the Side Letter's exclusivity covenant importing these definitions and from the narrower deal agreed in the Term Sheet. Neither appears in this document, so an associate reading only the MSA could not identify the overbroad exclusivity problem."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "MSA §17.2: \"...except that either Party may assign this Agreement in its entirety, together with all Order Forms then in effect, to a Permitted Assignee upon written notice to the other Party... For purposes of this Section 17.2, a Permitted Assignee of Provider includes any Person engaged in the processing or packaging of dairy products.\" MSA §1.18 defines Permitted Assignee as \"(a) with respect to Customer, an Affiliate of Customer; and (b) with respect to Provider, (i) any Person that acquires all or substantially all of the assets used by Provider to perform the Services, or (ii) any other Person engaged in the processing or packaging of dairy products.\"",
+            "reason": "Section 17.2 looks mutual, but read with the §1.18 definition it is lopsided. Glounax can assign without consent only to its own Affiliates. Prouloul can assign the MSA and every Order Form, on notice alone, to any dairy processor or packer, including a competitor or a rival brand's co-packer. The assignee would then hold Glounax's Formulations, Kefir Culture, volumes, pricing and Subscriber Data. The only conditions are written assumption of obligations and notice. Glounax gets no consent right, no termination right and no qualification standard. No other document cures this. Side Letter §10.4 simply ties assignment back to §17.2. The DPA's sub-processor controls do not govern assignment. The exclusivity commitment in the Side Letter would also bind Glounax to whoever the assignee is. The Order Form No. 1 term runs from April 2025 with auto-renewal, so the clause stays live and actionable, for example through an amendment or by negotiating a fix in the current dispute discussions."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F2 ('Amendments, then side letters, then Order Forms, then DPA, then Quality Agreement, then MSA'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.048,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

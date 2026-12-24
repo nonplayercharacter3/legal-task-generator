@@ -1,0 +1,187 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 2,
+  "errors": 0,
+  "resumed": 0,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 2,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 2,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s169-m0001",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F3\", \"key\": \"Software License Agreement renewal term length\", \"filename\": \"software_license_agreement.md\", \"ledger\": \"36 months each\", \"document\": \"thirty-six (36) months\", \"matcher\": [\"The fact is the renewal term length, but the document clause sets the 36-month Initial Term. The Renewa",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    },
+    {
+      "matter_id": "s169-m0002",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s169-m0003",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    }
+  ],
+  "model_calls": {
+    "drafter": {
+      "calls": 25,
+      "input_tokens": 1326400,
+      "output_tokens": 292321,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 3,
+      "input_tokens": 295647,
+      "output_tokens": 11487,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 3,
+      "input_tokens": 6456,
+      "output_tokens": 1730,
+      "errors": 0
+    },
+    "ledger_writer": {
+      "calls": 1,
+      "input_tokens": 5221,
+      "output_tokens": 13398,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 9,
+      "input_tokens": 946683,
+      "output_tokens": 8272,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 10,
+      "input_tokens": 173077,
+      "output_tokens": 4773,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 2,
+      "input_tokens": 2606,
+      "output_tokens": 272,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 2,
+      "input_tokens": 15098,
+      "output_tokens": 4101,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 4,
+      "input_tokens": 451618,
+      "output_tokens": 31007,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 6,
+      "input_tokens": 44931,
+      "output_tokens": 4231,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "industrial textiles": 1,
+      "architectural glass": 1,
+      "pet food manufacturing": 1
+    },
+    "agreement_types": {
+      "software license agreement": 1,
+      "stock purchase agreement": 1,
+      "master services agreement": 1
+    },
+    "issue_types": {
+      "uncapped_indemnity": 3,
+      "governing_law_mismatch": 2,
+      "change_of_control_consent": 2,
+      "missing_assignment_restriction": 2,
+      "expired_notice_window": 1,
+      "defined_term_inconsistency": 1,
+      "auto_renewal": 1,
+      "exclusivity_scope": 1,
+      "liability_cap_carveout": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}

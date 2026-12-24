@@ -1,0 +1,176 @@
+{
+  "matter_id": "s516-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Agreement §17.2: \"'Change of Control' means: (a) any direct or indirect acquisition ... of more than 50% of the voting interests of Distributor or of any entity Controlling Distributor ... A consent under this Section 17.2 is valid only if it is a written instrument signed by an authorized officer of Supplier that expressly references this Section 17.2. If a Change of Control occurs without that consent, (i) the Exclusivity under Section 2.2 ends automatically on the closing of the Change of Control ... and (ii) Supplier may terminate this Agreement by giving 30 days' written notice.\" DPA §2.3: \"Rounaix Holdings LLC, the sole member of Distributor, has entered into a membership interest purchase agreement dated 9 November 2026 with Saltbrook Ocean Logistics, Inc., under which Saltbrook Ocean Logistics, Inc. will acquire 100% of the membership interests of Rounaix Holdings LLC, with closing expected in the first quarter of 2027.\"",
+            "reason": "The problem is present and is a real risk for Rounaix. Rounaix Holdings is Distributor's sole member, so it Controls Distributor. Saltbrook's purchase of 100% of Rounaix Holdings is therefore an indirect Change of Control under §17.2(a). The DPA only says Supplier \"acknowledges that designation\" of Saltbrook entities as Authorised Affiliates. That acknowledgement does not expressly reference §17.2, so it is not a valid consent. In addition, §1.4 gives the DPA priority only for Processing of Personal Data, so it cannot override §17.2. No other document in the folder grants consent. If closing happens without consent, Rounaix automatically loses exclusivity and is exposed to termination on 30 days' notice. Closing is expected in Q1 2027, after the latest folder date (1 December 2026), so the issue is still actionable: Rounaix can obtain a §17.2-compliant written consent before closing. Rounaix also owes Supplier prompt written notice of the signed purchase agreement under §17.2.",
+            "alone": {
+              "rounaix_broulask_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "Any Change of Control of Distributor is deemed an assignment of this Agreement by Distributor that requires Supplier's prior written consent. ... If a Change of Control occurs without that consent, (i) the Exclusivity under Section 2.2 ends automatically on the closing of the Change of Control ... and (ii) Supplier may terminate this Agreement by giving 30 days' written notice",
+                "reason": "Read alone, the Distribution Agreement shows only the general Section 17.2 mechanism. Indirect acquisitions of more than 50% of an entity Controlling Distributor count as a Change of Control. Valid consent must be a signed instrument expressly referencing Section 17.2. Without consent, exclusivity is lost automatically at closing and Supplier gains a 30-day termination right. Several facts the problem depends on are absent from this document: that Rounaix Holdings LLC is Distributor's sole member, that a purchase agreement exists for Saltbrook to acquire 100% of Rounaix Holdings, that closing is expected in Q1 2027, and that the DPA acknowledgement does not reference Section 17.2. Those facts all come from the Amended and Restated DPA. From this agreement alone, an associate would see only a standard change-of-control clause and no pending transaction that triggers it."
+              },
+              "amended_restated_data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Rounaix Holdings LLC, the sole member of Distributor, has entered into a membership interest purchase agreement dated 9 November 2026 with Saltbrook Ocean Logistics, Inc., under which Saltbrook Ocean Logistics, Inc. will acquire 100% of the membership interests of Rounaix Holdings LLC, with closing expected in the first quarter of 2027. ... Saltbrook Ocean Logistics, Inc. and each of its subsidiaries listed in Part 2 of Annex 3 is designated as an Authorised Affiliate, and Supplier acknowledges that designation.",
+                "reason": "The DPA alone shows that an indirect change of ownership of Distributor is coming: Saltbrook will acquire 100% of Distributor's sole member, and Annex 3 lists Saltbrook as Distributor's indirect parent after closing. It also shows that Supplier has only acknowledged the Authorised Affiliate designation for data-processing purposes. Nothing in the DPA creates a change-of-control restriction or consent requirement. It does not say a change of control counts as an assignment needing Supplier's prior written consent. It does not say consent must be a signed instrument that expressly references Section 17.2. It does not say exclusivity ends automatically on closing or that Supplier gains a 30-day termination right. Those terms, and so the harm to Rounaix and the reason the DPA acknowledgement falls short as consent, are only in Distribution Agreement Section 17.2. An associate reading the DPA alone might suspect it would be worth checking the Agreement for a change-of-control clause. They could not see the actual problem or that it hurts the client."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Agreement s.4.4: \"Distributor may dispute a price adjustment only by written notice to Supplier delivered within 30 days after the date of the Price Notice... If Distributor does not deliver a dispute notice within that period, the adjustment is deemed accepted by Distributor and becomes final and binding.\" SOW No. 1 s.8.2: \"Supplier issued a Price Notice dated 1 July 2026. Distributor disputed that Price Notice by letter dated 14 August 2026, and that dispute remains outstanding at the SOW Date. Nothing in this SOW is acceptance by Distributor of the adjustment proposed in that Price Notice.\"",
+            "reason": "Read together, the two documents show the problem. The Price Notice is dated 1 July 2026 and Rounaix's dispute letter is dated 14 August 2026, which is 44 days later. That is outside the 30-day window in s.4.4, so Supplier can argue the increase was deemed accepted and is final and binding. The SOW does not cure this. Section 8.2 only says the SOW itself is not acceptance by Distributor. It does not record any waiver by Supplier of the late notice or any extension of the deadline. Section 19.8 requires a waiver to be express and signed by the waiving party. Under s.1.4 the Agreement prevails over the SOW, so s.4.4 controls. The point is still live for Rounaix. It has not accepted the increase, the dispute is recorded as outstanding, and the SOW Fees are stated at pre-adjustment levels. Supplier could still enforce the adjusted Prices on Order Forms. Rounaix should press for a written waiver or settlement of the timeliness issue.",
+            "alone": {
+              "rounaix_broulask_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "Distributor may dispute a price adjustment only by written notice to Supplier delivered within 30 days after the date of the Price Notice, stating in reasonable detail the grounds for the dispute. If Distributor does not deliver a dispute notice within that period, the adjustment is deemed accepted by Distributor and becomes final and binding.",
+                "reason": "The Agreement alone shows the 30-day dispute window and the deemed-acceptance consequence in Section 4.4. That is a risk for Rounaix in general terms. It does not show that any Price Notice was actually issued, its date (1 July 2026), or that Rounaix's dispute letter was dated 14 August 2026. Those facts come only from SOW No. 1, Section 8.2. Without them, an associate cannot tell that the dispute was late (44 days) or that the price increase may already be deemed accepted. The actual lapse cannot be seen from this document alone."
+              },
+              "sow_no1_technical_support.md": {
+                "findable": false,
+                "evidence": "Supplier issued a Price Notice dated 1 July 2026. Distributor disputed that Price Notice by letter dated 14 August 2026, and that dispute remains outstanding at the SOW Date.",
+                "reason": "The SOW gives both dates (Price Notice of 1 July 2026 and dispute letter of 14 August 2026, a gap of 44 days) and shows that Rounaix is still treating the dispute as live. Read alone, though, it says nothing about a time limit for disputing a Price Notice or what happens if that limit is missed. The 30-day dispute window and the rule that a late dispute means the adjustment is deemed accepted both come from Section 4.4 of the Distribution Agreement, which is not provided. Section 8.2 records the dispute without suggesting it was late. Without the Agreement, a careful associate could not tell that the dispute letter was untimely or that it hurts the client."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "DPA Section 12.1: \"This DPA, and any dispute or claim arising out of or in connection with it or its subject matter or formation, including non-contractual disputes or claims, is governed by and shall be construed in accordance with the laws of the State of Delaware...\" DPA Section 12.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New Castle County, Delaware...\" Agreement Section 18.1–18.2 select New York law and the \"exclusive jurisdiction of the state and federal courts located in New York County, New York\". Agreement Section 1.4: \"(a) the DPA, which prevails with respect to the Processing of Personal Data; then (b) this Agreement...\"",
+            "reason": "The problem is present and still actionable for Rounaix. The Distribution Agreement sends disputes to New York law and exclusive New York County courts, Rounaix's home forum. The Amended and Restated DPA, signed 1 December 2026, sends disputes 'arising out of or in connection with' the DPA to Delaware law and exclusive New Castle County courts, which is Supplier's home forum. The precedence clause in Agreement Section 1.4 does not reconcile the two. It makes the DPA prevail for the Processing of Personal Data, so Delaware law and the Delaware forum control claims about Platform data, crew data and breaches. Product, warranty, indemnity and distribution claims stay in New York. Both forum clauses are exclusive. A single incident, such as a Platform data breach linked to a System malfunction, could therefore have to be litigated in two exclusive forums under two laws. That would raise Rounaix's costs and push part of the dispute into Supplier's home court. Nothing in the folder carves out or harmonises the two clauses: DPA Section 12 has no deference to Agreement Section 18, and the Agreement has no override. This is a live contractual risk in operative clauses, not a lapsed deadline. Rounaix can still seek to amend the DPA (Section 13.2) or prepare for it in dispute strategy.",
+            "alone": {
+              "amended_restated_data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "This DPA ... is governed by and shall be construed in accordance with the laws of the State of Delaware ... Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New Castle County, Delaware, for any action or proceeding arising out of or in connection with this DPA",
+                "reason": "The DPA alone shows that it chooses Delaware law and an exclusive Delaware forum, and that the client is a New York company. That is one-sided but ordinary. It does not say what law or forum the Distribution Agreement chooses (New York law and New York County courts under Section 18). Nor does it contain the precedence rule in Agreement Section 1.4 that makes the DPA control for personal-data processing. The DPA only incorporates Agreement Section 1.3, the interpretation clause. Without those two Agreement provisions, a reader cannot see a conflict between Delaware and New York, or the risk that one incident is split across two exclusive forums under two laws. The core of the problem therefore depends on the document not provided."
+              },
+              "rounaix_broulask_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "1.4 Order of Precedence. If there is any conflict or inconsistency between the documents forming the contract between the Parties, they rank in the following order: (a) the DPA, which prevails with respect to the Processing of Personal Data; then (b) this Agreement; ... 18.1 Governing Law. This Agreement, and any dispute or claim arising out of or in connection with it ... is governed by ... the laws of the State of New York ... 18.2 Jurisdiction. Each Party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York",
+                "reason": "This document supplies two of the three pieces. Section 18 selects New York law and exclusive New York County courts. Section 1.4 makes the DPA prevail over the Agreement on the Processing of Personal Data. Section 8.3 shows the Platform collects crew operator identifiers and vessel position data, so personal-data claims are realistic. The document does not say what the DPA provides on governing law or forum. Nothing here indicates the DPA chooses Delaware law or an exclusive New Castle County forum. Without the DPA's Section 12 there is no visible conflict, and so no split of claims across two exclusive forums under two laws. A careful associate might note in general that the DPA could override Section 18 on data matters. But the actual mismatch, and the harm to Rounaix, can only be seen with the DPA."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Agreement §9.1: \"Supplier warrants to Distributor that each System will be free from defects in materials and workmanship ... for 24 months following Commissioning.\" Agreement §1.2: \"Capitalised terms used but not defined in this Agreement have the meanings given in the Statement of Work.\" SOW No. 1 §1.1: \"'Commissioning' means Supplier's issuance of a Factory Acceptance Certificate for a System at Supplier's facility.\" Agreement §9.4: Distributor's Customer warranty must run \"for not less than 24 months from installation aboard the Customer's vessel.\"",
+            "reason": "The Agreement uses 'Commissioning' in §9.1 but never defines it. This is not a case of reading a definition scoped to one document into another. The Agreement's own §1.2 expressly imports undefined capitalised terms from the Statement of Work. The SOW defines Commissioning as issuance of the Factory Acceptance Certificate at Supplier's facility, which under SOW §3.3 happens before shipment. Nothing in the Agreement competes with that definition, so the §1.4 precedence clause has nothing to resolve. The result is that Supplier's 24-month warranty to Rounaix starts at the factory. Rounaix's own obligation under §9.4 is to give shipowners 24 months from installation aboard the vessel. Every month a System spends in transit, in Rounaix's Port Newark inventory, or waiting for retrofit scheduling is a gap at the end of the Customer warranty with no Supplier back-to-back cover. The §9.3 sole-remedy clause and the §13 cap leave Rounaix with no alternative recourse for that gap. The 12 stocked Systems are earmarked for retrofits under SOW §6.3, so the exposure is real. It is also still actionable: the warranty periods are running, no claim has been settled, and Rounaix can still seek an amendment fixing the warranty start at installation or Vessel Installation Completion.",
+            "alone": {
+              "rounaix_broulask_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.1: \"...for 24 months following Commissioning.\" Section 9.4: \"...runs for not less than 24 months from installation aboard the Customer's vessel.\" Section 1.2: \"Capitalised terms used but not defined in this Agreement have the meanings given in the Statement of Work.\"",
+                "reason": "On its own, the Agreement shows three things. 'Commissioning' is capitalised but never defined here. Section 1.2 sends undefined terms to the Statement of Work. And the Supplier warranty (from Commissioning) and the Customer warranty (from installation aboard the vessel) use different start dates. A careful associate could flag that as something to check. The Agreement does not show that the mismatch hurts Rounaix, however. In ordinary marine usage, commissioning of a ballast water treatment system happens on board after installation, so it would come at or after installation. Read that way, Supplier's warranty would roughly match or outlast Rounaix's customer warranty. The harm only appears from SOW No. 1, Section 1.1, which defines Commissioning as Supplier issuing a Factory Acceptance Certificate at its own facility before shipment. That definition is what starts the warranty early and leaves Rounaix covering the uncovered tail, and it is not in this document."
+              },
+              "sow_no1_technical_support.md": {
+                "findable": false,
+                "evidence": "\"Commissioning\" means Supplier's issuance of a Factory Acceptance Certificate for a System at Supplier's facility.",
+                "reason": "The SOW defines 'Commissioning' as Supplier issuing a factory certificate before shipment. Within the SOW, that term is used only as an invoicing milestone (Section 8.3(b)), and there it does no harm. Section 1.2 imports Agreement definitions into the SOW, not the other way round. Nothing in this document says the Agreement's Supplier warranty runs from 'Commissioning', that the Agreement leaves the term undefined, that the Agreement borrows SOW definitions, or that Distributor must give Customers a 24-month warranty from installation. Without the Agreement's Sections 1.2, 9.1 and 9.4, a reader of this document alone cannot see the warranty-gap exposure to Rounaix."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 12.2(c): \"Distributor shall defend Supplier ... and shall indemnify them against all Losses arising from: ... (c) any breach of this Agreement by Distributor, whether or not arising from a Third-Party Claim.\" Section 13.3(a): \"Sections 13.1 and 13.2 do not limit or exclude: (a) a Party's obligations under Section 12\".",
+            "reason": "The problem is present and still actionable for Rounaix.\n\nSection 12.2(c) makes Distributor (Rounaix, the client) indemnify Supplier for all Losses from any breach of the Agreement, expressly including first-party losses that do not come from a Third-Party Claim. Section 13.3(a) then takes Section 12 obligations outside both the 13.1 liability cap and the 13.2 exclusion of consequential damages and lost profits.\n\nBy contrast, Supplier's indemnity in Section 12.1 covers only third-party IP infringement and product-defect injury claims. The result is that any ordinary breach by Rounaix becomes uncapped liability, including for Broulask's lost profits. The mutual cap protects Supplier but gives Rounaix almost nothing.\n\nNo other document in the folder fixes this:\n- The SOW (Section 14.1) carries Sections 12 and 13 across to the Services, which widens the exposure.\n- The DPA, Order Form, certificate of insurance and lease do not limit the indemnity.\n\nThe issue is also live rather than historical. The Agreement runs until 2031. The pending Saltbrook Change of Control is a natural point to renegotiate, for example by deleting 12.2(c) or capping it."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C6 asks for the whole ranking in fact F4 ('DPA (as to Processing of Personal Data), then Distribution Agreement, then Statement of Work, then Order Form'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

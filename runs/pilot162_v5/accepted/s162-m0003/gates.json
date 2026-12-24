@@ -1,0 +1,180 @@
+{
+  "matter_id": "s162-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "IP Assignment Section 6.3: \"Assignor's aggregate liability for any inaccuracy in or breach of the representations in Section 4.11 of the Purchase Agreement or Section 5 of this Agreement, whether arising under this Agreement or the Purchase Agreement, shall not exceed the Cap.\" APA Section 9.5(b): \"neither the Basket nor the Cap shall apply to Losses arising out of or resulting from ... (iii) any inaccuracy in or breach of Section 4.11 (Intellectual Property).\" APA Section 11.12: \"Each Ancillary Agreement controls over this Agreement as to matters addressed in that Ancillary Agreement.\"",
+            "reason": "The problem is present and hurts the client. Seller gives the indemnity and Buyer (Zanoul) is the indemnified party. Under APA Section 9.5(b), Seller's liability for breach of the Section 4.11 IP representations is uncapped. IP Assignment Section 6.3 is not limited to claims brought under the IP Assignment: it expressly reaches Section 4.11 liability 'whether arising under this Agreement or the Purchase Agreement' and limits it to the Cap. The IP Assignment is an Ancillary Agreement, and APA Section 11.12 makes it control over the APA on matters it addresses. That means the $8,400,000 Cap overrides the negotiated carve-out. The carve-out also appears in the Letter of Intent (Section 5.4), so the uncapped position was the agreed deal. Losses from title defects in, or third-party infringement claims against, the FeederLink Software would therefore be capped at $8,400,000 instead of uncapped. Nothing in the folder cures this. The documents are unsigned execution drafts prepared by Seller's counsel, so Buyer can still raise and fix the point before signing.",
+            "alone": {
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "Section 6.3: \"Assignor's aggregate liability for any inaccuracy in or breach of the representations in Section 4.11 of the Purchase Agreement or Section 5 of this Agreement, whether arising under this Agreement or the Purchase Agreement, shall not exceed the Cap.\"",
+                "reason": "Read alone, the IP Assignment shows that Section 6.3 caps the Assignor's liability for breach of the IP representations at 'the Cap', and that the cap reaches claims brought under the Purchase Agreement too. Nothing in this document defines the Cap or gives its amount. Nothing here says the APA exempts Section 4.11 claims from the Cap in Section 9.5(b). The document also says nothing about which document controls when they conflict (APA Section 11.12). Without those APA terms, Section 6.3 reads as an ordinary conforming limitation, and the associate cannot tell that it overrides an uncapped carve-out. That override, and the loss of uncapped recovery for FeederLink title and infringement claims, is the harm to Zanoul. It can only be seen from the Purchase Agreement."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.12: \"Each Ancillary Agreement controls over this Agreement as to matters addressed in that Ancillary Agreement.\" Section 9.5(b): \"neither the Basket nor the Cap shall apply to Losses arising out of or resulting from ... (iii) any inaccuracy in or breach of Section 4.11 (Intellectual Property).\"",
+                "reason": "On its own, the APA works in Buyer's favor here. Section 9.5(b) takes the Section 4.11 IP representations out from under the $8,400,000 Cap. Section 11.12 is a general rule that ancillary agreements take precedence, and an associate could flag it as a structural risk, since any ancillary agreement could override the APA's protections. What the APA does not show is that the IP Assignment Agreement actually caps Assignor's liability for Section 4.11 breaches at the Cap. That cap in IP Assignment Section 6.3 is the piece that combines with Section 11.12 to wipe out the carve-out. Without seeing that clause, the reader cannot tell that the FeederLink title and infringement claims end up capped, so the harm to the client cannot be identified from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "APA §9.1: \"The representations and warranties of Seller contained in this Agreement, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date.\" APA §1.1: \"'Escrow Release Date' has the meaning set forth in the Escrow Agreement.\" APA §9.4(b): \"No Indemnity Claim may be made in respect of any representation, warranty, covenant or agreement unless written notice of such Indemnity Claim is delivered before the expiration of the survival period applicable to it under Section 9.1.\" Escrow Agreement §1.1: \"'Escrow Release Date' means the date that is six (6) months after the Closing Date.\"",
+            "reason": "The problem is present and actionable for Buyer. Read together, the two documents cut off every non-Fundamental Seller representation six months after Closing. That includes vessel condition and class (§4.8), Assigned Contracts (§4.9), IP (§4.11) and environmental (§4.14). Any claim not noticed by then is barred under §9.4(b). Six months is unlikely to reach the next drydock or special survey windows shown in Disclosure Schedule §4.8(a), which run through 2026–2029. The IP rep fares no better. It is carved out of the Cap and Basket, but it gets no longer survival, and IP Assignment §5.3 ties its own reps to the same §4.11 period. The 6-month period is also well short of the 18-month general survival in LOI §5.2. That LOI term is non-binding, but it shows the deviation from the agreed deal. Nothing in the folder cures this. All documents are unsigned execution drafts prepared by Seller's counsel, so Buyer can still negotiate a longer survival period and a matching escrow term.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.1: \"The representations and warranties of Seller contained in this Agreement, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date.\" Section 1.1: \"'Escrow Release Date' has the meaning set forth in the Escrow Agreement.\"",
+                "reason": "The APA shows that survival of the general representations (including Sections 4.8, 4.9, 4.11 and 4.14) ends on the 'Escrow Release Date'. Under Section 9.4(b), claims not noticed by that date are barred. The APA does not define that date; it points to the Escrow Agreement. Nothing in the APA says how long the period is. So the APA alone does not show that survival is only six months, that it is too short for latent hull, machinery or pollution problems, or that it falls short of the 18 months agreed in the LOI. A careful associate could flag the cross-reference as something to check, but the actual harm to Buyer depends on the six-month term in Escrow Agreement Section 1.1, which is in a document not provided. Note also that Section 4.11 IP breaches are carved out of the Cap and Basket but are still subject to the survival period, so the APA does not show the problem there either."
+              },
+              "indemnity_escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Escrow Release Date\" means the date that is six (6) months after the Closing Date; ... At any time on or before the Escrow Release Date, Buyer may deliver to Seller and the Escrow Agent a written notice (a \"Claim Notice\") of an Indemnity Claim",
+                "reason": "This document alone shows only that the escrow lasts six months, and that Claim Notices against the Escrow Fund must be delivered by the Escrow Release Date. An associate could see that the escrow security is short-lived. But this agreement governs only access to the $8.4M fund. It says nothing about how long the representations survive or when indemnity claims are barred under the APA, and Buyer could still have direct claims against Seller after release. The harm described has three parts that come from documents not provided: APA Section 9.1 ties non-fundamental survival to the 'Escrow Release Date', APA Section 9.4 bars claims not noticed in time, and LOI Section 5 agreed 18-month survival. Without those, the cut-off of the vessel, contracts, IP and environmental representations at six months cannot be seen from this document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Escrow Agreement §1.1: \"'Indemnity Claim' means a claim by Buyer for Losses under Section 9.2(a) of the Purchase Agreement.\" Escrow Agreement §4.3(a): the Escrow Agent releases the balance to Seller \"less the aggregate amount claimed in all Claim Notices for Indemnity Claims delivered on or before the Escrow Release Date that remain pending.\" APA §9.4(a): \"'Indemnity Claim' means any claim for indemnification under this Article IX.\" APA §9.6: \"Any Losses payable to a Buyer Indemnitee under Section 9.2 shall be paid first from the Escrow Fund.\" APA §11.12: \"Each Ancillary Agreement controls over this Agreement as to matters addressed in that Ancillary Agreement.\"",
+            "reason": "The Buyer (our client) is the party protected by the escrow. The APA says all Section 9.2 Losses are paid first from the Escrow Fund. That includes covenant breaches under §9.2(b) and Excluded Liabilities under §9.2(c), such as the disclosed pending pre-Closing cargo, stevedore injury and container claims. The Escrow Agreement, however, limits 'Indemnity Claim' to §9.2(a) representation breaches. Three consequences follow: (1) the Claim Notice and deemed-acceptance payout mechanism in §4.1 is available only for rep claims; (2) the §4.3 holdback at the six-month Escrow Release Date protects only pending rep claims; (3) the §4.2 obligation to give Joint Written Instructions is triggered only by resolved 'Indemnity Claims'. Under APA §11.12 the Escrow Agreement controls on release and disbursement. As a result, the escrow could be released to Seller while Excluded Liability or covenant claims remain pending, and Buyer could reach the funds for those claims only if Seller voluntarily co-signs joint instructions. Nothing in the folder cures this. The document is still an execution draft, so the problem remains actionable.",
+            "alone": {
+              "indemnity_escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Indemnity Claim\" means a claim by Buyer for Losses under Section 9.2(a) of the Purchase Agreement.",
+                "reason": "On its own, the escrow agreement shows that only claims under APA Section 9.2(a) can trigger a payout under Section 4.1 or a holdback under Section 4.3. Citing subsection (a) hints that other indemnity heads may exist. But nothing here says what 9.2(a) covers, or that APA 9.2(b) and 9.2(c) cover covenant breaches and Excluded Liabilities such as pre-Closing cargo, crew and pollution claims. It also does not show that APA 9.4 defines 'Indemnity Claim' more broadly, that APA 9.6 makes the Escrow Fund the first source of payment, or that APA 11.12 lets the escrow agreement control. Without the APA, an associate cannot see that the definitions conflict or that Buyer loses escrow security for Excluded Liability and covenant claims. The narrow definition could simply match the APA's own escrow scope."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Indemnity Claim\" means any claim for indemnification under this Article IX. ... Any Losses payable to a Buyer Indemnitee under Section 9.2 shall be paid first from the Escrow Fund ... The Escrow Fund shall be released to Seller in accordance with the Escrow Agreement.",
+                "reason": "The APA by itself defines 'Indemnity Claim' broadly in Section 9.4(a). That definition covers covenant breaches under 9.2(b) and Excluded Liabilities under 9.2(c). Section 9.6 says all Section 9.2 Losses are paid first from the Escrow Fund. On its face the APA is internally consistent and favorable to Buyer. It does leave the escrow mechanics to the Escrow Agreement: 'Escrow Fund' and 'Escrow Release Date' are defined by reference to it, release follows it, and Section 11.12 says it controls. A careful associate would note this dependency. But nothing in the APA shows that the Escrow Agreement defines 'Indemnity Claim' narrowly as Section 9.2(a) claims only, or that the agent pays out and holds back only for that narrower category. The conflict, and the resulting harm to Buyer, comes entirely from the Escrow Agreement's text, which is not provided."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Seller Note Section 10.1: \"This Note, and any non-contractual obligations arising out of or in connection with it, shall be governed by and construed in accordance with the laws of England and Wales.\" Section 10.2: \"The Maker and the Holder each irrevocably submits to the exclusive jurisdiction of the courts of England to settle any dispute arising out of or in connection with this Note...\" By contrast, APA Section 11.10 provides \"exclusive jurisdiction of the state or federal courts located in New York County, New York\", and APA Section 9.8 gives Buyer the right to \"set off the amount of any Losses ... against any principal or interest then due or thereafter becoming due under the Seller Note.\"",
+            "reason": "The problem is present and hurts Buyer, the firm's client and the Maker of the Note. Buyer's set-off right exists only in APA 9.8, which is governed by New York law and subject to exclusive New York jurisdiction. The Note itself is governed by English law and subject to exclusive English jurisdiction. The Note does not mention or preserve the APA set-off. Instead, it contains an 'unconditionally promises to pay' covenant and non-payment Events of Default. APA 11.12 makes the Note control as to matters it addresses, which supports applying its own forum and law to enforcement. Glasir could therefore sue on the Note in London. An English court may treat the Note as an unconditional payment obligation and refuse to give effect to a set-off that depends on indemnity determinations reserved to the New York courts. Buyer would then face parallel proceedings and possibly inconsistent results. Nothing in the documents cures this; APA 9.8's statement that good-faith set-off is not a default under the Note is not repeated in the Note. These are unsigned execution drafts prepared by Seller's counsel, so the point remains actionable: Buyer can negotiate New York law and forum, or an express set-off provision, into the Note.",
+            "alone": {
+              "seller_promissory_note.md": {
+                "findable": false,
+                "evidence": "This Note, and any non-contractual obligations arising out of or in connection with it, shall be governed by and construed in accordance with the laws of England and Wales. ... The Maker and the Holder each irrevocably submits to the exclusive jurisdiction of the courts of England to settle any dispute arising out of or in connection with this Note",
+                "reason": "The Note alone shows that it is governed by English law and that English courts have exclusive jurisdiction. That choice is unusual for two Delaware entities, but it is not by itself a defect. The Note says nothing about a set-off right against Losses. It also does not say that the Purchase Agreement is governed by New York law or sends disputes to New York courts. The harm described is parallel London and New York proceedings, with an English court possibly refusing to honour the set-off. That harm depends on APA Sections 9.8, 11.9, 11.10 and 11.12, which are not in this document. Without the APA, an associate could not see the mismatch or how it hurts Buyer's set-off position."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.12: \"Each Ancillary Agreement controls over this Agreement as to matters addressed in that Ancillary Agreement.\" Section 11.9 / 11.10 choose New York law and the exclusive jurisdiction of New York County courts; Section 9.8 allows set-off against the Seller Note.",
+                "reason": "From the APA alone, an associate can see three things. The APA picks New York law and New York forum. Buyer's set-off right against the Seller Note sits in the APA (Section 9.8). And under Section 11.12 any Ancillary Agreement, including the Seller Note, overrides the APA on matters it addresses. That shows a general structural risk if the note's terms differ. It does not show that they actually differ. The mismatch depends on Seller Note Section 10 choosing English law and the exclusive jurisdiction of the English courts, and that is only in the note, which was not provided. Without it, nothing in the APA shows parallel London and New York proceedings or doubt about the set-off being honoured. The problem is not findable from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "TSA Section 9.2: \"Recipient shall indemnify, defend and hold harmless the Provider Indemnitees from and against any and all Losses arising out of or relating to the Services, the ownership, operation, employment or trading of the Vessels during the Term, or any act or omission of Recipient or its Personnel. This indemnity extends to all such Losses, including Losses resulting from the negligence of any Provider Indemnitee.\" TSA Section 9.4: \"This Section 9.4 shall not apply to Recipient's obligations under Section 9.2, or to Recipient's obligation to pay the Fees.\"",
+            "reason": "The problem is present and actionable. Buyer is the Recipient and gives the Section 9.2 indemnity. During the Term, Seller (Provider) crews and technically manages the Vessels under TSA 2.1(a)-(b). Buyer therefore indemnifies Seller for collision, grounding, cargo, personal injury and pollution losses even where Seller's own crew or managers were negligent; only willful misconduct is carved out. Section 9.4 removes any cap on that indemnity. Seller's liability, by contrast, is capped at six months' Fees. Seller's own indemnity under 9.1 is limited to third-party claims arising from gross negligence or willful misconduct. Section 9.6 further limits Buyer's remedy to re-performance or a fee refund. Nothing elsewhere in the folder cures this. APA 9.7(c) sends Ancillary Agreement claims to that agreement's own terms, and APA 11.12 gives each Ancillary Agreement priority, so the APA Cap and APA 9.2(c) cannot rebalance it. That said, APA 9.2(c) still covers Excluded Liabilities from pre-Closing events. The TSA 2.6 insurance requirement only partly offsets the exposure: Buyer must name Seller as co-assured, which shifts the risk to Buyer's cover. Losses above the limits, deductibles and uninsured fines remain uncapped for Buyer. The TSA is still an execution draft prepared by Seller's counsel, so Buyer can still negotiate it."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "TSA Section 12.2: \"Provider may assign this Agreement, or delegate or subcontract the performance of any of the Services, in whole or in part, to any Person without the consent of Recipient. Recipient may not assign this Agreement or any of its rights or obligations under it without the prior written consent of Provider.\"",
+            "reason": "The clause is one-sided. Provider (Seller) may assign the TSA, or delegate any Service, to anyone without Buyer's consent. That covers crewing, technical management and the hosting of the FeederLink Software holding Buyer's booking and customer data. Buyer, by contrast, cannot assign without Seller's consent. Nothing in the folder cures this. APA Section 11.4 governs only assignment of the APA itself. The mutual NDA covers evaluation material only. APA Section 6.8 binds only Seller and its Affiliates, not an unrelated assignee such as a competing operator. The TSA does not say Provider stays liable after assigning, and it gives Buyer no approval right over the replacement provider or its Personnel. Its confidentiality and data provisions bind the 'Provider' but do not stop a competitor from becoming that Provider. Buyer's remedies are also weak: liability is capped at six months of Fees, and Provider's indemnity covers only gross negligence or wilful misconduct. Since these are execution drafts from Seller's counsel and are still under negotiation, Buyer can still act on this. It should ask for a consent requirement, Provider's continuing liability, and a bar on assignment to competitors."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.09,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

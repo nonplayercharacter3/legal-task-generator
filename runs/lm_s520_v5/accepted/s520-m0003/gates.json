@@ -1,0 +1,162 @@
+{
+  "matter_id": "s520-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 9.3(c): Buyer shall indemnify the Seller Indemnitees for \"any Third-Party Claim by any Consignor, dealer, purchaser, lender or other Person relating to any vehicle consigned, offered or sold through the Business, including any claim relating to title, liens, odometer disclosure, condition, arbitration or the remittance of sale proceeds, whether arising before or after the Closing Date.\" Section 9.4(b): \"The limitation set forth in Section 9.4(a) shall not apply to ... Fraud, and shall not apply to Buyer's obligations under Section 9.3(c).\"",
+            "reason": "Buyer is the client, and the problem is present and actionable. Section 9.3(c) makes Buyer the indemnifying party for consignment-related third-party claims, including claims arising before Closing from Seller's own auction operations. Section 9.4(b) then removes the $2,400,000 cap from that obligation, so Buyer's exposure is unlimited. This also conflicts with Section 2.3, which limits Assumed Liabilities to post-closing contract obligations. It conflicts with the deal terms elsewhere in the folder too. LOI Section 5 says Seller retains \"liabilities relating to vehicles consigned, offered or sold before Closing.\" Buyer's October draft listed those claims as an Excluded Liability (2.3(b)(vi)) and did not give Buyer this uncapped indemnity. The execution draft is still unsigned (\"Subject to further review and comment\"), so Buyer can still raise and fix this before signing."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Escrow Agreement §9.2: \"This Agreement, and any dispute arising out of or relating to this Agreement, including any dispute concerning a Claim Notice, an Objection Notice or the release of any portion of the Escrow Fund, shall be governed by and construed in accordance with the laws of the State of Delaware ... Any action or proceeding arising out of or relating to any such dispute shall be heard exclusively in the Court of Chancery of the State of Delaware.\" APA §11.6 applies New York law to \"all claims ... including any claim for indemnification under Article IX\". APA §11.7 requires proceedings arising out of \"this Agreement, the other Transaction Documents\" to be brought \"exclusively in the state or federal courts located in New York County, New York.\" APA §11.9 provides: \"(a) the Escrow Agreement shall control with respect to the Escrow Fund.\"",
+            "reason": "The two documents conflict. The APA sends indemnification claims, and disputes under the other Transaction Documents, to New York law and New York County courts. The Escrow Agreement sends disputes over Claim Notices, Objection Notices and escrow releases exclusively to the Delaware Court of Chancery under Delaware law. APA §11.9 makes the Escrow Agreement control with respect to the Escrow Fund, so the APA does not resolve the conflict and instead pushes escrow-release fights into Delaware. Buyer (the client) is the party that delivers Claim Notices and recovers first from the $2.4M Escrow Fund under APA §9.6(b). Buyer would therefore have to prove its Losses in New York and then litigate release of the escrow, its main security, separately in Delaware. That risks duplicative proceedings and inconsistent results. Nothing in the folder fixes or waives this. The Escrow Agreement is still an unexecuted form to be delivered at Closing, and the APA is an execution draft, so Buyer can still raise and correct the point.",
+            "alone": {
+              "escrow_agreement_form.md": {
+                "findable": false,
+                "evidence": "This Agreement, and any dispute arising out of or relating to this Agreement, including any dispute concerning a Claim Notice, an Objection Notice or the release of any portion of the Escrow Fund, shall be governed by and construed in accordance with the laws of the State of Delaware ... Any action or proceeding arising out of or relating to any such dispute shall be heard exclusively in the Court of Chancery of the State of Delaware.",
+                "reason": "Read alone, the escrow agreement shows only that disputes over Claim Notices and escrow releases go to Delaware law and the Delaware Court of Chancery. It also shows that both parties are New York entities and that claims rest on Article IX of the Purchase Agreement. A Delaware forum for New York parties may look odd, but that is a common choice for an escrow clause. Nothing here shows the problem itself. The document does not say that the APA picks New York law and New York County courts for indemnification disputes. It does not mention the APA's order-of-precedence clause, which lets the Escrow Agreement control as to the Escrow Fund. Without those, a reader cannot see that the Buyer's indemnity recovery is split between two forums, or that duplicative proceedings and inconsistent results are a real risk. Those facts are only in the APA."
+              },
+              "asset_purchase_agreement_execution_draft.md": {
+                "findable": false,
+                "evidence": "Section 11.9: \"In the event of any conflict or inconsistency between the terms of this Agreement and the terms of any other Transaction Document, (a) the Escrow Agreement shall control with respect to the Escrow Fund; ...\"",
+                "reason": "The APA alone shows New York law (11.6) and exclusive New York County courts (11.7) for all disputes, including indemnification. It also shows that 11.9 lets the Escrow Agreement control on Escrow Fund matters. However, the APA does not show that the Escrow Agreement contains any different governing law or forum clause. It does not mention Delaware law or the Court of Chancery. Without D6's Section 9.2, there is no conflict and no split of the $2.4M escrow disputes away from New York. The problem depends on the unseen Escrow Agreement."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "IP Assignment Agreement §1.1: \"'Assigned IP' means the Intellectual Property listed on Exhibit A.\" Exhibit A lists only the three BIDLANE trademark registrations (Part 1) and the bidlane.com domain name (Part 2). APA §1.1 defines \"Purchased IP\" to include \"(a) the BidLane Platform, including all source code, object code, scripts, build files, configuration files and technical documentation for it; (b) the Dealer Database\". APA §2.1(e) covers \"the Purchased IP, which shall be conveyed to Buyer by the IP Assignment Agreement\". APA §11.9(b) provides that \"the IP Assignment Agreement shall control with respect to the conveyance of Intellectual Property.\"",
+            "reason": "The APA routes conveyance of all Purchased IP through the IP Assignment Agreement, and §11.9(b) makes that instrument control on any conveyance conflict. But the operative granting clause (§2.1) reaches only 'Assigned IP', which Exhibit A limits to the marks and the domain. Nothing else picks up the BidLane Platform software or the Dealer Database. The Bill of Sale §2.1 expressly carves the Purchased IP out of the Conveyed Assets. The Disclosure Schedules (§4.9(a) Part 3) confirm the platform and database are material unregistered IP that should transfer. The LOI (§7(c)) shows Buyer's price assumes it receives the full source code and the database. As drafted, Buyer, the firm's client, would pay $24M but not take title to the core online-auction assets. It would be left relying on further-assurances or indemnity claims, and the controlling-document clause would cut against those. The documents are unsigned forms and an execution draft dated as of December 2026, before Closing (Outside Date February 26, 2027). The gap can still be fixed by expanding Exhibit A or the definition of Assigned IP, so the problem is present and actionable.",
+            "alone": {
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "\"Assigned IP\" means the Intellectual Property listed on Exhibit A. (Exhibit A lists only three BIDLANE trademark entries and bidlane.com.)",
+                "reason": "Read alone, this document shows that it conveys only the BIDLANE marks and the bidlane.com domain. It says nothing about the BidLane platform source code or a dealer database. That is a normal scope for a trademark and domain assignment. The software and customer data could be conveyed by the APA or the Bill of Sale, and Recital A and Section 8.2 point to the APA for the wider transaction. The harm depends on facts found only in the APA and the Bill of Sale. The APA defines Purchased IP to include the source code and Dealer Database, says this agreement is the instrument that conveys it, and makes this agreement control as to IP conveyance (Section 11.9). The Bill of Sale carves out Purchased IP. Without those documents, an associate could not tell that the platform and the data fall through a gap and never reach the Buyer."
+              },
+              "asset_purchase_agreement_execution_draft.md": {
+                "findable": false,
+                "evidence": "Section 11.9: \"the IP Assignment Agreement shall control with respect to the conveyance of Intellectual Property\"; Section 2.1(e): \"the Purchased IP, which shall be conveyed to Buyer by the IP Assignment Agreement\"; Section 3.2(a)(iii): an IP Assignment Agreement \"transferring all of Seller's right, title and interest in and to the Purchased IP to Buyer.\"",
+                "reason": "On its own, the APA defines Purchased IP broadly. That definition includes the BidLane Platform and its source code, the Dealer Database, the marks and the domain. The APA also requires the IP Assignment Agreement to transfer all of the Purchased IP. Read alone, the APA promises the client the full IP package. Section 11.9 does let the IP Assignment Agreement override the APA on conveyance, so a careful associate would want to check that instrument. But that is a structural point to diligence, not a defect visible on the face of this document. The actual problem is that the IP Assignment Agreement's 'Assigned IP' and Exhibit A cover only the marks and the domain, and that the Bill of Sale excludes Purchased IP. Neither of those facts appears in this document. Without the other documents, an associate cannot see that the source code and Dealer Database fail to transfer."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Schedule 4.7(a), Item 3: \"Seller may not assign the Pellworth Agreement or any of its rights or obligations under it, whether voluntarily, including by operation of law, merger or change of control, or otherwise, without the prior written consent of Pellworth. Any purported assignment without that consent is void, and Pellworth may terminate the Pellworth Agreement on thirty (30) days' written notice. Seller has not requested Pellworth's consent to the assignment of the Pellworth Agreement to Buyer.\" APA execution draft §6.4: \"Seller shall use commercially reasonable efforts to give all notices to, and obtain all consents from, the third parties described in Section 7.2(c) before the Closing.\" §7.2(c): \"Seller shall have obtained the consent of the Landlord to the assignment of the Route 9 Lease to Buyer...\"",
+            "reason": "The problem is present and still actionable for Buyer. The Pellworth Agreement is an Assigned Contract and the largest consignment source (about 4,320 vehicles a year, with a 3,000-vehicle minimum commitment). The LOI §7(b) ties the price to Pellworth volumes, and the LOI §13(c) contemplated a condition requiring material third-party consents. Yet the execution draft limits both Seller's consent-efforts covenant (§6.4) and Buyer's closing condition (§7.2(c)) to the Landlord's consent. The October draft had extended both to all consents listed in Schedule 4.3, so the scope has narrowed. Because Schedule 4.3(a)(2) and Item 3 disclose the restriction, Seller's §4.3 representation is not breached. Buyer therefore has no indemnity claim if the assignment is void or Pellworth terminates. Buyer must close and pay $24 million, and Seller is not obliged even to request the consent. The documents remain drafts, closing has not occurred and the Outside Date is February 26, 2027, so Buyer can still fix this before signing or closing.",
+            "alone": {
+              "seller_disclosure_schedules.md": {
+                "findable": false,
+                "evidence": "Seller may not assign the Pellworth Agreement or any of its rights or obligations under it, whether voluntarily, including by operation of law, merger or change of control, or otherwise, without the prior written consent of Pellworth. ... Seller has not requested Pellworth's consent to the assignment of the Pellworth Agreement to Buyer.",
+                "reason": "This document alone shows that the Pellworth Agreement is a Material Contract and an Assigned Contract. It shows the agreement cannot be assigned without Pellworth's consent, that an unconsented assignment is void and lets Pellworth terminate, and that consent has not been requested. That is ordinary disclosure of a consent requirement. The schedules do not show which consents are closing conditions under the APA (Section 7.2(c)). They also do not show that Seller's consent-efforts covenant (Section 6.4) covers only the consents listed there. Without the APA, an associate cannot tell that Buyer would have to close and pay the full price without Pellworth's consent, or that Seller has no duty to seek it. The harm to the client depends on the APA's terms."
+              },
+              "asset_purchase_agreement_execution_draft.md": {
+                "findable": false,
+                "evidence": "Section 7.2(c): \"Seller shall have obtained the consent of the Landlord to the assignment of the Route 9 Lease to Buyer...\" and Section 6.4: \"Seller shall use commercially reasonable efforts to give all notices to, and obtain all consents from, the third parties described in Section 7.2(c) before the Closing.\"",
+                "reason": "The APA alone shows the structural gap. The only third-party consent that conditions closing is the Landlord's (7.2(c)), and Seller's consent-efforts covenant (6.4) reaches only that consent. The APA also confirms that consignment contracts are core: Recital A and Section 4.7(a)(ii) describe the fleet consignment pipeline and master consignment Contracts, and Section 4.3(c) expects some Assigned Contracts to need consent, with any such consents listed only in the unseen Disclosure Schedules. An associate could therefore flag, as a general drafting point, that no other counterparty consent is protected. What the APA does not show is that any specific consignment contract, such as the Pellworth Master Consignment Agreement, prohibits assignment without consent, that it is an Assigned Contract, or that consent has not been requested. Pellworth is never named in the APA. Whether the gap actually hurts Buyer depends on facts that appear only in Schedule 4.7(a) Item 3. So the concrete problem, that Buyer must close and pay the full price without a required consent from the key fleet consignor, cannot be seen from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Schedule 4.7(a), Item 1: \"The Initial Term expires March 31, 2027.\" ... \"The option is exercisable by written notice from Tenant to Landlord delivered not less than 180 days prior to the expiration of the Initial Term.\" ... \"No renewal notice has been delivered as of the date of these Schedules.\" (Schedules dated November 16, 2026). LOI Section 7(a): \"Buyer's valuation and the Purchase Price are premised on Buyer's continued occupancy of the Route 9 Site through at least March 31, 2032, by exercise of the renewal option under the Route 9 Lease.\"",
+            "reason": "The lapse is present and still actionable for Buyer.\n\n1. **The option has lapsed.** Counting 180 days back from March 31, 2027, the last day to give renewal notice was October 2, 2026. The Schedules, dated November 16, 2026, state that no notice has been delivered. So the Route 9 Lease Buyer would take ends March 31, 2027.\n\n2. **The disclosure blocks an indemnity claim.** Under Article IV of the APA and Preliminary Statement 4 of the Schedules, this disclosure qualifies Seller's representations. Buyer would have no indemnity claim for the lapse after Closing.\n\n3. **The lapse defeats Buyer's pricing premise.** Buyer's $24,000,000 price rests on occupying the site through March 31, 2032 (LOI Section 7(a)). The Route 9 Facility is the core physical site of the Business.\n\n4. **Buyer has not accepted the outcome.**\n   - The APA is still an unsigned execution draft.\n   - Nothing in the folder records Buyer's acceptance.\n   - The folder runs to December 1, 2026, and Closing is not required until the February 26, 2027 Outside Date.\n\n5. **Buyer can still act.** It can require, as a condition to Closing, a new lease or a lease extension from the Landlord. It can also renegotiate the price or add a specific indemnity.\n\nThe documents neither cure nor limit this problem."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.09,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

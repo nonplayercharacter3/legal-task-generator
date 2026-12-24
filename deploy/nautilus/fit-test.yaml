@@ -21,6 +21,7 @@ data:
   fit_test.py: |
     import contextlib, json, os, time, torch, torch.nn.functional as F, transformers, peft, bitsandbytes
     from peft import LoraConfig, get_peft_model
+    from torch.utils.checkpoint import checkpoint
     MODEL, MEMO = os.environ["MODEL"], int(os.environ["MEMO"])
     print("versions", torch.__version__, transformers.__version__, peft.__version__, bitsandbytes.__version__, flush=True)
     q = transformers.BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
@@ -41,6 +42,21 @@ data:
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=1e-4)
     vocab = model.config.get_text_config().vocab_size
     result = {"model": MODEL, "memo_tokens": MEMO, "gpu": torch.cuda.get_device_name(0), "runs": []}
+    def memo_loss(ids, memo, chunk=2048):  # as in train_sft.py
+        base = model.get_base_model()
+        hidden = base.model(input_ids=ids, use_cache=False).last_hidden_state[0, -memo - 1:-1]
+        part = lambda h, y: F.cross_entropy(base.lm_head(h).float(), y, reduction="sum")
+        return sum(checkpoint(part, h, y, use_reentrant=False)
+                   for h, y in zip(hidden.split(chunk), ids[0, -memo:].split(chunk))) / memo
+    with torch.no_grad():  # the chunked loss must equal the plain one
+        ids = torch.randint(1000, vocab - 1000, (1, 4096), device="cuda")
+        logits = model(input_ids=ids, logits_to_keep=3001, use_cache=False).logits[0, :-1].float()
+        a, b = F.cross_entropy(logits, ids[0, -3000:]).item(), memo_loss(ids, 3000).item()
+        print("loss check: plain", a, "chunked", b, flush=True)
+        assert abs(a - b) < 1e-2 * a
+        del logits
+    # as in train_sft.py: tune the linear-attention kernels on a short backward, while the GPU is empty
+    memo_loss(ids, 1024).backward(); opt.zero_grad(set_to_none=True)
     def offload_ctx():
         try:
             from trl.models.activation_offloading import get_act_offloading_ctx_manager
@@ -55,19 +71,19 @@ data:
             for step in range(2):
                 t = time.time()
                 ids = torch.randint(1000, vocab - 1000, (1, seq), device="cuda")
-                how, ctx = offload_ctx() if mode == "offload" else ("none", contextlib.nullcontext())
+                how, ctx = offload_ctx() if mode != "plain" else ("none", contextlib.nullcontext())
                 run["offload"] = how
-                with ctx:
-                    logits = model(input_ids=ids, logits_to_keep=MEMO + 1, use_cache=False).logits[:, :-1].float()
-                    loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), ids[:, -MEMO:].reshape(-1))
+                # "autocast": offload, and LoRA inputs stay bf16 (peft copies them to float32 outside autocast)
+                with ctx, torch.autocast("cuda", dtype=torch.bfloat16, enabled=mode == "autocast"):
+                    loss = memo_loss(ids, MEMO)
                     loss.backward()
                 opt.step(); opt.zero_grad(set_to_none=True); torch.cuda.synchronize()
                 run[f"step{step}_seconds"] = round(time.time() - t, 1)
             run["ok"] = True
-        except torch.OutOfMemoryError as e:
+        except RuntimeError as e:  # Triton raises a plain RuntimeError when it runs out
             run["ok"], run["error"] = False, str(e)[:300]
             opt.zero_grad(set_to_none=True)
-            logits = loss = None
+            loss = None
         run["peak_gib"] = round(torch.cuda.max_memory_allocated() / 2**30, 1)
         print(json.dumps(run), flush=True)
         result["runs"].append(run)
@@ -101,13 +117,22 @@ spec:
               && python /code/fit_test.py
           env:
             - {name: MODEL, value: Qwen/Qwen3.8-27B}
-            - {name: RUNS, value: "plain:16384,plain:32768,plain:65536,offload:65536"}
-            - {name: MEMO, value: "4096"}
+            # Fit test 4 (2026-12-23): v5 in `ltg export --format solver` is up to 91.2k tokens (real tokenizer, 177
+            # tasks; 88 over 64k), so arm A needs SEQ 98304. Fit test 3 ran "plain:16384,plain:32768,plain:65536,offload:65536", MEMO 4096.
+            # It ran out of memory at both lengths with the memo's logits in one piece (62.6 and 68.2 GiB peak, 18 GiB
+            # lost to fragmentation). Fit test 5: loss in chunks, expandable segments, same lengths:
+            # losses equal, 82k fits (64.8 GiB peak), 98k misses by about 0.6 GiB. Fit test 6: just above v5's longest task;
+            # out of memory at 92,160 while tuning the kernels. Fit test 7: kernels tuned on a short backward first;
+            # "autocast" at 98k is the fallback if tasks get longer.
+            - {name: PYTORCH_ALLOC_CONF, value: "expandable_segments:True"}
+            - {name: RUNS, value: "offload:92160,offload:94208,autocast:98304"}
+            - {name: MEMO, value: "8192"}
             - {name: HF_HOME, value: /work/huggingface}
           resources:
             # memory: 64Gi loaded the model; offload at 64k keeps about 45 GB of activations in pinned CPU RAM
-            requests: {nvidia.com/a100: 1, cpu: "8", memory: 112Gi, ephemeral-storage: 100Gi}
-            limits: {nvidia.com/a100: 1, cpu: "8", memory: 112Gi, ephemeral-storage: 100Gi}
+            # (112Gi was enough), so about 70 GB at 96k
+            requests: {nvidia.com/a100: 1, cpu: "8", memory: 160Gi, ephemeral-storage: 100Gi}
+            limits: {nvidia.com/a100: 1, cpu: "8", memory: 160Gi, ephemeral-storage: 100Gi}
           volumeMounts:
             - {name: work, mountPath: /work}
             - {name: code, mountPath: /code}

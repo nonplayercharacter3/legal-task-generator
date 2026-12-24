@@ -1,0 +1,146 @@
+{
+  "matter_id": "s521-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 4.1: \"During the Term, Buyer shall purchase from Supplier one hundred percent (100%) of its requirements of Brewing Inputs for all of its breweries, taprooms and contract-brewing arrangements worldwide, including the Breweries and any brewery at which beer is produced for Buyer or under Buyer's brands by a third party.\" Section 1.7: \"'Brewing Inputs' means all raw materials used in the brewing of beer and other malt beverages, including hops in any form (whole cone, pellet, extract, oil or powder), malted barley and other grains, brewing yeast, and fruit and other adjuncts.\"",
+            "reason": "The two sections together require Kedith to buy all malt, grains, yeast, adjuncts and every form of hop from Zeirail, for all breweries, taprooms and contract brewing worldwide. The Term Sheet (Section 4.1) limited exclusivity to '100% of Buyer's aroma hop requirements for its breweries located in the United States.' Zeirail only grows and pelletizes hops, so Kedith would be in breach whenever it buys malt or yeast from another source. That would expose it to termination under Section 15.1 and to damages. The only carve-outs are for late delivery (8.3) and force majeure (17.3), and neither cures this. The Agreement is in force at the folder date, and nothing records Zeirail waiving the point or the parties amending it. It therefore remains a live, actionable problem for Kedith to correct by amendment."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 16.2: \"Supplier may assign, delegate or otherwise transfer this Agreement, in whole or in part, or any of its rights or obligations under it, to any person without Buyer's consent.\" By contrast, Section 16.1: \"Buyer shall not assign, delegate or otherwise transfer this Agreement or any of its rights or obligations under it ... without the prior written consent of Supplier.\"",
+            "reason": "The two assignment clauses are one-sided. Kedith needs Zeirail's consent to assign, but Zeirail can transfer the whole Agreement, or any part of it, to anyone without Kedith's consent. Nothing in the Supply Agreement limits that right: there is no carve-out for competitors, no change-of-control or assignment termination right, and no requirement that an assignee be creditworthy or bring the parent guaranty with it. Section 15 gives Kedith no right to terminate on an assignment. Kedith would stay bound to the assignee by Section 4.1 (100% exclusivity) and the Section 5.2 Annual Minimum. Section 14.3 lets the Recipient share Confidential Information, which includes Kedith's Forecasts, production volumes and hop specifications, and an assignee would step into that role. Section 14.3's \"need to know\" limit does not stop the assignee itself from receiving the information. None of the other documents cure this. The Guaranty covers \"Supplier's\" obligations, and the Logistics Letter, Notice and SOW do not touch assignment. The issue is still live: the Agreement runs to 2031 and Zeirail has not yet assigned, so Kedith can seek an amendment."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Supply Agreement §12.3(c): \"The exclusions and limitations in Sections 12.1 and 12.2 do not apply to: ... (c) Supplier's liability for Recall Costs;\" read with §1.3: \"Capitalized terms used but not defined in this Supply Agreement have the meanings given to them in the Quality Agreement.\" Quality Agreement §1.4: \"'Recall Costs' means the reasonable out-of-pocket freight and handling costs incurred by Buyer in retrieving Affected Product from Buyer's distributors' warehouses.\"",
+            "reason": "The Supply Agreement never defines Recall Costs. Section 1.3 expressly imports undefined capitalized terms from the Quality Agreement, and QA §1.4 is a general definition, not one limited to a single section. So the uncapped recall carve-out in §12.3(c), which the Supply Agreement uses at §9.6 and §12.3(c), covers only distributor-warehouse freight and handling. The order-of-precedence clause in §2.3 does not cure this, because the Supply Agreement contains no conflicting definition. QA §8.3's \"without limiting Buyer's other rights and remedies\" preserves other claims, but those claims remain subject to the §12.2 cap (fees paid in the prior 12 months) and the §12.1 exclusion of consequential damages and lost profits. Kedith's main recall losses would therefore be capped or excluded: retail-level retrieval, consumer refunds, retailer chargebacks, destroyed beer and replacement brewing. The §11.1 indemnity does not fill the gap, because it covers only third-party bodily injury and property damage claims. Kedith is the Buyer that bears these losses, so the gap hurts it. The agreement runs until 2031, no recall has occurred, and the definition can still be renegotiated or amended, so the problem remains actionable.",
+            "alone": {
+              "kedith_zeirail_supply_agreement.md": {
+                "findable": false,
+                "evidence": "12.3(c): \"Supplier's liability for Recall Costs;\" and 1.3: \"Capitalized terms used but not defined in this Supply Agreement have the meanings given to them in the Quality Agreement.\"",
+                "reason": "This document shows that the recall carve-out from the 12-month-fees cap rests on 'Recall Costs', which the Supply Agreement never defines. Section 1.3 hands that definition to the Quality Agreement. The document also shows that the Section 11.1 indemnity covers only third-party bodily injury and property damage claims. A careful associate could flag that the carve-out's scope depends on an outside document. Read alone, though, 'Recall Costs' would naturally be taken broadly, which favours Kedith. The harm only appears with Quality Agreement Section 1.4, which narrows Recall Costs to out-of-pocket freight and handling from distributors' warehouses. That would leave retail retrieval, refunds, chargebacks, destroyed inventory and rebrewing under the cap. That definition is not in this document, so the problem cannot be seen from it alone."
+              },
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "1.4 \"Recall Costs\" means the reasonable out-of-pocket freight and handling costs incurred by Buyer in retrieving Affected Product from Buyer's distributors' warehouses.",
+                "reason": "This document alone shows a narrow definition of Recall Costs. It also shows that Supplier reimburses those costs within 30 days, 'without limiting Buyer's other rights and remedies' (Section 8.3), and that Recall Costs are borne 'under Section 9.6 of the Supply Agreement'. Read alone, the definition looks like a limited reimbursement mechanism that keeps Buyer's other remedies intact, so it is not clearly harmful. The harm depends on facts only the Supply Agreement contains: (1) Section 12.2 caps liability at 12 months' fees; (2) Section 12.3(c) carves out 'Recall Costs' from that cap without defining the term; and (3) Section 1.3 imports undefined terms from the Quality Agreement. Section 1.9 of this document points the other way, saying undefined terms here take Supply Agreement meanings. Nothing here shows that the narrow definition controls an uncapped-liability carve-out, so an associate could not see from this document that Kedith's broader recall losses end up capped."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SOW Section 7.1: \"Buyer shall indemnify, defend and hold harmless Supplier, its Affiliates and their respective directors, officers, employees and agents from and against all Losses arising out of any Third-Party Claim arising from the marketing, distribution or sale of Trial Beers.\" Supply Agreement Section 1.1: \"'Agreement' means this Hop Pellet Supply Agreement, including its Exhibits, together with the Quality Agreement, each Statement of Work and the Data Processing Addendum...\" Supply Agreement Section 12.3: \"The exclusions and limitations in Sections 12.1 and 12.2 do not apply to: (a) a party's indemnification obligations under this Agreement\".",
+            "reason": "Kedith, as Buyer, gives this indemnity to Supplier. The SOW sets no cap of its own and is incorporated into the Supply Agreement. Because 'Agreement' is defined in Section 1.1 to include each Statement of Work, the carve-out in Section 12.3(a) takes Kedith's SOW indemnity outside both the Section 12.2 liability cap and the Section 12.1 exclusion of consequential damages. The indemnity is also not tied to fault. It covers every third-party claim arising from the sale of Trial Beers, including product claims where the experimental hops themselves were defective. Nothing offsets this for Kedith. Supplier's own indemnity in Section 11.1 covers only 'Products', which are defined as the Exhibit A varieties, so the experimental varieties are arguably outside it. The order-of-precedence clause does not help, because the documents do not conflict; they combine. Read alone, the Supply Agreement carve-out looks favourable to Kedith, but read with the SOW it exposes Kedith to unlimited liability. The issue is still actionable. The Trial Period runs to December 31, 2027, Commercial Release is not expected before June 2027, and Kedith can seek an amendment or use its termination rights.",
+            "alone": {
+              "sow_experimental_hop_program.md": {
+                "findable": false,
+                "evidence": "7.1 Buyer Indemnity. Buyer shall indemnify, defend and hold harmless Supplier, its Affiliates and their respective directors, officers, employees and agents from and against all Losses arising out of any Third-Party Claim arising from the marketing, distribution or sale of Trial Beers.",
+                "reason": "From this document alone, an associate can see that Kedith gives a broad indemnity. It covers all third-party claims arising from the marketing, distribution or sale of Trial Beers, with no carve-out for claims caused by defects in Zeirail's experimental hops. The SOW states no cap of its own. However, Sections 1.2 and 7.2 make the SOW 'part of the Agreement' and subject to the Supply Agreement's terms, so a reader would reasonably assume the Supply Agreement's general liability cap applies. Nothing in the SOW shows that the indemnity is excluded from that cap. The uncapping depends on two provisions in the Supply Agreement, which is not provided: Section 12.3(a), which carves indemnification obligations out of the Section 12.2 cap, and Section 1.1, which defines 'Agreement' to include each SOW. The core problem, that Kedith's exposure is unlimited, cannot be seen from this document alone."
+              },
+              "kedith_zeirail_supply_agreement.md": {
+                "findable": false,
+                "evidence": "12.3 Exceptions. The exclusions and limitations in Sections 12.1 and 12.2 do not apply to: (a) a party's indemnification obligations under this Agreement;",
+                "reason": "On its own, this document shows three things. Section 12.3(a) removes all indemnification obligations from the cap. Section 1.1 defines 'Agreement' to include each Statement of Work. Section 7 anticipates SOWs for experimental hops. But the only indemnity anywhere in this document is Supplier's indemnity to Buyer in Section 11.1, so the carve-out reads as favourable to Kedith. Nothing here shows that Kedith gives any indemnity, let alone an unlimited indemnity for Trial Beer claims that covers defects in Zeirail's own experimental hops. That exposure only appears from SOW Section 7.1. An associate might flag as a drafting point that any future SOW indemnity would be uncapped, but the concrete harm to the client depends on the other document."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F3, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.055,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

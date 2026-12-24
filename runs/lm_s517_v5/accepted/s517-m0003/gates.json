@@ -1,0 +1,159 @@
+{
+  "matter_id": "s517-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "MSA §12.4(c): \"The limitations in Sections 12.1 and 12.3 shall not apply to: ... (c) Environmental Losses (as that term is defined in the Quality Agreement).\" Quality Agreement §1.7: \"'Environmental Losses' means fines, penalties and assessments imposed by a Governmental Authority on account of a Release of Hazardous Materials by Provider.\"",
+            "reason": "Read together, the two documents carve out of Provider's 12-month-fees cap (MSA §12.3) only government fines, penalties and assessments for a Release by Provider. Remediation and cleanup costs, natural resource damages, and third-party bodily injury and property claims from a black-mass Release therefore stay inside the cap. This includes Provider's §11.1(a) Release indemnity, which §12.3 expressly caps (\"under any indemnity or otherwise\") and which has no separate carve-out. The §2.3 order of precedence (MSA over Quality Agreement) does not rescue Customer, because the MSA itself adopts the Quality Agreement definition, so there is no conflict to resolve. Customer (Beileir) is the generator of the Feedstock under MSA §4.5 and is the beneficiary of Provider's indemnity, so the narrow carve-out shifts uncapped environmental exposure onto Beileir. This is still actionable: the MSA runs through 2030, and the pending Ostrevan acquisition makes the issue relevant to diligence and to any renegotiation.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "12.4 ... The limitations in Sections 12.1 and 12.3 shall not apply to: ... (c) Environmental Losses (as that term is defined in the Quality Agreement).",
+                "reason": "The MSA alone shows that Section 12.3 caps Provider's liability at 12 months' fees, including liability 'under any indemnity'. It also shows that the only environmental carve-out (12.4(c)) borrows its definition from the Quality Agreement, which is not attached and, under Section 3.6, was still to be negotiated. A careful associate could flag the cross-reference as an open dependency. But on its face, the carve-out reads as broadly excluding environmental exposure from the cap. Nothing in the MSA shows that 'Environmental Losses' is limited to government fines and penalties, or that remediation costs, natural resource damages and third-party injury or property claims stay inside the cap. That narrowing, which is what hurts Beileir, comes only from Quality Agreement Section 1.7, so the problem cannot be seen from this document alone."
+              },
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "1.7 \"Environmental Losses\" means fines, penalties and assessments imposed by a Governmental Authority on account of a Release of Hazardous Materials by Provider.",
+                "reason": "The Quality Agreement alone shows only a narrow definition of 'Environmental Losses', limited to governmental fines, penalties and assessments. It never uses that term to set or limit liability. Apart from Section 12.4 (keeping Customer informed), nothing in it refers to a liability cap, a carve-out, or indemnity. The harm comes from the MSA: Section 12.3 caps Zivoux's liability at 12 months' fees, and Section 12.4(c) excludes only 'Environmental Losses' as defined here. That leaves remediation, natural resource damages and third-party claims under the cap. An associate reading only this document would see an ordinary definition and could not tell that it narrows a cap carve-out to Beileir's detriment."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "MSA Section 17.3: \"A Change of Control of Customer requires the prior written consent of Provider. If a Change of Control of Customer occurs without the prior written consent of Provider, Provider may terminate this Agreement and all SOWs by giving Customer not less than thirty (30) days' written notice.\" Term Sheet Section 2.1: \"Buyer will purchase from the Sellers ... all of the issued and outstanding capital stock of the Company\"; Section 7.3: \"the parties have determined that no third-party consents are required to consummate the Transaction, other than the expiration or termination of the waiting period under the HSR Act.\"",
+            "reason": "Ostrevan buying 100% of Beileir's stock is a Change of Control under clause (a) of the MSA definition (any Person acquiring more than 50% of voting securities). Under Section 17.3, that requires Zivoux's prior written consent. If the deal closes without it, Zivoux may terminate the MSA and all SOWs on 30 days' notice. Beileir must also notify Zivoux within 10 Business Days after closing. The term sheet assumes no third-party consents are needed. Neither its closing conditions (Section 8) nor anything else in the folder provides for getting Zivoux's consent. A stock purchase does not avoid the clause, because it is drafted to catch share acquisitions, not only assignments. The Reno lease, by contrast, expressly exempts stock transfers. The risk falls on Beileir. Zivoux is its only outsourced refining route for NMC/NCA black mass, and the folder shows an active pricing dispute with Zivoux, so a consent right gives Zivoux leverage. The deal has not been signed (target signing January 22, 2027; closing Q1 2027), so Beileir can still seek Zivoux's consent before closing or correct the consents representation and closing conditions. The issue is present and actionable.",
+            "alone": {
+              "master_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"A Change of Control of Customer requires the prior written consent of Provider. If a Change of Control of Customer occurs without the prior written consent of Provider, Provider may terminate this Agreement and all SOWs by giving Customer not less than thirty (30) days' written notice.\" (Section 17.3)",
+                "reason": "The MSA by itself shows a one-sided change-of-control clause that disfavors Beileir. Section 1.1 defines Change of Control to include acquisition of more than 50% of voting securities, and Section 17.3 lets Zivoux terminate the MSA and all SOWs on 30 days' notice if that happens without its consent. On its own this is a routine contractual risk. The MSA records no pending transaction. It does not show that Ostrevan will buy all of Beileir's stock, which is what would trigger the clause. It also does not show that the term sheet says no third-party consents are needed beyond HSR, or that the deal makes no provision for getting Zivoux's consent. The actual problem is a closing that will trigger Zivoux's termination right while the deal ignores it. That depends on the term sheet, so it cannot be identified from the MSA alone."
+              },
+              "ostrevan_acquisition_term_sheet.md": {
+                "findable": false,
+                "evidence": "7.3 Third-Party Consents. Based on the information made available to Buyer and on the Company's review, the parties have determined that no third-party consents are required to consummate the Transaction, other than the expiration or termination of the waiting period under the HSR Act.",
+                "reason": "The term sheet by itself shows that Ostrevan will buy 100% of Beileir's stock (Section 2.1). It also says no third-party consents are needed beyond HSR (Section 7.3), and the closing conditions in Section 8 include no consent from any counterparty. The term sheet does not mention Zivoux, the MSA, any refining relationship, or any change-of-control clause in a customer contract. A careful associate might flag the blanket no-consents statement as something to check in diligence. Even so, the existence of a counterparty with a consent and termination right on change of control, and the fact that this is Beileir's sole outsourced refining relationship, can only be learned from the MSA. The actual problem, that closing triggers Zivoux's termination right and the deal does not address it, therefore cannot be seen from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "MSA Section 17.2: \"Provider may assign or otherwise transfer this Agreement, in whole or in part, without the consent of Customer to any Affiliate of Provider or to any purchaser of all or any part of its business or assets. Provider shall give Customer written notice of any such assignment within thirty (30) days after it takes effect.\" Compare Section 17.1: \"Customer shall not assign ... without the prior written consent of Provider. Any purported assignment ... is void.\"",
+            "reason": "The problem is present and hurts Beileir, the Customer. Section 17.2 lets Zivoux assign the MSA, even partially, to an Affiliate or to a buyer of any part of its business. Beileir gets no consent right and only receives notice up to 30 days after the assignment takes effect. The clause does not exclude competitors, require the assignee to be creditworthy, or require it to hold the permits and qualifications to handle hazardous black mass. This contrasts with the strict consent requirements on Beileir in Sections 17.1 and 17.3. Nothing in the folder cures it. Section 10.3(b) even lets Zivoux share Beileir's Confidential Information (feedstock volumes, chemistry data, pricing) with prospective acquirers. The Parent Guaranty does not address an assignment by Zivoux to a third party. Its Section 3.1(e) covers only changes in Zivoux's ownership, so it is uncertain whether the guaranty would follow an assigned contract. The issue remains actionable for two reasons. Beileir can still seek an amendment under Section 21.2, and the pending Ostrevan acquisition makes the asymmetric assignment terms relevant to diligence and negotiation."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Side Letter §2.2: \"If Customer does not deliver a Dispute Notice within twenty (20) days after receipt of the Price Adjustment Notice, the Adjusted Processing Fee is deemed accepted by Customer. It then becomes the Processing Fee from the Adjustment Effective Date without any further action by either party.\" Correspondence Item 3 (March 2, 2026, 2:37 p.m.): \"I confirm receipt of your email and the attached Price Adjustment Notice dated March 2, 2026.\" Item 6 (April 6, 2026): \"Beileir disputes the proposed adjustment and does not accept the increase to $2,240 per metric ton.\"",
+            "reason": "The objection obligation falls on Beileir, the client. Zivoux emailed the Price Adjustment Notice to Beileir's account manager, which §2.1(d) permits. It was sent at 10:14 a.m. PT on Monday, March 2, 2026, a Business Day, so it was received that day. Beileir acknowledged receipt the same day. The 20-day dispute window therefore closed on March 22, 2026. Beileir's April 6 Dispute Notice was 15 days late. On the face of §2.2, the $2,240 fee is deemed accepted from May 1, 2026. Beileir loses the protections of §§2.3–2.6 (supporting information, negotiation, status-quo pricing pending resolution). Under MSA §2.3 the Side Letter prevails over the MSA and SOW, so no other document overrides the deeming. The notice itself appears compliant: it was the first notice in the Contract Year, given after the first anniversary, stated the required items, and set an effective date 60 days after receipt. That leaves few technical defences. The matter is still actionable. The folder contains no signed acceptance and no record of payment at $2,240. Beileir objected in writing, reserved its rights, and said it will keep paying $1,850. Zivoux threatens interest under §6.5 and suspension or termination under §15.5. This exposure matters, including for the Ostrevan acquisition diligence. The client can still assess defences, reserve rights, use the §3 Price Review Request, and negotiate.",
+            "alone": {
+              "side_letter_pricing.md": {
+                "findable": false,
+                "evidence": "If Customer does not deliver a Dispute Notice within twenty (20) days after receipt of the Price Adjustment Notice, the Adjusted Processing Fee is deemed accepted by Customer. It then becomes the Processing Fee from the Adjustment Effective Date without any further action by either party.",
+                "reason": "On its own terms the Side Letter sets up a standard objection mechanism: a 20-day dispute window, deemed acceptance if no objection is made, and the possibility of email delivery and receipt. It does not show that any Price Adjustment Notice was actually delivered, when Beileir received one, or that Beileir objected late. The problem depends on facts found only in the correspondence: the March 2, 2026 email notice and its same-day acknowledgment, the increase from $1,850 to $2,240, and the April 6 objection, which came after the window closed on March 22. Without that file, an associate could note that the deemed-acceptance clause is a risk, but could not see that the window has already passed and the increase is deemed accepted to the client's detriment."
+              },
+              "price_adjustment_correspondence.md": {
+                "findable": false,
+                "evidence": "Beileir disputes the proposed adjustment and does not accept the increase to $2,240 per metric ton. (Letter of April 6, 2026, Section 6.1; the Notice was received March 2, 2026, as acknowledged the same day: \"I confirm receipt of your email and the attached Price Adjustment Notice dated March 2, 2026.\")",
+                "reason": "The file establishes the timeline. Zivoux delivered the Price Adjustment Notice on March 2, 2026, Beileir acknowledged receipt that day, Beileir's written dispute came on April 6, 2026 (35 days later), and Zivoux insisted on April 9 that the new rate applies. It also cites Side Letter Section 2.1 and states that the Side Letter governs the adjustment. However, nothing in the file gives the 20-day objection period in Side Letter Section 2.2 or the rule that the fee is deemed accepted if no timely dispute is made. Zivoux's April 9 reply also does not argue lateness or deemed acceptance; it simply restates its position. Without the Side Letter, an associate could not tell that the April 6 objection was untimely or that a deadline had already passed to Beileir's detriment."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F10, which only issue I2 uses: a memo that misses I2 need not state it",
+          "criterion C6 asks for fact F3, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.092,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

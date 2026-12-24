@@ -1,0 +1,144 @@
+{
+  "matter_id": "s169-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Side Letter §2.1 (new Supply Agreement §14.4(b)–(c)): \"Kelderwick shall not permit a Change of Control of Kelderwick to occur without the prior written consent of Brennagh... If a Change of Control of Kelderwick occurs without the prior written consent of Brennagh, Brennagh may... (A) terminate this Agreement... and (B) require Kelderwick to pay to Brennagh an amount (the \"Accelerated Minimum Commitment Amount\")...\" Change of Control is defined as \"any Person other than Mevath Industries, Inc. or its Affiliates acquires... more than 50% of the voting equity of Kelderwick.\" SPA §4.5 limits Required Consents to those \"set forth on Schedule 4.5.\" Schedule 4.5 lists only the Credit Agreement lender consent. SPA §7.2(c) states: \"All Required Consents shall have been received...\"",
+            "reason": "Lapaith's purchase of all 10,000 Kelderwick shares under SPA §1.1 is a Change of Control under the Brennagh side letter, because Lapaith is not a Mevath Affiliate. Closing without Brennagh's discretionary written consent would let Brennagh terminate float glass supply. Brennagh could also accelerate the take-or-pay minimums through 2030 against Kelderwick, which Lapaith will own after closing. The SPA does not treat Brennagh's consent as a Required Consent: Schedule 4.5 lists only the lender. As a result, neither the §7.2(c) closing condition nor the §3.2(c) deliverable covers it. Lapaith's protection is limited to an indemnity claim for the inaccurate §4.5 representation, which is subject to the Article IX 10% cap and recovered first from escrow. The acceleration exposure could exceed that cap. The latest date in the folder is the June 8, 2026 signing, and the Outside Date is September 30, 2026, so closing has not occurred. Lapaith can still act by adding Brennagh's consent to Schedule 4.5 and the closing conditions, or by obtaining the consent before closing. The problem is present and actionable.",
+            "alone": {
+              "brennagh_supply_side_letter.md": {
+                "findable": false,
+                "evidence": "\"Kelderwick shall not permit a Change of Control of Kelderwick to occur without the prior written consent of Brennagh.\" (new Section 14.4(b)); Section 14.4(c) lets Brennagh terminate and \"require Kelderwick to pay to Brennagh an amount (the \"Accelerated Minimum Commitment Amount\")\".",
+                "reason": "This side letter, read alone, shows a supplier change-of-control consent right. Brennagh can terminate supply and accelerate the take-or-pay minimums if anyone other than Mevath or its Affiliates acquires more than 50% of Kelderwick without Brennagh's written consent. An associate would see that as a consent to obtain in any acquisition of Kelderwick. The document does not show the rest of the problem. It does not mention Lapaith or any pending sale of Kelderwick. It does not say the deal is a sale of 100% of the shares. Most importantly, it says nothing about the SPA: that Schedule 4.5 lists only the bank lender consent, that Brennagh's consent is not a Required Consent or a closing condition under Section 7.2(c), or that Buyer's only remedy is a claim capped under Article IX. The harm to the client is that it could be obligated to close without this consent. That depends entirely on the SPA, which I have not been given. Alone, this reads as an ordinary supply amendment with a standard change-of-control clause."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Except for the consents set forth on Schedule 4.5 (the \"Required Consents\"), no consent, approval or waiver of, or notice to or filing with, any Person (including any Governmental Authority) is required by or with respect to Seller or the Company in connection with the execution, delivery and performance of this Agreement ...",
+                "reason": "Read alone, the SPA's consent mechanics look internally consistent. Section 4.5 and Schedule 4.5 list only the Credit Agreement lender consent. Section 7.2(c) makes the Required Consents a closing condition, and Article IX gives a capped remedy if the consents representation turns out to be wrong. Nothing in the SPA mentions Brennagh, a float glass supply agreement, a side letter, a change-of-control termination right, or a take-or-pay acceleration. Section 4.9(a)(ii) refers generically to raw-material supply contracts, but it does not say that any of them requires consent on a change of control. An associate could make the generic observation that a capped indemnity is weaker than a closing condition for any consent that was left off the schedule. Seeing the actual problem, however, requires the side letter: that Brennagh's consent is needed, and that without it Brennagh can terminate supply and accelerate the take-or-pay commitment. The harm to the client therefore cannot be identified from the SPA alone."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Escrow Agreement §11.2: \"This Agreement ... shall be governed by and construed in accordance with the laws of the State of Delaware ... Each of the parties irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ... including any dispute between Buyer and Seller over entitlement to any of the Escrow Funds under a Claim Notice.\" SPA §11.10: \"the provisions of this Agreement shall prevail; provided, that with respect to the holding, investment and disbursement of the Escrow Fund and any dispute relating to the Escrow Fund or to entitlement to any portion of it, the Escrow Agreement shall control.\" (Compare SPA §11.8, New York law, and §11.9, exclusive New York County jurisdiction over the SPA and the Ancillary Agreements.)",
+            "reason": "The problem is present and still actionable. The SPA sends indemnity claims, including those under Article IX, to New York courts under New York law. SPA §11.10 does not resolve the conflict with the Escrow Agreement in favor of the SPA. Its proviso expressly lets the Escrow Agreement control any dispute over entitlement to the Escrow Fund. Escrow Agreement §11.2 then sends exactly those disputes to the Delaware Court of Chancery under Delaware law. The result is that Buyer (the client) would have to litigate the merits of its indemnity claims in New York. It would separately have to fight in Delaware over release of the $8,650,000 escrow, which SPA §9.7 makes its first source of recovery. That creates parallel proceedings, duplicate cost and the risk of inconsistent outcomes, mostly to Buyer's detriment. Buyer is the party asserting Claim Notices and needs Joint Written Instructions or a Final Order to obtain payment. The Escrow Agreement is still an unsigned form (dated \"[●], 2026\"), so the clause can still be conformed before execution. Nothing in the folder cures the conflict or shows that Buyer has accepted it.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement, and all claims and causes of action arising out of or relating to it, shall be governed by and construed in accordance with the laws of the State of Delaware ... Each of the parties irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ... including any dispute between Buyer and Seller over entitlement to any of the Escrow Funds under a Claim Notice",
+                "reason": "Read alone, the Escrow Agreement shows Delaware governing law and exclusive Delaware Chancery jurisdiction, and that this covers Buyer–Seller fights over Claim Notice entitlement. It also shows the escrow is the source of payment for Article IX indemnity claims under the Purchase Agreement. It does not say which law or forum the Purchase Agreement uses. It contains no precedence clause handing escrow disputes to this Agreement. Without the SPA's New York law and New York County forum, and its proviso deferring to the Escrow Agreement, no mismatch appears. Nothing here shows split proceedings or a risk of inconsistent outcomes. On its own the clause looks like ordinary escrow-agent drafting."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"provided, that with respect to the holding, investment and disbursement of the Escrow Fund and any dispute relating to the Escrow Fund or to entitlement to any portion of it, the Escrow Agreement shall control.\" (Section 11.10)",
+                "reason": "From the SPA alone, a reader sees New York governing law (11.8) and exclusive New York County jurisdiction over disputes under the SPA and the Ancillary Agreements (11.9). The reader also sees the 11.10 proviso, which lets the Escrow Agreement control escrow disbursement and entitlement disputes. Nothing in the SPA says the Escrow Agreement picks a different law or forum. If the Escrow Agreement also chose New York, or said nothing, the proviso would cause no conflict and would read as a routine carve-out. The harm to Buyer depends on the Escrow Agreement's Delaware governing-law clause and its exclusive Delaware Chancery jurisdiction clause, which are not in this document. That clause is what splits indemnity claims (New York) from the $8,650,000 escrow fight (Delaware)."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 8.2: \"Recipient shall indemnify, defend and hold harmless Provider and its Affiliates ... from and against any and all Losses arising out of or relating to the Services or the use of the Services by any Service Recipient, including Losses arising from the negligence of Provider or any of its Affiliates or subcontractors in performing the Services.\" Section 8.4: \"The aggregate liability of each party ... shall not exceed the total Service Fees paid by Recipient under this Agreement during the six (6) months immediately preceding the event giving rise to the claim, other than Losses subject to Section 8.2.\"",
+            "reason": "The problem is present. Under Section 8.2, the indemnity runs from Recipient (Lapaith, the client) to Provider (Mevath). It covers any and all Losses relating to the Services, expressly including Losses caused by Mevath's own negligence. Section 8.4 then removes Section 8.2 Losses from the cap, so Lapaith's exposure is uncapped. Mevath's reciprocal indemnity in Section 8.3 reaches only gross negligence or willful misconduct and stays within the six-month-fee cap. Section 8.5 also lets third-party consequential damages flow through the indemnity. The SPA does not cure this. SPA Section 9.5 says its cap applies only to Article IX claims, and TSA Section 8.8 says TSA claims are not Article IX claims. SPA Section 11.10, the order-of-precedence clause, creates no conflict to resolve. This is especially risky for Lapaith given the furnace-control and safety services in the TSA. The TSA is still an unsigned form with a blank Effective Date, and closing had not occurred as of the latest dated document, so Lapaith can still negotiate the change."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 5.3: \"Licensee may assign or sublicense the License, in whole or in part, to any Person, including any successor or acquirer of all or any part of Licensee's business or assets, without the consent of Assignee.\" Assignee's only protection is 30 days' after-the-fact notice and the Field limitation.",
+            "reason": "The license-back runs from Kelderwick, which Buyer is acquiring, to Mevath, and covers Kelderwick's Low-Iron Coating Patents and Coating Processes. Section 5.3 lets Mevath assign or sublicense it to anyone, including a Buyer competitor, without Kelderwick's consent. The only limits are the Field restriction and the confidentiality terms, which bind the assignee. Those terms keep the use to residential insulated glass applications, but that Field is itself part of the Business (insulated architectural glass). Nothing in the folder fills the gap. The SPA non-compete in Section 6.9 binds only Seller and expressly carves out exercise of the license. SPA Section 11.4 restricts assignment of the SPA only. The LOI (Section 5.3) contemplated a limited non-exclusive license to Seller, not a freely transferable one. A third-party assignee could therefore use Kelderwick's core coating technology to compete with Buyer and Kelderwick in residential IGUs, free of any non-compete. The IP Assignment Agreement is still an unsigned form (Effective Date [●]), so Buyer can still raise the point before Closing."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.085,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

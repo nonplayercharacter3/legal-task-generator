@@ -1,0 +1,185 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 1,
+  "errors": 0,
+  "resumed": 0,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 2,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 0
+  },
+  "unsolved": 0,
+  "label_pending": 1,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s173-m0001",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s173-m0002",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F4\", \"key\": \"Order of precedence\", \"filename\": \"zupith_peimur_software_license_agreement.md\", \"ledger\": \"License Agreement, then DPA, then Quality Agreement, then SOW, then Order Form\", \"document\": \"first, this License Agreement; second, the DPA; third, the Quality Agreement; fourth, any ",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    },
+    {
+      "matter_id": "s173-m0003",
+      "accepted": false,
+      "failed_gate": "ledger_schema",
+      "reason": "errors: [\"issue I5 contradicts F4 inside D1, the document that states it; a contradiction needs the fact stated in a different document, otherwise leave it out\", \"all issues sit in one document; spread them across documents\"]",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    }
+  ],
+  "model_calls": {
+    "ledger_writer": {
+      "calls": 4,
+      "input_tokens": 21055,
+      "output_tokens": 57491,
+      "errors": 0
+    },
+    "drafter": {
+      "calls": 17,
+      "input_tokens": 910283,
+      "output_tokens": 208147,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 2,
+      "input_tokens": 210575,
+      "output_tokens": 7834,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 3,
+      "input_tokens": 4874,
+      "output_tokens": 924,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 4,
+      "input_tokens": 368705,
+      "output_tokens": 3592,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 6,
+      "input_tokens": 101773,
+      "output_tokens": 2543,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 1,
+      "input_tokens": 1309,
+      "output_tokens": 156,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 1,
+      "input_tokens": 7437,
+      "output_tokens": 2172,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 2,
+      "input_tokens": 195984,
+      "output_tokens": 13620,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 3,
+      "input_tokens": 20984,
+      "output_tokens": 2121,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "cold chain logistics": 1,
+      "data center cooling": 1,
+      "seed genetics": 1
+    },
+    "agreement_types": {
+      "distribution agreement": 2,
+      "software license agreement": 1
+    },
+    "issue_types": {
+      "liability_cap_carveout": 2,
+      "governing_law_mismatch": 2,
+      "exclusivity_scope": 2,
+      "uncapped_indemnity": 2,
+      "change_of_control_consent": 2,
+      "defined_term_inconsistency": 2,
+      "expired_notice_window": 2,
+      "auto_renewal": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}

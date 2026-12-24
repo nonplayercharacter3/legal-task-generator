@@ -30,16 +30,6 @@
       ]
     },
     {
-      "id": "C2",
-      "text": "The response concludes that Gleipis may assign the license-back of the transferred AuraView patents to any person, potentially including a Fomeind competitor, without Fomeind's consent, while Fomeind needs Gleipis's consent to assign. It identifies the location as IP Assignment Agreement Section 9.2 (or the Section 4 license-back), explains why this matters to Fomeind, and recommends a fix.",
-      "kind": "issue",
-      "hints": [
-        "without the consent of Assignee",
-        "license-back",
-        "competitor"
-      ]
-    },
-    {
       "id": "C3",
       "text": "The response concludes that the Kestrin Photonics Detector Supply Agreement requires Kestrin's consent to assignment or change of control, yet that consent was not listed among the required third-party consents and was not made a closing condition. It concludes that Fomeind holds the sole-source detector contract without a documented consent and is exposed to termination. It identifies the location as Disclosure Schedule 3.5 or Letter of Intent Section 6, explains why this matters to Fomeind, and recommends a fix.",
       "kind": "issue",
@@ -151,8 +141,28 @@
       ]
     }
   ],
-  "solver_pass_rate": null,
+  "solver_pass_rate": 0.667,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 2,
+      "pass_rate": 0.667
+    }
+  ],
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
+  "relabelled": {
+    "dropped": [
+      "C2"
+    ],
+    "by": "referee_audit --drop pilot157_v5"
+  }
 }

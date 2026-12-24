@@ -1,0 +1,170 @@
+{
+  "matter_id": "s160-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Side Letter ¶3.2: \"From and after the Closing, Buyer shall, and shall cause the Company to, indemnify, defend and hold harmless Seller and its Affiliates ... against all Losses ... that arise out of or relate to any of the following, in each case whether arising before, on or after the Closing Date: (a) any Guaranteed Contract; (b) any Seller Guaranty; or (c) any demand, claim or Action by a Guaranty Beneficiary under any Seller Guaranty.\" ¶3.4(a): \"shall not be subject to any cap, deductible or other limitation, including those set forth in Section 9.5 of the Purchase Agreement.\"",
+            "reason": "The problem is present and it hurts the client. Ropeind is the indemnitor here, not the indemnitee. Under ¶3.2 it must indemnify Seller, without limit, for all Losses relating to the six Annex A maintenance contracts. That expressly includes Losses arising before Closing, and it covers any Guaranteed Contract itself, not just Seller's post-closing guaranty exposure. This contradicts SPA §9.2(e), under which Seller indemnifies Buyer for the Company's pre-closing performance or non-performance of maintenance contracts. Read together, the two documents mean pre-closing service failures under those contracts can be pushed back onto Buyer. SPA §11.12 gives the Side Letter precedence over the SPA, so §9.2(e) and the Article IX framework do not override it. ¶3.4(c) makes the obligation additional to §9.3, and ¶3.4(a) excludes the §9.5 limits. Nothing in the folder carves pre-closing Losses out of ¶3.2 or excludes matters covered by §9.2(e). The issue is still actionable. The Side Letter's signature blocks are blank, nothing shows Closing has occurred, and ¶3 only becomes operative at Closing. The client can still seek to limit ¶3.2 to Losses arising after Closing, carve out matters indemnifiable by Seller under §9.2, and add a cap."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Escrow Agreement §5.2: \"the Escrow Agent shall release Escrow Funds only on receipt of a final, non-appealable order or judgment of a court of competent jurisdiction located in the State of Delaware (a \"Final Order\")\"; §10.1 selects Delaware law and Delaware courts. SPA §11.9: \"Any legal suit, Action or proceeding arising out of or based upon this Agreement, the other Transaction Documents or the transactions contemplated hereby or thereby, including any claim for indemnification under Article IX, shall be instituted exclusively in the state or federal courts located in the County of New York\"; SPA §11.12 applies \"as between Buyer and Seller.\"",
+            "reason": "The problem is present and hurts Buyer, the client. Buyer is the only party that draws on the escrow through Claim Notices, so it is Buyer who needs a court order if Seller refuses to sign Joint Written Instructions. Under SPA §11.9, Buyer's indemnity claim must be brought exclusively in New York County courts. A New York judgment does not satisfy the escrow's Final Order condition, which requires a Delaware court. The Escrow Agent is not a party to the SPA and has no duty to look at it (§6.1). The SPA precedence clause works only as between Buyer and Seller, so it does not cure the gap. Seller can therefore withhold joint instructions and force Buyer into a second proceeding in Delaware. Any Delaware suit would also sit in tension with the exclusive New York forum clause. Meanwhile funds stay in escrow, and the Escrow Agent may simply hold them under §6.5. The Escrow Agreement is still an unsigned form (date blank), so this can still be fixed. Buyer can conform §5.2 to accept a New York court order, or align §10.1 with the SPA.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "If the Escrow Agent does not receive Joint Written Instructions for a disbursement, the Escrow Agent shall release Escrow Funds only on receipt of a final, non-appealable order or judgment of a court of competent jurisdiction located in the State of Delaware (a \"Final Order\") directing the disbursement of all or part of the Escrow Funds.",
+                "reason": "On its own, the Escrow Agreement shows that Delaware law governs (Section 10.1). It also shows that, without Joint Written Instructions, funds are released only on a final order from a Delaware court (Section 5.2). Read alone, that looks internally consistent: Delaware law, Delaware courts and a Delaware release trigger. The document does not say that the Purchase Agreement chooses New York law. It also does not say that indemnity claims must go exclusively to New York County courts. That is the fact that would leave Buyer holding a New York indemnity judgment the Escrow Agent cannot act on, forcing a second proceeding in Delaware. The references to a New York target company and New York Business Days do not show this. Nothing in the SPA's precedence clause appears here either. So the mismatch, and the harm to Buyer, can only be seen by reading SPA Sections 11.8, 11.9 and 11.12."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.9: \"Any legal suit, Action or proceeding arising out of or based upon this Agreement, the other Transaction Documents or the transactions contemplated hereby or thereby, including any claim for indemnification under Article IX, shall be instituted exclusively in the state or federal courts located in the County of New York...\" Section 2.3: \"...disbursed by the Escrow Agent in accordance with the terms of the Escrow Agreement.\" Section 11.12: \"...the following order of precedence shall apply, as between Buyer and Seller...\"",
+                "reason": "The SPA alone shows three things. It picks New York law and exclusive New York County courts for indemnity claims. It sends escrow disbursement to the Escrow Agreement. Its precedence clause applies only 'as between Buyer and Seller.' It does not show that the Escrow Agreement picks Delaware law and courts. It also does not show that the Escrow Agreement allows release without joint instructions only on a final order from a Delaware court. Those two facts are what create the conflict and the harm to Buyer: a New York indemnity judgment would not trigger escrow release. Both come from the Escrow Agreement, which was not provided. An associate reading only the SPA might note a general risk that escrow terms could differ, but could not see the actual mismatch."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 9.2(a): \"The Holder may sell, assign or transfer this Note, in whole or in part, to any Person without notice to or consent of Maker, subject only to compliance with the Securities Act and applicable state securities Laws.\" Section 6.3(b): Maker shall deliver monthly \"a schedule of every maintenance Contract of the Company providing for annual billings in excess of $50,000, setting forth for each such Contract the customer name, building address, contract value and expiration date.\" Section 9.2(d): \"Each transferee of this Note shall, on that transfer, be a Holder for all purposes of this Note and shall be entitled to all of the rights of the Holder under it.\"",
+            "reason": "Read together, these sections let Seller transfer the Note to anyone, including a competing elevator maintenance contractor. Under 9.2(d) that transferee becomes a Holder with full rights, so Buyer (Maker) would have to send it the Company's monthly financials and a customer-level contract schedule. That schedule shows customer names, building addresses, contract values and renewal dates. Nothing in the folder fixes this. (1) The Note has no confidentiality obligation on the Holder and no competitor carve-out. (2) SPA Section 6.7 (confidentiality) and Section 6.8 (non-compete) bind only Seller and its controlled Affiliates, not an assignee of the Note. (3) SPA Section 11.5 restricts assignment only of 'this Agreement', not the Note. (4) The Side Letter does not address the issue. (5) The Seller member consent limits transfers only as an internal approval step for Seller's own officers; it gives Buyer no protection. The Note is still undated and unsigned, so Buyer can still negotiate a fix, such as a consent right, a ban on transfers to competitors, or confidentiality limits on reporting. This is a real, actionable risk for the client."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SPA Section 9.1: \"all of the representations and warranties of Seller contained in this Agreement, including the Fundamental Representations and the representations and warranties set forth in Section 4.10 (Compliance with Laws; Permits; Licensing), Section 4.11 (Elevator Code Compliance) and Section 4.17 (Taxes), and in any certificate delivered pursuant hereto, shall survive the Closing until 11:59 p.m. Eastern Time on the Escrow Release Date (as defined in the Escrow Agreement), and no claim in respect thereof may be made after that time.\" Escrow Agreement Section 4.1: \"The \\\"Escrow Release Date\\\" means the date that is six (6) months after the Closing Date or, if that date is not a Business Day, the next Business Day.\"",
+            "reason": "Read together, the two documents cut off every Seller representation six months after closing. That includes the Fundamental, Tax, licensing and elevator code representations. The LOI (Section 5.3) called for 18-month general survival, and statute-of-limitations survival for Fundamental and Tax representations. The prior Buyer draft (Section 9.1) said the same. The signed SPA instead ties survival to the escrow-defined date. The client is Buyer, which receives Seller's indemnity, so the short period hurts Buyer directly. Tax audits, DOB inspection findings and latent maintenance defects will often surface after six months. Once that window closes, claims under Section 9.2(a) are barred. Nothing in the folder cures this. The Side Letter does not address survival, and the 9.2(c)-(e) carve-outs cover only specific indemnities, not representation breaches. Closing has not occurred as of the latest folder date: the Outside Date is December 15, 2026, and the escrow and note are undated. The point can therefore still be raised, either by amending the agreements or by negotiating before the window runs.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "all of the representations and warranties of Seller contained in this Agreement, including the Fundamental Representations and the representations and warranties set forth in Section 4.10 (Compliance with Laws; Permits; Licensing), Section 4.11 (Elevator Code Compliance) and Section 4.17 (Taxes), and in any certificate delivered pursuant hereto, shall survive the Closing until 11:59 p.m. Eastern Time on the Escrow Release Date (as defined in the Escrow Agreement), and no claim in respect thereof may be made after that time.",
+                "reason": "The SPA alone shows that every Seller representation, including the Tax, licensing and elevator code compliance representations and even the Fundamental Representations, survives only until the Escrow Release Date. It also shows that this date is defined only by reference to the Escrow Agreement and is never fixed in the SPA. A careful associate could flag that open cross-reference as a drafting point to check. The SPA does not show what that date is. The fact that makes this a real harm to Buyer, that the Escrow Agreement sets the date at six months after Closing, appears only in Escrow Agreement Section 4.1. So does the resulting conclusion that six months is too short for tax audits, DOB inspection findings or latent defects. Nothing in the SPA indicates the survival period is short. The comparison to the LOI's 18-month survival also comes from a document not provided."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"**4.1 Escrow Release Date.** The \"**Escrow Release Date**\" means the date that is six (6) months after the Closing Date or, if that date is not a Business Day, the next Business Day.\"",
+                "reason": "The escrow agreement alone shows a six-month Escrow Release Date and a deadline for Claim Notices against the escrow (Section 5.3). On its face, though, the escrow is only 'a source of recovery' for Article IX claims (Recital B). Nothing here limits how long Seller's representations survive, or bars indemnity claims brought directly against Seller after the escrow is released. The harm, that every representation (Taxes, licensing, elevator code compliance) expires at six months, depends entirely on SPA Section 9.1 tying survival to this date. That provision is not in this document. An associate reading only the escrow agreement would see a short escrow holdback, not a six-month cap on all indemnity rights."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "SPA §9.5(b): \"The aggregate amount of all Losses for which Seller shall be liable under this Article IX shall not exceed $4,850,000 (the \"Cap Amount\" or the \"Cap\").\" SPA §9.5(f): \"The limitations set forth in this Section 9.5 shall not apply to Losses arising from Fraud or the Specified Litigation.\" Side Letter ¶2: \"For all purposes of the Purchase Agreement, Specified Litigation means the Action captioned Dellacroix v. Kestrune Elevator Maintenance, Inc., Index No. 152847/2026...\" SPA §11.12: \"...first, the Side Letter; then this Stock Purchase Agreement...\"",
+            "reason": "The problem is present and it hurts Ropeind, our client. Under the SPA alone, 'Specified Litigation' covers every Action arising from the Whitcombe Tower Incident. That includes both suits listed in §4.9, so all Whitcombe losses fall outside the $4.85M Cap. Side Letter ¶2 redefines the term 'for all purposes of the Purchase Agreement' to mean only the Dellacroix action, and §11.12 makes the Side Letter prevail. As a result, losses from Whitcombe Tower Owner LLC v. Kestrune can still be claimed under §9.2(c), but the §9.5(f) carve-out no longer covers them. They therefore sit under the $4.85M Cap, which is shared with every other indemnity claim, including representation breaches and pre-closing contract claims. That suit seeks contract damages, contractual indemnification, property damage and lost rent, so the exposure could be large and could use up the Cap. This also departs from LOI §7.3, which excluded all Whitcombe Tower Incident losses from the Cap. Nothing in the folder cures this. Buyer controlling the defense of the owner's suit under §9.4(b)(i) does not lift the Cap. Closing and claims are still ahead, so the point remains actionable.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Specified Litigation\" means all Actions arising out of or relating to the Whitcombe Tower Incident. … (f) The limitations set forth in this Section 9.5 shall not apply to Losses arising from Fraud or the Specified Litigation. … 11.12 … first, the Side Letter; then this Stock Purchase Agreement; then the other Transaction Documents.",
+                "reason": "Read alone, the SPA protects Buyer. Specified Litigation covers all Whitcombe Tower actions, which includes both Dellacroix and the Whitcombe Tower Owner action. Section 9.5(f) takes Specified Litigation outside the $4,850,000 Cap. Both suits are therefore uncapped. The SPA does show that the Side Letter prevails under Section 11.12, but that is only an order of precedence. Nothing in the SPA shows that the Side Letter narrows the definition of Specified Litigation to the Dellacroix action. The harm to Buyer is that the Whitcombe Tower Owner action becomes capped and must share the Cap with all other claims. That harm comes entirely from Side Letter Paragraph 2, which is not in this document."
+              },
+              "side_letter.md": {
+                "findable": false,
+                "evidence": "For all purposes of the Purchase Agreement, Specified Litigation means the Action captioned *Dellacroix v. Kestrune Elevator Maintenance, Inc.*, Index No. 152847/2026, pending in the Supreme Court of the State of New York, County of New York.",
+                "reason": "On its own, the Side Letter shows only that Specified Litigation is limited to the Dellacroix action (plus appeals, amended pleadings and contribution claims). It does not mention the Whitcombe Tower Incident or the Whitcombe Tower Owner LLC action. It also does not say that the SPA's Specified Litigation term is a carve-out from Seller's indemnity cap, what the Cap Amount is, or that the SPA's own definition covers all Whitcombe-related Actions. Nor does it say the Side Letter prevails over the SPA. An associate reading only this letter would see a narrow definition but could not tell that it removes a second pending action from the uncapped indemnity and pushes it under the shared $4.85M cap. That harm depends on SPA Sections 1.1, 4.9, 9.2(c), 9.5 and 11.12."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 1.4: \"'Change of Control' means, with respect to Assignee, ... (a) the acquisition by any Person ... of more than fifty percent (50%) of the outstanding equity or voting securities of Assignee\"; Section 8.2: \"If a Change of Control occurs without Assignor's prior written consent, all right, title and interest in and to the CabinPulse Platform and the other Assigned IP shall automatically revert to Assignor, effective as of the date of the Change of Control, without any further action by either Party and without any obligation of Assignor to refund any consideration paid under Section 3.\" SPA Section 7.2(e) lists as a closing condition only \"The written consent of the landlord under the Brooklyn Depot Lease.\"",
+            "reason": "The problem is present and remains actionable for Buyer.\n\n- **The trigger is met.** Under the SPA, Buyer acquires 100% of the Company's (Kestrune's) shares. That is a Change of Control under Section 1.4(a) of the IP Assignment Agreement.\n- **The consequence is automatic.** Section 8.2 makes the reversion of the CabinPulse platform automatic and self-executing, with no refund of the $1.85M paid or the deferred consideration. Section 8.3 also requires 30 days' prior notice of the change.\n- **Nothing in the folder fixes it.**\n  - No document records Penwarden's consent or any waiver.\n  - The SPA closing conditions and deliverables require only the landlord consent under 7.2(e) and 3.2(a)(vii).\n  - SPA rep 4.13 says the Company owns or may use the IP it needs. That is only Knowledge-qualified in part, gives a post-closing indemnity claim, and is capped at $4.85M with a short six-month survival under the Escrow Agreement. It does not keep the platform in the Company.\n- **Buyer bears the harm.** After closing, Buyer would own a Company stripped of the remote-monitoring platform used across its 2,100-elevator portfolio. The LOI flagged this platform as a diligence focus.\n- **The window is still open.** The folder shows signing on September 14, 2026. The escrow agreement and note are still undated forms, and nothing records a closing. Buyer can still require Penwarden's consent as a closing condition or deliverable, or otherwise protect itself."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F9 ('Side Letter, then Stock Purchase Agreement, then other Transaction Documents, as between Buyer and Seller'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.08,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

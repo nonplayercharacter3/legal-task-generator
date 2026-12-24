@@ -1,0 +1,149 @@
+{
+  "matter_id": "s523-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 7,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Side Letter Section 3.1: \"Seller and Buyer agree that, for all purposes of the Purchase Agreement, \"Fundamental Representations\" means the representations and warranties of Seller set forth in Sections 4.1 through 4.4.\" SPA Article I: \"\"Fundamental Representations\" means the representations in Sections 4.1, 4.2, 4.3, 4.4 and 4.14 (Taxes).\" SPA Section 9.5(c): \"The limitations in Sections 9.5(a) and 9.5(b) shall not apply to Losses arising from Fraud or from any breach of or inaccuracy in a Fundamental Representation.\" SPA Section 11.9: \"the following order of precedence applies: the Side Letter, then each Ancillary Agreement as to its subject matter, then this Agreement.\"",
+            "reason": "Seller gives the indemnity under SPA Section 9.2. Buyer, Gakail, is the indemnified party.\n\nThe SPA alone treats the Section 4.14 tax representation as a Fundamental Representation. That leaves tax losses outside the 10% Cap and the Deductible, and gives the tax representation survival until the statute of limitations runs out. This covers pre-closing occupancy, lodging and sales tax exposure, including on OTA-booked room revenue.\n\nSide Letter Section 3.1 is labelled a \"conforming definition\" but redefines the term \"for all purposes of the Purchase Agreement\" as Sections 4.1 through 4.4 only. SPA 11.9 gives the Side Letter precedence. The result is that tax breaches become subject to:\n- the $14.8M Cap;\n- the $1.11M Deductible and the $50,000 per-claim threshold;\n- 12-month survival, which under Section 9.4(b) must be preserved by filing an Action, not just by sending a Claim Notice.\n\nThis is a material reduction of Buyer's protection. Nothing in the folder shows it was intended or corrected. The Manager consent describes the Side Letter only as \"conforming changes\".\n\nThe definition is not limited to the Side Letter. It expressly applies to the Purchase Agreement. The documents are dated February 12, 2027 and closing has not occurred, so Buyer can still raise the point and seek an amendment under Side Letter Section 9.2 before closing.",
+            "alone": {
+              "seller_side_letter.md": {
+                "findable": false,
+                "evidence": "\"Seller and Buyer agree that, for all purposes of the Purchase Agreement, \"Fundamental Representations\" means the representations and warranties of Seller set forth in Sections 4.1 through 4.4.\"",
+                "reason": "The Side Letter by itself restates Fundamental Representations as Sections 4.1 through 4.4 and calls this a conforming change. It does not show that the SPA's original definition also included Section 4.14 (Taxes). It does not show that SPA Section 9.5(c) takes Fundamental Representations out of the 10% Cap, or that those representations get a longer survival period. It also does not show that SPA Section 11.9 makes the Side Letter prevail. A careful associate could notice that the definition is narrow and might ask what Section 4.14 covers. But nothing in this document reveals that Taxes was removed, or that the change exposes the Buyer to capped tax recoveries. Seeing that harm requires the SPA."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Fundamental Representations\" means the representations in Sections 4.1, 4.2, 4.3, 4.4 and 4.14 (Taxes).",
+                "reason": "Read alone, the SPA treats the tax representation (Section 4.14) as a Fundamental Representation. That keeps tax losses outside the 10% Cap and Deductible under Section 9.5(c) and gives them extended survival under Section 9.1(b), which favours the Buyer. The SPA also says a Side Letter exists (Recital D) and that it prevails over the SPA (Section 11.9). However, nothing in the SPA shows that the Side Letter redefines Fundamental Representations to drop Section 4.14. An associate could note that the Side Letter takes precedence and should be reviewed. The actual harm, tax losses becoming capped with shortened survival, can only be seen from the Side Letter's terms, which are not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "TSA Section 1.1: \"'Company Hotels' means the hotels listed in Annex A.\" TSA Section 2.1: \"Throughout the Term, Provider shall provide the Services to the Company Hotels, and to the Company in respect of the Company Hotels...\" TSA Annex A lists five hotels (The Gilded Finch, The Marlowe Inn, Hotel Tidewell, The Corbin Arms, Larkspur Hall). SPA Article I: \"'Company Hotels' means the six hotels listed on Schedule 4.10, including The Vesper House, Savannah.\" SPA Section 11.9: \"...the Side Letter, then each Ancillary Agreement as to its subject matter, then this Agreement.\"",
+            "reason": "The problem is present and still actionable. The TSA defines Company Hotels itself, so the fallback in TSA 1.1 to Purchase Agreement meanings does not apply. Annex A leaves out The Vesper House, the 64-room Savannah hotel that the Company runs directly. SPA Schedule 4.10 includes it, and SPA 4.17 confirms that Seller's systems currently run all the Company Hotels. Under SPA 11.9 the TSA controls as to its own subject matter, so Seller's duty to provide services covers only the five Annex A hotels. Nothing else in the folder cures the gap. TSA 2.3 reaches only omitted services, not omitted hotels, and the Side Letter does not change the TSA's hotel list. The Seller's intercompany arrangement ends at Closing under SPA 6.8. The result is that The Vesper House would have no reservations, property-management-system or revenue-management support after Closing. That hurts the Company and Buyer, which owns the Company and is an express third-party beneficiary of the TSA. The TSA is still an unexecuted form to be signed at Closing, and Closing has not occurred as of the latest folder date (February 22, 2027). Side Letter 2.2 allows changes to the agreed forms by written agreement of Seller and Buyer, so Buyer can still get Annex A corrected.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"Company Hotels\" means the hotels listed in Annex A. (Annex A lists only five properties: The Gilded Finch, The Marlowe Inn, Hotel Tidewell, The Corbin Arms and Larkspur Hall.)",
+                "reason": "Read alone, the TSA is internally consistent. It defines Company Hotels by reference to its own Annex A, and Annex A lists five hotels. Nothing in the TSA mentions The Vesper House or a sixth hotel. Nothing suggests Seller's systems serve any property beyond those five. The SPA cross-references it does contain (Section 6.8, Schedule 4.9, the Section 1.1 definitions catch-all) do not say how many hotels the Company owns. Finding the gap requires the SPA's Article I definition and Schedule 4.10 listing six hotels, including The Vesper House, Savannah. It also requires SPA Section 11.9, which makes the TSA's narrower definition control. Without those, an associate would see no omission and no harm to the client."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Company Hotels\" means the six hotels listed on Schedule 4.10, including The Vesper House, Savannah. … Under that agreement Seller provides central reservations, property-management-system and revenue-management services for nine months after the Closing Date.",
+                "reason": "The SPA defines Company Hotels as six hotels, including The Vesper House. It describes the TSA as covering central reservations, PMS and revenue-management services. Section 4.17 says Seller's systems currently serve the Company Hotels and will be replaced by the TSA. Section 11.9 gives the Ancillary Agreements precedence as to their subject matter. Nothing in the SPA suggests the TSA uses a narrower hotel list. The TSA itself is only referenced as Exhibit A and its text is not included. The gap appears only from the TSA's own definition of Company Hotels and its Annex A, which lists five properties and leaves out The Vesper House. Read alone, the SPA points to full six-hotel coverage, so an associate could not spot the problem from this document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 9.1(a): \"the representations and warranties other than the Fundamental Representations shall survive until twelve (12) months after the Closing Date\". Section 9.4(a): \"No Action in respect of the claim may be brought until both periods have expired\" (a 30-day cure period plus a 60-day negotiation period). Section 9.4(b): \"No claim for indemnification under Section 9.2(a) ... may be asserted or recovered ... unless the Indemnified Party has commenced an Action in respect of the claim before the expiration of the survival period ... The delivery of a Claim Notice shall not by itself preserve any claim beyond the expiration of that survival period.\"",
+            "reason": "Buyer is the client and the main Indemnified Party under Section 9.2(a), so the gap falls on Buyer. A Claim Notice does not preserve a claim, and suit is barred for 90 days after the notice. Buyer therefore has to deliver notice by about month nine after Closing, or the claim expires before it can sue. That nine-month window is shorter than one full audited annual cycle for the hotels. Section 9.1 also says the survival periods replace the statute of limitations. Nothing in the folder fixes this. The Side Letter changes only the definition of Fundamental Representations, and it actually narrows that definition by dropping 4.14 Taxes, which puts tax claims under the same short window. It does not change survival or claim preservation, and neither the TSA nor the Seller Note does either. Closing has not occurred: the latest date in the folder is February 22, 2027, and the Outside Date is May 31, 2027. The terms can still be renegotiated, for example by tolling survival on delivery of a Claim Notice or lengthening the general survival period, so the problem is real and actionable."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Schedule 4.9, item 2: \"Any direct or indirect transfer of a controlling interest in Owner requires Operator's prior written consent. If Owner fails to obtain that consent, Operator may terminate the agreement and recover the Termination Fee, as defined in it.\" Schedule 4.5 lists only: \"Consent of Ridgeway National Bank, as lender under the Loan Agreement...\" Section 7.2(c): \"each of the Required Consents listed on Schedule 4.5 shall have been obtained and shall be in full force and effect.\"",
+            "reason": "The Company is the Owner under the Pellmore Hotel Management Agreement, so the sale of all the Shares to Buyer is an indirect transfer of a controlling interest in Owner and needs Pellmore's prior written consent. \"Required Consents\" is defined as only the consents listed on Schedule 4.5, and that schedule names only the Ridgeway lender consent. As a result, Seller's efforts covenant in Section 6.4 does not reach the Pellmore consent, and Buyer's closing condition in Section 7.2(c) does not require it. Buyer would therefore be obliged to close even if Pellmore has not consented. After Closing, Pellmore could terminate the agreement for The Gilded Finch and recover the Termination Fee from the Company, which Buyer will then own. Indemnity is a weak fallback. The Section 4.5(c) rep about consents is likely qualified by the Schedule 4.9 disclosure, because the Article IV lead-in lets a disclosure qualify other sections where its relevance is reasonably apparent. Indemnity is also subject to the Deductible and Cap. The Side Letter does not add the Pellmore consent; it only redefines other terms. The latest date in the folder is February 22, 2027, and Closing has not yet occurred, so Buyer can still act. It can ask to add the Pellmore consent to Schedule 4.5, or seek a specific indemnity for the Termination Fee."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false,
+          "dropped_distractor_negatives": [
+            "C11"
+          ]
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C6 asks for the whole ranking in fact F8 ('Side Letter, then each Ancillary Agreement as to its subject matter, then this Agreement'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.095,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

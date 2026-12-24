@@ -1100,3 +1100,146 @@ Decisions moved from STATE.md (2026-12-03 to 2026-12-08):
 - 2026-12-03: the v3 batch 87-94 stopped after seed 87 so the batch after the v4 round is all v4.
 - 2026-12-03: unfair fact criteria are handled by a referee ruling on always-failed criteria after labelling (PR #62),
   not another prompt rule: the prompt already forbids them and the warn checks do not predict them.
+
+## 2026-12-23 04:10, iteration 115
+
+- The loop hit the 5-hour limit from 00:34 to 03:35 (7 empty starts). Batches A and B and the label run all waited and
+  resumed by themselves at 03:42; no restart needed.
+- PR #105 (prompt cache for the answer writer) reviewed, 186 tests pass on its head, CI green, merged as 8ae18d1.
+  PR #107 retargeted from `perf/prompt-cache` to `main`; still on hold, as is #106.
+- Read the 6 new rejections (STATE.md, watch list): 5 correct, s516-m0003 open because its documents
+  are not in the repo.
+- Counts at 04:09: `main` 178 accepted v5 tasks, plus 9 on #103 and 18 on #101.
+
+## 2026-12-23 08:45, iteration 116
+
+- The 5-hour limit stopped all three jobs from about 04:28 to 08:42; all resumed by themselves.
+- Lab mate's 508-515: label run ended, exit 0, 19 of 19 labelled (0.00: 6, 0.33: 8, 0.67: 3, 1.00: 2).
+- Started the 149-156 label run (PID 97243, 20 tasks). v5 on `main`: 178 accepted at the last count (04:09).
+- Laptop on battery at 37%, about 4 h 40 min left: commented on #71 with the deadline.
+- PR #101 still lacks seed 523; #103 has 165-168. Nothing to merge.
+
+Moved from STATE.md (rejections of seeds 133-148, decisions 2026-12-14 to 2026-12-20):
+- Seeds 141-148 (2 rejections, read 2026-12-22): s146-m0001 `issue_check`, FALSE: the Order Form defines Final
+  Acceptance as planned, but with 13 words inside the detect term and the matcher allowed 4; fixed by PR #99 (59971f0,
+  now 15). s141-m0002 `issue_check`, correct: I2 (change of control in the TSA) is findable from the TSA alone, the
+  2026-11-17 two-document class. No `consistency` rejection in 24 matters, so the PR #98 drafter rule seems to work.
+- Seeds 133-138 (3 rejections, read 2026-12-20): s133-m0003 and s134-m0003 `consistency`, correct by rule: a
+  supporting document added items to a defined list fact (Facilities "together with the loading docks ..."; Products
+  "together with related options, accessories ..."). 4th case of the class (s112-m0001, s512-m0002): fixed by drafter
+  rule PR #98 (a5461df, from seed 141). s137-m0002 `leak_check`: ledger writer named a file
+  `closing_side_letter_lease_guarantee.md`, holding I4's detect term "Lease Guarantee"; 2nd case with s115-m0001;
+  prompt already forbids it; if a 3rd: check filenames against detect terms in `validate_ledger` with a ledger retry.
+- 2026-12-20: drafter rule against added items in list facts (PR #98) after 4 correct-but-wasted `consistency`
+  rejections; prompt only, tightens the existing "exactly as given" rule, so v5 stays the evaluated version.
+- 2026-12-19: label retries reuse finished solver attempts (PR #97): attempts are independent draws, so keeping
+  the ones that finished does not bias the label, and a timeout no longer costs a whole task's hour.
+- 2026-12-15 (Sirui She): PR #89: generation never waits for labels, and `--label-parallel 2` labels two seeds at once
+  (2 x concurrency 2 = 4 tasks, under NRP's 8). After #88 alone, seed 114 waited an hour (12:37-13:39) on seed 112's
+  one-task relabel. Labelling also calls the Opus judge, but lightly; generation stays the one heavy Opus job.
+- 2026-12-15 (Sirui She): speed up M5. (1) PR #88: `ltg batch` labels a seed while the next one generates (labelling
+  took about 75% of a seed's time, Opus idle); still one heavy Opus job, since labelling runs Qwen. (2) Batches from
+  seed 117 pass `--retry-wait 5` (the 30-minute wait after NRP timeouts cost 30 to 90 min in 3 of seeds 109-112).
+  Expected: about 1 to 1.5 h per seed instead of 2.5 to 3, so M5 in about a week instead of two.
+- 2026-12-14: lab mate's order changed from labelling v2 seeds 500-507 (no reply since 2026-11-23, and v2 tasks do
+  not count toward the 250) to a v5 batch, seeds 508-515, `--no-label`; we label and referee his tasks.
+- 2026-12-14: length-matched all-pass computed exactly (math.comb), not by 20,000 draws (which moved about a point by seed).
+
+## 2026-12-23 14:25, iteration 117
+
+- All three jobs alive after the battery outage (restarted 14:17); laptop on AC, #71 closed.
+- PR #109 reviewed (187 tests, CI green) and merged, 91148f9.
+- Fit test 4 log saved to `runs/m6/fit_test4.log`, its Job deleted. PR #110: the memo loss in 2,048-token chunks
+  recomputed in backward, `PYTORCH_ALLOC_CONF=expandable_segments:True`, and a new default `OUT` for arm B (the old one
+  holds three finished epochs, so a retrain would have trained nothing). 188 tests pass. Fit test 5 submitted 14:21,
+  82k and 98k tokens; it first checks on the real model that the chunked loss equals the one-piece loss.
+- Decision: M6 (b) with the old adapter `arm-b-v1` dropped, since #109 changed the training format and it would not be
+  comparable with arm A. Arm B is retrained first.
+- PR #101 still lacks seed 523. Old M6 (b) record: try 6 got an A100 on 2026-12-14 after about 40 h Pending, and failed
+  because the laptop slept, not because of vLLM; `eval_b.sh` now waits for AC power and saves the pod log.
+
+## 2026-12-23 14:55, iteration 118
+
+- Fit test 5 read (log in `runs/m6/fit_test5.log`): chunked loss equal to the plain loss, 82k tokens fit, 98k missed by
+  about 0.6 GiB. PR #110 merged (188 tests, CI green), the finished Job deleted.
+- Token counts with the real tokenizer (tokenizers 0.22; 1.0.0 dropped the API): v5's longest task is 91,217, so 92,160
+  would hold all of arm A. Fit test 6 submitted at 92,160 and 94,208.
+- The same count showed one arm B task at 34,057 tokens, over the Job's 32,768 cap, which stops the run by design. PR #111
+  raised the cap to 36,864. Arm B retrain submitted 14:49 into `arm-b-v1-solver`.
+- Rejections of seeds 161-170 read (STATE.md): one false, s169-m0001. PR #112: `_paragraph` returned only the first
+  paragraph stating a value. Real Opus matcher on that case with the fix: same 3 of 3; with a wrong ledger value
+  (24 months), different 2 of 2.
+- PR #101 still lacks seed 523. Batches A (seed 163) and B (seed 171) and the 149-156 labels are running.
+
+Moved from STATE.md (rejections):
+- Seeds 149-156 (4 rejections, read 2026-12-22, all correct): s150-m0003 I5, s156-m0001 I6 and s156-m0002 I3
+  `issue_check`, two-document issues findable from one document (with s141-m0002, 4 in the last 48 matters: the class
+  is growing; if batches A and B add more, tighten the ledger writer after M5, not midway through v5). s152-m0001
+  `ledger_schema`: an issue contradicts a fact in its own document (4th case).
+
+## 2026-12-23 15:45, iteration 119
+
+- Fit test 6 (log in `runs/m6/fit_test6.log`) ran out of memory at 92,160 tokens, not on the task itself: FLA tries every
+  variant of its attention kernels on the first backward, and a variant with a large stack makes the CUDA driver reserve
+  gigabytes on a GPU that was already full. The tuning key has no sequence length, so PR #113 (a52407d, 188 tests, CI
+  green) does one 4,096-token backward first. By arithmetic from test 5, 92,160 should then fit with a few GiB to spare;
+  not measured yet. Fit test 7 submitted 15:37, with an autocast run at 98,304 as fallback: the 6.38 GiB request that
+  failed in test 5 is a float32 copy of the MLP width (17,408 x 4 bytes x 98,304), which peft makes only outside autocast.
+- Arm B retrain runs: epoch 1 train 0.850, dev 0.779, 31 min, 51.2 GiB peak, GPU use 100%.
+- s164-m0001 read (correct), and the first 15 matters with PR #107's layout compared with the 38 before: same size and shape.
+- Lab mate: nothing since seed 522 (23:32 on 2026-12-22). #36 rewritten with one command for 523 to 531, run on the fake
+  backend in a scratch clone first.
+- Laptop on battery again; #71 reopened.
+
+## 2026-12-23 16:20, iteration 120
+- Batches 157-164 (21 of 24) and 165-172 (20 of 24) ended with exit 0. PR #103 merged (1c47c71, CI green); batch B's run
+  files copied to the main checkout (compared with `diff -rq`: no difference), then its worktree and branch removed.
+- Batch 173-180 started 16:13 (PID 34003, `--no-label`), the first with PR #112's matcher fix.
+- v5 on `main`: 209 accepted (train 167, dev 22, test 20), plus 18 on the open PR #101.
+- Level 2 on all 209 (`scripts/dataset_stats.py`, no model calls): documents median 8 (pass), folder words median 39,172
+  (pass), instruction words median 72 (pass), naming every file 0% (pass), two-document problems 650 of 1,064 = 61%
+  (pass), industries 30 (pass), checklist median 12 (soft miss, as before). Labelled 158: all-pass 28.1%, items 89.2%.
+- Level 1 audit not run yet: it reads labelled tasks, and the 149-156 labels are still running (10 of 20 at 16:14).
+- `runs/m6/eval_b.sh` and `lab_chunk.py` (local only) now take the adapter, epoch and LAB tag; syntax checked, not run.
+- Arm B retrain in epoch 3 (epoch 2: train 0.767, dev 0.747). Fit test 7 still Pending. Lab mate: nothing new since 23:32
+  on 2026-12-22; #36 is current. Laptop still on battery (87%), #71 open.
+
+## 2026-12-23 19:10, iteration 121
+- Usage limit from about 16:57 to 18:42; the batch and the label run waited and resumed by themselves.
+- Fit test 7: 92,160 tokens fit (70.6 GiB peak); 94,208 and autocast at 98,304 ran out of memory. Arm A therefore trains on one
+  A100 at 92,160 without autocast, every v5 task kept (longest 91,217 of 198 counted).
+- Arm B retrain done: train 0.850, 0.767, 0.700; dev 0.779, 0.747, 0.736; best epoch 3. Both logs saved under `runs/m6/`; both
+  Jobs and the fit test's ConfigMap deleted.
+- Seed 173: 1 of 3 (aca8343). s173-m0002 `consistency` and s173-m0003 `ledger_schema`, both correct (STATE.md).
+- Labels 149-156: 15 of 20 done, 10 of them 0.00. Older groups already include the referee's drops, this one only partly. By groups of 8 seeds, mean pass rate runs from
+  0.17 to 0.35 (136-143: 0.17, 16 of 22 at 0.00), so this is within the usual spread. s151-m0001 failed twice on NRP read
+  timeouts and once on the usage limit; it is being retried.
+- v5 on `main`: 210, plus 18 on PR #101. Lab mate: no comment or commit since #36 was rewritten at 15:40. Laptop on AC, #71 closed.
+
+## 2026-12-23 21:15, iteration 122
+- Labels 149-156 ended at 20:52 with exit 0: 20 of 20 labelled (0.00: 11, 0.33: 4, 0.67: 4, 1.00: 1). Labels 157-164 started 21:02
+  (PID 66679).
+- Lab mate: seed 523 (3 of 3) arrived 19:29, "Batch done" comment 21:03. PR #101 checked (391 added files, all in `runs/lm_s516_v5` to
+  `lm_s523_v5`, no logs or traces, settings equal to ours except the seed, CI green) and merged (42ba816). #36 rewritten for 524-531.
+- Level 1 audit of 10 random tasks of seeds 148-156 (`--seed 7`): **8 of 10 clean, MISS** (bar 90%). Always-failed criteria: 5 genuine
+  misses, 0 too strict, 0 broken. Both findings are fact criteria on a background fact: s148-m0003 C7 (date of the purchase agreement) and
+  s152-m0002 C7 (principal of the seller note). Both dropped with `scripts/drop_criteria.py`: s148-m0003 stays 0 of 3, s152-m0002 goes
+  from 1 to 2 of 3. All four v5 audits: 9, 9, 9 and 8 of 10. Summary: `docs/research/referee_audit_v5_s148-156.json`. Plan: a second referee
+  pass over all v5 tasks before the final export, then a fresh audit (STATE.md, Next 5).
+- s177-m0001 `issue_check` FALSE (21 words inside a detect term; third widening of this rule, 4 to 15 to 30). PR #114 merged (b30f0bf),
+  188 tests, fake demo ok. On 191 saved v5 matters: 2,588 of 2,588 terms found in their own document (2,587 before); found in another
+  document 968 of 18,659 (849 before). s175-m0001 `issue_check` correct.
+- v5: 240 accepted, counting s177-m0002 from the running batch.
+- Moved here from STATE.md:
+  - GitHub `aarushnarayanan`, collaborator since 2026-11-17. Work order: **body of issue #36** (assigned to him),
+    rewritten 2026-11-17 16:35 for `ltg batch`, and 18:26 with a "For Aarush: start here" block, no NRP key, and only
+    two comments (started; ended or failed) (seeds 500-507, `configs/pilot_generate_v2.toml`, `runs/lm_s{seed}_v2`,
+    `--no-label`, `--branch lm/v2-s500-507`); every command test-run on the fake backend in a scratch clone first.
+  - Done: v2 batch seeds 500-507, 20 of 24 accepted (his comment on #36, 2026-11-21 02:41 PST). Seed 500 via PR #45;
+    501-507 sat on his branch with no PR because `ltg batch` cached the first PR as open: autopilot opened and merged
+    PR #46, fixed the tool in PR #47, told him on #36. Order of 2026-11-21 (label 500-507) never started.
+    Issue body updated 2026-12-22 18:31: nothing for him to do, his loop goes on with 524-531 and so on. Order before (2026-12-19 02:28, main 6cf9013): v5 batch seeds 516-523, branch `lm/v5-s516-523`, test-run on the fake backend first. Previous order: v5 batch seeds 508-515 (PR #95 seeds 513 3/3, 514 2/3, 515 2/3 merged 6cf9013; 19 of 24 over 508-515; s514-m0002 `issue_check` correct, detect term not carried verbatim; s515-m0003 `consistency` correct, MSA adds an SOW exception to the order of precedence F8; started 2026-12-18 00:17 PST, PID 17813 on his machine; PR #91 seed 508, PR #92 seed 509 merged 8435846, PR #93 seed 510 (3 of 3) merged 4600a30, PR #94 seeds 511 (3 of 3) and 512 (2 of 3; s512-m0002 `consistency` correct, the guaranty's Products adds spare parts and accessories, F10) merged 111316f; 513-515 still running; s509-m0001 `issue_check` correct, I5 findable from the APA alone, 2026-11-17 class), `runs/lm_s{seed}_v5`, `--no-label`,
+    `--branch lm/v5-s508-515`; test-run on the fake backend in a scratch clone first.
+    When he is done, post his next order in the same iteration (PROMPT.md "Never leave him idle").
+  - #56 closed 2026-12-03: batches now resume by themselves after the laptop sleeps (PR #60); lid open still saves hours.
+  - #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.

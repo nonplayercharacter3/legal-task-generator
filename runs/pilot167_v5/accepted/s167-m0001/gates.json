@@ -1,0 +1,162 @@
+{
+  "matter_id": "s167-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Supply Agreement §12.3(f) lifts the cap for: \"engine damage caused by Off-Spec Product, including the cost of inspection, repair and replacement of cylinder liners, piston rings, crankshaft bearings and other engine components, and related towage, salvage and off-hire costs.\" Supply Agreement §1.2 provides: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Quality Agreement.\" Quality Agreement §1.1 defines: \"'Off-Spec Product' means a Lot whose Delivery Sample, tested before the vessel departs the bunkering port in accordance with Section 8.1, fails the Specifications.\"",
+            "reason": "The Supply Agreement never defines \"Off-Spec Product\", so §1.2 imports the narrow Quality Agreement definition. That definition covers only a Lot whose Delivery Sample fails the Specifications in the pre-departure test under QA §8.1. That test checks only viscosity at 40°C, base number, water content and appearance. As a result, the uncapped carve-out for engine damage reaches only product caught at delivery. Engine damage from latent contamination, degradation or other defects found after departure falls back under §12.2's cap of 12 months' fees. That is the usual way lubricant engine damage arises, and the broader defined term \"Nonconforming Product\" (§1.1) expressly covers such latent defects. The order of precedence in §1.3 does not help, because the Supply Agreement itself adopts the Quality Agreement meaning, so there is no conflict to resolve. No other document cures this: the Side Letter leaves §12 unchanged, and the Guaranty lets the Guarantor rely on the same §12 limits. The risk falls on Luloul, the Customer and firm's client, as claimant for engine damage. The agreement is in force through its Initial Term, so the client can still raise this, for example through an amendment under §21.2.",
+            "alone": {
+              "supply_agreement.md": {
+                "findable": false,
+                "evidence": "Section 12.3(f): \"engine damage caused by Off-Spec Product, including the cost of inspection, repair and replacement of cylinder liners...\"; Section 1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Quality Agreement.\"",
+                "reason": "This document shows that the uncapped carve-out in Section 12.3(f) uses \"Off-Spec Product\", that the Supply Agreement never defines it, and that Section 1.2 sends undefined terms to the Quality Agreement. It also shows a broader defined term, \"Nonconforming Product\", that covers latent defects found after delivery and is used in the warranty and remedies but not in the carve-out. A careful associate could flag the use of a different, imported term as a drafting point. This document does not show what \"Off-Spec Product\" means. The harm to the client depends on the Quality Agreement defining it narrowly, as a Lot whose Delivery Sample fails the Specifications when tested before the vessel leaves the bunkering port. Only that narrow definition pushes engine damage from latent contamination or degradation back under the 12-month-fees cap. If the Quality Agreement defined the term broadly, there would be no problem. Whether the problem exists, and how far it reaches, therefore turns on the document not provided."
+              },
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "\"Off-Spec Product\" means a Lot whose Delivery Sample, tested before the vessel departs the bunkering port in accordance with Section 8.1, fails the Specifications.",
+                "reason": "This document shows that \"Off-Spec Product\" is defined narrowly: only product that fails testing before the vessel leaves the bunkering port. In this document the term is used only to trigger the at-delivery procedure in Section 8.2 (notify, segregate, remedies, quality incident), and for that purpose the narrow scope is ordinary drafting. Section 15.3 says only that liability is \"subject to Section 12 of the Supply Agreement\", without saying what that section contains. The problem depends on facts this document does not show: that Supply Agreement Section 12.3 uses \"Off-Spec Product\" to lift the liability cap for engine damage, that the Supply Agreement leaves the term undefined and takes this definition, and that a broader \"Nonconforming Product\" definition exists but is not used in the carve-out. Without those facts, an associate could not see that the narrow definition limits the client's uncapped recovery for engine damage from latent defects."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Supply Agreement §6.3: \"Customer may elect to fix the price of each Product at the Benchmark Price ... by delivering written notice of election to Supplier (a \"Price Lock Notice\") within ninety (90) days after the Commercial Operations Date.\" SOW §3.1: \"The Commercial Operations Date is February 2, 2026.\" Side Letter Recital B: \"On May 20, 2026, Customer delivered a Price Lock Notice to Supplier under Section 6.3 ... Supplier has not accepted the Price Lock Notice. Each Party reserves all of its rights with respect to the Price Lock Notice.\"",
+            "reason": "Section 1.1 of the Supply Agreement defines the Commercial Operations Date by reference to the SOW. SOW §3.1 sets that date at February 2, 2026, so the 90-day Price Lock window under §6.3 closed on May 3, 2026. The Side Letter records that Customer delivered its notice on May 20, 2026, which is 17 days late. That leaves Customer's price lock exposed to challenge, and Customer risks floating Benchmark pricing for the rest of the Initial Term. The problem only appears when the Supply Agreement and the SOW are read together. Nothing in the folder cures it. The Side Letter expressly reserves both Parties' rights, states that performance, invoices and payment are not a waiver or election, and lets either Party escalate under §18.3 at any time. Nothing shows Customer has accepted floating pricing. The dispute is therefore still live and actionable for the client, Luloul.",
+            "alone": {
+              "supply_agreement.md": {
+                "findable": false,
+                "evidence": "Customer may elect to fix the price of each Product at the Benchmark Price in effect on the date of its election for the remainder of the Initial Term by delivering written notice of election to Supplier (a \"Price Lock Notice\") within ninety (90) days after the Commercial Operations Date.",
+                "reason": "The Supply Agreement sets up a 90-day window for the Price Lock Notice that runs from the Commercial Operations Date. It does not give that date. Section 1.1 defines it only by reference to the Statement of Work. The agreement also says nothing about when, or whether, Customer delivered a Price Lock Notice. From this document alone, an associate can see that the right depends on a deadline and that pricing floats under Section 6.2 if the right is not used. They cannot tell when the window closed or that the notice was given 17 days late. Those facts come from the SOW (Commercial Operations Date of February 2, 2026) and the Side Letter (notice delivered May 20, 2026). Without them, no missed deadline or harm to the client can be seen."
+              },
+              "statement_of_work.md": {
+                "findable": false,
+                "evidence": "**3.1 Commercial Operations Date.** The Commercial Operations Date is February 2, 2026.",
+                "reason": "The SOW sets the Commercial Operations Date at February 2, 2026. It says nothing about a Price Lock Notice, the 90-day window in Supply Agreement Section 6.3, or the Benchmark Price. It also does not show that Customer gave its notice late on May 20, 2026; that fact comes only from the Side Letter. Reading the SOW alone, an associate would see a start date but not the expired notice window or any harm to the client."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 2.2: \"Upon expiration of the Initial Term, this Agreement shall renew automatically for successive Renewal Terms unless either Party gives the other Party written notice of non-renewal during the Opt-Out Window applicable to the then-current Term. A notice of non-renewal given before or after the Opt-Out Window shall have no effect.\" Section 1.1: \"'Renewal Term' means each successive period of five (5) years...\" and \"'Opt-Out Window' means the ten (10) day period beginning on the date that is 130 days before the expiration of the then-current Term.\" Section 2.3: \"During each Renewal Term, Products shall be supplied at Supplier's then-current pricing ... and the pricing mechanisms in Sections 6.2 and 6.3 shall not apply.\"",
+            "reason": "The problem is present and still actionable. Read with the Section 1.1 definitions, Section 2.2 renews the Agreement automatically for a five-year Renewal Term, which is longer than the three-year Initial Term. Customer, the firm's client, can stop the renewal only by giving notice in a single 10-day window. Any notice outside that window is expressly ineffective. Under Section 2.3, each renewal runs at Supplier's then-current pricing, and the benchmark and price lock protections in Sections 6.2 and 6.3 fall away. The Initial Term runs three years from December 1, 2025, so it ends around November 30, 2028, and the window falls in roughly July 23 to August 1, 2028. The latest date in the folder is November 24, 2026, so the window has not closed and Customer has accepted nothing. None of the other documents cures or changes the clause: the Side Letter amends only ports, vessels, packaging, forecasts and reporting, and the Guaranty expressly covers renewals. This is a real trap that operates against Customer."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Guaranty §10.1: \"This Guaranty ... shall be governed by and construed in accordance with the laws of the State of New York\"; §10.2: \"The Guarantor and Customer each irrevocably submits to the exclusive jurisdiction of the state and federal courts located in the Borough of Manhattan ... Each of them agrees that it shall not bring any such action, suit or proceeding in any other court.\" Supply Agreement §18.1: \"This Agreement ... shall be governed by and construed in accordance with the laws of the State of Delaware\"; §18.2: \"Each Party irrevocably submits to the exclusive jurisdiction of the state or federal courts located in Wilmington, Delaware ... and agrees that it shall not bring any such action, suit or proceeding in any other court.\"",
+            "reason": "Both forum clauses are exclusive and point to different courts. Customer is bound to sue Supplier only in Wilmington under Delaware law, and to sue the Guarantor only in Manhattan under New York law. It therefore cannot join both obligors in one proceeding. The mismatch also matters on the merits. Guaranty §2.4 lets the Guarantor raise any defense Supplier has under the Supplier Documents, including the §12 liability cap. That means Supplier's underlying liability can be litigated twice, under different law, with a risk of inconsistent findings against Customer. Section 3.3 of the Guaranty lets Customer sue the Guarantor separately, but that does not reconcile the forums. The Supply Agreement's order of precedence in §1.3 covers only the SA, QA, DPA and SOW, not the Guaranty. No document in the folder aligns the two clauses or allows consolidation. The side letter adds a third forum (Delaware law, Wilmington) and does not address the Guaranty. The problem is real for Customer and still actionable, for example by negotiating an amendment to the Guaranty under §12.2.",
+            "alone": {
+              "parent_guaranty.md": {
+                "findable": false,
+                "evidence": "This Guaranty, and all claims and disputes arising out of or relating to it, whether in contract, tort or otherwise, shall be governed by and construed in accordance with the laws of the State of New York... The Guarantor and Customer each irrevocably submits to the exclusive jurisdiction of the state and federal courts located in the Borough of Manhattan, City of New York.",
+                "reason": "The Guaranty by itself shows only a New York governing-law clause and an exclusive Manhattan forum clause. Taken alone, that is an ordinary, client-friendly choice. Nothing in this document says which law or forum governs the Supply Agreement. The conflict arises only because Supply Agreement Sections 18.1 and 18.2 pick Delaware law and Wilmington courts, and that document has not been provided. The resulting harm comes from the same missing document: the client could not join Supplier and Guarantor in one proceeding and could face inconsistent findings. The issue also depends on the Supply Agreement's order of precedence (Section 1.3), which does not reach the Guaranty. Section 2.4 does tie the Guarantor's defenses to the Supplier Documents, but it does not reveal any difference in law or forum. An associate reading only the Guaranty could not see the mismatch."
+              },
+              "supply_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement, and all claims and disputes arising out of or relating to it or its subject matter, whether in contract, tort or otherwise, shall be governed by and construed in accordance with the laws of the State of Delaware... Each Party irrevocably submits to the exclusive jurisdiction of the state or federal courts located in Wilmington, Delaware...",
+                "reason": "The supply agreement alone shows a Delaware governing-law clause and an exclusive Wilmington forum (Sections 18.1 and 18.2). Recital C shows that a separate parent guaranty from Steites Energy Holdings exists. Section 1.3's order of precedence lists only the Supply Agreement, Quality Agreement, DPA and SOW, so it does not reach the guaranty. What the document does not show is the guaranty's own governing-law and forum terms: New York law and exclusive Manhattan courts. Without those terms there is no visible conflict. The guaranty could equally choose Delaware law and Wilmington courts, in which case the client could sue Supplier and Guarantor together. The harm to the client depends on facts found only in the unseen guaranty, namely parallel suits and the risk of inconsistent findings."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 16.2: \"Supplier may assign this Agreement, in whole or in part, to any person without the consent of Customer, including by merger, change of control or sale of all or substantially all of the assets of Supplier or of its marine lubricants business. Customer may not assign this Agreement, in whole or in part, without the prior written consent of Supplier.\"",
+            "reason": "The clause is one-sided against Luloul. Supplier may hand the supply relationship to anyone, including a competitor-controlled or financially weaker entity, without Luloul's consent. Luloul, by contrast, needs Supplier's consent to assign.\n\nNothing in the folder cures this:\n- **Supply Agreement:** Section 16.2 does not keep Supplier liable after assignment. There is no right for Luloul to terminate on assignment or change of control; Section 17 allows termination only for breach, insolvency, quality failures, sanctions and force majeure.\n- **Parent Guaranty:** It is tied to \"Supplier\" (Steites Marine Lubricants, Inc.). Section 3.1(c) addresses only changes in Supplier's ownership or structure, not a transfer of the Agreement to an unrelated assignee. Section 8.3(c) requires only notice if the Guarantor stops owning Supplier. So the guaranty's coverage of an assignee's performance is doubtful.\n- **Data Processing Addendum:** It restricts use of Fleet Data but would pass to the assignee along with the telemetry, engine and consumption data.\n- **Side Letter:** It does not touch assignment.\n\nThis is a live term in a long-term agreement with automatic renewal. Luloul can still raise it, for example by seeking a consent requirement or a change-of-control termination right."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.068,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

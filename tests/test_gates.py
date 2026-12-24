@@ -132,7 +132,12 @@ def test_detect_term_allows_a_few_inserted_words_in_order():
     assert not gates.has_term("on September 3, 2026 received", doc)  # order matters
     clause = '"**Final Acceptance**" means, for all purposes of the Agreement as it applies to this Order Form, the date of Mechanical Completion of each System.'
     assert gates.has_term("means the date of Mechanical Completion", clause)  # s146-m0001
-    far = "received " + "word " * 16 + "on September 3, 2026"
+    recital = (
+        'Provider delivered the Monthly Performance Report for the June 2026 Measurement Period (the "**June Report**") '
+        "to Customer's catering program manager by email on 3 July 2026."
+    )
+    assert gates.has_term("delivered on 3 July 2026", recital)  # s177-m0001
+    far = "received " + "word " * 31 + "on September 3, 2026"
     assert not gates.has_term("received on September 3, 2026", far)
 
 
@@ -257,6 +262,10 @@ def test_consistency_shows_the_matcher_the_whole_paragraph_of_a_value_in_its_own
     assert gates.consistency(seen, ledger, {"a.md": "# 12. Precedence\n\n" + para + "\n\n# 13. Notices", "b.md": para}).passed
     assert [p["document"] for p in seen.matched] == [para, first]  # its own document only; elsewhere the bare value
     assert gates._paragraph("Notice within 145 days.\n\nOther.", "45 days") == "45 days"  # whole words only
+    # s169-m0001: the initial term and the renewal term are both 36 months; the matcher must see the renewal clause too.
+    terms = "13.1 Initial term of thirty-six (36) months.\n\n13.2 Renewal terms of thirty-six (36) months each."
+    assert gates._paragraph(terms, "thirty-six (36) months") == terms
+    assert gates._paragraph(terms + "x" * 3000, "thirty-six (36) months") == "thirty-six (36) months"
 
 
 def test_consistency_tells_the_matcher_which_instrument_numbers_each_value():

@@ -1,0 +1,147 @@
+{
+  "matter_id": "s166-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA Section 9.5(c): the limitations \"shall not apply to any Payor Recoupment, whether such Losses are claimed under Section 9.2(a) or Section 9.2(d).\" Closing Side Letter Section 2.1 amends and restates the definition so that \"Payor Recoupment\" means a demand \"made solely by a Governmental Payor Program,\" and Section 2.4 applies the change to \"the references in Sections 9.1, 9.2(d), 9.4(b) and 9.5(c) of the Agreement.\"",
+            "reason": "The SPA defines Payor Recoupment to cover both Governmental Payor Programs and Commercial Payors. It gives Buyer, the client, an uncapped special indemnity from Seller under Sections 9.2(d) and 9.5(c). The side letter is drafted by Seller and expressly invokes Section 11.8. Under SPA Section 11.10(a), such an amendment controls over the SPA. The side letter narrows the definition to governmental payors only and applies that narrower meaning to Section 9.5(c). Commercial payor recoupments would then fall outside the special indemnity and the carve-out. That matters because the Keystone Shore post-payment review on Schedule 4.14 is still open, and Commercial Payors are a large share of payor exposure. Buyer could recover those losses only as rep breaches, subject to the $240,000 Basket and the $4,800,000 Cap. The side letter presents the change as a 'conforming amendment' tied to the Medicaid matter, which hides how much it cuts back Buyer's protection. The side letter is unsigned and Buyer's signature block is blank, so nothing shows Buyer has accepted it. The client can still refuse or revise it, so the problem is present and actionable.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Payor Recoupment\" means any recoupment, offset, take-back, overpayment demand or refund demand made by a Governmental Payor Program or a Commercial Payor ... and shall not apply to any Payor Recoupment, whether such Losses are claimed under Section 9.2(a) or Section 9.2(d).",
+                "reason": "Read alone, the SPA favours Buyer. It defines Payor Recoupment to cover both Governmental Payor Program and Commercial Payor demands, gives a special indemnity in 9.2(d), and in 9.5(c) takes all Payor Recoupments out of the $4.8M cap and the Basket. Section 11.10 does let a later written amendment that cites Section 11.8 control over the SPA, but that is ordinary boilerplate and does not hurt Buyer by itself. The harm comes only from the side letter, which narrows the definition to demands made 'solely by a Governmental Payor Program'. That moves commercial insurer recoupments back under the cap. Nothing in the SPA shows that narrowing, so an associate reading this document alone could not see the problem."
+              },
+              "closing_side_letter.md": {
+                "findable": false,
+                "evidence": "\"Payor Recoupment\" means any recoupment, offset, take-back, overpayment demand or refund demand made solely by a Governmental Payor Program, whether made before or after the Closing, to the extent relating to dental services rendered or claims submitted by or on behalf of the Company or any Dental Professional before the Closing.",
+                "reason": "On its own, the side letter shows that Section 2.1 amends and restates the SPA definition of 'Payor Recoupment' to cover only demands 'made solely by a Governmental Payor Program'. It also shows that the amendment flows through to Sections 9.1, 9.2(d), 9.4(b) and 9.5(c). The word 'solely' suggests a narrowing, but the letter presents the change as a conforming amendment tied to the Delaware Medicaid credentialing matter. It does not show three things: (1) that the original definition also covered Commercial Payor recoupments; (2) what Sections 9.2(d) and 9.5(c) do, namely the special indemnity and the exclusion from the 10% / $4,800,000 cap; and (3) that under SPA Section 11.10 an amendment referencing Section 11.8 controls. Without the SPA, an associate cannot tell that the change removes commercial insurer recoupments from uncapped special indemnity coverage, and so cannot see the harm to Buyer from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Disclosure Schedule, Schedule 1.1(a): \"The Company owns and operates the following twelve (12) dental clinics:\" (Smyrna and Glassboro are not listed). TSA Schedule A: \"Provider shall provide the Services for the following fourteen (14) dental clinics owned and operated by the Company:\", which adds \"Ledgewick Family Dentistry – Smyrna, 100 South DuPont Boulevard, Suite 5, Smyrna, DE 19977\" and \"Ledgewick Family Dentistry – Glassboro, 410 Delsea Drive North, Glassboro, NJ 08028\".",
+            "reason": "The problem is present and it hurts Buyer, the firm's client.\n\n**How the term works.** SPA §1.1 defines \"Clinics\" as the clinics listed on Schedule 1.1(a), which lists only twelve. Seller's own TSA describes fourteen clinics \"owned and operated by the Company\", adding Smyrna (DE) and Glassboro (NJ).\n\n**What the two missing clinics lose.** Because the SPA definition controls, those two clinics fall outside the Seller-protective terms that are keyed to \"Clinics\":\n- §4.9: the real property rep. Schedule 4.9 lists only twelve leases, with none for Smyrna or Glassboro.\n- §4.10: sufficiency of assets.\n- §4.13: Permits.\n- The Clinic-level health care compliance reps in §4.14.\n- §6.8: the 15-mile non-compete and non-solicit radius, which runs from each \"Clinic\".\n- The indemnity tied to all of the above.\n\nSPA §11.10 makes the SPA, including the Disclosure Schedule, prevail over the TSA. So the fourteen-clinic list in the TSA does not widen the SPA meaning. Nothing in the folder cures the gap:\n- The closing side letter amends only \"Payor Recoupment\".\n- No document reconciles the clinic count.\n\n**Still actionable.** The general reps survive 18 months after Closing, and §4.14 survives 6 years. The §6.8 covenant runs for 5 years. Buyer can still raise:\n- an indemnity claim, for example under §4.9 or §4.6 for undisclosed leases and liabilities;\n- a demand that Seller confirm the two clinics are covered by an amendment under §11.8.",
+            "alone": {
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "The Company owns and operates the following twelve (12) dental clinics:",
+                "reason": "Read alone, the disclosure schedule gives a clean, internally consistent list of twelve clinics. That list matches the twelve leases on Schedule 4.9 and the clinic references throughout the schedule. Nothing in it mentions Smyrna, Glassboro, or any other Company-owned location left off the list. The existence of fourteen clinics comes only from TSA Schedule A, which is not provided here. So an associate reading only this document would see no gap in the 'Clinics' definition and no resulting harm to the Buyer under the representations or the non-compete radius."
+              },
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Provider shall provide the Services for the following fourteen (14) dental clinics owned and operated by the Company:",
+                "reason": "The TSA by itself lists fourteen Company-owned clinics, including Smyrna and Glassboro, and defines its own term 'Service Locations' consistently. Nothing in the TSA defines or uses 'Clinics', mentions Schedule 1.1(a), or says how many clinics the SPA covers. The problem only shows up next to the SPA: Schedule 1.1(a) lists twelve clinics, the SPA representations and the 15-mile non-compete key off that term, and Section 11.10 makes the SPA prevail. None of that appears in this document. An associate reading only the TSA would see a normal fourteen-clinic schedule and no gap in the client's protection."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Seller Note §9.1: \"This Note, and all claims or causes of action based upon, arising out of or relating to this Note, shall be governed by the laws of the State of New Jersey...\" §9.2: \"Each of Maker and Holder irrevocably submits to the exclusive jurisdiction of the Superior Court of New Jersey, Camden County, for any action or proceeding arising out of or relating to this Note, including any dispute regarding Maker's right of set-off...\"",
+            "reason": "The problem is present and actionable for Buyer.\n\n- **The conflict.** SPA §§11.6 and 11.7 choose Delaware law and exclusive Chancery jurisdiction for all claims arising out of the SPA or the transactions it covers. That includes the Article IX indemnity claims. Set-off under SPA §9.8 and Note §6.1 is available only once Losses are finally determined by agreement or by a final non-appealable court order. The Note, however, sends every set-off dispute exclusively to a New Jersey court under New Jersey law.\n- **No cure in the SPA.** SPA §11.10(b) expressly preserves each Ancillary Agreement's governing-law and forum clauses for disputes under that agreement.\n- **Effect on Buyer.** Buyer, as Maker and indemnified party, must prove its indemnity claim in Chancery. Seller, as Holder, can sue on the Note in Camden County and contest any set-off there. That split risks inconsistent rulings, duplicate litigation and pressure on Buyer to pay the Note while the indemnity claim is still pending.\n- **Still open.** Nothing in the folder reconciles the two clauses. The closing side letter amends only the Payor Recoupment definition. No payment has been made or accepted that would moot the issue."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 8.2: \"Recipient shall indemnify, defend and hold harmless Provider ... from and against all Losses arising out of or relating to (a) the Services, (b) Recipient's or the Company's use of the Transitioned Systems ... or (c) the operation of the Service Locations after the Closing, in each case regardless of whether caused by the negligence of Provider.\" Section 8.4: \"The aggregate liability of each Party ... shall not exceed the total Service Fees paid by Recipient under this Agreement. The limitations in this Section 8.4 shall not apply to Recipient's obligations under Section 8.2.\"",
+            "reason": "The client is Dupul, the Recipient, and it gives the Section 8.2 indemnity. That indemnity is very broad. It covers all Losses relating to the Services and post-Closing clinic operations, even where Provider was negligent. Section 8.4 then removes the cap for that indemnity only.\n\nProvider's side is much narrower. Under Section 8.1 it indemnifies only for gross negligence, willful misconduct or breach of the Section 7 confidentiality and data provisions. Its liability stays capped at Service Fees paid, about $510,000 at most.\n\nSo Buyer bears uncapped exposure for Seller's own negligent billing, payroll and IT work. Billing errors can lead to payor liability, and that risk falls on Buyer.\n\nNothing elsewhere in the folder fixes this:\n- Section 8.6 preserves Buyer's Article IX rights under the SPA, but it does not limit Recipient's TSA indemnity.\n- The SPA's 11.10 order-of-precedence clause does not help, because the SPA contains no conflicting term on the TSA indemnity.\n- The Payor Recoupment indemnity covers only pre-Closing claims, and the side letter narrowed it to Governmental Payor Programs.\n\nThe TSA is undated and unsigned. Even if it has been signed, the clause can still be raised as a negotiation, amendment or interpretation issue. It is a real, actionable problem for the client."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F4, which only issue I1 uses: a memo that misses I1 need not state it",
+          "criterion C6 asks for fact F7, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.077,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

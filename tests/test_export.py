@@ -278,3 +278,37 @@ def test_training_memo_drops_who_and_when_from_the_header_only():
     assert "**Re:** Acme / Bolt: review" in out
     assert out.endswith("## I. Summary\n\nDate: the notice was due March 3.\nTo: do next.")  # the body is untouched
     assert training_memo("No header here.\n\nJust text.") == "No header here.\n\nJust text."
+
+
+def test_solver_format_is_the_prompt_the_labeller_sends(cfg, tmp_path):
+    # `--format solver`: the training prompt is, byte for byte, the memo call of a solver that read every page.
+    from ltg import prompts, solver
+    from ltg.export import training_memo
+    from ltg.fake import FakeModel
+    from ltg.models import extract_input
+
+    Pipeline(cfg).run()
+    out = tmp_path / "export"
+    assert main(["export", "--runs", cfg.run.out_dir, "--out", str(out), "--format", "solver", "--include-unsolved"]) == 0
+    rows = [json.loads(l) for s in ("train", "dev", "test") for l in (out / f"{s}.jsonl").read_text().splitlines()]
+    assert rows
+    for row in rows:
+        matter = Path(cfg.run.out_dir) / "accepted" / row["eval"]["matter_id"]
+        names = json.loads((matter / "stages_done.json").read_text())["docs"]
+        docs = {n: (matter / "docs" / n).read_text() for n in names}
+
+        class Reader(FakeModel):  # opens every page in order, then finishes, and records its memo call
+            def complete(self, role, system, user):
+                p = extract_input(user)
+                if system == prompts.SOLVER_WRITE:
+                    self.sent = user
+                    return "memo"
+                todo = solver.read_all(docs, cfg.gates.solver_page_chars)
+                return json.dumps(todo[len(p["steps"])]["action"] if len(p["steps"]) < len(todo) else {"tool": "finish"})
+
+        reader = Reader()
+        solver.solve(reader, json.loads((matter / "task.json").read_text())["instruction"], docs, max_steps=99,
+                     page_chars=cfg.gates.solver_page_chars)
+        system, user, gold = row["messages"]
+        assert system["content"] == prompts.SOLVER_WRITE and user["content"] == reader.sent
+        assert gold["content"] == training_memo(json.loads((matter / "answers.json").read_text())["gold"])

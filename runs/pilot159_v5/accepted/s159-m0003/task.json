@@ -57,14 +57,6 @@
       ]
     },
     {
-      "id": "C5",
-      "text": "The response states that the Purchase Price is $41,500,000.",
-      "kind": "fact",
-      "hints": [
-        "$41,500,000"
-      ]
-    },
-    {
       "id": "C6",
       "text": "The response states that the Side Letter prevails over the Stock Purchase Agreement in the event of a conflict.",
       "kind": "fact",
@@ -127,8 +119,28 @@
       ]
     }
   ],
-  "solver_pass_rate": null,
+  "solver_pass_rate": 0.667,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 2,
+      "pass_rate": 0.667
+    }
+  ],
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
+  "relabelled": {
+    "dropped": [
+      "C5"
+    ],
+    "by": "referee_audit --drop pilot159_v5"
+  }
 }

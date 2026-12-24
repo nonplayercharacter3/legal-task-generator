@@ -1,0 +1,42 @@
+{
+  "matter_id": "s518-m0002",
+  "accepted": false,
+  "failed_gate": "consistency",
+  "reason": "mismatches: [{\"fact\": \"F4\", \"key\": \"Order of precedence among transaction documents\", \"filename\": \"tunein_breirox_supply_agreement.md\", \"ledger\": \"Amendment, Supply Agreement, Quality Agreement, Service Level Schedule, Data Processing Addendum, Order Form\", \"document\": \"(a) any Amendment; (b) this Supply Agreem",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": false,
+      "details": {
+        "mismatches": [
+          {
+            "fact": "F4",
+            "key": "Order of precedence among transaction documents",
+            "filename": "tunein_breirox_supply_agreement.md",
+            "ledger": "Amendment, Supply Agreement, Quality Agreement, Service Level Schedule, Data Processing Addendum, Order Form",
+            "document": "(a) any Amendment; (b) this Supply Agreement; (c) the Quality Agreement; (d) the Service Level Schedule; (e) the Data Processing Addendum; and (f) the Order Form; provided, however, that the Quality Agreement shall prevail as to matters of product quality, testing, nonconformity and warranty claims. Where more than one Amendment applies, the later Amendment shall prevail.",
+            "matcher": [
+              "The general ranking matches. However, the document adds a proviso that the Quality Agreement prevails on product quality, testing, nonconformity and warranty claims, overriding the Supply Agreement and any Amendment in those areas. The answer key's unqualified ranking puts both above the Quality Agreement, so the two conflict on scope.",
+              "The document lists the same six documents in the same order as the answer key. However, it adds a proviso that the Quality Agreement prevails over the Supply Agreement (and an Amendment) on product quality, testing, nonconformity and warranty claims. That carve-out changes the ranking for those matters, so the answer key's unqualified order does not match. The added rule that a later Amendment prevails over an earlier one is compatible detail."
+            ]
+          }
+        ],
+        "reworded": 2,
+        "checked": 100
+      }
+    }
+  ]
+}

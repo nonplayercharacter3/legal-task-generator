@@ -84,5 +84,17 @@ def solve(client: ModelClient, instruction: str, docs: Documents, max_steps: int
         else:
             result = f"ERROR: unknown tool {tool!r}; use read_file, search or finish"
         steps.append({"action": action, "result": result})
-    payload = {"instruction": instruction, "files": files, "steps": steps}
-    return Solution(call_text(client, role, prompts.SOLVER_WRITE, render_input(payload)), steps)
+    return Solution(call_text(client, role, prompts.SOLVER_WRITE, memo_input(instruction, docs, steps)), steps)
+
+
+def memo_input(instruction: str, docs: Documents, steps: list[dict]) -> str:
+    """The user turn of the call that writes the memo. `ltg export --format solver` builds its training prompt with
+    this too, so a model is trained on the prompt it is labelled and evaluated with."""
+    files = [{"filename": f, "words": len(c.split())} for f, c in docs.items()]
+    return render_input({"instruction": instruction, "files": files, "steps": steps})
+
+
+def read_all(docs: Documents, page_chars: int = 6000) -> list[dict]:
+    """The steps of a solver that opens every page of every file once, in folder order."""
+    return [{"action": {"tool": "read_file", "filename": f, "page": p}, "result": read_file(docs, f, p, page_chars)}
+            for f, c in docs.items() for p in range(1, _pages(c, page_chars) + 1)]

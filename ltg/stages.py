@@ -13,7 +13,7 @@ import random
 
 from . import prompts
 from .config import SpecCfg
-from .models import ModelClient, call_json, call_text, render_input
+from .models import ModelClient, call_json, call_text, cuts_after, render_input
 from .schema import Answers, Ledger, MatterSpec, Rubric, bundling_errors, drop_distractor_negatives, split_issue_errors, validate_instruction, validate_ledger, validate_rubric
 from .sources import Precedent
 from .taxonomy import (
@@ -120,15 +120,18 @@ def draft_documents(client: ModelClient, ledger: Ledger, precedents: dict[str, P
         prec = precedents.get(d.precedent or "")
         payload = {
             "ledger": ledger.to_dict(),
+            # earlier drafts, so cross-references, part numbers and defined terms stay consistent across the folder.
+            # Before the document to draft: each call's prompt then starts with the previous call's, up to its last
+            # draft, and reads that part from the prompt cache.
+            "drafted": [{"filename": n, "content": c} for n, c in docs.items()],
             "document": {"id": d.id, "filename": d.filename, "kind": d.kind, "distractor": d.distractor, "precedent": d.precedent},
             "precedent": {"id": prec.id, "title": prec.title, "text": prec.excerpt(precedent_chars)} if prec else None,
-            # earlier drafts, so cross-references, part numbers and defined terms stay consistent across the folder
-            "drafted": [{"filename": n, "content": c} for n, c in docs.items()],
         }
         words = main_words if i == 0 else support_words
         if words:
             payload["length_words"] = {"min": words[0], "max": words[-1]}
-        docs[d.filename] = call_text(client, "drafter", prompts.DRAFTER, render_input(payload))
+        user = render_input(payload)
+        docs[d.filename] = call_text(client, "drafter", prompts.DRAFTER, user, cuts=cuts_after(user, list(docs.values())))
     return docs
 
 
@@ -200,8 +203,13 @@ def write_answers(client: ModelClient, ledger: Ledger, instruction: str, rubric:
         "rubric": rubric.to_dict(),
         "documents": [{"filename": f, "content": c} for f, c in docs.items()],
     }
-    gold = call_text(client, "answer_writer", prompts.ANSWER_WRITER, render_input({**payload, "write": "gold"}))
-    flawed = call_text(client, "answer_writer", prompts.ANSWER_WRITER, render_input({**payload, "write": "flawed", "omit_issue": omit}))
+    # The two prompts differ only after the documents: the second call reads everything before from the prompt cache.
+    def write(**what: str) -> str:
+        user = render_input({**payload, **what})
+        return call_text(client, "answer_writer", prompts.ANSWER_WRITER, user, cuts=cuts_after(user, list(docs.values()))[-1:])
+
+    gold = write(write="gold")
+    flawed = write(write="flawed", omit_issue=omit)
     return Answers(gold=gold, flawed=flawed, flawed_omits=[omit])
 
 

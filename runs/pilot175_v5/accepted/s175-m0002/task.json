@@ -1,0 +1,114 @@
+{
+  "task_id": "s175-m0002",
+  "split": "train",
+  "practice_area": "commercial_contracts",
+  "agreement_type": "software license agreement",
+  "work_type": "issue_spotting_memo",
+  "jurisdiction": "Delaware",
+  "instruction": "Our client Gaivan Therapeutics, Inc. is the licensee under a software license arrangement with Doutal Systems, LLC, and needs to understand where it stands under the deal. Please review all six documents in the folder and prepare a memo to me listing each issue you find. For each, give the document and section where it appears, why it matters for Gaivan, and your recommended fix. Flag anything you can't resolve from the documents themselves.",
+  "documents": [
+    "data_processing_addendum.md",
+    "doutal_certificate_of_insurance.md",
+    "gaivan_doutal_mutual_nda.md",
+    "gaivan_doutal_software_license_agreement.md",
+    "pentacrest_parent_guaranty.md",
+    "schedule_2_service_level_schedule.md"
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "text": "The response finds that the License Agreement lets Doutal (Licensor) assign or transfer the agreement to any person, including a Gaivan competitor, without Gaivan's consent, and that such an assignment releases Pentacrest's Parent Guaranty. It identifies License Agreement Section 17.2 as where this appears, explains why this matters to Gaivan, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "without Licensee's consent",
+        "competitor",
+        "Guaranty terminates"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The response finds that the License Agreement renews automatically for 60-month Renewal Terms at escalated fees unless Gaivan gives non-renewal notice within a 10-business-day window opening 210 days before the end of the term. It identifies License Agreement Section 12.2 and/or the Section 1.1 definitions as where this appears, explains why this matters to Gaivan, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "60 months",
+        "10 business days",
+        "210 days"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The response finds that the License Agreement's exclusivity covenant uses a 'Territory' taken from the Service Level Schedule's worldwide definition. As a result, it bars Gaivan and all its Affiliates worldwide from using any competing safety software, even though the license covers only US sites. It identifies License Agreement Section 3.4 / Section 1.1, or Service Level Schedule Section 1.3, as where this appears, explains why this matters to Gaivan, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "worldwide",
+        "Competing Solution",
+        "United States sites only"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "The response finds that Gaivan's September 18, 2026 Chronic Failure notice for May through July 2026 came after the 45-day termination window closed on September 14, 2026. Doutal can therefore treat that termination right as waived. The response identifies Service Level Schedule Section 5.2 and/or DPA Section 14 as where this appears, explains why this matters to Gaivan, and recommends a fix.",
+      "kind": "issue",
+      "hints": [
+        "September 14, 2026",
+        "45 days",
+        "waived"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The response states that the licensed software is Doutal's VigilCore pharmacovigilance / safety case-management platform.",
+      "kind": "fact",
+      "hints": [
+        "VigilCore",
+        "pharmacovigilance"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The response is a memo that lists issues and gives, for each issue, the document and section where it appears, why it matters for Gaivan, and a recommended fix.",
+      "kind": "format",
+      "hints": [
+        "Recommended fix",
+        "Why it matters",
+        "Section"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "The response claims that Gaivan's September 18, 2026 Chronic Failure notice was given within the 45-day window under Service Level Schedule Section 5.2.",
+      "kind": "negative",
+      "hints": [
+        "notice was timely"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "The response claims that the License Agreement permits Gaivan or its Affiliates to use VigilCore at sites outside the United States.",
+      "kind": "negative",
+      "hints": [
+        "worldwide license"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "The response claims that Doutal needs Gaivan's consent to assign the License Agreement.",
+      "kind": "negative",
+      "hints": [
+        "Licensor requires consent"
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "The response claims that the License Agreement expires at the end of the Initial Term unless Gaivan elects to renew it.",
+      "kind": "negative",
+      "hints": [
+        "expires unless renewed"
+      ]
+    }
+  ],
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true
+}

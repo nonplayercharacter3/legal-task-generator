@@ -1,0 +1,186 @@
+{
+  "matter_id": "s519-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 10,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Seller Note Section 9.1: \"This Note, and all claims and disputes arising out of or relating to this Note, will be governed by and construed in accordance with the laws of the State of California...\" and Section 9.2: \"Any legal suit, action or proceeding arising out of or relating to this Note will be instituted exclusively in the state or federal courts located in Los Angeles County, California...\" SPA Section 11.9: \"This Agreement shall be governed by and construed in accordance with the internal laws of the State of Delaware...\" and \"shall be instituted exclusively in the Court of Chancery of the State of Delaware...\" SPA Section 11.12: \"the Ancillary Agreement shall control as to matters arising under it.\"",
+            "reason": "The problem is present. Stonur's indemnity recovery runs mainly through setoff against the Note. SPA Section 9.8 says claims are satisfied \"first by setoff,\" and Note Section 5.1 builds that setoff in by reference to SPA Section 9.8. But the two documents send disputes to different places under different laws. Whether an indemnity claim is valid is an SPA matter, so it goes to the Delaware Court of Chancery under Delaware law. Whether a withheld or set-off payment is a payment default under the Note goes to Los Angeles courts under California law. SPA Section 11.12 does not resolve this; it confirms that the Note's own forum and law clause controls Note matters. Stonur, as Maker, therefore faces: (1) parallel proceedings; (2) possibly inconsistent rulings; and (3) the risk that a California court treats a good-faith withholding as an Event of Default, with acceleration and Default Rate interest. Nothing in the folder cures this, and nothing shows it was a deliberate, harmless choice. The issue is still actionable. The Note matures 150 days after September 30, 2026, which is about February 27, 2027. The latest date in the folder is December 18, 2026, so no payment or setoff dispute has arisen yet. The Note can still be amended under Section 10.6 with the Holder's written consent, or the issue can be planned around before any setoff is exercised.",
+            "alone": {
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "9.1 Governing Law. This Note, and all claims and disputes arising out of or relating to this Note, will be governed by and construed in accordance with the laws of the State of California... 9.2 Jurisdiction. Any legal suit, action or proceeding arising out of or relating to this Note will be instituted exclusively in the state or federal courts located in Los Angeles County, California",
+                "reason": "The Note alone shows a California governing-law clause and exclusive Los Angeles forum, and that setoff runs 'in accordance with Section 9.8 of the Purchase Agreement.' Read alone, this is an ordinary choice-of-law and forum clause. The Note does not reveal that the SPA picks Delaware law and the Delaware Court of Chancery, or that SPA Section 11.12 lets the Ancillary Agreement control matters arising under it. Those SPA terms are what create the split forum, the risk of parallel proceedings, and the chance of inconsistent rulings on setoff versus default. Because the conflict, and so the harm to Stonur, depends on the SPA, the problem cannot be seen from this document by itself."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"This Agreement shall be governed by and construed in accordance with the internal laws of the State of Delaware...\" (Section 11.9(a)); \"In the event of any conflict between the provisions of this Agreement and the provisions of any Ancillary Agreement (the Seller Note, the Transition Services Agreement or the Key Employee Agreement), the Ancillary Agreement shall control as to matters arising under it.\" (Section 11.12)",
+                "reason": "The SPA alone shows several things. It picks Delaware law and the Delaware Court of Chancery as the exclusive forum (11.9). Under 9.8, indemnity claims are recovered first by setting them off against the Seller Note. Under 11.12, an Ancillary Agreement such as the Note controls as to matters arising under it. The SPA does not show what governing law or forum the Seller Note itself contains. The Note form is only referenced as Exhibit A and is not set out. If the Note also chose Delaware law and courts, there would be no split. The California law and Los Angeles forum terms that create the split exist only in the Note, so an associate reading this document alone could not see the mismatch."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA §9.5(b): \"The aggregate amount of all Losses for which Seller shall be liable pursuant to Section 9.2(a), other than claims for breach of any Fundamental Representation or claims based on Fraud, shall not exceed ten percent (10%) of the Purchase Price ($8,400,000) (the \"Cap\").\" SPA §1.1: \"'Fundamental Representations' means the representations and warranties of Seller set forth in Article III that are designated as such in Part F of the Disclosure Schedule...\" Disclosure Schedule Part F, §24.1: \"the following representations and warranties of Seller set forth in Article III of the Agreement are designated as Fundamental Representations: Sections 3.1, 3.2 and 3.3.\"",
+            "reason": "Read together, the two documents leave Section 3.14 (Intellectual Property) out of the Fundamental Representations. The SPA's cap carve-out depends on the Part F designation, and Part F lists only organization, authority and capitalization. As a result, Seller's indemnity for any breach of the IP representations falls under the $8.4M general Cap and the $420,000 Deductible. The IP representations cover title to Ashfall Requiem, the engine and content rights, and contributor assignments. LOI ¶4.2 expressly contemplated designating them as fundamental, outside the cap, not subject to the deductible and limited only by the Purchase Price, and called them \"central to its valuation.\" Stonur is the Buyer and the indemnified party, so the limit falls on Stonur's recovery. Nothing in the folder cures or expressly accepts the omission. The LOI was non-binding and has been superseded, so it does not override the SPA. The issue is still live. Closing was September 30, 2026, and the general representations survive until the earlier of 12 months after Closing and the Final Payment Date. The Seller Note matures 150 days after issue, in late February 2027, and the latest folder date is December 18, 2026. Stonur can therefore still bring IP claims and use setoff under §9.8, but any recovery is capped at $8.4M. This is a real exposure the firm should flag, for example by seeking an amendment designating §3.14 or by giving claim notices before the survival period ends.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Fundamental Representations\" means the representations and warranties of Seller set forth in Article III that are designated as such in Part F of the Disclosure Schedule ... (Section 1.1); \"The aggregate amount of all Losses for which Seller shall be liable pursuant to Section 9.2(a), other than claims for breach of any Fundamental Representation or claims based on Fraud, shall not exceed ten percent (10%) of the Purchase Price ($8,400,000) (the \"Cap\").\" (Section 9.5(b))",
+                "reason": "The SPA shows that Seller's indemnity is capped at $8.4 million for anything that is not a Fundamental Representation or Fraud. It also shows that the SPA itself does not say which Seller representations are fundamental; it leaves that to Part F of the Disclosure Schedule. Nothing in the SPA states whether Section 3.14 (Intellectual Property) is or is not designated. A careful associate could note that the cap's scope depends on an outside schedule and should be checked. But the SPA alone cannot show that Part F leaves out the IP representation, so it cannot show that IP breaches fall under the $8.4 million cap. That fact comes only from the Disclosure Schedule. The departure from the LOI's agreement that IP representations would be fundamental also depends on the LOI, which is not part of this document."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "24.1 For purposes of the definition of \"Fundamental Representations\" in Section 1.1 of the Agreement, the following representations and warranties of Seller set forth in Article III of the Agreement are designated as Fundamental Representations: Sections 3.1, 3.2 and 3.3.",
+                "reason": "The schedule alone shows that only Organization, Authority and Capitalization are designated as Fundamental Representations, and that Section 3.14 (Intellectual Property) is left out. Read by itself, that looks like a routine designation. The schedule does not show that the SPA caps indemnification at 10% of the Purchase Price ($8.4M), or that Fundamental Representations are the only carve-out from that cap. Without those terms, the omission has no visible effect on Buyer's recovery. Nor does the schedule show the LOI's agreement that the IP representations would be fundamental and outside the cap. The harm to Stonur, that IP breaches would be capped, depends on SPA Section 9.5 and the LOI, which are not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §9.1: \"the representations and warranties contained herein (other than the Fundamental Representations and the representations in Section 3.16, which are subject to Article VIII) shall survive the Closing until the earlier of (i) the date that is twelve (12) months after the Closing Date and (ii) the Final Payment Date.\" SPA §1.1: \"'Final Payment Date' means the stated maturity date of the Seller Note or, if earlier, the date on which the Seller Note is paid in full.\" Seller Note §2.1: \"...due and payable in full on the date that is 150 days after the Issue Date (the 'Maturity Date')\", with an Issue Date of September 30, 2026.",
+            "reason": "Read together, the Final Payment Date falls on February 27, 2027. That date is earlier than the 12-month backstop (September 30, 2027), so it controls. Every general representation of Seller therefore expires about five months after Closing. Under Disclosure Schedule Part F, only Sections 3.1–3.3 are Fundamental Representations. That means the IP, financial statements and material contracts representations (§§3.14, 3.6, 3.9) all fall within the shortened window. Stonur is the Buyer and the indemnified party, so it bears the loss. Its indemnity claims under §9.2(a) are lost unless noticed under §9.1 before that date. Its setoff and withholding under §9.8 and Note §5 also ends in practice once the Note is paid at maturity. The prepayment right in Note §4.1 could cut the window even shorter, because an earlier payoff moves the Final Payment Date forward. Nothing in the folder extends survival or otherwise cures the gap. The latest date in the folder is December 18, 2026, so the window has not closed. The client can still act: it can assert noticed claims, use the §9.8 withholding mechanism before paying the Note, or negotiate an amendment. The problem is therefore real and actionable for Stonur.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.1: the representations \"shall survive the Closing until the earlier of (i) the date that is twelve (12) months after the Closing Date and (ii) the Final Payment Date.\" Section 1.1: \"Final Payment Date\" means \"the stated maturity date of the Seller Note or, if earlier, the date on which the Seller Note is paid in full.\"",
+                "reason": "The SPA shows that general survival ends at the earlier of 12 months or the Seller Note's maturity or payoff. A careful associate could notice the dependency and flag it as something to check. But the SPA never states the Note's maturity or Issue Date; the Note form (Exhibit A) is referenced but not included. Read alone, the clause looks like a normal 12-month survival with a backstop. The only early-termination path visible here is prepayment, and Buyer controls that, so it does not by itself hurt Stonur. The actual harm comes from the Seller Note's 150-day maturity from a September 30, 2026 Issue Date. That cuts survival and setoff recourse to about five months, and it can only be seen in the other document."
+              },
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "The entire outstanding principal balance of this Note, together with all accrued and unpaid interest on it and all other Obligations, will be due and payable in full on the date that is 150 days after the Issue Date (the \"Maturity Date\")",
+                "reason": "The Note by itself shows that it matures 150 days after September 30, 2026, which is February 27, 2027. Section 5.1 limits setoff to amounts 'then due or later to become due' under the Note, so a careful reader could see that the setoff holdback lasts only about five months. The Note does not show the actual problem. That problem is that SPA Section 9.1 ends survival of the general representations at the earlier of 12 months and the 'Final Payment Date', and SPA Section 1.1 defines that date by reference to the Note's maturity. That link is what makes the IP, financial statement and material contract representations expire on February 27, 2027. Nothing in the Note refers to survival periods or a Final Payment Date. From the Note alone, a 150-day subordinated seller note looks like a short-term financing term, possibly with a separate 12-month indemnity in the SPA. The harm to Stonur, losing its indemnity claims entirely, appears only when the Note is read with the SPA."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Disclosure Schedule §6.1: \"Section 14.2 of the Engine License Agreement provides that ... any change of control of the Company, whether by merger, sale of equity, operation of law or otherwise, shall be deemed an assignment requiring Licensor's prior written consent. Under Section 14.3 ... any purported assignment made without that consent is void, and Licensor may terminate the Engine License Agreement on sixty (60) days' written notice. The sale of the Shares to Buyer under the Agreement will constitute a change of control of the Company.\" SPA Annex B lists only: \"1. Written consent of the owner of the premises demised under the Office Lease ...\"; §5.4 and §6.2(c) reach only \"Each Required Consent.\"",
+            "reason": "Read together, the two documents leave the Pyrewind consent outside both the consent covenant and the closing condition. Seller's covenant (§5.4) and the closing condition (§6.2(c)) cover only the 'Required Consents' in Annex B, and Annex B lists only the Austin landlord consent. Nothing in the folder shows Pyrewind's consent was obtained, and closing occurred on September 30, 2026. The engine underlies 'Ashfall Requiem' and the pipeline titles, so Pyrewind now holds a right to terminate on 60 days' notice and leverage to reprice the license. Stonur bears that exposure. Because the requirement is expressly disclosed against §3.5, and is deemed disclosed under §11.4 against related reps such as §3.9(b), Stonur has no representation-breach claim. The SPA also has no special indemnity for it, so the Seller Note setoff cannot reach these losses. This is still actionable for Stonur. Pyrewind has not acted, and nothing shows Stonur accepted the result. Stonur can pursue the consent now and negotiate recourse with Seller while leverage remains, before the Seller Note matures 150 days after September 30, 2026.",
+            "alone": {
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Section 14.2 of the Engine License Agreement provides that ... any change of control of the Company, whether by merger, sale of equity, operation of law or otherwise, shall be deemed an assignment requiring Licensor's prior written consent. ... The sale of the Shares to Buyer under the Agreement will constitute a change of control of the Company for purposes of Section 14.2 of the Engine License Agreement.",
+                "reason": "On its own, the schedule shows several things. The Pyrewind engine license needs Licensor's prior written consent on a change of control. The sale to Stonur is such a change of control. An unconsented assignment is void, and Pyrewind can terminate on 60 days' notice. The license covers Ashfall Requiem and Project Emberlight. Because the requirement is disclosed against Section 3.5, it would also cut against a rep claim. A careful associate would therefore see that this consent is a risk to track. The schedule does not show whether the SPA deals with it. It does not say whether Section 5.4 or the Section 6.2(c) closing condition covers the consent, it does not mention Annex B, which lists only the landlord consent, and it does not say whether there is a special indemnity. Disclosing a required consent is routine and harmless if the SPA makes it a Required Consent. The actual harm to Stonur is that the consent was neither a covenant nor a closing condition and has no indemnity backing it, and that can only be seen from the SPA."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "ANNEX B — REQUIRED CONSENTS: \"1. Written consent of the owner of the premises demised under the Office Lease, as landlord under the Office Lease, to the change of control of the Company...\"",
+                "reason": "The SPA alone shows that the consent covenant (Section 5.4) and the closing condition (Section 6.2(c)) reach only the Required Consents in Annex B. Annex B lists only the landlord consent. The SPA also says Company Products may rely on licensed-in game engines (Section 3.9(a)(ii)). But the SPA never names Pyrewind or the Engine License Agreement. It does not say Ashfall Requiem is built on a third-party engine, and it says nothing about that license treating a change of control as an assignment needing the licensor's consent. Those facts come only from Disclosure Schedule 3.5. The same disclosure is what removes Stonur's Section 3.5 representation claim, and that cannot be seen from the SPA either. Read alone, the SPA's single-item Annex B looks unremarkable. An associate could not identify the missing Pyrewind consent or its harm to Stonur."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "TSA Section 3.2: \"The Company may extend the term of the Backend Hosting Services and the Platform Certification Services for one (1) additional period of ninety (90) days ... by delivering written notice of extension to Provider no later than forty-five (45) days prior to the expiration of the Initial Service Term.\" Section 3.1 sets the Initial Service Term to run \"until the date that is 120 days after the Closing Date\", and the TSA dates the Closing Date September 30, 2026. The extension letter is dated \"December 18, 2026\" and says it is \"delivered under Section 12.4 of the Agreement by e-mail of a PDF document and by nationally recognized overnight courier.\" Its Section 1.1 states: \"the Company hereby exercises its right to extend the term.\"",
+            "reason": "The Initial Service Term ends January 28, 2027 (120 days after September 30, 2026). The Section 3.2 deadline for the extension notice was therefore December 14, 2026. The Company's notice, dated December 18, 2026, was given four days late under any of the Section 12.4 delivery methods. The extension right belongs to the Company, the client's subsidiary, and Section 3.2 makes timely notice a condition of exercising it. Provider can therefore treat the extension as not validly exercised. Section 3.4 then ends each Service automatically at the end of the Service Term, so the Ashfall Requiem live servers and the certification pipeline would stop on January 28, 2027. That is mid-migration: the letter's Annex 2 shows production cutover still in planning. Nothing in the TSA cures this. There is no waiver of late notice, no deemed or automatic extension, and Section 12.11 requires any waiver to be in writing. Nothing in the folder shows Provider has accepted the late notice. The issue remains actionable for the client. As of December 22, 2026 the Initial Service Term has not expired, and the client has objected rather than accepted the result: the letter states the Company and Buyer \"do not consent to any interruption.\" The client still needs to get Provider's written acknowledgment or an amendment under Section 12.11, consider alternatives such as Section 2.3 or equitable arguments, and plan the migration around the January 28, 2027 risk.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "The Company may extend the term of the Backend Hosting Services and the Platform Certification Services for one (1) additional period of ninety (90) days immediately following the end of the Initial Service Term (the \"Extension Term\") by delivering written notice of extension to Provider no later than forty-five (45) days prior to the expiration of the Initial Service Term.",
+                "reason": "The TSA alone sets out the deadline. The Closing Date is September 30, 2026, and Section 3.1 runs the Initial Service Term 120 days from then, to January 28, 2027. Section 3.2 requires extension notice no later than 45 days before expiry, which is December 14, 2026. It does not show whether or when the Company delivered an extension notice. Nothing in the TSA shows a late notice. The problem depends on the December 18, 2026 extension letter, which is a separate document. Without that letter, an associate would only see a deadline to calendar, not a missed one that harms the client."
+              },
+              "tsa_extension_notice_letter.md": {
+                "findable": false,
+                "evidence": "1.2 *Effect.* The Initial Service Term began on the Closing Date, September 30, 2026, and runs for 120 days after the Closing Date.",
+                "reason": "The letter is dated December 18, 2026. It gives the Closing Date and the 120-day Initial Service Term, so a reader can work out that the term ends January 28, 2027. It also shows the client's position: the Company exercises the extension and does not consent to any interruption. It never states how far ahead the extension notice must be given. The 45-day advance-notice requirement in TSA Section 3.2, which sets the December 14, 2026 deadline, appears only in the TSA. The letter cites Section 3.2 but does not quote its timing condition. Reading this letter alone, an associate would have no reason to think the notice is late."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

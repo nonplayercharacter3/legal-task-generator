@@ -1,0 +1,162 @@
+{
+  "matter_id": "s521-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 4.3: \"During the Term, Licensee shall, and shall cause its Affiliates to, develop all Covered Titles exclusively on the Licensed Engine, and neither Licensee nor any of its Affiliates shall license, acquire or use any competing game engine for the development, porting or publication of any Covered Title.\" Section 1.1: \"'Covered Titles' means any interactive entertainment product developed or published by Licensee or any of its Affiliates on any platform worldwide during the Term...\" Term Sheet Section 5.1: \"Ridun would agree to develop titles within the following scope exclusively on the Licensed Engine: Stormbound franchise titles on console platforms only.\"",
+            "reason": "The problem is present and is a real problem for Ridun. Ridun, as Licensee, bears the exclusivity covenant. Section 4.3 operates on 'Covered Titles', and Section 1.1 defines that term as every product Ridun or any of its Affiliates develops or publishes, on any platform, worldwide. Read together, they lock Ridun's whole slate, every franchise on PC, mobile and console, into the Glaikoux engine, and bar any competing or internally developed engine. That goes well beyond the negotiated scope in Term Sheet Section 5.1, which was Stormbound titles on console only. The term sheet is non-binding, but it shows the drafting departed from the deal. Nothing in the side letter, the Quality Agreement or the DPA narrows the clause. Section 15.2 auto-renews the Agreement for three-year terms on the same terms, which extends the lock-in. The issue is still actionable as of the latest folder date (November 10, 2026). The Initial Term runs to January 2028. The non-renewal window (210 to 180 days before expiry, roughly mid-June to mid-July 2027) has not opened. Nothing in the folder shows Ridun accepting the broad exclusivity. Ridun can seek an amendment under Section 18.6, use the leverage of the current royalty discussions, or plan a timely non-renewal notice."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 15.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive three (3) year Renewal Terms (each, a \"Renewal Term\") unless either party gives the other written notice of non-renewal not more than 210 days nor less than 180 days before the expiration of the Initial Term or the then-current Renewal Term. Each Renewal Term is on the terms of this Agreement as in effect at the end of the preceding term, including any royalty rate then in effect under Section 6.4.\"",
+            "reason": "The clause is in Section 15.2 as described. It renews the agreement automatically for three-year terms, and the only exit is a 30-day non-renewal window. Although the clause is mutual, it falls hardest on Ridun. Ridun pays the $1.2M Annual License Fee and royalties. It is also bound by the broad Section 4.3 exclusivity, which covers all Covered Titles and is wider than the term sheet's Stormbound-console-only scope. Missing the window would lock it into three more years. The renewal also carries forward \"any royalty rate then in effect under Section 6.4\". Glaikoux has already used Section 6.4 (September 2026 notice proposing 9%) and may do so again each Contract Year, so a renewed term could run at a higher rate. The Initial Term ends in January 2028, so the window runs roughly mid-June to mid-July 2027. That is after the latest date in the folder (November 10, 2026), so the issue remains open and actionable for Ridun. Nothing in the other documents cures or limits this risk."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "DPA §9.1: \"Licensee shall indemnify, defend and hold harmless Licensor ... from and against all Losses, including fines imposed by any Supervisory Authority, arising out of or in connection with: (a) any Processing of Personal Data carried out by Licensor or its Sub-processors in accordance with Licensee's Processing instructions...\"; DPA §9.3: \"Each party's liability arising out of or in connection with this Addendum, including under Section 9.1, is subject to Section 13 of the Agreement.\" License Agreement §13.3(b): \"The limitations and exclusions in Sections 13.1 and 13.2 do not apply to: ... (b) a party's indemnification obligations under this Agreement;\" and §1.1: \"'Agreement' means this Software License Agreement ... together with the Quality Agreement, the Data Processing Addendum...\"",
+            "reason": "Ridun, as Licensee and controller, is the indemnifying party under DPA §9.1. The indemnity is broad. It covers all Losses, including regulatory fines, from any Processing done on Ridun's Instructions, and those Instructions include the default engine telemetry configuration. It also covers consent and notice failures and Player claims. DPA §9.3 seems to cap this by pointing to Section 13, but Section 13 does the opposite. The 'Agreement' expressly includes the DPA, so §13.3(b) removes both the cap and the indirect-damages exclusion from 'indemnification obligations under this Agreement.' Read together, Ridun's player-data indemnity is therefore uncapped. Nothing elsewhere cures this. The order-of-precedence clause (§18.10) does not help, because the DPA itself defers to Section 13, so there is no conflict to resolve. Glaikoux gives no matching data-protection indemnity; its only indemnity is the IP indemnity in §12.1. Under §13.3(a), its liability for confidentiality breaches relating to Personal Data stays capped. The risk therefore falls one-sidedly on the client. The agreements are in force: the folder's latest date is November 2026 and the Initial Term runs to January 2028. The exposure is live and can still be raised, either through an amendment under §18.6 or as a position in any claim.",
+            "alone": {
+              "player_data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "9.3 Liability. Each party's liability arising out of or in connection with this Addendum, including under Section 9.1, is subject to Section 13 of the Agreement.",
+                "reason": "On its own, the Addendum shows a broad, one-way controller indemnity in Section 9.1. Ridun must cover all Losses, including Supervisory Authority fines, arising from Processing on its Instructions or from failures in Player consent or notice, and Glaikoux gives no matching indemnity. However, Section 9.3 expressly makes that indemnity subject to Section 13 of the License Agreement, so a reader of this document alone would reasonably take the indemnity as capped. The actual problem is that the exposure is uncapped. That depends on the License Agreement: Section 13.3(b) excludes indemnification obligations from the cap, and Section 1.1 defines 'Agreement' to include this Addendum. Neither appears in this document. Without them, an associate could not see that the cap falls away or that Ridun faces unlimited liability."
+              },
+              "ridun_glaikoux_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "\"Agreement\" means this Software License Agreement, including its Exhibits, together with the Quality Agreement, the Data Processing Addendum ...\" and Section 13.3(b): \"The limitations and exclusions in Sections 13.1 and 13.2 do not apply to: ... (b) a party's indemnification obligations under this Agreement\"",
+                "reason": "On its own, D1 shows two things. The defined term 'Agreement' pulls in the Data Processing Addendum, and Section 13.3(b) removes all indemnification obligations 'under this Agreement' from the cap and from the exclusion of indirect damages. The only indemnities D1 itself contains are the mutual IP indemnities in Sections 12.1 and 12.4. Uncapping those is market-standard and does not visibly disadvantage Ridun. D1 does not show that the DPA contains a one-way indemnity from Ridun covering player-data Losses and regulatory fines arising from its instructions or missing consents. It also does not show the DPA's cross-reference subjecting that indemnity to Section 13, or that Glaikoux gives no matching indemnity. An associate might note that the carve-out could reach any indemnity in the DPA. But the actual exposure, an uncapped controller indemnity covering fines for the whole player base, depends entirely on the DPA's text, which is not in this document. The problem and the harm to Ridun therefore cannot be established from D1 alone."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "DPA §12.1–12.2: \"This Addendum, and any dispute or claim arising out of or in connection with it or with the Processing of Personal Data under the Agreement (including non-contractual disputes or claims), shall be governed by and construed in accordance with the laws of England and Wales... the courts of England shall have exclusive jurisdiction to settle any dispute or claim arising out of or in connection with this Addendum or with the Processing of Personal Data under the Agreement.\" License Agreement §18.10: \"first, the Data Processing Addendum, which shall prevail with respect to the Processing of Personal Data.\"",
+            "reason": "The problem is present and still actionable for Ridun.\n\n**The conflict.** The License Agreement chooses New York law (§18.8) and the exclusive jurisdiction of the New York County courts (§18.9) for any dispute in connection with \"this Agreement.\" \"Agreement\" is defined to include the DPA. The DPA's §12 chooses English law and exclusive English courts for any dispute connected with the DPA or with the Processing of Personal Data under the Agreement. Section 18.10 of the License Agreement then gives the DPA priority on Processing of Personal Data. Read together, the English choice controls data-related disputes, while the rest of the relationship stays in New York.\n\n**Why it hurts Ridun.** Ridun is the party that gives the DPA §9.1 controller indemnity. That indemnity covers all Losses, including regulatory fines, arising from Processing done on Ridun's instructions. Section 9.3 makes it subject to License Agreement §13, but §13.3(b) removes indemnification obligations from the cap, so the indemnity is effectively uncapped. Glaikoux could therefore sue Ridun, a New York company, in England under English law. Mixed claims, such as a data breach that also involves confidentiality or the security obligations in License Agreement §10, would be split between two exclusive forums and two governing laws.\n\n**Nothing in the folder cures it.** The term sheet contemplated New York law and forum. It is non-binding and does not displace the signed documents. DPA §12.3 only deals with the EU SCCs and the UK Transfer Addendum.\n\n**Still actionable.** The agreements remain in force, and no deadline or acceptance forecloses the point. Ridun can raise it, for example in the ongoing discussions or through an amendment under §18.6.",
+            "alone": {
+              "player_data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "12.1 Governing Law. This Addendum, and any dispute or claim arising out of or in connection with it or with the Processing of Personal Data under the Agreement (including non-contractual disputes or claims), shall be governed by and construed in accordance with the laws of England and Wales. 12.2 ... the courts of England shall have exclusive jurisdiction to settle any dispute or claim arising out of or in connection with this Addendum or with the Processing of Personal Data under the Agreement...",
+                "reason": "Read alone, the Addendum shows that a Brooklyn-based client has agreed to English law and exclusive English courts for all data-processing disputes, including those 'under the Agreement'. That is unfavorable but on its face is just a choice of law and forum. The problem described is a conflict between two documents, and the Addendum does not show it. It never states the License Agreement's governing law or forum (New York law, New York County courts, Sections 18.8–18.9). It does not contain the Section 18.10 precedence clause that makes the Addendum prevail on data matters. It also does not show that the Section 9 indemnity is uncapped: Section 9.3 makes liability subject to Section 13 of the Agreement, which is not provided. Section 13.1 leaves out Sections 18.8–18.10 from the incorporated provisions, which hints that the License Agreement has its own law, forum and precedence clauses, but not what they say. The split between two exclusive forums and two governing laws, and the fact that the English choice wins, can only be established from the License Agreement."
+              },
+              "ridun_glaikoux_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "18.10 Order of Precedence. In the event of any conflict or inconsistency between the documents comprising this Agreement, the following order of precedence applies: first, the Data Processing Addendum, which shall prevail with respect to the Processing of Personal Data; then side letters; then this License Agreement; then the Quality Agreement.",
+                "reason": "This document shows that Ridun accepted New York law (18.8) and exclusive New York County courts (18.9). It also shows that the Data Processing Addendum overrides this agreement on matters about the Processing of Personal Data (18.10). It says nothing about the Addendum's own governing law or forum. The problem depends on the Addendum choosing English law and exclusive English courts, and that fact appears only in that document. Reading this document alone, an associate could note that the Addendum controls data matters and that whatever it says on law or forum would win there. But they could not see an actual conflict, or that Ridun is split between New York and England on overlapping claims."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Letter ¶1.1: \"We refer to Glaikoux's letter dated September 15, 2026, sent by email to Ridun's notice address under Exhibit B of the License Agreement on that date.\" ¶2.1: \"This letter is Ridun's written notice of rejection under Section 6.4.\" License Agreement §6.4: \"Licensee may reject the adjustment by written notice to Licensor delivered within forty-five (45) days after delivery of the Fee Adjustment Notice. If Licensee does not reject the adjustment within that period, the adjustment shall be deemed accepted by Licensee...\" §18.4: email notice is effective \"upon transmission.\"",
+            "reason": "Ridun, the licensee, is the party that must give the rejection notice. Under §18.4 the September Notice was delivered on September 15, 2026, when it was emailed to Ridun's Exhibit B address. The 45-day rejection window under §6.4 therefore closed on October 30, 2026. Ridun's rejection dated November 10, 2026 is 11 days late. Under §6.4 the 9% rate is deemed accepted from January 15, 2027, and it would carry into any renewal under §15.2. The letter never deals with this. It treats the rejection as valid and states that 6% continues. Ridun therefore risks underpaying, a dispute, and a breach or termination claim under §15.3. The point is still actionable. The latest date in the folder is November 10, 2026, and the adjusted rate is not yet in effect. Nothing in the folder shows Ridun accepting 9%; the letter expressly disputes it. Ridun can still change its approach, for example by testing whether the notice was valid or by negotiating.",
+            "alone": {
+              "ridun_letter_2026-11-10.md": {
+                "findable": false,
+                "evidence": "This letter is Ridun's written notice of rejection under Section 6.4. It is delivered in accordance with Section 18.4.",
+                "reason": "The letter shows the dates. Glaikoux's Fee Adjustment Notice was emailed to Ridun on September 15, 2026, and Ridun's rejection is dated November 10, 2026, about 56 days later. It also shows Ridun is relying on a Section 6.4 rejection right and disputes the increase. What it does not show is that Section 6.4 sets a 45-day window for rejection, or that an adjustment not rejected in time is deemed accepted. The letter only says Section 6.4 provides for good-faith discussion after a rejection. It never mentions a deadline or a deemed-acceptance rule. It also does not say that Section 18.4 makes an email notice effective on transmission. Without the License Agreement's text, an associate could not tell that the rejection was late, so the problem cannot be seen from this document alone."
+              },
+              "ridun_glaikoux_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Licensee may reject the adjustment by written notice to Licensor delivered within forty-five (45) days after delivery of the Fee Adjustment Notice. If Licensee does not reject the adjustment within that period, the adjustment shall be deemed accepted by Licensee and the adjusted rate shall apply to Net Receipts from its effective date.",
+                "reason": "The License Agreement by itself sets out the mechanism: a 45-day rejection window, deemed acceptance if Ridun stays silent, and under Section 18.4 email notices take effect on transmission. Read alone, a careful associate could flag a general risk: Ridun must reject any rate increase promptly or it is bound. The agreement does not show that this risk has actually happened. It has no Fee Adjustment Notice, no proposed 9% rate, no September 15, 2026 delivery date, and no record of Ridun's November 10, 2026 rejection. Without those dates, nothing here shows that the window closed on October 30, 2026 or that Ridun's rejection came 11 days late. The specific problem depends on facts from the other document."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.083,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

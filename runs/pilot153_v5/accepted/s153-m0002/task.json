@@ -67,24 +67,6 @@
       ]
     },
     {
-      "id": "C6",
-      "text": "The response states that the Closing Date was April 15, 2026.",
-      "kind": "fact",
-      "hints": [
-        "April 15, 2026",
-        "Closing"
-      ]
-    },
-    {
-      "id": "C7",
-      "text": "The response states that the Purchase Price was $18,400,000.",
-      "kind": "fact",
-      "hints": [
-        "$18,400,000",
-        "$18.4 million"
-      ]
-    },
-    {
       "id": "C8",
       "text": "The response is a memo that, for each issue it lists, identifies the document and section where the issue appears.",
       "kind": "format",
@@ -136,8 +118,29 @@
       ]
     }
   ],
-  "solver_pass_rate": null,
+  "solver_pass_rate": 0.667,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 2,
+      "pass_rate": 0.667
+    }
+  ],
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
+  "relabelled": {
+    "dropped": [
+      "C6",
+      "C7"
+    ],
+    "by": "referee_audit --drop pilot153_v5"
+  }
 }

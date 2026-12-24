@@ -1,0 +1,144 @@
+{
+  "matter_id": "s165-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 0,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Amendment No. 1, Section 2.1 (replacing Supply Agreement Section 2.2): \"Upon expiry of the Initial Term, this Agreement shall automatically renew for successive five-year Renewal Terms (each, a \"Renewal Term\"), unless either Party gives the other written notice of non-renewal not less than 270 days and not more than 300 days before expiry of the then-current term. A notice of non-renewal given at any other time shall be of no effect.\"",
+            "reason": "Section 2.1 of the Amendment deletes the original Section 2.2, which gave one-year renewals terminable on at least 90 days' notice. It replaces it with automatic five-year renewals that can be stopped only by notice given in a 30-day window, and any notice given outside that window is void. Supply Agreement Section 1.3 ranks Amendments first, so the new clause controls. Schedule 1 repeats it, and nothing in the folder cures or limits it. The Initial Term ends June 30, 2028 (Section 2.1), so the only opt-out window runs from about September 4 to October 3, 2027. If Pririrt misses it, the Buyer is bound for five more years to the 6,000-ton annual Minimum Purchase Commitment and Shortfall Payments under Sections 4.1 and 4.2. Pririrt has signed the Amendment. However, the latest date in the folder is November 2, 2026, so the window has not yet opened. The issue remains live and actionable: the client should diarize the window or renegotiate."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Quality Agreement s.1.6: \"'Nonconforming Material' means, in this Quality Agreement and the Supply Agreement, Material that fails to conform to one or more of the Specifications, as determined by Supplier's outgoing release testing, and that is identified as nonconforming on the Certificate of Analysis for the relevant Lot.\" Supply Agreement s.13.3(c): the limitations do not apply to \"Supplier's liability for Nonconforming Material, as defined in the Quality Agreement.\"",
+            "reason": "The Supply Agreement's cap carve-out expressly adopts the Quality Agreement definition, and that definition expressly applies to the Supply Agreement. So this is not a case of a definition scoped to one document being stretched into another. The definition is narrow. It covers only material that Supplier's own release testing flags on the Certificate of Analysis. Lots that fail Pririrt's incoming inspection, or that prove contaminated in processing, are a separate category called 'Rejected Lots' under QA ss.1.9 and 6.3. Those lots fall outside the carve-out. Supplier liability for latent contamination (for example fluoride, copper or aluminum damaging the leach circuit) therefore stays under the s.13.2 cap of 12 months' Fees and the s.13.1 exclusion of consequential damages. That hurts Pririrt as Buyer. Nothing in the folder cures the gap. The SA s.1.3 precedence clause does not help, because the two documents agree rather than conflict. Amendment No. 1 leaves s.13 and the Quality Agreement unchanged, and the Parent Guaranty only mirrors Supplier's capped liability. The point is still actionable: the definition or s.13.3(c) can be amended, and the issue matters for any future contamination claim.",
+            "alone": {
+              "quality_agreement.md": {
+                "findable": false,
+                "evidence": "\"Nonconforming Material\" means, in this Quality Agreement and the Supply Agreement, Material that fails to conform to one or more of the Specifications, as determined by Supplier's outgoing release testing, and that is identified as nonconforming on the Certificate of Analysis for the relevant Lot.",
+                "reason": "On its own, this document shows that Section 1.6 imports a narrow, Supplier-controlled definition of Nonconforming Material into the Supply Agreement. It also shows that lots failing Buyer's incoming inspection or found bad during processing are a separate category, 'Rejected Lots' (Sections 1.9 and 6.3). An associate might notice the definition is oddly narrow. But the harm to Pririrt comes from Supply Agreement Section 13.3(c), which uses the term 'Nonconforming Material' to carve liability out of the Section 13.2 cap. That clause is not here. Section 16.2 says only that liability is 'subject to Section 13 of the Supply Agreement'. It does not mention a cap, a 12-month fees amount, or a carve-out tied to this term. Without the Supply Agreement, the reader cannot see that the narrow definition pushes latent contamination losses back under the cap. The definition by itself does not visibly hurt the client."
+              },
+              "supply_agreement.md": {
+                "findable": false,
+                "evidence": "(c) Supplier's liability for Nonconforming Material, as defined in the Quality Agreement;",
+                "reason": "This document by itself shows only that the carve-out from the Section 13.2 cap for Nonconforming Material relies on a definition in the Quality Agreement. That definition is not given here. Read alone, the carve-out looks favorable to Pririrt. A careful associate would flag the cross-reference as something to check, but could not tell that it actually hurts the client. The harm depends on Quality Agreement Sections 1.6 and 1.9: Nonconforming Material is limited to failures caught by Supplier's own outgoing release testing, and latent contamination falls into the separate 'Rejected Lot' category, which stays under the fees cap. Those terms appear only in the Quality Agreement, which was not provided. This document does hint at a related risk: Section 11.2 has Buyer indemnify Supplier for Environmental Claims about Delivered Material regardless of whether the condition existed at delivery. That is a different issue, however, and does not show the carve-out narrowing."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 11.2: \"Buyer shall defend, indemnify and hold harmless Supplier ... from and against all Losses arising from or relating to any Environmental Claim arising out of or relating to Delivered Material after delivery, including its storage, transport, handling, processing, recycling, disposal or any release, fire or thermal event involving it, and including any condition of or contamination in the Delivered Material, regardless of whether such condition existed at delivery.\" Section 13.3(a): \"The limitations in Sections 13.1 and 13.2 do not apply to: (a) indemnification obligations under Section 11\".",
+            "reason": "The problem is present and still actionable for Pririrt, which is the Buyer and the indemnitor under Section 11.2. The indemnity is not tied to Buyer's own fault. It expressly reaches contamination and thermal events originating in material Kaibun shipped ('regardless of whether such condition existed at delivery'). Section 13.3(a) removes it from the 12-month Fees cap and the consequential-damages exclusion, so the exposure is uncapped. Kaibun's reciprocal indemnity in Section 11.1 covers only third-party claims caused by its negligence, so it does not offset this. Nothing in the folder cures the problem. Amendment No. 1 does not touch Sections 11 or 13. The Quality Agreement and SOW only incorporate Section 11. The Section 13.3(c) carve-out for Supplier's liability for 'Nonconforming Material' is narrowly defined in the Quality Agreement as material flagged on the Certificate of Analysis, so it does not reach latent defects. Kaibun's insurance naming Pririrt as additional insured does not limit Pririrt's indemnity obligation. The Agreement runs to June 30, 2028 and renews automatically, so the clause is live and can be renegotiated or challenged."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Notice letter ¶1.3: \"Pririrt's own equity is not being transferred. Pririrt Holdings LLC will continue to be Pririrt's sole member, and the change will occur only at the level of Pririrt Holdings LLC's owners. Accordingly, the Agreement ... will continue unaffected in accordance with their terms, and no action is required on Kaibun's part in connection with the Transaction.\" ¶1.2 calls it a \"courtesy notice.\" Supply Agreement §18.3: \"Neither Party shall undergo a Change of Control without the prior written consent of the other Party. If a Party undergoes a Change of Control without that consent, the non-consenting Party may terminate this Agreement upon 30 days' written notice ... 'Change of Control' means the acquisition by any Person ..., directly or indirectly, ... of more than 50% of the voting interests of a Party or of any entity that controls a Party.\"",
+            "reason": "The problem is present and still actionable for Pririrt.\n\n1. **The deal is a Change of Control.** Selvecor is acquiring 100% of Pririrt Holdings LLC. Holdings is Pririrt's sole member, so it is an \"entity that controls a Party.\" Section 18.3 expressly catches that indirect acquisition. Amendment No. 1 did not change Section 18.3.\n\n2. **The letter takes the opposite position.** It treats the deal as needing no consent because Pririrt's own equity is not moving. It asks Kaibun for nothing.\n\n3. **Nothing in the folder cures it.** No document shows that Kaibun has consented or waived its rights.\n\n4. **Pririrt bears the risk.** The consent obligation falls on Pririrt as the party undergoing the Change of Control. If closing happens without Kaibun's written consent, Kaibun may terminate on 30 days' notice at any point within 180 days after it becomes aware. That would end Pririrt's critical black mass supply, which the letter itself calls central to the Lancaster circuit.\n\n5. **The window is still open.** The latest date in the folder is November 2026, and closing is expected in Q1 2027. Pririrt can still seek Kaibun's consent before closing.\n\n6. **The letter may make things worse.** Its statement that the Agreement continues unaffected and no action is required misstates the contract and may undercut Pririrt's position later.",
+            "alone": {
+              "notice_letter_2026-11-02.md": {
+                "findable": false,
+                "evidence": "Pririrt will remain the contracting party under the Agreement and each Related Document. Pririrt's own equity is not being transferred. ... Accordingly, the Agreement, Amendment No. 1, ... will continue unaffected in accordance with their terms, and no action is required on Kaibun's part in connection with the Transaction.",
+                "reason": "The letter alone shows that Pririrt's parent, Pririrt Holdings LLC, is to be 100% acquired by Selvecor, with closing expected in Q1 2027. It also shows that Pririrt sent the letter only as a courtesy notice, asked for no consent, and took the position that the change happens at the parent level only. An associate might sense a general change-of-control risk. But the letter never mentions Section 18.3 and does not say the Agreement restricts changes of control. It also gives no definition of Change of Control that reaches indirect acquisitions of a party's parent, and it is silent on any consent requirement or termination right. Whether the deal needs Kaibun's prior written consent, and whether Kaibun could terminate on 30 days' notice, depends entirely on the Supply Agreement's Section 18.3, which is not in this document. The letter, read alone, states the opposite conclusion: the Agreement continues unaffected and no action is required."
+              },
+              "supply_agreement.md": {
+                "findable": false,
+                "evidence": "\"Change of Control\" means the acquisition by any Person or group of Persons acting in concert, directly or indirectly, whether by purchase of equity, merger, consolidation or otherwise, of more than 50% of the voting interests of a Party or of any entity that controls a Party, or of the power to direct the management and policies of a Party.",
+                "reason": "On its own, the Supply Agreement contains only a mutual, standard clause. Section 18.3 requires prior written consent to a Change of Control, including an indirect one at the parent level, and lets the non-consenting party terminate on 30 days' notice. Read alone, that is a balanced, routine provision, not a defect that harms Pririrt. The document does not show that any acquisition of Pririrt or its parent is pending. Selvecor Metals plc, Pririrt Holdings LLC and the planned 100% parent acquisition appear only in the November 2026 notice letter. The same goes for the letter's position that no consent is needed and the fact that consent was never sought. Without that letter, an associate could not see that a triggering event is coming or that Kaibun could terminate on 30 days' notice."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.07,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

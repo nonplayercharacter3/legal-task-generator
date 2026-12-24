@@ -1,0 +1,180 @@
+{
+  "matter_id": "s180-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 0,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "IP Assignment Agreement §1.1: \"'Business' means the temperature-controlled warehousing operations conducted at the Company Facilities.\" §2.1: Assignor assigns \"all Intellectual Property owned or purported to be owned by Assignor that is used or held for use in the Business, including the Intellectual Property listed on Schedule A.\" By contrast, SPA §1.1 says \"'Business' means the Company's temperature-controlled warehousing and refrigerated transportation business.\" Disclosure Schedule §11.2 lists ColdTrace as used in \"Refrigerated transportation operations.\"",
+            "reason": "The IP Assignment Agreement's own narrower definition of Business sets the scope of its own conveyance. That is not a definition from one document being stretched to rewrite another. As a result, IP used only in refrigerated transportation is not assigned. ColdTrace is the clearest example, and Schedule A lists only DockSync and the warehouse reporting templates. Several other provisions make this a real gap for Buyer: (1) SPA §3.2(a)(iv) makes this form the instrument of conveyance of Seller-affiliate IP. (2) The SPA does not separately convey ColdTrace. (3) Under DS §10.1(vi), the ColdTrace license with Glenend Technologies terminates at Closing under §6.9. (4) The TSA does not cover telemetry. After Closing, the Company would have no right to its fleet telemetry platform. Buyer's only fallback would be a capped and deductible-subject indemnity claim under the §4.9/§4.13 sufficiency reps. SPA §11.12 could also be read to let the ancillary agreement control its own subject matter, which would undercut any argument that the SPA definition governs. The latest date in the folder is July 10, 2026, and Closing has not occurred, so the agreed form can still be corrected. The issue remains actionable.",
+            "alone": {
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business\" means the temperature-controlled warehousing operations conducted at the Company Facilities.",
+                "reason": "On its own, this document shows that the assignment is limited to IP 'used or held for use in the Business' and that 'Business' is defined narrowly as warehousing at the Company Facilities. It does not show that the Company also runs refrigerated transportation operations. The Assignee's name ('Reefer Services') is only a hint, not a statement. The document also does not show that the SPA defines 'Business' more broadly, that SPA Section 11.12 makes this agreement control, or that the ColdTrace fleet telemetry platform exists and is used only in transportation. Schedule A lists only warehouse tools, which looks internally consistent. So the gap in the conveyance, and the harm to the Buyer, can only be seen by comparing this document with the SPA and Disclosure Schedule 4.13."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Ancillary Agreements\" ... \"In the event of any inconsistency between the statements in the body of this Agreement and those in any Ancillary Agreement, each Ancillary Agreement controls as to its specific subject matter; otherwise the Stock Purchase Agreement controls.\" (Section 11.12); \"the IP Assignment Agreement, duly executed by Glenend Technologies LLC, in the agreed form attached as Exhibit C, as the instrument of conveyance to the Company of the Intellectual Property of Seller's Affiliates described therein\" (Section 3.2(a)(iv))",
+                "reason": "The SPA shows several relevant points. It defines 'Business' broadly to cover both warehousing and refrigerated transportation. It makes the IP Assignment Agreement the instrument that conveys Seller-affiliate IP. Section 11.12 gives Ancillary Agreements precedence on their own subject matter. Section 4.13(d) mentions fleet telemetry systems. The SPA does not show that the IP Assignment Agreement defines 'Business' more narrowly, as warehousing only. It also does not show that the conveyance is limited to IP used in that narrower Business, or that ColdTrace is used only in transportation operations, which comes from Disclosure Schedule 4.13. The precedence clause is a general risk, but it is not by itself a defect that hurts the client. The actual gap, where transportation IP stays with Glenend Technologies, can only be seen with the IP Assignment Agreement's text."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Disclosure Schedule Section 4.4 lists only one required consent: \"4.1 The following consent is required in connection with the execution, delivery and performance of the Agreement and the consummation of the transactions contemplated thereby: (a) The landlord consent under the Columbus Lease.\" LOI Section 6.1(b) records that the Norvelle Agreement \"permits Norvelle to terminate the Norvelle Agreement upon a change of control of the Company effected without the prior written consent of Norvelle.\" LOI Section 6.2 states that \"it would be a condition to Buyer's obligation to close that Norvelle has delivered its written consent to the Proposed Transaction.\"",
+            "reason": "Read together, the two documents show the gap. The LOI identifies Norvelle as the largest customer (about 31% of revenue), records its change-of-control termination right, and makes its consent a closing condition. Schedule 4.4 omits that consent. Schedule 4.12 lists the Norvelle Agreement and gives \"None\" for 4.12(b), without noting the termination right.\n\nThe SPA ties both the consent covenant (Section 6.5(b)) and the consent closing condition (Section 7.2(d)) only to consents listed on Schedule 4.4. Section 11.11 supersedes the LOI, and the LOI was non-binding on this point anyway. So nothing obliges Seller to seek Norvelle's consent, and Buyer has no express condition protecting it.\n\nBuyer's fallback would be a claim for breach of the representations in Sections 4.4 and 4.12. Those claims are subject to the $930,000 deductible and the $18.6M cap. That is small against the loss of a customer representing 31% of revenue on a $186M deal.\n\nThe problem is still actionable. The folder runs to July 10, 2026, and the correspondence shows Closing has not yet occurred. Buyer can still require that the schedule and Section 7.2(d) be corrected to add the Norvelle consent before closing.",
+            "alone": {
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Schedule 4.4 lists only one required consent: \"(a) The landlord consent under the Columbus Lease.\" Schedule 4.12(a)(i) lists the \"Master Warehousing and Transportation Services Agreement, dated as of July 1, 2022, between the Company and Norvelle Foods, Inc.\" as a Material Contract and says nothing about change of control.",
+                "reason": "Read by itself, the Disclosure Schedule lists the Norvelle Agreement as one of six customer contracts and lists no consent for it. It does not say that the Norvelle Agreement has a change-of-control termination right or requires Norvelle's consent. It does not say that Norvelle is about 31% of revenue. It does not say that the parties had planned to make Norvelle's consent a closing condition. Those facts come only from the LOI, which I was not given. Paragraph 1.5 qualifies contract summaries by the full contracts in the Data Room, but that does not put a change-of-control clause on the face of this document. An associate reading only this schedule would see a normal consent list with nothing apparently missing. Spotting the gap, and that it hurts the Buyer, depends on the other document."
+              },
+              "letter_of_intent.md": {
+                "findable": false,
+                "evidence": "\"Given the significance of the Norvelle Agreement to the Business and to Buyer's valuation, it would be a condition to Buyer's obligation to close that Norvelle has delivered its written consent to the Proposed Transaction.\"",
+                "reason": "On its own, the LOI shows that the Norvelle Agreement has a change-of-control termination right, that it accounts for about 31% of revenue, and that Buyer plans to make Norvelle's consent a closing condition. Read by itself, that protects the client. It shows no gap. The LOI is largely non-binding, and the Definitive Agreement could still leave the condition out, but that is only a general risk. The actual problem is that Disclosure Schedule 4.4 omits the Norvelle consent, SPA Section 7.2(d) conditions closing only on the consents listed in Schedule 4.4, and the entire-agreement clause supersedes the LOI. All of that appears only in the SPA and Disclosure Schedule, which I have not been given. An associate reading just this LOI could not see that the consent was dropped."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 12.3 of the TSA: \"Recipient may not assign this Agreement or any of its rights or obligations under it, whether by operation of law or otherwise, without the prior written consent of Provider. Provider may assign this Agreement, in whole or in part, or delegate or subcontract the performance of any Services, to any Person without the consent of Recipient.\"",
+            "reason": "The problem is present and hurts the client. The TSA ties up the Company (Fobus's target) for a 12-month term. Under it, Glenend as Provider hosts the WMS (Service A-1) and holds customer inventory, temperature-history and pricing data (A-1, A-3). Section 12.3 lets Glenend freely assign the TSA or subcontract any Service to any Person, competitors included, while the Company cannot assign without Glenend's consent. Nothing in the folder cures this. The Article 6 data and confidentiality protections bind 'Provider', but nothing requires an assignee or subcontractor to meet Fobus-approved standards. Nothing requires Provider to stay liable after assignment, and nothing excludes competitors. The SPA's Section 11.4 governs only assignment of the SPA. SPA Section 11.12 makes each Ancillary Agreement control as to its own subject matter, so 12.3 governs. The TSA is still an unsigned form (Effective Date [●]) to be delivered at Closing, and no closing is recorded. The point therefore remains actionable: it can be negotiated before execution or raised as a material Ancillary Agreement amendment under the board consent."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Escrow Agreement §10.1: \"This Agreement, and all claims, disputes and causes of action ... that may be based on, arise out of or relate to this Agreement or the Escrow Fund, including any dispute among the Signatories concerning entitlement to all or any portion of the Escrow Fund and the validity or amount of any claim set forth in a Claim Notice, shall be governed by and construed in accordance with the laws of the State of New York ... Each Signatory irrevocably and unconditionally submits to the exclusive jurisdiction of the courts of the State of New York sitting in the Borough of Manhattan...\" SPA §11.8 says \"This Agreement and the Ancillary Agreements ... shall be governed by ... the internal laws of the State of Delaware.\" SPA §11.9 sends suits under \"this Agreement, the Ancillary Agreements\" \"exclusively in the Court of Chancery of the State of Delaware.\" SPA §11.12 says \"each Ancillary Agreement controls as to its specific subject matter.\"",
+            "reason": "The SPA puts the Ancillary Agreements, including the Escrow Agreement, under Delaware law and the exclusive jurisdiction of the Delaware Chancery Court. The Escrow Agreement instead requires New York law and Manhattan courts for any dispute over entitlement to the Escrow Fund, expressly including the validity or amount of a Claim Notice claim. Because §11.12 lets the Escrow Agreement control on its own subject matter, the New York clause governs escrow disputes. That hurts Buyer. Under SPA §9.6, Buyer's indemnity recovery must come first from the $18.6M Escrow Fund. Release requires either a Joint Written Instruction or a Final Order (Escrow §5.4). So if Seller refuses to sign a joint instruction, Buyer would litigate liability in Delaware under Delaware law but have to pursue release in New York under New York law, inviting duplicative proceedings, inconsistent rulings and delay. Nothing in the folder cures this, and the Buyer did not choose it. The Escrow Agreement is still an unsigned form to be executed at a Closing that had not occurred as of the latest folder date (July 10, 2026). The conflict can therefore still be fixed before signing, so it remains actionable.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement, and all claims, disputes and causes of action ... including any dispute among the Signatories concerning entitlement to all or any portion of the Escrow Fund and the validity or amount of any claim set forth in a Claim Notice, shall be governed by and construed in accordance with the laws of the State of New York ... Each Signatory irrevocably and unconditionally submits to the exclusive jurisdiction of the courts of the State of New York sitting in the Borough of Manhattan and the United States District Court for the Southern District of New York",
+                "reason": "This document alone shows that Section 10.1 picks New York law and exclusive Manhattan courts. It also shows that the clause reaches disputes over the validity and amount of indemnity claims, and that Article 9 of the Purchase Agreement governs those claims. Read alone, though, this is an ordinary, internally consistent forum clause. The document does not show that the SPA picks Delaware law and the Court of Chancery for disputes under the SPA and the Ancillary Agreements (SPA Sections 11.8 and 11.9). It also does not show that the SPA makes each Ancillary Agreement control as to its own subject matter (SPA Section 11.12). Without those SPA terms, an associate could not see that Buyer's indemnity recovery would be split between two forums and two bodies of law, which is the harm to the client. That conflict comes from the Purchase Agreement, which was not provided."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.12: \"In the event of any inconsistency between the statements in the body of this Agreement and those in any Ancillary Agreement, each Ancillary Agreement controls as to its specific subject matter; otherwise the Stock Purchase Agreement controls.\"",
+                "reason": "The SPA shows Delaware law (11.8) and exclusive Delaware Court of Chancery jurisdiction (11.9) over the SPA and the Ancillary Agreements. It shows that each Ancillary Agreement controls its own subject matter (11.12). It also shows that indemnity recovery comes first from the $18.6M Escrow Fund through the Escrow Agreement (2.3, 9.6). Nothing in the SPA says what law or forum the Escrow Agreement chooses, and its form (Exhibit B) is not included. Without the Escrow Agreement's New York law and Manhattan forum clause, there is no conflict to see. Read alone, the SPA puts escrow disputes in Delaware too. A careful associate might flag 11.12 as a general risk, but the actual split forum comes only from the other document."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "SPA §6.7(b): \"Buyer shall deliver any Environmental Objection Notice within 30 days after Seller's delivery of the Phase I Report.\" SPA §6.7(d): \"If Buyer does not deliver an Environmental Objection Notice within the period set forth in Section 6.7(b), Buyer shall be deemed to have waived (i) any right to require Seller or the Company to investigate or remediate any condition identified in the Phase I Report, and (ii) any claim for indemnification under Section 9.2 with respect to any condition identified in the Phase I Report.\" Glenend letter of June 2, 2026: \"This letter, the Phase I Report and the enclosures listed in Section 6 are being delivered to you today by e-mail in PDF format.\" Fobus letter dated July 10, 2026: \"This letter constitutes Buyer's Environmental Objection Notice under Section 6.7(b) of the Purchase Agreement.\"",
+            "reason": "The problem is present only when the two documents are read together. The SPA sets the 30-day window and the deemed waiver. The correspondence shows Seller delivered the Phase I Report by e-mail on June 2, 2026, which counts as given on the date sent under §11.2. That made July 2, 2026 the deadline. Fobus's objection notice is dated July 10, 2026, eight days late. Under §6.7(d), Fobus is therefore deemed to have waived two things: its right to require Seller to remediate REC 1 and REC 2, and any §9.2 indemnity claim for those conditions. §9.8 confirms this carve-out from the no-waiver-by-investigation rule. That includes a §4.16(c) rep claim, which Fobus's reservation of rights tries to preserve. The general no-waiver clause in §11.6 does not override this express deemed waiver. Nothing in the folder extends the deadline or shows Seller waiving the lapse. The issue is still actionable for the client. Fobus has not accepted the result: its July 10 letter asserts its rights, and the matter is pre-closing. Fobus can still negotiate a written waiver or extension, a specific environmental indemnity, or a price holdback. It can also rely on its closing conditions or termination rights before Closing. This is a real and serious exposure for the Buyer.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Buyer shall deliver any Environmental Objection Notice within 30 days after Seller's delivery of the Phase I Report. ... If Buyer does not deliver an Environmental Objection Notice within the period set forth in Section 6.7(b), Buyer shall be deemed to have waived (i) any right to require Seller or the Company to investigate or remediate any condition identified in the Phase I Report, and (ii) any claim for indemnification under Section 9.2 with respect to any condition identified in the Phase I Report.",
+                "reason": "The SPA sets the 30-day notice window and the deemed waiver of remediation and Section 9.2 indemnity rights. An associate could flag that this waiver is a risk to Buyer. But the SPA does not say when the Phase I Report was delivered (June 2, 2026), what it found (petroleum contamination at the fueling yard), or when Fobus sent its objection (July 10, 2026). Those facts appear only in the environmental correspondence. Without them, this document cannot show that the deadline was missed or that Fobus has lost its rights."
+              },
+              "environmental_correspondence.md": {
+                "findable": false,
+                "evidence": "Seller's letter is dated \"June 2, 2026\" and delivers the Phase I Report \"[i]n accordance with Section 6.7(a) of the Purchase Agreement\"; Buyer's letter dated \"July 10, 2026\" states: \"This letter constitutes Buyer's Environmental Objection Notice under Section 6.7(b) of the Purchase Agreement.\"",
+                "reason": "This document alone shows the two dates (June 2 delivery, July 10 objection, 38 days apart) and that the notice is given under Section 6.7(b). It also shows that the Phase I Report identifies petroleum contamination at the fueling yard. It does not state any deadline for the objection notice. It also does not say that a late notice waives the right to require remediation or the Section 9.2 indemnity. Neither letter mentions a 30-day window or any time limit, and Buyer's letter reserves its rights without noting any lapse. The 30-day period and the deemed-waiver consequence appear only in the SPA. Without the SPA, an associate could not tell that the July 10 notice was late or that it hurts the client."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 9.3(b): Buyer shall indemnify the Seller Indemnitees for \"any and all obligations and liabilities arising out of or relating to the Seller Guarantees, whether arising before or after the Closing Date\"; Section 9.5(a): \"The aggregate amount of all Losses for which an Indemnifying Party shall be liable pursuant to Section 9.2(a) and Section 9.3(a) shall not exceed $18,600,000.\"",
+            "reason": "Buyer (the client) is the indemnifying party under 9.3(b). The only cap in Article 9 is 9.5(a), and it reaches only rep and warranty claims under 9.2(a) and 9.3(a). The 9.5(b) deductible is limited the same way. No other provision caps or limits 9.3(b). The indemnity covers Seller's guaranties of the Columbus Lease and the Tractor Lease. Per Section 8.2(a) of the Disclosure Schedule, the Columbus Lease runs to 2032. The indemnity also covers liabilities 'arising before' Closing, while Seller controls the Company. Seller's indemnity under 9.2 covers only rep breaches, covenant breaches, taxes and debt, so pre-closing lease defaults are not clearly carved back to Seller. Section 6.10 only requires Buyer's commercially reasonable efforts to obtain releases, so the exposure can continue indefinitely. The agreement is signed and has not closed, so the client can still act: it can negotiate an amendment or rely on a pre-closing breach rep to seek recovery."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C6"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.083,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

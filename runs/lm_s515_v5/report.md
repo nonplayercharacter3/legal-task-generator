@@ -13,7 +13,7 @@ Backend: `claude_sdk`. Accepted **2 of 3** candidate matters.
 | rubric_trace | 2 | 2 | 0 | 0 |
 | rubric_tests | 2 | 2 | 0 | 0 |
 | decontamination | 2 | 2 | 0 | 0 |
-| solver_check | 2 | 0 | 0 | 2 |
+| solver_check | 2 | 2 | 0 | 0 |
 
 ## Difficulty
 
@@ -21,15 +21,16 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
+| qwen3-small | 2 | 0.00: 1, 0.33: 1 |
 
-**2 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+**1 accepted task(s) are marked unsolved (no attempt passed): check they are not broken.**
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
-| s515-m0001 | accepted (label pending) | train |  |  |
-| s515-m0002 | accepted (label pending) | train |  |  |
+| s515-m0001 | accepted | train | qwen3-small 0.33 |  |
+| s515-m0002 | accepted (unsolved) | train | qwen3-small 0.00 |  |
 | s515-m0003 | rejected at consistency |  |  | mismatches: [{"fact": "F8", "key": "MSA order of precedence", "filename": "steiveil_vaidex_master_services_agreement.md", "ledger": "DPA (as to Processing of Pe |
 
 ## Variety
@@ -51,7 +52,7 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 2 | 2659 | 283 | 0 |
 | issue_solo_verifier | 12 | 216176 | 5513 | 0 |
 | issue_verifier | 12 | 1014768 | 9816 | 0 |
-| judge | 24 | 46714 | 5270 | 18 |
+| judge | 41 | 183687 | 20724 | 21 |
 | ledger_writer | 4 | 21406 | 66573 | 0 |
 | rubric_writer | 2 | 16332 | 5387 | 0 |
-| solver | 53 | 56185 | 6395 | 0 |
+| solver | 321 | 7511242 | 333394 | 4 |

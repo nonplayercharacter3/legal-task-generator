@@ -14,7 +14,7 @@ Backend: `claude_sdk`. Accepted **2 of 3** candidate matters.
 | rubric_trace | 2 | 2 | 0 | 0 |
 | rubric_tests | 2 | 2 | 0 | 0 |
 | decontamination | 2 | 2 | 0 | 0 |
-| solver_check | 2 | 0 | 0 | 2 |
+| solver_check | 2 | 2 | 0 | 0 |
 
 ## Difficulty
 
@@ -22,16 +22,15 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
-
-**2 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+| qwen3-small | 2 | 0.33: 1, 0.67: 1 |
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
 | s152-m0001 | rejected at ledger_schema |  |  | errors: ["issue I3 contradicts F4 inside D1, the document that states it; a contradiction needs the fact stated in a different document, otherwise leave it out" |
-| s152-m0002 | accepted (label pending) | train |  |  |
-| s152-m0003 | accepted (label pending) | train |  |  |
+| s152-m0002 | accepted | train | qwen3-small 0.33 |  |
+| s152-m0003 | accepted | train | qwen3-small 0.67 |  |
 
 ## Variety
 
@@ -52,5 +51,6 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 2 | 2605 | 293 | 0 |
 | issue_solo_verifier | 12 | 206574 | 5310 | 0 |
 | issue_verifier | 10 | 902137 | 9098 | 0 |
-| judge | 6 | 44981 | 4595 | 0 |
+| judge | 15 | 134741 | 14235 | 0 |
 | rubric_writer | 2 | 14846 | 5282 | 0 |
+| solver | 388 | 10058415 | 331817 | 9 |

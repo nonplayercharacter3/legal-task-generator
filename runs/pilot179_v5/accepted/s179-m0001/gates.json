@@ -1,0 +1,182 @@
+{
+  "matter_id": "s179-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 6,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 9.3: \"Buyer shall indemnify and defend Seller and its Affiliates ... for, any and all Losses ... by reason of: ... (b) any Seller Guarantee Obligations\". Section 1.1: \"'Seller Guarantee Obligations' means all obligations and liabilities of Seller and its Affiliates under or in respect of the Seller Guarantees, whether arising before, on or after the Closing Date.\" Section 9.4(b): \"Buyer shall not be liable ... under Section 9.3(a) until ... exceeds the Basket ... Buyer's aggregate liability under Section 9.3(a) shall not exceed the Cap.\"",
+            "reason": "The problem is present and still actionable. Buyer, the client, gives the 9.3(b) indemnity. The definition expressly reaches guarantee obligations arising before the Closing Date, so it covers guarantee calls caused by concession-fee shortfalls and airline penalties from Seller's period of ownership. Section 9.4 applies the Basket and Cap only to 9.3(a), so 9.3(b) has no limit. Nothing in the SPA carves pre-Closing liabilities out of 9.3(b). Seller's indemnities do not fix this. Its representation-based indemnity under 9.2(a) (Sections 4.9(b) and 4.11) is subject to the Basket and Cap, and Section 9.7(b) limits recovery to set-off against the Seller Note. That recovery cannot fully offset an uncapped obligation running the other way. As a result, the client bears unlimited exposure for losses that belong to Seller. Closing is set for January 14, 2027 and has not occurred, so the provision can still be renegotiated."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA §9.7(b): \"Any Losses payable to a Buyer Indemnitee pursuant to Section 9.2(a), other than Losses arising from Fraud, breach of a Fundamental Representation or breach of Section 4.16 ... shall be satisfied by set-off against the then-outstanding principal of the Seller Note, and such set-off shall be the Buyer Indemnitees' sole source of recovery for such Losses.\" Seller Note §2.1: \"The entire outstanding principal amount of this Note ... shall be due and payable in full in a single installment on the date that is 12 months after the Issue Date (the \"Maturity Date\").\"",
+            "reason": "Buyer is the firm's client, and the problem lands on it. SPA §9.1 lets general representations survive 24 months after Closing. But §9.7(b) limits Buyer's recovery for general-rep claims under §9.2(a) to set-off against the then-outstanding principal of the Seller Note. Under Note §2.1, that principal is paid off in a single bullet 12 months after issuance. Once Buyer pays at maturity, nothing remains to set off against. Claims that arise in months 13–24 therefore have no recovery source, so the 24-month survival period works as roughly 12 months. Nothing in the documents fixes this. Note §4.3 lets Buyer withhold only for claims already described in a Set-Off Notice before a payment date, so it does not help with later claims. Nothing provides an escrow, a holdback or a fallback to direct payment under §9.7(a) for §9.2(a) claims. Note §9.2 makes it worse: a transferee of the Note takes it free of Buyer's set-off rights, so even during the first 12 months the recovery source can disappear. The deal has not closed yet (target January 14, 2027) and the Note is still in agreed form. Buyer can still raise the point, for example by extending the maturity, adding a holdback or allowing direct recovery once the Note is paid.",
+            "alone": {
+              "stock_purchase_agreement_berul_sogeth.md": {
+                "findable": false,
+                "evidence": "Section 9.7(b): \"Any Losses payable to a Buyer Indemnitee pursuant to Section 9.2(a) ... shall be satisfied by set-off against the then-outstanding principal of the Seller Note, and such set-off shall be the Buyer Indemnitees' sole source of recovery for such Losses.\"",
+                "reason": "The SPA alone shows three things. General representations survive 24 months (Section 9.1). Set-off against the 'then-outstanding' Note principal is Buyer's sole recovery for Section 9.2(a) claims (Section 9.7(b)). The Note is $6,500,000, which is more than the $4,900,000 Cap. The phrase 'then-outstanding' hints that the recovery pool could shrink, but the SPA never states the Note's maturity date or payment schedule. Section 11.11 also says the Note controls on matters it expressly addresses. The fact that creates the problem is that full principal is repaid at month 12, leaving nothing to set off against for claims in months 13–24. That fact comes only from Seller Note Section 2.1, which is not in this document. Without it, an associate could only raise a general question about how long the Note stays outstanding, not identify the actual 12-month gap that hurts Buyer."
+              },
+              "seller_note_agreed_form.md": {
+                "findable": false,
+                "evidence": "Section 2.1: \"The entire outstanding principal amount of this Note ... shall be due and payable in full in a single installment on the date that is 12 months after the Issue Date (the \"Maturity Date\").\"",
+                "reason": "The Note alone shows a 12-month bullet maturity and a Maker set-off right tied to SPA Section 9.7(b) (Section 4.1). It does not show the two SPA terms that create the problem. First, it does not say general representations survive 24 months under SPA Section 9.1. Second, it does not say set-off against the Note is the Buyer Indemnitees' sole source of recovery for Section 9.2(a) claims. In fact, Section 4.4 limits Losses recoverable \"whether by set-off hereunder or otherwise,\" which suggests other recovery routes may exist. The Cap amount is also not stated. Without the SPA, an associate could not tell that repaying the Note at month 12 leaves claims in months 13 through 24 with no recovery source, so the harm to the client is not visible from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "SPA §1.1: \"'Indebtedness' means, without duplication and for all purposes of this Agreement, all obligations of the Company in respect of: ... (e) all accounts payable that are more than 60 days past their invoice date; (f) all accrued but unpaid Taxes of the Company for any Pre-Closing Tax Period, whether or not then due and payable...\" Seller Note §1.1: \"Capitalized terms used but not defined in this Note have the respective meanings given to them in the Purchase Agreement.\" Seller Note §6.1(c): \"Maker or any Subsidiary fails to pay when due ... any Indebtedness in an aggregate amount exceeding $250,000.\"",
+            "reason": "This is not a case of a definition scoped to one document leaking into another. The Note does not define 'Indebtedness', and its §1.1 expressly imports the SPA meaning. That meaning is drafted as 'obligations of the Company', and the Company becomes Maker's Subsidiary at Closing. So the price-protective breadth that helps Buyer under the SPA becomes, inside the Note, a low-threshold cross-default against Berul, the Maker and our client. Ordinary trade payables more than 60 days old totalling over $250,000 would count as an unpaid 'Indebtedness'. That would be an immediate Event of Default with no cure period and no notice. It would let Seller accelerate the $6.5M Note under §6.2(a), charge the Default Rate (6% plus 4%) under §6.2(c), and recover costs of collection under §10.3. Nothing in either document narrows the term for Note purposes. The email thread confirms the execution version will follow the agreed form with no other changes. Closing is set for January 14, 2027, and the folder's latest date is December 22, 2026. The Note has not yet been issued, so the client can still raise the point and seek a Note-specific definition (for example, borrowed money only), a higher threshold, or a grace period.",
+            "alone": {
+              "stock_purchase_agreement_berul_sogeth.md": {
+                "findable": false,
+                "evidence": "\"Indebtedness\" means, without duplication and for all purposes of this Agreement, all obligations of the Company in respect of: ... (e) all accounts payable that are more than 60 days past their invoice date; (f) all accrued but unpaid Taxes of the Company for any Pre-Closing Tax Period, whether or not then due and payable; ...",
+                "reason": "The SPA by itself shows that 'Indebtedness' is defined broadly. It includes payables more than 60 days past invoice and accrued Taxes. It also shows that Indebtedness is deducted from the Purchase Price, which helps Buyer. The SPA mentions a $6.5M subordinated Seller Note, attaches only a 'Form of Seller Note' exhibit title with no text, and says in Section 11.11 that the Note controls on matters it expressly addresses. What the SPA does not show is the harm. Nothing in it says the Note picks up SPA defined terms. Nothing in it contains a cross-default triggered by failure to pay 'any Indebtedness' over $250,000. Nothing in it covers acceleration or default interest. Under the SPA alone, the broad definition only works in Buyer's favor. The cross-default exposure depends entirely on the Note's terms in Sections 1.1, 6.1(c) and 6.2, which this document does not contain."
+              },
+              "seller_note_agreed_form.md": {
+                "findable": false,
+                "evidence": "\"(c) *Cross-Default.* Maker or any Subsidiary fails to pay when due, whether at scheduled maturity, upon required prepayment, by acceleration, on demand or otherwise, any Indebtedness in an aggregate amount exceeding $250,000;\" and Section 1.1: \"Capitalized terms used but not defined in this Note have the respective meanings given to them in the Purchase Agreement.\"",
+                "reason": "The Note alone shows that 'Indebtedness' is not defined in the Note. It also shows that, under Section 1.1, the term takes whatever meaning the SPA gives it, and that Section 6.1(c) triggers acceleration and Default Rate interest above a fairly low $250,000 threshold. What the Note does not show is the content of that SPA definition. Nothing in it says Indebtedness covers accounts payable more than 60 days past invoice or accrued but unpaid Taxes. Read alone, an associate would most likely take 'Indebtedness' in the ordinary sense of borrowed money, the kind of default the Note's own Senior Debt definition is aimed at, and would see a standard cross-default. The hair-trigger risk depends entirely on the broad SPA definition, so it cannot be identified from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Seller Note Section 9.1: \"Holder may sell, assign, pledge, participate or otherwise transfer this Note, in whole or in part, and any of its rights hereunder, to any Person without the consent of Maker, subject only to compliance with applicable securities Laws and the registration requirements of Section 9.3.\" Section 9.2: \"Any Person to whom this Note or any interest herein is transferred in accordance with Section 9.1 shall take this Note free of any right of set-off, counterclaim or defense of Maker arising under the Purchase Agreement...\"",
+            "reason": "The problem is present and it hurts Berul, which is the Maker.\n\n1. **The set-off can be stripped by a transfer.** Under SPA Section 9.7(b), set-off against the Seller Note is the Buyer Indemnitees' \"sole source of recovery\" for ordinary rep-and-warranty Losses under Section 9.2(a). Holder may transfer the Note to anyone without Berul's consent (Note 9.1). Any transferee then takes it free of set-off (Note 9.2).\n2. **What Berul would lose.** Berul would still owe the full $6.5M to the transferee. It would lose its main source of recovery for indemnity claims, and arguably its only one for general rep breaches, with the Cap of $4.9M and the Basket of $367,500 still applying. Note Section 3.6 makes payment absolute subject only to Article IV set-off.\n3. **The SPA does not cure it.**\n   - SPA Section 11.11 says the Seller Note controls on any matter it expressly addresses, and Note 9.2 expressly addresses transferee rights.\n   - SPA Section 11.5 restricts assignment of rights under the SPA only, not transfer of the Note.\n   - Note Section 4.1 acknowledges the set-off right but does not survive a transfer.\n4. **The confidentiality concern is real.** Note Section 5.2(a) requires quarterly financials with revenue broken out by airline customer, delivered to whoever is Holder. Nothing in the Note limits who can become Holder, including a competing caterer.\n5. **It is still actionable.** The email thread shows Berul's counsel intends to execute the agreed form unchanged at the January 14, 2027 Closing. As of the latest folder date (December 22, 2026), the Note has not been signed, so its terms can still be raised."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Seller Note Section 4.4: \"Losses arising under Section 9.2(a) of the Purchase Agreement that Maker may recover, whether by set-off hereunder or otherwise, other than Losses arising from Fraud, shall not exceed the Cap.\" SPA Section 11.11: \"this Agreement controls over the Ancillary Documents, except that the Seller Note controls with respect to any matter it expressly addresses.\" SPA Section 9.4(c): \"The Cap shall not apply to Losses arising from Fraud, breach of a Fundamental Representation or breach of Section 4.16 (Food Safety; FDA and FAA Compliance).\"",
+            "reason": "The problem is present and hurts the client. Berul is the indemnified Buyer under SPA 9.2(a), and Seller is the indemnitor. SPA 9.4(c) leaves Fundamental Representation and Section 4.16 food-safety claims uncapped. Note 4.4 reaches all 9.2(a) Losses and excepts only Fraud. It covers recovery \"by set-off hereunder or otherwise,\" so it is not limited to set-off. Because it expressly addresses this recovery, SPA 11.11 makes the Note control. That caps Buyer's Fundamental Rep, Tax and food-safety claims at $4,900,000. Those are the highest-exposure claims in an airline catering deal. The Note has not been executed: Lena's December 16 email confirms the agreed form will be signed unchanged at the January 14, 2027 closing. Buyer can still negotiate a conforming change to Note 4.4 before signing, so the issue remains actionable.",
+            "alone": {
+              "stock_purchase_agreement_berul_sogeth.md": {
+                "findable": false,
+                "evidence": "Section 11.11: \"In the event of any conflict or inconsistency between the provisions of this Agreement and the provisions of any Ancillary Document, this Agreement controls over the Ancillary Documents, except that the Seller Note controls with respect to any matter it expressly addresses.\" Section 9.4(c): \"The Cap shall not apply to Losses arising from Fraud, breach of a Fundamental Representation or breach of Section 4.16 (Food Safety; FDA and FAA Compliance).\"",
+                "reason": "Read alone, the SPA favors Buyer. Section 9.4(c) uncaps Fraud, Fundamental Representation and Section 4.16 claims, and Section 9.7(b) lets Buyer collect those claims directly from Seller. Section 11.11 does give the Seller Note priority on any matter it expressly addresses, which an associate might flag as a general drafting risk. But the SPA does not show that the Note actually addresses recovery limits. The harm depends entirely on Note Section 4.4, which caps all Section 9.2(a) Losses except Fraud at $4,900,000, and that text is not in this document. Without it, the associate cannot see that the carve-outs are overridden or that Buyer is hurt."
+              },
+              "seller_note_agreed_form.md": {
+                "findable": false,
+                "evidence": "Losses arising under Section 9.2(a) of the Purchase Agreement that Maker may recover, whether by set-off hereunder or otherwise, other than Losses arising from Fraud, shall not exceed the Cap.",
+                "reason": "On its face, Section 4.4 limits all of Maker's recovery for Section 9.2(a) Losses to the Cap, 'by set-off hereunder or otherwise', and excludes only Fraud. A careful associate might notice that this clause reaches beyond the Note and that Fraud is the only exception. The Note alone does not show the problem. It does not say what Section 9.2(a) covers, the Cap's amount ($4,900,000), or that SPA Section 9.4(c) also carves out Fundamental Representations and the Section 4.16 food-safety breaches. It also does not show that SPA Section 11.11 makes the Seller Note control on matters it expressly addresses. Without those SPA terms, Section 4.4 reads as a plain restatement of the SPA cap. Seeing that it strips the client's uncapped claims for Fundamental Representations and food safety requires the SPA."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Key Employee Agreement §9.2: \"If a Sale of the Company occurs without Executive's prior written consent, Executive may resign Executive's employment for Good Reason by written notice to the Company given at any time within one hundred eighty (180) days after the date on which the Sale of the Company occurs. ... With effect from the resignation date, the covenants in Section 7 shall cease to apply to Executive.\" Schedule 4.5, Part A lists only the consents of Lakeshore Regional Airways, Tamarack Air Corporation and Northfield Connection Airlines.",
+            "reason": "The problem is present and the client can still act on it.\n\n- **Trigger.** Section 9.1 defines a Sale of the Company as Sogeth ceasing to own a majority of the voting stock. The SPA transfers all of the Shares to Berul, so Closing triggers Rusk's right to resign without notice or cure.\n- **Exposure.** If she resigns, the Company (owned by the client after Closing) owes her a lump sum of 18 months' Base Salary plus the $120,000 Retention Bonus. Her 12-month non-compete and non-solicit covenants also fall away.\n- **Who she is.** Rusk is the Director of Flight Kitchen Operations. She is also one of the three Knowledge persons and the principal operational contact for the airline customers.\n- **Gap in the SPA.** Schedule 4.5 does not list her consent. Section 6.5 obliges Seller to pursue only the scheduled consents, and Section 7.2(c) makes only those consents a closing condition. The closing tracker in the email thread confirms that consent letters went only to the Schedule 4.5 counterparties.\n- **Indemnity is unlikely to help.** Her agreement is disclosed on Schedule 4.9(a) Part G and Schedule 4.12(a). That disclosure, together with Section 11.4 and the argument that her consent is not 'required' for the transaction, makes a Section 9.2(a) indemnity claim doubtful. Any recovery would also be limited by the Basket and set-off.\n- **Still actionable.** Closing has not happened. The target date is January 14, 2027 and the folder runs to December 22, 2026. Berul can still require that Rusk's consent or waiver be obtained and added as a closing condition, or negotiate a special indemnity or price protection.",
+            "alone": {
+              "key_employee_agreement_rusk_2022.md": {
+                "findable": false,
+                "evidence": "If a Sale of the Company occurs without Executive's prior written consent, Executive may resign Executive's employment for Good Reason by written notice to the Company given at any time within one hundred eighty (180) days after the date on which the Sale of the Company occurs. ... With effect from the resignation date, the covenants in Section 7 shall cease to apply to Executive.",
+                "reason": "On its own, the agreement shows the change-of-control right. If Sogeth stops holding a majority without Rusk's prior written consent, she can resign within 180 days, receive 18 months' Base Salary plus the Retention Bonus, and be released from the non-compete and non-solicit. That makes it a risk worth flagging. The document does not show that the deal triggers the clause: nothing in it says Berul is buying Pellridge's stock from Sogeth. It also does not show the actual defect, which is that Rusk's consent is missing from Schedule 4.5, is not among the consents Seller must pursue under SPA Section 6.5, and is not a closing condition under Section 7.2(c). Those facts come only from the SPA and its Disclosure Schedule. Read alone, the agreement shows a consent right but not that it was overlooked in the deal documents."
+              },
+              "seller_disclosure_schedules.md": {
+                "findable": false,
+                "evidence": "Key Employee Agreement dated June 1, 2022 between the Company and Delphine Rusk | Director of Flight Kitchen Operations | 4.9.16",
+                "reason": "On its own, the schedules show that the Rusk Key Employee Agreement exists and that Schedule 4.5 lists only three airline customer consents. Nothing in this document reveals that the agreement contains a change-of-control consent right, a Good Reason resignation right, severance, or termination of the non-compete. Those terms come only from the Key Employee Agreement itself. The document also does not show that SPA Sections 7.2(c) and 6.5 limit the closing condition and Seller's efforts to the scheduled consents. An associate reading only this document would see no missing consent."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F4, which only issue I2 uses: a memo that misses I2 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.083,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

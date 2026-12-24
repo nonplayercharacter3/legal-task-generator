@@ -114,7 +114,7 @@ def cmd_export(args: argparse.Namespace) -> int:
         print("--min-pass and --max-pass select a band of one model's labels: add --model", file=sys.stderr)
         return 2
     res = export(args.runs, args.out, args.model, args.min_pass, args.max_pass, args.include_unsolved, args.include_held,
-                 args.include_pending, ratios)
+                 args.include_pending, ratios, args.format)
     for tid, paths in res["duplicates"].items():
         print(f"duplicate task id {tid}, kept neither: {', '.join(paths)}", file=sys.stderr)
     sk = res["skipped"]
@@ -164,6 +164,8 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--include-held", action="store_true", help="also export tasks a person put on hold (task.json `hold`)")
     e.add_argument("--include-pending", action="store_true", help="also export tasks waiting for `ltg label` (no label, no leak probe yet)")
     e.add_argument("--ratios", metavar="TRAIN,DEV,TEST", help="re-assign every task's split from its matter id, e.g. 0.7,0.15,0.15 (default: the split stored at acceptance)")
+    e.add_argument("--format", choices=("plain", "solver"), default="plain",
+                   help="user turn: plain = instruction plus every document in one block; solver = the agentic solver's memo prompt after reading every page, the prompt `ltg label` grades")
     e.set_defaults(func=cmd_export)
 
     args = p.parse_args(argv)

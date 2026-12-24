@@ -1,0 +1,249 @@
+{
+  "matter_id": "s167-m0001",
+  "summary": "Luloul Shipping Lines, LLC (client, Customer) buys marine cylinder and system lubricants for its container fleet from Steites Marine Lubricants, Inc. (Supplier) under a Delaware-law Supply Agreement dated December 1, 2025. Steites Energy Holdings, Inc. guarantees Supplier's obligations. The folder also holds a Data Processing Addendum covering fleet telemetry and crew contact data, a Side Letter dated June 10, 2026, a Quality Agreement, a Statement of Work for port supply and vessel onboarding, a mutual NDA and Supplier's certificate of insurance.\n\nFive problems are planted:\n- The uncapped engine-damage carve-out uses \"Off-Spec Product\", which the Supply Agreement imports from the Quality Agreement. There the term is limited to delivery-time sample failures, so latent contamination damage falls back under the cap.\n- Customer's Price Lock election window runs 90 days from the Commercial Operations Date set in the SOW. It closed on May 3, 2026, but the Side Letter records the notice as delivered May 20, 2026, and Customer disputes that it was late.\n- The Supply Agreement auto-renews for five-year Renewal Terms unless notice is given in a 10-day Opt-Out Window.\n- The Parent Guaranty picks New York law and exclusive Manhattan courts, against the Supply Agreement's Delaware law and Wilmington forum.\n- Supplier may assign the Supply Agreement freely, while Customer needs consent.",
+  "parties": [
+    {
+      "id": "P1",
+      "name": "Luloul Shipping Lines, LLC",
+      "role": "Customer / buyer of marine lubricants (firm's client)"
+    },
+    {
+      "id": "P2",
+      "name": "Steites Marine Lubricants, Inc.",
+      "role": "Supplier of marine lubricants"
+    },
+    {
+      "id": "P3",
+      "name": "Steites Energy Holdings, Inc.",
+      "role": "Parent of Supplier and guarantor under the Parent Guaranty"
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "key": "Supply Agreement Effective Date",
+      "value": "December 1, 2025",
+      "doc": "D1",
+      "section": "Preamble"
+    },
+    {
+      "id": "F2",
+      "key": "Supply Agreement Initial Term",
+      "value": "three years from the Supply Agreement Effective Date",
+      "doc": "D1",
+      "section": "2.1"
+    },
+    {
+      "id": "F3",
+      "key": "Supply Agreement governing law",
+      "value": "laws of the State of Delaware",
+      "doc": "D1",
+      "section": "18.1"
+    },
+    {
+      "id": "F4",
+      "key": "Supply Agreement forum",
+      "value": "state or federal courts located in Wilmington, Delaware (exclusive)",
+      "doc": "D1",
+      "section": "18.2"
+    },
+    {
+      "id": "F5",
+      "key": "Order of precedence",
+      "value": "Supply Agreement, then Quality Agreement, then Data Processing Addendum, then Statement of Work",
+      "doc": "D1",
+      "section": "1.3"
+    },
+    {
+      "id": "F6",
+      "key": "Commercial Operations Date",
+      "value": "February 2, 2026",
+      "doc": "D6",
+      "section": "3.1"
+    },
+    {
+      "id": "F7",
+      "key": "Price Lock Notice window",
+      "value": "within 90 days after the Commercial Operations Date",
+      "doc": "D1",
+      "section": "6.3"
+    },
+    {
+      "id": "F8",
+      "key": "Supply Agreement liability cap",
+      "value": "fees paid by Customer in the 12 months preceding the claim",
+      "doc": "D1",
+      "section": "12.2"
+    },
+    {
+      "id": "F9",
+      "key": "Price Lock Notice delivery date",
+      "value": "May 20, 2026",
+      "doc": "D4",
+      "section": "Recital B"
+    },
+    {
+      "id": "F10",
+      "key": "Side Letter date",
+      "value": "June 10, 2026",
+      "doc": "D4",
+      "section": "Date line"
+    }
+  ],
+  "documents": [
+    {
+      "id": "D1",
+      "filename": "supply_agreement.md",
+      "kind": "supply agreement",
+      "distractor": false,
+      "precedent": "sample_supply_agreement"
+    },
+    {
+      "id": "D2",
+      "filename": "data_processing_addendum.md",
+      "kind": "data processing addendum",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D3",
+      "filename": "parent_guaranty.md",
+      "kind": "parent guaranty",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D4",
+      "filename": "side_letter.md",
+      "kind": "side letter",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D5",
+      "filename": "quality_agreement.md",
+      "kind": "quality agreement",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D6",
+      "filename": "statement_of_work.md",
+      "kind": "statement of work",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D7",
+      "filename": "mutual_nda.md",
+      "kind": "mutual NDA",
+      "distractor": true,
+      "precedent": null
+    },
+    {
+      "id": "D8",
+      "filename": "certificate_of_insurance.md",
+      "kind": "certificate of insurance",
+      "distractor": true,
+      "precedent": null
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "type": "defined_term_inconsistency",
+      "label": "defined term inconsistency",
+      "description": "Supply Agreement Section 12.3 removes the Section 12.2 liability cap for engine damage caused by Off-Spec Product. The Supply Agreement does not define \"Off-Spec Product\", and Section 1.2 says undefined capitalized terms take their Quality Agreement meanings. Quality Agreement Section 1.1 defines \"Off-Spec Product\" as a Lot whose Delivery Sample, tested before the vessel departs the bunkering port, fails the Specifications. Each provision reads as ordinary drafting on its own. Read together, the uncapped carve-out reaches only product caught failing at delivery. Engine damage from latent contamination or degradation found after departure, the usual way lubricant engine damage arises, falls back under the cap of 12 months' fees. The Supply Agreement's broader \"Nonconforming Product\" definition in Section 1.1 is used in the warranty but not in the carve-out. The order of precedence (Section 1.3) does not help: the Supply Agreement itself adopts the Quality Agreement definition, so there is no conflict for it to resolve.",
+      "doc": "D1",
+      "section": "12.3",
+      "detect_terms": [
+        "engine damage caused by Off-Spec Product"
+      ],
+      "expected_finding": "Because Supply Agreement Section 1.2 imports the Quality Agreement's definition of Off-Spec Product, which is limited to failures shown by the Delivery Sample before the vessel leaves port, the Section 12.3 uncapped engine-damage carve-out does not reach latent-defect engine damage, which stays subject to the 12-month-fees cap; the carve-out should be redrafted to use \"Nonconforming Product\" or a definition covering defects discovered after delivery.",
+      "contradicts": null,
+      "doc2": "D5",
+      "section2": "1.1",
+      "detect_terms2": [
+        "Delivery Sample",
+        "before the vessel departs the bunkering port"
+      ]
+    },
+    {
+      "id": "I2",
+      "type": "expired_notice_window",
+      "label": "expired notice window",
+      "description": "Supply Agreement Section 6.3 lets Customer fix pricing at the Benchmark Price for the rest of the Initial Term by a Price Lock Notice given within ninety (90) days after the Commercial Operations Date. Section 1.1 defines that date as the date specified in the Statement of Work. Statement of Work Section 3.1 sets the Commercial Operations Date at February 2, 2026, so the window closed on May 3, 2026. Recital B of the Side Letter dated June 10, 2026 records that Customer delivered its Price Lock Notice on May 20, 2026, 17 days late. The Side Letter also states that Customer maintains the notice is effective and that Supplier has not accepted it, with all rights reserved. Neither the Supply Agreement nor the SOW shows the problem alone. Customer has not accepted floating pricing in any document, so the point remains open for action.",
+      "doc": "D1",
+      "section": "6.3",
+      "detect_terms": [
+        "Price Lock Notice",
+        "within ninety (90) days after the Commercial Operations Date"
+      ],
+      "expected_finding": "The Price Lock window under Supply Agreement Section 6.3 closed on May 3, 2026 (90 days after the February 2, 2026 Commercial Operations Date in the SOW), so the May 20, 2026 Price Lock Notice recorded in the June 10, 2026 Side Letter was untimely and Customer, which disputes the point, risks floating Benchmark pricing for the rest of the Initial Term unless it obtains Supplier's written waiver or an amendment confirming the price lock.",
+      "contradicts": null,
+      "doc2": "D6",
+      "section2": "3.1",
+      "detect_terms2": [
+        "February 2, 2026"
+      ]
+    },
+    {
+      "id": "I3",
+      "type": "auto_renewal",
+      "label": "automatic renewal",
+      "description": "Supply Agreement Section 2.2 provides that after the three-year Initial Term the Agreement shall renew automatically for successive Renewal Terms unless a party gives non-renewal notice during the Opt-Out Window. Section 1.1 defines \"Renewal Term\" as five (5) years. It defines \"Opt-Out Window\" as the ten (10) day period beginning 130 days before the end of the then-current term. The renewal clause looks routine until it is read with these definitions. Together they lock Customer into a five-year extension, longer than the original term and on Supplier's then-current pricing, unless it acts within 10 days. For the Initial Term ending November 30, 2028, that window runs from July 23 to August 1, 2028.",
+      "doc": "D1",
+      "section": "2.2",
+      "detect_terms": [
+        "renew automatically",
+        "five (5) years",
+        "ten (10) day period"
+      ],
+      "expected_finding": "Supply Agreement Section 2.2, read with the Section 1.1 definitions, renews the Agreement automatically for five-year Renewal Terms unless Customer gives notice within a 10-day Opt-Out Window (July 23 to August 1, 2028 for the Initial Term), so Customer should negotiate shorter renewal terms and a longer opt-out period and docket the window.",
+      "contradicts": null,
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    },
+    {
+      "id": "I4",
+      "type": "governing_law_mismatch",
+      "label": "governing law mismatch",
+      "description": "Parent Guaranty Section 10 states that the guaranty is governed by the laws of the State of New York. It submits all disputes to the exclusive jurisdiction of the state and federal courts in the Borough of Manhattan. Supply Agreement Sections 18.1 and 18.2 choose Delaware law and the exclusive jurisdiction of the courts in Wilmington, Delaware. Each clause is ordinary on its own. Read together, Customer cannot bring Supplier and the Guarantor into one proceeding. It faces parallel suits under two bodies of law, with a risk of inconsistent findings on the underlying Supplier liability that the guaranty secures. The Supply Agreement's order of precedence (Section 1.3) covers only the Supply Agreement, Quality Agreement, DPA and SOW. It does not reach the Guaranty, a separate instrument with the Guarantor, so nothing in the folder reconciles the two.",
+      "doc": "D3",
+      "section": "10",
+      "detect_terms": [
+        "laws of the State of New York",
+        "Borough of Manhattan"
+      ],
+      "expected_finding": "The Parent Guaranty's New York law and exclusive Manhattan forum conflict with the Supply Agreement's Delaware law and exclusive Wilmington forum, and the Section 1.3 precedence clause does not reach the Guaranty, so Customer would have to pursue Supplier and Guarantor in separate fora under different laws; the Guaranty should be conformed to Delaware law and forum or allow joinder in the Supply Agreement forum.",
+      "contradicts": [
+        "F3",
+        "F4"
+      ],
+      "doc2": "D1",
+      "section2": "18.1",
+      "detect_terms2": [
+        "laws of the State of Delaware",
+        "Wilmington, Delaware"
+      ]
+    },
+    {
+      "id": "I5",
+      "type": "missing_assignment_restriction",
+      "label": "unrestricted assignment",
+      "description": "Supply Agreement Section 16.2 provides that Supplier may assign this Agreement, in whole or in part, to any person without the consent of Customer, including by merger, change of control or sale of assets. Customer may not assign without Supplier's prior written consent. Supplier could therefore transfer the supply relationship to a party controlled by one of Customer's competitors, or to a financially weaker assignee. That assignee would also receive the fleet telemetry and consumption data Supplier processes under the Data Processing Addendum. Nothing in the DPA, the Side Letter or any other document limits Supplier's assignment right.",
+      "doc": "D1",
+      "section": "16.2",
+      "detect_terms": [
+        "Supplier may assign this Agreement",
+        "without the consent of Customer"
+      ],
+      "expected_finding": "Supply Agreement Section 16.2 lets Supplier assign freely, including to a Customer competitor or a weaker assignee that would receive Customer's fleet data, while Customer needs consent, so the clause should be made mutual, requiring Customer's consent for any Supplier assignment, with competitor exclusions and continuation of the Parent Guaranty.",
+      "contradicts": null,
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    }
+  ]
+}
