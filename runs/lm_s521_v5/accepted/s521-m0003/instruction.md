@@ -1,0 +1,1 @@
+We act for Proseisk Technical Fabrics, Inc., the buyer and maker of the Seller Note in its asset purchase from Reipaix Industrial Weaving LLC. Before we finalize, please review all ten documents in the folder and send me a memo listing each issue you find, where it appears (document and section), why it matters for Proseisk, and your recommended fix.

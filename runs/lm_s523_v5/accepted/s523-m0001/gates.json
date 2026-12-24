@@ -1,0 +1,164 @@
+{
+  "matter_id": "s523-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "DPA §10.1: \"Each party's total aggregate liability arising out of or in connection with this Addendum, whether in contract, tort (including negligence), breach of statutory duty or otherwise, shall not exceed the amount set out in Section 11.1 of the Agreement.\" Agreement §11.3(b): \"Sections 11.1 and 11.2 do not apply to: ... (b) a party's breach of its Data Protection Obligations;\" Agreement §16.2(a): \"with respect to the processing of Personal Data or liability therefor, the DPA shall prevail.\"",
+            "reason": "Under the Agreement, Mabind's breach of its obligations under the DPA (\"Data Protection Obligations\") is carved out of the 12-month-fees cap in §11.1. Agreement §8.1 excludes Personal Data from Confidential Information, so the confidentiality carve-out in §11.3(a) does not cover a personal data breach. The DPA, signed later, caps all liability \"in connection with this Addendum\" at the §11.1 amount. It does not preserve the §11.3 exceptions. The order-of-precedence clause in §16.2(a) makes the DPA prevail on liability for processing Personal Data. Read together, Mabind's uncapped exposure for breaching data protection duties becomes capped at 12 months' fees. Mabind is the processor and bears the security and incident obligations, so the cap hurts Trasur, which would bear losses from a breach of its technicians' and badge-access data. Nothing in the folder cures this. DPA §13.1 says the Agreement remains in force \"except as expressly provided in this Addendum,\" which reinforces the override. The problem is ongoing and actionable: the DPA is in force, and the parties are still negotiating the Kestrune sub-processor dispute, so Trasur can seek an amendment.",
+            "alone": {
+              "flowmind_data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "10.1 Limitation. Each party's total aggregate liability arising out of or in connection with this Addendum, whether in contract, tort (including negligence), breach of statutory duty or otherwise, shall not exceed the amount set out in Section 11.1 of the Agreement.",
+                "reason": "Read alone, the DPA only shows that liability under the Addendum is capped by reference to Agreement §11.1. It does not state the cap amount. It does not show that Agreement §11.3(b) uncaps breaches of Data Protection Obligations, that §8.1 excludes Personal Data from Confidential Information, or that §16.2 makes the DPA prevail on liability for processing. Without the Agreement, the clause looks like an ordinary cross-reference to the master cap. The conflict that cuts back an uncapped data-breach remedy, and so hurts Trasur, cannot be seen from this document."
+              },
+              "flowmind_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "16.2 ... (a) with respect to the processing of Personal Data or liability therefor, the DPA shall prevail",
+                "reason": "On its own, the License Agreement looks favorable to Trasur. §11.3(b) removes breaches of Data Protection Obligations from the 12-month-fee cap. §8.1 keeps Personal Data out of Confidential Information. §16.2(a) lets the DPA prevail on liability for Personal Data processing. A careful associate could see that §16.2(a) leaves a door open for the DPA to override the carve-out and might flag it as a drafting risk. Nothing in this document shows that the DPA actually caps liability. The harm to Trasur, that DPA §10.1 caps aggregate liability at the §11.1 amount and so overrides §11.3(b), exists only in the DPA, which is not provided. Read alone, the Agreement suggests Mabind's data-breach liability is uncapped."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Agreement §9.4: \"Licensee may object to the new Sub-processor on reasonable data-protection grounds by written notice to Licensor within fifteen (15) days after Licensor's written notice of a new Sub-processor. Any new Sub-processor to which Licensee does not object in writing within that period shall be deemed approved.\" DPA Recital C: \"Licensor notified Licensee on April 1, 2026 of its intention to engage Kestrune Cloud Services, Inc. ... Licensee objected to the engagement of Kestrune by letter dated May 4, 2026. The parties enter into this Addendum without prejudice to that objection and to each party's position on it, which remain under discussion between the parties.\"",
+            "reason": "Reading the two documents together, Mabind's notice of Kestrune was dated April 1, 2026, so the 15-day objection window under §9.4 closed on April 16, 2026. Trasur did not object until May 4, 2026, 33 days after notice. Under §9.4, a Sub-processor not objected to in time is deemed approved, and only a timely objection starts the 30-day discussion that leads to Trasur's right to terminate the affected Licensed Sites. DPA §5.2 sends sub-processor changes back to §9.4, so the DPA does not reset or extend the deadline. This gives Mabind a strong argument that Kestrune is deemed approved and that Trasur has lost its termination right, which is a real risk to the client. The point is still actionable. The folder shows no acceptance by Trasur: Recital C preserves the objection and each party's position \"without prejudice\" and says they \"remain under discussion,\" and DPA Annex 3 lists Kestrune as \"Disputed; not approved by Licensee.\" The client should therefore evaluate how to defend its late objection (e.g., the without-prejudice reservation, waiver or estoppel arguments) or negotiate a resolution.",
+            "alone": {
+              "flowmind_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Licensee may object to the new Sub-processor on reasonable data-protection grounds by written notice to Licensor within fifteen (15) days after Licensor's written notice of a new Sub-processor. Any new Sub-processor to which Licensee does not object in writing within that period shall be deemed approved.",
+                "reason": "The Agreement sets up the 15-day objection window, the deemed-approval rule, and the termination right that depends on a timely objection. Read alone, though, it names no Sub-processor and gives no notice or objection dates. Nothing in it shows that Mabind gave notice of Kestrune on April 1, 2026, or that Trasur objected late on May 4, 2026. Those facts appear only in the DPA. Without the DPA, an associate would see only a general deemed-approval risk, not that Trasur actually missed the window and may have lost its objection and termination rights."
+              },
+              "flowmind_data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Licensor notified Licensee on April 1, 2026 of its intention to engage Kestrune Cloud Services, Inc. (\"Kestrune\") as a new Sub-processor to provide cloud hosting services for the Hosted Platform. Licensee objected to the engagement of Kestrune by letter dated May 4, 2026.",
+                "reason": "The DPA alone shows several things. Recital C gives the notice date (April 1, 2026) and the objection date (May 4, 2026), about 33 days apart. Annex 3 lists Kestrune as disputed and not approved. Section 5.2 sends the notice period, the objection right and the consequences of an objection to Agreement §9.4. What the DPA does not give is the length of the objection window, the deemed-approval rule, or the rule that only a timely objection preserves Trasur's termination right. Without the Agreement's 15-day window, an associate reading only the DPA cannot tell whether the May 4 objection was late. It could have been timely under a 30-, 45- or 60-day window. So the associate cannot see that Kestrune may be deemed approved or that Trasur may have lost its termination right. The 33-day gap might prompt a check of §9.4, but the problem only shows up when both documents are read together."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Schedule §1.2: \"'Covered Facility' means each data center, cooling plant or other facility, wherever located, that is owned, leased or operated by Licensee or any of its Affiliates and at which the Software, or any component of it, is installed, accessed or used.\" Agreement §1.1: \"'Covered Facility' has the meaning given in the Service Level Schedule.\" Agreement §2.5: \"During the Initial Term, Licensee shall not, and shall cause its Affiliates not to, license, develop or deploy any cooling-control or thermal-management software from or with any person other than Licensor at any Covered Facility.\"",
+            "reason": "The problem is present and still actionable. The Agreement itself adopts the Schedule's definition of Covered Facility in §1.1, so the broad definition is deliberately imported into the Agreement. This is not a definition scoped to one document being read into another. The definition reaches any facility, wherever located, that is owned, leased or operated by Trasur or its Affiliates where any Software component is merely 'accessed or used'. Because the hosted portal can be accessed from any location (§2.1(b)), that sweep is very wide. §2.5 also goes beyond CDU control to cover all 'cooling-control or thermal-management software', and it binds Affiliates. This burden falls entirely on Trasur, and it departs from the term sheet's agreed limit of exclusivity for CDU control only at the Ashburn Campus. Nothing in the folder cures or limits it. The §16.2 precedence rule does not help, because there is no conflict between the documents: the Agreement incorporates the definition. The restriction runs for the Initial Term, from March 2026 to March 2029, so it is a live restriction that Trasur should seek to narrow by amendment.",
+            "alone": {
+              "flowmind_service_level_schedule.md": {
+                "findable": false,
+                "evidence": "1.2 Covered Facility. \"Covered Facility\" means each data center, cooling plant or other facility, wherever located, that is owned, leased or operated by Licensee or any of its Affiliates and at which the Software, or any component of it, is installed, accessed or used.",
+                "reason": "This schedule shows only the broad definition of 'Covered Facility'. Within the schedule, that breadth helps Trasur because it widens service-level coverage and service credits. The schedule contains no exclusivity covenant and does not say that the Agreement borrows this definition for any restriction on Trasur. The harm depends on Agreement §1.1 importing the definition and §2.5 barring non-Mabind cooling software 'at any Covered Facility', and on the term sheet limiting exclusivity to CDU control at Ashburn. None of that appears in this document, so an associate reading it alone would not see the exclusivity problem."
+              },
+              "flowmind_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "\"Covered Facility\" has the meaning given in the Service Level Schedule. ... 2.5 Exclusivity. During the Initial Term, Licensee shall not, and shall cause its Affiliates not to, license, develop or deploy any cooling-control or thermal-management software from or with any person other than Licensor at any Covered Facility.",
+                "reason": "The agreement shows that §2.5 imposes exclusivity on Trasur and its Affiliates during the Initial Term. It also shows that the restriction covers any cooling-control or thermal-management software, not just CDU control, and that its reach depends on 'Covered Facility'. That term is defined only by cross-reference to the Service Level Schedule, which is not included ('[Attached separately.]'). Nothing in this document says Covered Facility extends beyond the Ashburn Campus, the only Licensed Site in Exhibit A. The harmful part, that the exclusivity reaches every facility Trasur or its Affiliates own, lease or operate worldwide, comes from SLS §1.2. The term sheet's narrower Ashburn and CDU-only limit is also in another document. An associate could flag the cross-reference as something to check, but could not see the overbreadth from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 15.2: \"Licensor may assign or transfer this Agreement, in whole or in part, without the consent of Licensee, to any Affiliate or to any successor to all or any part of its business. Licensor shall give Licensee written notice of the assignment within thirty (30) days after it takes effect.\" Section 15.1, by contrast, provides that \"Licensee shall not assign or otherwise transfer this Agreement ... whether voluntarily, by operation of law, merger, change of control or otherwise, without the prior written consent of Licensor.\"",
+            "reason": "The problem is present and Trasur can still act on it. The restriction is one-sided: Trasur needs Mabind's consent to assign, even on a change of control, but Mabind may assign freely to any successor to \"all or any part\" of its business. The only protection is notice up to 30 days after the assignment takes effect. Nothing in the Agreement, the Schedule or the DPA:\n- excludes competitors as assignees;\n- requires the assignee to show it can perform; or\n- gives Trasur a termination or objection right on assignment.\n\nThe Agreement can even be split by a partial transfer. Section 15.3 binds successors to the terms, but that does not stop the plant data, configurations and setpoints (Licensee Data and Confidential Information) moving to a competing operator. Meanwhile Trasur stays locked into the 2.5 exclusivity, which reaches every Covered Facility, and into the $1.84M annual fee for the Initial Term. The term sheet left assignment to be negotiated, so the lopsided result is not an agreed trade-off. The Agreement was signed March 2, 2026, and no assignment has occurred, so Trasur can raise this through an amendment."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "§10.3: \"Licensee shall defend Licensor ... against any Third-Party Claim, including any claim by a colocation tenant or customer of Licensee, arising out of or relating to any Thermal Event at a Licensed Site. Licensee shall indemnify them against all Losses arising from any such Third-Party Claim, except to the extent caused by Licensor's gross negligence or wilful misconduct.\" §11.3: \"Sections 11.1 and 11.2 do not apply to: ... (c) a party's indemnification obligations under Section 10\"",
+            "reason": "The indemnity is given by Trasur (Licensee) in favor of Mabind. Its only carve-out is Mabind's gross negligence or wilful misconduct, so Trasur bears tenant claims for Thermal Events caused by ordinary negligence or by plain failures of the FlowMind control software. §11.3(c) removes all Section 10 indemnities from both the §11.1 cap and the §11.2 exclusion of consequential damages, which leaves this exposure unlimited. Nothing in the folder cures this. The SLA's service credits and termination rights do not reduce the indemnity. The DPA's order of precedence covers only Personal Data. The term sheet contemplated only an IP indemnity from Mabind, with other indemnities still to be negotiated. The agreement is in force, and the issue remains actionable through amendment or negotiation."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F3, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.072,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

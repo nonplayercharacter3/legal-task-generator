@@ -1,0 +1,180 @@
+{
+  "matter_id": "s522-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 6,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "DPA Section 9.1: \"Each Party's aggregate liability arising out of or in connection with this DPA, including any Personal Data Breach, whether in contract, tort (including negligence), strict liability or otherwise, shall not exceed the fees paid or payable by Customer to Supplier under the Agreement in the twelve (12) months preceding the claim.\" Supply Agreement Section 12.3(b) excludes from the cap \"Supplier's breach of its obligations regarding Personal Data, including under Section 10 and the DPA.\" Section 1.4(b) ranks \"the DPA, which shall prevail with respect to the processing of Personal Data\" above the Agreement.",
+            "reason": "The problem is present and still actionable for Stutov. Under the Supply Agreement, Primix's liability for breaching its Personal Data obligations, including DPA breaches, sits outside the 12-month-fees cap, so it is uncapped. The later DPA (June 15, 2024) imposes its own 12-month-fees cap on all DPA liability, expressly including Personal Data Breaches. It has no carve-out, no cross-reference to Section 12.3 and no wording preserving the Agreement's exceptions. Because Section 1.4(b) gives the DPA precedence on Personal Data processing, Primix can argue the DPA cap controls breach losses. That would wipe out the carve-out Stutov bargained for, capping Primix's exposure for a breach of grower and operator data in FieldSync at one year of fees. The cap is nominally mutual, but in practice it protects Primix: Primix is the processor that bears the breach, security and notification obligations. Nothing in the folder cures the conflict. The insurance certificate shows $5M of cyber cover, but Section 15.2 says insurance does not limit liability, and the certificate cannot change the contract terms. No Personal Data Breach has occurred, so Stutov can still seek a clarifying amendment, for example adding to DPA Section 9 a \"subject to Section 12.3 of the Agreement\" clause.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "\"Each Party's aggregate liability arising out of or in connection with this DPA, including any Personal Data Breach, whether in contract, tort (including negligence), strict liability or otherwise, shall not exceed the fees paid or payable by Customer to Supplier under the Agreement in the twelve (12) months preceding the claim.\" (DPA Section 9.1)",
+                "reason": "On its own, the DPA shows a mutual cap of 12 months' fees on DPA-related liability, including Personal Data Breaches. An associate could see this as a low, customer-unfriendly limit. But the DPA does not mention Supply Agreement Section 12.3(b), which takes Personal Data breaches out of the cap entirely. Nor does it contain an order-of-precedence clause giving the DPA priority on Personal Data processing; that clause is Supply Agreement Section 1.4. Without both, the reader cannot see the actual problem: that this cap, by prevailing over the Agreement, removes the uncapped data-breach liability Stutov negotiated. Read alone, Section 9 looks like an ordinary mutual limit that might simply sit alongside whatever the Agreement says. Both the harm and the conflict depend on terms found only in the Supply Agreement."
+              },
+              "stutov_primix_supply_agreement.md": {
+                "findable": false,
+                "evidence": "Section 12.3(b): \"The limitations and exclusions in Sections 12.1 and 12.2 do not apply to: ... (b) Supplier's breach of its obligations regarding Personal Data, including under Section 10 and the DPA;\" and Section 1.4(b): \"the DPA, which shall prevail with respect to the processing of Personal Data;\"",
+                "reason": "Read alone, the Supply Agreement favors Stutov. Section 12.3(b) removes Supplier's Personal Data breaches from the 12-month-fees cap, so data-breach losses are uncapped. Section 1.4 ranks the DPA above the Agreement for Personal Data processing, and a careful associate might note that this ranking could let DPA terms override the carve-out. But nothing in this document shows that the DPA has its own liability cap, or what that cap says. The actual harm comes only from DPA Section 9, which caps liability, including for Personal Data Breaches, at 12 months' fees and does not cross-refer to Section 12. Without that document, the cap that cancels Stutov's carve-out cannot be seen. At most, this document shows a theoretical precedence risk, not the problem itself."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Supply Agreement §2.2: \"At the end of the Initial Term, and at the end of each Renewal Term, this Agreement renews automatically for a successive renewal term equal in length to the Initial Term... A notice of non-renewal is effective only if it is delivered no earlier than one hundred twenty (120) days and no later than ninety (90) days before the expiration of the then-current Initial Term or Renewal Term. A notice delivered outside that period has no effect, and this Agreement renews in accordance with this Section 2.2.\" Order Form §2: \"The Initial Term of the Agreement is five (5) years from the Effective Date.\"",
+            "reason": "The problem is present and actionable once the two documents are read together. Section 2.2 of the Supply Agreement sets each renewal term equal to the Initial Term, but the Agreement itself never states how long the Initial Term is. The Order Form fixes it at five years from March 1, 2024. So the Agreement expires around February 28, 2029 and then rolls over for another five years. The only way out is a notice sent in a narrow 30-day window, roughly November 1 to December 1, 2028. A notice sent outside that window is void. A missed window would bind Stutov, the client, for five more years to the 1,800-unit Annual Minimum Purchase Commitment (Order Form §3.1). It would also extend the worldwide exclusivity in §3.1, which runs for the Term plus 24 months. Both burdens fall on Stutov as Customer. No side letter, amendment or other document in the folder changes the renewal mechanics; the rebate side letter and DPA do not address term. The latest date in the folder is December 4, 2026, so the window is still in the future. Stutov can still calendar the window or negotiate a change, for example in connection with the pending pricing dispute or the Kestrelline transaction.",
+            "alone": {
+              "stutov_primix_supply_agreement.md": {
+                "findable": false,
+                "evidence": "At the end of the Initial Term, and at the end of each Renewal Term, this Agreement renews automatically for a successive renewal term equal in length to the Initial Term (each, a \"Renewal Term\"). ... A notice of non-renewal is effective only if it is delivered no earlier than one hundred twenty (120) days and no later than ninety (90) days before the expiration of the then-current Initial Term or Renewal Term.",
+                "reason": "On its own, the Supply Agreement shows an evergreen clause with a narrow 30-day notice window. It also shows that the renewal term equals the Initial Term, and that the commitments (Section 3.1 exclusivity and Section 3.2 Annual Minimum Purchase Commitment) carry into each Renewal Term. But it never states how long the Initial Term is. Section 2.1 points to the Order Form, and Sections 1.1(b) and 3.2 leave the minimum quantity to the Order Form as well. So the associate cannot tell from this document alone: (1) that a missed window locks Stutov in for five more years, (2) that expiry falls on February 28, 2029, with the window closing around December 1, 2028, or (3) that each renewed year carries a 1,800-unit minimum. Without the Order Form, the clause reads as an ordinary auto-renewal of unknown length. The harm described depends on the five-year term and the unit commitment, which come only from the other document."
+              },
+              "order_form_mx6_payloads.md": {
+                "findable": false,
+                "evidence": "The Initial Term of the Agreement is five (5) years from the Effective Date.",
+                "reason": "The Order Form alone sets a five-year Initial Term, a 1,800-unit Annual Minimum Purchase Commitment, and a price-adjustment mechanism. None of that is a problem in itself. The Order Form does not mention automatic renewal, renewal terms equal to the Initial Term, or a narrow 120-to-90-day non-renewal notice window. Those terms come only from Supply Agreement Section 2.2, which is not provided. An associate reading only this document would see an ordinary fixed five-year term. It would not show that Stutov could be locked into another five years, including the minimum commitment and exclusivity, by missing a 30-day notice window."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Order Form §4.2: \"Customer may reject a Price Adjustment Notice only by written notice to Supplier delivered within thirty (30) days after its receipt of the Price Adjustment Notice. If Customer does not deliver a rejection notice within that period, the adjusted Unit Prices are deemed accepted by Customer and apply from the date stated in the Price Adjustment Notice.\" Stutov letter ¶2.1: the Price Adjustment Notice \"was received on October 2, 2026 at Stutov's notice address under Section 20.1 of the Agreement.\" ¶3.1: \"By this letter, Stutov gives Primix written notice that it rejects the proposed adjustment of Unit Prices under Section 4.2 of the Order Form.\" The letter is dated November 20, 2026.",
+            "reason": "The problem is present. Under §4.2, Stutov (the Customer) must deliver any rejection within 30 days after it receives the notice. Stutov received the notice on October 2, 2026, so the window closed on November 1, 2026. Stutov's rejection of November 20, 2026 is 19 days late, which leaves the 14% increase (to $11,229.00 from March 1, 2027) open to the deemed-acceptance rule.\n\nThe notice itself appears to meet Primix's own requirements, so nothing in the folder cures the late rejection:\n- It was delivered well over 90 days before March 1, 2027.\n- It went to the §20.1 notice address.\n- It stated a price, an effective date and a summary of reasons.\n\nThe letter does not mention the 30-day window. Instead it treats the rejection as effective, relying only on a general reservation that 'no delay in sending it' is an acceptance. That reservation cannot override a contractual deemed-acceptance mechanism.\n\nThe point is still actionable. The new price does not apply until March 1, 2027, which is after the latest date in the folder (December 2026). Stutov has signed nothing accepting the increase, has paid nothing at the new price and has expressly objected. Counsel can therefore still:\n- assess whether the rejection is effective;\n- look for any argument that the notice was defective (for example, whether the two-sentence statement of reasons is an adequate summary);\n- negotiate with Primix;\n- plan around the §4.3 carve-out by having Purchase Orders accepted before March 1, 2027.",
+            "alone": {
+              "order_form_mx6_payloads.md": {
+                "findable": false,
+                "evidence": "Customer may reject a Price Adjustment Notice only by written notice to Supplier delivered within thirty (30) days after its receipt of the Price Adjustment Notice. If Customer does not deliver a rejection notice within that period, the adjusted Unit Prices are deemed accepted by Customer and apply from the date stated in the Price Adjustment Notice.",
+                "reason": "The Order Form alone shows the 30-day rejection window and the deemed-acceptance consequence. That is a risk for Stutov in general terms. It does not show that Primix sent a Price Adjustment Notice, the 14% increase, the receipt date of October 2, 2026, or when Stutov objected (November 20, 2026). Those facts come only from the objection letter. Without them, a reader cannot tell that the window closed on November 1, 2026 or that Stutov's rejection was 19 days late. The problem therefore cannot be found from this document alone."
+              },
+              "stutov_letter_2026-11-20.md": {
+                "findable": false,
+                "evidence": "Primix's letter titled \"Price Adjustment Notice – Contract Year 4,\" ... was received on October 2, 2026 at Stutov's notice address under Section 20.1 of the Agreement. ... By this letter, Stutov gives Primix written notice that it rejects the proposed adjustment of Unit Prices under Section 4.2 of the Order Form.",
+                "reason": "The letter alone establishes the timing facts. Primix's Price Adjustment Notice was received on October 2, 2026, and Stutov's rejection under Order Form Section 4.2 is dated November 20, 2026, which is 49 days later. The letter does not show that Section 4.2 requires rejection within 30 days of receipt, or that adjusted prices are deemed accepted if no timely rejection is given. It states no deadline at all. It even treats the rejection as effective and cites Section 4.3's carve-out for accepted Purchase Orders, which suggests no awareness of a lapsed window. Without the Order Form's 30-day rejection term and its deemed-acceptance consequence, a careful associate could see a seven-week gap but could not tell that the rejection was late or that Stutov is now bound to the 14% increase. That missing element comes only from the other document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Supply Agreement §17.2: \"Any Change of Control of Customer is deemed an assignment of this Agreement for the purposes of this Section 17.2. ... If a Change of Control of Customer occurs without Supplier's prior written consent, Supplier may terminate this Agreement by written notice to Customer.\" Stutov letter ¶4.1: \"On November 10, 2026, Stutov entered into an Agreement and Plan of Merger with Kestrelline Aerial Holdings, Inc. ... Under the merger agreement, Kestrelline will acquire all of the outstanding shares of Stutov, and Stutov will become a wholly owned subsidiary of Kestrelline.\"",
+            "reason": "The Kestrelline deal is a Change of Control under §17.2(a), since more than 50% of Stutov's voting securities will be acquired. §17.2 treats that as an assignment that needs Primix's prior written consent, and Primix may terminate if the deal closes without it. Stutov's November 20, 2026 letter only informs Primix of the transaction; Paragraph 4 never asks for consent, and nothing in the folder shows Primix has given it. The risk falls on Stutov, the client. Primix is its exclusive source under §3.1, which bars Stutov from buying imaging sensors elsewhere during the Term and for 24 months after it. Primix could therefore terminate the agreement at closing, and Primix already has leverage from the open price dispute. No document cures, waives or limits this. Closing is expected in January 2027, after the folder's latest date (December 2026), so Stutov can still act by seeking Primix's consent before closing.",
+            "alone": {
+              "stutov_primix_supply_agreement.md": {
+                "findable": false,
+                "evidence": "Any Change of Control of Customer is deemed an assignment of this Agreement for the purposes of this Section 17.2. ... If a Change of Control of Customer occurs without Supplier's prior written consent, Supplier may terminate this Agreement by written notice to Customer.",
+                "reason": "This agreement alone shows that a change of control of Stutov counts as an assignment. It needs Primix's prior written consent, and without that consent Primix may terminate. That is a standard, mutual-style anti-assignment provision. On its own it is only a contingent risk, not a present problem. The agreement says nothing about the Kestrelline merger agreement signed November 10, 2026, the expected January 2027 closing, or the fact that Stutov notified Primix without asking for consent. Those facts come from the November 20, 2026 letter. Without them, an associate could not see that a Change of Control is pending, will trigger Primix's termination right, and threatens Stutov's supply."
+              },
+              "stutov_letter_2026-11-20.md": {
+                "findable": false,
+                "evidence": "On November 10, 2026, Stutov entered into an Agreement and Plan of Merger with Kestrelline Aerial Holdings, Inc. (\"Kestrelline\") and a wholly owned subsidiary of Kestrelline. Under the merger agreement, Kestrelline will acquire all of the outstanding shares of Stutov, and Stutov will become a wholly owned subsidiary of Kestrelline.",
+                "reason": "The letter shows that Stutov signed a merger agreement and that the deal will close in January 2027 with Stutov becoming a wholly owned subsidiary. It also shows that the letter only informs Primix and asks for confidentiality and a possible meeting, without requesting consent. Stutov says it expects to keep purchasing under the Agreement. The letter never mentions Section 17.2, any anti-assignment or change-of-control clause, any consent requirement, or any termination right for Primix. A reverse triangular merger in which Stutov survives is not usually an assignment unless the contract says otherwise. Whether closing triggers Primix's consent and termination rights therefore depends entirely on the Supply Agreement's terms, which this document does not show. An associate reading the letter alone might think to check for a change-of-control clause, but could not see that one exists or that it hurts Stutov."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "\"During the Term and for twenty-four (24) months thereafter, Customer shall not, anywhere in the world, either directly or through any Affiliate or third party, purchase, develop, manufacture or commercialize any imaging sensor, LiDAR unit, flight controller or agronomic analytics software other than from Supplier.\" (Supply Agreement Section 3.1)",
+            "reason": "Section 3.1 binds Stutov, the client, as Customer. The restriction applies worldwide, lasts for the Term plus 24 months, and reaches LiDAR units, flight controllers, agronomic analytics software and any imaging sensor. It also bars Stutov from developing or manufacturing these items itself. The Order Form covers only MX-6 multispectral payloads delivered in the US and Canada, and Supplier does not sell LiDAR units, flight controllers or analytics software. As written, the clause would stop Stutov from building its own analytics and pipelines. That conflicts with the ownership in Section 14.4 but is not cured by it. Section 3.1 survives under Section 16.7. Under Section 1.4 the Agreement prevails over the Order Form, so the Order Form's narrower product scope does not narrow the restriction. The only carve-out is the Force Majeure substitute-procurement exception in Section 18.3, which is narrow. No side letter or amendment limits Section 3.1. The pending Kestrelline merger makes the issue more urgent. The clause covers purchases 'through any Affiliate', and after closing Kestrelline and its group will be Affiliates of Stutov. Because the Agreement is ongoing and the restriction is in force, the issue remains actionable, for example in renegotiation, in the change-of-control consent discussions under Section 17.2, or by challenging enforceability as an unreasonable restraint."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Side letter §6.1: \"This Letter, and any claim or dispute arising out of or relating to it, ... including any claim or dispute about the Rebate, a Rebate Statement or the payment terms in Section 4, is governed by the laws of the State of Texas\"; §6.2: \"Any action or proceeding arising under or relating to this Letter shall be brought exclusively in the state or federal courts located in Travis County, Texas.\" Supply Agreement §19.1–19.2 choose New York law and exclusive New York County jurisdiction, and §1.4(a) ranks \"side letters and amendments signed by authorized representatives of both Parties\" first in the order of precedence.",
+            "reason": "The problem is present. The side letter is signed by both parties and expressly made a side letter for Agreement §1.3(e), so under §1.4 it prevails over the Agreement's New York clauses. Disputes about rebates, Rebate Statements and the net-60 payment terms go exclusively to Texas courts under Texas law. All other disputes under the same supply relationship stay in New York. Many disputes will overlap: rebate counts turn on rejections under §7, refunds under §9.5, shortfall units under §3.3 and late delivery under §3.4, and late-payment interest runs under §5.5. That overlap creates a real risk of split proceedings and inconsistent results. The Texas forum is also Primix's home venue, which works against Stutov as a California-based customer. Nothing in the folder cures or limits the conflict. Section 9.1 of the letter preserves the Agreement only \"except as expressly provided in this Letter,\" and Section 6 is express. The issue is still actionable: the Agreement runs to 2029, Contract Year 3 rebates are pending, and a pricing dispute was raised in November 2026. Stutov can still seek an amendment under side letter §9.3 to align the forum and governing law."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.055,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
