@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "train",
-  "solver_pass_rate": null,
+  "solver_pass_rate": 0.333,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 1,
+      "pass_rate": 0.333
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -154,8 +168,73 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 0.333,
+        "unsolved": false,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 1,
+            "pass_rate": 0.333
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 50,
+              "files_opened": [
+                "arden_design_ip_assignment_agreement.md",
+                "buyer_board_consent_post_closing.md",
+                "closing_funds_flow_memorandum.md",
+                "closing_press_release.md",
+                "fleet_bill_of_sale.md",
+                "fleet_side_letter.md",
+                "indemnity_escrow_agreement.md",
+                "seller_promissory_note.md",
+                "stock_purchase_agreement.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C6"
+              ],
+              "steps": 50,
+              "files_opened": [
+                "arden_design_ip_assignment_agreement.md",
+                "buyer_board_consent_post_closing.md",
+                "closing_funds_flow_memorandum.md",
+                "closing_press_release.md",
+                "fleet_bill_of_sale.md",
+                "fleet_side_letter.md",
+                "indemnity_escrow_agreement.md",
+                "seller_promissory_note.md",
+                "stock_purchase_agreement.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C6"
+              ],
+              "steps": 50,
+              "files_opened": [
+                "arden_design_ip_assignment_agreement.md",
+                "buyer_board_consent_post_closing.md",
+                "closing_funds_flow_memorandum.md",
+                "closing_press_release.md",
+                "fleet_bill_of_sale.md",
+                "fleet_side_letter.md",
+                "indemnity_escrow_agreement.md",
+                "seller_promissory_note.md",
+                "stock_purchase_agreement.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
