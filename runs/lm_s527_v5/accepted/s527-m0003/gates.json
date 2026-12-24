@@ -1,0 +1,180 @@
+{
+  "matter_id": "s527-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "TSA §8.2: \"Recipient shall indemnify, defend and hold harmless Provider and its Affiliates and their respective Representatives from and against any and all Losses incurred or sustained by them, including all Losses arising out of or relating to the Services, except to the extent such Losses result from the gross negligence or willful misconduct of Provider.\" TSA §8.4: \"Each Party's liability under this Agreement, including under Sections 8.1 and 8.2, shall be subject to the limitations in Section 9.5 of the Purchase Agreement.\" SPA §9.5(f): \"The Cap, the Basket and the other limitations in this Section 9.5 apply only to Losses under Sections 9.2(a) and 9.3(a).\"",
+            "reason": "The two documents must be read together to see the problem. TSA §8.2 gives Provider an indemnity from Recipient covering essentially all Losses, including Losses caused by Provider's own ordinary negligence. TSA §8.4 seems to cap that indemnity by importing SPA §9.5. However, SPA §9.5(f) confines the Cap, Basket and other limitations to the rep-breach indemnities in SPA §9.2(a) and §9.3(a). Sections 9.5(a) and (b) are also framed around Seller's and Buyer's liability under those subsections. A TSA §8.2 claim falls under neither, so the cross-reference imports no effective cap. Breloun, the client, bears this exposure as primary obligor under TSA §8.6. Its guarantee expressly covers Recipient's §8.2 indemnification obligations, so its exposure is effectively unlimited. Nothing in the folder cures this. SPA §11.9's order-of-precedence clause applies only between Buyer and Seller, and does not reach Provider. The side letter does not touch the TSA. The issue is still actionable: the TSA Service Periods run into 2027, so the agreement remains in force at the latest folder date. Breloun can also seek an amendment, for example in connection with Provider's consent to the October 2026 merger under TSA §12.3.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Each Party's liability under this Agreement, including under Sections 8.1 and 8.2, shall be subject to the limitations in Section 9.5 of the Purchase Agreement.",
+                "reason": "From the TSA alone, a reader can see that Section 8.2 is a very broad indemnity. It covers all Losses relating to the Services and excludes only Provider's gross negligence or willful misconduct, so it reaches Provider's ordinary negligence. Breloun guarantees it under Section 8.6 as primary obligor. On its face, though, Section 8.4 caps that liability by importing the limitations in SPA Section 9.5, so the TSA looks capped. The actual problem is that the indemnity is uncapped. That turns on SPA Section 9.5's wording, which limits its Cap to Losses under SPA Sections 9.2(a) and 9.3(a). The TSA does not reproduce or describe that wording. Without the SPA, an associate cannot tell that the cross-reference imports no cap, so the unlimited guaranteed exposure cannot be seen from this document alone."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"The Cap, the Basket and the other limitations in this Section 9.5 apply only to Losses under Sections 9.2(a) and 9.3(a).\"",
+                "reason": "The SPA alone shows several things: Buyer is guarantor under the TSA, Praver Distribution Services LLC is provider, and the Section 9.5 Cap and Basket are limited to rep-breach indemnities under 9.2(a) and 9.3(a). Read by itself, that scoping is an ordinary drafting choice that does not hurt the client. The SPA does not contain the facts that create the problem. It does not show that TSA Section 8.2 makes the Recipient indemnify Provider for all Losses, except Provider's gross negligence or willful misconduct. It does not show that TSA Section 8.4 tries to cap liability by cross-referencing SPA Section 9.5. It does not show that Breloun guarantees that indemnity under TSA Section 8.6. Without the TSA, an associate could not see that the cross-referenced cap applies to nothing, leaving Breloun's guaranteed exposure unlimited."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Key Employee Agreement Recital B: \"Executive ... is responsible for the design, development, sourcing direction and product strategy of the Company's footwear and pack lines.\" Section 1.1: \"'Business' has the meaning given in the Purchase Agreement.\" Section 6.1: \"Executive shall not, directly or indirectly, anywhere in North America, engage in the Business.\" SPA Section 1.1: \"'Business' means the design, sourcing, marketing and sale of technical outerwear, meaning jackets, shells, insulated layers and rain pants.\"",
+            "reason": "Section 1.1 of the Key Employee Agreement imports the SPA's definition of \"Business\" outright, so this is not a case of reading one document's scoped definition into another. That definition covers only technical outerwear (jackets, shells, insulated layers and rain pants). It therefore leaves out the footwear and pack lines that Recital B says Tofte runs. As a result, the 24-month non-compete in Section 6.1 does not stop her from competing in the product lines where her knowledge and relationships matter most. Section 6.2's non-solicit is also tied to \"products of the Business,\" so it narrows the same way. Recital C says Breloun relied on these covenants, and Section 10.3 makes Breloun a third-party beneficiary of Section 6. The gap therefore hurts the client, both as Buyer and as owner of the Company. Nothing in the folder cures it, and the folder contains no amendment. The covenant is still running, so the client can still act: it can seek an amendment or plan its enforcement position before any departure.",
+            "alone": {
+              "key_employee_agreement_tofte.md": {
+                "findable": false,
+                "evidence": "\"**Business**\" has the meaning given in the Purchase Agreement.",
+                "reason": "This document imports 'Business' from the Purchase Agreement without stating the definition, and Section 6.1 bars Tofte from engaging in the Business. The recitals say she runs the footwear and pack lines. Nothing here shows that the SPA definition is limited to technical outerwear and leaves out footwear and packs. Read alone, the non-compete looks like it covers her product lines. The gap that lets her compete only shows up once the SPA definition is known."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business\" means the design, sourcing, marketing and sale of technical outerwear, meaning jackets, shells, insulated layers and rain pants.",
+                "reason": "The SPA alone shows a narrow definition of 'Business' limited to technical outerwear. That definition feeds the Seller non-compete in Section 6.5, and the SPA says the Key Employee Agreement with Maren Tofte will be signed at Closing. Nothing in the SPA says the Company has footwear or pack lines, that Tofte runs those lines, or that the Key Employee Agreement imports the SPA's definition of 'Business' for her non-compete. An associate reading only the SPA would see an ordinary outerwear definition with no visible gap. The harm to the client, that Tofte can compete in the very product lines she manages, depends on the key employee agreement's recitals and its cross-reference in Section 1.1, neither of which is in this document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "TSA Section 12.3: \"Any merger or consolidation of Recipient with or into any other Person, whether by operation of law or otherwise, shall be deemed an assignment of this Agreement by Recipient for purposes of Section 12.1 and shall require the prior written consent of Provider. If any such transaction occurs without Provider's prior written consent, Provider may terminate this Agreement, or any Service, upon written notice to Recipient.\" Side letter Section 1.1: \"Buyer intends to cause the Company to merge with and into Breloun Apparel Operations LLC ... The merger will be effective on October 1, 2026.\"",
+            "reason": "The problem is present and still actionable.\n\n- **What the merger triggers.** The side letter plans a merger of the Company (the TSA Recipient) into Breloun Apparel on October 1, 2026. Under TSA Section 12.3, that merger is a deemed assignment. It needs Provider's prior written consent, and without consent Provider may terminate the TSA or any Service.\n- **The side letter does not cure it.** Provider is Praver Distribution Services LLC, which is not a party to the side letter. The side letter is signed only by Buyer, Seller and the Company. Seller's acknowledgment in Section 1.2 is limited to SPA Section 6.3, and Seller's agreement not to object binds Seller and its Affiliates only under the Purchase Agreement. Nothing in the folder records Provider's consent or waiver under the TSA.\n- **SPA Section 11.9 does not help.** Its order of precedence applies only \"as between Buyer and Seller.\" It cannot override Provider's rights under the TSA.\n- **The window is still open.** The latest date in the folder is August 20, 2026, and the merger is set for October 1, 2026. Consent can still be obtained before then, or the merger can be restructured.\n- **The services at risk are live.** Warehousing and fulfillment run to June 1, 2027, and ERP services run to March 1, 2027. Losing them would disrupt the Company's operations.\n- **Buyer's own exposure.** Buyer, the client, is also Guarantor of the Recipient's obligations under TSA Section 8.6.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "12.3 Change in Recipient. Any merger or consolidation of Recipient with or into any other Person, whether by operation of law or otherwise, shall be deemed an assignment of this Agreement by Recipient for purposes of Section 12.1 and shall require the prior written consent of Provider. If any such transaction occurs without Provider's prior written consent, Provider may terminate this Agreement, or any Service, upon written notice to Recipient.",
+                "reason": "The TSA by itself shows that any merger of Recipient needs Provider's prior written consent and that Provider may terminate the Agreement or any Service if the merger happens without that consent. It mentions no planned merger of Fjellbrook into Breloun Apparel Operations LLC or any other post-closing reorganization, so on its face Section 12.3 is a standard change-of-control and anti-assignment clause. The planned October 1, 2026 merger, which is what triggers the consent requirement and creates the termination risk to warehousing, fulfillment and ERP services, appears only in the side letter. An associate reading the TSA alone could flag the clause as a general structuring point, but could not see that a specific transaction already planned by the client will trip it."
+              },
+              "side_letter_post_closing.md": {
+                "findable": false,
+                "evidence": "Buyer has advised Seller that Buyer intends to cause the Company to merge with and into Breloun Apparel Operations LLC ... The merger will be effective on October 1, 2026 ... On the effective date, the separate corporate existence of the Company will cease.",
+                "reason": "On its own, the side letter shows the planned October 1, 2026 merger of the Company into Breloun Apparel. It also shows that only Seller acknowledges the merger, and only for SPA Section 6.3. The letter never mentions the TSA, Praver Distribution Services LLC as Provider, or any warehousing, fulfillment or ERP services. Nothing in it says the merger counts as an assignment needing anyone else's consent or gives a third party a termination right. To see the consent requirement and the termination risk, you need TSA Section 12.3, which is in the other document. Reading the letter alone, a careful associate would take the reorganization as a cleared post-closing step, not as a trigger that puts the TSA services at risk."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "SPA §2.5(a): \"If Buyer does not deliver the Closing Statement to Seller within 60 days after the Closing Date, the Estimated Closing Statement shall be final and binding on the Parties, and the amounts set forth therein shall constitute the final amounts for all purposes of this Section 2.5.\" Side Letter §2.1: \"Buyer delivered the Closing Statement on August 14, 2026 under Section 2.5(a) of the Purchase Agreement.\"",
+            "reason": "The problem is present and still actionable for Buyer, the client. Closing occurred June 1, 2026 (Escrow Agreement preamble and Recital B; the closing emails confirm it), so the 60-day window under SPA §2.5(a) closed July 31, 2026. Buyer delivered the Closing Statement on August 14, 14 days late. Under §2.5(a), the Estimated Closing Statement then becomes final and binding automatically, which would wipe out Buyer's proposed $1,240,000 downward adjustment and its right to recover that amount from escrow. The side letter does not cure this. It only recites the delivery as a fact, records that Seller has not accepted the statement and is reviewing it, and reserves Buyer's rights. It contains no express waiver by Seller of the deadline. Letter §§8.1–8.2 say there is no waiver except as expressly stated, each Party reserves all rights, and no course of dealing operates as a waiver. SPA §11.6 likewise requires an explicit signed written waiver. Seller therefore remains free to argue that the Estimated Closing Statement is final. Buyer has not accepted that result and is actively pursuing the adjustment, so the issue is live. Buyer should seek an express waiver or amendment from Seller, or prepare its position on the late delivery.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Within 60 days after the Closing Date, Buyer shall prepare and deliver to Seller a written statement (the \"Closing Statement\") ... If Buyer does not deliver the Closing Statement to Seller within 60 days after the Closing Date, the Estimated Closing Statement shall be final and binding on the Parties, and the amounts set forth therein shall constitute the final amounts for all purposes of this Section 2.5.",
+                "reason": "The SPA by itself sets up the mechanism. Buyer must deliver its Closing Statement within 60 days after the Closing Date, and if it misses that window the Seller's Estimated Closing Statement becomes final and binding. An associate could flag this as a deadline risk. The SPA does not show the actual Closing Date. It defines the term only as the date the Closing actually occurs, and it is dated March 2, 2026. It also does not show when, or whether, Buyer delivered its Closing Statement, or that the delivery proposed a $1,240,000 downward adjustment. The June 1, 2026 Closing Date comes from the Escrow Agreement, and the August 14, 2026 delivery comes from the side letter. Without those, no one can tell that the window expired on July 31, 2026, that Buyer missed it, or what that costs the client. Reading this document alone shows a general risk, not the specific lapse."
+              },
+              "side_letter_post_closing.md": {
+                "findable": false,
+                "evidence": "Buyer delivered the Closing Statement on August 14, 2026 under Section 2.5(a) of the Purchase Agreement.",
+                "reason": "The side letter gives the delivery date (August 14, 2026), the $1,240,000 downward adjustment, Seller's non-acceptance, and Buyer's reservation of rights. It does not give the Closing Date, which appears only in the Escrow Agreement. It also does not state the 60-day delivery period or the consequence of missing it, which is that Seller's Estimated Closing Statement becomes final; that comes from SPA Section 2.5(a). Read alone, the letter treats the delivery as timely and gives no basis to conclude it was late or that Buyer has lost its adjustment claim."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Section 12.2: \"Provider may assign this Agreement, or delegate any of the Services, in whole or in part, to any Person without the consent of Recipient, upon written notice to Recipient.\" Compare Section 12.1: \"Recipient may not assign this Agreement or any of its rights or obligations under this Agreement, in whole or in part, without the prior written consent of Provider.\"",
+            "reason": "The assignment rights are one-sided. Provider can assign or delegate to any Person on notice alone, with no consent right for Recipient and no exclusion for competitors. Recipient needs Provider's consent, and under Section 12.3 even a merger counts as an assignment requiring consent.\n\nThe exposure is significant:\n- Under Article II and Schedule A, Provider holds the Company's Inventory, processes Customer Data and hosts the ERP System.\n- The SPA Section 6.5 non-compete binds only Seller and its Affiliates. It does not bind an unaffiliated assignee or delegate.\n- Breloun's guarantee under Section 8.6 runs to \"Provider\". Section 12.4 makes the agreement binding on and enforceable by permitted assigns, so an assignee could enforce the guarantee against Breloun. Breloun signed only for Section 8.6 and Article XIII, so it has no consent right over an assignment.\n\nThe existing protections reduce but do not cure the problem:\n- Article VII confidentiality and data-use limits help, but they do not stop a competitor from gaining operational access to the data and inventory.\n- Section 2.3 keeps Provider responsible for its subcontractors, but that does not apply once the agreement is assigned outright.\n- Recipient's right to terminate on 45 days' notice under Section 5.3 is a costly exit, not a protection.\n\nThe issue is still actionable. The TSA took effect on June 1, 2026. The ERP Service runs nine months and the warehousing and fulfillment Services run twelve months, so the agreement remains in force at the latest folder date (October 2026). Nothing in the folder shows the issue was waived or accepted. Breloun can still seek an amendment, for example a consent right or a competitor carve-out, especially since it will need Provider's consent anyway under Section 12.3 for the October 1, 2026 merger."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Section 1.1: \"'Fundamental Representations' means the representations and warranties set forth in Sections 4.1, 4.2, 4.3 and 4.4.\" Section 9.1: \"(b) all other representations and warranties shall survive until the date that is twelve months after the Closing Date ... The Parties specifically intend that the survival periods set forth in this Section 9.1 shall replace any statute of limitations that would otherwise be applicable, as permitted by 10 Del. C. § 8106(c).\"",
+            "reason": "The gap is real and still open for Breloun. The Section 4.12 tax representations are not Fundamental Representations, so they survive only twelve months. Closing occurred June 1, 2026 (Escrow Agreement and closing emails), so tax claims under Section 9.2(a) must be noticed by June 1, 2027. Section 9.2 has no stand-alone pre-Closing tax indemnity. Section 9.2(c) covers Indebtedness and Transaction Expenses, not taxes. The Section 6.12 covenants allocate who prepares returns and who bears transfer taxes; they do not shift pre-Closing tax liability to Seller. Tax claims are also subject to the $865,000 Basket and the $8,650,000 Cap. Section 9.1 expressly invokes 10 Del. C. § 8106(c), so the shortened period will bind. Tax authorities generally have three or more years to assess, so Buyer, as the indemnified party, could easily learn of a pre-Closing tax deficiency after its recourse has expired. Nothing in the folder cures this. The August 20, 2026 side letter, Section 3.5, says it does not modify Article IV or Article IX. The latest date in the folder is in 2026, so the window runs until June 1, 2027 and remains open. Breloun can still protect itself by giving timely written claim notices for known tax exposures, or by negotiating a survival extension or a specific tax indemnity through an amendment or side letter."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.095,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
