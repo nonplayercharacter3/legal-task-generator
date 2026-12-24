@@ -1190,3 +1190,16 @@ Moved from STATE.md (rejections):
 - Lab mate: nothing since seed 522 (23:32 on 2026-12-22). #36 rewritten with one command for 523 to 531, run on the fake
   backend in a scratch clone first.
 - Laptop on battery again; #71 reopened.
+
+## 2026-12-23 16:20, iteration 120
+- Batches 157-164 (21 of 24) and 165-172 (20 of 24) ended with exit 0. PR #103 merged (1c47c71, CI green); batch B's run
+  files copied to the main checkout (compared with `diff -rq`: no difference), then its worktree and branch removed.
+- Batch 173-180 started 16:13 (PID 34003, `--no-label`), the first with PR #112's matcher fix.
+- v5 on `main`: 209 accepted (train 167, dev 22, test 20), plus 18 on the open PR #101.
+- Level 2 on all 209 (`scripts/dataset_stats.py`, no model calls): documents median 8 (pass), folder words median 39,172
+  (pass), instruction words median 72 (pass), naming every file 0% (pass), two-document problems 650 of 1,064 = 61%
+  (pass), industries 30 (pass), checklist median 12 (soft miss, as before). Labelled 158: all-pass 28.1%, items 89.2%.
+- Level 1 audit not run yet: it reads labelled tasks, and the 149-156 labels are still running (10 of 20 at 16:14).
+- `runs/m6/eval_b.sh` and `lab_chunk.py` (local only) now take the adapter, epoch and LAB tag; syntax checked, not run.
+- Arm B retrain in epoch 3 (epoch 2: train 0.767, dev 0.747). Fit test 7 still Pending. Lab mate: nothing new since 23:32
+  on 2026-12-22; #36 is current. Laptop still on battery (87%), #71 open.

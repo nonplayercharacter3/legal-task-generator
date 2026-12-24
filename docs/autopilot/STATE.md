@@ -5,20 +5,17 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-23 15:45, autopilot iteration 119.
+Last updated: 2026-12-23 16:20, autopilot iteration 120.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
 **Speed-up to 250 (Sirui She, 2026-12-22; she raised her Claude limit). Started 18:28; standing rules:**
-1. Two generation batches at once, `--no-label` (Running jobs). Batch B lives in the worktree `~/Projects/ltg-batch2`
-   (not under `ltg-wt/`: `../harvey-labs` resolves from the working folder) and opens one PR; merge it when the batch
-   ends, then remove the worktree and branch. **After the merge and before removing it, copy its
-   uncommitted run files over** (`rsync -a --ignore-existing ~/Projects/ltg-batch2/runs/pilot1[67]*_v5 runs/`, plus the
-   log): calls.jsonl and stage files live only there.
+1. Up to two generation batches at once, `--no-label`. Batch B (165-172) ended and merged (#103); its worktree and branch
+   are gone and its run files are in the main checkout. No new batch B unless the count says so.
 2. One label run at a time, `--label-parallel 3` (6 NRP requests, the cap).
 3. **PR #100 (lab mate, check roles to Sonnet): do not merge before M5 reaches 250** (said on the PR 2026-12-22).
 4. **Do not collide with the lab mate.** He runs `runs/lm_autopilot.sh` nonstop: v5 seeds 516 up in batches of 8,
-   branches `lm/v5-s<a>-<b>`, folders `runs/lm_s<seed>_v5`, one PR per batch. Our seeds stay below 500 (next free: 173).
+   branches `lm/v5-s<a>-<b>`, folders `runs/lm_s<seed>_v5`, one PR per batch. Our seeds stay below 500 (next free: 181).
    Never generate, label or edit his folders while they exist only on his branch. Merge his batch PRs in seed order
    once a batch is complete. Never push to his branches.
 
@@ -57,7 +54,7 @@ agent. Full definition of done: PROMPT.md.
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
-- [ ] M5 250 tasks on v5, test split at least 30. v5 on `main` at 14:55 on 2026-12-23: **184 accepted**; also on open PRs: 14 on #103 (batch B) and 18 on #101 (lab mate), so 216 in all. Split: train 133, dev 19, test 16, so the final export needs `--ratios` to reach 30 test tasks. Level 1 and level 2 at 148 PASS (2026-12-22, LOG); **next audit and level 2 are due as soon as #101 and #103 are merged** (over 200 then)
+- [ ] M5 250 tasks on v5, test split at least 30. v5 on `main` at 16:14 on 2026-12-23: **209 accepted** (train 167, dev 22, test 20), plus 18 on the lab mate's open #101 = 227. The final export needs `--ratios` to reach 30 test tasks. Level 2 at 209 PASS (2026-12-23, LOG). Level 1 at 148 PASS; **the next level 1 audit is due when the 149-156 labels end** (it needs labelled tasks: 10 random ones of seeds 148-156, `--seed 7`)
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
@@ -71,18 +68,17 @@ agent. Full definition of done: PROMPT.md.
 - **RUNNING: arm B retrain** (Job `ltg-train-sft`, one A100 at 100% use, 51 GiB peak). Epoch 1: train 0.850, dev 0.779,
   31 min; epoch 2 began about 15:33, so expected end about 16:40. Adapters go to `/cache/ltg-sft/arm-b-v1-solver/epoch{1,2,3}`.
   Read: `kubectl logs -n ecepxie job/ltg-train-sft | grep event`. When done: copy the events into LOG.md, delete the Job.
-- **RUNNING: batch A, seeds 157-164, `--no-label`** (PID 11692, log `runs/batch_v5_s157-164.log`), main checkout,
-  commits to `main`. At 15:26: 157-163 done, 164 (the last) at the documents stage. Expected end: about 16:15.
-- **RUNNING: batch B, seeds 165-172, `--no-label`** (PID 11694, log
-  `~/Projects/ltg-batch2/runs/batch_v5_s165-172.log`), branch `batch/v5-s165-172`, PR #103. At 15:37: 165-171 done, 172 (the last)
-  at the answers stage. Expected end: about 16:15. Seeds 162-164 and 170-172 are the first with PR #107's prompt layout.
+- **RUNNING: batch A, seeds 173-180, `--no-label`** (PID 34003, log `runs/batch_v5_s173-180.log`, started 16:13), main
+  checkout, commits to `main`. It is the first batch with PR #112's matcher fix. Expected end: late evening (a guess).
+- (ended) 157-164: 21 of 24 accepted (16:04). 165-172: 20 of 24 accepted (16:02), PR #103 merged.
 - **RUNNING: labels and referee for 149-156 (20 tasks)** (PID 11693, log `runs/label_v5_s149-156.log`, lock
   `runs/.batch-label.lock`). It commits by itself; modified `runs/pilot149_v5` to `pilot156_v5` files in the checkout
   are its live output: leave them alone. Expected end: 2026-12-23 night (a guess).
 - (ended) Labels for the lab mate's 508-515, exit 0, 08:43: 19 of 19 labelled (0.00: 6, 0.33: 8, 0.67: 3, 1.00: 2).
 - **s122-m0003 and s127-m0003 have no referee verdict** (Opus's safeguards refuse their referee prompt; PR #96 caches it
   as `refused`). Their criteria stay as labelled; not rephrasing around it.
-- M6 (b) with the old adapter: dropped (see the #104 section). `runs/m6/eval_b.sh` works, but point it at the retrained adapter (`arm-b-v1-solver`) and a new LAB tag first.
+- M6 (b) is ready to start: `runs/m6/eval_b.sh 8` now serves the retrained adapter (`arm-b-v1-solver`, LAB tag `m6b2`;
+  override with `AD=`, `EP=`, `TAG=`). Start it only once batch A has ended (LAB grading is a heavy Opus job); it waits for AC power by itself.
 
 ## M5 rejections (watch list)
 - s164-m0001 `issue_check` I5 (read 2026-12-23), correct: `defined_term_inconsistency`, the MSA alone shows the harm. With
@@ -110,21 +106,19 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. Level 1 for v5 is complete (strong check and drop rate written into `docs/research/lab_harness.md`).
-2. When the 149-156 label run ends: check its log and that all 20 are labelled. Then label 157-164 with the same command
-   and new `--seeds` once batch A has ended (`ltg batch --config configs/pilot_generate_v5.toml --seeds 157-164
+2. When the 149-156 label run ends: check its log and that all 20 are labelled, run the level 1 audit, then label 157-164 with the same command
+   and new `--seeds` (`ltg batch --config configs/pilot_generate_v5.toml --seeds 157-164
    --out-pattern "runs/pilot{seed}_v5" --label-config configs/pilot_nrp_solver.toml --referee-config
    configs/pilot_generate_v5.toml --label-parallel 3 --retry-wait 5 --lock runs/.batch-label.lock --author ...`), then
-   165-172 once #103 is merged and its run files copied, and the lab mate's 516-523 once #101 is complete and merged.
-   If #101 is merged before batch A ends, label 516-523 first.
-3. M6: read fit test 6 and the arm B retrain (Running jobs). Then the adapter on LAB in 3 daytime chunks against M3's `s1` base scores. Arm A after M5.
-4. **When batch A ends, start seeds 173-180** in the main checkout (same command as batch A, `--no-label`, `--retry-wait 5`):
-   with it and the lab mate's 523-531 the pool passes 250 with a margin. When batch B ends, merge #103 as in the
-   speed-up rules; no new batch B unless the count says so.
+   165-172 (merged, files copied), and the lab mate's 516-523 once #101 is complete and merged.
+3. M6: read fit test 7 and the arm B retrain (Running jobs), delete each Job when it is done; check that epoch 3 has the lowest dev loss, else set `EP`. Then the adapter on LAB in 3 daytime chunks against M3's `s1` base scores. Arm A after M5.
+4. When batch A (173-180) ends: read its rejections and count. 227 plus about 20 is just under 250; the lab mate's 523-531 would
+   pass it with a margin. If he has not started by then, run 181-188 here.
 5. Lab mate: see his section. If seed 523 has not arrived by 2026-12-24 evening, merge #101 without it (18 of 21) and
    label 516-522.
 
 ## Needs Sirui
-- **#71 reopened 2026-12-23 15:42: the laptop is on battery again** (96%, about 8 h left). Check `pmset -g batt`; close it once on AC.
+- **#71 reopened 2026-12-23 15:42: the laptop is on battery again** (87% at 16:13, about 5 h left; jobs resume after a stop, but the night would be lost). Check `pmset -g batt`; close it once on AC.
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - #56 closed 2026-12-03: batches now resume by themselves after the laptop sleeps (PR #60); lid open still saves hours.
 - #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.
