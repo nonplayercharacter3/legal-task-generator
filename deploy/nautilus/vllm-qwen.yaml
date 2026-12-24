@@ -47,7 +47,11 @@ spec:
         - Qwen/Qwen3.8-27B-FP8              # ~31 GB of weights; A100 runs FP8 as weight-only (Marlin)
         - --served-model-name=qwen3.8-27b
         - --language-model-only             # skip the vision encoder: text only, more memory for the cache
-        - --max-model-len=131072            # a solver prompt (~31k) plus a 32k memo, with room; native is 262k
+        # Served as NRP serves qwen3-small: 262k native, stretched with YaRN (the model card's flags). The LAB base runs
+        # on NRP sent prompts of up to 363k tokens; at 131072 this pod refused 6 of 8 LAB tasks (2026-12-24). 409600 is
+        # 363k plus a 32k reply, and fits the KV cache (~620k tokens, measured without YaRN).
+        - --max-model-len=409600
+        - '--hf-overrides={"text_config": {"rope_parameters": {"mrope_interleaved": true, "mrope_section": [11, 11, 10], "rope_type": "yarn", "rope_theta": 10000000, "partial_rotary_factor": 0.25, "factor": 4.0, "original_max_position_embeddings": 262144}}}'
         - --gpu-memory-utilization=0.90
         - --reasoning-parser=qwen3          # thinking goes to reasoning_content, not content
         - --enable-auto-tool-choice         # LAB's harness sends native tool calls with tool_choice "auto"
