@@ -1,0 +1,192 @@
+{
+  "matter_id": "s524-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Schedule C Section 7.3: \"Distributor's obligations under this Section 7 shall be treated for all purposes of the Agreement as an obligation under Section 11.1 of the Agreement, and the procedures in Article 11 of the Agreement apply to any Third-Party Claim under this Section 7.\" Agreement Section 12.3(a): \"The limitations and exclusions in Sections 12.1 and 12.2 shall not apply to: (a) Distributor's obligations under Section 11.1\".",
+            "reason": "The problem is present and still actionable. Schedule C Section 7.1 makes Distributor (the client) indemnify Supplier for all Losses from Field Services. That expressly includes Customer claims for analyzer Downtime, loss of use, repeated testing and lost revenue. Section 7.3 deems this an obligation under Section 11.1 \"for all purposes of the Agreement.\" Agreement Section 12.3(a) then removes Distributor's Section 11.1 obligations from both the Section 12.2 cap and the Section 12.1 exclusion of consequential and lost-profit damages. The result is that the client's broad, frequent field-service exposure across the installed analyzer base is unlimited. The order-of-precedence clause in Section 18.4 does not cure this, because there is no textual conflict: the Schedule adds to Section 11.1 rather than contradicting it. Amendment No. 1 rewrote Supplier's indemnities and the Section 11.1 carve-back, but it left Section 12.3(a) and Schedule C Section 7 untouched. Schedule C Section 7.2 excludes only Supplier-caused matters, so it does not limit the client's exposure on ordinary service failures. Nothing in the folder shows the client accepting this result, and the Agreement and Schedule can still be amended under Agreement Section 18.5 and Schedule C Section 12.1.",
+            "alone": {
+              "schedule_c_field_service_levels.md": {
+                "findable": false,
+                "evidence": "Distributor's obligations under this Section 7 shall be treated for all purposes of the Agreement as an obligation under Section 11.1 of the Agreement, and the procedures in Article 11 of the Agreement apply to any Third-Party Claim under this Section 7.",
+                "reason": "Read alone, this Schedule shows a broad Distributor indemnity in Section 7.1. It covers customer claims for downtime, loss of use and lost revenue. Section 7.3 then deems that indemnity to be an obligation under Section 11.1 of the Agreement. An associate could see that the indemnity is broad and that the deeming clause is unusual. Nothing in this document, however, shows that Section 11.1 obligations are excluded from the liability cap. It does not mention Section 12.2 or 12.3(a), any cap, or any carve-out. Without the main Agreement's limitation-of-liability provisions, the reader cannot tell that the deeming language makes the field-service indemnity uncapped. On its face it could just as well be a procedural cross-reference to Article 11's claims procedures. The core harm, unlimited liability, depends on the other document."
+              },
+              "stomus_tredurt_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "The limitations and exclusions in Sections 12.1 and 12.2 shall not apply to: (a) Distributor's obligations under Section 11.1;",
+                "reason": "This document shows that Distributor's Section 11.1 indemnity sits outside the Section 12.2 cap. It also shows that Section 11.1 is narrow: it covers breach of law, unauthorized warranties, and negligence in storage, handling or transport. Read alone, that carve-out is a normal, limited exposure. The document contains no field-service indemnity and no clause treating any other obligation as a Section 11.1 obligation. Schedule C is 'Attached separately,' and the order-of-precedence clause does not reveal its contents. The problem depends on language in the other document that deems the broad field-service indemnity, which covers downtime and loss-of-use claims, to be an obligation under Section 11.1. That language is what pulls it into the uncapped carve-out, and it cannot be seen from this document."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Agreement Section 12.3(b): \"The limitations and exclusions in Sections 12.1 and 12.2 shall not apply to: ... (b) Supplier's obligations under Section 11.2\". Amendment Section 2.1 deletes Section 11.2 and replaces it with \"11.2 Indemnification by Supplier for Intellectual Property Claims\". Amendment Section 2.4 inserts \"new Section 11.4\" covering \"any Product Liability Claim\" and Recall cost reimbursement. Amendment Section 8.1: \"Except as expressly amended by this Amendment, the Agreement remains unchanged.\"",
+            "reason": "The problem is present and hurts Stomus, the indemnified party. As originally signed, the Section 12.3(b) carve-out covered Supplier's full Section 11.2 indemnity, including product defect, injury and recall claims. The Amendment narrows Section 11.2 to IP claims only and moves the product-liability and recall indemnity into new Section 11.4. It makes conforming changes to Sections 11.1 and 11.3 but never amends Article 12. Section 8.1 confirms Article 12 stays unchanged, and the Amendment ranks first in the Section 18.4 order of precedence. Read together, Supplier's Section 11.4 obligations are no longer carved out, so they fall under the Section 12.2 cap (fees paid in the prior 12 months). They are also exposed to the Section 12.1 exclusion of consequential and lost-profit damages, which could reach Customer credits and repeat-testing costs under Section 11.4(c). The carve-outs are now lopsided: Stomus's own Section 11.1 indemnity, which Schedule C Section 7.3 extends to field-service claims, remains uncapped under Section 12.3(a). Nothing in the folder cures this, and Annex 1 is expressly for reference only. The issue is still actionable: no claim or Recall has arisen, and Stomus can seek a corrective amendment to Section 12.3.",
+            "alone": {
+              "stomus_tredurt_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "12.3 Exclusions. The limitations and exclusions in Sections 12.1 and 12.2 shall not apply to: ... (b) Supplier's obligations under Section 11.2;",
+                "reason": "As signed, this agreement protects the client. Section 11.2 covers IP infringement (a), product defects (b), injury to animals or persons (c), and recall costs (d). Section 12.3(b) carves all of 11.2 out of the 12-month-fees cap, so Supplier's product-liability and recall indemnity is uncapped. The order of precedence in Section 18.4 ranks Amendments first, but this document contains no amendment. The problem depends entirely on the amendment (D2), which restates 11.2 as IP-only and moves the product-liability and recall indemnity into a new 11.4 while leaving Article 12 unchanged. Without D2, an associate would find no gap in the carve-out and no product-liability exposure above the cap."
+              },
+              "amendment_no1_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "\"11.4 Indemnification by Supplier for Product Liability Claims and Recalls. (a) Supplier shall defend, indemnify and hold harmless the Distributor Indemnitees from and against all Losses incurred by any of them in connection with any Product Liability Claim...\"",
+                "reason": "On its own, the Amendment appears to help Stomus. It narrows Section 11.2 to IP claims only, moves product-liability and recall indemnity into a new Section 11.4, and expands the list of recall costs Supplier must reimburse. It never mentions Article 12, a liability cap, or any exclusion from a cap, and the Annex 1 conformed text covers only Article 11. To see the problem, a reader needs the original Agreement for two things: that Section 12.2 caps liability at 12 months of fees, and that Section 12.3(b) excludes from the cap only 'Supplier's obligations under Section 11.2'. Without that text, nothing here shows that moving the product-liability indemnity out of 11.2 brings it under the cap. A careful associate might ask in general how renumbering affects cross-references elsewhere in the Agreement. They could not tell from this document that there is a cap carve-out keyed to Section 11.2, or that the new Section 11.4 indemnity would be capped and Stomus left to absorb product-defect losses above the cap."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Agreement §3.4: \"Distributor may exercise the Canada Option only by written notice to Supplier, delivered in accordance with Section 18.3, no later than ninety (90) days after the Commercial Launch Date, and time is of the essence with respect to such exercise.\" Amendment Recital B: \"The Commercial Launch Date occurred on April 1, 2026\". Amendment Recital C: \"On July 14, 2026, Distributor delivered to Supplier a written notice under Section 3.4 of the Agreement stating that Distributor exercises the Canada Option ... As of the Amendment Effective Date, Supplier has not confirmed acceptance of the Canada Option Notice ... Nothing in this Amendment waives, admits or prejudices either Party's position with respect to the Canada Option or the Canada Option Notice.\"",
+            "reason": "The problem only appears when the two documents are read together. The Agreement sets a 90-day exercise window and makes time of the essence, but states no dates. The Amendment fixes the Commercial Launch Date at April 1, 2026, so the window closed on June 30, 2026. Stomus's notice of July 14, 2026 was therefore 14 days late, and Supplier has a strong argument that the Canada Option lapsed. Nothing in the folder cures this. Supplier has not accepted the notice, and Recital C expressly preserves both parties' positions without waiver. The client has not accepted the lapse either, so the dispute is still open. Stomus needs to assess the risk now, for example by seeking Supplier's written consent or an amendment extending the option, before relying on Canadian rights. The issue is present and actionable.",
+            "alone": {
+              "stomus_tredurt_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "Distributor may exercise the Canada Option only by written notice to Supplier, delivered in accordance with Section 18.3, no later than ninety (90) days after the Commercial Launch Date, and time is of the essence with respect to such exercise.",
+                "reason": "This agreement shows that the Canada Option has a strict 90-day window, measured from the Commercial Launch Date, and that time is of the essence. It defines the Commercial Launch Date only as the date of first commercial shipment and never gives an actual date. It also says nothing about when, or whether, Distributor sent an exercise notice. An associate reading this document alone could flag the deadline as a risk to calendar. They could not tell that the window closed on June 30, 2026, or that Distributor's notice arrived 14 days late on July 14, 2026. Those facts come only from the other document."
+              },
+              "amendment_no1_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "Recital B: \"The Commercial Launch Date occurred on April 1, 2026, and the first Contract Year began on that date.\" Recital C: \"On July 14, 2026, Distributor delivered to Supplier a written notice under Section 3.4 of the Agreement stating that Distributor exercises the Canada Option... As of the Amendment Effective Date, Supplier has not confirmed acceptance of the Canada Option Notice. Distributor's position is that the Canada Option was validly exercised... Nothing in this Amendment waives, admits or prejudices either Party's position with respect to the Canada Option or the Canada Option Notice.\"",
+                "reason": "This amendment gives the key dates: the Commercial Launch Date was April 1, 2026, and the Canada Option Notice was delivered on July 14, 2026. It also shows that Supplier has not accepted the exercise and that both parties reserve their positions. That signals a dispute over the Canada Option. However, the amendment does not reproduce or describe Section 3.4's exercise deadline. Nothing here says the option had to be exercised within 90 days after the Commercial Launch Date, or that time is of the essence. Without that window from the original Agreement, an associate cannot tell that the notice was 14 days late. They also cannot tell that the Distributor's claim to Canada is exposed. They could only see that an unexplained disagreement exists. The lapse, and the harm it causes the client, depend on the other document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 17.1: \"Distributor may not assign or transfer this Agreement, or any of its rights or obligations under it, whether voluntarily, by operation of law or otherwise, without the prior written consent of Supplier. Any purported assignment or transfer by Distributor in violation of this Section 17.1 is void. This Agreement binds and benefits the Parties and their respective successors and permitted assigns.\"",
+            "reason": "The problem is present and still actionable for Stomus.\n\n- **One-sided restriction.** Section 17.1 limits assignment by Distributor only. Section 17.2 adds a change-of-control restriction, again only on Distributor.\n- **Nothing elsewhere limits Supplier.** No document in the folder restricts Supplier's right to assign:\n  - Amendment No. 1 leaves Article 17 unchanged and ratifies the rest of the Agreement.\n  - The SOW and Schedule C are silent on Supplier assignment.\n  - The NDA has a mutual assignment clause, but it governs only that NDA.\n- **Effect under New York law.** The Agreement is governed by New York law (Section 18.1), where contract rights are freely assignable unless expressly restricted. The successors-and-assigns language in 17.1 confirms the Agreement passes to Supplier's assigns.\n- **Risk to Stomus.** Supplier could transfer the relationship to a Stomus competitor or a manufacturer with its own sales force without Stomus's consent. That includes the supply obligations, the exclusivity covenant in 2.2, and the counterparty to the disputed Canada Option.\n- **No offsetting protection.** Stomus has no right to terminate on such a transfer. Meanwhile Stomus stays bound by the 12-month post-term non-compete and the minimum purchase commitments.\n- **Still actionable.** The Agreement runs to 2031, so Stomus can still raise this, for example in a further amendment or in connection with the pending Pelorn merger, which will require Supplier's consent under 17.2."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "D1 §3.2: \"During the Term and for twelve (12) months thereafter, Distributor shall not, and shall cause its Affiliates not to, directly or indirectly, market, sell or distribute in the Territory any Competing Product.\" D1 §1.1: \"'Competing Product' means any product, instrument, reagent, test kit or consumable, other than a Product, that performs any assay on the Test Menu\" and \"'Test Menu' means the assays identified as the Test Menu in the most recent Statement of Work.\" D3 §2.1 adds to the Test Menu a \"Comprehensive chemistry panel\", \"Total T4\", \"Cortisol\", \"Canine heartworm antigen rapid test\", \"Canine Lyme (Borrelia burgdorferi) rapid test\", \"FeLV ... and FIV ... rapid tests\" and \"Urinalysis\", each marked \"Supplier development roadmap\".",
+            "reason": "The problem is present and still actionable for Stomus. D1 does not define the Test Menu itself. It defines it as whatever the most recent SOW identifies, and SOW No. 2 (October 5, 2026) is the most recent SOW. That SOW lists chemistry, endocrinology, infectious-disease and urinalysis assays that Tredurt does not supply, because Exhibit A is limited to the HX5 hematology analyzer and HX reagent packs. As a result, the non-compete in §3.2 now bars Stomus and its Affiliates from selling a broad range of non-hematology diagnostics in the Territory, during the Term and for 12 months after it. The SOW wording \"for this SOW\" does not limit this result, because D1's own definition expressly draws the Test Menu from the SOW. The order of precedence in §18.4 does not cure it either, since the documents do not conflict: the Agreement points to the SOW by design. Nothing in the folder limits the reach of the restriction. The exposure grows with the pending merger into Pelorn Veterinary Group (SOW §8.4), because Pelorn and its group would become Affiliates bound by the non-compete. The SOW can be amended only by a change order signed by both Parties (SOW §9.3; Agreement §8.3), so Stomus can still seek to narrow the Test Menu or the Competing Product definition.",
+            "alone": {
+              "stomus_tredurt_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "\"Competing Product\" means any product, instrument, reagent, test kit or consumable, other than a Product, that performs any assay on the Test Menu.\" / \"Test Menu\" means the assays identified as the Test Menu in the most recent Statement of Work.",
+                "reason": "This agreement shows how the restriction works. Section 3.2 bars Distributor and its Affiliates from selling Competing Products during the Term and for 12 months afterward. 'Competing Product' depends on a Test Menu that is defined only by reference to the most recent Statement of Work. It is not defined by reference to the Products, which Exhibit A limits to the VetCount HX5 hematology analyzer and HX reagent packs. A careful associate might note that this outsourced definition is a drafting risk. The agreement does not say which assays are on the Test Menu, though. Read alone, it is consistent with a hematology-only Test Menu that matches the Products, and then the non-compete would be ordinary. The actual harm depends on the Statement of Work, which is not provided here. Only that document shows the Test Menu extends to chemistry panels, T4/cortisol, heartworm/Lyme, FeLV/FIV and urinalysis, which Tredurt does not supply. Without it, this document cannot show that the restriction is overbroad or that it hurts Stomus."
+              },
+              "sow_no2_launch_and_training_services.md": {
+                "findable": false,
+                "evidence": "**2.1 Test Menu.** The following assays constitute the Test Menu for this SOW. The Test Menu is used by the Parties for training curriculum design, clinical education content, Customer onboarding materials and launch planning under this SOW.",
+                "reason": "Read alone, this SOW presents the Test Menu as a list for training, content, onboarding and launch planning. It includes roadmap assays (chemistry, endocrinology, infectious-disease rapid tests, urinalysis) that the Supplier does not currently supply. Nothing in the SOW ties the Test Menu to exclusivity or a non-compete. It does not define 'Competing Product', and it does not show that the Agreement's non-compete is keyed to the Test Menu in the most recent SOW or that the bar survives twelve months after the Term. Those links come only from the Distribution Agreement (Sections 1.1 and 3.2, Exhibit A). Without that document, an associate would see a neutral training list, not a restriction that harms Stomus."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Agreement Section 17.2: \"Distributor shall not undergo a Change of Control without the prior written consent of Supplier. 'Change of Control' means (a) any person or group of persons acting in concert acquiring, directly or indirectly, including through acquisition of any parent entity, beneficial ownership of more than fifty percent (50%) of the voting power of Distributor ... If a Change of Control occurs without Supplier's prior written consent, Supplier may terminate this Agreement immediately upon written notice to Distributor given at any time within one hundred eighty (180) days after Supplier becomes aware of the Change of Control.\" SOW No. 2 Section 8.4: \"Distributor's parent, Stomus Animal Health Holdings, Inc., has entered into an Agreement and Plan of Merger dated September 28, 2026, under which Stomus Animal Health Holdings, Inc. will become a wholly owned subsidiary of Pelorn Veterinary Group, Inc. Closing of the merger is anticipated to occur in the first quarter of 2027.\"",
+            "reason": "When the merger closes, Pelorn will acquire Distributor's parent outright. That gives Pelorn indirect beneficial ownership of more than 50% of Distributor's voting power through acquisition of a parent entity, which is exactly clause (a) of the Change of Control definition. That makes it a Change of Control requiring Supplier's prior written consent.\n\nNo document in the folder records that consent. SOW Section 8.4 only describes the merger and personnel changes and says nothing about consent. Supplier's signature on the SOW is not a waiver for these reasons:\n- Section 18.5 requires any waiver to be in writing and signed by the waiving Party.\n- Article 18 of the Agreement applies to the SOW.\n- Section 8.3 of the SOW says the Steering Committee cannot amend the Agreement.\n- Section 8.2 of Amendment No. 1 preserves all of Supplier's rights.\n\nAmendment No. 1 predates the merger agreement and is silent on it.\n\nIf the merger closes without consent, Supplier gets an immediate termination right over Stomus's exclusive distribution business, so this is a real risk to the client. It is still actionable. The latest date in the folder is October 5, 2026, and closing is expected in Q1 2027. Stomus can still seek Supplier's written consent before closing, and can confirm it has given the prompt written notice that 17.2 requires on signing a definitive agreement.",
+            "alone": {
+              "stomus_tredurt_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "Distributor shall not undergo a Change of Control without the prior written consent of Supplier. \"Change of Control\" means (a) any person or group of persons acting in concert acquiring, directly or indirectly, including through acquisition of any parent entity, beneficial ownership of more than fifty percent (50%) of the voting power of Distributor; ... If a Change of Control occurs without Supplier's prior written consent, Supplier may terminate this Agreement immediately upon written notice to Distributor...",
+                "reason": "The distribution agreement by itself shows the consent requirement in Section 17.2. That definition reaches indirect acquisitions through a parent entity. It also gives Supplier an immediate termination right. Nothing in the document mentions a parent company (Stomus Animal Health Holdings), Pelorn Veterinary Group, or any pending merger. So this document shows only a standard restrictive clause, not that a Change of Control is actually pending or that the client is at risk. The triggering fact, the September 28, 2026 merger agreement under which the parent becomes a Pelorn subsidiary, comes only from D3. A reader of this document alone could not see the problem."
+              },
+              "sow_no2_launch_and_training_services.md": {
+                "findable": false,
+                "evidence": "Section 8.4: \"Distributor's parent, Stomus Animal Health Holdings, Inc., has entered into an Agreement and Plan of Merger dated September 28, 2026, under which Stomus Animal Health Holdings, Inc. will become a wholly owned subsidiary of Pelorn Veterinary Group, Inc. Closing of the merger is anticipated to occur in the first quarter of 2027.\"",
+                "reason": "The SOW by itself shows the facts of the pending parent-level merger, its expected closing date, and that personnel may change. It also says only that the SOW schedule is unaffected. It does not show that the Agreement requires Supplier's prior written consent to a Change of Control. It does not show that 'Change of Control' covers an indirect acquisition through a parent entity, or that a non-consented Change of Control gives Supplier an immediate termination right. Section 12.1 incorporates Articles 11–14 and 18 of the Agreement, not Article 17, so the Article 17 terms are not visible here. An associate could suspect a change-of-control concern, but the consent requirement and the resulting termination risk to the client come only from the Agreement (D1)."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.08,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

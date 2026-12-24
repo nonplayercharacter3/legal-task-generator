@@ -1,0 +1,162 @@
+{
+  "matter_id": "s524-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 4,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Side Letter ¶2.1: \"the parties agree that the Initial Term under Section 12.1 of the License Agreement is sixty (60) months from the Effective Date. Accordingly, the Initial Term begins on January 15, 2026 and ends at the end of the day on January 14, 2031.\" License Agreement §12.2: \"At the end of the Initial Term, this Agreement shall automatically renew for successive renewal terms, each equal in length to the Initial Term (each, a \"Renewal Term\"), unless either party gives the other party written notice of non-renewal not more than 120 days and not less than 90 days before the end of the then-current term.\"",
+            "reason": "The problem is present and still actionable for Steipend. Section 12.2 ties the length of each Renewal Term to the Initial Term. The Side Letter changes the Initial Term to 60 months, and §17.6 and Side Letter ¶1.2 make the Side Letter the controlling, supplementing document. Nothing in the Side Letter caps or separately defines the renewal length; ¶12.1 leaves the rest of the License Agreement unchanged. Read together, each automatic renewal locks Steipend in for another five years. Steipend can avoid that only by giving notice in a 30-day window that runs from 120 to 90 days before the end of each five-year term. The renewal years also fall outside the 15% discount, which ¶3.1 limits to Contract Years of the Initial Term. Under §12.3 and §5.3, renewal pricing is the fee then in effect, as adjusted. Section 13.1 bars termination for convenience, so Steipend has no other way out. The §3.4 exclusivity covenant, which covers every Licensee Facility, would also last through each renewal. The first non-renewal window falls in late 2030, so it has not closed. Steipend can still seek an amendment, for example 12-month renewal terms or a wider notice window, and should diarize the window now. The pending Norrwick change of control (§15.2) is another opportunity to renegotiate.",
+            "alone": {
+              "steipend_betil_side_letter.md": {
+                "findable": false,
+                "evidence": "the parties agree that the Initial Term under Section 12.1 of the License Agreement is sixty (60) months from the Effective Date. Accordingly, the Initial Term begins on January 15, 2026 and ends at the end of the day on January 14, 2031, unless terminated earlier in accordance with the License Agreement.",
+                "reason": "The Side Letter by itself shows only a 60-month Initial Term that Steipend accepted in return for a 15% fee discount and other concessions (paragraphs 2.2 and 3.1). Read alone, that is a negotiated lock-in for the client's benefit. The Letter says nothing about renewal: no automatic renewal, no renewal length tied to the Initial Term, and no 120-to-90-day non-renewal window. It also does not say the discount ends after the Initial Term; paragraph 3.1 limits it to Contract Years of the Initial Term, but the Letter never says a renewal term follows. What makes this harmful (renewal terms 'each equal in length to the Initial Term', the narrow notice window, and the Side Letter prevailing under Section 17.6) appears only in the License Agreement. An associate reading only this document could not see that each renewal would lock Steipend in for another five years."
+              },
+              "steipend_betil_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "\"At the end of the Initial Term, this Agreement shall automatically renew for successive renewal terms, each equal in length to the Initial Term (each, a \"Renewal Term\"), unless either party gives the other party written notice of non-renewal not more than 120 days and not less than 90 days before the end of the then-current term.\" (Section 12.2); \"...continues for an initial term of 12 months from the Effective Date\" (Section 12.1); \"If there is any conflict or inconsistency among the Side Letter, this Agreement and the Quality Agreement, the following order of precedence applies: first, the Side Letter...\" (Section 17.6)",
+                "reason": "This agreement alone sets a 12-month Initial Term. It renews automatically for 12-month terms, with a 30-day non-renewal window (120 to 90 days before term end). That is a common, modest lock-in and not an evident harm to Steipend. The agreement also shows that a Side Letter may exist and would override it (Section 1.1 definition and Section 17.6). It does not show what the Side Letter says. In particular, nothing here reveals that the Initial Term was extended to 60 months. That extension is what turns 'each equal in length to the Initial Term' into repeated five-year renewals that can only be stopped through a narrow window about four years and eight months into each term. An associate might note in general terms that a side letter could change the term. The actual problem, and how it hurts the client, depends entirely on the Side Letter's 60-month term, which is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 15.1: \"Licensor may assign or transfer this Agreement, in whole or in part, to any person without Licensee's consent, on written notice to Licensee.\" Section 15.2, by contrast: \"Licensee may not assign or transfer this Agreement, in whole or in part, by operation of law or otherwise, without Licensor's prior written consent.\"",
+            "reason": "The problem is present and still actionable for Steipend. Betil can assign the agreement to any person, including a competing cold chain operator or a weak vendor, on notice alone, while Steipend's own assignments need Betil's consent. Several features make this worse: (1) Section 15.3 binds successors to the agreement; (2) the Side Letter extends the Initial Term to 60 months, to January 14, 2031; (3) Section 13.1 bars termination for convenience; and (4) the Section 3.4 exclusivity covenant stops Steipend from using any competing monitoring product. Together, Steipend would be locked in with whoever takes the assignment and would have no consent or termination right. That assignee would host and process Steipend's temperature, inventory and customer data (Sections 7.2 and 9.1 treat customer identity as Confidential Information). The data-use limits in Sections 7.2, 7.3 and 9 would bind an assignee, which reduces the risk somewhat. But they give Steipend no right to object to or exit from an assignment to a competitor or an under-resourced vendor. No other document cures this: Side Letter paragraph 12.5 only ties assignment of the Letter to Section 15, and the Quality Agreement is silent. With the agreement running to 2031, Steipend can still raise the point, for example in an amendment or in connection with the consent Betil must give for Steipend's own change of control."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "License Agreement §15.2: \"A Change of Control of Licensee is deemed an assignment of this Agreement for purposes of this Section 15.2 and requires Licensor's prior written consent. If a Change of Control of Licensee occurs without Licensor's prior written consent, Licensor may terminate this Agreement on 30 days' written notice to Licensee given at any time within 12 months after Licensor first receives written notice of the Change of Control.\" Notice letter ¶1.1–1.2: \"This letter is delivered for information under Section 17.3 (Notices)... Norrwick will acquire all of the outstanding membership interests in Steipend from Holdings.\" ¶2.2: \"The Transaction is expected to close on February 26, 2027.\"",
+            "reason": "The sale of 100% of Steipend's membership interests to Norrwick falls within clause (a) of the Change of Control definition, which covers acquisition of more than 50% of voting equity \"by purchase of stock, membership or other equity interests.\" Under §15.2 that is a deemed assignment requiring Betil's prior written consent. The letter's statements do not cure this. It describes the deal as an equity sale in which Steipend transfers no assets, it is the same legal entity, and it is sent \"for information.\" The letter does not request consent, and no consent appears anywhere in the folder. The Side Letter does not change §15. It confirms in ¶12.5 that §15 governs. That Side Letter also sets a 60-month Initial Term at a 15% discount. If closing happens without consent, Betil can terminate on 30 days' notice within 12 months, so Steipend would lose that discounted term. The §3.4 exclusivity covenant also leaves Steipend without an easy fallback. The letter itself may also start Betil's 12-month termination window, because it is written notice of the Change of Control. Closing is expected on February 26, 2027, after the latest date in the folder (December 14, 2026). The issue therefore remains open: Steipend can still seek Betil's written consent before closing.",
+            "alone": {
+              "steipend_betil_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "A Change of Control of Licensee is deemed an assignment of this Agreement for purposes of this Section 15.2 and requires Licensor's prior written consent. If a Change of Control of Licensee occurs without Licensor's prior written consent, Licensor may terminate this Agreement on 30 days' written notice to Licensee given at any time within 12 months after Licensor first receives written notice of the Change of Control.",
+                "reason": "Read alone, the license agreement shows only a standard change-of-control clause. Section 15.2 says a Change of Control needs Betil's prior written consent and lets Betil terminate on 30 days' notice. Section 1.1 defines Change of Control to include an indirect acquisition of more than 50% of voting equity, including through a parent. Nothing in the agreement says a sale of Steipend is pending, agreed, or planned. Two facts come only from the notice letter (D2): Steipend Cold Chain Holdings LLC has agreed to sell Steipend to Norrwick, with closing expected February 26, 2027, and Steipend gave notice 'for information' without asking for consent. Those facts are what turn the clause into a live risk to the client. An associate reading only this agreement would see a consent requirement, not a problem."
+              },
+              "steipend_notice_letter_to_betil_2026-12-04.md": {
+                "findable": false,
+                "evidence": "Under the Purchase Agreement, Norrwick will acquire all of the outstanding membership interests in Steipend from Holdings (the \"Transaction\"). ... This letter is delivered for information under Section 17.3 (Notices) of the License Agreement.",
+                "reason": "On its own, the letter shows a pending sale of 100% of Steipend's equity to Norrwick, closing expected February 26, 2027. It also shows that the letter is sent only 'for information' and 'as a courtesy' and does not ask for Betil's consent. Section 2.4 stresses that no assets or licenses will be transferred, which suggests the drafters were trying to avoid an assignment. An associate might suspect a change-of-control issue, but the letter does not show that the License Agreement requires consent. It nowhere mentions Section 15.2, a Change of Control definition, a consent requirement, or Betil's right to terminate on 30 days' notice. Whether the sale needs consent, and whether failing to get it harms the client by allowing termination, depends entirely on the License Agreement, which is not provided."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 3.4: \"During the Term, Licensee shall not use, license or develop any Competing Product at any Licensee Facility, and shall not engage any third party to provide temperature, humidity or location monitoring of goods at any Licensee Facility.\" Section 1.1: \"'Licensee Facility' means any warehouse, cross-dock, vehicle or other facility owned, leased or operated by Licensee or any of its Affiliates anywhere in the world.\" Also Section 1.1: \"'Competing Product' means any software or hardware, other than the Software and the Hardware, that monitors, records or reports the temperature, humidity or location of goods.\"",
+            "reason": "The restriction binds Steipend, the client, and nothing in the folder narrows it. The Section 2.1 license covers only the Warehouse Monitoring Module at the four Schedule B sites. Section 3.4, however, reaches every warehouse, cross-dock and vehicle owned or run by Steipend or its Affiliates worldwide. It also covers any product that tracks temperature or location, which would include fleet telematics and reefer-trailer monitoring. The Side Letter does not cure this. It extends the Initial Term to 60 months, to January 14, 2031, which lengthens the restriction. The notice letter shows that Norrwick will acquire all of Steipend's equity. Norrwick will then control Steipend and become an Affiliate, so its freight and logistics facilities and vehicles would fall within 'Licensee Facility'. Closing is expected on February 26, 2027, and the acquisition requires Betil's consent under Section 15.2. That consent process gives Steipend a live opportunity to negotiate the covenant down, so the problem is real and still actionable."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "License Agreement §11.3: \"The limitations in Section 11.1 and Section 11.2 shall not apply to either party's obligations under Section 10...\"; §10.2: \"Licensee shall defend Licensor... and shall indemnify and hold harmless the Licensor Indemnitees from all Losses arising from any Third-Party Claim, to the extent arising out of (a) Licensee's breach of Section 4.3\"; §4.3(e): \"comply with any operating requirement ... that the parties designate, in a writing signed by both parties, as a Section 4.3 requirement\"; Quality Agreement §8.1: \"For purposes of Section 4.3(e) of the License Agreement, each obligation of Licensee under Sections 4 through 6 of this Quality Agreement is designated a Section 4.3 requirement.\"",
+            "reason": "Steipend is the indemnifying party under §10.2. The Quality Agreement is signed by both parties, so §8.1 satisfies the signed-writing designation that §4.3(e) calls for. That brings in Steipend's routine operational duties as Section 4.3 requirements, including 15-minute 24/7 alarm acknowledgment (QA §4.2), 90-day recalibration (QA §5.1) and monthly inspections. A breach of any of them now triggers the §10.2(a) indemnity, and §11.3 removes both the cap and the consequential-damages exclusion from all §10 obligations. The §17.6 order of precedence does not help, because there is no conflict: the License Agreement itself invites the designation. Nothing in the Side Letter or the other documents limits this. The result is that ordinary lapses leading to customer product-loss claims against Betil become uncapped liabilities for Steipend. Both agreements remain in force, with the Initial Term running to 2031, so this is still actionable, for example by negotiating an amendment that caps the §10.2(a) indemnity or narrows the §8.1 designation.",
+            "alone": {
+              "steipend_betil_software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Section 4.3(e): Licensee shall \"comply with any operating requirement relating to the Software, the Hardware or the Licensed Sites that the parties designate, in a writing signed by both parties, as a Section 4.3 requirement.\" Section 10.2(a) requires Licensee to indemnify for Losses \"to the extent arising out of (a) Licensee's breach of Section 4.3,\" and Section 11.3 provides the caps \"shall not apply to either party's obligations under Section 10.\"",
+                "reason": "This document shows the mechanism. Steipend's indemnity for breach of Section 4.3 is uncapped, and Section 4.3(e) allows later signed writings to add requirements. On this document alone, though, Section 4.3 covers only narrow use restrictions: following the Documentation, keeping Hardware at Licensed Sites, protecting credentials, and not overriding alarm or audit functions. An uncapped mutual indemnity tied to those restrictions is ordinary. Section 17.6 also ranks the Quality Agreement below this Agreement. Nothing here shows that the parties actually designated broad routine operating duties as Section 4.3 requirements, such as 15-minute around-the-clock alarm acknowledgment or 90-day recalibration. That designation comes from Section 8.1 of the Quality Agreement, which this review does not include. It is what turns ordinary operational lapses into uncapped indemnity exposure for product-loss claims. An associate could note that Section 4.3(e) is an open door, but could not see from this document that the door has been used against the client."
+              },
+              "steipend_betil_quality_agreement.md": {
+                "findable": false,
+                "evidence": "\"8.1 Designation. For purposes of Section 4.3(e) of the License Agreement, each obligation of Licensee under Sections 4 through 6 of this Quality Agreement is designated a Section 4.3 requirement.\"",
+                "reason": "The Quality Agreement shows that Steipend's operational duties under Sections 4 through 6 are designated as Section 4.3 requirements of the License Agreement. Those duties include 15-minute alarm acknowledgment around the clock and 90-day recalibration. This document does not say what that designation does. It does not show that the License Agreement makes Steipend indemnify Betil for breach of Section 4.3 (Section 10.2). It also does not show that the liability cap does not apply to indemnity obligations (Section 11.3). Section 8.2 incorporates only the confidentiality, governing law, jurisdiction and notice provisions, not the indemnity or cap provisions. Read alone, Section 8.1 looks like a cross-referencing step with no visible consequence. The uncapped indemnity exposure appears only when the License Agreement is read alongside it."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.065,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
