@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "dev",
-  "solver_pass_rate": null,
+  "solver_pass_rate": 0.667,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 2,
+      "pass_rate": 0.667
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -138,8 +152,72 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 0.667,
+        "unsolved": false,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 2,
+            "pass_rate": 0.667
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 47,
+              "files_opened": [
+                "asset_purchase_agreement.md",
+                "bill_of_sale.md",
+                "disclosure_schedule.md",
+                "ip_assignment_agreement.md",
+                "key_employee_agreement.md",
+                "lab_services_vendor_agreement.md",
+                "letter_of_intent.md",
+                "seller_board_consent.md",
+                "side_letter.md"
+              ]
+            },
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 46,
+              "files_opened": [
+                "asset_purchase_agreement.md",
+                "bill_of_sale.md",
+                "disclosure_schedule.md",
+                "ip_assignment_agreement.md",
+                "key_employee_agreement.md",
+                "lab_services_vendor_agreement.md",
+                "letter_of_intent.md",
+                "seller_board_consent.md",
+                "side_letter.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C6",
+                "C7"
+              ],
+              "steps": 48,
+              "files_opened": [
+                "asset_purchase_agreement.md",
+                "bill_of_sale.md",
+                "disclosure_schedule.md",
+                "ip_assignment_agreement.md",
+                "key_employee_agreement.md",
+                "lab_services_vendor_agreement.md",
+                "letter_of_intent.md",
+                "seller_board_consent.md",
+                "side_letter.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
