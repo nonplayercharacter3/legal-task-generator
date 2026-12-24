@@ -1,0 +1,188 @@
+{
+  "backend": "claude_sdk",
+  "candidates": 3,
+  "accepted": 1,
+  "errors": 0,
+  "resumed": 0,
+  "gates": {
+    "ledger_schema": {
+      "evaluated": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consistency": {
+      "evaluated": 3,
+      "passed": 1,
+      "failed": 2,
+      "skipped": 0
+    },
+    "issue_check": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "leak_check": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_trace": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rubric_tests": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decontamination": {
+      "evaluated": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "solver_check": {
+      "evaluated": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "rubric_repairs": {
+    "ran": 0,
+    "cleared": 0,
+    "bundled_after": 1
+  },
+  "unsolved": 0,
+  "label_pending": 1,
+  "difficulty": {},
+  "matters": [
+    {
+      "matter_id": "s525-m0001",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F6\", \"key\": \"Asset Purchase Agreement governing law\", \"filename\": \"closing_checklist.md\", \"ledger\": \"State of Delaware\", \"document\": \"State of Delaware (Louisiana law for conveyance of title to Owned Real Property to the extent mandatorily applicable)\", \"matcher\": [\"The answer key records",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    },
+    {
+      "matter_id": "s525-m0002",
+      "accepted": true,
+      "failed_gate": null,
+      "reason": null,
+      "split": "train",
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": true
+    },
+    {
+      "matter_id": "s525-m0003",
+      "accepted": false,
+      "failed_gate": "consistency",
+      "reason": "mismatches: [{\"fact\": \"F5\", \"key\": \"SPA definition of Fundamental Representations\", \"filename\": \"stock_purchase_agreement.md\", \"ledger\": \"Representations in Sections 4.1, 4.2, 4.3 and 4.12 (Taxes)\", \"document\": \"the representations and warranties in Sections 4.1, 4.2, 4.3 and 4.12 (Taxes), and in Sections 5.1 a",
+      "split": null,
+      "solver_pass_rate": null,
+      "unsolved": false,
+      "difficulty": [],
+      "label_pending": false
+    }
+  ],
+  "model_calls": {
+    "ledger_writer": {
+      "calls": 5,
+      "input_tokens": 26314,
+      "output_tokens": 75751,
+      "errors": 0
+    },
+    "drafter": {
+      "calls": 30,
+      "input_tokens": 2000157,
+      "output_tokens": 389692,
+      "errors": 0
+    },
+    "fact_extractor": {
+      "calls": 3,
+      "input_tokens": 390906,
+      "output_tokens": 13307,
+      "errors": 0
+    },
+    "fact_matcher": {
+      "calls": 5,
+      "input_tokens": 7877,
+      "output_tokens": 1478,
+      "errors": 0
+    },
+    "issue_verifier": {
+      "calls": 5,
+      "input_tokens": 578251,
+      "output_tokens": 4577,
+      "errors": 0
+    },
+    "issue_solo_verifier": {
+      "calls": 8,
+      "input_tokens": 115164,
+      "output_tokens": 3591,
+      "errors": 0
+    },
+    "instruction_writer": {
+      "calls": 1,
+      "input_tokens": 1334,
+      "output_tokens": 134,
+      "errors": 0
+    },
+    "rubric_writer": {
+      "calls": 1,
+      "input_tokens": 8066,
+      "output_tokens": 2515,
+      "errors": 0
+    },
+    "answer_writer": {
+      "calls": 2,
+      "input_tokens": 244588,
+      "output_tokens": 16795,
+      "errors": 0
+    },
+    "judge": {
+      "calls": 3,
+      "input_tokens": 23080,
+      "output_tokens": 2241,
+      "errors": 0
+    }
+  },
+  "variety": {
+    "industries": {
+      "water treatment chemicals": 1,
+      "school bus operations": 1,
+      "concert promotion": 1
+    },
+    "agreement_types": {
+      "asset purchase agreement": 1,
+      "master services agreement": 1,
+      "stock purchase agreement": 1
+    },
+    "issue_types": {
+      "liability_cap_carveout": 2,
+      "change_of_control_consent": 2,
+      "expired_notice_window": 2,
+      "uncapped_indemnity": 1,
+      "missing_assignment_restriction": 1,
+      "survival_gap": 1,
+      "exclusivity_scope": 1,
+      "governing_law_mismatch": 1,
+      "auto_renewal": 1,
+      "defined_term_inconsistency": 1
+    },
+    "repeated_names": {},
+    "repeated_issue_sets": {}
+  }
+}
