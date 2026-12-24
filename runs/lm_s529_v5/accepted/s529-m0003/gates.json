@@ -1,0 +1,176 @@
+{
+  "matter_id": "s529-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 0,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Side Letter Section 5.1: \"This Side Letter, and all claims and causes of action (whether in contract, tort or otherwise) arising out of or relating to this Side Letter, the Escrow Fund or the matters addressed in this Side Letter, are governed by and will be construed in accordance with the laws of the State of Delaware.\" Side Letter Section 5.2: \"Each of Buyer and Seller irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware for any suit, action or proceeding arising out of or relating to this Side Letter, the Escrow Fund or the matters addressed in this Side Letter.\" These conflict with SPA Section 10.8, which applies New York law and the exclusive jurisdiction of New York County courts to \"all claims ... arising out of or relating to this Agreement or the transactions contemplated by it.\" SPA Section 10.10 provides: \"the Side Letter, then the Stock Purchase Agreement, then the other Transaction Documents.\"",
+            "reason": "The Side Letter's choice of law and forum reaches well beyond the escrow mechanics. It covers 'the matters addressed in this Side Letter,' and those matters include the following:\n- Recovery of indemnity Losses from the Escrow Fund (Sections 2.2(b), 3.2 and 3.5).\n- Recovery of the Adjustment Amount.\n- A restatement of the Fundamental Representations 'for all purposes of the Purchase Agreement' (Section 3.6). That restatement drops Section 3.12 (Taxes) and so affects the cap carve-out in SPA Section 8.5(b).\n\nThe SPA, by contrast, sends every claim relating to it, including Article VIII indemnity claims, exclusively to New York courts under New York law. The two exclusive-forum clauses overlap, and SPA Section 10.10 makes the Side Letter prevail. As a result, Buyer's indemnity claims would be split:\n- Disputes over escrow recovery, Joint Written Instructions, and the scope of Fundamental Representations would go to the Delaware Chancery Court under Delaware law.\n- Recovery directly from Seller beyond the escrow, and other SPA claims, would stay in New York.\n\nThis exposes Buyer to parallel proceedings, forum fights and possibly inconsistent rulings on the same claim. The issue is still actionable. As of the latest folder date (November 20, 2026), no indemnity claim or escrow release has yet arisen: the First Release Date is September 1, 2027 and the Final Release Date is March 1, 2028. Nothing in the documents reconciles the two forum provisions, and the precedence clause entrenches the Side Letter's choice rather than resolving the conflict.",
+            "alone": {
+              "closing_side_letter.md": {
+                "findable": false,
+                "evidence": "5.1 Governing Law. This Side Letter, and all claims and causes of action (whether in contract, tort or otherwise) arising out of or relating to this Side Letter, the Escrow Fund or the matters addressed in this Side Letter, are governed by and will be construed in accordance with the laws of the State of Delaware.",
+                "reason": "The Side Letter alone shows Delaware law and an exclusive Delaware Chancery forum for disputes about the Side Letter, the Escrow Fund and 'matters addressed' in it, including the Fundamental Representations restated in Section 3.6. It does not show what law or forum the Purchase Agreement chooses. It also does not show any precedence clause making the Side Letter prevail. The mismatch with New York law and New York courts in SPA Section 10.8, and the entrenching effect of SPA Section 10.10, both come only from the SPA. A Delaware choice in a side letter is not a problem by itself. Without the SPA, an associate cannot see that it conflicts with anything or that it would split Buyer's claims across forums."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "In the event of any conflict or inconsistency among the Transaction Documents, the following order of precedence applies: the Side Letter, then the Stock Purchase Agreement, then the other Transaction Documents.",
+                "reason": "The SPA alone shows several things. Section 10.8 picks New York law and exclusive New York County courts. Section 10.10 lets the Side Letter prevail over the SPA. The Side Letter governs release of the Escrow Fund (Sections 2.2(c) and 8.6). None of this is a problem on its own. The SPA does not say that the Side Letter picks Delaware law or the Delaware Court of Chancery, or that it restates the Fundamental Representations. The conflict between governing law and forum, and the risk of split proceedings, can only be seen in the Side Letter's own terms. A careful associate might flag the precedence clause as a general risk, but could not identify this specific mismatch from the SPA alone."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 8.3(c): Buyer shall indemnify the Seller Indemnitees for all Losses arising out of \"any of the Seller Guarantees, including all payment, performance and other obligations of Seller or any of its Affiliates under them and all claims made by any landlord or other beneficiary under them, in each case whether arising before or after the Closing, and notwithstanding Section 8.5.\"",
+            "reason": "The obligation runs from Buyer (the client) to Seller, so the exposure falls on the client. The indemnity covers Seller's guaranties of eight retail leases (G-1 to G-8, with terms running to 2034). It expressly reaches obligations 'arising before … the Closing', so Buyer absorbs landlord claims caused by lease defaults the Company committed while Seller owned it. Section 8.5 caps, deductibles and other limits apply only to Seller's indemnity under 8.2. The 'notwithstanding Section 8.5' language confirms no limit was meant to apply here. Nothing in the folder caps or time-limits Buyer's obligation. The Side Letter, Bill of Sale and other documents do not address it. Section 8.1 survival periods cover only representations, and this covenant-style indemnity has no stated end. Buyer's only offset is a claim under the lease representation in Section 3.7 via Section 8.2(a). That claim is subject to the $630,000 Deductible, the $12.6M Cap and 18-month survival, so the protection is lopsided. The indemnity is in force, and claims under it can arise for years, so the problem remains live and actionable for Buyer."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Side Letter Section 3.6: \"For purposes of determining amounts to be retained in, and released from, the Escrow Fund under this Side Letter, and for all purposes of the Purchase Agreement, Buyer and Seller confirm that the Fundamental Representations are the representations and warranties set forth in Sections 3.1, 3.2 and 3.3 of the Purchase Agreement.\" SPA Section 1.1: \"'Fundamental Representations' means the representations and warranties in Sections 3.1 (Organization), 3.2 (Authority), 3.3 (Capitalization) and 3.12 (Taxes).\" SPA Section 10.10: \"the following order of precedence applies: the Side Letter, then the Stock Purchase Agreement, then the other Transaction Documents.\"",
+            "reason": "The Side Letter's redefinition is not limited to the escrow mechanics. It expressly applies 'for all purposes of the Purchase Agreement'. SPA Section 10.10 gives the Side Letter precedence over the SPA, so the narrower list controls and the Tax representation (Section 3.12) falls out of the Fundamental Representations. That change has three consequences for Buyer, which is the indemnified party: (1) Seller's liability for Tax breaches becomes subject to the $12,600,000 Cap; (2) the $630,000 Deductible now applies to those claims; and (3) the survival period for those claims shrinks from the statute of limitations plus 60 days to 18 months. The result is a real loss of protection against pre-closing tax liabilities. Nothing in the folder cures the conflict or records it as a deliberate bargain. The Side Letter is a closing document dated September 1, 2026. The latest date in the folder is November 20, 2026, well within the original 18-month survival window, so Buyer can still raise the point, seek a corrective amendment, or reserve its position.",
+            "alone": {
+              "closing_side_letter.md": {
+                "findable": false,
+                "evidence": "For purposes of determining amounts to be retained in, and released from, the Escrow Fund under this Side Letter, and for all purposes of the Purchase Agreement, Buyer and Seller confirm that the Fundamental Representations are the representations and warranties set forth in Sections 3.1, 3.2 and 3.3 of the Purchase Agreement.",
+                "reason": "The Side Letter alone shows that Section 3.6 fixes the Fundamental Representations as SPA Sections 3.1, 3.2 and 3.3 'for all purposes of the Purchase Agreement.' That reach is broader than an escrow-release mechanic, so a careful associate might flag it. But this document does not show the harm. It never says the SPA's own definition also includes Section 3.12 (Taxes). It never mentions the $12,600,000 cap or that Fundamental Representations are carved out of it under Section 8.5(b). It never says that SPA Section 10.10 makes the Side Letter prevail over the SPA. Without the SPA, the associate cannot tell whether this sentence narrows anything or what it would cost Buyer, so the problem depends on the other document."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Fundamental Representations\" means the representations and warranties in Sections 3.1 (Organization), 3.2 (Authority), 3.3 (Capitalization) and 3.12 (Taxes).\" and Section 10.10: \"the following order of precedence applies: the Side Letter, then the Stock Purchase Agreement, then the other Transaction Documents.\"",
+                "reason": "On its own the SPA protects Buyer. It lists Section 3.12 (Taxes) as a Fundamental Representation, and Section 8.5(b) excludes those breaches from the $12,600,000 Cap. Section 10.10 does let the Side Letter override the SPA, and the Side Letter is only described as concerning escrow release. That is a structural point an associate might flag, but it is not the specific problem. The conflict depends on the Side Letter's Section 3, which describes the Fundamental Representations as only Sections 3.1-3.3 'for all purposes of the Purchase Agreement.' That text is not in this document. Without it, nothing here shows the Tax representation dropping out of the cap carve-out."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Key Employee Agreement Section 1.1: \"'Business' means the design and sale of the principal product lines identified in Section 3.8 of the Disclosure Schedule.\" Section 6.1: \"During the Restricted Period, Executive will not, directly or indirectly, anywhere in the Territory, engage in the Business.\" Disclosure Schedule Section 3.8, Part B: \"The principal product lines manufactured at the Owned Facility are insulated jackets, rain shells and ski bibs.\"",
+            "reason": "The Key Employee Agreement defines its own 'Business', so the fallback in Section 1.2 to Purchase Agreement definitions does not apply. That definition points to Schedule 3.8, which lists only the outerwear made at the Owned Facility. As a result, Odelholt's non-compete in Section 6 reaches only insulated jackets, rain shells and ski bibs. It does not reach footwear, packs or accessories. The SPA's 'Business' definition (design, manufacture and sale of outdoor apparel, footwear, packs and accessories) shows those lines are part of what Buyer acquired. Schedule 3.10 confirms they are contract-manufactured by third parties. Nothing in the folder cures the gap. The acknowledgment in Section 6.3(b) and the reformation clause in Section 9.2 can only narrow the covenant, not broaden it. The non-solicit in Section 7 does not bar competition. The Seller's own non-compete in SPA Section 5.9 uses the broad definition but does not bind Odelholt personally. This hurts Buyer: the founder-CEO, who holds the Company's most sensitive information, could compete in footwear, packs and accessories. The covenant runs for at least three years after closing, so the problem remains live and can be addressed, for example by amendment under Section 12.4 with Buyer's consent.",
+            "alone": {
+              "odelholt_key_employee_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business\" means the design and sale of the principal product lines identified in Section 3.8 of the Disclosure Schedule.",
+                "reason": "This agreement shows that the non-compete in Section 6 depends on 'Business', and that 'Business' is defined only by cross-reference to Section 3.8 of the Disclosure Schedule. A careful associate might note that relying on an outside schedule is a drafting risk. The agreement does not show what Schedule 3.8 says or that it is an owned-manufacturing disclosure listing only insulated jackets, rain shells and ski bibs. It also does not show that footwear, packs and accessories are left out, or that the SPA's own 'Business' definition is broader. Those facts are what make the non-compete too narrow and harmful to Buyer, and they come only from the Disclosure Schedule and the SPA. Read alone, the definition looks like a complete description of the Company's business."
+              },
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "The principal product lines manufactured at the Owned Facility are insulated jackets, rain shells and ski bibs.",
+                "reason": "This schedule by itself only answers the owned-manufacturing representation, and that answer is accurate. It lists the three outerwear lines made at the Bend facility. Elsewhere it shows that footwear and packs are made by third-party contract manufacturers (Section 3.10(a), Items 3 and 4). Nothing in this document is wrong or harmful to Buyer on its own terms. The problem is that the Key Employee Agreement borrows Section 3.8's 'principal product lines' to define the 'Business' covered by Odelholt's non-compete, and the SPA defines 'Business' more broadly. This document mentions the Key Employee Agreement only as superseding her offer letter (Section 3.13, Item 9). It does not say the non-compete refers to Section 3.8. So an associate reading only this schedule could not see that the founder's restrictive covenant is too narrow."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "SPA §2.4(b): \"If Buyer disagrees with any item in the Closing Statement, Buyer may, within thirty (30) days after delivery of the Closing Statement, deliver to Seller a written notice (a \"Dispute Notice\") ... If Buyer does not deliver a Dispute Notice within that period, the Closing Statement and the calculations in it will be final and binding on the Parties.\" Board Consent Recital 2.6: \"the Corporation received the Closing Statement on October 9, 2026. It was delivered by email from Seller's Managing Partner to the Corporation's General Counsel at the notice address set forth in Section 10.2.\" Resolution 3.1, in a consent dated November 20, 2026, \"directs the officers to dispute the Closing Statement on behalf of the Corporation by preparing, executing and delivering to Seller a Dispute Notice under Section 2.4(b).\"",
+            "reason": "Seller delivered the Closing Statement by email to Buyer's notice address on October 9, 2026, so delivery was effective under §10.2. The 30-day window in §2.4(b) runs in calendar days and closed on November 8, 2026. Even if it rolled to Monday, November 9, it still closed well before the Board authorized a Dispute Notice on November 20. The folder records no Dispute Notice delivered within the window and no written extension or waiver from Seller (§10.3 requires any waiver to be in writing). Under §2.4(b), the Closing Statement is therefore final and binding. That leaves Seller's $19,720,000 NWC figure in place and Buyer owing about $810,000, instead of recovering the roughly $1,850,000 management calculates. §8.5(e) and §8.9 limit any indemnity route to recoup these amounts. Buyer has not accepted the result: the Board expressly disputes the Statement, and nothing shows payment or agreement. The problem is therefore live and actionable. Buyer needs to deliver the Dispute Notice at once, seek a written extension or waiver from Seller, and consider arguments such as an incomplete or non-compliant Closing Statement (for example, Transaction Expenses review is still ongoing).",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver a Dispute Notice within that period, the Closing Statement and the calculations in it will be final and binding on the Parties.",
+                "reason": "The SPA sets up the 30-day dispute window in Section 2.4(b) and the 60-day deadline for Seller to deliver the Closing Statement. With a Closing set for September 1, 2026, that Statement would come by about October 31. The SPA does not show when the Closing Statement was actually received (October 9), and it does not show that Buyer had not sent a Dispute Notice by November 8. The board's November 20 resolution to dispute the figures is also outside this document. Those facts all come from the Board Consent, so the SPA alone shows only the deadline mechanism, not that it was missed."
+              },
+              "teirisk_board_consent.md": {
+                "findable": false,
+                "evidence": "WHEREAS, the Corporation received the Closing Statement on October 9, 2026. ... Section 2.4(b) of the Purchase Agreement permits the Corporation to deliver to Seller a Dispute Notice specifying in reasonable detail each disputed item ...",
+                "reason": "The consent gives both dates: it is dated November 20, 2026, and it says the Closing Statement was received on October 9, 2026. It also shows the Board has not yet sent a Dispute Notice and is only now directing the officers to prepare one. What it does not show is any deadline. Its description of Section 2.4(b) mentions no 30-day period and does not say the Closing Statement becomes final and binding if it is not disputed in time. Only the SPA supplies that rule. Without the SPA, an associate would see a 42-day gap but could not tell whether the dispute window has already closed and hurt the client."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C6 asks for the whole ranking in fact F7 ('Side Letter, then the Stock Purchase Agreement, then the other Transaction Documents'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.09,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
