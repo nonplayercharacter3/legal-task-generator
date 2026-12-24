@@ -52,6 +52,15 @@ def test_handoff_folder_and_grader(tmp_path):
     assert {"grade/ltg/stages.py", "grade/ltg/models.py", "grade/ltg/prompts.py"} <= set(files)
     readme = (out / "README.md").read_text()
     assert "Org/Base-1B" in readme and "harveyai/harvey-labs" in readme and "{" not in readme
+    # the counts in the statement come from the shipped tasks, not from the v1 folders they were first written for
+    tasks = list((tmp_path / "run" / "accepted").glob("*/"))
+    for name, key, noun in (("task.json", "documents", "\nmatter documents"), ("ledger.json", "issues", " planted issues")):
+        ns = [len(json.loads((m / name).read_text())[key]) for m in tasks]
+        assert (f"{min(ns)} to {max(ns)}" if min(ns) < max(ns) else str(ns[0])) + noun in readme
+    # --format reaches the export: the solver format is a JSON transcript, not pasted documents
+    solver = tmp_path / "handoff" / "solver"
+    assert build_main(["--out", str(solver), "--runs", str(tmp_path / "run"), "--format", "solver"]) == 0
+    assert "## Documents" in (out / "grade/dev.jsonl").read_text() and "## Documents" not in (solver / "grade/dev.jsonl").read_text()
 
     train = [json.loads(l) for l in (out / "data/train.jsonl").read_text().splitlines()]
     grade = [json.loads(l) for l in (out / "grade/dev.jsonl").read_text().splitlines()]
