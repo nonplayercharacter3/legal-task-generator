@@ -1268,5 +1268,6 @@ Moved from STATE.md (rejections):
 - M6 (b) chunk 1: the pod had been Pending since 01:00. The scheduler listed 5 allowed nodes, 4 without a free A100 and 4 short of CPU, so
   one node probably had a card but not 8 CPUs. Stopped the script, deleted our Pending pod, and restarted it with 4 CPUs and only node-1-4
   excluded (`runs/m6/eval_b.sh`, local). 7 nodes are allowed now; still Pending a minute later. 4 CPUs has not been tried with vLLM yet.
-- Labels 165-172: 19 of 20 labelled at 09:46, the last one running. No failures in the chain.
+- Labels 165-172: 15 of 20 labelled at 09:55 (0.00: 4, 0.33: 7, 0.67: 3, 1.00: 1); 5 left, all of 171 and two of 172. Commit 53b79e6 says
+  "nearly done", which was wrong. Several tasks needed 2 to 4 tries because NRP solver calls timed out; the batch retried by itself.
 - Lab mate: nothing new on PR #115 since seed 528 (02:49). Issue #36 matches STATE.md.

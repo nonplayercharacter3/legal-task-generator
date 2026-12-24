@@ -74,7 +74,7 @@ agent. Full definition of done: PROMPT.md.
   instead of 8 (one node seemed to have a free card but too few CPUs) and may also use node-1-3 and node-2-2, where colleagues' GPU jobs run now;
   only node-1-4 is left out. If a node fails, the script leaves it out and tries again. Still Pending at 09:52. The script deletes the pod at
   the end; if the script is dead, delete the pod by hand. If it has not started by 2026-12-26 01:00 (two days), open a `needs-sirui` issue.
-- **RUNNING: label chain** (PID 86903, `runs/label_chain.sh`, log `runs/label_chain.log`): on the last task of 165-172 at 09:46 (log
+- **RUNNING: label chain** (PID 86903, `runs/label_chain.sh`, log `runs/label_chain.log`): on 165-172 since 04:58, 15 of 20 labelled at 09:55, seeds 171 and 172 left (log
   `runs/label_v5_s165-172.log`), then the lab mate's 516-523, then 173-180. About 8 hours a group, so done about 2026-12-25 05:00 (a guess).
   Some NRP solver calls time out after 10 minutes (about 2%); the batch retries by itself, up to 12 tries. It stops at the first group that
   fails. Modified `runs/pilot165_v5` to `pilot172_v5` files in the checkout are its live output: leave them alone.
