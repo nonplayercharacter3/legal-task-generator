@@ -1215,3 +1215,18 @@ Moved from STATE.md (rejections):
   0.17 to 0.35 (136-143: 0.17, 16 of 22 at 0.00), so this is within the usual spread. s151-m0001 failed twice on NRP read
   timeouts and once on the usage limit; it is being retried.
 - v5 on `main`: 210, plus 18 on PR #101. Lab mate: no comment or commit since #36 was rewritten at 15:40. Laptop on AC, #71 closed.
+
+## 2026-12-23 21:15, iteration 122
+- Labels 149-156 ended at 20:52 with exit 0: 20 of 20 labelled (0.00: 11, 0.33: 4, 0.67: 4, 1.00: 1). Labels 157-164 started 21:02
+  (PID 66679).
+- Lab mate: seed 523 (3 of 3) arrived 19:29, "Batch done" comment 21:03. PR #101 checked (391 added files, all in `runs/lm_s516_v5` to
+  `lm_s523_v5`, no logs or traces, settings equal to ours except the seed, CI green) and merged (42ba816). #36 rewritten for 524-531.
+- Level 1 audit of 10 random tasks of seeds 148-156 (`--seed 7`): **8 of 10 clean, MISS** (bar 90%). Always-failed criteria: 5 genuine
+  misses, 0 too strict, 0 broken. Both findings are fact criteria on a background fact: s148-m0003 C7 (date of the purchase agreement) and
+  s152-m0002 C7 (principal of the seller note). Both dropped with `scripts/drop_criteria.py`: s148-m0003 stays 0 of 3, s152-m0002 goes
+  from 1 to 2 of 3. All four v5 audits: 9, 9, 9 and 8 of 10. Summary: `docs/research/referee_audit_v5_s148-156.json`. Plan: a second referee
+  pass over all v5 tasks before the final export, then a fresh audit (STATE.md, Next 5).
+- s177-m0001 `issue_check` FALSE (21 words inside a detect term; third widening of this rule, 4 to 15 to 30). PR #114 merged (b30f0bf),
+  188 tests, fake demo ok. On 191 saved v5 matters: 2,588 of 2,588 terms found in their own document (2,587 before); found in another
+  document 968 of 18,659 (849 before). s175-m0001 `issue_check` correct.
+- v5: 240 accepted, counting s177-m0002 from the running batch.
