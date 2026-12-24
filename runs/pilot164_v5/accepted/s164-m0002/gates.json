@@ -1,0 +1,146 @@
+{
+  "matter_id": "s164-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA §9.3(b): Buyer shall indemnify the Seller Indemnitees for Losses arising out of \"any Listed Guaranty, including any payment made by Seller or any of its Affiliates under, any demand made upon Seller or any of its Affiliates under, and any cost of defending or settling any claim brought under, any Listed Guaranty after the Closing Date.\" SPA §9.5(c): \"The limitations set forth in Sections 9.5(a) and 9.5(b) shall not apply to Losses arising under Section 9.3(b).\" Schedule 5.9, item 2: \"Continuing Guaranty ... made by Seller in favor of Pinecrest National Bank ... guaranteeing the obligations of Mulor Trail Retail, LLC ... Mulor Trail Retail, LLC is wholly owned by Seller, is not a Subsidiary of the Company and is not being acquired by Buyer under the Agreement. As of September 30, 2026, $16,840,000 in principal was outstanding.\"",
+            "reason": "The SPA defines \"Listed Guaranty\" as each credit support arrangement provided by Seller and listed in Schedule 5.9. Schedule 5.9 includes Seller's guaranty of the $22,000,000 revolver of Mulor Trail Retail, a Seller affiliate that Buyer is not acquiring. Read together, Buyer (the client) must indemnify Seller for any payment Seller makes on that affiliate's debt, currently $16.84M outstanding. Under §9.5(c) that indemnity has no cap and no basket. Even the Purchase Price ceiling in §9.5(a) applies only to §9.3(a), so the exposure is effectively unlimited. Section 11.4 does not cure this, because there is no conflict between the body of the SPA and the schedule: the definition simply adopts the schedule's list. Section 5.9 compounds the problem by requiring Buyer to use efforts to substitute its own credit support for these guaranties. The board consent caps substitute guaranties at $5M per instrument, but that limit does not touch the §9.3(b) indemnity. Nothing in the folder records that Buyer accepted this as an intended term or that the risk has been mitigated. The documents are dated November 16, 2026 and closing has not yet occurred (outside date February 26, 2027). The issue is therefore still actionable: Buyer could seek an amendment or a carve-out of item 2 before closing.",
+            "alone": {
+              "stock_purchase_agreement_kestrafell.md": {
+                "findable": false,
+                "evidence": "\"Listed Guaranty\" means each guaranty, letter of credit, keep-well, comfort letter, surety arrangement or other credit support arrangement provided by Seller or any of its Affiliates and listed in Schedule 5.9 of the Disclosure Schedule. / (c) Excluded Claims. The limitations set forth in Sections 9.5(a) and 9.5(b) shall not apply to Losses arising under Section 9.3(b).",
+                "reason": "The SPA alone shows three things. Buyer gives an uncapped indemnity, with no basket, for any Listed Guaranty (Sections 9.3(b) and 9.5(c)). The definition of Listed Guaranty is not expressly limited to credit support for the Company's own obligations. And Section 5.7 mentions Seller Affiliates that run retail stores. A careful associate might note the drafting gap and ask to see Schedule 5.9. But the SPA does not show that any listed guaranty actually backs a third party's debt. On its face, Section 5.9 reads like an ordinary arrangement in which the buyer backstops seller support for the Company's own obligations. The actual harm depends on item 2 of Schedule 5.9, which is not in this document. That item is Seller's guaranty of the revolving credit facility of Mulor Trail Retail, LLC, a Seller Affiliate that Buyer is not acquiring. Without the schedule, the associate cannot see that Buyer is taking on unlimited liability for a business it does not buy."
+              },
+              "spa_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Mulor Trail Retail, LLC is wholly owned by Seller, is not a Subsidiary of the Company and is not being acquired by Buyer under the Agreement. As of September 30, 2026, $16,840,000 in principal was outstanding under such revolving credit facility.",
+                "reason": "The schedule alone shows that Schedule 5.9 lists, among Seller's credit support, a Seller guaranty of the $22,000,000 revolver of Mulor Trail Retail, LLC, an affiliate that Buyer is not acquiring. That entry is odd, but the schedule only describes Seller's own credit support. It places no obligation on Buyer to backstop, assume, replace or indemnify any of these guaranties, and it says nothing about caps or baskets. The harm to Buyer comes from SPA Section 9.3(b), where Buyer indemnifies Seller for every 'Listed Guaranty' in Schedule 5.9, and Section 9.5(c), which takes those Losses out of the cap and basket. Neither provision appears in this document. Without them, an associate could not see that Buyer bears uncapped liability for the debt of a business it is not buying."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Seller Note §9.1–9.2: \"This Note ... shall be governed by and construed in accordance with the laws of the State of New York ...\" and \"Any legal suit, action or proceeding arising out of or relating to this Note shall be brought exclusively in the courts of the State of New York or the courts of the United States of America, in each case courts located in New York County.\" SPA §11.9: \"Any legal suit, Action or proceeding arising out of or based upon this Agreement, the other Transaction Documents or the transactions contemplated hereby or thereby shall be instituted exclusively in the Court of Chancery of the State of Delaware.\" SPA §2.5 lets Buyer set off \"against any amount of principal or interest otherwise payable by Buyer under the Seller Note.\"",
+            "reason": "The Seller Note is a defined Transaction Document under the SPA. Disputes about it therefore fall under SPA §11.9's exclusive Delaware forum and §11.8's Delaware law. The Note itself requires New York law and exclusive New York County courts.\n\nThe Buyer's set-off right exists only in SPA §2.5. The Note does not mention it. Instead, Note §5.7 calls Maker's payment obligation \"absolute and unconditional,\" subject only to the senior-lender subordination.\n\nA set-off dispute is exactly where the two clauses collide. Seller could sue on the Note in New York, including by a CPLR 3213 motion for summary judgment in lieu of complaint on an instrument for the payment of money. That would put pressure on the Buyer's Delaware-law set-off defense and invite parallel proceedings. Nothing in the documents resolves the conflict: SPA §11.4 ranks the SPA only over the Disclosure Schedule and Exhibits, and the Note has no precedence or set-off cross-reference.\n\nThe Buyer (our client, the Maker) bears the risk. The problem is still actionable because the Note is unexecuted (its Issue Date is blank) and can be conformed before Closing.",
+            "alone": {
+              "seller_promissory_note.md": {
+                "findable": false,
+                "evidence": "This Note ... shall be governed by and construed in accordance with the laws of the State of New York ... Any legal suit, action or proceeding arising out of or relating to this Note shall be brought exclusively in the courts of the State of New York or the courts of the United States of America, in each case courts located in New York County",
+                "reason": "On its own, the Note shows only an ordinary New York choice-of-law and exclusive New York County forum clause. It also says in Section 5.7 that the Maker's payment obligation is absolute and unconditional. It does not mention set-off, indemnification, Delaware law, or the Court of Chancery. The problem needs three things from the SPA: the Delaware choice of law in Section 11.8, the exclusive Chancery forum covering the Transaction Documents in Section 11.9, and Buyer's right to set off indemnity claims against the Note in Section 2.5. The limited reach of the SPA's precedence clause in Section 11.4 also comes from the SPA. Without those terms, a reader of the Note alone cannot see conflicting exclusive forums or the risk that a New York CPLR 3213 action gets around the set-off."
+              },
+              "stock_purchase_agreement_kestrafell.md": {
+                "findable": false,
+                "evidence": "Section 11.9: \"Any legal suit, Action or proceeding arising out of or based upon this Agreement, the other Transaction Documents or the transactions contemplated hereby or thereby shall be instituted exclusively in the Court of Chancery of the State of Delaware...\" Section 11.8 and Section 2.5 (set-off against the Seller Note) also appear.",
+                "reason": "The SPA alone shows Delaware governing law (11.8), Delaware exclusive forum for disputes under the SPA and the Transaction Documents, which by definition include the Seller Note (11.9), and Buyer's set-off right against Note payments (2.5). On their own these provisions are consistent and favor Buyer: they would place Note and set-off disputes in Delaware. The SPA does not reproduce the Note's terms (Exhibit B is only listed). It says nothing about the Note choosing New York law or New York County courts. The conflicting exclusive-forum clause, and so the risk of parallel proceedings or a CPLR 3213 action that bypasses the set-off, comes only from the Seller Note itself. An associate reading only the SPA would see no conflict."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 5.2 of the IP Assignment Agreement: \"If Assignee undergoes a Change of Control without the prior written consent of Assignor, Assignor shall have the right, exercisable by written notice delivered to Assignee at any time within 180 days after Assignor receives written notice of, or otherwise obtains actual knowledge of, the consummation of such Change of Control, to repurchase the Assigned IP for a purchase price of ten dollars ($10.00).\" Change of Control is defined to include \"any sale, transfer or other disposition, directly or indirectly, of more than 50% of the outstanding voting stock of Assignee, whether by the holders of that stock or by issuance.\"",
+            "reason": "The SPA transfers 100% of Kestrafell's Shares, so it is a Change of Control under the Lindqvar agreement. Without Lindqvar's prior written consent, she can buy back the KESTRAFELL marks and the core outerwear designs for $10. Under Section 5.3, the Company would then have to stop using them within 120 days. Those are the brand and design assets the acquisition is meant to secure. Schedule 4.4 lists only the Portland warehouse landlord consent. The disclosure schedule lists the IP Assignment Agreement (Sections 4.8(a)(x) and 4.9(d)) but nowhere mentions the repurchase right or any need for consent. SPA Section 7.2(d) requires only the consents on Schedule 4.4, so Buyer has no closing condition protecting it. Buyer's fallback would be a claim that the Section 4.4 no-consents representation was breached. That representation is not a Fundamental Representation, so the claim is limited by the $8,650,000 Cap, the $648,750 Basket and 12-month survival. Those limits are inadequate against loss of the brand, and the Seller Note set-off is likewise capped in practice. The SPA is dated November 16, 2026, and the Seller Note and Escrow Agreement are undated, which indicates Closing has not yet occurred. The issue is therefore still actionable for Vaikain before Closing. Vaikain can obtain Lindqvar's written consent or waiver, add it to Schedule 4.4 and the Section 7.2(d) closing condition, or negotiate a special uncapped indemnity."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 1.1: \"'Fundamental Representations' means the representations and warranties set forth in Sections 4.1, 4.2 and 4.7.\" Section 9.1: \"(a) the Fundamental Representations shall survive until 60 days after the expiration of the applicable statute of limitations ...; and (b) all other representations and warranties shall survive until 12 months after the Closing Date.\"",
+            "reason": "The definition leaves out Section 4.3 (Capitalization; Title to Shares). That has three effects for Buyer (our client). First, Seller's title and capitalization representations fall under Section 9.1(b) and expire 12 months after Closing. Second, they are subject to the $8,650,000 Cap in Section 9.5(a). Third, they are subject to the $648,750 Basket in Section 9.5(b), since both carve-outs reach only Fundamental Representations. Section 9.9 makes Article IX the exclusive post-Closing remedy outside fraud, so nothing else in the folder extends survival or lifts the limits. This departs from the LOI, which records six-year survival for capitalization and title (LOI 6.2(a)) and exclusion from the basket and cap (LOI 6.4). The LOI is non-binding and superseded, but it shows the omission is a drafting gap, not a negotiated outcome. The risk falls on Buyer as the indemnified party: Seller is the party indemnifying for its own title representations. Closing has not yet occurred and no survival period has started, so the point can still be fixed by amendment under Section 11.11."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F5, which only issue I4 uses: a memo that misses I4 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.098,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
