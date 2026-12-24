@@ -1,0 +1,182 @@
+{
+  "matter_id": "s178-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Guaranty §9.1: \"This Guaranty ... shall be governed by and construed in accordance with the laws of the State of New York\"; §9.2: Guarantor and Customer \"each irrevocably submit to the exclusive jurisdiction of the state courts of the State of New York sitting in the Borough of Manhattan and the United States District Court for the Southern District of New York ... all claims in respect of any such action or proceeding shall be heard and determined only in such courts.\" MSA §19.1–19.2: governed by \"the laws of the State of Delaware\"; each Party submits to \"the exclusive jurisdiction of the state and federal courts located in Wilmington, Delaware ... all claims ... shall be heard and determined only in such courts.\"",
+            "reason": "The mismatch is real and cuts against Gagor. Gagor is the beneficiary of the Guaranty, and it signed Section 9 of it. Each document picks a different governing law and a different exclusive forum, so Gagor must sue Troutaith in Wilmington under Delaware law and Troutaith Holdings in Manhattan under New York law. Nothing in the folder cures this. The Guaranty has no consent to Delaware jurisdiction and no agreement by the Guarantor to be bound by a judgment against Provider. Section 2.5 makes things worse: it caps the Guarantor's liability at Provider's liability under the Contract Documents and lets the Guarantor raise any defense Provider could raise. That lets the Guarantor relitigate in New York whether the underlying obligation is owed, with a risk of findings that conflict with the Delaware court's. Section 3.4 permits a separate action against the Guarantor but does not align the forums. The issue is still actionable: the Guaranty can be amended by a signed writing under §11.2, and an MSA dispute is already developing (the October 16, 2026 price objection and the reserved termination rights under §15.3), so a guaranty claim may become relevant.",
+            "alone": {
+              "07_parent_guaranty.md": {
+                "findable": false,
+                "evidence": "Section 9.1: \"This Guaranty ... shall be governed by and construed in accordance with the laws of the State of New York\"; Section 9.2: \"Guarantor and Customer each irrevocably submit to the exclusive jurisdiction of the state courts of the State of New York sitting in the Borough of Manhattan and the United States District Court for the Southern District of New York\"",
+                "reason": "The guaranty alone shows only its own choice of New York law and exclusive Manhattan jurisdiction, which is an ordinary clause on its face. It also shows that Guarantor may raise Provider's defenses under the Contract Documents (Section 2.5), which would make a split forum harmful if one existed. But the guaranty never states which law or forum governs the MSA. It only cross-refers to the Agreement by section number and does not reproduce MSA Section 19. Whether there is any mismatch depends on the MSA choosing Delaware law and Wilmington courts. That fact appears only in the other document, so the split-forum problem and its risk to Gagor cannot be seen from this document by itself."
+              },
+              "01_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "2.5 Parent Guaranty. Concurrently with the execution of this Agreement, Provider shall cause Troutaith Holdings Corp. to execute and deliver to Customer a guaranty of Provider's obligations under this Agreement in the form agreed by the Parties.",
+                "reason": "On its own, the MSA shows only that Section 19 chooses Delaware law and gives exclusive jurisdiction to the Wilmington, Delaware courts. It also shows that Section 2.5 requires a parent guaranty from Troutaith Holdings Corp. 'in the form agreed by the Parties.' It does not set the guaranty's governing law or forum. It does not say whether the guaranty adopts or departs from Section 19. The MSA's own exclusive-jurisdiction clause reaches only actions 'arising out of or relating to this Agreement.' The problem is the split between Delaware and New York/Manhattan forums and the risk of inconsistent results on the guarantor's liability. That depends entirely on the guaranty's Section 9 choosing New York law and Manhattan courts, which appears only in the guaranty document. An associate reading only the MSA might note that the guaranty's terms should be checked, but could not see that a mismatch actually exists."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "MSA §11.2: \"Customer shall defend, indemnify and hold harmless Provider ... from and against all Losses arising out of or relating to soiled linen tendered by or on behalf of Customer to Provider, including Losses arising from bodily injury, illness, infection or death caused by needles, sharps, bodily fluids, Hazardous Materials or other foreign objects contained in such linen, and including claims brought by Provider's own employees, regardless of whether Customer complied with the Linen Handling Protocol.\" MSA §12.3: \"The limitations in Sections 12.1 and 12.2 shall not apply to: (a) Customer's obligations under Section 11.2\".",
+            "reason": "Gagor is the indemnitor under §11.2, so the exposure falls on the client. The indemnity is no-fault: it applies \"regardless of whether Customer complied\" with the Linen Handling Protocol. It expressly reaches claims by Troutaith's own employees, even though §8.2 makes Troutaith responsible for its own bloodborne-pathogen safety program. §12.3(a) removes this obligation from both the 12-month-fees cap and the exclusion of indirect and consequential damages. Troutaith's indemnity in §11.1 is not carved out. Apart from the general fraud, gross negligence and willful misconduct exception in §12.3(c), it remains subject to the §12.1 cap. Nothing elsewhere in the folder cures this. No amendment touches §§11 or 12. The Order Form, SOW and Side Letter are silent on it. §13.5 says insurance does not limit liability. The result is an unlimited, no-fault indemnity from Gagor set against Troutaith's capped exposure. It is a live and actionable risk-allocation problem for the client during the five-year term."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Amendment No. 1, Section 3.4: \"Service Credits accruing under Section 3.3 shall be Customer's sole and exclusive remedy for any failure to achieve the Linen Return Rate.\" New SLS Section 3.8(d): \"Each piece of Customer Linen collected from a Service Location that is lost, destroyed or not returned to that Service Location within the Return Period ... and any piece damaged in processing beyond repair, counts as a failure to achieve the Linen Return Rate.\" MSA Section 12.3(b) excludes from the cap \"Provider's liability for loss of or damage to Customer Linen\". MSA Section 2.3 provides that \"any amendment executed by both parties shall prevail over this Agreement ... to the extent of the conflict.\"",
+            "reason": "The problem is present and hurts Gagor. Provider bears the risk of linen loss. Under MSA Sections 7.2, 7.4 and 7.6, Provider must reimburse replacement cost, and Section 12.3(b) puts that liability outside the cap. The Amendment defines lost, destroyed, misdelivered and processing-damaged linen as an SL-7 failure. It then makes Service Credits the 'sole and exclusive remedy for any failure' to meet that rate. Those credits are 1% of Monthly Location Fees, within the 5% Monthly Credit Cap, and no credits accrue at all for August 2026. Because executed amendments rank first under Section 2.3, Provider can argue the exclusive-remedy clause displaces uncapped reimbursement for lost linen. Nothing in the documents cures this. Amendment Section 9.1 preserves only provisions not 'expressly amended'. SLS Section 2.4 preserves only Provider's obligations under MSA Section 5 and the SOW, not Section 7 or Section 12.3(b). SLS Section 5.7 preserves only rights under Sections 6.4, 15.1 and 15.3. The issue is still actionable. The Amendment governs every future collection, and no linen-loss claim has yet been settled under it. Gagor can assert that Section 7.4 reimbursement survives, or seek a clarifying amendment that carves Section 7.4/7.6 reimbursement out of Section 3.4.",
+            "alone": {
+              "05_amendment_no_1.md": {
+                "findable": false,
+                "evidence": "Section 3.4: \"Service Credits accruing under Section 3.3 shall be Customer's sole and exclusive remedy for any failure to achieve the Linen Return Rate.\" Section 3.2 (new SLS 3.8(d)): \"Each piece of Customer Linen collected from a Service Location that is lost, destroyed or not returned ... counts as a failure to achieve the Linen Return Rate.\"",
+                "reason": "This document alone shows that lost or destroyed linen counts as an SL-7 failure. It also shows that SL-7 credits, capped at 5% of Monthly Location Fees under Section 3.3, are the sole and exclusive remedy for that failure. A careful reader could flag this as a limit on remedies. What the amendment does not show is the actual problem: MSA Section 12.3(b) excludes loss of or damage to Customer Linen from the liability cap, so Gagor otherwise had uncapped recovery. Nor does it show that the MSA's Section 2.3 order of precedence lets this amendment override that carve-out. The amendment never mentions the liability cap, Section 12, or any carve-out, and it does not say what remedies existed for lost linen before. Without the MSA, an associate cannot tell that the amendment removes an existing uncapped right rather than simply adding a new service level with its own exclusive remedy. The conflict, and the scale of the harm to the client, depend on a document not provided."
+              },
+              "01_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "12.3 Exclusions from Cap. The limitations in Sections 12.1 and 12.2 shall not apply to: ... (b) Provider's liability for loss of or damage to Customer Linen; ... 2.3 Order of Precedence. ... (a) executed amendments; (b) this Agreement ...",
+                "reason": "Read alone, the MSA works in Gagor's favor here. Section 12.3(b) leaves Provider's liability for lost or damaged Customer Linen outside the cap, and Sections 7.2 and 7.4 make Provider reimburse shortfalls at full replacement cost. Section 2.3 puts executed amendments first in priority, but that is a normal clause and does no harm unless some amendment actually conflicts with the carve-out. Nothing in the MSA makes Service Credits a sole remedy, adds a Linen Return Rate service level, or caps credits at 5%. Section 6.3 only provides for credits and does not make them exclusive. The harm described depends entirely on the terms of Amendment No. 1, which is not in this document. An associate reading only the MSA would see a protective carve-out, not the loss of it."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Order Form Section 3.1: \"During the Term, Customer shall procure all commercial laundry and linen processing services for the Covered Properties exclusively from Provider, and shall not engage any other person to provide such services for the Covered Properties, except as permitted by Section 16.3 of the Agreement.\" MSA Section 1.1: \"'Covered Properties' means all hotels, resorts and other lodging properties owned, operated, managed or franchised by Customer or its Affiliates in the United States.\"",
+            "reason": "The Order Form does not define 'Covered Properties', and Order Form Section 1.3 and MSA Section 2.1 import the MSA definition. That definition covers every US property Gagor or its Affiliates owns, operates, manages or franchises, now or in the future.\n\nThe problem is that the deal itself is narrow:\n- The Initial SOW covers only six Service Locations.\n- The Rates and capacity commitments attach to those Service Locations.\n- Provider is not obliged to agree any additional SOW (MSA Section 2.2).\n\nAs a result, Gagor is barred from using any other laundry anywhere in its US portfolio for the five-year Term plus renewals. This includes managed and franchised hotels whose laundry procurement it may not control, so breach risk is built in.\n\nNothing in the documents cures this:\n- The only carve-out is MSA Section 16.3, which allows substitute services only while Provider cannot perform.\n- MSA Section 4.3 uses the same term only to aggregate rebate spend, which favours Gagor. It does not narrow the exclusivity.\n\nThe obligation falls on Gagor, the client, as Customer. It remains actionable during the live Term, through renegotiation or an amendment limiting exclusivity to the Service Locations.",
+            "alone": {
+              "02_order_form.md": {
+                "findable": false,
+                "evidence": "During the Term, Customer shall procure all commercial laundry and linen processing services for the Covered Properties exclusively from Provider, and shall not engage any other person to provide such services for the Covered Properties, except as permitted by Section 16.3 of the Agreement.",
+                "reason": "On its own, the Order Form shows that the exclusivity covenant in Section 3.1 is tied to 'Covered Properties' rather than 'Service Locations'. It does not define that term, and Section 1.3 sends the reader to the Agreement for it. Section 3.3 links Covered Properties to the volume rebate calculation in MSA Section 4.3. A careful associate might notice the mismatch in terms and query it. But nothing in this document shows what Covered Properties includes. It does not show that the term reaches all current and future US hotels owned, operated, managed or franchised by Gagor or its Affiliates. It also does not show that the MSA uses the term only for rebate aggregation. The Order Form also does not say how many Service Locations the Statement of Work lists. Because the overbreadth and the harm to Gagor depend on the MSA definition, they cannot be seen from this document alone."
+              },
+              "01_master_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"Covered Properties\" means all hotels, resorts and other lodging properties owned, operated, managed or franchised by Customer or its Affiliates in the United States.",
+                "reason": "The MSA does define 'Covered Properties' broadly, covering managed and franchised hotels and future acquisitions. But it uses the term only in Section 4.3 to add up spend for Provider's volume rebate, which helps Gagor. Nothing in the MSA requires Gagor to buy exclusively from Provider. The Order Form definition mentions 'related purchasing commitments', but that does not say what those commitments are. The exclusivity obligation that applies the broad definition to Gagor's purchasing is in Order Form Section 3, which is not provided. Read alone, the MSA's broad definition looks harmless or even favourable to Gagor."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "MSA Section 18.2: \"Customer may not assign or transfer this Agreement or any of its rights or obligations under it, whether voluntarily, by operation of law or otherwise, without Provider's prior written consent. Provider may assign this Agreement, in whole or in part, to any person without Customer's consent, upon written notice to Customer.\"",
+            "reason": "The assignment right is one-sided. Gagor needs Troutaith's consent to assign, but Troutaith may assign, in whole or in part, to anyone on notice only. Nothing restricts assignment to a competitor of Gagor or to a financially weaker company, and nothing gives Gagor a termination right if Troutaith assigns. No other document fixes this. The risk is made worse by four other terms. First, Order Form Section 3.1 binds Gagor to buy laundry services exclusively from Troutaith for all Covered Properties. Second, the Initial Term runs five years, with termination only for cause (MSA Section 15). Third, Customer Data and guest-facing operations would pass to the assignee. Fourth, the parent guaranty does not clearly follow an assignment: it defines Provider to include only successors 'by merger, consolidation or operation of law', not voluntary assignees. A partial assignment could also split the services. The Agreement is in force and no assignment has occurred as of the latest folder date (October–December 2026), so this remains actionable. Gagor can seek an amendment requiring consent, a carve-out for assignments to competitors, a creditworthiness test, a requirement that the guaranty continue, or a termination right."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Order Form §4.2: \"Customer may object to a Price Adjustment Notice by written notice to Provider given within thirty (30) days after the date of the Price Adjustment Notice, failing which the adjustment shall be deemed accepted by Customer and the adjusted Rates shall apply from the effective date stated in the Price Adjustment Notice.\" Notice letter dated October 16, 2026: \"We refer to Troutaith's letter dated September 4, 2026, headed 'Notice of Annual Rate Adjustment'... effective November 1, 2026.\"",
+            "reason": "Under Order Form §4.2, Gagor had thirty days from the September 4, 2026 notice to object. That window closed on October 4, 2026. Gagor's objection is dated October 16, 2026, 42 days after the notice. The notice met the 45-day lead time (it took effect November 1) and was issued within the once-per-12-months limit, so on the face of the documents §4.2's deemed-acceptance clause applies. Troutaith can argue the 8.5% increase was accepted from November 1. Gagor's letter instead relies on the objection mechanism and says the prior Rates continue. No document in the folder extends the deadline, waives it or cures the late objection. The point is still actionable because Gagor has not acquiesced. It expressly rejects the increase, reserves its rights, has not paid the higher rate, and says it will treat any excess as a disputed amount under MSA §4.5. This is a live and material exposure for the client (roughly $214,000 a year). Gagor should assess any defenses, such as whether the notice was given by a §20.1 method and when it was received, rather than assume its objection was timely.",
+            "alone": {
+              "02_order_form.md": {
+                "findable": false,
+                "evidence": "Customer may object to a Price Adjustment Notice by written notice to Provider given within thirty (30) days after the date of the Price Adjustment Notice, failing which the adjustment shall be deemed accepted by Customer and the adjusted Rates shall apply from the effective date stated in the Price Adjustment Notice.",
+                "reason": "The Order Form contains only the mechanism: a 30-day objection window running from the date of the notice, with deemed acceptance if no objection is made. It says nothing about any actual Price Adjustment Notice (the September 4, 2026 date, the 8.5% increase, the November 1 effective date) or about Gagor's October 16, 2026 objection. The fact that the objection was late, 42 days after the notice, and so may trigger deemed acceptance appears only in the objection letter. Reading this document alone, an associate would see a short deadline that could be risky, but not that it has been missed."
+              },
+              "08_notice_letter_gagor_to_troutaith.md": {
+                "findable": false,
+                "evidence": "We refer to Troutaith's letter dated September 4, 2026, headed \"Notice of Annual Rate Adjustment\" ... (the \"Price Adjustment Notice\")\" and the letter date \"October 16, 2026\"; also \"Under Section 4.2 of the Order Form, if Customer objects, the Rates in effect immediately before the Price Adjustment Notice continue to apply unless and until the Parties agree on an adjustment in a written amendment executed by both Parties.\"",
+                "reason": "The letter alone shows when Troutaith gave notice (September 4, 2026) and when Gagor objected (October 16, 2026), a gap of 42 days. It describes Order Form Section 4.2 as letting Customer object and keep the existing Rates. The only 30-day period it mentions is the good-faith negotiation period that runs after an objection. Nothing in the letter says there is a 30-day deadline for objecting, or that a late objection means the increase is deemed accepted. Those terms are in the Order Form (D2), which I do not have. An associate reading only this letter would see a seemingly valid objection and would have no reason to think it was late or that the client's position is at risk."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C7 asks for the whole ranking in fact F5 ('Executed amendments, then MSA, then Order Form, then Statement of Work, then Service Level Schedule'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.068,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
