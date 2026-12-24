@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-23 16:20, autopilot iteration 120.
+Last updated: 2026-12-23 19:10, autopilot iteration 121.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -28,10 +28,9 @@ Last updated: 2026-12-23 16:20, autopilot iteration 120.
   output of the first seeds generated after the merge. Batches restarted after it use the new layout.
 - PRs #105, #108 to #112 merged 2026-12-23 (details in LOG.md). `issue_check` details may now carry `not_verified`.
 - **PR #113** (a52407d): the attention kernels are tuned on a short backward before training. Merged 2026-12-23.
-- **M6 arm A:** v5's longest task is 91,217 tokens (198 tasks counted; 20 over 81,920, none over 92,160). Fit test 6
-  ran out of memory at 92,160 while tuning the kernels (PR #113 fixes that); fit test 7 tries again. If 92,160 fits:
-  one A100, every task kept. If not: turn on `torch.autocast` in `train_sft.py` for arm A if its 98k run fits, else two
-  A100s, or `DROP_OK=1`, which Sirui She would have to choose.
+- **M6 arm A fits one A100 with every task kept:** v5's longest task is 91,217 tokens (198 tasks counted) and fit test 7
+  passed at 92,160 (70.6 GiB peak); 94,208 and autocast at 98,304 ran out of memory. Train with `SEQ` 92,160, offload, no
+  autocast. Recount tokens on the final export first: a task over 92,160 stops the Job.
 - A reply to #104 is drafted for Sirui She to post; do not answer it yourself.
 
 ## Goal
@@ -54,26 +53,24 @@ agent. Full definition of done: PROMPT.md.
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
-- [ ] M5 250 tasks on v5, test split at least 30. v5 on `main` at 16:14 on 2026-12-23: **209 accepted** (train 167, dev 22, test 20), plus 18 on the lab mate's open #101 = 227. The final export needs `--ratios` to reach 30 test tasks. Level 2 at 209 PASS (2026-12-23, LOG). Level 1 at 148 PASS; **the next level 1 audit is due when the 149-156 labels end** (it needs labelled tasks: 10 random ones of seeds 148-156, `--seed 7`)
+- [ ] M5 250 tasks on v5, test split at least 30. v5 on `main` at 18:57 on 2026-12-23: **210 accepted**, plus 18 on the lab mate's open #101 = 228. The final export needs `--ratios` to reach 30 test tasks. Level 2 at 209 PASS (2026-12-23, LOG). Level 1 at 148 PASS; **the next level 1 audit is due when the 149-156 labels end** (it needs labelled tasks: 10 random ones of seeds 148-156, `--seed 7`)
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB running, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
 - Laptop battery ran out at about 12:55 on 2026-12-23; all jobs restarted with resume at 14:17, now on AC power.
-- **QUEUED: fit test 7** (Job `ltg-fit-test`, submitted 15:37, Pending for an A100 at 15:40, about 20 min once it runs,
-  gives up at about 21:37). Runs: offload 92,160, offload 94,208, autocast 98,304. Read:
-  `kubectl logs -n ecepxie job/ltg-fit-test | grep -E "loss check|RESULT"`. Then save the log to `runs/m6/fit_test7.log`,
-  put the numbers into `pilot_finetune.md`, delete the Job and its ConfigMap.
-- **RUNNING: arm B retrain** (Job `ltg-train-sft`, one A100 at 100% use, 51 GiB peak). Epoch 1: train 0.850, dev 0.779,
-  31 min; epoch 2 began about 15:33, so expected end about 16:40. Adapters go to `/cache/ltg-sft/arm-b-v1-solver/epoch{1,2,3}`.
-  Read: `kubectl logs -n ecepxie job/ltg-train-sft | grep event`. When done: copy the events into LOG.md, delete the Job.
+- (ended, Jobs and ConfigMap deleted 2026-12-23 19:05) Fit test 7: 92,160 fits, log `runs/m6/fit_test7.log`. Arm B retrain: 3
+  epochs, dev loss 0.779, 0.747, 0.736, so epoch 3 is best; adapters in `/cache/ltg-sft/arm-b-v1-solver/epoch{1,2,3}`, log
+  `runs/m6/train_arm_b_solver.log`. No ltg pods or jobs on the cluster.
 - **RUNNING: batch A, seeds 173-180, `--no-label`** (PID 34003, log `runs/batch_v5_s173-180.log`, started 16:13), main
-  checkout, commits to `main`. It is the first batch with PR #112's matcher fix. Expected end: late evening (a guess).
+  checkout, commits to `main`. First batch with PR #112's matcher fix. Seed 173: 1 of 3; usage limit 16:57 to 18:42,
+  then seed 174 resumed. Expected end: 2026-12-24 morning (a guess).
 - (ended) 157-164: 21 of 24 accepted (16:04). 165-172: 20 of 24 accepted (16:02), PR #103 merged.
 - **RUNNING: labels and referee for 149-156 (20 tasks)** (PID 11693, log `runs/label_v5_s149-156.log`, lock
   `runs/.batch-label.lock`). It commits by itself; modified `runs/pilot149_v5` to `pilot156_v5` files in the checkout
-  are its live output: leave them alone. Expected end: 2026-12-23 night (a guess).
+  are its live output: leave them alone. 15 of 20 labelled at 18:50; NRP read timeouts are retried by the batch itself.
+  Expected end: 2026-12-23 late evening (a guess).
 - (ended) Labels for the lab mate's 508-515, exit 0, 08:43: 19 of 19 labelled (0.00: 6, 0.33: 8, 0.67: 3, 1.00: 2).
 - **s122-m0003 and s127-m0003 have no referee verdict** (Opus's safeguards refuse their referee prompt; PR #96 caches it
   as `refused`). Their criteria stay as labelled; not rephrasing around it.
@@ -81,6 +78,9 @@ agent. Full definition of done: PROMPT.md.
   override with `AD=`, `EP=`, `TAG=`). Start it only once batch A has ended (LAB grading is a heavy Opus job); it waits for AC power by itself.
 
 ## M5 rejections (watch list)
+- Seed 173 (2 rejections, read 2026-12-23), both correct. s173-m0002 `consistency` F4: the drafter added a proviso to the
+  order of precedence (3rd case, with s515-m0003 and s518-m0002): **fix the drafter after M5**. s173-m0003 `ledger_schema`:
+  I5 contradicts a fact inside its own document, and all issues sit in one document.
 - s164-m0001 `issue_check` I5 (read 2026-12-23), correct: `defined_term_inconsistency`, the MSA alone shows the harm. With
   s168-m0001 and s517-m0002 this issue type is now 3 of the recent cases: fix the ledger writer for this type after M5.
 - First seeds with PR #107's prompt layout (162-164, 170-172, 15 matters): drafter output as before (8.2 documents and
@@ -111,14 +111,15 @@ agent. Full definition of done: PROMPT.md.
    --out-pattern "runs/pilot{seed}_v5" --label-config configs/pilot_nrp_solver.toml --referee-config
    configs/pilot_generate_v5.toml --label-parallel 3 --retry-wait 5 --lock runs/.batch-label.lock --author ...`), then
    165-172 (merged, files copied), and the lab mate's 516-523 once #101 is complete and merged.
-3. M6: read fit test 7 and the arm B retrain (Running jobs), delete each Job when it is done; check that epoch 3 has the lowest dev loss, else set `EP`. Then the adapter on LAB in 3 daytime chunks against M3's `s1` base scores. Arm A after M5.
-4. When batch A (173-180) ends: read its rejections and count. 227 plus about 20 is just under 250; the lab mate's 523-531 would
+3. M6: when batch A has ended, start `runs/m6/eval_b.sh 8` (adapter `arm-b-v1-solver`, epoch 3, the script's defaults), 3 chunks,
+   against M3's `s1` base scores. Arm A after M5.
+4. When batch A (173-180) ends: read its rejections and count. 228 plus about 18 is just under 250; the lab mate's 523-531 would
    pass it with a margin. If he has not started by then, run 181-188 here.
 5. Lab mate: see his section. If seed 523 has not arrived by 2026-12-24 evening, merge #101 without it (18 of 21) and
    label 516-522.
 
 ## Needs Sirui
-- **#71 reopened 2026-12-23 15:42: the laptop is on battery again** (87% at 16:13, about 5 h left; jobs resume after a stop, but the night would be lost). Check `pmset -g batt`; close it once on AC.
+- #71 closed 2026-12-23 19:10: the laptop is on AC power again (42%, charging).
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - #56 closed 2026-12-03: batches now resume by themselves after the laptop sleeps (PR #60); lid open still saves hours.
 - #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.
