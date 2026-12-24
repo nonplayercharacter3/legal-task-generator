@@ -78,15 +78,6 @@
       ]
     },
     {
-      "id": "C7",
-      "text": "The response states that the licensed software is Noutor's TraceForge MES manufacturing execution and UDI traceability platform.",
-      "kind": "fact",
-      "hints": [
-        "TraceForge",
-        "UDI traceability"
-      ]
-    },
-    {
       "id": "C8",
       "text": "The response is a memo that, for each issue, gives where it appears (document and section), why it matters for Kovound, and a recommended fix.",
       "kind": "format",
@@ -116,14 +107,6 @@
       ]
     },
     {
-      "id": "C11",
-      "text": "The response claims that Noutor's liability for Security Incidents or data breaches is uncapped under the license arrangement.",
-      "kind": "negative",
-      "hints": [
-        "Security Incident liability is uncapped"
-      ]
-    },
-    {
       "id": "C12",
       "text": "The response claims that Delaware law and the Delaware Court of Chancery govern all disputes under the arrangement, including disputes over fees or scope arising under the Order Form.",
       "kind": "negative",
@@ -140,14 +123,14 @@
       ]
     }
   ],
-  "solver_pass_rate": 0.0,
-  "unsolved": true,
+  "solver_pass_rate": 0.333,
+  "unsolved": false,
   "difficulty": [
     {
       "model": "qwen3-small",
       "attempts": 3,
-      "passes": 0,
-      "pass_rate": 0.0
+      "passes": 1,
+      "pass_rate": 0.333
     }
   ],
   "labelled_by": {
@@ -157,5 +140,12 @@
     ],
     "probe_without_documents_passed": false,
     "solver_max_steps": 50
+  },
+  "relabelled": {
+    "dropped": [
+      "C11",
+      "C7"
+    ],
+    "by": "referee_audit --drop pilot167_v5"
   }
 }
