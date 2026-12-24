@@ -1,0 +1,138 @@
+{
+  "matter_id": "s175-m0001",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I4\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I4"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Escrow Agreement §12.2: \"Each of Buyer, Seller and the Escrow Agent irrevocably submits to the exclusive jurisdiction of the state and federal courts located in the Borough of Manhattan, City of New York, in any suit, action or proceeding arising out of or relating to this Agreement or the Escrow Fund. This includes any dispute between Buyer and Seller over the release of any part of the Escrow Fund...\" (with §12.1 choosing New York law). APA §11.12(b): \"In the event of any conflict or inconsistency between this Agreement and any other Transaction Document, this Agreement shall control; provided, however, that the Escrow Agreement shall control as to the holding, investment and release of the Escrow Fund.\"",
+            "reason": "The conflict is real. APA §11.9 picks Delaware law, and §11.10 gives the Delaware Court of Chancery exclusive jurisdiction over disputes under the APA and all Transaction Documents. The Escrow Agreement is a Transaction Document, but it picks New York law and exclusive Manhattan courts. It also expressly pulls Buyer–Seller fights over release of the Escrow Fund into New York. The APA's order-of-precedence clause does not resolve the conflict in Delaware's favor. Its carve-out makes the Escrow Agreement control 'as to the ... release of the Escrow Fund', so the New York clause governs release disputes. Disputed claim amounts are held until Joint Written Instructions or a Final Order (Escrow §4.3(d)). That makes the escrow the Buyer's first source of recovery under APA §9.6. As a result, the Buyer could win indemnity on the merits in Chancery and still face a separate New York proceeding, under New York law, to get the money released. That means delay and a risk of inconsistent rulings. The Escrow Agreement is still an unexecuted agreed form, to be signed at Closing, and the folder shows no Closing yet. The Buyer can therefore still fix this, for example by conforming Section 12 or narrowing the APA carve-out.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "12.1: \"This Agreement... shall be governed by and construed in accordance with the laws of the State of New York...\" 12.2: \"...submits to the exclusive jurisdiction of the state and federal courts located in the Borough of Manhattan... This includes any dispute between Buyer and Seller over the release of any part of the Escrow Fund...\"",
+                "reason": "The escrow agreement alone shows New York governing law and exclusive Manhattan jurisdiction, expressly covering Buyer–Seller disputes over escrow release. On its face that is an ordinary, internally consistent forum clause. Nothing in this document says the APA chooses Delaware law or Delaware Chancery jurisdiction. It also does not show the APA's precedence clause (Section 11.12) or its carve-out making the Escrow Agreement control release of the Escrow Fund. The harm is split proceedings: Buyer could win indemnity in Delaware and still have to litigate release in New York. That conflict only appears once the APA's Delaware provisions and the carve-out are known, so it cannot be seen from this document alone."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.12(b): \"In the event of any conflict or inconsistency between this Agreement and any other Transaction Document, this Agreement shall control; provided, however, that the Escrow Agreement shall control as to the holding, investment and release of the Escrow Fund.\"",
+                "reason": "The APA alone shows Delaware governing law (11.9), exclusive Delaware Chancery jurisdiction over the APA and all Transaction Documents (11.10), and a carve-out in 11.12(b) letting the Escrow Agreement control release of the Escrow Fund. A careful associate could flag that carve-out as a possible opening for a different forum or law on escrow release. But the APA does not show what the Escrow Agreement says. Exhibit A is only named, not attached. Nothing in this document shows that the escrow picks New York law or Manhattan courts, or that it covers Buyer–Seller release disputes. The actual conflict, and the risk that Buyer must litigate escrow release in New York after winning in Delaware, depends entirely on Escrow Agreement Section 12, which is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "\"This Agreement shall be binding upon and shall inure to the benefit of the Parties and their respective successors and permitted assigns. Buyer may not assign this Agreement or any of its rights or obligations hereunder without the prior written consent of Seller, which consent shall not be unreasonably withheld, conditioned or delayed...\" (APA Section 11.6)",
+            "reason": "Section 11.6 restricts only Buyer's ability to assign. It places no restriction on Seller, so under Delaware's default rule Seller may assign its rights to anyone, including a competitor of Buyer. Those rights include the Section 2.5(b)–(c) earn-out rights:\n- customer-by-customer Earn-Out Statements showing Imaging Systems serviced, contract pricing, invoiced amounts and discounts;\n- access to Buyer's books, invoices, customer contracts and personnel;\n- the right to audit.\nThese rights run for the 24-month Earn-Out Period.\n\nNothing else in the folder cures the gap:\n- Side Letter paragraph 13.2 restricts assignment of the Side Letter only, not the APA.\n- The Section 6.7 confidentiality covenant binds Seller, its Affiliates and its Representatives. It does not clearly bind an unaffiliated assignee.\n- The Section 6.8 non-compete binds Seller and its Affiliates, not a third-party assignee.\n\nThe Agreement is signed but has not closed, and the earn-out has not begun. Buyer can still raise the point now, for example by adding a mutual consent requirement or a confidentiality joinder for any assignee."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Disclosure Schedule 4.4, Part A, item 2: \"Section 18.2 of the Ostrevik Agreement provides that any assignment or transfer of the Ostrevik Agreement by Seller ... including in connection with a sale of all or substantially all of Seller's imaging business or assets, requires Ostrevik's prior written consent. Under Section 15.3(d) of the Ostrevik Agreement, Ostrevik may terminate upon any assignment made without that consent ... Seller has not delivered a request for consent to Ostrevik as of the date of the Agreement.\" APA Section 1.1: \"'Required Consents' means (a) the written consent of the landlord under the Facility Lease ... and (b) a customary payoff letter and release of all Liens ... from the lender under the Seller Credit Agreement.\" APA Section 8.2(d): \"Each of the Required Consents shall have been received ...\"",
+            "reason": "The problem is present and still actionable for Buyer. The Ostrevik Agreement is an Assigned Contract. It is Buyer's exclusive source of flat-panel detectors, and Ostrevik is the top supplier, with $5.41M paid in FY2025. The agreement needs Ostrevik's consent to assignment and lets Ostrevik terminate if it is assigned without that consent. The APA does not cover this consent anywhere. 'Required Consents' covers only the landlord consent and the lender payoff. Seller's Section 6.5 efforts covenant and the Section 8.2(d) closing condition reach only Required Consents. The Section 4.4 no-consents representation is qualified by Schedule 4.4, so Seller is not in breach, and the Section 8.2(a) bring-down condition is not triggered. Nothing in the other documents fixes this. The Side Letter does not mention Ostrevik. The 9.2(c) indemnity for Excluded Liabilities does not cover the loss of the contract. The schedule says no consent request had been sent, and nothing in the folder shows one was sent later. Closing has not yet occurred: the closing documents are still undated agreed forms and the outside date is January 31, 2027. Buyer can therefore still negotiate a consent condition, a covenant or a special indemnity. Without one, Buyer could be required to close and then face termination by Ostrevik with no remedy.",
+            "alone": {
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Section 18.2 of the Ostrevik Agreement provides that any assignment or transfer of the Ostrevik Agreement by Seller ... including in connection with a sale of all or substantially all of Seller's imaging business or assets, requires Ostrevik's prior written consent. Under Section 15.3(d) of the Ostrevik Agreement, Ostrevik may terminate upon any assignment made without that consent ... Seller has not delivered a request for consent to Ostrevik as of the date of the Agreement.",
+                "reason": "The schedule shows that the Ostrevik consent is required, that it carries a termination right, and that it had not been requested at signing. It also shows the contract matters: it is an Assigned Contract and Ostrevik is the top supplier at $5.41M. But listing a needed third-party consent is routine. On its own it does not hurt Buyer, because the APA would normally make the consent a closing condition or bind Seller to seek it. The actual problem comes from the APA, which this document does not include: the 'Required Consents' definition covers only the landlord and the lender, the Section 8.2(d) closing condition and Section 6.5 efforts covenant reach only Required Consents, and nothing addresses Ostrevik. Read alone, the schedule cannot show that Buyer could be forced to close without the consent. The schedule's own Section 4.4 heading suggests the disclosure defeats a no-consents rep, but whether any covenant or condition protects Buyer can only be seen in the APA."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Required Consents\" means (a) the written consent of the landlord under the Facility Lease to the assignment of the Facility Lease to Buyer, and (b) a customary payoff letter and release of all Liens on the Purchased Assets from the lender under the Seller Credit Agreement.\" / Section 4.4(c): \"except as set forth in Schedule 4.4, require the consent, notice or other action by any Person under ... any Assigned Contract or Permit\"",
+                "reason": "The APA alone shows a general gap. Section 8.2(d) and Section 6.5 reach only the two Required Consents (landlord and lender), and Section 4.4 carves out any third-party consents listed on Schedule 4.4. A careful associate could therefore see that if Schedule 4.4 listed a consent under an Assigned Contract, Buyer would have no closing condition, no efforts covenant and no indemnity for it. But the APA never mentions Ostrevik or any exclusive distribution or parts supply agreement. It does not show that any Assigned Contract needs counterparty consent to assignment or allows termination on unconsented assignment. It also does not show that such a contract is listed on Schedule 2.1(c) or disclosed on Schedule 4.4, or that it is Buyer's critical detector supply source. The Disclosure Schedule is 'delivered separately.' The specific problem, an actual disclosed consent that leaves Buyer unprotected and exposed to termination, depends on the Disclosure Schedule and the Ostrevik agreement, neither of which is in this document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": false,
+            "evidence": "APA Section 9.5(c): \"The Basket, the Cap, the limit in Section 9.5(b) and the survival periods in Section 9.1 shall not apply to claims under Section 9.3(b), to claims under Section 9.2(b) or Section 9.2(c)...\" Section 9.3(b) has Buyer indemnify Seller for \"any Assumed Liability.\" Section 2.3(b) adds to the Assumed Liabilities \"the Liabilities listed on Schedule 2.3.\" Disclosure Schedule 2.3, item 1, lists \"All Liabilities relating to Imaging Systems sold, installed, serviced or refurbished by Seller before the Closing, including warranty, repair, recall and product liability claims.\"",
+            "reason": "findable from disclosure_schedule.md alone, so it does not need two documents",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.5(c): \"The Basket, the Cap, the limit in Section 9.5(b) and the survival periods in Section 9.1 shall not apply to claims under Section 9.3(b)...\"; Section 2.3(b): \"the Liabilities listed on Schedule 2.3.\"",
+                "reason": "Read alone, the APA shows that Buyer must indemnify Seller for Assumed Liabilities with no cap, basket or time limit. That is a common structure. It is harmless here because Section 2.3(a) limits Assumed Liabilities under Assigned Contracts to post-closing, ordinary-course obligations and expressly carves out pre-closing warranty, breach and default matters. Section 2.4 also keeps Seller's other liabilities with Seller. The APA lets Schedule 2.3 add liabilities, but the schedule is delivered separately and its contents are not shown. Nothing in this document shows that pre-closing product liability, warranty, recall or repair claims on Imaging Systems were moved to Buyer. The harm depends entirely on what Disclosure Schedule 2.3 says. An associate might flag the open-ended Schedule 2.3 reference as something to check, but could not see the actual shift of exposure from this document alone."
+              },
+              "disclosure_schedule.md": {
+                "findable": true,
+                "evidence": "Schedule 2.3, item 1: \"All Liabilities relating to Imaging Systems sold, installed, serviced or refurbished by Seller before the Closing, including warranty, repair, recall and product liability claims.\"",
+                "reason": "Read alone, the schedule shows that Buyer (the client) takes on, as Assumed Liabilities, all of Seller's pre-closing product exposure. That covers warranty, repair, recall and product liability claims on systems Seller sold, installed, serviced or refurbished before Closing. A careful buyer-side associate would see this as a plainly harmful shift of historical liability. The schedule's own warranty data makes the exposure concrete: 147–171 claims a year and $612k–$734k a year in cost. The schedule does not show the indemnity mechanics: the Section 9.3(b) duty for Buyer to indemnify Seller, the Section 9.5(c) carve-out from the Cap, basket and survival limits, or the interaction with Seller's Section 9.2(c) Excluded Liabilities indemnity. So the 'uncapped' part needs the APA. The core harm, moving pre-closing product liability onto Buyer, can be seen from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Side Letter paragraph 3.1: \"For all purposes of the Agreement, including Article VIII and Article IX, the Parties confirm that \\\"Fundamental Representations\\\" means the representations and warranties of Seller set forth in Sections 4.1 (Organization), 4.2 (Authority) and 4.3 (Title to Purchased Assets).\" APA Section 11.12(a): \"In the event of any conflict or inconsistency between the Side Letter and this Agreement, the Side Letter shall control.\"",
+            "reason": "APA Section 1.1 defines Fundamental Representations to include Sections 4.11 (Taxes) and 4.17 (Regulatory Compliance). Those representations are carved out of the $385,000 Basket and the $5,775,000 Cap under Section 9.5(b), and Section 9.1 gives them survival until 60 days after the statute of limitations. Side Letter paragraph 3.1 is framed as a mere 'confirmation', but it drops 4.11 and 4.17, and under Section 11.12(a) the Side Letter controls. Seller gives these indemnities, so the loss falls on Buyer, our client. Tax and FDA/state radiation regulatory breaches would be subject to the Basket and the Cap. They would also survive only until the Escrow Release Date, 120 days after Closing under Escrow Agreement Section 4.1. The narrowing also weakens Buyer's closing condition in Section 8.2(a): those representations need only be true in all material respects, not in all respects. These are among the most serious exposures in a medical imaging service business. The folder shows the Closing has not yet occurred, since the Escrow Agreement, Bill of Sale and Secretary's Certificate are undated agreed forms. Buyer therefore can still seek an amendment under Side Letter paragraph 13.1 before Closing, so the issue remains actionable.",
+            "alone": {
+              "side_letter.md": {
+                "findable": false,
+                "evidence": "3.1 Fundamental Representations. For all purposes of the Agreement, including Article VIII and Article IX, the Parties confirm that \"Fundamental Representations\" means the representations and warranties of Seller set forth in Sections 4.1 (Organization), 4.2 (Authority) and 4.3 (Title to Purchased Assets).",
+                "reason": "On its own, the Side Letter shows a definition of Fundamental Representations limited to Sections 4.1–4.3. It presents this as a mere 'confirmation' that applies across Articles VIII and IX. Paragraph 12.1 adds that the Agreement is unmodified 'except as expressly set out in this Side Letter.' A careful associate might find the short list worth checking. But nothing in this document shows that it narrows anything. It does not say that the APA's Section 1.1 definition includes Section 4.11 (Taxes) and Section 4.17 (Regulatory Compliance). It does not say that Section 9.5(b) carves Fundamental Representation claims out of the $5,775,000 Cap, or that Section 9.1 gives them extended survival. It does not say that Section 11.12(a) makes the Side Letter control over the APA. Without the APA, the paragraph reads as consistent with the Agreement. It cannot be seen as stripping cap and survival protection from the Tax and FDA representations, which is the harm to the Buyer."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Fundamental Representations\" means the representations and warranties of Seller set forth in Sections 4.1, 4.2, 4.3, 4.11 (Taxes) and 4.17 (Regulatory Compliance). ... (a) In the event of any conflict or inconsistency between the Side Letter and this Agreement, the Side Letter shall control.",
+                "reason": "On its own, the APA protects the Buyer. Section 1.1 includes the Tax (4.11) and FDA/Regulatory (4.17) reps as Fundamental Representations. Section 9.1 gives them extended survival, and Section 9.5(b) carves them out of the $5,775,000 Cap, limiting them only to the Purchase Price. The APA also shows that a Side Letter exists and that Section 11.12(a) makes it control over the APA. That is a structural flag, but it identifies no actual conflict. The harmful step comes only from the Side Letter: its Paragraph 3 narrows Fundamental Representations to Sections 4.1–4.3. That pushes the Tax and FDA reps back under the Cap and the shorter general survival period. The Side Letter is not in this document, so an associate reading only the APA could not see the problem."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "APA Section 9.1: \"the representations and warranties contained herein, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date ... No claim for breach of any representation or warranty other than a Fundamental Representation may be brought unless notice of such claim is given before the Escrow Release Date.\" Escrow Agreement Section 4.1: \"The 'Escrow Release Date' is the date that is 120 days after the Closing Date.\"",
+            "reason": "The APA defines 'Escrow Release Date' by cross-reference to the Escrow Agreement. Read together, the two provisions give Buyer, our client, only about 120 days after closing to discover and notice breaches of the general representations. These include equipment condition (4.7), inventory (4.8), material contracts (4.9), financial statements (4.5) and warranty and service history (4.16). That window is short for an imaging service business, where defects and warranty patterns emerge over a preventive-maintenance cycle and a full audit and year-end close may not be done in time.\n\nThe other documents make this worse rather than curing it. Side Letter paragraph 3.1 controls over the APA under Section 11.12(a). It narrows 'Fundamental Representations' to Sections 4.1–4.3, which moves Taxes (4.11) and Regulatory Compliance (4.17) into the same 120-day window. The Escrow Agreement also releases the fund automatically at day 120, less pending Claim Notices.\n\nNothing expressly limits or accepts this result. The fraud carve-out and the uncapped Excluded Liability indemnity do not cover ordinary rep breaches. Closing has not occurred, and the Escrow Agreement is still an unexecuted agreed form. Buyer can therefore still negotiate a longer survival period, for example 12–18 months, or a longer escrow term. The issue is real and actionable for Buyer.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Escrow Release Date\" has the meaning set out in the Escrow Agreement. ... the representations and warranties contained herein, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date.",
+                "reason": "The APA alone shows that the survival period and claim-notice deadline for non-fundamental representations are tied to the Escrow Release Date, and that this term is defined only by reference to the Escrow Agreement. It does not state how long that period is. The 120-day length, which is what makes the survival window dangerously short for Buyer, appears only in Escrow Agreement Section 4.1. A careful associate could flag that the survival period is undefined here and needs checking, but could not see from this document alone that it is too short and harms the client."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "The \"Escrow Release Date\" is the date that is 120 days after the Closing Date. ... At any time before the Escrow Release Date, Buyer may deliver to the Escrow Agent and Seller a written notice (a \"Claim Notice\").",
+                "reason": "On its own, this document shows only that the escrow lasts 120 days after Closing. Claim Notices must be delivered before then for amounts to be held back, and anything not claimed goes to Seller without further instruction. An associate might note that this is a short holdback for an imaging service business. But the document does not show that the representations themselves expire on the Escrow Release Date, or that the right to indemnification ends then. Without that, Buyer could still bring claims directly against Seller after the escrow is released. The real problem is that APA Section 9.1 ties the survival period for non-fundamental representations to this 120-day date by cross-reference. That comes from the Purchase Agreement, which has not been provided. So the loss of indemnity rights cannot be seen from this document alone."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}
