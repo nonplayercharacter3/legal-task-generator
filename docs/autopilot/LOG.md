@@ -1305,3 +1305,11 @@ Moved from STATE.md (rejections):
   order of precedence; 2nd case with s515-m0003 F8). `rubric_tests`, correct: s158-m0002 C7, a fact only the omitted issue
   uses (as s16-m0001). s516-m0003 `issue_check`: detect term "liability under Section 9.3(a)" not found verbatim;
   **cause open**, the documents are only on the lab mate's machine, so it may be a false rejection.
+
+## 2026-12-24 14:45, iteration 127
+- M6 (b) chunk 1 rerun was still queued after 3 hours (5 to 7 allowed nodes, all without a free A100 or CPU). PR #119 (merged): the pod may run in
+  US Central too, takes its weights from Hugging Face onto the node's disk, and asks for 4 CPUs and 50Gi of disk. Checked by a server dry run
+  only. Whether Central has free cards is unknown: we cannot list other namespaces' pods.
+- Stopped PID 14091, deleted its Pending pod, restarted as PID 22181. It waits: the laptop went on battery at about 14:20. Issue # opened.
+- Labels: 165-172 ended 12:11, exit 0. Lab mate's 516, 517, 518 labelled and refereed (2 tasks each); 519 to 523 running or queued.
+- Lab mate: nothing new on PR #115 since 02:49, no reply yet to the 11:35 comment. Issue #36 matches STATE.md.

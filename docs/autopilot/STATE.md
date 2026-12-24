@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-24 12:00, autopilot iteration 126.
+Last updated: 2026-12-24 14:45, autopilot iteration 127.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -64,16 +64,17 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **WAITING: M6 (b) chunk 1, rerun** (PID 14091, log `runs/m6/eval_b2_chunk1b.log`, started 2026-12-24 about 11:50): `runs/m6/eval_b.sh 8`,
-  adapter `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. The pod is queued for a free A100. The first run (10:18 to 11:26) scored only 2 of 8 tasks:
-  our pod allowed 131k tokens of context and the other 6 needed more, while the base on NRP had used up to 363k. PR #118 (merged) gives the pod
-  NRP's long context (YaRN, 409,600). It has **not yet started on a GPU**: if the pod crashes, read `runs/m6/vllm_crash_*.log` first. All 8
-  old runs are in `runs/_trash/2026-12-24/m6b2_131k_context`; do not mix them with the new ones. The script deletes the pod at the end; if the
-  script is dead, delete the pod by hand. If it has not started by 2026-12-26 12:00, open a `needs-sirui` issue.
-- **RUNNING: label chain** (PID 86903, `runs/label_chain.sh`, log `runs/label_chain.log`): on 165-172 since 04:58, only s172-m0003 left at 11:19 (log
-  `runs/label_v5_s165-172.log`), then the lab mate's 516-523, then 173-180. About 8 hours a group, so done about 2026-12-25 05:00 (a guess).
-  Some NRP solver calls time out after 10 minutes (about 2%); the batch retries by itself, up to 12 tries. It stops at the first group that
-  fails. Modified `runs/pilot165_v5` to `pilot172_v5` files in the checkout are its live output: leave them alone.
+- **WAITING FOR THE CHARGER: M6 (b) chunk 1, rerun** (PID 22181, log `runs/m6/eval_b2_chunk1c.log`, started 2026-12-24 14:40): `runs/m6/eval_b.sh 8`,
+  adapter `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. The laptop is on battery and the script submits the pod only on AC (it checks every 10
+  minutes). Replaces PID 14091, whose pod sat Pending for 3 hours. PR #119 (merged): the pod may now also run in US Central and downloads the
+  weights to the node's disk. Neither that nor PR #118's long context (YaRN, 409,600) has **run on a GPU yet**: if the pod crashes, read
+  `runs/m6/vllm_crash_*.log` first. All 8 old runs are in `runs/_trash/2026-12-24/m6b2_131k_context`; do not mix them with the new ones.
+  The script deletes the pod at the end; if the script is dead, delete the pod by hand. If it has not started by 2026-12-26 12:00, open a
+  `needs-sirui` issue.
+- **RUNNING: label chain** (PID 86903, `runs/label_chain.sh`, log `runs/label_chain.log`): 165-172 done 12:11; on the lab mate's 516-523 since
+  12:11 (log `runs/label_v5_lm516-523.log`; 516 to 518 committed at 14:40), then 173-180. About 8 hours a group, so done about 2026-12-25 05:00
+  (a guess). The batch retries by itself, up to 12 tries; the chain stops at the first group that fails. Modified `runs/lm_s516_v5` to
+  `lm_s523_v5` files in the checkout are its live output: leave them alone.
 - **s122-m0003 and s127-m0003 have no referee verdict** (Opus's safeguards refuse their referee prompt; PR #96 caches it
   as `refused`). Their criteria stay as labelled; not rephrasing around it.
 
@@ -112,7 +113,7 @@ agent. Full definition of done: PROMPT.md.
    ratios: `SPLITS` in the Job must match the export, or arm A trains on test tasks.
 
 ## Needs Sirui
-- #71 closed 2026-12-23 19:10: the laptop is on AC power again (42%, charging).
+- **# (open): plug the laptop in.** On battery since about 14:20 on 2026-12-24, and `SleepDisabled` is 0 again. Close it once on AC.
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - When all jobs are done for good: remind Sirui She to undo `sudo pmset -a disablesleep 0` (#44, closed 2026-11-21).
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
