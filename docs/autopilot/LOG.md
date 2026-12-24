@@ -1243,3 +1243,13 @@ Moved from STATE.md (rejections):
     When he is done, post his next order in the same iteration (PROMPT.md "Never leave him idle").
   - #56 closed 2026-12-03: batches now resume by themselves after the laptop sleeps (PR #60); lid open still saves hours.
   - #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.
+
+## 2026-12-24 01:05, iteration 123
+- Batch A (173-180) ended 00:56, exit 0: 20 of 24. No rejections in 178-180. **v5: 250 accepted on `main`** (210 ours, 40 lab mate's).
+- PR #106 (gold memo header) merged (0b821d4). It conflicted with main's solver format in `ltg/export.py` and its test; both kept,
+  the solver-format test now expects the filtered memo. All test files pass, fake demo rejects at the same five gates, CI green. On 250 v5
+  golds: 235 had `[Associate]`, 0 exported memos keep a placeholder.
+- PR #100 was closed by the lab mate himself.
+- M6 (b) chunk 1 started 01:00 (PID 85624); pod Pending for an A100 at 01:04.
+- Label chain started (PID 86903): 165-172, lm 516-523, 173-180, after the running 157-164.
+- Lab mate: 524 (2 of 3), 525 (1 of 3) on PR #115; three `consistency` rejections read, all correct (STATE.md).

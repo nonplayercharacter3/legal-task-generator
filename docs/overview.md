@@ -70,7 +70,8 @@ assignments have passed every check so far, all screened against LAB's text.
   dropped that and matches LAB's item pass rate (86.0% vs 86.1%). Its whole-checklist pass rate (35%) is higher than
   LAB's (10%) only because our checklists are a sixth as long; Sirui She decided to compare it with LAB's checklists cut
   to our sizes (39.7%, `scripts/length_matched_allpass.py`). Scaling to 250 v5 tasks started on 2026-12-14 (seeds 109
-  up on the laptop, 508 up for the lab mate).
+  up on the laptop, 508 up for the lab mate) and reached 250 accepted tasks on 2026-12-24; the last labels and a second
+  check of every checklist come before the final export.
 - **Waiting on a person:** a read-through of the round 9 assignments and s12-m0003, and someone with legal training to
   review the list of planted problems.
 
