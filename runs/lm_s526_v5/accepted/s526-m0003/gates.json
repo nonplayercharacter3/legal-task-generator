@@ -1,0 +1,168 @@
+{
+  "matter_id": "s526-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 100
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Order Form Section 4.1: \"Upon expiration of the Initial Term, the subscription under this Order Form shall automatically renew for successive thirty-six (36) month Renewal Terms (each, a \"Renewal Term\"), unless either party delivers written notice of non-renewal to the other party no more than ninety (90) and no less than sixty (60) days before the expiration of the Initial Term or the then-current Renewal Term.\" Term Sheet Section 4.3 instead records \"successive 12-month renewal terms unless either party gives the other written notice of non-renewal at least sixty (60) days before the end of the then-current term.\"",
+            "reason": "The problem is present. Under Order Form Section 4.1, Danar's subscription renews automatically for 36-month terms. Danar can stop it only by notice given within a 30-day window (90 to 60 days before expiry). That notice must also go by courier or certified mail under SLA Section 17.5, and Order Form Section 4.2 requires it to cite the Order Form Number. The Agreement leaves renewal to the Order Form (SLA Section 4.2), and SLA Section 1.3 makes the Order Form prevail. Nothing elsewhere in the folder cures the clause. The Term Sheet's 12-month renewal term was non-binding and was departed from without explanation. Missing the window would commit Danar to about $1.24 million in further fees, with a possible 5% annual increase under SLA Section 4.3. Stelox's November 18, 2026 assignment letter confirms renewal \"will continue to be governed by Order Form No. 1.\" The issue is still actionable. The Initial Term ends March 31, 2028, so the first window runs from about January 1 to January 31, 2028, after the latest date in the folder. Danar can still diary that window, use it, or try to renegotiate the renewal term, for example by raising it in connection with the assignment."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Agreement Section 10.3: \"The exclusions and limitations in Sections 10.1 and 10.2 shall not apply to: ... (b) Licensor's breach of Section 8;\". Amendment No. 1, Section 2.1: \"Section 8 of the Agreement is deleted in its entirety and replaced with the following new Section 8: ## 8. SERVICE LEVELS\". Section 2.2 then restates the security obligations as \"new Section 15 (Information Security)\". Amendment Section 1.2: \"References in this Amendment to Sections of the Agreement are to sections of the Agreement as amended by this Amendment\".",
+            "reason": "The original carve-out from the 12-month-fees cap and the consequential-damages exclusion was aimed at Stelox's information security and data breach obligations in Section 8. Amendment No. 1 deletes Section 8, puts Service Levels in its place, and moves the security obligations to new Section 15. Its conforming changes update Sections 7.2, 14.2, 17.7 and 14.6, and the 14.6 change even adds a reference to Section 15.5(d). It never updates Section 10.3(b). Read literally, and under Amendment 6.2's 'as amended' ratification, 10.3(b) now carves out only service-level breaches. Those are already limited to Service Credits by Section 8.7. A Stelox data security breach that falls short of gross negligence, fraud or willful misconduct is therefore capped and subject to the consequential-damages exclusion. Nothing else restores uncapped exposure: the IP indemnity in Section 11.1 is limited to infringement, the DPA has no separate liability clause, and Section 17.6 (headings) does not help. This matters to Danar, which hosts guest and payment data, and the risk grows with the pending assignment to Stelox Hotel Collection LLC. The point is still actionable: Danar can seek a corrective amendment, or rely on intent-based arguments, and nothing in the folder shows Danar has waived it.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "10.3 Exceptions. The exclusions and limitations in Sections 10.1 and 10.2 shall not apply to: ... (b) Licensor's breach of Section 8;",
+                "reason": "Read by itself, the license works in the client's favor here: Section 8 is the information security and data breach section, so the Section 10.3(b) carve-out takes Stelox's security and breach obligations out of the 12-month-fees cap. Section 15 is marked [Reserved], and nothing in this document suggests the carve-out is misdirected. The harm only appears because of Amendment No. 1 (not provided). That amendment renumbers the security obligations as Section 15, puts Service Levels in Section 8, and makes no conforming change to 10.3(b). An associate reading only this document could not see that the carve-out now points at the wrong section or that data breach liability has become capped."
+              },
+              "amendment_no_1.md": {
+                "findable": false,
+                "evidence": "Section 8 of the Agreement is deleted in its entirety and replaced with the following new Section 8: ... SERVICE LEVELS\" (Amendment §2.1), together with §3.3: \"In Section 17.7 of the Agreement, the reference to \\\"Section 8.2(f)\\\" is deleted and replaced with \\\"Section 15.2(f)\\\".\"",
+                "reason": "The amendment shows that Section 8 was deleted and replaced with a service-levels section, and that the security obligations now sit in new Section 15. The conforming change to 17.7 (old 8.2(f) becomes 15.2(f)) suggests the old Section 8 held the security controls. But the amendment never mentions Section 10 or any liability cap or carve-out. Its only conforming changes are to Sections 7.2, 14.2, 17.7 and 14.6. Nothing in it shows that Section 10.3(b) excludes \"Licensor's breach of Section 8\" from the 12-month-fees cap. Without that cap and carve-out language from the license, an associate could not see that security breaches have fallen back under the cap to Danar's detriment. Two facts must come from the unseen license: that the carve-out exists and that it is tied to the Section 8 number."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 3.4: \"In consideration of the pricing set out in the Order Form, during the Term and for twelve (12) months after the expiration or termination of this Agreement, Customer shall not, and shall cause its Affiliates not to, procure, license, implement, subscribe to or use any Competing Product at any Customer Property.\" Section 1.1 defines \"Customer Property\" as \"any hotel, resort, inn or other lodging property, wherever located anywhere in the world, that is owned, managed, leased or franchised by Customer or any of its Affiliates\" and \"Competing Product\" as software providing \"property management, revenue management, channel management or guest engagement functionality.\"",
+            "reason": "The problem is present and it falls on Danar, which is the party bound by the covenant. Read with the Section 1.1 definitions, Section 3.4 reaches revenue-management, channel-manager and guest-engagement tools, not just property management software. It applies at every hotel Danar or its Affiliates own, manage, lease or franchise, not just the 14 Licensed Properties. It also runs for 12 months after the Term, and Section 14.6 confirms that Section 3.4 survives termination. That is far broader than the agreed deal: Term Sheet Section 6 limits exclusivity to property management software only, at the Licensed Properties, during the Term, and expressly does not restrict non-Licensed hotels or post-Term selection. Nothing in the folder cures this. Amendment No. 1 leaves Section 3.4 and the definitions untouched, and the Order Form does not narrow them. The restriction binds Danar now and after the license ends, so it remains actionable, for example in renegotiation or in any amendment the pending assignment may prompt."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 11.2: \"Customer shall defend Licensor, its Affiliates and their respective officers, directors and employees against any and all Claims arising out of or relating to Customer's use of the Software, the Customer Data, or any Third-Party Integration, and shall indemnify and hold them harmless from all losses, damages, liabilities, costs and expenses (including reasonable attorneys' fees) arising out of or relating to any such Claim.\" Section 10.3(a): \"The exclusions and limitations in Sections 10.1 and 10.2 shall not apply to: (a) a party's obligations under Section 11 (Indemnification)\".",
+            "reason": "The problem is present and still live for Danar.\n\n1. **Danar's indemnity is broad and uncapped.** Danar is the indemnifying party under Section 11.2. The indemnity covers any Claim relating to its use of the Software, the Customer Data or any Third-Party Integration. That includes guest and regulator claims about platform use or data. It has no carve-out for Claims caused by Stelox's own negligence, breach of its security obligations or misconduct.\n\n2. **Stelox's reciprocal indemnity is narrow.** Section 11.1 covers only IP infringement. It also expressly excludes Claims arising from Customer Data or Third-Party Integrations.\n\n3. **The cap exclusion is mutual on its face but one-sided in effect.** Section 10.3(a) removes all Section 11 obligations from both the 12-month-fees cap and the consequential-damages exclusion. The result is unlimited exposure for Danar across a wide class of claims, while Stelox's uncapped exposure is confined to IP claims.\n\n4. **Nothing in the folder cures it.**\n   - Amendment No. 1 changed Sections 7.2, 8, 14 and 15 but did not touch Section 10 or Section 11.\n   - The Order Form, DPA and SOW do not limit the Customer indemnity.\n   - The term sheet left any Danar indemnity \"to be discussed and agreed,\" so the drafted scope goes beyond what was agreed there.\n   - The Section 10.3(b) carve-out for Stelox's security breaches does not narrow Danar's indemnity. Stelox could still seek indemnity for third-party Claims tied to platform use, even where Stelox's own security failure caused them.\n\n5. **It remains actionable.** The Agreement runs through March 31, 2028, the indemnity survives termination, and nothing shows Danar has accepted or waived this allocation. The pending assignment to an Affiliate also gives Danar a natural opening to seek an amendment narrowing Section 11.2 or bringing it under the cap."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Agreement §16.2: \"Either party may assign this Agreement, in whole or in part, to any of its Affiliates without the other party's consent...upon written notice to the other party.\" Stelox letter ¶2.1–2.2: \"Like Licensor, the Assignee is a wholly owned subsidiary of Stelox Group Holdings, Inc., and it is therefore an Affiliate of Licensor... The Assignee operates eleven boutique hotels.\"",
+            "reason": "The problem is present and still actionable. Under §16.2, Stelox may assign to any Affiliate without Danar's consent, and the 'Affiliate' definition covers sister companies under common control. Nothing in the clause carves out competitors or keeps the assignor liable. The letter shows Stelox using that right to move the Agreement, the DPA and Danar's hosted Customer Data (including guest profiles and rate and pricing data) to a sister company that runs competing boutique hotels. The DPA's use restrictions and the §12 confidentiality terms limit how the data may be used, but they do not stop the transfer or the competitor's custody of the data. The Parent Guaranty also refers to the original 'Licensor', which leaves open whether it covers the assignee's performance. The assignment takes effect on January 4, 2027, after the latest date in the folder (November 18, 2026). Danar has not countersigned or otherwise accepted it, so it can still object, negotiate protections, or seek other remedies.",
+            "alone": {
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Either party may assign this Agreement, in whole or in part, to any of its Affiliates without the other party's consent, or to a successor to all or substantially all of its business or assets to which this Agreement relates, whether by merger, acquisition, reorganization, sale of assets or otherwise, upon written notice to the other party.",
+                "reason": "The license alone shows that Section 16.2 is a mutual clause letting either party assign to an Affiliate without consent. 'Affiliate' includes entities under common control. The clause has no competitor carve-out and does not require the assignor to stay liable. An associate could note this as a theoretical gap, but on its face it is a routine, balanced provision. Nothing in this document shows that Stelox has any affiliate in the hotel business or that any assignment is planned. The concrete harm comes from the November 18, 2026 notice letter, which is not in this document. That letter announces the transfer of the Agreement and Danar's guest and rate data to Stelox Hotel Collection LLC, a sister company that runs eleven competing boutique hotels. Without it, an associate could not see that the clause actually hurts Danar."
+              },
+              "stelox_letter_2026-11-18.md": {
+                "findable": false,
+                "evidence": "This letter is Licensor's written notice under Section 16.2 of the Agreement. ... Like Licensor, the Assignee is a wholly owned subsidiary of Stelox Group Holdings, Inc., and it is therefore an Affiliate of Licensor within the meaning of the Agreement. ... The Assignee operates eleven boutique hotels ... The Customer Data hosted by Licensor on the Hosted Platform for the Licensed Properties will be transferred with the Agreement on the Assignment Effective Date.",
+                "reason": "The letter alone shows the commercial harm. Danar's contract and its hosted guest, reservation, folio and rate data are going to an entity that itself operates boutique hotels, a direct competitor of a boutique hotel operator. It also shows Stelox treating the transfer as a notice-only Affiliate assignment under Section 16.2 and asking for an acknowledgment of receipt only. The letter does not show that Danar has no right to block it. It does not quote Section 16.2 or the 'Affiliate' definition, so it cannot show three things: (1) whether Affiliate transfers need no consent, (2) whether there is no competitor exclusion, and (3) whether the assignor stays liable. Stelox's own statement that the assignee qualifies as an Affiliate and that only notice is required is an assertion that the license could contradict. Only the license text establishes that Danar has no contractual protection against this transfer."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "DPA Section 11.1: \"This DPA, and any dispute, claim or controversy arising out of or relating to the Processing of Personal Data under the Agreement, shall be governed by and construed in accordance with the laws of the State of New York...\" DPA Section 11.2 submits to \"the exclusive jurisdiction of the state and federal courts located in New York County, New York.\" License Section 1.3: \"In the event of any conflict or inconsistency among them, the DPA shall prevail with respect to the Processing of Personal Data.\" License Sections 17.1 and 17.2 choose Delaware law and the \"exclusive jurisdiction of state and federal courts in New Castle County, Delaware for any action or proceeding arising out of or relating to this Agreement.\"",
+            "reason": "The conflict is real, and the precedence clause does not resolve it. It entrenches it.\n\n- **The DPA is part of the license.** DPA 14.1 and License 6.4 say the DPA forms part of the Agreement. Section 1.3 then gives the DPA priority for anything relating to the Processing of Personal Data.\n- **A security incident falls under both regimes.** A guest-data breach is a Processing dispute, so it is channelled to New York courts under New York law. But Danar's claims arising from the same incident sit in the license and must go to Delaware under Delaware law. Those claims include:\n  - Security Incident cost reimbursement (Section 15.5(d) as amended);\n  - the uncapped carve-out in Section 10.3(b);\n  - termination for breach under Section 14.1;\n  - indemnity under Section 11.\n- **The result is two exclusive forums for one incident.** Danar would face jurisdictional fights, parallel or split proceedings, and possibly inconsistent rulings on the cap and on liability. The term sheet contemplated Delaware for all the definitive agreements, and nothing in the folder cures or limits the mismatch.\n- **It is still actionable.** The contracts run through at least March 31, 2028. The Stelox assignment letter expressly says it amends nothing. The upcoming January 2027 assignment gives Danar a natural moment to seek a conforming amendment.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "\"This DPA, and any dispute, claim or controversy arising out of or relating to the Processing of Personal Data under the Agreement, shall be governed by and construed in accordance with the laws of the State of New York...\" (Section 11.1); \"Each party irrevocably submits to the exclusive jurisdiction of the state and federal courts located in New York County, New York...\" (Section 11.2)",
+                "reason": "Read alone, the DPA shows a New York choice of law and an exclusive New York County forum. It also says it forms part of the Software License Agreement (Section 14.1). Nothing in it says what law or forum the Agreement itself chooses, and it does not set out the Agreement's precedence rule. The rest of the problem comes only from the license: its Delaware law and exclusive New Castle County forum (Sections 17.1–17.2) and its rule that the DPA prevails on Processing (Section 1.3). Without those, an associate would see an ordinary choice-of-law clause and could not see two conflicting exclusive forums or the risk of split litigation that hurts Danar."
+              },
+              "software_license_agreement.md": {
+                "findable": false,
+                "evidence": "Section 1.3: \"In the event of any conflict or inconsistency among them, the DPA shall prevail with respect to the Processing of Personal Data...\"; Section 17.1/17.2: Delaware law and exclusive jurisdiction of New Castle County, Delaware courts.",
+                "reason": "The license alone shows a Delaware governing-law and exclusive-forum clause and a precedence rule giving the DPA priority on Processing of Personal Data. Nothing in this document shows that the DPA picks a different law or forum. Read alone, the provisions are consistent: one Delaware forum governs everything. The conflict depends on the DPA's New York law and New York County exclusive-jurisdiction clause, which appears only in the other document. The split-forum risk cannot be seen from this document by itself."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C6"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.08,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
