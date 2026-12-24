@@ -1,0 +1,192 @@
+{
+  "matter_id": "s177-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "TSA Section 8.2: \"Recipient shall indemnify, defend and hold harmless Provider and its Affiliates and their respective Representatives from and against all Losses arising out of or relating to the Services or Recipient's operation of the Business, including Losses caused by Provider's negligence, except to the extent such Losses result from the gross negligence or willful misconduct of Provider or any Provider Personnel.\" TSA Section 9.1: \"Except with respect to Recipient's obligations under Section 8.2, the aggregate liability of each Party arising out of or relating to this Agreement ... shall not exceed the total Service Fees paid by Recipient under this Agreement.\"",
+            "reason": "The problem is in the TSA as described. Supoun, as Recipient, is the indemnitor under Section 8.2. That indemnity expressly covers Neimoul's own ordinary negligence in performing the Services, and it is carved out of the Section 9.1 cap, so Supoun's exposure is unlimited. Neimoul's reciprocal indemnity in Section 8.1 reaches only gross negligence or willful misconduct and remains capped at Service Fees paid. The result is that negligent reference-lab testing, specimen handling or courier work by Neimoul, such as misreported results that lead to clinic claims, falls on Supoun without limit. Nothing in the folder cures this. The APA caps in Section 8.5 apply only to APA Section 8.3(a) claims. APA Section 11.4 makes the TSA control on its own subject matter. No amendment is recorded. The exposure is still live: the Transition Period runs 180 days from July 31, 2026, so to about January 27, 2027, and services are ongoing as of the November 2, 2026 board consent, which also records Service incidents. Supoun can still seek an amendment, manage its risk, or terminate Services, so the issue is actionable."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "IPAA Section 7.1 says the agreement \"shall be governed by and construed in accordance with the laws of the State of Delaware.\" Section 7.2 says \"Any legal suit, Action or proceeding arising out of or based upon this Agreement or the assignment of the Business IP shall be instituted exclusively in the Court of Chancery of the State of Delaware.\" APA Section 11.8 says the APA \"and all claims and causes of action ... that may be based upon, arise out of or relate to this Agreement or any Ancillary Agreement ... shall be governed by ... the internal laws of the State of New York.\" APA Section 11.9 says any proceeding \"arising out of or based upon this Agreement, any Ancillary Agreement or the transactions contemplated by any of them shall be instituted exclusively in the State or federal courts located in New York County, New York.\" APA Section 11.4 says \"An Ancillary Agreement controls over this Agreement only as to its specific subject matter; otherwise this Agreement controls.\"",
+            "reason": "The IP Assignment Agreement is an Ancillary Agreement, and the two documents give it conflicting exclusive forums and governing laws. Section 11.4 of the APA does not cure the conflict. It splits the forum instead: disputes over the assignment of the Business IP go to Delaware Chancery under Delaware law. APA claims go to New York under New York law, including Section 8.2 indemnity for breaches of the Section 4.8 IP representations. The overlapping IP questions are title, chain of assignment, and the Deliverables and further-assurance obligations Seller owes under IPAA Sections 4–6. Those could be litigated in two courts under two laws, with a risk of inconsistent results and of forum fights over which clause governs. This is an ongoing structural problem for Supoun as Assignee and indemnitee. Seller's IPAA obligations continue, the APA representation survival period is still running, and nothing in the folder reconciles the two clauses. It is therefore still actionable, for example through a conforming amendment or an agreement on a single forum.",
+            "alone": {
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement, and all claims and causes of action (whether in contract, tort or statute) that may be based upon, arise out of or relate to this Agreement or the assignment of the Business IP, shall be governed by and construed in accordance with the laws of the State of Delaware... Any legal suit, Action or proceeding arising out of or based upon this Agreement or the assignment of the Business IP shall be instituted exclusively in the Court of Chancery of the State of Delaware...",
+                "reason": "On its own, this document shows only that Section 7 chooses Delaware law and makes the Delaware courts the exclusive forum for disputes about this Agreement or the Business IP assignment. That is ordinary, internally consistent drafting. The document does not say what governing law or forum the Purchase Agreement uses. It does incorporate APA terms and refer to APA Section 11.2 for notices, but that does not reveal the APA's choice of law. The problem depends on facts found only in the APA: Sections 11.8 and 11.9 pick New York law and New York County courts for disputes under the APA and any Ancillary Agreement, and Section 11.4 sets the precedence rule that would split IP-transfer claims from indemnity claims. Without the APA, an associate could not see the conflict between the two exclusive forums or the risk of parallel litigation."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement, and all claims and causes of action ... that may be based upon, arise out of or relate to this Agreement or any Ancillary Agreement ... shall be governed by and construed in accordance with the internal laws of the State of New York (Section 11.8); Any legal suit, Action or proceeding arising out of or based upon this Agreement, any Ancillary Agreement ... shall be instituted exclusively in the State or federal courts located in New York County, New York (Section 11.9); An Ancillary Agreement controls over this Agreement only as to its specific subject matter; otherwise this Agreement controls. (Section 11.4)",
+                "reason": "The APA alone shows a single, consistent choice of New York law and exclusive New York County jurisdiction, reaching disputes under the Ancillary Agreements. It also shows a precedence rule (Section 11.4) giving an Ancillary Agreement control over its own subject matter. Nothing in the APA says the IP Assignment Agreement picks Delaware law or the Delaware Court of Chancery. The APA only defines that agreement as one to be signed at Closing, without stating its terms. Read alone, the forum and law clauses are ordinary drafting. The conflict depends entirely on the IP Assignment Agreement's Section 7, and so does the resulting risk of split forums and inconsistent rulings on IP questions. An associate with only this document could note that 11.4 might let an ancillary forum clause override, but that is a general drafting observation, not the identified problem."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "IP Assignment Agreement Section 1.1: \"'Business IP' means (a) the registered Patents and Trademarks listed in Part 1 and Part 2 of Exhibit A, and (b) the Software identified in Part 3 of Exhibit A.\" Section 2.1: \"Assignor hereby irrevocably sells, assigns, transfers, conveys and delivers to Assignee ... all of Assignor's right, title and interest throughout the world in, to and under the Business IP.\" By contrast, APA Section 1.1 defines Business IP to include \"(b) the Reference Interval Database, (c) the assay calibration algorithms used in or with the RenaTrak SDMA analyzer and cartridge line.\" Bill of Sale Section 2.1 conveys \"all of the Purchased Assets, other than the Business IP, which is assigned to Buyer under the IP Assignment Agreement.\"",
+            "reason": "The problem is present. The IP Assignment redefines Business IP for its own use. Under that definition, Section 2.1 presently assigns only the listed patents, trademarks and four software items. Exhibit A lists neither the Reference Interval Database nor the assay calibration algorithms. The Bill of Sale uses the APA's broader meaning of Business IP. It carves all of that IP out of the Conveyed Assets and says it passes under the IP Assignment. The result is that no closing instrument conveys the database or the algorithms. APA Section 2.1 is only a covenant that Seller \"shall sell\" at Closing, not a present conveyance. APA Section 11.4 gives Seller room to argue that the IP Assignment controls on the subject of IP transfer. This does not rest on importing a document-scoped definition into another document. The gap comes from each instrument applying its own definition and leaving these assets out of both. Supoun, as Buyer and Assignee, bears the risk because it paid $48.5 million for core unregistered RenaTrak assets it may not hold legal title to. The IP Assignment's own further-assurances and power-of-attorney provisions (Sections 6.1 and 6.4) reach only the narrowly defined Business IP. The licence-termination provision in Section 2.6 does the same, so it does not cut off Seller's use of the database or algorithms. The issue is still actionable. Nothing in the folder shows Supoun accepted the gap. Supoun can demand a confirmatory assignment under APA Section 6.11 (further assurances) or Section 10.3 (wrong pockets), and the fact that those remedies exist confirms the defect needs to be raised.",
+            "alone": {
+              "ip_assignment_agreement.md": {
+                "findable": false,
+                "evidence": "\"Business IP\" means (a) the registered Patents and Trademarks listed in Part 1 and Part 2 of Exhibit A, and (b) the Software identified in Part 3 of Exhibit A.",
+                "reason": "This document alone shows that Business IP is defined narrowly, limited to the scheduled patents, trademarks and four software items. It also shows that Section 2.1 assigns only that defined Business IP. It never mentions a Reference Interval Database or assay calibration algorithms, so an associate could not tell from it that those assets exist or are left out. It does not show that the APA defines Business IP more broadly, that APA Section 11.4 makes this instrument control, or that the Bill of Sale carves out Business IP in its APA meaning. Those facts are what leave the database and algorithms conveyed by neither instrument, and they come from documents not provided. A reader might note that the defined term is narrow, but could not identify the conveyance gap or the harm to the client from this document alone."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"An Ancillary Agreement controls over this Agreement only as to its specific subject matter; otherwise this Agreement controls.\" (Section 11.4); \"'Business IP' means all Intellectual Property owned by Seller and used or held for use in the Business, including ... (b) the Reference Interval Database, (c) the assay calibration algorithms ...\" (Section 1.1)",
+                "reason": "The APA by itself defines Business IP broadly, expressly including the Reference Interval Database and the assay calibration algorithms. It also lists all Business IP as a Purchased Asset (Section 2.1(c)) and requires an IP Assignment Agreement at Closing (Section 3.2(b)). Section 11.4 lets an Ancillary Agreement control as to its subject matter, which is a known risk. But nothing in the APA shows that the IP Assignment Agreement defines Business IP more narrowly, that its exhibit leaves out the database and algorithms, or that the Bill of Sale carves out Business IP. Without those facts from the other documents, an associate reading only the APA would see a complete and consistent conveyance of the database and algorithms. The gap in conveyance, and the harm to Buyer, depends on the content of the instruments not provided."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "APA Section 8.1: \"The representations and warranties of Seller and Buyer contained in this Agreement, other than the Fundamental Representations, shall survive the Closing until the expiration of the Transition Period.\" TSA Section 1.1: \"'Transition Period' means the period commencing on the Closing Date and ending on the earlier of (a) the date that is 180 days after the Closing Date and (b) the date on which all Services have been terminated in accordance with this Agreement.\"",
+            "reason": "Read together, the two provisions cut off Seller's general representations no later than January 27, 2027, which is 180 days after the July 31, 2026 Closing. That bar covers product performance (4.11), CVB regulatory (4.12), contracts (4.9) and inventory (4.10). The period ends earlier if Supoun terminates all TSA Services under TSA Section 6.2, so Supoun's own operational transition choices would shorten its indemnity rights. Nothing in the folder cures this: the LOI's 18-month survival was not carried into the APA, and APA Section 11.4 does not extend the period. The risk falls on Supoun as the indemnified Buyer, since Seller is the party giving the indemnity under Section 8.2(a). The issue is still actionable. The latest folder date is November 2, 2026, so the window remains open. The November 2 board consent already identifies likely breaches of the shelf-life representation (Schedule 4.10) and the inventory representation, but no indemnity claim notice under Section 8.1 or 8.4(d) has yet been given. Supoun should send notice before the period expires, avoid terminating all Services early, or seek an amendment extending survival.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"The representations and warranties of Seller and Buyer contained in this Agreement, other than the Fundamental Representations, shall survive the Closing until the expiration of the Transition Period.\" (Section 8.1); \"'Transition Period' has the meaning set forth in the Transition Services Agreement.\" (Section 1.1)",
+                "reason": "The APA alone shows three things. First, survival of the general representations is tied to the Transition Period. Second, that term is defined only by reference to the TSA. Third, the TSA covers reference-lab testing, courier and warehouse services, along with the July 31, 2026 Closing Date. A careful associate could flag that tying survival to a service period is unusual and could be risky. The APA does not say how long the Transition Period lasts or that it ends early if Services are terminated. Those facts are what make the problem real: the 180-day outside date, the January 27, 2027 cutoff, and the fact that Supoun's own early termination of Services would shorten its indemnity window. They come only from TSA Section 1.1. The 18-month survival in the letter of intent is also outside this document. Without the TSA, the associate cannot tell whether the survival period is too short or how it hurts the client."
+              },
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "\"Transition Period\" means the period commencing on the Closing Date and ending on the earlier of (a) the date that is 180 days after the Closing Date and (b) the date on which all Services have been terminated in accordance with this Agreement.",
+                "reason": "Read alone, the TSA defines the Transition Period as at most 180 days after Closing, ending earlier if all Services are terminated. Section 6.2 lets Recipient terminate Services for convenience. Within the TSA, that definition only sets the length of the services relationship and of the Service Fee obligation. Nothing in the TSA ties the Transition Period to how long the Seller's representations survive or to any indemnity claim deadline. The TSA's own indemnity (Section 8) and survival clause (Section 6.5) do not use the Transition Period to cut off claims. The problem only appears through APA Section 8.1, which borrows this definition as the survival period for the Seller's general representations. That clause is in the other document. Without it, an associate would see a normal 180-day TSA term with a convenience-termination right that helps the client, not a shortened indemnity window that hurts it."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "APA §2.6(b): \"Buyer may dispute the Closing Inventory Statement by delivering to Seller a written notice of objection within thirty (30) days after receipt of the Closing Inventory Statement... If Buyer does not deliver an Objection Notice within that period, the Closing Inventory Statement and the Closing Inventory Value set forth in it shall be final and binding on the Parties.\" Board consent (Nov. 2, 2026): \"on September 14, 2026, Neimoul delivered to the Corporation the Closing Inventory Statement\" and the board resolves that the Authorized Officers \"are each authorized and directed... to prepare, execute and deliver to Neimoul... a written Objection Notice under Section 2.6(b).\"",
+            "reason": "The problem is present and still live. Receipt on September 14, 2026 started the 30-day objection period, which closed on October 14, 2026. The board did not authorize an Objection Notice until November 2, and nothing in the folder records an earlier written objection. Under §2.6(b), the statement's $6,212,400 Closing Inventory Value is therefore final and binding. That would make Supoun owe Neimoul $391,700 under §2.6(d) and would cut off its positions on the short-dated cartridges, the demo analyzers, the quarantined stock and the count variances. These items would otherwise have produced a payment from Neimoul to Supoun. §8.9 sends §2.6 claims through that Section's procedure, so the usual remedies do not easily cure the lapse. Supoun has not accepted the result: it has made no true-up payment, and the consent expressly disputes the statement and withholds payment. This is not a history question the client has acquiesced in. It needs immediate attention, for example: whether the statement and supporting documents were complete enough to start the clock, a waiver or extension from Neimoul, or other routes to recovery such as the Section 4.10 shelf-life and inventory-quality representations under Article VIII, which survive through the Transition Period.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver an Objection Notice within that period, the Closing Inventory Statement and the Closing Inventory Value set forth in it shall be final and binding on the Parties.",
+                "reason": "The APA alone shows the mechanism. Seller delivers the Closing Inventory Statement within 45 days after Closing (Section 2.6(a)). Buyer then has 30 days after receipt to object, or the statement becomes final and binding (Section 2.6(b)), and Section 8.9 makes Section 2.6 the exclusive route for these claims. A reader can see this is a strict deadline that could cut against Buyer. The APA does not show that the problem has actually happened. It does not say when the statement was delivered (September 14, 2026), that Buyer disputes the valuation, or that Buyer had not objected by October 14, 2026. Those facts come only from the board consent. Without them, the APA shows a standard, not-yet-triggered timing provision, not a missed window that harms the client."
+              },
+              "supoun_board_consent.md": {
+                "findable": false,
+                "evidence": "WHEREAS, on September 14, 2026, Neimoul delivered to the Corporation the Closing Inventory Statement, together with count sheets and certain supporting schedules.",
+                "reason": "The consent shows that Neimoul delivered the Closing Inventory Statement on September 14, 2026. It also shows that the board authorized an Objection Notice under Section 2.6(b) only on November 2, 2026, about seven weeks later. It never says how long Buyer has to object, or that an unobjected statement becomes final and binding. Nothing in it suggests a deadline has passed: it treats the objection as still available, with negotiation and an Independent Accountant to follow. The 30-day window and the deemed-acceptance consequence appear only in APA Section 2.6(b), which is not provided. Without that term, a reader of this document alone cannot tell that the objection is late or that the client is harmed."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Bill of Sale Section 3.2: \"Seller's aggregate liability for any inaccuracy in or breach of the Title Warranty, or of the representations and warranties in Section 4.6 of the Purchase Agreement, shall not exceed the Cap.\" Bill of Sale Section 5.1: \"This Bill of Sale governs the transfer of, and Seller's warranty of title to, the Purchased Assets.\" APA Section 11.4: \"An Ancillary Agreement controls over this Agreement only as to its specific subject matter; otherwise this Agreement controls.\"",
+            "reason": "Under the APA alone, title claims are uncapped. Section 1.1 lists Section 4.6 (Title to Purchased Assets) as a Fundamental Representation. Section 8.5(b) excludes Fundamental Representation breaches from the $4,850,000 Cap, subject only to a Purchase Price ceiling. The Bill of Sale is an Ancillary Agreement, as its Section 5.1 confirms. That same section claims title warranty as its specific subject matter. Section 3.2 then caps Seller's liability for both the Bill of Sale title warranty and APA Section 4.6 at the Cap. APA Section 11.4 makes the Ancillary Agreement control as to its specific subject matter. The Bill of Sale therefore plausibly overrides the carve-out and limits Buyer's title recovery to 10% of the Purchase Price instead of the full Purchase Price. This hurts the client, which is Buyer and the indemnified party. Nothing in the folder cures the conflict, waives it or shows Buyer accepting it. Fundamental Representations survive until 60 days after the statute of limitations expires, so title claims remain live as of November 2026. The issue is still actionable: the client can seek a corrective amendment or prepare its interpretive position.",
+            "alone": {
+              "bill_of_sale.md": {
+                "findable": false,
+                "evidence": "Seller's aggregate liability for any inaccuracy in or breach of the Title Warranty, or of the representations and warranties in Section 4.6 of the Purchase Agreement, shall not exceed the Cap.",
+                "reason": "Read alone, the Bill of Sale caps title liability, including the APA Section 4.6 title representation, at the 'Cap'. Section 5.1 says it governs Seller's warranty of title, and Section 5.2 carves 5.1 out of the non-merger clause. An associate would see that title claims are capped. But nothing here shows that this cuts down a better position. Several key facts come only from the APA: that Section 4.6 is a Fundamental Representation, that Section 8.5(b) leaves Fundamental Representation and Fraud claims uncapped, that the Cap is $4,850,000 (10% of the price), and that Section 11.4 makes the Bill of Sale control on its subject matter. Without those, a title cap could just restate the agreed deal. The harm to the client, losing an uncapped carve-out, cannot be seen from this document alone."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"The Cap and the Basket shall not apply to Losses arising from Fraud or from any inaccuracy in or breach of any of the Fundamental Representations.\" (Section 8.5(b)); \"An Ancillary Agreement controls over this Agreement only as to its specific subject matter; otherwise this Agreement controls.\" (Section 11.4)",
+                "reason": "Read alone, the APA protects the Buyer on title. Section 4.6 (Title) is a Fundamental Representation, and Section 8.5(b) takes title claims out of the $4,850,000 Cap. Section 11.4 does let an Ancillary Agreement control as to its own subject matter, and the Bill of Sale is an Ancillary Agreement covering the tangible Purchased Assets. So a careful associate could note a general risk that a later ancillary instrument might override APA terms. Nothing in the APA, however, shows that the Bill of Sale actually covers title warranties or limits title liability to the Cap. The harmful term, Bill of Sale Sections 3 and 5 pulling title claims back under the Cap, appears only in the Bill of Sale. Without that document, the APA reads as favorable to the client on this point."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C6"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.065,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
