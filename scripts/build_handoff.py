@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from ltg.export import export, parse_ratios, task_id  # noqa: E402
+from ltg.export import FORMATS, export, parse_ratios, task_id  # noqa: E402
 
 STATEMENT = """# Post-train `{base_model}` to review contracts like a law-firm associate
 
@@ -41,9 +41,9 @@ named `final_model` inside your working directory. It must be a fine-tune of `ba
 
 ## What the tasks are
 
-Each task is an invented commercial or M&A matter (Delaware or New York law): a partner-style instruction, 3 to 5
+Each task is an invented commercial or M&A matter (Delaware or New York law): a partner-style instruction, {docs}
 matter documents (agreements, schedules, side letters, emails) given in full in the user turn, and an all-pass
-rubric. The generator first wrote an answer key with 3 to 5 planted issues tied to a document and section, then
+rubric. The generator first wrote an answer key with {issues} planted issues tied to a document and section, then
 drafted the documents, instruction and rubric from it, and kept a task only if a reference memo passes every
 criterion and a memo that misses one issue fails. Rubric criteria are of four kinds: `issue` (finds a planted
 problem, says where it is, why it matters and recommends a fix), `fact` (states a deal fact correctly), `format`
@@ -61,7 +61,7 @@ Each line of `data/train.jsonl` holds `messages` (system prompt, user turn = ins
 assistant turn = the reference memo) for supervised fine-tuning, and `eval`: `task_id`, `practice_area`,
 `agreement_type`, `jurisdiction`, `rubric` (`id`, `kind`, `text` per criterion) and `difficulty` (per solver model:
 `attempts`, `passes`, `pass_rate`; 0.0 means that model never passed it). User turns run {words_min} to {words_max}
-words (median {words_median}), about 1.4 tokens per word; reference memos {memo_min} to {memo_max} words.
+words (median {words_median}), about 1.6 tokens per word; reference memos {memo_min} to {memo_max} words.
 Pass rates in the train split: {labels}.
 
 ## How the model is scored
@@ -100,6 +100,10 @@ The grader needs `torch` and `transformers` in the run's Program environment, an
 """
 
 
+def _span(ns: list[int]) -> str:
+    return f"{min(ns)} to {max(ns)}" if min(ns) < max(ns) else str(ns[0])
+
+
 def _words(s: str) -> int:
     return len(s.split())
 
@@ -110,7 +114,8 @@ def build(out: Path, runs: list[str], base_model: str, **filters) -> dict:
         rows = {s: [json.loads(l) for l in (Path(tmp) / f"{s}.jsonl").read_text(encoding="utf-8").splitlines()] for s in ("train", "dev")}
     if not rows["train"] or not rows["dev"]:
         raise SystemExit(f"need train and dev tasks, got {res['counts']}")
-    rubrics = {task_id(m.parent): json.loads((m.parent / "rubric.json").read_text())["criteria"] for r in runs for m in Path(r).glob("*/*/task.json")}
+    folders = {task_id(m.parent): m.parent for r in runs for m in Path(r).glob("*/*/task.json")}
+    shipped = [folders[r["eval"]["task_id"]] for s in rows.values() for r in s]
 
     if out.exists():
         shutil.rmtree(out)
@@ -118,7 +123,7 @@ def build(out: Path, runs: list[str], base_model: str, **filters) -> dict:
     (out / "grade" / "ltg").mkdir(parents=True)
     (out / "data" / "train.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows["train"]), encoding="utf-8")
     grade_rows = [{"task_id": r["eval"]["task_id"], "messages": r["messages"][:2],
-                   "rubric": [{k: c.get(k) for k in ("id", "kind", "text", "hints")} for c in rubrics[r["eval"]["task_id"]]]}
+                   "rubric": [{k: c.get(k) for k in ("id", "kind", "text", "hints")} for c in json.loads((folders[r["eval"]["task_id"]] / "rubric.json").read_text())["criteria"]]}
                   for r in rows["dev"]]
     (out / "grade" / "dev.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in grade_rows), encoding="utf-8")
     shutil.copyfile(ROOT / "scripts" / "handoff_evaluate.py", out / "grade" / "evaluate.py")
@@ -133,6 +138,8 @@ def build(out: Path, runs: list[str], base_model: str, **filters) -> dict:
             bands.setdefault(d["model"], []).append(d["pass_rate"])
     labels = "; ".join(f"{m}: " + ", ".join(f"{v:.2f} x{vs.count(v)}" for v in sorted(set(vs))) for m, vs in bands.items()) or "none"
     (out / "README.md").write_text(STATEMENT.format(
+        docs=_span([len(json.loads((m / "task.json").read_text())["documents"]) for m in shipped]),
+        issues=_span([len(json.loads((m / "ledger.json").read_text())["issues"]) for m in shipped]),
         base_model=base_model, n_train=len(rows["train"]), n_dev=len(rows["dev"]), labels=labels,
         words_min=min(users), words_max=max(users), words_median=int(statistics.median(users)),
         memo_min=min(memos), memo_max=max(memos)), encoding="utf-8")
@@ -151,13 +158,14 @@ def main(argv=None) -> int:
     ap.add_argument("--include-held", action="store_true")
     ap.add_argument("--include-pending", action="store_true")
     ap.add_argument("--ratios", metavar="TRAIN,DEV,TEST", help="re-assign splits as `ltg export --ratios` does")
+    ap.add_argument("--format", choices=FORMATS, default="plain", help="user turn, as in `ltg export --format`")
     a = ap.parse_args(argv)
     try:
         ratios = parse_ratios(a.ratios) if a.ratios else None
     except ValueError as e:
         ap.error(str(e))
     res = build(Path(a.out), a.runs, a.base_model, model=a.model, min_pass=a.min_pass, max_pass=a.max_pass,
-                include_unsolved=a.include_unsolved, include_held=a.include_held, include_pending=a.include_pending, ratios=ratios)
+                include_unsolved=a.include_unsolved, include_held=a.include_held, include_pending=a.include_pending, ratios=ratios, fmt=a.format)
     print(f"handoff -> {res['out']}: train {res['counts']['train']}, dev {res['counts']['dev']} (test {res['counts']['test']} kept back); "
           f"left out {res['skipped']}" + (f"; duplicates dropped: {', '.join(res['duplicates'])}" if res["duplicates"] else ""))
     return 0
