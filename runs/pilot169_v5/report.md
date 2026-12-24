@@ -13,7 +13,7 @@ Backend: `claude_sdk`. Accepted **2 of 3** candidate matters.
 | rubric_trace | 2 | 2 | 0 | 0 |
 | rubric_tests | 2 | 2 | 0 | 0 |
 | decontamination | 2 | 2 | 0 | 0 |
-| solver_check | 2 | 0 | 0 | 2 |
+| solver_check | 2 | 2 | 0 | 0 |
 
 ## Difficulty
 
@@ -21,16 +21,17 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
+| qwen3-small | 2 | 0.00: 2 |
 
-**2 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+**2 accepted task(s) are marked unsolved (no attempt passed): check they are not broken.**
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
 | s169-m0001 | rejected at consistency |  |  | mismatches: [{"fact": "F3", "key": "Software License Agreement renewal term length", "filename": "software_license_agreement.md", "ledger": "36 months each", "d |
-| s169-m0002 | accepted (label pending) | train |  |  |
-| s169-m0003 | accepted (label pending) | train |  |  |
+| s169-m0002 | accepted (unsolved) | train | qwen3-small 0.00 |  |
+| s169-m0003 | accepted (unsolved) | train | qwen3-small 0.00 |  |
 
 ## Variety
 
@@ -51,6 +52,7 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 2 | 2606 | 272 | 0 |
 | issue_solo_verifier | 10 | 173077 | 4773 | 0 |
 | issue_verifier | 9 | 946683 | 8272 | 0 |
-| judge | 6 | 44931 | 4231 | 0 |
+| judge | 16 | 142741 | 14867 | 0 |
 | ledger_writer | 1 | 5221 | 13398 | 0 |
 | rubric_writer | 2 | 15098 | 4101 | 0 |
+| solver | 397 | 10094111 | 474008 | 11 |
