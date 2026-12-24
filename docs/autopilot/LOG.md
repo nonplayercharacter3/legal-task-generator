@@ -1271,3 +1271,37 @@ Moved from STATE.md (rejections):
 - Labels 165-172: 15 of 20 labelled at 09:55 (0.00: 4, 0.33: 7, 0.67: 3, 1.00: 1); 5 left, all of 171 and two of 172. Commit 53b79e6 says
   "nearly done", which was wrong. Several tasks needed 2 to 4 tries because NRP solver calls timed out; the batch retried by itself.
 - Lab mate: nothing new on PR #115 since seed 528 (02:49). Issue #36 matches STATE.md.
+
+## 2026-12-24 12:00, iteration 126
+- M6 (b) chunk 1 got a GPU (ready 10:18, 4 CPUs worked) and ended 11:26 with 2 of 8 tasks scored: 45 of 54 (base 43) and 48 of 57 (base 51),
+  0 grading errors. The other 6 stopped with "maximum context length is 131072 tokens". Cause: our pod's limit, not the adapter. The base runs
+  on NRP used prompts of up to 363k tokens (10 of the 30 tasks over 150k).
+- NRP's models page lists qwen3-small as Qwen3.8-27B-FP8 with 1M context through YaRN. PR #118 (merged): the pod takes the model card's YaRN
+  flags and 409,600 tokens. Checked by a server dry run and against the model's own config; not yet run on a GPU.
+- `eval_b.sh` (local) now refuses to run LAB on a pod with another context length. The 8 old runs moved to
+  `runs/_trash/2026-12-24/m6b2_131k_context`; chunk 1 restarted (PID 14091), pod Pending.
+- Labels: seed 171 committed (f822802, 11af815); 172 has one task left, on its second try.
+- Lab mate: nothing on PR #115 since 02:49; comment on #36 asks him to check the batch.
+- Moved from STATE.md to keep it short, ended jobs:
+- Laptop battery ran out at about 12:55 on 2026-12-23; all jobs restarted with resume at 14:17, now on AC power.
+- (ended, Jobs and ConfigMap deleted 2026-12-23 19:05) Fit test 7: 92,160 fits, log `runs/m6/fit_test7.log`. Arm B retrain: 3
+  epochs, dev loss 0.779, 0.747, 0.736, so epoch 3 is best; adapters in `/cache/ltg-sft/arm-b-v1-solver/epoch{1,2,3}`, log
+  `runs/m6/train_arm_b_solver.log`. No ltg pods or jobs on the cluster.
+- (ended) Batch A, seeds 173-180, exit 0, 00:56 on 2026-12-24: 20 of 24 accepted (1, 3, 2, 3, 2, 3, 3, 3).
+- (ended) 157-164: 21 of 24 accepted (16:04). 165-172: 20 of 24 accepted (16:02), PR #103 merged.
+- (ended) Labels 157-164, exit 0, 04:58: 21 of 21 labelled (0.00: 8, 0.33: 6, 0.67: 3, 1.00: 4).
+- (ended) Labels 149-156, exit 0, 20:52: 20 of 20 labelled (0.00: 11, 0.33: 4, 0.67: 4, 1.00: 1).
+- (ended) Labels for the lab mate's 508-515, exit 0, 08:43: 19 of 19 labelled (0.00: 6, 0.33: 8, 0.67: 3, 1.00: 2).
+- Moved from STATE.md, rejections of seeds 157-170 and 516-522:
+- Seeds 161-170 (4 rejections, read 2026-12-23). **s169-m0001 `consistency`, FALSE**: initial and renewal term are both
+  36 months, and the matcher was shown only the first clause with that value; fixed by PR #112 (0b4d182), which the
+  running batches do not have yet (they loaded the old code). `issue_check`, correct: s168-m0001 I3 and s170-m0003 I2,
+  two-document issues findable from one document; s168-m0003 I2, the drafter wrote "except to an Affiliate" for a
+  carve-out meant to allow Affiliates, so the issue turned in the client's favour (new class, 1 case).
+- Seeds 157-160, 168 (partly) and the lab mate's 516-522 (6 rejections, read 2026-12-23). `issue_check`, two-document
+  issue findable from one document, correct: s168-m0001 I3, s517-m0002 I5, both `defined_term_inconsistency` where the
+  second document alone shows the gap. The class is still growing: tighten the ledger writer after M5. `consistency`,
+  correct: s159-m0001 F6 (cap looks back from the event, not the claim), s518-m0002 F4 (drafter added a proviso to the
+  order of precedence; 2nd case with s515-m0003 F8). `rubric_tests`, correct: s158-m0002 C7, a fact only the omitted issue
+  uses (as s16-m0001). s516-m0003 `issue_check`: detect term "liability under Section 9.3(a)" not found verbatim;
+  **cause open**, the documents are only on the lab mate's machine, so it may be a false rejection.

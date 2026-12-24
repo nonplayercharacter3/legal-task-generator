@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-24 09:55, autopilot iteration 125.
+Last updated: 2026-12-24 12:00, autopilot iteration 126.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -64,24 +64,16 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- Laptop battery ran out at about 12:55 on 2026-12-23; all jobs restarted with resume at 14:17, now on AC power.
-- (ended, Jobs and ConfigMap deleted 2026-12-23 19:05) Fit test 7: 92,160 fits, log `runs/m6/fit_test7.log`. Arm B retrain: 3
-  epochs, dev loss 0.779, 0.747, 0.736, so epoch 3 is best; adapters in `/cache/ltg-sft/arm-b-v1-solver/epoch{1,2,3}`, log
-  `runs/m6/train_arm_b_solver.log`. No ltg pods or jobs on the cluster.
-- (ended) Batch A, seeds 173-180, exit 0, 00:56 on 2026-12-24: 20 of 24 accepted (1, 3, 2, 3, 2, 3, 3, 3).
-- **WAITING: M6 (b) chunk 1** (PID 7958, log `runs/m6/eval_b2_chunk1.log`, restarted 09:50): `runs/m6/eval_b.sh 8`, adapter
-  `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. The first pod waited almost 9 hours for a free A100 and never started. The new one asks for 4 CPUs
-  instead of 8 (one node seemed to have a free card but too few CPUs) and may also use node-1-3 and node-2-2, where colleagues' GPU jobs run now;
-  only node-1-4 is left out. If a node fails, the script leaves it out and tries again. Still Pending at 09:52. The script deletes the pod at
-  the end; if the script is dead, delete the pod by hand. If it has not started by 2026-12-26 01:00 (two days), open a `needs-sirui` issue.
-- **RUNNING: label chain** (PID 86903, `runs/label_chain.sh`, log `runs/label_chain.log`): on 165-172 since 04:58, 15 of 20 labelled at 09:55, seeds 171 and 172 left (log
+- **WAITING: M6 (b) chunk 1, rerun** (PID 14091, log `runs/m6/eval_b2_chunk1b.log`, started 2026-12-24 about 11:50): `runs/m6/eval_b.sh 8`,
+  adapter `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. The pod is queued for a free A100. The first run (10:18 to 11:26) scored only 2 of 8 tasks:
+  our pod allowed 131k tokens of context and the other 6 needed more, while the base on NRP had used up to 363k. PR #118 (merged) gives the pod
+  NRP's long context (YaRN, 409,600). It has **not yet started on a GPU**: if the pod crashes, read `runs/m6/vllm_crash_*.log` first. All 8
+  old runs are in `runs/_trash/2026-12-24/m6b2_131k_context`; do not mix them with the new ones. The script deletes the pod at the end; if the
+  script is dead, delete the pod by hand. If it has not started by 2026-12-26 12:00, open a `needs-sirui` issue.
+- **RUNNING: label chain** (PID 86903, `runs/label_chain.sh`, log `runs/label_chain.log`): on 165-172 since 04:58, only s172-m0003 left at 11:19 (log
   `runs/label_v5_s165-172.log`), then the lab mate's 516-523, then 173-180. About 8 hours a group, so done about 2026-12-25 05:00 (a guess).
   Some NRP solver calls time out after 10 minutes (about 2%); the batch retries by itself, up to 12 tries. It stops at the first group that
   fails. Modified `runs/pilot165_v5` to `pilot172_v5` files in the checkout are its live output: leave them alone.
-- (ended) 157-164: 21 of 24 accepted (16:04). 165-172: 20 of 24 accepted (16:02), PR #103 merged.
-- (ended) Labels 157-164, exit 0, 04:58: 21 of 21 labelled (0.00: 8, 0.33: 6, 0.67: 3, 1.00: 4).
-- (ended) Labels 149-156, exit 0, 20:52: 20 of 20 labelled (0.00: 11, 0.33: 4, 0.67: 4, 1.00: 1).
-- (ended) Labels for the lab mate's 508-515, exit 0, 08:43: 19 of 19 labelled (0.00: 6, 0.33: 8, 0.67: 3, 1.00: 2).
 - **s122-m0003 and s127-m0003 have no referee verdict** (Opus's safeguards refuse their referee prompt; PR #96 caches it
   as `refused`). Their criteria stay as labelled; not rephrasing around it.
 
@@ -100,19 +92,7 @@ agent. Full definition of done: PROMPT.md.
   s168-m0001 and s517-m0002 this issue type is now 3 of the recent cases: fix the ledger writer for this type after M5.
 - First seeds with PR #107's prompt layout (162-164, 170-172, 15 matters): drafter output as before (8.2 documents and
   38k words a matter, against 8.3 and 38k). `issue_check` rejections among them: s170-m0003 and s164-m0001, both correct.
-- Seeds 161-170 (4 rejections, read 2026-12-23). **s169-m0001 `consistency`, FALSE**: initial and renewal term are both
-  36 months, and the matcher was shown only the first clause with that value; fixed by PR #112 (0b4d182), which the
-  running batches do not have yet (they loaded the old code). `issue_check`, correct: s168-m0001 I3 and s170-m0003 I2,
-  two-document issues findable from one document; s168-m0003 I2, the drafter wrote "except to an Affiliate" for a
-  carve-out meant to allow Affiliates, so the issue turned in the client's favour (new class, 1 case).
-- Seeds 157-160, 168 (partly) and the lab mate's 516-522 (6 rejections, read 2026-12-23). `issue_check`, two-document
-  issue findable from one document, correct: s168-m0001 I3, s517-m0002 I5, both `defined_term_inconsistency` where the
-  second document alone shows the gap. The class is still growing: tighten the ledger writer after M5. `consistency`,
-  correct: s159-m0001 F6 (cap looks back from the event, not the claim), s518-m0002 F4 (drafter added a proviso to the
-  order of precedence; 2nd case with s515-m0003 F8). `rubric_tests`, correct: s158-m0002 C7, a fact only the omitted issue
-  uses (as s16-m0001). s516-m0003 `issue_check`: detect term "liability under Section 9.3(a)" not found verbatim;
-  **cause open**, the documents are only on the lab mate's machine, so it may be a false rejection.
-- Older rejections are in LOG.md (seeds 110-124: iteration 113; 133-148: iteration 116; 149-156: iteration 118). Classes still open, each to fix only if it grows:
+- Older rejections are in LOG.md (seeds 110-124: iteration 113; 133-148: iteration 116; 149-156: iteration 118; 157-170 and 516-522: iteration 126). Classes still open, each to fix only if it grows:
   `ledger_schema` issues contradicting facts in their own document (3 of about 80); a filename holding a detect term
   (2 cases); a gold failing a format criterion on an aside (s110-m0001, 1 case).
 
@@ -138,6 +118,8 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-24: the adapter is served with the same long context as the base had on NRP (YaRN factor 4 from the model card; NRP does not publish
+  its exact flags). The two tasks already scored without it are rerun, so all 30 adapter runs share one setting.
 - 2026-12-24: final splits are `--ratios 0.76,0.10,0.14`: the stored splits give only 25 test tasks, the goal is 30. A task's split
   depends only on its id, so the lab mate's extra tasks do not move others.
 - 2026-12-23: the level 1 miss on 148-156 is fixed in the data, not with a v6: a second referee pass over all v5 tasks drops what the
@@ -159,6 +141,7 @@ agent. Full definition of done: PROMPT.md.
 
 ## Lab mate
 - 516-523 done and merged (PR #101). **524-531 running since 2026-12-23 22:58** (his PID 62930), branch `lm/v5-s524-531`, PR #115 open:
-  seeds 524 to 528 are in (2, 1, 3, 3, 3 of 3), the last at 02:49 on 2026-12-24. Leave the PR until all 8 seeds are in. #36 matches this.
+  seeds 524 to 528 are in (2, 1, 3, 3, 3 of 3), the last at 02:49 on 2026-12-24. Nothing since, though a seed took about 45 minutes, so on 2026-12-24 a comment
+  on #36 asked him to check whether the batch is waiting or stuck. Leave the PR until all 8 seeds are in. #36 matches this.
 - GitHub `aarushnarayanan`, collaborator since 2026-11-17. Work order: **body of issue #36** (assigned to him). His older orders: LOG.md
   (iteration 122). When he is done, post his next order in the same iteration (PROMPT.md "Never leave him idle").
