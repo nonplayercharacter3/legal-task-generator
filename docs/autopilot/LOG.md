@@ -1230,3 +1230,16 @@ Moved from STATE.md (rejections):
   188 tests, fake demo ok. On 191 saved v5 matters: 2,588 of 2,588 terms found in their own document (2,587 before); found in another
   document 968 of 18,659 (849 before). s175-m0001 `issue_check` correct.
 - v5: 240 accepted, counting s177-m0002 from the running batch.
+- Moved here from STATE.md:
+  - GitHub `aarushnarayanan`, collaborator since 2026-11-17. Work order: **body of issue #36** (assigned to him),
+    rewritten 2026-11-17 16:35 for `ltg batch`, and 18:26 with a "For Aarush: start here" block, no NRP key, and only
+    two comments (started; ended or failed) (seeds 500-507, `configs/pilot_generate_v2.toml`, `runs/lm_s{seed}_v2`,
+    `--no-label`, `--branch lm/v2-s500-507`); every command test-run on the fake backend in a scratch clone first.
+  - Done: v2 batch seeds 500-507, 20 of 24 accepted (his comment on #36, 2026-11-21 02:41 PST). Seed 500 via PR #45;
+    501-507 sat on his branch with no PR because `ltg batch` cached the first PR as open: autopilot opened and merged
+    PR #46, fixed the tool in PR #47, told him on #36. Order of 2026-11-21 (label 500-507) never started.
+    Issue body updated 2026-12-22 18:31: nothing for him to do, his loop goes on with 524-531 and so on. Order before (2026-12-19 02:28, main 6cf9013): v5 batch seeds 516-523, branch `lm/v5-s516-523`, test-run on the fake backend first. Previous order: v5 batch seeds 508-515 (PR #95 seeds 513 3/3, 514 2/3, 515 2/3 merged 6cf9013; 19 of 24 over 508-515; s514-m0002 `issue_check` correct, detect term not carried verbatim; s515-m0003 `consistency` correct, MSA adds an SOW exception to the order of precedence F8; started 2026-12-18 00:17 PST, PID 17813 on his machine; PR #91 seed 508, PR #92 seed 509 merged 8435846, PR #93 seed 510 (3 of 3) merged 4600a30, PR #94 seeds 511 (3 of 3) and 512 (2 of 3; s512-m0002 `consistency` correct, the guaranty's Products adds spare parts and accessories, F10) merged 111316f; 513-515 still running; s509-m0001 `issue_check` correct, I5 findable from the APA alone, 2026-11-17 class), `runs/lm_s{seed}_v5`, `--no-label`,
+    `--branch lm/v5-s508-515`; test-run on the fake backend in a scratch clone first.
+    When he is done, post his next order in the same iteration (PROMPT.md "Never leave him idle").
+  - #56 closed 2026-12-03: batches now resume by themselves after the laptop sleeps (PR #60); lid open still saves hours.
+  - #53 closed 2026-11-29 (labels ran at normal speed). The laptop still needs its lid open while a batch runs.
