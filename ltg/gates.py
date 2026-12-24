@@ -58,16 +58,17 @@ def _stems(s: str) -> str:
 
 def has_term(term: str, text: str) -> bool:
     """`term` is in `text` verbatim (as `_plain` sees it), or its words, up to plural and verb endings, appear in
-    order with at most 15 words inserted between two of them: the drafter writes "received the September Notice on
+    order with at most 30 words inserted between two of them: the drafter writes "received the September Notice on
     September 3, 2026" for the term "received on September 3, 2026" (s65-m0002, s502-m0002), or "Sections 11.1 and
     11.2 do not apply to" for "does not apply to" (s92-m0003), or "means, for all purposes of the Agreement as it
-    applies to this Order Form, the date of" for "means the date of" (s146-m0001, 13 words). The verifier still judges
-    whether the issue is there."""
+    applies to this Order Form, the date of" for "means the date of" (s146-m0001, 13 words), or "delivered the Monthly
+    Performance Report ... by email on 3 July 2026" for "delivered on 3 July 2026" (s177-m0001, 21 words). The verifier
+    still judges whether the issue is there."""
     t, x = _plain(term), _plain(text)
     if t in x:
         return True
     words = _stems(t).split()
-    gap = r" (?:\w+ ){0,15}?"
+    gap = r" (?:\w+ ){0,30}?"
     return bool(words) and re.search(r"\b" + gap.join(map(re.escape, words)) + r"\b", _stems(x)) is not None
 
 
