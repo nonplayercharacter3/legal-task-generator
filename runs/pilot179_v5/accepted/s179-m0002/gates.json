@@ -1,0 +1,183 @@
+{
+  "matter_id": "s179-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "APA Section 9.5(c): \"The Cap and the Deductible shall not apply to Losses arising from Fraud or Excluded Liabilities.\" Side Letter Section 2: \"The Parties confirm their mutual understanding that, for purposes of Section 9.5(c) of the Purchase Agreement, the term 'Excluded Liabilities' refers only to the liabilities described in Sections 2.4(a), 2.4(b) and 2.4(c) of the Purchase Agreement. Section 9.5(c) of the Purchase Agreement shall be read and applied accordingly.\"",
+            "reason": "Under APA Section 2.4(d), Pre-Closing Incident Liabilities (bodily injury, death or property damage from pre-Closing incidents on Transferred Units) are Excluded Liabilities. Seller indemnifies them under Section 9.2(b), and on the APA alone Section 9.5(c) keeps that indemnity uncapped. Side Letter Section 2 is framed as a 'confirmation of understanding', but it limits the 9.5(c) carve-out to Sections 2.4(a)-(c) and silently drops 2.4(d). The Side Letter is a signed amendment under Section 11.8 (Side Letter Section 1.3), and APA Section 11.12 makes it controlling over the APA. The Cap in 9.5(a) covers 'all Losses for which Seller shall be liable under this Article IX', so Seller's indemnity for pre-closing elevator and escalator accident claims, potentially the largest exposure in the deal, is now limited to $1,840,000. That cap is shared with all other indemnity claims. Nothing elsewhere in the folder restores the carve-out: TSA Section 8.6 expressly leaves Article IX unchanged for pre-Closing matters. This is a real, continuing exposure for Bogeth, the indemnified Buyer. It remains actionable, for example by seeking a corrective amendment or arguing mistake before any such claim arises, and nothing shows a lapsed window.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.5(c): \"The Cap and the Deductible shall not apply to Losses arising from Fraud or Excluded Liabilities.\" Section 11.12: \"In the event of any conflict or inconsistency among the Transaction Documents, the Side Letter shall control, then this Agreement, then the other Transaction Documents...\"",
+                "reason": "Read alone, the APA favors Bogeth on this point. Section 2.4(d) makes Pre-Closing Incident Liabilities Excluded Liabilities. Section 9.5(c) excludes Excluded Liabilities from the $1,840,000 Cap and the Deductible. Section 9.1(d) makes the Section 9.2(b) indemnity survive indefinitely. So Seller's indemnity for pre-closing accident claims is uncapped. An associate could see that Section 11.12 gives an unseen Side Letter priority, which is a general risk to flag. Nothing in the APA shows what the Side Letter says, or that it narrows 'Excluded Liabilities' to Sections 2.4(a)-(c) and drops Section 2.4(d) from the carve-out. The harm, a capped recovery for pre-closing incident claims, depends entirely on the Side Letter's text."
+              },
+              "closing_side_letter.md": {
+                "findable": false,
+                "evidence": "The Parties confirm their mutual understanding that, for purposes of Section 9.5(c) of the Purchase Agreement, the term \"Excluded Liabilities\" refers only to the liabilities described in Sections 2.4(a), 2.4(b) and 2.4(c) of the Purchase Agreement.",
+                "reason": "The Side Letter alone shows that 'Excluded Liabilities' is being narrowed for Section 9.5(c), and that it amends the APA (Section 1.3). A careful associate might ask why 2.4(d) or other subsections are left out. But this document never says what Section 9.5(c) does, so it does not show that 9.5(c) is a carve-out from Seller's indemnity cap. It also never gives the $1,840,000 Cap amount, and never says that Section 2.4(d) covers pre-closing bodily injury, death and property damage incident liabilities. Without the APA, the associate cannot tell that the narrowing turns Seller's uncapped indemnity for pre-closing elevator accidents into a capped one, or that this hurts Bogeth. Those key facts come only from the APA."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Escrow Agreement §1.1: \"'Indemnity Claim' means a claim by Buyer, on behalf of itself or any other Buyer Indemnitee, for indemnification under Section 9.2(a) of the Purchase Agreement.\" Escrow Agreement §5.2: \"the Escrow Agent shall release and disburse to Seller all Escrow Funds then remaining, less the Pending Claim Amount for all Claim Notices delivered with respect to Indemnity Claims on or before the Escrow Release Date...\" APA §1.1: \"'Indemnity Claim' means any claim for indemnification under Section 9.2.\" APA §9.6(b): \"The Indemnity Escrow Fund shall be available to satisfy any Indemnity Claim.\" APA §11.12: \"the Escrow Agreement shall control with respect to the holding and release of the Indemnity Escrow Fund.\"",
+            "reason": "The problem is present and hurts the client. Bogeth is the indemnified Buyer. Under the APA, the escrow secures every Section 9.2 claim: rep breaches, Excluded Liabilities (including Pre-Closing Incident Liabilities and taxes) and covenant breaches. The Escrow Agreement narrows 'Indemnity Claim' to Section 9.2(a) only. That narrowing controls in three places: Claim Notices under §4.1, holdbacks of the Pending Claim Amount under §5.2, and automatic disbursements under §4.3. Under APA §11.12, the Escrow Agreement controls the holding and release of the escrow funds. The result is that at the 12-month Escrow Release Date, the Escrow Agent must release funds to Nemol even if Bogeth has unresolved claims for Excluded Liabilities or covenant breaches. Bogeth also cannot use the §4.1 claim mechanics for those claims at all. Nothing in the Side Letter or any other document cures the mismatch. The issue is still actionable. The latest date in the folder is June 15, 2026, and the Escrow Release Date (March 2, 2027) is still in the future. Bogeth can seek a conforming amendment or rely on the APA definition before any release occurs.",
+            "alone": {
+              "indemnity_escrow_agreement.md": {
+                "findable": false,
+                "evidence": "\"Indemnity Claim\" means a claim by Buyer, on behalf of itself or any other Buyer Indemnitee, for indemnification under Section 9.2(a) of the Purchase Agreement.",
+                "reason": "This document alone shows that only claims under APA Section 9.2(a) count as Indemnity Claims. Under Section 5.2, only those claims are held back at the 12-month release; everything else goes to Seller. The citation to a subsection hints that Section 9.2 has other parts, but this document does not say what 9.2(a) covers. It also does not say that other indemnity heads exist, such as Excluded Liabilities or covenant breaches. Nor does it say that the APA makes the escrow available for all indemnity claims, or that the Escrow Agreement controls release. Section 1.2 also tells the Escrow Agent to disregard the Purchase Agreement. Without the APA, an associate could not tell that the 9.2(a)-only definition narrows the escrow below what Buyer bargained for, so the harm to Bogeth cannot be seen from this document alone."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Indemnity Claim\" means any claim for indemnification under Section 9.2. ... Section 9.6(b): \"The Indemnity Escrow Fund shall be available to satisfy any Indemnity Claim.\" ... Section 11.12: \"provided that the Escrow Agreement shall control with respect to the holding and release of the Indemnity Escrow Fund.\"",
+                "reason": "The APA alone is internally consistent on this point. It defines 'Indemnity Claim' broadly, covering all of Section 9.2: representation breaches, Excluded Liabilities and covenant breaches. It makes the escrow available for any such claim. It also gives the Escrow Agreement control over holding and release, which on its face is a routine precedence clause. Nothing in the APA shows that the Escrow Agreement defines 'Indemnity Claim' more narrowly, limited to Section 9.2(a), or that its release mechanics withhold only amounts for representation-based claims. That narrowing is the core of the problem, and it appears only in the Escrow Agreement. An associate could note in passing that Section 9.6(c) mentions no holdback for pending claims at the 12-month release, but that is a different point. Reading the APA alone, one could not tell that Excluded Liability and covenant claims would fall outside the escrow."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "TSA Section 8.2: \"Buyer shall indemnify, defend and hold harmless Seller ... from and against all Losses arising out of any Third-Party Claim to the extent arising out of or relating to (a) the Services, (b) the ownership, operation, maintenance, repair, inspection or testing of the Transferred Units during the Transition Period, including the acts or omissions of Seller Personnel in performing the Services ... Buyer's obligations under this Section 8.2 are not subject to Section 8.4 or any other limitation on the amount of Buyer's liability under this Agreement.\" Section 8.4: \"The aggregate liability of Seller and its Affiliates arising out of or relating to this Agreement and the Services ... shall not exceed the total Fees actually paid by Buyer to Seller under this Agreement.\"",
+            "reason": "The problem is present and hurts Bogeth. Bogeth is the indemnitor under Section 8.2, and that indemnity has no cap. It expressly covers the acts and omissions of Nemol's own technicians, including ordinary negligence in elevator maintenance and entrapment response. Nemol's reverse indemnity under Section 8.1 is much narrower. It reaches only gross negligence or willful misconduct, and it is capped by Section 8.4 at the TSA fees actually paid. Nothing in the folder cures this. Section 8.6 sends service-performance claims to TSA Section 8, so the APA indemnity does not reach them. The Side Letter does not touch TSA Section 8. Bogeth's obligation in TSA 7.2 to name Nemol as an additional insured makes the exposure worse rather than limiting it. The Transition Period runs to about December 2, 2026, which is after the latest date stated in the folder (June 15, 2026). Section 8 also survives termination. The exposure is therefore live and still actionable, for example by seeking an amendment or reallocating risk through insurance."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "APA §2.6(b): \"If Buyer disagrees with the Closing Statement, Buyer may deliver to Seller written notice of its disagreement (a \"Notice of Disagreement\") within forty-five (45) days after delivery of the Closing Statement.\" APA §2.6(c): \"If Buyer does not deliver a Notice of Disagreement within the period set forth in Section 2.6(b), the Closing Statement and Seller's calculation of Closing Net Working Capital shall be final and binding on the Parties.\" Board Consent Recital C: \"Nemol delivered the Closing Statement on April 14, 2026.\" Resolution 1: \"the Authorized Officers are directed to dispute the Closing Statement now. Without delay, they shall prepare, execute and deliver to Nemol ... a Notice of Disagreement under Section 2.6(b).\"",
+            "reason": "The 45-day window that began on April 14, 2026 closed on May 29, 2026. The board consent is dated June 15, 2026 and records no Notice of Disagreement delivered before then. It only directs the officers to prepare and deliver one now. Under §2.6(c), Nemol's Closing Statement and its Closing Net Working Capital figure therefore became final and binding when the window closed. That would forfeit the roughly $410,000 adjustment management identified, unless Nemol agrees otherwise. Two of the items, the obsolescence reserve departure and the understated deferred revenue, might be pursued as indemnity claims for breach of the financial-statement representations. Even so, those claims face the Deductible, the Cap and the 180-day survival period. Nothing else in the folder extends the deadline, and no other document gives Bogeth a different route to the Purchase Price adjustment. Bogeth has not accepted the result: the consent expressly rejects the Closing Statement, and no payment or acquiescence appears in the folder. The lapse is therefore a live and significant problem the client must address, for example by seeking Nemol's written agreement to reopen the dispute or by preserving its alternative claims. It is not settled history.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer disagrees with the Closing Statement, Buyer may deliver to Seller written notice of its disagreement (a \"Notice of Disagreement\") within forty-five (45) days after delivery of the Closing Statement.",
+                "reason": "The APA alone sets out the 45-day window in Section 2.6(b) and says in Section 2.6(c) that the Closing Statement becomes final and binding if no Notice of Disagreement is timely delivered. It does not say when Nemol delivered the Closing Statement (only that it must do so within 90 days after the March 2, 2026 Closing). It also does not show that Bogeth disputes the figure or when it decided to do so. The April 14, 2026 delivery date, management's view that the statement overstates Closing Net Working Capital, and the June 15, 2026 decision to dispute it all come from the board consent. Without that document, an associate could see only a generic deadline risk, not an actual missed window that hurts Bogeth."
+              },
+              "bogeth_board_written_consent.md": {
+                "findable": false,
+                "evidence": "Nemol delivered the Closing Statement on April 14, 2026. ... the Authorized Officers are directed to dispute the Closing Statement now. Without delay, they shall prepare, execute and deliver to Nemol ... a Notice of Disagreement under Section 2.6(b) of the Purchase Agreement.",
+                "reason": "The consent alone shows that the Closing Statement was delivered April 14, 2026, that the board disputes it, and that a Notice of Disagreement under Section 2.6(b) has not yet been sent as of June 15, 2026, about 62 days later. It does not state any deadline for the Notice of Disagreement. It also does not say that a late notice makes the Closing Statement final and binding. The 45-day window and the deemed-acceptance rule in Sections 2.6(b)–(c) come only from the APA. An associate reading only this consent might suspect timing risk, but could not establish that the window closed on May 29, 2026, or that the dispute is time-barred. The word \"now\" and the delay through late May integration hint at urgency but do not show a missed deadline."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "\"General Survival Date\" means the date that is 180 days after the Closing Date. … Section 9.1(a): the representations and warranties contained in this Agreement, other than the Fundamental Representations, shall survive the Closing and shall remain in full force and effect until the General Survival Date; … Section 9.4(b): No Indemnified Party shall be entitled to indemnification with respect to any claim for breach of a representation or warranty unless a Claim Notice with respect to that claim is delivered to the Indemnifying Party prior to the expiration of the survival period applicable to that representation or warranty under Section 9.1, and then only with respect to Losses actually incurred by the Indemnified Party prior to the expiration of that survival period.",
+            "reason": "Bogeth is the Buyer and the indemnified party under Section 9.2(a), so this gap hurts it. The Section 4.11 representations (code compliance, inspections, no deferred repairs) and the Section 4.7 and 4.8 condition representations are not Fundamental Representations. They therefore expire 180 days after the March 2, 2026 Closing, which is August 29, 2026. Section 9.4(b) also limits recovery to Losses actually incurred before that date, so contingent losses from defects found at later periodic inspections cannot be preserved even by a timely Claim Notice. Meanwhile the escrow is held for 12 months (Section 9.6(c); Escrow Agreement 'Escrow Release Date'), so the security outlasts the claims it is meant to secure. No document cures this. The Side Letter does not touch survival. Escrow Agreement Section 4.1 lets Buyer give escrow claim notices until the release date, but it states that this is in addition to, not a replacement for, the notice required by APA Section 9.4. The Escrow Agreement controls only the holding and release of funds (APA Section 11.12), not substantive survival. A Pre-Closing Incident claim under Section 9.2(b) survives indefinitely, but that covers only bodily injury and property damage from accidents, not code violations or deferred maintenance. The latest date in the folder is June 15, 2026, so the survival period is still open. Bogeth can still act: it can seek an amendment extending survival or allowing contingent claims, or accelerate inspections and deliver Claim Notices before August 29, 2026."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Seller Note Section 1.2: \"'Change of Control' means the occurrence of any of the following: (a) any merger or consolidation of Maker with or into any other Person; (b) any Person or group of Persons acting together acquiring, directly or indirectly, ... beneficial ownership of more than fifty percent (50%) of the outstanding voting equity securities of Maker...\" Section 7.1(f): \"A Change of Control of Maker without the prior written consent of Holder.\" Board Consent, Resolution 3: \"(a) Merger Sub will merge with and into the Corporation; (b) the Corporation will survive the Merger as the Surviving Corporation and as a wholly owned subsidiary of Fennick.\"",
+            "reason": "The problem is present and harms the client. Bogeth is the Maker of the $3,500,000 Seller Note. The merger approved on June 15, 2026 meets both limbs of the Change of Control definition. Under limb (a), Merger Sub merges into Bogeth. Under limb (b), Fennick will acquire 100% of Bogeth's voting equity. Unless Nemol gives prior written consent, closing the merger is an Event of Default under Section 7.1(f). Section 7.2 then lets Nemol declare all unpaid principal and interest immediately due. Default interest under Section 2.3 also starts to run after acceleration. Nothing else in the folder cures this. The consent does not mention the Seller Note or Nemol's consent, and no prepayment plan or waiver appears anywhere. Section 8 subordination limits only when Nemol can collect; it does not stop the default from occurring. The relationship with Nemol is also already adversarial, since the same consent directs a dispute of Nemol's Closing Statement. The issue is still actionable. The merger has been approved but not consummated, so Bogeth can still seek Nemol's consent, negotiate a waiver, or plan to prepay the note under Section 4.1 before closing.",
+            "alone": {
+              "seller_promissory_note.md": {
+                "findable": false,
+                "evidence": "\"(f) *Change of Control.* A Change of Control of Maker without the prior written consent of Holder; or\" (Section 7.1(f)); \"Change of Control\" includes \"(a) any merger or consolidation of Maker with or into any other Person\" (Section 1.2).",
+                "reason": "Read alone, the Note has a standard change-of-control default and acceleration right. Under it, a merger of Bogeth, or any acquisition of more than 50% of its voting equity, without Nemol's prior written consent would let Nemol accelerate the $3,500,000 note. Nothing in this document shows that a merger is planned or approved, or that consent is missing. The facts that make this a real problem for Bogeth come from the board consent. Those facts are the June 15, 2026 approval of the Fennick merger, under which Bogeth becomes a wholly owned subsidiary, and the absence of any Nemol consent. An associate reading only the Note would see an ordinary clause, not an Event of Default about to be triggered."
+              },
+              "bogeth_board_written_consent.md": {
+                "findable": false,
+                "evidence": "Under the Merger Agreement, Merger Sub will merge with and into the Corporation (the \"Merger\") ... and as a result the Corporation will become a wholly owned subsidiary of Fennick.",
+                "reason": "The consent shows that the board approved a merger making Bogeth a wholly owned subsidiary of Fennick. It does not mention a Seller Note, any debt owed to Nemol, or any change-of-control or consent provision. It states that Bogeth paid the $18,400,000 Purchase Price in cash at Closing, which points away from any deferred seller financing. The rest of the problem comes from the Seller Note, which this document does not contain: that a $3,500,000 note exists, that its Change of Control definition covers this merger, that Section 7.1(f) makes a change of control without the Holder's consent an Event of Default, and that Section 7.2 allows acceleration. An associate reading only this consent could not see that the merger triggers a default or acceleration against Bogeth."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 14,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C7 asks for fact F1, which only issue I5 uses: a memo that misses I5 need not state it",
+          "criterion C8 asks for fact F5, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C2"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.11,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
