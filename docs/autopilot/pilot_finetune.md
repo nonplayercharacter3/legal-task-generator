@@ -53,7 +53,8 @@ mode. Fit test 6 ran out of memory at 92,160 while tuning the attention kernels,
 
 **Measured 2026-12-23 (fit test 7):** 92,160 tokens fit with offloading (70.6 GiB peak, 157 s for the second step); 94,208 ran
 out (6.11 GiB asked, 5.55 free), and so did 98,304 with autocast. So arm A trains at 92,160 on one A100, without autocast,
-and keeps every v5 task counted so far (longest 91,217).
+and keeps every v5 task (250 counted on 2026-12-24, longest 91,165). At about 110 s a task, an epoch of 188 tasks takes about
+6 hours (an estimate), so the Job saves its state about every hour and has a 48-hour deadline (PR #117).
 
 **Arm B retrained on the solver format (2026-12-23):** 63 train tasks, 3 epochs of about 30 minutes, 51.2 GiB peak. Train loss
 0.850, 0.767, 0.700; dev loss 0.779, 0.747, 0.736. Epoch 3 is used (`/cache/ltg-sft/arm-b-v1-solver/epoch3`).

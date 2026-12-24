@@ -24,5 +24,5 @@ Fill in the bracketed numbers then.
 3. How many tasks does he want before the first real run: is [N] enough, or should batches continue (each batch of
    8 seeds gives about 20 tasks in about one night)?
 4. Difficulty band: train on every sound task, or only a band of Qwen pass rates (`--min-pass/--max-pass`)?
-5. Context length: our folders run about 40k words (median, v5); training at 64k tokens fits one A100 with offload.
-   Is a longer context or document truncation acceptable on his side?
+5. Context length: a v5 task is about 67k tokens in the median and 91k at most, memo included; 92k fits one A100 with
+   offload, and over half the tasks are longer than 64k. Can his setup train at that length without cutting documents?

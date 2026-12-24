@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-24 01:05, autopilot iteration 123.
+Last updated: 2026-12-24 06:55, autopilot iteration 124.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -28,9 +28,11 @@ Last updated: 2026-12-24 01:05, autopilot iteration 123.
   output of the first seeds generated after the merge. Batches restarted after it use the new layout.
 - PRs #105, #108 to #112 merged 2026-12-23 (details in LOG.md). `issue_check` details may now carry `not_verified`.
 - **PR #113** (a52407d): the attention kernels are tuned on a short backward before training. Merged 2026-12-23.
-- **M6 arm A fits one A100 with every task kept:** v5's longest task is 91,217 tokens (198 tasks counted) and fit test 7
-  passed at 92,160 (70.6 GiB peak); 94,208 and autocast at 98,304 ran out of memory. Train with `SEQ` 92,160, offload, no
-  autocast. Recount tokens on the final export first: a task over 92,160 stops the Job.
+- **M6 arm A fits one A100 with every task kept:** recounted 2026-12-24 on all 250 tasks: longest 91,165 tokens, median 67,466, none over
+  92,160 (133 over 64k). Only the lab mate's 524-531 still need counting. A task over 92,160 stops the Job.
+- **PR #117 (training Job, merged 2026-12-24):** `deploy/nautilus/train-sft.yaml` now defaults to arm A, exports with the final splits, and
+  saves about every hour (killed and resumed on a tiny CPU model: same adapters; not yet run on the GPU). Set `REF` to a commit.
+- **PR #116 (merged 2026-12-24):** `build_handoff.py` counts documents and issues from the shipped tasks and takes `--format solver`.
 - A reply to #104 is drafted for Sirui She to post; do not answer it yourself.
 
 ## Goal
@@ -67,16 +69,17 @@ agent. Full definition of done: PROMPT.md.
   epochs, dev loss 0.779, 0.747, 0.736, so epoch 3 is best; adapters in `/cache/ltg-sft/arm-b-v1-solver/epoch{1,2,3}`, log
   `runs/m6/train_arm_b_solver.log`. No ltg pods or jobs on the cluster.
 - (ended) Batch A, seeds 173-180, exit 0, 00:56 on 2026-12-24: 20 of 24 accepted (1, 3, 2, 3, 2, 3, 3, 3).
-- **RUNNING: M6 (b) chunk 1** (PID 85624, log `runs/m6/eval_b2_chunk1.log`, started 01:00): `runs/m6/eval_b.sh 8`, adapter
-  `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. At 01:04 its pod `ltg-vllm-qwen` was Pending for an A100 (9 of 12 of the namespace's quota
-  in use). The script deletes the pod itself at the end; if the script is dead, delete the pod by hand.
-- **RUNNING: label chain** (PID 86903, `runs/label_chain.sh`, log `runs/label_chain.log`): waits for PID 66679, then labels and
-  referees 165-172, the lab mate's 516-523, then 173-180, one after another (logs `runs/label_v5_<group>.log`). 61 tasks, about a
-  day (a guess). It stops at the first group that fails.
+- **WAITING: M6 (b) chunk 1** (PID 85624, log `runs/m6/eval_b2_chunk1.log`, started 01:00): `runs/m6/eval_b.sh 8`, adapter
+  `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. At 06:40 its pod `ltg-vllm-qwen` was still Pending (no free A100 on the 5 us-west nodes it may
+  use; our quota is fine, 8 of 12). The script leaves out node-1-3, node-1-4 and node-2-2 since 2026-12-11 (CUDA error 919), but a colleague's
+  training ran on node-2-2 today. If still Pending at the next restart of the script, take those three off `BAD`. The script deletes the
+  pod at the end; if the script is dead, delete the pod by hand.
+- **RUNNING: label chain** (PID 86903, `runs/label_chain.sh`, log `runs/label_chain.log`): on 165-172 since 04:58 (PID 95274, log
+  `runs/label_v5_s165-172.log`), then the lab mate's 516-523, then 173-180. About 8 hours a group, so done about 2026-12-25 05:00 (a guess).
+  Some NRP solver calls time out after 10 minutes (about 2%); the batch retries by itself, up to 12 tries. It stops at the first group that
+  fails. Modified `runs/pilot165_v5` to `pilot172_v5` files in the checkout are its live output: leave them alone.
 - (ended) 157-164: 21 of 24 accepted (16:04). 165-172: 20 of 24 accepted (16:02), PR #103 merged.
-- **RUNNING: labels and referee for 157-164 (21 tasks)** (PID 66679, log `runs/label_v5_s157-164.log`, started 21:02, lock
-  `runs/.batch-label.lock`). It commits by itself; modified `runs/pilot157_v5` to `pilot164_v5` files in the checkout are
-  its live output: leave them alone. Expected end: 2026-12-24 morning (a guess).
+- (ended) Labels 157-164, exit 0, 04:58: 21 of 21 labelled (0.00: 8, 0.33: 6, 0.67: 3, 1.00: 4).
 - (ended) Labels 149-156, exit 0, 20:52: 20 of 20 labelled (0.00: 11, 0.33: 4, 0.67: 4, 1.00: 1).
 - (ended) Labels for the lab mate's 508-515, exit 0, 08:43: 19 of 19 labelled (0.00: 6, 0.33: 8, 0.67: 3, 1.00: 2).
 - **s122-m0003 and s127-m0003 have no referee verdict** (Opus's safeguards refuse their referee prompt; PR #96 caches it
@@ -125,7 +128,8 @@ agent. Full definition of done: PROMPT.md.
    configs/pilot_generate_v5.toml runs/referee2_v5 runs/pilot*_v5 runs/lm_s*_v5 --drop` (a new out folder, so nothing is cached; about 250
    Opus calls, a heavy job: run it alone). Record items dropped, then audit 10 random tasks with a new `--seed` and out folder. It must
    reach 9 of 10 before the final export. This pass comes before arm A trains.
-4. Then the final export (`--format solver --ratios ...`, at least 30 test tasks), recount tokens (limit 92,160), train arm A.
+4. Then the final export, `--format solver --ratios 0.76,0.10,0.14` (188 train, 31 dev, 31 test on the 250), and train arm A with the same
+   ratios: `SPLITS` in the Job must match the export, or arm A trains on test tasks.
 
 ## Needs Sirui
 - #71 closed 2026-12-23 19:10: the laptop is on AC power again (42%, charging).
@@ -134,6 +138,8 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-24: final splits are `--ratios 0.76,0.10,0.14`: the stored splits give only 25 test tasks, the goal is 30. A task's split
+  depends only on its id, so the lab mate's extra tasks do not move others.
 - 2026-12-23: the level 1 miss on 148-156 is fixed in the data, not with a v6: a second referee pass over all v5 tasks drops what the
   first pass let through. Sirui She's rule of 2026-12-08 allows the referee route, and v5 is 10 tasks short of 250.
   The rubric writer's fact criteria are the class to fix in the generator after M5.
@@ -153,6 +159,6 @@ agent. Full definition of done: PROMPT.md.
 
 ## Lab mate
 - 516-523 done and merged (PR #101). **524-531 running since 2026-12-23 22:58** (his PID 62930), branch `lm/v5-s524-531`, PR #115 open:
-  seeds 524 and 525 are in, 2 and 1 of 3. Leave the PR until all 8 seeds are in. #36 matches this.
+  seeds 524 to 528 are in (2, 1, 3, 3, 3 of 3), the last at 02:49 on 2026-12-24. Leave the PR until all 8 seeds are in. #36 matches this.
 - GitHub `aarushnarayanan`, collaborator since 2026-11-17. Work order: **body of issue #36** (assigned to him). His older orders: LOG.md
   (iteration 122). When he is done, post his next order in the same iteration (PROMPT.md "Never leave him idle").

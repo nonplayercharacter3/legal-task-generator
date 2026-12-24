@@ -1253,3 +1253,13 @@ Moved from STATE.md (rejections):
 - M6 (b) chunk 1 started 01:00 (PID 85624); pod Pending for an A100 at 01:04.
 - Label chain started (PID 86903): 165-172, lm 516-523, 173-180, after the running 157-164.
 - Lab mate: 524 (2 of 3), 525 (1 of 3) on PR #115; three `consistency` rejections read, all correct (STATE.md).
+
+## 2026-12-24 06:55, iteration 124
+- Labels 157-164 ended 04:58, exit 0: 21 of 21 (0.00: 8, 0.33: 6, 0.67: 3, 1.00: 4); the referee pass ran. The chain moved to 165-172.
+- M6 (b) chunk 1: pod Pending since 01:00, no A100 free on the nodes it may use. Left waiting.
+- Lab mate: seeds 526 to 528 arrived, 3 of 3 each. No rejections to read.
+- Token recount in the solver format, all 250 tasks: median 67,466, longest 91,165 (s143-m0002), 28 over 81,920, none over 92,160.
+- PR #116 merged: the handoff README said 3 to 5 documents and issues (v1); counts now come from the tasks (v5: 6 to 10 and 4 to 6), and
+  `build_handoff.py` takes `--format`. Trial build over v5: 188 train, 31 dev, 31 test with `--ratios 0.76,0.10,0.14`.
+- PR #117 merged: the training Job used the stored splits (18 of 250 tasks change split under the final ratios), lost a whole epoch when
+  preempted, and had a 12-hour deadline for about 18 hours of training. All three fixed. Resume checked on a tiny CPU model, not on a GPU.
