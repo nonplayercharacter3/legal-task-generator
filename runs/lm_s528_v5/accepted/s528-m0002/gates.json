@@ -1,0 +1,180 @@
+{
+  "matter_id": "s528-m0002",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "dev",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 7,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA Section 11.6: \"Buyer may not assign this Agreement or any of its rights or obligations hereunder without the prior written consent of Seller. Seller may assign this Agreement, or any of its rights or obligations hereunder, in whole or in part, to any Person without the consent of Buyer, and upon any such assignment Seller shall be released from the obligations so assigned.\"",
+            "reason": "The clause is one-sided against Buyer. Seller may assign any obligation to any Person without consent and is then released from it. That lets Seller shift its Article IX indemnities to an assignee that cannot pay, including the uncapped Fundamental Representation, tax and Specified Regulatory Matter indemnities that run beyond the escrow. It also lets Seller shift its Section 6.11 non-compete and non-solicit and its Section 6.6 confidentiality covenant, after which Seller's own affiliates arguably fall outside the restriction. The LOI (Section 9) called for mutual consent, but SPA Section 11.7 supersedes the LOI. Nothing else in the folder cures this. The December 14 side letter amends only the Recall treatment, and the Escrow Agreement's own Section 10.6 consent requirement covers only that agreement. The deal has not closed (closing is set for January 8, 2027), so Buyer can still negotiate an amendment under Section 11.9. The issue remains actionable and harms the client."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA §9.1(b): general representations \"shall survive the Closing and shall remain in full force and effect until the date that is eighteen (18) months after the Closing Date.\" SPA §9.6(d): for §9.2(a) claims, \"the Indemnity Escrow Fund shall be the sole and exclusive source of recovery of the Buyer Indemnitees for any such Losses.\" Escrow Agreement §5.1: \"On the first anniversary of the Closing Date (the \"Release Date\"), the Escrow Agent shall release to Seller all remaining Escrow Funds, less the Pending Claim Amount as of the Release Date ... without the need for any instruction from Buyer or Seller.\"",
+            "reason": "The gap is real and works against Buyer, the firm's client.\n\n- **The SPA survival period.** General representations survive for 18 months after Closing.\n- **The sole source of recovery.** Buyer's only recourse for a §9.2(a) breach is the escrow fund.\n- **The escrow release.** The Escrow Agreement releases all unreserved funds to Seller automatically at 12 months. Only Claim Notices delivered before the Release Date hold back funds.\n- **The result.** A general-representation claim first discovered in months 13 to 18 is timely under §9.1(b) but has nothing to be paid from. In practice the survival period is 12 months, not 18.\n\nNothing in the folder cures this:\n\n- **SPA §9.8 defers to the escrow terms.** It says the remaining fund \"shall be released to Seller in accordance with the terms of the Escrow Agreement.\" So the SPA itself points to the 12-month release, and there is no conflict for §11.14's SPA-prevails rule to resolve.\n- **The Escrow Agent is not bound by the SPA.** Escrow Agreement §7.1 says the agent has no duty to look at the SPA and acts only ministerially.\n- **No amendment addresses it.** The side letter does not deal with the escrow release date.\n\nThe point is still actionable. The Escrow Agreement is an unsigned form with a blank Effective Date. Closing is scheduled for January 8, 2027, so Buyer can still align the release date with the 18-month survival period before signing.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.6(d): \"the Indemnity Escrow Fund shall be the sole and exclusive source of recovery of the Buyer Indemnitees for any such Losses.\" Section 9.8: \"The remaining Indemnity Escrow Fund shall be released to Seller in accordance with the terms of the Escrow Agreement.\"",
+                "reason": "The SPA shows two of the three pieces. Section 9.1(b) gives general representations an 18-month survival period. Section 9.6(d) makes the escrow the sole source of recovery for Section 9.2(a) claims. Section 9.8 hands the timing of the final release to the Escrow Agreement. The SPA itself never says when the escrow is released. The 12-month release date in Escrow Agreement Section 5.1 is what empties the escrow before the survival period ends, and that date is not in this document. A careful associate might note that release timing is left to another document and should be checked against the 18-month survival period. From the SPA alone, though, the escrow could just as well be held for 18 months or longer, so the actual gap, and the harm to Buyer, cannot be seen without the Escrow Agreement."
+              },
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "On the first anniversary of the Closing Date (the \"**Release Date**\"), the Escrow Agent shall release to Seller all remaining Escrow Funds, less the Pending Claim Amount as of the Release Date.",
+                "reason": "The escrow agreement by itself shows that the escrow ends 12 months after closing. It also shows that Claim Notices can only be delivered before the Release Date (Sections 4.1 and 4.2), and that the funds back Seller's indemnity obligations under Article IX of the SPA. It does not say how long the general representations survive (18 months under SPA 9.1(b)). It also does not say that the escrow is Buyer's sole and exclusive source of recovery for general-representation claims (SPA 9.6(d)). Without those two SPA terms, a 12-month escrow is an ordinary holdback, and Buyer could still pursue Seller directly after release. The gap that hurts Buyer, where claims made in months 12 to 18 have nothing to recover from, only shows up when the SPA's survival and exclusive-remedy provisions are read alongside this document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Disclosure Schedule 4.10(a), Item 1(e): \"Section 14.4 of the Altamira License provides that Altamira may terminate this Agreement upon written notice to Licensee in the event of a Change of Control of Licensee, unless Altamira has given its prior written consent to that Change of Control.\" SPA Section 7.2(c): \"Seller shall have obtained, and delivered to Buyer copies of, the following consents (the \"Required Consents\"): the written consent of Wasatch Ridge Properties LLC, as landlord under the Ogden Facility Lease...\"",
+            "reason": "The problem is present and still actionable. The sale of 100% of the Shares is a \"Change of Control of Licensee\" under Section 1.6 of the Altamira License, so Altamira can terminate the license to PRX-410. On termination, the licensed rights and the regulatory filings revert to Altamira. Section 4.5, Item 2 of the Disclosure Schedule cross-refers to this right. Because Article IV is qualified by the Disclosure Schedule, the Section 4.5 no-conflicts representation is not breached. As a result, the matter neither fails the Section 7.2(a) bring-down nor supports an indemnity claim under Section 9.2(a). Nothing else in the SPA fills the gap. Section 7.2(c) lists only the landlord consent as a Required Consent. Section 6.4 obliges Seller to pursue only the Required Consents. No specific indemnity covers loss of the license: Specified Regulatory Matters cover only the Recall and Medicaid rebate restatements. The later documents do not cure this. The board consent addresses only the Warning Letter. The side letter addresses only Recall costs. The closing email thread confirms the landlord consent and treats Section 7.2(c) as the last remaining condition, with no mention of Altamira. Closing is set for January 8, 2027, after the latest date in the folder (December 22, 2026), so Buyer can still raise the point before closing. It can seek Altamira's consent as an added condition or covenant, or a specific indemnity or escrow.",
+            "alone": {
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Section 14.4 of the Altamira License provides that Altamira may terminate this Agreement upon written notice to Licensee in the event of a Change of Control of Licensee, unless Altamira has given its prior written consent to that Change of Control.",
+                "reason": "On its own, this document shows several things. Altamira can terminate the PRX-410 license on a transfer of more than 50% of the Company's voting securities, which the sale of 100% of the Shares would trigger. Section 4.5 lists Altamira among the consents. The Preliminary Statements say each disclosure qualifies the Article IV representations, so this disclosure would weaken any indemnity claim under the no-conflicts representation. It does not show how the SPA handles Altamira's consent. An associate cannot tell from the schedule whether Altamira's consent is a closing condition or Required Consent, or whether Seller has a covenant to obtain it. The harm in the issue is that the consent is neither a condition nor otherwise addressed, and only the SPA (Section 7.2(c) and the covenants) can show that. The schedule shows the risk exists, not that the deal leaves it unprotected."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 7.2(c): \"Seller shall have obtained, and delivered to Buyer copies of, the following consents (the \"Required Consents\"): the written consent of Wasatch Ridge Properties LLC, as landlord under the Ogden Facility Lease, to the change of control of the Company...\"",
+                "reason": "The SPA alone shows that the landlord's consent is the only Required Consent and closing condition, and that the Section 4.5 no-conflicts representation is qualified by the Disclosure Schedule. It never mentions the Altamira BioSciences license. It does not say that PRX-410 is licensed in, or that any licensor can terminate on a change of control. Recital B and the Section 4.10(a)(ii) category of in-licenses are generic. Only the Disclosure Schedule identifies the Altamira license and its change-of-control termination right. Without it, an associate could at most flag in general that other third-party consents might be missing. They could not see that consent to the key product license is needed and unaddressed, or that the disclosure defeats indemnity."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Article I: \"'Seller Guarantees' means all guarantees, letters of credit, keep-well agreements, comfort letters, surety bonds and other credit support of any kind provided by Seller or any of its Affiliates (other than the Company) for or in respect of any obligation of the Company, including under the Ogden Facility Lease and under any supply, manufacturing or distribution Contract to which the Company is a party, in each case whether arising before, on or after the Closing Date.\" Section 9.3(c): Buyer shall indemnify the Seller Indemnitees for \"the Seller Guarantees, including any Losses arising under or relating to any demand, draw, claim or payment made under any Seller Guarantee.\" Section 9.6(c): \"the Buyer Cap shall apply only to claims under Section 9.3(a).\"",
+            "reason": "The problem is present and it falls on Buyer, the firm's client. Buyer is the indemnifying party under Section 9.3(c), and the Seller Indemnitees are the beneficiaries. Read together, the three provisions do the following: (1) the definition reaches Company obligations arising before Closing, while Seller owned and ran the Company; (2) Section 9.3(c) makes Buyer indemnify all Losses relating to those guarantees; and (3) Section 9.6(c) excludes 9.3(c) claims from the Buyer Cap. The affected guarantees are listed in Section 6.12 of the Disclosure Schedule: the Ogden lease guaranty at about $211K per month through 2034, the $5M Kestrel guaranty, the $1.27M standby letter of credit and the utility support. Buyer's exposure for these is uncapped, including for pre-Closing arrears. Nothing in the folder cures this. Section 6.12 is only an efforts covenant to substitute Buyer under the guarantees. No provision carves pre-Closing obligations out of 9.3(c) or sends them back to Seller. The December 14 side letter amends only the treatment of Recall costs. The matter is still actionable: Closing is set for January 8, 2027 and has not occurred. Before then Buyer can seek an amendment, for example limiting 9.3(c) to obligations arising after Closing, applying a cap, or obtaining a Seller counter-indemnity for pre-Closing obligations."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Side Letter ¶2.5: \"Because Recall Costs are to be borne by Seller through the Recall Accrual in Closing Working Capital, the Recall shall not constitute a Specified Regulatory Matter for any purpose of the Purchase Agreement.\" SPA §9.6(a): \"The Seller Cap shall not apply to Losses arising under Section 9.2(e)...\" SPA §11.14 gives a written amendment executed under §11.9 priority over the SPA, and Side Letter ¶2.1 says the Letter is such an amendment.",
+            "reason": "The problem is present and it hurts Buyer, our client. Seller gives the indemnity, so narrowing it costs Buyer.\n\n- **What the side letter removes.** Under the SPA, the Recall is a Specified Regulatory Matter. That puts all Recall Losses under §9.2(e): uncapped by the Seller Cap (limited only by the Purchase Price), outside the Basket, and recoverable directly from Seller once the escrow is used up. The side letter is an amendment that prevails under §11.14, and it takes the Recall out of that definition for every purpose.\n- **What replaces it is narrower.** The working-capital substitute covers only \"Recall Costs\" under ¶2.3. That definition is limited to direct items: credits, logistics, destruction, notifications, the root cause investigation and regulatory reporting, accrued with a floor of $7.4M less amounts paid. It does not cover third-party product liability claims. The schedule already discloses fourteen adverse event reports, including six breakthrough seizures, and a $1.5M demand letter tied to lot LX5-1149. It also leaves out any FDA enforcement fallout and costs above the accrual found after Closing, since the Closing Statement only trues up the accrual.\n- **Why the fallback is weak.** Those Losses are now recoverable only under §9.2(a). That route is subject to the 0.5% Basket and the 10% Seller Cap, and §9.6(d) makes the escrow the sole source of recovery. It is also probably defeated anyway, because the Recall is disclosed in Schedule 4.12(c) and the demand letter in Schedule 4.13. The Letter's own premise is that Recall costs are \"borne by Seller\" through the accrual, which hides this gap.\n- **Still actionable.** Closing is set for January 8, 2027, which is after the latest date in the folder (December 22, 2026). Buyer can still renegotiate before Closing, for example by limiting ¶2.5 to Recall Costs actually accrued. The board's November 16 consent also requires board approval for any side letter that changes Article IX, and the folder does not show that approval.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Specified Regulatory Matters\" means (a) the Recall; and (b) any restatement of, or adjustment to, unit rebate amounts ...; Section 9.6(a): \"The Seller Cap shall not apply to Losses arising under Section 9.2(e) ...\"; Section 11.14: \"... except with respect to any written amendment executed in accordance with Section 11.9, which shall prevail over this Agreement to the extent of such conflict or inconsistency.\"",
+                "reason": "Read alone, the SPA is favourable to Buyer on this point. The Recall is a Specified Regulatory Matter, it has a specific indemnity under 9.2(e), and that indemnity is carved out of the Seller Cap. Section 11.14 lets a later written amendment override the SPA, but the SPA contains no such amendment. Nothing in this document takes the Recall out of Specified Regulatory Matters or moves Recall costs into Closing Working Capital. The harm, which is losing uncapped Recall indemnity and being pushed to the capped, escrow-only general indemnity, comes entirely from the Side Letter's paragraph 2, and that document is not before me."
+              },
+              "side_letter.md": {
+                "findable": false,
+                "evidence": "2.5 Specified Regulatory Matters. Because Recall Costs are to be borne by Seller through the Recall Accrual in Closing Working Capital, the Recall shall not constitute a Specified Regulatory Matter for any purpose of the Purchase Agreement.",
+                "reason": "On its own, the side letter shows that the Recall is being removed from a defined category called 'Specified Regulatory Matter'. It also shows that the Recall Accrual covers only the listed recall-process costs in Paragraph 2.3, which do not include third-party product liability or similar Losses. A careful associate would notice the carve-out and might ask what it gives up. But the letter never says what 'Specified Regulatory Matter' means or what follows from it. The harm depends entirely on the SPA: Article I lists the Recall as a Specified Regulatory Matter, Section 9.2(e) gives Buyer a specific indemnity for those matters, and Section 9.6(a) exempts that indemnity from the Seller Cap. Without those provisions, the reader cannot tell that Buyer is losing an uncapped indemnity. Read alone, the letter even presents the change as a fair exchange for the accrual, which looks favourable to Buyer. The fact that turns this into a problem for the client is only in the SPA."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "SPA §6.9: \"If Buyer does not deliver to Seller a written notice of objection to a Schedule Supplement within five (5) Business Days after delivery of such Schedule Supplement, such Schedule Supplement shall be deemed accepted by Buyer, and any disclosure in such Schedule Supplement shall be deemed to have cured any inaccuracy in or breach of any representation or warranty for all purposes of this Agreement, including for purposes of determining whether the condition set forth in Section 7.2(a) has been satisfied and for purposes of the indemnification provisions of Article IX.\" Board Consent, dated November 16, 2026, §1.5: \"On November 3, 2026, Seller delivered to the Corporation a written notice titled 'Schedule Supplement No. 1'\". §2.2 then authorizes officers \"to prepare, execute and deliver to Seller ... a written notice of objection.\"",
+            "reason": "November 3, 2026 is a Tuesday. Five Business Days (Nov 4, 5, 6, 9, 10) means the objection window closed on November 10, 2026. The Board did not authorize the Objection Notice until November 16, and nothing in the folder shows an objection was delivered within the window. Under §6.9, Schedule Supplement No. 1 is therefore deemed accepted. That cures the Warning Letter-related inaccuracies in §§4.8, 4.12(a), (b), (d) and 4.14 for the §7.2(a) closing condition. It also bars Article IX indemnity for those inaccuracies, notwithstanding the Board's stated objection and reservation of rights. Section 9.10 expressly defers to §6.9. This is a real loss to Buyer, the firm's client. It is still actionable: Closing is not until January 8, 2027. The folder records Buyer's objection, not acceptance, and Buyer still has room to act before Closing. It can seek a specific indemnity, extra escrow or price change for the Warning Letter, as the Board contemplated. It can also assess the separate §7.2(d) no-MAE condition. The December 14 side letter covers only the Recall and does not address the Warning Letter.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver to Seller a written notice of objection to a Schedule Supplement within five (5) Business Days after delivery of such Schedule Supplement, such Schedule Supplement shall be deemed accepted by Buyer, and any disclosure in such Schedule Supplement shall be deemed to have cured any inaccuracy in or breach of any representation or warranty for all purposes of this Agreement, including for purposes of determining whether the condition set forth in Section 7.2(a) has been satisfied and for purposes of the indemnification provisions of Article IX.",
+                "reason": "The SPA by itself shows the risk: Section 6.9 sets a five-Business-Day objection window, deems a supplement accepted if Buyer stays silent, and treats an accepted supplement as curing breaches for the Section 7.2(a) closing condition and Article IX indemnity. It does not show that any Schedule Supplement was delivered, when it was delivered (November 3, 2026), what it disclosed (the FDA Warning Letter), or when Buyer authorized its objection (November 16, 2026). Without those dates from the Board Consent, an associate could flag the short window as an unfavorable term for Buyer but could not see that an objection was actually late and that the supplement was deemed accepted, which is the specific problem described."
+              },
+              "buyer_board_consent.md": {
+                "findable": false,
+                "evidence": "On November 3, 2026, Seller delivered to the Corporation a written notice titled \"Schedule Supplement No. 1,\" which supplements the Disclosure Schedule under Section 6.9 of the Purchase Agreement",
+                "reason": "The Board Consent alone gives the delivery date of Schedule Supplement No. 1 (November 3, 2026) and the date the objection was authorized (November 16, 2026). It also shows the supplement bears on Section 7.2(a) and Article IX rights. It does not state that Section 6.9 sets any objection deadline. It does not give the five-Business-Day window or the deemed-acceptance and cure consequence if no timely objection is made. The consent treats the objection as still available and reserves rights. A reader of this document alone could see a 13-day gap but could not tell that it is fatal to the objection or that it harms the client. Those facts come from the SPA."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.098,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

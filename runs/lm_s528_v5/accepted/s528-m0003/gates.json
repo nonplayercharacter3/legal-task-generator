@@ -1,0 +1,156 @@
+{
+  "matter_id": "s528-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 5,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Seller Note §9.2: \"Any legal suit, Action or proceeding arising out of or relating to this Note, the indebtedness it evidences or the enforcement of any payment obligation under it shall be brought exclusively in the Court of Chancery of the State of Delaware.\" §9.1 also chooses Delaware law. APA §10.10 instead sends any dispute \"arising out of or based upon this Agreement, any Ancillary Agreement or the transactions contemplated hereby or thereby\" exclusively to the Manhattan courts under New York law. APA §10.9 says \"the instrument bearing the later date shall control.\"",
+            "reason": "The problem is present and still actionable for Stisoux.\n\n- **The two forum clauses conflict.** The Seller Note is an Ancillary Agreement, and the APA requires all Ancillary Agreement disputes to go to Manhattan under New York law. The Note, dated April 30, 2026, picks Delaware law and the Delaware Court of Chancery exclusively.\n- **The Note's clause likely wins.** Under APA §10.9 the later-dated instrument controls, so Delaware governs any payment-enforcement action on the Note.\n- **The setoff right is not in the Note.** Stisoux's right to withhold Note payments exists only in APA §2.5, governed by New York law. The Note never mentions it. Note §6.8 calls Maker's payment obligation \"absolute and unconditional.\"\n- **The resulting risk to Stisoux.** If Stisoux withholds a payment while an indemnity claim is pending, Radeil can claim an Event of Default under §7.1(a) and accelerate under §8.1(b). It can then sue in Delaware, while the indemnity determination is heard in New York. That means parallel proceedings, possibly inconsistent results, and pressure on Stisoux's setoff right.\n- **Nothing in the folder fixes this.** No document cross-references the setoff right in the Note or reconciles the two forum clauses.\n- **It can still be addressed.** As of the latest folder date, all four principal installments (the first due April 30, 2027) and ongoing quarterly interest are still ahead. The clauses can be amended, or a setoff dispute could arise at any of those dates. This is not a lapsed issue.",
+            "alone": {
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "This Note ... shall be governed by and construed in accordance with the laws of the State of Delaware ... Any legal suit, Action or proceeding arising out of or relating to this Note, the indebtedness it evidences or the enforcement of any payment obligation under it shall be brought exclusively in the Court of Chancery of the State of Delaware.",
+                "reason": "Section 9 of the Note shows only that Note disputes go to Delaware courts under Delaware law. On its own that is an ordinary choice-of-law and forum clause and does no harm to Stisoux. The Note does not mention a setoff right, the Purchase Agreement's New York law and forum clause, or the Purchase Agreement's rule that a later instrument controls. Those facts come only from the APA. Without them, a reader of the Note alone cannot see a conflict with a New York indemnity or setoff forum, or the risk of parallel proceedings and of acceleration while a New York indemnity claim is pending. The Note's references to the Purchase Agreement (Sections 1.2 and 2.1) do not disclose those terms."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 10.9: \"In the event of any conflict or inconsistency between this Agreement and any Ancillary Agreement, the instrument bearing the later date shall control.\" Section 10.10: \"Any legal suit, Action or proceeding arising out of or based upon this Agreement, any Ancillary Agreement or the transactions contemplated hereby or thereby shall be instituted exclusively in the state and federal courts located in the Borough of Manhattan, City of New York.\"",
+                "reason": "The APA by itself shows the New York choice of law and the exclusive Manhattan forum for disputes under the Agreement and any Ancillary Agreement, which expressly includes the Seller Note. It also shows Buyer's setoff right against Note payments (Section 2.5) and the later-dated-instrument-controls rule (Section 10.9). Read alone, though, the APA points every dispute, Note disputes included, to a single New York forum under New York law. That is consistent and favorable to Stisoux. The APA does not show that the Seller Note picks Delaware law and the Delaware Court of Chancery. Without that fact there is no conflict for Section 10.9 to resolve, and so no split forum, no parallel proceedings, and no acceleration risk. An associate might flag Section 10.9 as a risky precedence rule in general. But the specific harm depends entirely on the Note's contrary clause, which appears only in the document I was not given."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "\"Recipient shall indemnify, defend and hold harmless Provider and its Affiliates and their respective Representatives from and against any and all Losses arising out of or relating to the Services or the operation of the Geismar Plant during the Service Term, including Losses caused by the negligence of Provider or any Provider Personnel. Recipient's obligations under this Section 7.2 shall not be subject to Section 7.4 or any other limitation.\" Compare Section 7.4: \"The aggregate liability of Provider and its Affiliates arising out of or relating to this Agreement and the Services ... shall not exceed the total Fees paid by Recipient to Provider under this Agreement.\"",
+            "reason": "Stisoux (Recipient) gives an uncapped indemnity that covers Radeil's own negligence in running the Geismar Plant. Radeil, not Stisoux, operates the plant for 24 months under Schedule A and Section 2.2, and the plant handles hydrochloric acid and aluminum chloride solutions. Radeil's own liability, including its Section 7.1 indemnity for breach of the Service Standard, is capped by Section 7.4 at Fees paid. That amount is small early in the term. The other documents do not cure this. The APA treats pre-Closing environmental and other liabilities as Excluded Liabilities, but TSA Section 7.6 confines this Section 7 to Losses from performing the Services. APA Section 10.9 also makes the later-dated instrument, the TSA, control in any conflict. TSA Section 7.1(a) gives Radeil an indemnity for breach, but it is capped and sits in tension with 7.2's express coverage of Radeil's negligence. As a result, Stisoux bears unlimited exposure to post-Closing releases and injuries caused by Radeil's staff. The Service Term runs to April 2028, so this allocation still governs and Stisoux can still act on it, for example by seeking an amendment or reviewing its insurance."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "APA §8.1(b): \"The Environmental Representations shall survive the Closing and shall remain in full force and effect until the date that is 18 months after the Closing Date.\" TSA §4.3: \"Recipient and its Representatives shall not conduct any intrusive environmental sampling at the Geismar Plant during the Service Term, including soil borings, test pits, the installation of monitoring wells and the collection of groundwater or sub-slab samples.\" TSA §2.1 sets the Service Term \"until the date that is 24 months after the Closing Date.\"",
+            "reason": "The problem is present and hurts Stisoux. Under APA §8.2(a) and §8.1(d), Radeil's indemnity for breach of the §4.12 environmental reps lapses unless Stisoux gives written notice, with reasonable specificity, within 18 months after the April 30, 2026 Closing (about October 30, 2027). The later-dated TSA, which Stisoux signed as Recipient, bars Stisoux from any subsurface investigation for 24 months. The only way around the bar is early termination, which requires Provider default or insolvency. So Stisoux cannot gather the evidence needed for a specific claim on, for example, the §4.12(c) no-Release rep until six months after that rep has expired. Nothing in the folder cures this. TSA §7.6 sends Article VIII rights back to the APA without extending survival. TSA §4.3 allows only visual inspections and record reviews. The Excluded Liability indemnity for pre-closing contamination (APA §2.3(b)(vii) and §8.2(c)) is an independent covenant-based route, but it only partly mitigates the problem. It does not cover breaches of the representations themselves. It is also put at risk by Bill of Sale §3.3, which caps it under §8.6(a) and could control under APA §10.9. The problem is still actionable: as of the latest date in the folder (the April 30, 2026 Closing), the 18-month window remains open. Stisoux can seek an amendment carving baseline Phase II sampling out of TSA §4.3, or an extension of §8.1(b), or it can serve a protective notice.",
+            "alone": {
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"The Environmental Representations shall survive the Closing and shall remain in full force and effect until the date that is 18 months after the Closing Date.\" (Section 8.1(b)); \"'Transition Services Agreement' means the transition services agreement between Seller, as provider, and Buyer, as recipient, under which Seller will continue to operate the Geismar Plant and provide certain other services to Buyer following the Closing.\"",
+                "reason": "This document alone shows that the Environmental Representations survive 18 months after Closing. It also shows that Radeil will keep operating the Geismar Plant after Closing under a TSA. It does not give the TSA's Service Term (24 months), and it contains no bar on Stisoux doing intrusive environmental sampling. Without those two TSA terms, a reader cannot see that Stisoux would be blocked from investigating until after the survival period ends. The 18-month survival period looks ordinary by itself, and the defined Excluded Liabilities indemnity for pre-closing environmental conditions has no stated survival cutoff. The harm comes only from combining the APA with TSA Sections 2.1 and 4.3."
+              },
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Recipient and its Representatives shall not conduct any intrusive environmental sampling at the Geismar Plant during the Service Term, including soil borings, test pits, the installation of monitoring wells and the collection of groundwater or sub-slab samples.",
+                "reason": "The TSA alone shows that Stisoux cannot do intrusive sampling for 24 months after Closing (Sections 4.3 and 2.1). It also shows that Article VIII indemnity rights are governed by the Purchase Agreement (Section 7.6). It does not state how long the Section 4.12 Environmental Representations survive or when claims under them must be noticed. The 18-month survival cutoff in APA Section 8.1(b) is what turns the sampling ban into an indemnity that cannot be used in practice. Without that document, an associate would see only a restrictive access covenant, not that the indemnity expires before investigation is allowed."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Bill of Sale Section 3.3: \"Seller's obligations in respect of the Excluded Liabilities, including its obligation to indemnify the Buyer Indemnitees under Section 8.2(c) of the Purchase Agreement, are subject to the limitations of Section 8.6(a) of the Purchase Agreement.\" APA Section 8.6(c): \"The limitations set forth in Sections 8.6(a) and 8.6(b) shall not apply to Losses arising from Excluded Liabilities, Fraud, or breaches of Fundamental Representations.\" APA Section 10.9: \"In the event of any conflict or inconsistency between this Agreement and any Ancillary Agreement, the instrument bearing the later date shall control.\"",
+            "reason": "The two documents conflict, and the conflict hurts Buyer (Stisoux), which is the indemnified party.\n\n- **The APA position.** Under APA 8.6(c), Seller's indemnity for Excluded Liabilities under 8.2(c) is uncapped.\n- **The Bill of Sale position.** Bill of Sale 3.3, dated April 30, 2026, makes those same obligations subject to the $4,850,000 cap in 8.6(a).\n- **Which controls.** The Bill of Sale is an Ancillary Agreement (Bill of Sale 8.1; APA definition). APA 10.9 says the later-dated instrument controls on any conflict. The Bill of Sale is later than the March 9 APA, so Seller can argue the cap now applies to its retained liabilities. Those include pre-closing environmental contamination at Geismar, off-site disposal, and product liability for coagulant shipped before closing.\n- **Nothing cures it.** No document confirms the carve-out or treats it as intentional. The Bill of Sale itself says it is executed under the Purchase Agreement, but it expressly names 8.2(c) and 8.6(a), and 10.9 favors the later document.\n- **Still actionable.** The folder runs only to the April 30, 2026 closing. It shows no claim, settlement or other acceptance by Buyer.\n\nBuyer can still seek a corrective amendment or a written confirmation that the carve-out applies.",
+            "alone": {
+              "bill_of_sale.md": {
+                "findable": false,
+                "evidence": "Seller's obligations in respect of the Excluded Liabilities, including its obligation to indemnify the Buyer Indemnitees under Section 8.2(c) of the Purchase Agreement, are subject to the limitations of Section 8.6(a) of the Purchase Agreement.",
+                "reason": "The Bill of Sale by itself shows only that Seller's Excluded Liability obligations are tied to 'the limitations of Section 8.6(a)' of the Purchase Agreement. It does not say what that limitation is (a 10% / $4,850,000 cap) or that APA Section 8.6(c) expressly exempts Excluded Liabilities from it. It also does not say that APA Section 10.9 lets the later-dated instrument control in a conflict. A careful reader might find it unusual to cap Excluded Liabilities, but would read it as a routine cross-reference. Seeing that it conflicts with the APA carve-out, overrides it, and newly caps Radeil's retained pre-closing environmental and product liabilities to Buyer's detriment requires the APA text, which is not provided."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"The limitations set forth in Sections 8.6(a) and 8.6(b) shall not apply to Losses arising from Excluded Liabilities, Fraud, or breaches of Fundamental Representations.\" (Section 8.6(c)); \"In the event of any conflict or inconsistency between this Agreement and any Ancillary Agreement, the instrument bearing the later date shall control.\" (Section 10.9)",
+                "reason": "Read alone, the APA protects Buyer. Section 8.6(c) leaves Excluded Liabilities uncapped, including pre-closing environmental and product liabilities. Section 10.9's later-date rule is unusual, and an associate might flag it as a general risk because closing-date Ancillary Agreements (Bill of Sale, TSA, Seller Note) could override the APA. But the APA contains no conflicting term. The harm comes entirely from Section 3 of the Bill of Sale, which makes Excluded Liabilities subject to the Section 8.6(a) cap of $4,850,000. That document is not provided. Without it, nothing here shows that the carve-out has actually been displaced."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C1"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
