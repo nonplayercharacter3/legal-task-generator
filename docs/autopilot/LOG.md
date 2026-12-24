@@ -1211,7 +1211,7 @@ Moved from STATE.md (rejections):
 - Arm B retrain done: train 0.850, 0.767, 0.700; dev 0.779, 0.747, 0.736; best epoch 3. Both logs saved under `runs/m6/`; both
   Jobs and the fit test's ConfigMap deleted.
 - Seed 173: 1 of 3 (aca8343). s173-m0002 `consistency` and s173-m0003 `ledger_schema`, both correct (STATE.md).
-- Labels 149-156: 15 of 20 done, 10 of them 0.00. Compared by groups of 8 seeds before referee drops, mean pass rate runs from
+- Labels 149-156: 15 of 20 done, 10 of them 0.00. Older groups already include the referee's drops, this one only partly. By groups of 8 seeds, mean pass rate runs from
   0.17 to 0.35 (136-143: 0.17, 16 of 22 at 0.00), so this is within the usual spread. s151-m0001 failed twice on NRP read
   timeouts and once on the usage limit; it is being retried.
 - v5 on `main`: 210, plus 18 on PR #101. Lab mate: no comment or commit since #36 was rewritten at 15:40. Laptop on AC, #71 closed.
