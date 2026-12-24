@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "dev",
-  "solver_pass_rate": null,
+  "solver_pass_rate": 0.333,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 1,
+      "pass_rate": 0.333
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -174,8 +188,73 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 0.333,
+        "unsolved": false,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 1,
+            "pass_rate": 0.333
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C3"
+              ],
+              "steps": 49,
+              "files_opened": [
+                "asset_purchase_agreement.md",
+                "draft_side_letter.md",
+                "escrow_agreement.md",
+                "ip_assignment_agreement.md",
+                "letter_of_intent.md",
+                "mutual_nda.md",
+                "seller_note.md",
+                "transition_services_agreement.md",
+                "vessel_bill_of_sale.md"
+              ]
+            },
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 49,
+              "files_opened": [
+                "asset_purchase_agreement.md",
+                "draft_side_letter.md",
+                "escrow_agreement.md",
+                "ip_assignment_agreement.md",
+                "letter_of_intent.md",
+                "mutual_nda.md",
+                "seller_note.md",
+                "transition_services_agreement.md",
+                "vessel_bill_of_sale.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C6"
+              ],
+              "steps": 47,
+              "files_opened": [
+                "asset_purchase_agreement.md",
+                "draft_side_letter.md",
+                "escrow_agreement.md",
+                "ip_assignment_agreement.md",
+                "letter_of_intent.md",
+                "mutual_nda.md",
+                "seller_note.md",
+                "transition_services_agreement.md",
+                "vessel_bill_of_sale.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
