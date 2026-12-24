@@ -268,9 +268,22 @@ def _stored(run, out):
     return _splits(out)
 
 
+def test_training_memo_drops_who_and_when_from_the_header_only():
+    from ltg.export import training_memo
+
+    gold = ("# MEMORANDUM\n\n**TO:** [Supervising Partner]\n**From:** [Associate]\n**Date:** December 21, 2026\n"
+            "**Re:** Acme / Bolt: review\n| **To:** | [Partner] |\n\n---\n\n## I. Summary\n\nDate: the notice was due March 3.\nTo: do next.")
+    out = training_memo(gold)
+    assert "[" not in out and "December 21" not in out
+    assert "**Re:** Acme / Bolt: review" in out
+    assert out.endswith("## I. Summary\n\nDate: the notice was due March 3.\nTo: do next.")  # the body is untouched
+    assert training_memo("No header here.\n\nJust text.") == "No header here.\n\nJust text."
+
+
 def test_solver_format_is_the_prompt_the_labeller_sends(cfg, tmp_path):
     # `--format solver`: the training prompt is, byte for byte, the memo call of a solver that read every page.
     from ltg import prompts, solver
+    from ltg.export import training_memo
     from ltg.fake import FakeModel
     from ltg.models import extract_input
 
@@ -298,4 +311,4 @@ def test_solver_format_is_the_prompt_the_labeller_sends(cfg, tmp_path):
                      page_chars=cfg.gates.solver_page_chars)
         system, user, gold = row["messages"]
         assert system["content"] == prompts.SOLVER_WRITE and user["content"] == reader.sent
-        assert gold["content"] == json.loads((matter / "answers.json").read_text())["gold"]
+        assert gold["content"] == training_memo(json.loads((matter / "answers.json").read_text())["gold"])
