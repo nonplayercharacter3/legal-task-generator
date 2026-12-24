@@ -2,18 +2,20 @@
 
 Runs inside the Job in deploy/nautilus/train-sft.yaml. Reads $DATA/train.jsonl and $DATA/dev.jsonl (never test.jsonl),
 trains with loss on the assistant turn (the gold memo) only, thinking off in the chat template, and after each epoch saves the LoRA adapter to
-$OUT/epoch<n>/ and the mean dev loss to $OUT/log.jsonl. A restarted Job resumes after the last saved epoch.
+$OUT/epoch<n>/ and the mean dev loss to $OUT/log.jsonl. Every SAVE_STEPS optimizer steps it saves adapter, optimizer and position to
+$OUT/state.pt, and a restarted Job goes on from there (an arm A epoch takes about 6 hours).
 Setup measured by fit test 3 (2026-12-11): 4-bit NF4 base, LoRA r16 on every language-model linear layer, gradient
 checkpointing, batch 1; plain mode fits 32k tokens on one A100 80GB, OFFLOAD=1 (TRL activation offloading) fits 64k.
 """
 
-import contextlib, glob, json, os, random, time
+import contextlib, json, os, random, time
 import bitsandbytes, torch, torch.nn.functional as F, transformers
-from peft import LoraConfig, PeftModel, get_peft_model
+from peft import LoraConfig, get_peft_model, get_peft_model_state_dict, set_peft_model_state_dict
 from torch.utils.checkpoint import checkpoint
 
 MODEL, DATA, OUT = os.environ["MODEL"], os.environ["DATA"], os.environ["OUT"]
 SEQ, EPOCHS, ACCUM, LR = int(os.environ["SEQ"]), int(os.environ["EPOCHS"]), int(os.environ["ACCUM"]), float(os.environ["LR"])
+SAVE_STEPS = int(os.environ.get("SAVE_STEPS", "4"))
 OFFLOAD = os.environ.get("OFFLOAD") == "1"
 CHUNK = 2048  # memo tokens per piece of the loss
 os.makedirs(OUT, exist_ok=True)
@@ -70,18 +72,29 @@ log(event="loaded", seconds=round(time.time() - t0), gib=round(torch.cuda.memory
 model.config.use_cache = False
 model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
 
-done = sorted(int(d.rsplit("epoch", 1)[1]) for d in glob.glob(f"{OUT}/epoch*") if os.path.exists(f"{d}/adapter_config.json"))
-start = done[-1] if done else 0
-if start:
-    # ponytail: resumes at epoch granularity and starts a fresh optimizer; save mid-epoch if epochs pass ~2 hours (arm A)
-    model = PeftModel.from_pretrained(model, f"{OUT}/epoch{start}", is_trainable=True)
-else:
-    targets = [n for n, m in model.named_modules() if isinstance(m, (torch.nn.Linear, bitsandbytes.nn.Linear4bit))
-               and "visual" not in n and "vision" not in n and not n.endswith("lm_head")]
-    model = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.0, target_modules=targets))
+targets = [n for n, m in model.named_modules() if isinstance(m, (torch.nn.Linear, bitsandbytes.nn.Linear4bit))
+           and "visual" not in n and "vision" not in n and not n.endswith("lm_head")]
+model = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.0, target_modules=targets))
 model.train()  # from_pretrained returns eval mode, where gradient checkpointing is silently skipped
-log(event="model", resumed_after_epoch=start, training=model.training, checkpointing=model.is_gradient_checkpointing)
 opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=LR)
+state = {"epoch": 1, "losses": [], "ids": [r["id"] for r in train]}
+if os.path.exists(f"{OUT}/state.pt"):
+    state = torch.load(f"{OUT}/state.pt", map_location="cpu")
+    if state["ids"] != [r["id"] for r in train]:
+        raise SystemExit(f"{OUT} was trained on other tasks: use a new OUT")
+    set_peft_model_state_dict(model, state.pop("adapter"))
+    opt.load_state_dict(state.pop("opt"))
+elif os.path.exists(f"{OUT}/epoch1"):
+    raise SystemExit(f"{OUT} holds epochs but no state.pt to resume from: use a new OUT")
+log(event="model", epoch=state["epoch"], resumed_after_rows=len(state["losses"]), training=model.training,
+    checkpointing=model.is_gradient_checkpointing)
+
+
+def save(epoch, losses):
+    # Written beside and renamed, so a pod killed while saving leaves the state before it intact.
+    torch.save({"epoch": epoch, "losses": losses, "ids": state["ids"], "adapter": get_peft_model_state_dict(model),
+                "opt": opt.state_dict()}, f"{OUT}/state.tmp")
+    os.replace(f"{OUT}/state.tmp", f"{OUT}/state.pt")
 
 
 def memo_loss(r):
@@ -109,11 +122,11 @@ memo_loss({"ids": train[0]["ids"][:4096], "memo": 1024}).backward()
 opt.zero_grad(set_to_none=True)
 torch.cuda.empty_cache()
 
-for epoch in range(start + 1, EPOCHS + 1):
+for epoch in range(state["epoch"], EPOCHS + 1):
     order = train[:]
     random.Random(epoch).shuffle(order)
-    t, tokens, losses = time.time(), 0, []
-    for i, r in enumerate(order, 1):
+    t, tokens, losses = time.time(), 0, state["losses"] if epoch == state["epoch"] else []
+    for i, r in enumerate(order[len(losses):], len(losses) + 1):
         with offload():
             loss = memo_loss(r)
             (loss / ACCUM).backward()
@@ -124,11 +137,14 @@ for epoch in range(start + 1, EPOCHS + 1):
             opt.zero_grad(set_to_none=True)
             log(event="step", epoch=epoch, rows=i, train_loss=round(sum(losses[-ACCUM:]) / len(losses[-ACCUM:]), 4),
                 tokens_per_s=round(tokens / (time.time() - t)), peak_gib=round(torch.cuda.max_memory_allocated() / 2**30, 1))
+            if i % (ACCUM * SAVE_STEPS) == 0 or i == len(order):
+                save(epoch, losses)
     with torch.no_grad():
         dev_loss = sum(memo_loss(r).item() for r in dev) / len(dev)
     model.save_pretrained(f"{OUT}/epoch{epoch}")
     log(event="epoch", epoch=epoch, train_loss=round(sum(losses) / len(losses), 4), dev_loss=round(dev_loss, 4),
         minutes=round((time.time() - t) / 60, 1))
+    save(epoch + 1, [])
 
 epochs = [json.loads(line) for line in open(f"{OUT}/log.jsonl") if '"event": "epoch"' in line]
 best = min(epochs, key=lambda e: e["dev_loss"])
