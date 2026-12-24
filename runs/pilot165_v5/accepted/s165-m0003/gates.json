@@ -1,0 +1,144 @@
+{
+  "matter_id": "s165-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "test",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SPA 8.1: \"the representations and warranties contained herein (other than the Fundamental Representations) shall survive the Closing and shall remain in full force and effect until the date that is eighteen (18) months following the Closing Date.\" SPA 8.4(b): \"From and after the Closing, the Indemnity Escrow Fund shall be the sole and exclusive source of recovery of the Buyer Indemnitees for any Losses under Section 8.2(a), other than in the case of Fraud and other than Losses arising from any inaccuracy in or breach of any Fundamental Representation.\" Escrow Agreement 4.1: \"The \"Release Date\" is the date that is twelve (12) months after the Closing Date. ... the Escrow Agent shall disburse to Seller all Escrow Funds then remaining in the Escrow Account, less the Pending Claim Amount as of the Release Date.\"",
+            "reason": "Tuvis is the Buyer and the indemnified party. Read together, the three provisions cut its real protection short. General reps survive for 18 months under SPA 8.1. The escrow is the exclusive recovery source for those claims under SPA 8.4(b). But the escrow pays out to Seller at 12 months under Escrow Agreement 4.1. Escrow Agreement 3.3 also allows Claim Notices only \"before the Release Date.\" A general-rep claim first discovered in months 13 to 18 is therefore preserved on paper but has nothing to recover from. In effect, the 18-month survival period Tuvis bargained for becomes 12 months. The SPA does not cure this. Section 8.6 only says the fund is \"held and released ... in accordance with the terms of the Escrow Agreement\" and sets no escrow term. Section 10.9's precedence clause therefore has no conflicting SPA term to apply, and the Escrow Agent is not charged with interpreting the SPA (Escrow Agreement 1.2). The Seller Note gives Tuvis no setoff right that could serve as another source of recovery. The issue is still actionable. The Escrow Agreement is an unexecuted agreed form with the date left blank. Closing has not occurred, and the Outside Date of January 31, 2027 has not passed. Tuvis can still conform the Release Date to 18 months or carve back direct recourse.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 8.1: \"the representations and warranties contained herein (other than the Fundamental Representations) shall survive the Closing and shall remain in full force and effect until the date that is eighteen (18) months following the Closing Date.\" Section 8.4(b): \"the Indemnity Escrow Fund shall be the sole and exclusive source of recovery of the Buyer Indemnitees for any Losses under Section 8.2(a)\". Section 8.6: \"The Indemnity Escrow Fund shall be held and released by the Escrow Agent in accordance with the terms of the Escrow Agreement.\"",
+                "reason": "The SPA by itself shows two of the three elements. General representations survive for 18 months, and the escrow is the exclusive recovery source for general-representation claims. It also shows that the SPA sets no escrow holding period and leaves release to the Escrow Agreement. A careful associate could therefore see that recovery depends on how long the escrow is held, and could flag that as something to confirm. What the SPA does not show is the actual harm: that the escrow releases to Seller 12 months after Closing. That fact comes from Escrow Agreement Section 4.1, which is not in this document. Without it, nothing here shows a mismatch. The escrow could just as well run 18 months or longer, in which case there would be no gap. The problem that hurts Tuvis therefore cannot be established from the SPA alone."
+              },
+              "indemnity_escrow_agreement.md": {
+                "findable": false,
+                "evidence": "The \"Release Date\" is the date that is twelve (12) months after the Closing Date. ... Within five (5) Business Days after the Release Date, the Escrow Agent shall disburse to Seller all Escrow Funds then remaining in the Escrow Account, less the Pending Claim Amount as of the Release Date.",
+                "reason": "This document shows only that the escrow releases to Seller 12 months after Closing, keeping back amounts for Claim Notices already delivered, and that claims are made under Article VIII of the Purchase Agreement. A 12-month indemnity escrow is ordinary and does not hurt Buyer on its face. The document does not show the 18-month survival period for general representations (SPA 8.1). It also does not show that the escrow is the sole and exclusive source of recovery for those claims (SPA 8.4(b)), or that the seller note has no setoff right. Without those SPA terms, nothing here shows that claims raised in months 13 to 18 would be left with no recovery source. The gap only appears when this document is read with the SPA."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Section 3.11(c): \"The Co-Manufacturing Agreement requires the prior written consent of Fernhollow to any change of control of the Company Group, and provides that, if such a change of control occurs without that consent, Fernhollow may terminate the Co-Manufacturing Agreement upon written notice to the Subsidiary.\" Section 7.2(d): \"All approvals, consents and waivers of third parties that are listed on Schedule 7.2(d) shall have been received\". Schedule 7.2(d) lists only: \"1. Consent of the landlord under the Plant Lease…\" Section 6.4 requires Seller to seek only \"consents from, the third parties that are required to satisfy the condition set forth in Section 7.2(d)\".",
+            "reason": "The problem is present, and Tuvis (the Buyer) bears the risk.\n\n- **The consent is triggered.** Section 3.11(c) says Fernhollow, the largest customer, must consent to any change of control or may terminate. The sale of 100% of the Shares is a change of control.\n- **The closing condition omits it.** Schedule 7.2(d) lists only the Plant landlord's consent.\n- **Seller has no duty to obtain it.** Section 6.4 limits Seller's efforts covenant to the consents scheduled under 7.2(d).\n- **The MAE condition does not cover it.** The MAE definition carves out losses of customers arising from \"the announcement, pendency or completion of the transactions\" (clause (vii)). Section 7.2(c) therefore gives no walk right if Fernhollow terminates because of the deal.\n- **No breach to indemnify.** Section 3.11(c) itself discloses the consent requirement, so Seller can argue there is no inaccuracy under Section 8.2(a). Section 8.8 (investigation does not waive claims) does not help, because the representation is true.\n- **No other document fixes it.** No special indemnity, price adjustment or covenant in the folder addresses Fernhollow's termination right.\n- **It is still actionable.** The folder shows no Closing. The latest dated document is the October 14, 2026 SPA, and the Outside Date is January 31, 2027. Tuvis can still seek to add the Fernhollow consent to Schedule 7.2(d) or 6.4, waive or renegotiate, or obtain a special indemnity before closing."
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "KEA Section 1: \"'Company' means Copperfen Holdings, Inc., individually.\" KEA Section 7.2: \"...participate in the ownership, management or control of any Person that engages in any business that competes with the business of the Company.\" KEA Section 7.3 bars soliciting \"any customers or employees of the Company.\" SPA Section 3.1(c): \"The Company conducts no business operations, has no employees and is not a party to any customer Contract... All of the business operations of the Company Group... are conducted by, all of the employees of the Company Group are employed by, and all of the customer Contracts of the Company Group are held by, Copperfen Kitchens LLC.\"\n\n**The covenants protect the wrong entity.** The Key Employee Agreement defines \"Company\" as the holding company \"individually.\" That word expressly excludes subsidiaries. The agreement never mentions Copperfen Kitchens LLC, the \"Company Group,\" subsidiaries or affiliates. Sections 7.2 through 7.4 (non-compete, customer non-solicit, employee non-solicit/no-hire) and the Section 8 confidentiality definition are therefore all tied to the holding company alone. Under SPA Section 3.1(c), the holding company has no business, no customers and no employees. The diligence notes (Sections 2.2 and 6.1) say the same.",
+            "reason": "**Present.** This is not a definition from one document being read into another. The problem comes from the agreement's own definition, applied to facts that Seller represented in the SPA. Read together, the restrictive covenants (which the Recitals call the key inducement for Buyer) cover a holding company with no operations, customers or employees. New York construes restrictive covenants strictly, so a court is unlikely to extend them to Copperfen Kitchens LLC. Odette Labair could then compete in pet food or solicit the Subsidiary's customers and staff. Nothing in the folder cures this:\n- The SPA imposes no non-compete of its own.\n- The SPA precedence clause (Section 10.9) does not help.\n- Section 7.7 reformation narrows covenants; it does not extend them to another entity.\n- Section 11.4 assignment does not help.\n\n**Harm to the client and still actionable.** Buyer (the client) is acquiring the operating business, and that business is what the covenants should protect, so Buyer bears the harm. The agreement is a closing deliverable that is still unsigned. The SPA's outside date is January 31, 2027, after the latest folder date. Buyer can therefore still require the definition to be fixed, for example by covering the Company Group, subsidiaries and affiliates, before Closing.",
+            "alone": {
+              "key_employee_agreement_odette_labair.md": {
+                "findable": false,
+                "evidence": "\"Company\" means Copperfen Holdings, Inc., individually.",
+                "reason": "By itself, the agreement defines \"Company\" narrowly as the holding company \"individually,\" and Section 7 ties the non-compete and non-solicit covenants to \"the business of the Company\" and its customers and employees. An associate might notice the word \"individually\" and the lack of any reference to subsidiaries or affiliates. Nothing in this document, however, says or suggests that Copperfen Holdings has no operations, employees or customers. It never mentions Copperfen Kitchens LLC, and it treats the Company as an operating business throughout, with recipes, formulations, food safety policies, customers and employees. The two facts that make this a real problem for Tuvis both come only from the SPA: that the operating business, employees and customer contracts sit in a separate subsidiary (SPA Section 3.1(c), using \"Company Group\"), and that the SPA imposes no covenant of its own on Labair. Without the SPA, the definition reads as ordinary drafting, and the gap in the covenants' protection cannot be seen."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Key Employee Agreement\" means the key employee agreement, in the agreed form, to be entered into at the Closing between the Company and Odette Labair.\" / \"The Company is a holding company. The Company conducts no business operations, has no employees and is not a party to any customer Contract, supply Contract, lease or license, and its sole asset is its ownership of the limited liability company interests of Copperfen Kitchens LLC.\"",
+                "reason": "The SPA alone shows several things. The Key Employee Agreement is to be entered into by the \"Company\" (Copperfen Holdings, Inc.), and Section 3.1(c) says that entity has no operations, employees or customer contracts; all of those sit at Copperfen Kitchens LLC. The SPA also contains no non-compete or non-solicit by Odette Labair. What the SPA does not show is the terms of the Key Employee Agreement. It does not reveal how that agreement defines \"Company,\" or whether its Section 7 restrictive covenants are tied only to Copperfen Holdings, Inc. rather than to the Subsidiary or the Company Group. Naming the holding company as the contracting party says nothing about how the covenants define the protected business, which could easily be drafted to cover subsidiaries. An associate reading only the SPA might flag a general diligence point. The actual defect, covenants protecting an entity with no business, customers or employees, can only be found by reading the Key Employee Agreement's definition and covenant language."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 9.1: \"The Holder may, at any time and from time to time, without the consent of the Maker, assign, transfer, pledge or otherwise dispose of this Note, or sell participations in this Note, in whole or in part, to any Person. Upon any such assignment or transfer, the assignee or transferee shall succeed to all of the rights of the Holder under this Note with respect to the interest assigned or transferred, including the rights under Section 7 and Section 8.\"",
+            "reason": "The problem is present and still actionable for Tuvis.\n\nWhat the note allows:\n- Section 9.1 lets Labair transfer the note, or sell participations in it, to any Person without Tuvis's consent.\n- There is no carve-out for competitors.\n- The only limits are a notice of transfer to Tuvis after the fact (Section 9.2) and compliance with securities laws (Section 9.4).\n\nWhat a transferee would get:\n- Under Section 9.1, an assignee expressly takes the Section 7 rights. These include quarterly and annual consolidated financial statements of Tuvis (Sections 7.1 and 7.2) and notices of default (Sections 7.4 and 7.5).\n- It also takes the Section 8 rights to accelerate and pursue remedies.\n- So a Tuvis competitor could obtain confidential financial information and creditor leverage over Tuvis.\n\nNothing elsewhere in the folder cures this:\n- SPA Section 10.4 restricts assignment of 'this Agreement' only, not the Seller Note.\n- The note has no confidentiality covenant binding the Holder.\n- No other document restricts transfer of the note.\n\nThe risk falls on Tuvis as Maker. The note is still an unexecuted agreed form, with the Issue Date blank and no closing recorded in the folder, so Tuvis can still negotiate a consent right or a competitor carve-out."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 10,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.092,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

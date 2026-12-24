@@ -1,0 +1,170 @@
+{
+  "matter_id": "s172-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 0,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "APA §8.1: \"The representations and warranties of the Parties contained in this Agreement, including the representations and warranties of Seller in Sections 4.10 and 4.14, shall survive the Closing until 12 months after the Closing Date ... No claim for indemnification may be asserted under Section 8.2(a) ... after the expiration of the applicable survival period, except that any claim in respect of which a Claim Notice complying with Section 8.5(a) has been delivered before the expiration of the applicable survival period shall survive until finally resolved.\" APA §8.5(a): \"A Claim Notice shall be valid only to the extent of Losses so paid as of its date, and no Claim Notice may be delivered in respect of Losses that are contingent, unliquidated or unpaid.\"",
+            "reason": "The problem is present, and it falls on the client (Buyer as Indemnified Party).\n\n**How the two sections interact.** A claim under §8.2(a) for breach of the §4.14 product, recall and defect representations is preserved only by a compliant Claim Notice given within 12 months of Closing. Under §8.5(a), a Notice counts only for Losses Buyer has already paid. So a product liability suit, or recall costs still being incurred at month 12, cannot be preserved for the unpaid portion. Supplemental notices are expressly \"subject to the survival periods in Section 8.1.\" Escrow also releases at 12 months, less only amounts in then-pending Claim Notices (§8.7(d); Escrow Agreement §5.1).\n\n**Why the documents do not cure it.**\n- Excluded-Liability claims under §8.2(c) are not cut off by the survival period, so pre-Closing product liabilities generally have another route.\n- But the Closing Side Letter, which prevails under APA §10.12, removes that route for the known Legacy Lot tibial tray problem:\n  - §2.2 makes all Legacy Lot Field Action liabilities, including Third-Party Claims on those lots, \"Assumed Liabilities.\"\n  - §2.3 lets Buyer recover them \"solely as Losses under Section 8.2(a).\"\n  - That puts the known recall and any implant suits squarely inside the 12-month, paid-only window.\n- Any other §4.14 breach claimed as a representation breach is also exposed.\n\n**Still actionable.** Closing was November 30, 2026, and the latest folder date is December 4, 2026. The 12-month window runs to November 30, 2027 and is still open. Nothing shows Buyer has accepted any lapse, and the drafting or amendment can still be addressed."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Seller Note §12(b): \"Any legal suit, action or proceeding arising out of or relating to this Note shall be instituted exclusively in the Court of Chancery of the State of Delaware. This includes any proceeding concerning any Indemnity Amount or Pending Claim Amount set off or withheld under Section 4.\" Note §12(a) applies Delaware law \"including any exercise of the right of set-off under Section 4.\" Note §4.1 makes an Indemnity Amount eligible for set-off once \"finally determined in accordance with Section 12 to be payable to a Buyer Indemnitee.\" By contrast, APA §10.10(b): \"Any legal suit, action or proceeding arising out of or based upon this Agreement shall be instituted exclusively in the state or federal courts located in New York County, New York,\" and §10.10(a) selects New York law.",
+            "reason": "The problem is present, and it hurts Buyer. Buyer's right to recover under Article VIII must be litigated in New York under New York law (APA §10.10). But Buyer can only use that recovery to offset Seller Note payments once the amount is 'finally determined in accordance with Section 12', which points to the Delaware Court of Chancery under Delaware law. Any fight over a set-off or a withheld Pending Claim Amount must also go to Chancery. APA §10.12 gives the Note precedence on its own subject matter, so neither forum clause cures the other. The practical effect is that Seller can sue on the Note in Delaware. Buyer would then have to defend its New York-law indemnity entitlement there, or run parallel proceedings with the risk of inconsistent rulings. Buyer's set-off or withholding protection could also be delayed while the forums are sorted out. Nothing in the folder reconciles the two clauses or shows the split was intended and harmless. The documents were signed on November 30, 2026 and no dispute has started, so the issue can still be fixed by amending one of the clauses.",
+            "alone": {
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "This Note, and any claim, controversy or dispute arising out of or relating to this Note, including any exercise of the right of set-off under Section 4, shall be governed by and construed in accordance with the laws of the State of Delaware. ... This includes any proceeding concerning any Indemnity Amount or Pending Claim Amount set off or withheld under Section 4.",
+                "reason": "The Note alone shows three things. Section 12 selects Delaware law and exclusive Delaware Chancery jurisdiction. That choice expressly covers set-off and Indemnity Amount disputes. Section 4.1 ties set-off to entitlements under Article VIII of the Purchase Agreement. The Note does not show which law or forum governs the APA. It also does not show that the APA's forum clause covers only APA disputes, or that APA Section 10.12 gives the Note precedence. Without the APA's New York choice of law and New York County forum, a reader sees nothing inconsistent. Delaware law and forum for a note tied to a Delaware-law APA would cause no harm. The conflict, and the risk of parallel proceedings and inconsistent rulings on the indemnity claim, can only be seen with the APA."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 8.7(c): \"Buyer may set off any amount to which a Buyer Indemnitee is entitled under this Article VIII against amounts otherwise payable under the Seller Note, to the extent and in the manner provided in the Seller Note.\" Section 10.10(a)-(b): New York law and exclusive jurisdiction of New York County courts for proceedings \"arising out of or based upon this Agreement.\" Section 10.12: \"...then each Ancillary Agreement as to its subject matter, then the Purchase Agreement.\"",
+                "reason": "The APA alone shows that New York law and New York County courts govern APA disputes. It shows that set-off against the Seller Note works only 'in the manner provided in the Seller Note.' It also shows that Ancillary Agreements take precedence over the APA as to their own subject matter. Together these mean a different choice of law or forum in the Note could govern set-off disputes. What the APA does not show is that the Note actually picks Delaware law and the Delaware Court of Chancery, or that the Note's forum clause reaches set-off disputes. The APA never says what the Note's governing law or forum is. Without the Note, an associate could only note a possible risk, not find the actual mismatch that splits the forum on the same indemnity claim and hurts Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Side Letter §2.2: \"All Liabilities arising out of or relating to the Legacy Lot Field Action, including the Field Action Costs, shall constitute Assumed Liabilities.\" Side Letter §2.3: \"Seller shall reimburse Buyer for Field Action Costs solely as Losses under Section 8.2(a) of the Purchase Agreement.\" APA §8.4(a): \"The aggregate amount of all Losses for which Seller shall be liable under Section 8.2(a) shall not exceed 12.5% of the Base Purchase Price (the \"Cap\").\"",
+            "reason": "The problem is present and real for Zousein (Buyer). Under the APA, liabilities from Products manufactured or sold before Closing, \"including recalls and field actions\" (§2.4(c)), are Excluded Liabilities. Seller indemnifies them under §8.2(c), and §8.4(b) frees them from the Deductible, the Cap and the 12-month survival limit. The Side Letter recasts the legacy tibial tray recall in two ways. First, it makes the recall an Assumed Liability. Second, it makes Field Action Costs recoverable only as §8.2(a) representation Losses. Because APA §10.12 ranks the Side Letter first in precedence, these terms control. The result is that Buyer's recovery is subject to the $1.48M Deductible, the $18.5M Cap shared with all other representation claims, and the 12-month survival period in §8.1. Recovery is also limited by §8.5(a), which allows Claim Notices only for Losses already paid. That matters because surgeon follow-up and Third-Party Claims on implanted units may only become payable after the window closes. And because the costs are now Assumed Liabilities, §8.3(b) arguably obliges Buyer to indemnify Seller for the same recall costs, uncapped, which is circular and harmful to Buyer. Nothing in the folder cures this. The LOI (§3.2(a), §3.3) shows the deal intent was for recall liability to remain an uncapped Excluded Liability. The Side Letter has been signed, but no Field Action Costs have been claimed or paid, and the 12-month survival window runs to November 30, 2027. The issue therefore remains actionable: Buyer can seek an amendment, rely on intent, or structure its claims accordingly.",
+            "alone": {
+              "closing_side_letter.md": {
+                "findable": false,
+                "evidence": "\"All Liabilities arising out of or relating to the Legacy Lot Field Action, including the Field Action Costs, shall constitute Assumed Liabilities.\" ... \"Seller shall reimburse Buyer for Field Action Costs solely as Losses under Section 8.2(a) of the Purchase Agreement.\"",
+                "reason": "On its own, the Side Letter shows that the legacy recall costs become Assumed Liabilities and that Seller reimburses them only through the Section 8.2(a) indemnity, paid from escrow. An attentive reader might pause at a pre-Closing defect being labeled an Assumed Liability. However, the Side Letter also gives Buyer an express reimbursement right, so on its face it looks like a reasonable cost-recovery arrangement. The harm depends on APA terms this document does not contain: (1) Section 2.4(c) would otherwise make pre-Closing recall liabilities Excluded Liabilities; (2) Section 8.2(c) would indemnify those Excluded Liabilities, and Section 8.4(b) leaves them uncapped; (3) Section 8.2(a) covers representation Losses, which Section 8.4(a) caps at 12.5% with limited survival; (4) Section 8.3(b) requires Buyer to indemnify Seller for Assumed Liabilities; and (5) Section 10.12 gives the Side Letter precedence. Without the APA, an associate could not see that the client is giving up uncapped protection for capped recovery, or that it takes on a reverse indemnity."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"In the event of any conflict or inconsistency among the Transaction Documents, the following order of precedence shall apply: the Side Letter, then each Ancillary Agreement as to its subject matter, then the Purchase Agreement.\" (Section 10.12)",
+                "reason": "Read alone, the APA is favourable to Buyer on this point. Section 2.4(c) makes pre-Closing recall liabilities Excluded Liabilities. Those are indemnified under Section 8.2(c), and Section 8.4(b) keeps them outside the Deductible and the 12.5% Cap. Section 10.12 shows that the Side Letter would override the APA, but the APA does not say what the Side Letter contains. Nothing here mentions a Legacy Lot Field Action, Buyer acting as manufacturer of record, recall costs being treated as Assumed Liabilities, or reimbursement limited to Section 8.2(a). The harm is that the recall moves into the capped, 12-month representation bucket and Buyer must indemnify Seller under Section 8.3(b). That harm comes entirely from the Side Letter's terms, which cannot be seen from this document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 11.2: \"Provider may assign this Agreement or any of its rights under it, or delegate any of its obligations, in whole or in part, to any Person without the consent of Recipient. Recipient may not assign this Agreement or any of its rights or obligations under it without the prior written consent of Provider.\"",
+            "reason": "The clause is one-sided against the client (Recipient/Buyer). Provider may assign the whole TSA, or delegate any part of it, to any Person, including a competing orthopedic manufacturer. That would hand over Buyer's Recipient Data (Design History File, forecasts, customer and pricing data) and the sole manufacturing source for Buyer's implants, with no consent, vetting or quality-qualification step. Other provisions only partly limit this. Sections 2.1 and 2.2(c) bar manufacturing outside the Warsaw Facility and changes in suppliers or location without Recipient's approval. They do not stop an assignment to a third party, such as a buyer of the Warsaw plant or a competitor. They also do not stop delegating functions such as quality, data migration or warehousing to an unvetted Person. The non-compete in APA Section 6.10 binds only Seller and its Affiliates, not an assignee. Nothing in Section 11.2 requires the assignee to assume obligations or keeps Provider liable. Buyer, by contrast, cannot assign even to an affiliate or lender. This is inconsistent with APA Section 10.4, which lets Buyer assign to affiliates and collaterally assign to lenders. The TSA runs from November 30, 2026 for 12 months, so the issue remains live and actionable."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "TSA Section 2.1: \"During the Transition Period, Provider shall manufacture and supply the Products to Recipient at the Warsaw Facility, in the quantities set out in the Forecasts and Purchase Orders...\" TSA Section 1.2: \"Capitalized terms used but not defined in this Agreement have the meanings given to them in the Purchase Agreement.\" APA Section 1.1: \"'Products' means the Pellucid Total Knee System implant components listed in Schedule 1.1(a)... but excluding Instruments.\"",
+            "reason": "The TSA does not define 'Products', so Section 1.2 imports the APA definition, which expressly excludes Instruments. Section 2.1's supply obligation therefore covers implant components only. The rest of the TSA does not cure this. 'Services' means the Section 2 manufacturing services plus the Schedule A support services, and none of Schedules A-1 to A-6 covers making or supplying instrument sets. The Forecasts, Purchase Orders, warranty and Nonconforming Product provisions are likewise all tied to 'Products'. This cuts against the client as Recipient. Recital B admits Recipient lacks manufacturing capability. LOI Paragraphs 5.1 and 5.2 record agreed transitional supply of both implants and surgical instrument sets, so the gap looks like a drafting error, not a deliberate choice. The APA 4.7 sufficiency representation is only a capped, 12-month indemnity route and does not give Buyer a supply right. The issue is still actionable. The TSA runs from November 30, 2026, the Transition Period is ongoing, and it can be fixed by amendment or Change Order or raised as a sufficiency claim.",
+            "alone": {
+              "transition_services_agreement.md": {
+                "findable": false,
+                "evidence": "Capitalized terms used but not defined in this Agreement have the meanings given to them in the Purchase Agreement. (Section 1.2); \"Provider shall manufacture and supply the Products to Recipient at the Warsaw Facility, in the quantities set out in the Forecasts and Purchase Orders...\" (Section 2.1)",
+                "reason": "The TSA alone shows that 'Products' is never defined in the TSA and is imported from the Purchase Agreement through Section 1.2. It also shows that 'Products' is the only subject of the supply obligation in Section 2.1. Nothing in the TSA mentions instruments or instrument sets, or says that any category is left out of the supply obligation. The problem depends on the APA definition of 'Products' as implant components 'but excluding Instruments', which is not in this document. It also depends on LOI Paragraph 5 to show what supply was agreed. An associate reading only the TSA might ask what 'Products' covers, but could not see that instrument sets fall outside the supply obligation."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"Products\" means the Pellucid Total Knee System implant components listed in Schedule 1.1(a), including all sizes, configurations and versions of such components, but excluding Instruments.",
+                "reason": "The APA alone shows the narrow 'Products' definition that leaves out Instruments. Within the APA this does no harm, because Section 2.1 separately transfers instrument inventory, designs and loaner sets. Recital C says only that the TSA will cover 'transitional manufacturing and related services' from the Warsaw Facility. It does not say the TSA supply obligation is limited to 'Products', and it does not say the TSA borrows APA definitions. The problem depends on TSA Section 2.1, which uses 'Products', and TSA Section 1.2, which imports APA definitions. Neither appears in this document. An associate reading only the APA could not see that Seller has no duty to supply instrument sets during the transition."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "IP Assignment Agreement Section 5.1: \"From and after the Effective Date, Assignee shall indemnify, defend and hold harmless Assignor, its Affiliates and their respective Representatives from and against all Losses ... based upon, arising out of or relating to the use, practice or exploitation of the Transferred IP after the Effective Date by or on behalf of Assignee ... including any claim by any third party that such use, practice or exploitation infringes, misappropriates or otherwise violates the Intellectual Property of such third party.\" Section 6.1: \"Assignor's aggregate liability arising out of or relating to this Agreement ... shall be subject to the limitations set out in Section 8.4 of the Purchase Agreement.\"",
+            "reason": "The problem is present and actionable for Zousein, which is the Assignee and the party giving the indemnity.\n\n- **No cap on Buyer's obligation.** Section 5.1 has no cap, no deductible and no time limit. Section 6.1 imports the APA Section 8.4 limits only for \"Assignor's aggregate liability.\" APA Section 8.4 itself caps only Losses under APA Article VIII, so it does not reach a claim under the IP Assignment's own Section 5.\n- **No carve-out for Seller's own breach.** Section 5.1 does not exclude infringement that is inherent in the Pellucid design as Seller conveyed it, or that breaches Seller's APA Section 4.10(b) non-infringement representation. Compare TSA Section 7.2, which excludes matters \"to the extent Provider is obligated to indemnify.\"\n- **The IP Assignment controls.** APA Section 10.12 gives each Ancillary Agreement precedence on its subject matter. The IP Assignment's indemnity therefore governs over the APA allocation.\n- **Lopsided result.** If a third party sues Seller over Buyer's post-closing sales of the unchanged Pellucid design, Buyer must defend and indemnify Seller without limit. Buyer's offsetting claim against Seller for breach of Section 4.10 runs through APA Article VIII under IP Assignment Section 6.2. That claim is subject to the $1.48M Deductible, the 12.5% Cap and only 12-month survival.\n- **Nothing in the folder fixes this.** No other document cures or limits the exposure, and the provision remains live."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 14,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C8 asks for the whole ranking in fact F8 ('Side Letter, then each Ancillary Agreement as to its subject matter, then the Purchase Agreement'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C6"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

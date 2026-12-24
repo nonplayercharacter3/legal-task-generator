@@ -1,0 +1,146 @@
+{
+  "matter_id": "s166-m0003",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 7.2: \"Buyer may not assign this Agreement or any of its rights or obligations hereunder without the prior written consent of Seller. Seller may assign this Agreement or any of its rights or obligations hereunder, including the License, to any Person without the consent of Buyer.\"",
+            "reason": "Section 7.2 lets Seller (the licensee) transfer the License, and with it the RouteMatrix source code, algorithms and route data, to any Person, including a competing school bus contractor, without Buyer's consent. Buyer, by contrast, cannot assign at all without Seller's consent. This contradicts LOI Paragraph 5.4, under which the license was to be \"personal to Seller and non-transferable without Buyer's prior written consent.\" Nothing elsewhere in the folder cures it. APA Section 10.6 restricts assignment only of the APA. APA Section 10.11 makes the IP Assignment Agreement control only on conveyance and title. Section 4.3 restricts sublicensing, not assignment. The use limits in Sections 4.2 and 5 would bind an assignee in theory, but Buyer would have to police a competitor that already holds its core platform's source code, and its only remedy would be after-the-fact termination or injunction. The agreement is only in agreed form for the January 15, 2027 Closing, which is after the latest folder date of December 22, 2026, so Buyer can still renegotiate the clause. This is a real, actionable problem for Buyer."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Escrow Agreement §12.2: \"Any legal suit, action or proceeding arising out of or relating to this Agreement or the Escrow Fund, including any dispute between Buyer and Seller concerning entitlement to the Escrow Fund or the validity of any Claim Notice, shall be instituted exclusively in the Court of Chancery of the State of Delaware...\" (and §12.1 selects Delaware law for the same disputes). APA §10.11: \"(a) with respect to the Escrow Fund and any dispute concerning its release, the Escrow Agreement shall control.\" APA §§10.8–10.9 select New York law and exclusive New York County courts, including for \"claims for indemnification under Article VIII.\"",
+            "reason": "The conflict is real. The APA sends Article VIII indemnity claims, and suits under the other Transaction Documents, to New York law and New York County courts. The Escrow Agreement sends disputes over entitlement to the Escrow Fund and the validity of Claim Notices to Delaware law and the exclusive jurisdiction of the Chancery Court. APA §10.11(a) does not cure this. It resolves the conflict in favor of the Escrow Agreement for anything concerning the Escrow Fund or its release. Buyer is the indemnified party, and it can recover from the escrow only by Joint Written Instruction or a Final Order (Escrow Agreement §5.3; APA §8.6). So for any contested claim, Buyer must win a Delaware order under Delaware law to reach the $1.86M escrow. Any recovery above the escrow (uncapped claims under §8.4(c)) must still be pursued in New York under New York law. That means parallel proceedings, a risk of inconsistent rulings, and slower release of the escrow, all to Buyer's detriment. Nothing in the folder limits this or makes it harmless. The issue is still actionable: the folder's latest date is December 22, 2026, and the Escrow Agreement is in agreed but unsigned form ahead of the January 15, 2027 Closing, so the clause can still be conformed.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement, and all claims or causes of action ... including any dispute between Buyer and Seller concerning entitlement to the Escrow Fund or any portion thereof or the validity of any Claim Notice or Objection Notice, shall be governed by and construed in accordance with the laws of the State of Delaware ... Any legal suit, action or proceeding arising out of or relating to this Agreement or the Escrow Fund, including any dispute between Buyer and Seller concerning entitlement to the Escrow Fund or the validity of any Claim Notice, shall be instituted exclusively in the Court of Chancery of the State of Delaware",
+                "reason": "This document alone shows that Section 12 sends escrow entitlement disputes and Claim Notice validity disputes to Delaware law and the exclusive jurisdiction of the Delaware Court of Chancery. It also shows that claims are made under Article VIII of the Purchase Agreement, which is not attached. It does not show that the APA picks New York law and an exclusive New York County forum for indemnity disputes. It also does not show that APA Section 10.11 makes the Escrow Agreement control as to the Escrow Fund. Without those facts, a Delaware governing-law and forum clause in an escrow agreement is an ordinary, consistent provision. The split between forums and governing laws, with the resulting parallel proceedings and inconsistent rulings, appears only by comparing it with the APA."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 10.11: \"(a) with respect to the Escrow Fund and any dispute concerning its release, the Escrow Agreement shall control\"; Section 10.8/10.9 choose New York law and exclusive New York County courts.",
+                "reason": "The APA alone shows New York law and an exclusive New York County forum for all disputes, including Article VIII indemnity claims. It also shows that the Escrow Agreement controls disputes over the Escrow Fund and its release. It does not show what the Escrow Agreement says about governing law or forum. Without Escrow Agreement Section 12, which picks Delaware law and the Delaware Court of Chancery, an associate could only see a precedence clause that might cause a conflict. The actual split into Delaware and New York proceedings, and the harm to Buyer from it, depends on the document not provided."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Bill of Sale Section 3: \"Seller's warranty of title to the Conveyed Assets shall be treated for all purposes of the Purchase Agreement as a General Representation.\" APA Section 10.11(b): \"with respect to the conveyance of, and Seller's warranty of title to, the Purchased Assets, the Bill of Sale and the IP Assignment Agreement shall control.\" APA Section 8.4(c): \"The limitations set forth in Section 8.4(a) and Section 8.4(b) shall not apply to any Fundamental Representation...\"",
+            "reason": "Under the APA, the Section 3.6 title representation is a Fundamental Representation. That gives it two protections for Buyer: it survives six years (Section 8.1) and it is outside the cap equal to the $1,860,000 escrow amount and outside the basket (Section 8.4(c)). The Bill of Sale relabels Seller's title warranty as a General Representation 'for all purposes of the Purchase Agreement'. APA Section 10.11(b) makes the Bill of Sale control on Seller's warranty of title. Read together, title claims would fall under the $1,860,000 cap and the $186,000 basket, and would survive only 15 months. This is a real loss of protection for Buyer, our client and the indemnified party, against undisclosed liens or defective title on the 142 Buses. That exposure is significant: 49 Buses currently carry noted liens, and the TEF titles are being released after Closing. Nothing in the folder explains, limits or cures the relabeling; the letter of intent shows title was meant to be Fundamental. The issue is still actionable. The latest date in the folder is December 22, 2026, and the Bill of Sale is not to be signed until January 11–12 for a January 15, 2027 Closing. Buyer can still require the sentence to be deleted or the title warranty kept Fundamental.",
+            "alone": {
+              "bill_of_sale.md": {
+                "findable": false,
+                "evidence": "Seller's warranty of title to the Conveyed Assets shall be treated for all purposes of the Purchase Agreement as a General Representation.",
+                "reason": "The Bill of Sale does relabel Seller's title warranty as a 'General Representation' for Purchase Agreement purposes. It leaves that term undefined and refers to the Purchase Agreement for its meaning. Read alone, the clause cannot be shown to hurt Buyer. The document does not show that the title representation is otherwise a Fundamental Representation under APA Sections 1.1 and 3.6. It does not show that General Representations are subject to the $1,860,000 cap and 15-month survival while Fundamental Representations are uncapped and survive six years (APA Sections 8.1 and 8.4). Nor does it show that APA Section 10.11 makes the Bill of Sale control on title warranty. Section 8 of the Bill of Sale even says nothing in it limits Seller's obligations under Article VI, which points the other way. An associate might find the clause odd, but seeing that it is a downgrade that harms Buyer requires the APA."
+              },
+              "asset_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 10.11: \"(b) with respect to the conveyance of, and Seller's warranty of title to, the Purchased Assets, the Bill of Sale and the IP Assignment Agreement shall control\"",
+                "reason": "On its own, the APA treats Section 3.6 (Title) as a Fundamental Representation. That gives it six-year survival under 8.1 and excludes it from the escrow-amount cap and Basket under 8.4(c). On its face this is Buyer-favorable. Section 10.11 does give the Bill of Sale precedence on Seller's warranty of title. A careful associate might flag that as a general risk and want to review Exhibit A. But the APA does not say what the Bill of Sale provides. Nothing in this document shows that the Bill of Sale recharacterizes the title warranty as a General Representation, which is what would subject it to the $1,860,000 cap and 15-month survival. The actual harm to Buyer depends entirely on Bill of Sale Section 3, which is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Part 3.9, Item 1: \"Under Article 17 of the agreement, the agreement and the contractor's rights and obligations thereunder may not be assigned or transferred without the prior written consent of the Board of Education, and the contractor may not subcontract any route without the district's prior approval.\" Part 3.5 lists as \"the 'Required Consents' for all purposes of the Agreement\" only Beacon Depot Realty Associates and Northline Fleet Fueling. The Introduction, para. 3, provides that \"A disclosure in any Part of this Disclosure Schedule shall be deemed disclosed for purposes of every other Part ... and every other Section of Article III of the Agreement, to which the relevance of such disclosure is reasonably apparent.\"",
+            "reason": "The gap is real, it hurts Buyer, and it can still be fixed before closing.\n\n**Why the consent falls outside the protections.** The Ridgecrest agreement is Seller's largest contract (about $5.94M a year). By its own terms it needs Board of Education consent to assign. Yet that consent is left out of Part 3.5. The APA defines \"Required Consents\" as only those listed in Part 3.5, so it does not reach Ridgecrest through:\n- Seller's reasonable-best-efforts covenant (APA §6.4);\n- Buyer's closing condition (APA §7.2(c)); or\n- the deliverable of copies of Required Consents (APA §3.2(a)(vii)).\n\n**Why there is no indemnity claim.** The Part 3.9 description is a disclosure whose relevance to the §3.5 no-conflicts representation is reasonably apparent. Under the cross-disclosure clause, it qualifies that representation. That removes an indemnity claim under §8.2(a).\n\n**The folder confirms the gap is live.** In the December 21 email, Seller's counsel says \"That completes the two Required Consents in Part 3.5.\" Buyer's counsel then marks §7.2(c) as satisfied. Ridgecrest is treated only as a §6.6 notice item, not as a consent to obtain.\n\n**APA §2.9 does not cure it.** It requires only commercially reasonable efforts after closing, plus a benefits pass-through arrangement such as subcontracting. Ridgecrest Article 17 bars subcontracting any route without district approval. So the fallback is itself blocked, and Buyer would still have to close.\n\n**It is still actionable.** The latest date in the folder is December 22, 2026, and closing is set for January 15, 2027. Buyer can still ask to add the Ridgecrest consent to Part 3.5, or negotiate a specific closing condition or indemnity."
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": [
+          "criterion C6 asks for the whole ranking in fact F7 ('Escrow Agreement (escrow matters); Bill of Sale and IP Assignment Agreement (conveyance and title); APA; Disclosure Schedule'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

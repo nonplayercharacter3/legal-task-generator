@@ -1,0 +1,230 @@
+{
+  "matter_id": "s169-m0001",
+  "summary": "Meisind Technical Fabrics, Inc., a maker of coated industrial fabrics (conveyor belting fabrics and filtration media), licenses Megar Process Systems, LLC's 'LoomTrace' manufacturing execution and quality software for its Spartanburg, SC and Dalton, GA plants. The Software License Agreement (effective February 3, 2025, New York law) incorporates a Data Processing Addendum and a Service Level Schedule. A non-binding Amendment Term Sheet dated October 20, 2026 proposes adding a Gastonia, NC plant. It records that Monthly Availability fell below 97.0% in June, July and August 2026, that Meisind has sent no termination notice, and that Meisind reserves its rights. The folder also holds a superseded prior draft of the license and a pre-deal mutual NDA. The partner wants an issue-spotting memo before the amendment is negotiated. Planted issues: (1) the DPA chooses Delaware law and forum, and the license's precedence clause lets the DPA control data disputes; (2) the DPA folds Meisind's controller indemnity into Section 10 of the license, which the liability cap excludes; (3) the SLA chronic-failure termination window, measured from the availability months recorded in the term sheet, has lapsed; (4) the license borrows the DPA's personal-data-only definition of 'Customer Data', so Meisind's non-personal production and recipe data become 'Operational Data' that Megar may use freely; (5) the license auto-renews for 36-month terms with a 30-day opt-out window.",
+  "parties": [
+    {
+      "id": "P1",
+      "name": "Meisind Technical Fabrics, Inc.",
+      "role": "Licensee / Customer (firm's client); manufacturer of coated industrial textiles"
+    },
+    {
+      "id": "P2",
+      "name": "Megar Process Systems, LLC",
+      "role": "Licensor / Processor; vendor of LoomTrace manufacturing execution and quality software"
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "key": "Software License Agreement Effective Date",
+      "value": "February 3, 2025",
+      "doc": "D1",
+      "section": "Preamble"
+    },
+    {
+      "id": "F2",
+      "key": "Software License Agreement Initial Term",
+      "value": "36 months from the Effective Date",
+      "doc": "D1",
+      "section": "Section 13.1"
+    },
+    {
+      "id": "F3",
+      "key": "Software License Agreement renewal term length",
+      "value": "36 months each",
+      "doc": "D1",
+      "section": "Section 13.2"
+    },
+    {
+      "id": "F4",
+      "key": "Software License Agreement non-renewal notice window",
+      "value": "not more than 90 nor less than 60 days before end of the then-current term",
+      "doc": "D1",
+      "section": "Section 13.2"
+    },
+    {
+      "id": "F5",
+      "key": "Software License Agreement governing law",
+      "value": "State of New York",
+      "doc": "D1",
+      "section": "Section 15.1"
+    },
+    {
+      "id": "F6",
+      "key": "Software License Agreement forum",
+      "value": "exclusive jurisdiction of state and federal courts in New York County, New York",
+      "doc": "D1",
+      "section": "Section 15.1"
+    },
+    {
+      "id": "F7",
+      "key": "Software License Agreement liability cap",
+      "value": "fees paid or payable in the 12 months preceding the claim",
+      "doc": "D1",
+      "section": "Section 11.1"
+    },
+    {
+      "id": "F8",
+      "key": "Order of precedence",
+      "value": "DPA (solely as to Personal Data processing), then License Agreement, then Service Level Schedule, then Order Forms",
+      "doc": "D1",
+      "section": "Section 15.4"
+    },
+    {
+      "id": "F9",
+      "key": "Annual License and Support Fee",
+      "value": "$486,000",
+      "doc": "D1",
+      "section": "Section 5.1"
+    },
+    {
+      "id": "F10",
+      "key": "Chronic availability failure termination notice period",
+      "value": "within 30 days after end of third consecutive month below 97.0% Availability",
+      "doc": "D4",
+      "section": "Section 5.2"
+    }
+  ],
+  "documents": [
+    {
+      "id": "D1",
+      "filename": "software_license_agreement.md",
+      "kind": "software license agreement",
+      "distractor": false,
+      "precedent": "sample_services_agreement"
+    },
+    {
+      "id": "D2",
+      "filename": "data_processing_addendum.md",
+      "kind": "data processing addendum",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D3",
+      "filename": "amendment_term_sheet.md",
+      "kind": "term sheet",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D4",
+      "filename": "service_level_schedule.md",
+      "kind": "service level schedule",
+      "distractor": false,
+      "precedent": null
+    },
+    {
+      "id": "D5",
+      "filename": "license_agreement_prior_draft.md",
+      "kind": "prior draft",
+      "distractor": true,
+      "precedent": "sample_services_agreement"
+    },
+    {
+      "id": "D6",
+      "filename": "mutual_nda.md",
+      "kind": "mutual nondisclosure agreement",
+      "distractor": true,
+      "precedent": null
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "type": "governing_law_mismatch",
+      "label": "governing law mismatch",
+      "description": "DPA Section 12 says the DPA and any dispute arising out of or relating to it are governed by Delaware law, with exclusive jurisdiction in the state and federal courts in Wilmington, Delaware. Read alone, that is an ordinary boilerplate clause. License Agreement Section 15.1 chooses New York law and exclusive New York County courts. Section 15.4 then says the DPA prevails 'solely with respect to the processing of Personal Data', which is also ordinary on its own. Read together, the precedence rule lets the DPA's Delaware clause control every data-related dispute. That includes data breach claims and the DPA Section 9.2 indemnity. The precedence clause therefore preserves the conflict rather than curing it. A single incident at a Meisind plant (an outage with data loss) could have to be litigated under two governing laws in two mutually exclusive forums.",
+      "doc": "D2",
+      "section": "Section 12",
+      "detect_terms": [
+        "laws of the State of Delaware",
+        "Wilmington, Delaware"
+      ],
+      "expected_finding": "Because License Agreement Section 15.4 gives the DPA precedence on Personal Data processing, the DPA's Delaware law and exclusive Wilmington forum in Section 12 displace the License Agreement's New York law and New York County forum for data disputes, splitting one relationship across conflicting exclusive forums; the DPA should be conformed to New York law and forum.",
+      "contradicts": [
+        "F5",
+        "F6"
+      ],
+      "doc2": "D1",
+      "section2": "Section 15.4",
+      "detect_terms2": [
+        "solely with respect to the processing of Personal Data"
+      ]
+    },
+    {
+      "id": "I2",
+      "type": "uncapped_indemnity",
+      "label": "uncapped indemnity",
+      "description": "License Agreement Section 11.3 excludes 'a party's obligations under Section 10' from the Section 11.1 cap (fees paid or payable in the prior 12 months). Within the License Agreement, Section 10 holds only Megar's IP infringement indemnity and a narrow Meisind indemnity for Meisind's own modifications to the Software, so the carve-out looks routine on its own. DPA Section 9.2 makes Meisind, as controller, defend and indemnify Megar against third-party claims and regulatory fines arising from Meisind's processing instructions or its failure to give notices or obtain consents. It then states that these obligations are 'treated as indemnification obligations under Section 10 of the Agreement'. Read alone, the DPA clause is a standard controller indemnity. Read with Section 11.3, it pulls Meisind's broad data indemnity, including regulatory fines, outside the cap. The DPA's precedence on Personal Data processing (Section 15.4) means nothing in the License Agreement overrides this. The result is unlimited liability for Meisind.",
+      "doc": "D1",
+      "section": "Section 11.3",
+      "detect_terms": [
+        "shall not apply to a party's obligations under Section 10"
+      ],
+      "expected_finding": "DPA Section 9.2 deems Meisind's controller indemnity (including regulatory fines) an indemnification obligation under License Agreement Section 10, and Section 11.3 removes all Section 10 obligations from the cap, so Meisind's data indemnity is uncapped; the DPA indemnity should be expressly made subject to the Section 11.1 cap or the deeming language deleted.",
+      "contradicts": null,
+      "doc2": "D2",
+      "section2": "Section 9.2",
+      "detect_terms2": [
+        "treated as indemnification obligations under Section 10"
+      ]
+    },
+    {
+      "id": "I3",
+      "type": "expired_notice_window",
+      "label": "expired notice window",
+      "description": "Service Level Schedule Section 5.2 gives Meisind a right to terminate without penalty, with a refund of prepaid fees, if Monthly Availability falls below 97.0% in three consecutive calendar months. The right must be exercised by written notice 'within thirty (30) days after the end of the third such month' and otherwise lapses. On its own the Schedule shows no breach. The Amendment Term Sheet dated October 20, 2026 (Section 2, Background) records Monthly Availability of 95.8% for June, 96.4% for July and 94.9% for August 2026. It also states that Meisind has not delivered a termination notice. On its own the term sheet does not state the 30-day limit. Read together, the right accrued at the end of August 31, 2026 and lapsed on September 30, 2026, before the term sheet's October 20, 2026 date. The same term sheet records Meisind's position that it does not accept that its remedies have lapsed and reserves all rights, and that Megar disputes this. The point is therefore still live and has not been accepted.",
+      "doc": "D4",
+      "section": "Section 5.2",
+      "detect_terms": [
+        "within thirty (30) days after the end of the third such month",
+        "below 97.0%"
+      ],
+      "expected_finding": "Meisind's chronic-failure termination right under Service Level Schedule Section 5.2, triggered by the June–August 2026 availability failures, lapsed on September 30, 2026 (30 days after August 31, 2026) without the required notice, so the reservation of rights in the October 20, 2026 term sheet likely does not preserve it and Meisind should use the amendment negotiation to obtain a fresh termination right or equivalent remedy for those failures.",
+      "contradicts": null,
+      "doc2": "D3",
+      "section2": "Section 2 (Background)",
+      "detect_terms2": [
+        "has not delivered a termination notice",
+        "94.9%"
+      ]
+    },
+    {
+      "id": "I4",
+      "type": "defined_term_inconsistency",
+      "label": "defined term inconsistency",
+      "description": "License Agreement Section 1.4 defines 'Customer Data' by reference to the DPA. Section 8.2 says Meisind retains all rights in Customer Data, while Megar may use all data generated through the Software other than Customer Data ('Operational Data') to improve its products 'and for any other lawful purpose'. Read alone, this looks protective, because Customer Data appears to cover all of Meisind's data. DPA Section 1.2 defines 'Customer Data' as 'Personal Data that Processor processes on behalf of Customer'. That is an ordinary, harmless definition within a DPA. Read together, every non-personal record LoomTrace captures falls outside Customer Data and becomes Operational Data that Megar may use and disclose for any lawful purpose. This covers Meisind's coating recipes, loom and calender settings, defect and quality metrics, and production volumes. Section 8.2's ownership protection therefore covers only personal data, not Meisind's proprietary process data.",
+      "doc": "D1",
+      "section": "Section 8.2 (with Section 1.4)",
+      "detect_terms": [
+        "Operational Data",
+        "for any other lawful purpose"
+      ],
+      "expected_finding": "Because the License Agreement adopts the DPA's definition of 'Customer Data' (Personal Data only), Meisind's non-personal production and process data (recipes, machine settings, quality metrics) fall into 'Operational Data' that Megar may use for any lawful purpose under Section 8.2; the License Agreement should define Customer Data to include all data Meisind or its equipment inputs or generates, and limit Megar's use of Operational Data to aggregated, de-identified data for service improvement.",
+      "contradicts": null,
+      "doc2": "D2",
+      "section2": "Section 1.2",
+      "detect_terms2": [
+        "Personal Data that Processor processes on behalf of Customer"
+      ]
+    },
+    {
+      "id": "I5",
+      "type": "auto_renewal",
+      "label": "automatic renewal",
+      "description": "License Agreement Section 13.2 renews the Agreement automatically for 'successive renewal terms of thirty-six (36) months' unless a party gives non-renewal notice not more than 90 and not less than 60 days before the end of the then-current term. That leaves a 30-day opt-out window. Measured from the February 3, 2025 Effective Date, the Initial Term ends February 2, 2028, so the window runs roughly November 4 to December 4, 2027. Missing it commits Meisind to three more years at the $486,000 annual fee. This is especially serious given the 2026 availability failures recorded in the term sheet. Neither the term sheet nor any other document changes this renewal mechanism.",
+      "doc": "D1",
+      "section": "Section 13.2",
+      "detect_terms": [
+        "successive renewal terms of thirty-six (36) months",
+        "not less than sixty (60) days"
+      ],
+      "expected_finding": "Section 13.2 locks Meisind into successive 36-month renewals at $486,000 per year unless it hits a 30-day window 60–90 days before term end (about November 4–December 4, 2027 for the Initial Term), so Meisind should negotiate in the amendment for 12-month renewals and a right to give non-renewal notice at any time up to 30 days before expiry, and calendar the current window.",
+      "contradicts": null,
+      "doc2": null,
+      "section2": null,
+      "detect_terms2": []
+    }
+  ]
+}

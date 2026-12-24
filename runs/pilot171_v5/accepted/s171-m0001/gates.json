@@ -1,0 +1,158 @@
+{
+  "matter_id": "s171-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 90
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Side Letter ¶3.2: \"VDA Amounts paid or payable by the Company after the Closing shall be treated as Losses arising from an inaccuracy in Section 4.6 (Undisclosed Liabilities), and the Buyer Indemnitees shall be entitled to recover VDA Amounts from Seller exclusively as Losses under Section 9.2(a).\" SPA §11.12: \"the Side Letter controls on matters it addresses.\" SPA §9.5(b): \"The Cap and the Deductible shall not apply to claims under Section 9.2(b)...\"",
+            "reason": "The problem is present, and it hurts Buyer, the client. Read alone, the SPA treats pre-closing New York sales and use taxes as Pre-Closing Taxes. It makes Seller indemnify them under §9.2(b) without the Cap or the Deductible, with survival to the statute of limitations plus 60 days. It also requires tax claims to go under §9.2(b) even where §4.9 is breached. Side Letter ¶3.2 then recharacterizes the VDA Amounts, estimated at about $1.85M, as §4.6 rep-breach Losses recoverable 'exclusively' under §9.2(a). Under §11.12 the Side Letter controls on matters it addresses. The result: (1) the $240,000 Deductible applies; (2) the claim counts against the $2.4M Cap, leaving only about $550k for every other general rep claim; and (3) the claim must be asserted before the General Survival Date, 15 months after the Agreement Date (March 2028), only about six months after the deferred September 2027 closing, even though the VDA may still be unresolved then. Nothing in the folder cures this. §8.8 and §9.5(b) yield to the Side Letter under §11.12, and Seller's general agreement to 'bear all VDA Amounts' is tied to the exclusive §9.2(a) route. The issue is still actionable. The latest date in the folder is December 18, 2026, and the Closing cannot occur before September 7, 2027. Buyer can still seek to amend the Side Letter, which ¶8.2 allows by a writing signed by Buyer and Seller, or to negotiate a specific uncapped VDA indemnity or a separate escrow before closing.",
+            "alone": {
+              "side_letter.md": {
+                "findable": false,
+                "evidence": "VDA Amounts paid or payable by the Company after the Closing shall be treated as Losses arising from an inaccuracy in Section 4.6 (Undisclosed Liabilities), and the Buyer Indemnitees shall be entitled to recover VDA Amounts from Seller exclusively as Losses under Section 9.2(a).",
+                "reason": "The side letter shows that the roughly $1,850,000 VDA exposure is routed exclusively through Section 9.2(a) as a breach of the undisclosed-liabilities representation. Read alone, it otherwise looks favourable to Buyer, since Seller agrees to bear all VDA Amounts. The side letter does not show any of the facts that make this harmful. It does not say that 9.2(a) claims are subject to a $2,400,000 Cap, a $240,000 Deductible or the General Survival Date. It does not say that a separate Section 9.2(b) indemnity covers Pre-Closing Taxes, including sales and use taxes, free of the Cap and Deductible under 9.5(b). It also does not show that SPA Section 11.12 makes the Side Letter prevail. Without the SPA, an associate cannot tell that the 'exclusively' language moves the exposure from an uncapped tax carve-out into a capped, time-limited bucket. At most they would have an unconfirmed suspicion."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 11.12: \"In the event of any conflict or inconsistency among this Agreement and the Ancillary Agreements, the Side Letter controls on matters it addresses; otherwise the Purchase Agreement controls over the other Ancillary Agreements.\"",
+                "reason": "Read alone, the SPA protects Buyer on taxes. Section 9.2(b) covers Pre-Closing Taxes, and the definition expressly includes pre-closing sales and use taxes on rental, delivery and installation charges. Section 9.5(b) takes 9.2(b) claims outside the Cap and Deductible and says Pre-Closing Tax claims go under 9.2(b) even if they also breach Section 4.9. Section 9.1 lets 9.2(b) claims be made until the tax statute of limitations runs. An associate could note that Section 11.12 gives an undescribed Side Letter priority over the SPA. That is a general drafting risk worth flagging, but it does not show the actual problem. The harm depends entirely on the Side Letter's content, which this document does not contain. That content is the pending New York sales-tax voluntary disclosure of about $1.85M, and the provision making those amounts recoverable only under capped Section 9.2(a). Without it, the reader cannot see that the largest tax exposure is moved into the capped, deductible-subject, time-limited bucket."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "LOI ¶6.1: \"the Pierline Agreement may be terminated by Pierline upon a change of control of the Company unless Pierline consents in writing... Seller will deliver Pierline's written consent to the Proposed Transaction... as a condition to Closing.\" SPA §4.4: the transactions do not \"require the consent of, notice to or other action by any Person under... any Contract... other than the consent of the landlord under the Secaucus Lease\"; §7.2(d) conditions Closing only on the landlord's consent; §11.6 supersedes \"the letter of intent between Buyer and Seller dated September 18, 2026.\"",
+            "reason": "The LOI shows the share sale triggers Pierline's change-of-control termination right, and that Buyer's valuation depends heavily on the Pierline Agreement. The SPA does not carry the Pierline consent forward: it has no closing condition for it, no covenant to obtain it and no specific indemnity. Section 4.4 affirmatively says no consent is needed other than the landlord's. Because §11.6 supersedes the LOI, Buyer cannot rely on the LOI's promise. Buyer's remaining protections are limited. Before Closing, it could refuse to close only by showing a material inaccuracy in §4.4 under the §7.2(a) bring-down, which is a walk right rather than a way to get the consent. After Closing, its only recovery is a §9.2(a) rep-breach claim, which is subject to the $240,000 Deductible, the $2,400,000 Cap and a survival period of 15 months from the Agreement Date. None of the other documents cures this. The Side Letter covers only the landlord consent, and the landlord consent letter covers only the Secaucus Lease. Closing is deferred to no earlier than September 7, 2027, so Buyer can still act on this, for example by amending the SPA to add a Pierline consent condition, a covenant and a specific indemnity.",
+            "alone": {
+              "letter_of_intent.md": {
+                "findable": false,
+                "evidence": "Seller will deliver Pierline's written consent to the Proposed Transaction, in form and substance reasonably satisfactory to Buyer, as a condition to Closing.",
+                "reason": "The LOI on its own shows that the Pierline Agreement can be terminated on a change of control. It also shows that the share sale would count as one. But it deals with that risk in Buyer's favor: Pierline's written consent is a condition to Closing (paragraphs 6.1 and 9(e)), and Seller must work to obtain it. Read alone, it shows a known risk that has been addressed, not a defect that hurts the client. The problem only appears in the SPA, which you have not been given. Its consents rep in Section 4.4 and its closing condition in Section 7.2(d) mention only the landlord consent, and Section 11.6, the entire-agreement clause, overrides the LOI. That leaves Buyer with no condition, covenant or specific indemnity covering Pierline's termination right. None of this can be seen from the LOI alone."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Section 4.4: \"...other than the consent of the landlord under the Secaucus Lease\"; Section 11.6: \"...supersede all prior and contemporaneous understandings... including the letter of intent between Buyer and Seller dated September 18, 2026.\"",
+                "reason": "On its own, the SPA appears complete and internally consistent. It names only one required third-party consent, the Secaucus landlord, and its closing condition in 7.2(d) matches that. It does list preferred or designated vendor arrangements as a Material Contract category in 4.8(c), but it never mentions Pierline or its Preferred Furniture Provider Agreement. Nothing in it suggests that any such agreement can be terminated on a change of control, or that a consent was promised in the LOI. The SPA does show that the LOI is superseded, but not what the LOI said. The key facts are Pierline's termination right and the LOI's promise to deliver that consent as a closing condition. Both come only from the LOI or the Pierline contract, so an associate reading the SPA alone would not see the gap or the harm to Buyer."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 9.3(c): Buyer shall indemnify the Seller Indemnitees for \"any demand, claim or payment under Seller's guaranty of the Secaucus Lease, including all rent, additional rent, common area maintenance charges and reconciliations, real estate tax pass-throughs, repair, surrender and restoration obligations and other amounts payable under the Secaucus Lease, whether arising before or after the Closing.\" Section 9.5(d): \"The limitations set forth in this Section 9.5 apply solely to claims for indemnification against Seller.\"",
+            "reason": "The problem is present and still actionable for Buyer.\n\n- **No limits on Buyer's indemnity.** Section 9.3(c) makes Buyer, the client, the indemnitor. Section 9.5(d) confines the deductible and cap to Seller. Section 9.1's General Survival Date applies only to representations, and covenants and agreements survive indefinitely. Buyer's lease-guaranty indemnity therefore has no cap, no deductible and no time limit.\n- **It reaches Seller-period liabilities.** The words \"whether arising before or after the Closing\" pull in pre-Closing rent, CAM and real estate tax reconciliations, and restoration and surrender costs.\n- **Exposure is live.** The landlord consent says the 2026 reconciliation is still to be prepared. It also says the estoppel does not waive obligations under that reconciliation, and that restoration obligations for the racking systems and tent-washing bay remain. Those pre-Closing liabilities would flow to Buyer if Seller is called on its guaranty.\n- **Nothing in the folder cures it.**\n  - The Side Letter does not address it.\n  - The landlord consent leaves the Guaranty fully in place.\n  - Section 11.13's Seller release covers claims against the Company, not Buyer's separate indemnity.\n  - Seller's own coverage for undisclosed liabilities runs through the capped Section 9.2(a) and would circle back against the uncapped Section 9.3(c).\n- **Timing.** The agreement is signed, but Closing cannot occur before September 7, 2027. The term can still be addressed by amendment, or by Buyer's counsel raising it before Closing."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Side Letter ¶2.1–2.3: \"the Closing shall not occur before September 7, 2027\" and \"Section 10.1(b) is amended by deleting the words 'March 31, 2027' and replacing them with the words 'October 29, 2027'.\" SPA §9.1: \"the representations and warranties contained herein shall survive the Closing and shall remain in full force and effect until the date 15 months after the Agreement Date (the 'General Survival Date')\".",
+            "reason": "Buyer (our client) is the indemnified party, and Seller gives the indemnity. The survival period runs from the December 4, 2026 Agreement Date, not from Closing, so the General Survival Date is fixed at March 4, 2028. The Side Letter controls under SPA §11.12. It bars Closing before September 7, 2027 and moves the Outside Date to October 29, 2027. That leaves Buyer only about six months, or about four months at the new Outside Date, to bring general rep claims after Closing. This covers the bring-down reps. It also covers the VDA sales tax exposure of roughly $1.85M, because Side Letter ¶3.2 routes those amounts exclusively through §9.2(a) as a §4.6 breach. That window is too short for a post-closing year-end audit or a full rental season. SPA §9.8 and Escrow Agreement §4.4 also release the escrow on the same date, and nothing in the folder extends survival or ties it to the Closing Date. The folder runs only to December 2026, so Closing has not occurred and Buyer can still renegotiate, for example by measuring survival from the Closing Date. The issue is present and actionable.",
+            "alone": {
+              "side_letter.md": {
+                "findable": false,
+                "evidence": "\"Buyer and Seller have therefore agreed that Seller will continue to operate the Company through the 2027 Season, and that the Closing shall not occur before September 7, 2027.\" / \"Section 10.1(b) is amended by deleting the words \"March 31, 2027\" and replacing them with the words \"October 29, 2027\".\"",
+                "reason": "The side letter alone shows that Closing is pushed back to at least September 7, 2027 and that the Outside Date moves to October 29, 2027. It also shows that VDA Amounts are to be recovered only as Losses for an inaccuracy in Section 4.6 under Section 9.2(a). It does not show how long the representations survive. It never mentions the General Survival Date or a 15-month period running from the Agreement Date, and it says nothing about when the escrow is released. Those terms are in SPA Section 9.1 and the escrow provisions. Without them, an associate cannot tell that the deferral shrinks post-closing coverage to roughly four to six months, so the gap and the harm to Buyer cannot be seen from this document by itself. A careful reader might sense that the deferral could interact with survival periods, but confirming any actual problem requires the SPA."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"...the representations and warranties contained herein shall survive the Closing and shall remain in full force and effect until the date 15 months after the Agreement Date (the \"General Survival Date\")\" (Section 9.1); \"...if the Closing shall not have occurred on or before March 31, 2027 (the \"Outside Date\")\" (Section 10.1(b)).",
+                "reason": "Read alone, the SPA shows the survival period, and with it the escrow release in Section 9.8, running from the December 4, 2026 Agreement Date rather than from Closing. That ends on March 4, 2028. An associate might flag the signing-date anchor as unusual. But under the SPA's own terms, Closing must happen by the March 31, 2027 Outside Date, so Buyer keeps at least about 11 months of post-closing coverage. That is not obviously harmful. The SPA does say in Section 11.12 that the Side Letter controls, but it does not reveal what the Side Letter says. The harm depends on the Side Letter barring Closing before September 7, 2027 and extending the Outside Date to October 29, 2027. That would cut coverage to about 4–6 months, ending before a year-end audit or a full rental season. That fact comes only from the document not provided."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C6 asks for fact F3, which only issue I1 uses: a memo that misses I1 need not state it"
+        ],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.095,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}
