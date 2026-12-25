@@ -13,7 +13,7 @@ Backend: `claude_sdk`. Accepted **2 of 3** candidate matters.
 | rubric_trace | 2 | 2 | 0 | 0 |
 | rubric_tests | 2 | 2 | 0 | 0 |
 | decontamination | 2 | 2 | 0 | 0 |
-| solver_check | 2 | 0 | 0 | 2 |
+| solver_check | 2 | 2 | 0 | 0 |
 
 ## Difficulty
 
@@ -21,16 +21,15 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
-
-**2 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+| qwen3-small | 2 | 0.33: 1, 0.67: 1 |
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
 | s175-m0001 | rejected at issue_check |  |  | missing: ["I4"] |
-| s175-m0002 | accepted (label pending) | train |  |  |
-| s175-m0003 | accepted (label pending) | train |  |  |
+| s175-m0002 | accepted | train | qwen3-small 0.67 |  |
+| s175-m0003 | accepted | train | qwen3-small 0.33 |  |
 
 ## Variety
 
@@ -51,6 +50,7 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 2 | 2602 | 299 | 0 |
 | issue_solo_verifier | 20 | 391605 | 10536 | 0 |
 | issue_verifier | 14 | 1327414 | 12492 | 0 |
-| judge | 6 | 45942 | 4233 | 0 |
+| judge | 20 | 203794 | 19048 | 0 |
 | ledger_writer | 3 | 15620 | 53054 | 0 |
 | rubric_writer | 2 | 14510 | 4518 | 0 |
+| solver | 386 | 9395012 | 280867 | 11 |
