@@ -1,0 +1,160 @@
+{
+  "matter_id": "s531-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 6,
+        "checked": 70
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Section 16.2 of the Distribution Agreement: \"Stopir may assign or transfer this Agreement, in whole or in part, or any of its rights or obligations under this Agreement, whether voluntarily, by operation of law, by merger, by change of control or otherwise, without Tremus's consent, upon written notice to Tremus given no later than ten (10) Business Days after the assignment or transfer takes effect.\" Section 16.1, by contrast: \"Tremus shall not assign or transfer this Agreement ... without Stopir's prior written consent.\"",
+            "reason": "The problem is present and still actionable for Tremus. Section 16.2 lets Stopir assign the Agreement, in whole or in part, including by change of control, with no consent. It only has to give notice up to 10 Business Days after the transfer has already taken effect. Tremus, under Section 16.1, needs Stopir's prior written consent to assign. That one-sided result departs from Term Sheet Section 8.1, which provided that neither party may assign without the other's prior written consent. Tremus bears the risk because the rights that would pass with an assignment are Tremus's own: the exclusive appointment and Tremus's covenant not to sell in the Territory (Sections 2.1 and 5.2), its pricing, its Confidential Information under Section 13.1, and its customer and pipeline information. A competitor or its affiliate could acquire Stopir or take an assignment, and Tremus could not block it. Nothing in the folder cures this. Amendment No. 1 leaves Article 16 untouched and ratifies the Agreement as amended (Section 9.1). Section 16.3 voids only transfers 'in violation of this Section 16', so it gives no protection. Only partial mitigants exist: Stopir's non-compete (Section 5.3), Tremus's right to end exclusivity on a purchase shortfall (Section 4.4), and confidentiality obligations binding on successors. None of these lets Tremus prevent a transfer. The Agreement remains in force in Contract Year 2, so Tremus can still negotiate an amendment to make the clause mutual."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Distribution Agreement §12.3: \"THE CAP IN THIS SECTION 12.3 DOES NOT APPLY TO A PARTY'S INDEMNIFICATION OBLIGATIONS UNDER SECTION 11.\" DPA §9.2: \"Tremus shall also indemnify and hold the Stopir Indemnitees harmless from and against all Losses arising out of (a) any Security Incident affecting the CoolSight Platform ... or (b) any breach by Tremus or its Subprocessors of this DPA. These Losses include regulatory fines and penalties ... and amounts payable to Customers or other end customers in respect of their claims. This indemnity shall be deemed an indemnity under Section 11 of the Agreement.\"",
+            "reason": "Tremus, our client, gives the DPA §9.2 indemnity. That indemnity is deemed a Section 11 indemnity, and §12.3 carves Section 11 indemnities out of the 12-month fees cap. DPA §9.4 says DPA liability is 'subject to Section 12', but Section 12 itself contains the carve-out, so §9.4 does not restore the cap. The two provisions are consistent with each other, so the §2.3 order of precedence (which ranks the DPA last) does not apply. In addition, §12.4 removes the consequential-damages exclusion for Section 11 indemnities. The result is that Tremus has unlimited exposure for any CoolSight security incident or DPA breach, including regulatory fines and claims from end customers. The term sheet left the cap exceptions to be negotiated, and nothing in the folder limits this exposure. The Agreement is still in force, Amendment No. 1 did not touch this point, and Tremus can still raise it in a future amendment. The problem is present and actionable.",
+            "alone": {
+              "tremus_stopir_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "THE CAP IN THIS SECTION 12.3 DOES NOT APPLY TO A PARTY'S INDEMNIFICATION OBLIGATIONS UNDER SECTION 11.",
+                "reason": "This agreement shows that the Section 12.3 cap does not cover Section 11 indemnities. Section 11 itself contains only the IP and product-defect indemnities, which are customary carve-outs. Nothing in this document creates a data-breach or DPA indemnity, and nothing deems one to be a Section 11 indemnity. The DPA is mentioned only as a separate, lower-ranking document (Sections 1.9, 2.3 and 2.4). Reading this document alone, an associate would see an ordinary uncapped mutual IP/product indemnity. They could not see that Tremus's data-protection indemnity is pulled into the carve-out and left uncapped. That depends on DPA Sections 9.2 and 9.4, which are not provided."
+              },
+              "tremus_stopir_data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "This indemnity shall be deemed an indemnity under Section 11 of the Agreement. ... Each Party's liability arising out of or relating to this DPA is subject to Section 12 of the Agreement.",
+                "reason": "The DPA shows that Section 9.2 gives Stopir a broad Tremus indemnity covering security incidents, regulatory fines and end-customer claims. It also shows that this indemnity is deemed an indemnity under Section 11 of the Agreement, and that DPA liability is subject to Section 12. It does not show what Section 12 says. Nothing here reveals that Section 12.3 caps liability at 12 months' fees, or that the cap excludes indemnification obligations under Section 11. Read alone, Section 9.4 suggests the indemnity is capped. Seeing that the deeming language makes it uncapped requires the Agreement's Section 12.3 carve-out, which is not in this document."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Order Form No. 1, Section 1.1: \"'Products' means all liquid cooling equipment manufactured or sold by Tremus, including any successor or related immersion cooling systems. This definition applies for all purposes of the Agreement.\" Distribution Agreement Section 2.3 gives priority to \"(b) the applicable Order Form, as to the description of Products, pricing and quantities\" over \"(c) the body of this Agreement.\" Section 5.2 provides: \"Tremus shall not, directly or indirectly, sell any Products in the Territory other than through Stopir.\"",
+            "reason": "The problem is present and it hurts Tremus. The Order Form definition is not limited to the Order Form. It expressly says it applies \"for all purposes of the Agreement.\" Section 2.3 then makes the Order Form control over the Agreement body on the description of Products, so the broad definition displaces the CDU-400/CDU-800 definition in Section 1.1. The exclusivity covenant in Section 5.2 binds Tremus, the client. Read with the broad definition, it bars Tremus from selling any of its liquid cooling equipment, including immersion systems, in the 14-state Territory except through Stopir. The Term Sheet (Section 3.2) expressly excluded immersion cooling from exclusivity, so this departs from the deal the parties agreed. Nothing in the folder cures it. Amendment No. 1 does not change the definition, and Section 4.4 conversion to non-exclusivity has not been exercised. Tremus has only reserved that right, so the covenant remains in force. The problem is still actionable: Tremus can correct the definition by amendment or rely on its reserved Section 4.4 right.",
+            "alone": {
+              "tremus_stopir_order_form_no1.md": {
+                "findable": false,
+                "evidence": "1.1 Definition. \"Products\" means all liquid cooling equipment manufactured or sold by Tremus, including any successor or related immersion cooling systems. This definition applies for all purposes of the Agreement.",
+                "reason": "Read alone, the Order Form shows a 'Products' definition that is much broader than the two CDU models it actually prices and schedules (Schedule 1 lists only the CDU-400 and CDU-800). It also says the definition applies across the whole Agreement. An associate could flag it as overbroad and inconsistent with the rest of the form. What the form does not show is why the breadth hurts Tremus. Nothing in it sets an exclusivity or non-compete covenant tied to 'Products'. The harm depends on three things outside this document: Agreement Section 5.2, which bars Tremus from selling Products in the Territory except through Stopir; Agreement Section 2.3, which gives the Order Form priority on the product description; and the Term Sheet's express carve-out of immersion cooling. Without those, the effect on Tremus's immersion line cannot be determined from this document."
+              },
+              "tremus_stopir_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "2.3 Order of Precedence. If there is any conflict or inconsistency among the documents that make up the Parties' arrangement, the documents shall control in the following order: (a) any amendment to this Agreement executed by both Parties; then (b) the applicable Order Form, as to the description of Products, pricing and quantities; then (c) the body of this Agreement, including its Exhibits; and then (d) the DPA.",
+                "reason": "On its own, the Agreement limits 'Products' to the CDU-400 and CDU-800 (Section 1.1, Exhibit A). The Section 5.2 exclusivity covenant therefore covers only those two units. Section 2.3 does give an Order Form priority over the Agreement as to the description of Products, so an associate could flag a general risk that an Order Form might expand the definition. But nothing in this document shows that Order Form No. 1 actually redefines Products to include all liquid cooling equipment and immersion systems. It also does not show that the immersion line was excluded in the Term Sheet. Without the Order Form's broader definition, there is no actual conflict, and no actual harm to Tremus can be seen from this document alone."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Distribution Agreement §4.4: \"Tremus may terminate the exclusivity of Stopir's appointment ... by written notice to Stopir delivered within sixty (60) days after the end of the applicable Contract Year.\" Amendment No. 1 §4.4 (dated April 20, 2026): \"Tremus reserves its right to deliver notice under Section 4.4 of the Agreement in respect of Stopir's failure to meet the Minimum Annual Purchase Commitment for Contract Year 1.\"",
+            "reason": "Contract Year 1 ran February 3, 2025 to February 2, 2026 (Exhibit C; Amendment Recital B), so the 60-day notice window under §4.4 closed on or about April 3, 2026. Amendment No. 1 is dated April 20, 2026, which is after that date. It records the $850,000 shortfall and only 'reserves' Tremus's right to give notice, which shows no notice had been given. A reservation of a right is not an express extension or revival of a lapsed deadline. Amendment §9.4 also preserves each Party's defenses, so Stopir can argue that any §4.4 notice is untimely. Amendment §9.3 says the amendments do not apply retroactively. The risk falls on Tremus, the client: it may believe it can still end Stopir's exclusivity for the Contract Year 1 shortfall when that right has likely expired. It would then stay locked into exclusivity under §5.2. The point is still actionable. Nothing in the folder shows Tremus accepted losing the right, and the Amendment's signature blocks are blank. Tremus can still fix the problem, for example by negotiating express language that extends or revives the §4.4 window for Contract Year 1.",
+            "alone": {
+              "tremus_stopir_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "If Stopir fails to meet the Minimum Annual Purchase Commitment for any Contract Year, Tremus may terminate the exclusivity of Stopir's appointment under Section 2.1 and the covenant in Section 5.2 by written notice to Stopir delivered within sixty (60) days after the end of the applicable Contract Year.",
+                "reason": "This agreement alone establishes the 60-day notice window in Section 4.4 and the Contract Year 1 dates in Exhibit C (ending February 2, 2026), so one can work out that the window closed around April 3, 2026. It does not show that Stopir actually missed the $4,800,000 commitment (the $3,950,000 figure comes from the Amendment's recitals). It also does not show that Tremus failed to give notice in time; the Amendment's April 20, 2026 reservation of rights is what shows that. Nor does it contain the non-waiver clause preserving Stopir's untimeliness defense. Without the shortfall and the missed deadline, both of which appear only in the Amendment, the problem and the harm to Tremus cannot be seen from this document."
+              },
+              "tremus_stopir_amendment_no1.md": {
+                "findable": false,
+                "evidence": "Tremus reserves its right to deliver notice under Section 4.4 of the Agreement in respect of Stopir's failure to meet the Minimum Annual Purchase Commitment for Contract Year 1.",
+                "reason": "On its own, the Amendment shows several facts. Contract Year 1 ran from February 3, 2025 through February 2, 2026 (Recital B). Purchases of $3,950,000 fell $850,000 short of the $4,800,000 commitment (Recital C). The Amendment is dated April 20, 2026. In Section 4.4, Tremus is still only reserving its Section 4.4 notice right, which means no notice had been given by that date. Section 9.4 preserves both Parties' defenses. What the Amendment never states is any deadline for a Section 4.4 notice. It does not mention the requirement that notice be given within sixty days after the end of the Contract Year, so it does not show that the window closed on April 3, 2026. Nothing in this document tells a reader that the reserved right had already lapsed. That time limit comes only from the Distribution Agreement itself."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 11,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [
+          "criterion C5 asks for fact F3, which only issue I3 uses: a memo that misses I3 need not state it"
+        ],
+        "ranking_facts": [
+          "criterion C6 asks for the whole ranking in fact F7 ('Amendments; then Order Form (Products, pricing, quantities); then Agreement body; then DPA'); ask for the pair an issue uses"
+        ]
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C3"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.087,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

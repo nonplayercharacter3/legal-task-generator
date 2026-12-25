@@ -1,0 +1,42 @@
+{
+  "matter_id": "s530-m0002",
+  "accepted": false,
+  "failed_gate": "consistency",
+  "reason": "mismatches: [{\"fact\": \"F8\", \"key\": \"Products\", \"filename\": \"distribution_agreement.md\", \"ledger\": \"ThermaVault passive pallet shippers and ColdTrace data loggers\", \"document\": \"ThermaVault passive pallet shippers and ColdTrace data loggers, together with the ColdTrace Platform subscriptions associated with thos",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": false,
+      "details": {
+        "mismatches": [
+          {
+            "fact": "F8",
+            "key": "Products",
+            "filename": "distribution_agreement.md",
+            "ledger": "ThermaVault passive pallet shippers and ColdTrace data loggers",
+            "document": "ThermaVault passive pallet shippers and ColdTrace data loggers, together with the ColdTrace Platform subscriptions associated with those data loggers",
+            "matcher": [
+              "The document adds ColdTrace Platform subscriptions, which is a separate service and not customary accompanying detail. That makes the Products definition broader than the answer key's hardware-only value.",
+              "The document adds ColdTrace Platform subscriptions to the products. That is a different service, not customary related documentation or updates, so the document's definition is broader than the order form's list of shippers and data loggers."
+            ]
+          }
+        ],
+        "reworded": 3,
+        "checked": 100
+      }
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "matter_id": "s528-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 3,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Escrow Agreement §12.1: \"This Agreement ... shall be governed by and construed in accordance with the internal laws of the State of Delaware\". §12.2: \"Each party irrevocably and unconditionally submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ... for any suit, action or proceeding arising out of or relating to this Agreement, including any dispute as to entitlement to the Escrow Funds\". SPA §11.10: \"Any legal suit, Action or proceeding arising out of or based upon this Agreement, any Ancillary Agreement ... including any claim for indemnification under Article IX, shall be instituted exclusively in the federal courts of the United States or the courts of the State of New York ... located in the Borough of Manhattan\". SPA §11.6: \"the Escrow Agreement shall control with respect to the Escrow Funds\".",
+            "reason": "The problem is present and still actionable. The SPA defines the Escrow Agreement as an Ancillary Agreement and sends all Ancillary Agreement disputes and Article IX indemnity claims exclusively to Manhattan courts under New York law. The Escrow Agreement instead gives the Delaware Court of Chancery exclusive jurisdiction, under Delaware law, over disputes about entitlement to the Escrow Funds. SPA §11.6 makes the Escrow Agreement control on the Escrow Funds, so the conflict is resolved in Delaware's favor for the escrow. Escrow release depends on Joint Written Instructions or a Final Order 'of a court of competent jurisdiction as provided in Section 12'. Buyer would therefore have to litigate the merits of an indemnity claim in New York and then seek release of its first-priority recovery source, the $6.25M escrow, in Delaware. That means split forums, a risk of inconsistent rulings and delay, and it hurts Buyer as the claimant. The Escrow Agreement is still an undated form (Effective Date [●]) to be signed at Closing. Nothing in the folder shows Buyer has accepted these terms, so they can still be conformed.",
+            "alone": {
+              "indemnity_escrow_agreement.md": {
+                "findable": false,
+                "evidence": "This Agreement, and all claims or causes of action (whether in contract, tort or statute) that may be based upon, arise out of or relate to this Agreement, shall be governed by and construed in accordance with the internal laws of the State of Delaware ... Each party irrevocably and unconditionally submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware ... including any dispute as to entitlement to the Escrow Funds",
+                "reason": "By itself, the escrow agreement shows only that it is governed by Delaware law and that the Delaware Court of Chancery has exclusive jurisdiction, including over entitlement to the Escrow Funds. That is a normal, self-consistent clause. The document does not show that the SPA chooses New York law and exclusive Manhattan jurisdiction for Article IX indemnity claims and Ancillary Agreements (SPA Section 11.10). It also does not show that the SPA lets the Escrow Agreement control as to the Escrow Funds (Section 11.6). Its references to the Purchase Agreement give no governing-law or forum terms. Without the SPA, an associate could not tell that the indemnity merits and the escrow recovery would be split between New York and Delaware forums and laws, so the harm to Buyer is not visible from this document alone."
+              },
+              "stock_purchase_agreement_execution_draft.md": {
+                "findable": false,
+                "evidence": "\"In the event of any conflict or inconsistency between the provisions of this Agreement and the provisions of any Ancillary Agreement, the provisions of this Agreement shall prevail, except that the Escrow Agreement shall control with respect to the Escrow Funds\" (Section 11.6); \"Exhibit A: Form of Indemnity Escrow Agreement (attached separately)\"",
+                "reason": "The SPA alone picks New York law and exclusive Manhattan jurisdiction for disputes under the SPA or any Ancillary Agreement, including Article IX indemnity claims (Section 11.10). Section 11.6 does carve out the Escrow Agreement as controlling for the Escrow Funds. But the Escrow Agreement is attached separately and its terms are not in this document. Nothing here shows that it picks Delaware law or the Court of Chancery. A careful reader might flag the carve-out as something to check, but could not see an actual split of forums or governing law that hurts Buyer without reading the Escrow Agreement's Section 12."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA Section 7.2(d): \"Each of the Required Consents shall have been obtained, in form and substance reasonably satisfactory to Buyer, and shall be in full force and effect.\" Annex C lists only: \"Consent of Pivotline Ticketing, LLC to the change of control of the Company under the Ticketing Services Agreement.\" Disclosure Schedule 4.10(a), Item 3: \"Section 18.2 of the agreement provides that any direct or indirect transfer of more than fifty percent of the Company's equity interests ... requires the Authority's prior written consent. If that consent is not obtained, the Authority may terminate the agreement on 30 days' written notice to the Company.\" Schedule 4.4: \"See Schedule 4.10.\"",
+            "reason": "The problem is present and hurts Buyer, our client. The sale of 100% of the Shares triggers the Calder Ridge Authority's consent right. That agreement is a core Material Contract: an exclusive venue deal running to 2030 with a $1.15M minimum annual guarantee. However, 'Required Consents' is defined by Annex C, and Annex C lists only Pivotline. As a result, Seller has no obligation under Section 6.4 to pursue the Calder Ridge consent, and Section 7.2(d) does not make that consent a condition to Buyer's obligation to close. The consent requirement is disclosed against Section 4.4 through Schedule 4.4's cross-reference. Under Sections 9.8 and 11.12, that disclosure qualifies the representation, so if the Authority terminates after closing Buyer has no breach-of-representation indemnity claim. The MAE condition is an uncertain substitute. The document is still an execution draft, nothing in the folder shows that the deal has signed or closed, and the November 30, 2026 Outside Date has not passed. Buyer can therefore still add the Calder Ridge consent to Annex C or negotiate a specific indemnity. This remains actionable.",
+            "alone": {
+              "stock_purchase_agreement_execution_draft.md": {
+                "findable": false,
+                "evidence": "\"Required Consents\" means the consents, approvals and waivers of third parties set forth on Annex C. ... ANNEX C: REQUIRED CONSENTS 1. Consent of Pivotline Ticketing, LLC to the change of control of the Company under the Ticketing Services Agreement between the Company and Pivotline Ticketing, LLC.",
+                "reason": "This document shows that Seller's consent covenant (Section 6.4) and Buyer's closing condition (Section 7.2(d)) reach only the Annex C 'Required Consents', and that Annex C lists only the Pivotline consent. It also contemplates that some Material Contracts may carry change-of-control consent or termination rights (Section 4.10(a)(iii) and (x)), and Section 4.4 is qualified by the Disclosure Schedule. What it does not show is that any such contract exists. The Calder Ridge Amphitheater Authority agreement, its prior-written-consent requirement for an equity transfer of more than 50%, its 30-day termination right, and the Schedule 4.4 cross-reference to Schedule 4.10 that defeats an indemnity claim all appear only in the Disclosure Schedule. Read alone, Annex C looks complete and consistent with the representations. An associate could not identify the unaddressed consent or the resulting harm to Buyer without the schedule."
+              },
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Section 18.2 of the agreement provides that any direct or indirect transfer of more than fifty percent of the Company's equity interests, whether by sale, merger, operation of law or otherwise, requires the Authority's prior written consent. If that consent is not obtained, the Authority may terminate the agreement on 30 days' written notice to the Company.",
+                "reason": "This schedule shows that the stock sale triggers the Calder Ridge Authority's consent right and termination right. Through Schedule 4.4's 'See Schedule 4.10', it also shows that this is disclosed against the no-consents representation. Read alone, that is an ordinary disclosure. The schedule treats the Pivotline consent the same way and gives no sign that one consent is handled differently from the other. It does not show that Section 6.4 and the Section 7.2(d) closing condition are limited to Annex C 'Required Consents', or that Annex C lists only Pivotline. That gap is what leaves Buyer without a covenant, a closing condition or an indemnity remedy, and it comes only from the Agreement and Annex C. An associate reading this schedule alone would assume the consent is handled in the Agreement's consent mechanics."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Schedule 1.1(c): \"Okafor et al. v. Lanthorn Stage Productions, Inc., Index No. 612408/2025 ... solely with respect to the claims asserted by the named plaintiffs therein as of the date of the Agreement.\" SPA Section 9.5(a): \"Except with respect to Losses arising from Fraud or from any inaccuracy in or breach of any Fundamental Representation, and other than Losses arising from the Specified Matters, the aggregate amount of all Losses for which Seller shall be liable under Section 9.2 shall not exceed 10% of the Purchase Price (the \"Cap\").\"",
+            "reason": "Section 9.2(d) makes Seller indemnify Buyer for all Pinecrest Festival Incident Losses. But the Cap in Section 9.5(a) applies to everything under Section 9.2 except Fraud, Fundamental Representations and the Specified Matters. The schedule defines the Specified Matters narrowly: only the eleven named Okafor plaintiffs' claims as of signing. Every other Pinecrest exposure therefore falls under the $6.25M Cap. That includes the four attendee claimants who sent demand letters (Schedule 4.11, Item 2), any later-added plaintiffs, regulatory matters and unasserted claims. The Cap is also shared with all other indemnity claims. This contradicts LOI Section 5.4, under which Buyer priced the deal on an uncapped Seller indemnity for all Pinecrest Losses, including attendee claims not yet asserted. Nothing in the documents cures this. Section 9.1's extended survival period does not lift the Cap. The SPA is still an unsigned execution draft, so Buyer (the client) can still fix it, for example by making the whole Pinecrest Festival Incident a Specified Matter or by excluding Section 9.2(d) from the Cap. The problem is real and actionable, and it cuts against Buyer.",
+            "alone": {
+              "seller_disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "Schedule 1.1(c): \"Okafor et al. v. Lanthorn Stage Productions, Inc. ... solely with respect to the claims asserted by the named plaintiffs therein as of the date of the Agreement.\" Schedule 4.11, Item 2: \"counsel for four individuals who state that they attended the Pinecrest Valley Music Festival on August 16, 2025 notified the Company of claims for personal injury ... No action has been filed on behalf of those individuals\"",
+                "reason": "The schedule alone shows that 'Specified Matters' covers only the Okafor named plaintiffs' existing claims. It also shows that other Pinecrest claims are known (four demand letters) and that more are possible. It does not say what being a 'Specified Matter' does under the Agreement. Nothing here reveals the Section 9.2(d) Pinecrest indemnity, the Section 9.5(a) cap of 10% of the Purchase Price, or that Specified Matters are carved out of that cap. Nor does it show the LOI's agreed uncapped indemnity for all Pinecrest Losses. An associate reading only this document would see a narrowly drawn list but could not tell that the narrowing leaves other Pinecrest claims subject to a cap, or that this departs from the deal terms. The harm to Buyer depends on the SPA and LOI provisions, which are not in this document."
+              },
+              "stock_purchase_agreement_execution_draft.md": {
+                "findable": false,
+                "evidence": "Section 9.5(a): \"Except with respect to Losses arising from Fraud or from any inaccuracy in or breach of any Fundamental Representation, and other than Losses arising from the Specified Matters, the aggregate amount of all Losses for which Seller shall be liable under Section 9.2 shall not exceed 10% of the Purchase Price (the \"Cap\").\" See also Section 1.1: \"\"Specified Matters\" means the matters set forth on Schedule 1.1(c) of the Disclosure Schedule.\"",
+                "reason": "The SPA shows three things. Section 9.2(d) gives an indemnity for all Pinecrest Festival Incident Losses. The Cap in Section 9.5(a) applies to every Section 9.2 claim unless it falls within Fraud, the Fundamental Representations or the 'Specified Matters'. The Pinecrest Festival Incident is not named as an exception. The Specified Matters are defined only by reference to Schedule 1.1(c), which is not in this document. From the SPA alone, an associate cannot tell whether Schedule 1.1(c) covers all Pinecrest Losses, so the Pinecrest indemnity might be fully uncapped. It is the schedule, listing only the Okafor named plaintiffs' asserted claims, that leaves other attendee claims under the Cap. It is the LOI that shows the parties agreed an uncapped indemnity for all Pinecrest Losses. This document alone shows at most a carve-out of unknown scope, not a shortfall that hurts the client."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Section 6.9(c): \"Buyer shall indemnify, defend and hold harmless Seller and its Affiliates from and against all Losses incurred or sustained by Seller or any of its Affiliates under or in connection with the Seller Guarantees, whether arising before or after the Closing.\" Section 9.5(d): \"Except with respect to Losses arising from Fraud, Buyer's aggregate liability under this Article IX shall not exceed the Cap.\"",
+            "reason": "The problem is present and it hurts Buyer, the client.\n\n- **Who bears the obligation.** Buyer is the indemnitor under Section 6.9(c). The Seller Guarantees on Schedule 6.9 total several million dollars. They include the $2.5M Calder Ridge guaranty, the $750K letter of credit, the office lease guaranty, $2.115M of artist payment guaranties and a $150K deposit.\n- **No cap applies.** Section 6.9(c) is a standalone covenant in Article VI. Section 9.5(d) caps only Buyer's liability \"under this Article IX.\" Nothing in Article IX or elsewhere brings Section 6.9(c) within the Cap.\n- **No pre-Closing carve-out.** The phrase \"whether arising before or after the Closing\" puts on Buyer the Losses from Company defaults and cancellations that occurred while Seller owned the Company. Section 6.9(c) also requires Buyer to pay within 15 Business Days of Seller's demand.\n- **Recovery is inadequate.** Buyer could try to recover from Seller under Section 9.2 for breach of representations such as Section 4.10(b). That claim is subject to the Basket, the Cap and the 18-month survival period, so it is circular and does not fully protect Buyer.\n- **No cure in the folder.** No other document addresses this. The Seller Note's set-off right does not help, because Section 6.9(c) creates a payment obligation from Buyer to Seller.\n- **Still actionable.** The SPA is an execution draft, and the folder does not show that Closing occurred. The point can still be negotiated (cap it, or exclude pre-Closing Losses) or flagged for the client."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Seller Note §1.1: \"'Indemnifiable Losses' means Losses that have been finally determined by a non-appealable judgment of a court of competent jurisdiction to be owed to Maker by Holder under Article IX of the Purchase Agreement.\" Note §4.1: \"Maker may set off the amount of any Indemnifiable Losses against any payment of principal or interest otherwise due under this Note.\" SPA §1.1: \"'Indemnifiable Losses' means Losses claimed in good faith by a Buyer Indemnified Party in a Claim Notice delivered in accordance with Section 9.4, whether or not finally resolved.\" SPA §11.6: \"the Seller Note shall control with respect to payment under, and set-off against, the Seller Note.\"",
+            "reason": "Each document defines the term for itself, so this is not a case of one document's definition being read into the other. The SPA gives Buyer a broad right to withhold for pending good-faith claims (§2.4). The Note limits set-off to losses fixed by a final, non-appealable judgment. Note §4.2 reinforces this by requiring Buyer to cite the judgment in its set-off notice. SPA §11.6 makes the Note control on set-off, so the narrow meaning wins. As a result, Buyer (the client and maker of the Note) cannot withhold note payments while indemnity claims are pending. These include the uncapped Pinecrest exposure beyond the escrow. If Buyer withholds in reliance on the SPA, the unpaid amount becomes an Event of Default after 10 days under Note §6.1(a). Holder can then accelerate the $12M note under §6.2(b) and claim default interest and collection costs. Even the SPA's own court-judgment route takes time, and the Note offers no escape from this. The Note is still an unsigned form with the Issue Date blank ([●]), and nothing in the folder shows that closing has occurred. The conflict can therefore still be fixed and is a real, actionable problem for Buyer.",
+            "alone": {
+              "seller_promissory_note.md": {
+                "findable": false,
+                "evidence": "\"Indemnifiable Losses\" means Losses that have been finally determined by a non-appealable judgment of a court of competent jurisdiction to be owed to Maker by Holder under Article IX of the Purchase Agreement.",
+                "reason": "Read by itself, the note shows a narrow set-off right. Maker can set off only Indemnifiable Losses that a non-appealable judgment has finally determined (Section 4.1). Any payment not made within 10 days is an Event of Default that permits acceleration (Sections 6.1(a), 6.2(b)). A careful associate might call this buyer-unfavorable, but it is a common and internally consistent finally-determined set-off formulation. What the note does not show is the conflict. The SPA defines the same term much more broadly ('claimed in good faith... whether or not finally resolved') and gives Buyer withholding rights under Section 2.4. The SPA's Section 11.6 then makes the note control. The real danger is that Buyer relies on the SPA's broader withholding right, ends up in default under the note, and faces acceleration. That danger only appears when the SPA's definition and its order-of-precedence clause are read alongside the note. None of those provisions is in this document."
+              },
+              "stock_purchase_agreement_execution_draft.md": {
+                "findable": false,
+                "evidence": "Section 11.6: \"...and the Seller Note shall control with respect to payment under, and set-off against, the Seller Note.\" Compare Section 1.1: \"'Indemnifiable Losses' means Losses claimed in good faith by a Buyer Indemnified Party in a Claim Notice delivered in accordance with Section 9.4, whether or not finally resolved.\"",
+                "reason": "Read alone, the SPA favors Buyer. Section 1.1 defines Indemnifiable Losses broadly, and Section 2.4 lets Buyer withhold note payments for pending, unresolved claims. Section 11.6 does say the Seller Note controls on set-off, so a careful associate would know the note's terms could override the SPA. But nothing in this document shows that the note actually conflicts with it. The note itself (Exhibit B) is not attached. The problem depends entirely on the note: its definition limiting set-off to losses 'finally determined by a non-appealable judgment', its set-off provision, and its 10-day cure Event of Default allowing acceleration of the $12,000,000 note. None of that appears in the SPA. On its own, the SPA gives Buyer broad withholding rights, so the narrowing of those rights and the acceleration risk cannot be seen from it."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 13,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C5"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.092,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

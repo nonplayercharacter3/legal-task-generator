@@ -1,0 +1,180 @@
+{
+  "matter_id": "s530-m0001",
+  "accepted": true,
+  "failed_gate": null,
+  "reason": null,
+  "split": "train",
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": true,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 13,
+        "checked": 80
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": true,
+      "details": {
+        "missing": [],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "SOW Section 7.2: \"Notwithstanding Section 13.3(b) of the Agreement, Distributor's aggregate liability for all claims arising out of or relating to the Services, including loss of or damage to Consigned Inventory while in Distributor's custody in the performance of the Services, shall not exceed the total Service Fees paid under this Statement of Work during the six (6) months preceding the event giving rise to the claim.\"",
+            "reason": "The problem is present and still actionable for Tropen.\n\n- **What the main agreement says.** Section 8.4 puts risk of loss of Consigned Inventory on Meimol. Section 13.3(b) carves Meimol's Section 8.4 obligations out of the liability cap.\n- **What the SOW does.** SOW Section 7.2 expressly overrides Section 13.3(b) for Services-related claims, including loss of Consigned Inventory in Meimol's custody. It caps Meimol's liability at six months of Service Fees, about $270,000 at $45,000 per month.\n- **Why the main agreement does not fix it.** Section 1.3(b) of the Distribution Agreement says an SOW prevails as to the Services described in it. SOW Section 7.1 also makes Section 13 apply only \"except as provided in Section 7.2.\"\n- **Scale of the gap.** Meimol's insurance certificate reports about $31.45 million of Tropen consigned property. Loaner kit assembly, delivery, retrieval and reprocessing is how much of that inventory moves.\n- **Guaranty gives no fallback.** The Parent Guaranty is co-extensive with Meimol's liability \"as determined in accordance with the Agreement.\" That includes the SOW, so the guarantor's exposure is capped too.\n- **Insurance only partly mitigates.** Tropen is loss payee on the inland marine policy, but this does not cure the cap:\n  - the policy carries a deductible;\n  - it has a reported-values limit;\n  - recovery depends on Meimol's reporting;\n  - the policy expires March 1, 2027, while returns of inventory run for 30 days after expiration.\n- **Timing.** Expiration and the return of all Consigned Inventory are pending, so Tropen can still raise the issue with Meimol."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "Agreement Section 18.3: \"A Change of Control of Supplier shall be deemed an assignment by Supplier for purposes of Section 18.1. 'Change of Control' means (a) any merger, consolidation, share exchange, reorganization or other transaction, whether by operation of law or otherwise, after which the holders of the voting equity of Supplier immediately before the transaction own, directly or indirectly, less than fifty percent (50%) of the voting equity of Supplier or of the surviving or resulting entity, (b) the acquisition by any person or group of beneficial ownership of more than fifty percent (50%) of the voting equity of Supplier...\" Section 18.1: \"Any purported assignment... by Supplier in violation of this Section 18.1 is void and constitutes a material breach of this Agreement entitling Distributor to terminate this Agreement immediately by written notice to Supplier.\" Notice letter Paragraph 2: \"Tropen will survive the merger as a wholly owned subsidiary of Sablewood Medical Holdings, Inc.... Closing is currently expected to occur on January 29, 2027.\"",
+            "reason": "The Sablewood deal is a reverse triangular merger. After it, Sablewood owns 100% of Tropen and Tropen's former holders own none of its voting equity. That falls within clause (a) of the Change of Control definition, and also clause (b). Under Section 18.3 the merger is therefore a deemed assignment that needs Meimol's prior written consent under Section 18.1. The letter's point that Tropen \"will continue to exist as the same legal entity\" does not help, because the definition expressly reaches mergers \"by operation of law or otherwise\" and changes in equity ownership. The letter only informs Meimol of the deal and does not ask for consent. Nothing in the folder shows that Meimol consented or waived the requirement, and Section 21.5 requires any waiver to be in writing. Closing is expected on January 29, 2027, which is before both the March 1, 2027 expiration and the latest date in the folder (November 16, 2026). The issue is therefore still actionable. If Tropen closes without consent, it will be in material breach and Meimol gains an immediate termination right. That gives Meimol leverage over Tropen during the sale and the transition, and Tropen should obtain Meimol's consent before closing.",
+            "alone": {
+              "tropen_meimol_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "\"A Change of Control of Supplier shall be deemed an assignment by Supplier for purposes of Section 18.1.\" (Section 18.3); \"Any purported assignment, delegation or transfer by Supplier in violation of this Section 18.1 is void and constitutes a material breach of this Agreement entitling Distributor to terminate this Agreement immediately by written notice to Supplier.\" (Section 18.1)",
+                "reason": "This agreement alone shows the mechanism. Section 18.3 treats a Change of Control of Tropen, including a merger after which pre-deal holders own less than 50%, as an assignment. Under Section 18.1 that assignment needs Meimol's prior written consent, and without it the assignment is void and a material breach giving Meimol an immediate termination right. The clause is one-sided against Tropen, since Section 18.2 lets Meimol assign freely, and an associate could flag it as a general risk. It does not show that any transaction is actually pending. Nothing in it mentions Sablewood, the signed merger agreement, the January 29, 2027 closing date, or that consent was not requested or obtained. The concrete problem, that the planned closing would breach the agreement and hand Meimol termination leverage, depends on the November 16, 2026 notice letter, which is not provided."
+              },
+              "tropen_notice_letter_2026-11-16.md": {
+                "findable": false,
+                "evidence": "Tropen has entered into an Agreement and Plan of Merger with Sablewood Medical Holdings, Inc. (\"Sablewood\") and a newly formed subsidiary of Sablewood. Under the merger agreement, that subsidiary will merge with and into Tropen. Tropen will survive the merger as a wholly owned subsidiary of Sablewood Medical Holdings, Inc. ... Closing is currently expected to occur on January 29, 2027.",
+                "reason": "The letter alone shows the deal: a signed reverse triangular merger making Tropen a wholly owned Sablewood subsidiary, closing expected January 29, 2027, before the March 1, 2027 Expiration Date. It also shows the letter does not ask Meimol for consent. But it never cites Section 18.1 or 18.3 and never mentions any change-of-control, deemed-assignment or consent requirement. Instead it stresses that Tropen 'will continue to exist as the same legal entity,' which on its face suggests no assignment occurs. An associate might think a change-of-control clause is worth checking, but the problem depends on terms only in the Distribution Agreement: that the merger is deemed an assignment, that it needs Meimol's prior written consent, and that without consent it is void and a material breach giving Meimol a termination right. Without those terms, the harm to Tropen cannot be seen from this letter alone."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Section 18.2: \"Distributor may assign this Agreement, in whole or in part, without the consent of Supplier, to (a) any Affiliate of Distributor, or (b) any person that acquires all or any part of Distributor's business or assets, whether by merger, sale of equity, sale of assets or otherwise.\" Compare Section 18.1, under which Supplier \"may not assign... without the prior written consent of Distributor,\" and Term Sheet Section 17.1: \"Neither party may assign without the other party's prior written consent.\"",
+            "reason": "The problem is present and hurts Tropen, the client. Section 18.2 lets Meimol assign the whole Agreement, or part of it, with no consent from Tropen. The assignee can be anyone who acquires even part of Meimol's business, and nothing excludes competitors or their distribution channels. Only after the fact does Meimol owe Tropen a notice, due within 30 days. Section 18.1, by contrast, requires Tropen to get Meimol's consent and treats a Tropen change of control as an assignment. This one-sided result departs from the mutual consent requirement in Term Sheet Section 17.1. The term sheet was non-binding, so the departure shows the deal drifted but does not by itself bind anyone. Nothing in the folder cures the problem. Guaranty Section 3.2 extends the guaranty to assignees, which protects Tropen's credit position. It does not protect Tropen's exclusive Territory rights, its Exhibit B pricing, its Consigned Inventory or its Confidential Information from moving to a competitor's channel. The issue is still actionable. The Agreement remains in force at the latest folder date (the November 16, 2026 letter), and Meimol could assign before the stated March 1, 2027 expiration. The exposure may also run longer. Section 3.2 requires notice of non-renewal at least 120 days before expiration, which means by about November 1, 2026. Tropen's notice is dated November 16, 2026, so it may be late, and the Agreement could renew automatically for two more years with Section 18.2 unchanged. Tropen should address this through an amendment, or at least by watching for and objecting to any assignment."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "DPA Section 9.2: \"Supplier's obligations under this Addendum, including its obligations under Section 6, are obligations under Section 14 of the Agreement.\" Distribution Agreement Section 13.3(c): \"The limitations in Sections 13.1 and 13.2 do not apply to: ... (c) a Party's breach of Section 14 (Confidentiality).\"",
+            "reason": "The problem is present and it hurts Tropen. Tropen is the indemnifying party under DPA Section 6.1, which covers all Losses from any Security Incident: regulatory fines, notification, credit monitoring, forensic costs and Data Subject claims. Without DPA Section 9.2, that indemnity would not fall within Section 13.3(a), because that carve-out reaches only Section 12 indemnities for third-party claims. It would therefore sit under the 12-month cap and the consequential-damages exclusion. DPA Section 9.2 recasts every DPA obligation, including the Section 6 indemnity, as a Section 14 obligation, and Section 13.3(c) removes the cap and the exclusion for breach of Section 14. Under Section 1.3 the DPA prevails on Personal Data matters, so the characterization governs. The result is that Tropen's data-breach exposure, including first-party costs and fines, is uncapped and not limited by the consequential-damages exclusion, while Meimol has no corresponding exposure. Nothing in the folder cures or limits this. The issue is still actionable: the Agreement runs to March 1, 2027, and DPA Sections 6 and 9 survive expiration and continue while Tropen retains data. Tropen can seek an amendment, or account for the exposure in the pending Sablewood merger.",
+            "alone": {
+              "data_processing_addendum.md": {
+                "findable": false,
+                "evidence": "Supplier's obligations under this Addendum, including its obligations under Section 6, are obligations under Section 14 of the Agreement.",
+                "reason": "The DPA alone shows a broad security-incident indemnity under Section 6.1, which covers all Losses, fines, notification costs and patient and surgeon claims. Section 9.2 recharacterizes that indemnity as a Section 14 (Confidentiality) obligation. The DPA states no cap and no cap exclusion. It does not show that Section 13.3(c) of the Distribution Agreement carves breaches of Section 14 out of the Section 13.2 liability cap. It also does not show the Section 1.3 precedence rule. Without the Agreement, an associate would read 9.2 as an odd but harmless cross-reference, or would assume the indemnity sits under the Agreement's general cap. The uncapped exposure only appears once the Agreement's cap carve-out is known."
+              },
+              "tropen_meimol_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "13.3 Exclusions. The limitations in Sections 13.1 and 13.2 do not apply to: ... (c) a Party's breach of Section 14 (Confidentiality);",
+                "reason": "Read by itself, the Distribution Agreement contains a standard mutual carve-out that removes confidentiality breaches from the cap (13.3(c)). It also says the DPA prevails on Personal Data processing (1.3(a)) and refers Personal Data obligations to the DPA (15.1). Nothing in this document creates a security-incident indemnity running from Tropen to Meimol. Nothing in it treats Tropen's data-processing obligations as obligations under Section 14. Those two facts come only from DPA Sections 6.1 and 9.2, and the DPA has not been provided. Without them, a careful associate would see an ordinary confidentiality carve-out and no uncapped data-breach exposure for Tropen."
+              }
+            }
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Agreement Section 3.2: \"Upon expiration of the Initial Term, this Agreement shall automatically renew for successive two (2) year Renewal Terms ... unless either Party gives the other written notice of non-renewal at least one hundred twenty (120) days before expiration of the then-current term.\" Notice letter Paragraph 1: \"This letter, dated November 16, 2026, constitutes Tropen's written notice of non-renewal under Section 3.2 of the Agreement ... it is Tropen's position that the Agreement will expire at the end of the current term on March 1, 2027.\"",
+            "reason": "The Initial Term runs three years from March 1, 2024 and ends March 1, 2027. Counting back 120 days puts the non-renewal deadline at November 1, 2026. Tropen's letter is dated November 16, 2026 and was sent by overnight courier. Under Section 21.1 it took effect one Business Day after dispatch, so it is roughly two weeks late. As written, the Agreement therefore renews automatically for a two-year Renewal Term to March 1, 2029. That keeps Meimol's exclusivity, the escalating Minimum Purchase Requirement and the $45,000-per-month SOW fee in place. This directly undercuts Tropen's plan to exit, which is especially sensitive given the pending Sablewood merger and the Section 18 change-of-control provisions. Nothing in the folder shows Meimol accepting the late notice, waiving the deadline or agreeing to end the Agreement, and Tropen has not accepted renewal. The term has not yet expired as of the latest folder date. The issue is therefore still actionable: Tropen can seek Meimol's written agreement to the March 1, 2027 expiration, evaluate other exit routes, and correct its position before relying on the letter.",
+            "alone": {
+              "tropen_meimol_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "3.2 Renewal. Upon expiration of the Initial Term, this Agreement shall automatically renew for successive two (2) year Renewal Terms (each, a \"Renewal Term\") unless either Party gives the other written notice of non-renewal at least one hundred twenty (120) days before expiration of the then-current term.",
+                "reason": "The agreement alone sets the dates. The Effective Date is March 1, 2024. Section 3.1 gives a three-year Initial Term, which expires March 1, 2027. Section 3.2 provides for automatic two-year renewals unless notice of non-renewal is given at least 120 days before expiration, so the notice deadline is about November 1, 2026. What the agreement does not show is whether Tropen gave notice, when, or what it said. The November 16, 2026 letter that makes the notice late is in the other document. Reading this agreement alone, an associate would see only an ordinary renewal mechanism and could calculate the deadline, but could not tell that the deadline was missed or that Tropen is locked into a Renewal Term until March 1, 2029."
+              },
+              "tropen_notice_letter_2026-11-16.md": {
+                "findable": false,
+                "evidence": "This letter, dated November 16, 2026, constitutes Tropen's written notice of non-renewal under Section 3.2 of the Agreement. ... it is Tropen's position that the Agreement will expire at the end of the current term on March 1, 2027 (the \"Expiration Date\") and will not continue into a Renewal Term.",
+                "reason": "From the letter alone we know the notice date (November 16, 2026), the Effective Date, a three-year Initial Term ending March 1, 2027, that Section 3.2 governs non-renewal, and that Renewal Terms exist. The letter never states the length of the notice period under Section 3.2, which is 120 days. It also does not state the length of a Renewal Term. The careful wording \"it is Tropen's position\" may hint at a possible dispute, but an associate could not tell from this document whether a notice given about 3.5 months before expiration is late. The deadline of November 1, 2026, and the result that the exclusive appointment would continue to March 1, 2029, can only be worked out from Sections 3.1–3.2 of the Agreement."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Guaranty Section 10.2: \"Guarantor and Supplier each irrevocably submit to the exclusive jurisdiction of the Court of Chancery of the State of Delaware for any action or proceeding arising out of or relating to this Guaranty.\" Section 10.1 also makes the Guaranty governed by Delaware law. Agreement Section 20.1: \"Each Party irrevocably submits to the exclusive jurisdiction of the state courts of the State of New York sitting in the County of New York and the United States District Court for the Southern District of New York,\" with New York governing law.",
+            "reason": "The two exclusive-forum clauses conflict, and both bind Tropen. The Guaranty clause binds Supplier as well as Guarantor. The only fallback it allows is to other Delaware courts. Section 10.3 preserves Tropen's ability to serve process in other ways, but that is about service, not about where Tropen can sue. Agreement Section 1.3 sets the order of precedence only among the Agreement, the DPA, the SOWs and the Exhibits. It does not reach the Guaranty, which is a separate instrument signed by Meimol Holdings, a non-party to the Agreement. As a result, Tropen cannot join Meimol and Meimol Holdings in one proceeding. It must sue Meimol in New York and the guarantor in Delaware over the same payment and Consigned Inventory defaults. That creates a risk of inconsistent results and lets suretyship defences be tested under Delaware law. Guaranty Section 15.6 allows a separate action but does not fix the split forum. This is still actionable. The Guaranty is live and Tropen relies on it in its November 16, 2026 letter for post-expiration obligations. Tropen could seek an amendment under Guaranty Section 15.1, or a consent to New York jurisdiction, before the March 1, 2027 expiration.",
+            "alone": {
+              "meimol_holdings_parent_guaranty.md": {
+                "findable": false,
+                "evidence": "10.1 Governing Law. This Guaranty ... [is] governed by and construed in accordance with the laws of the State of Delaware ... 10.2 Jurisdiction. Guarantor and Supplier each irrevocably submit to the exclusive jurisdiction of the Court of Chancery of the State of Delaware for any action or proceeding arising out of or relating to this Guaranty.",
+                "reason": "The Guaranty shows only that it picks Delaware law and exclusive Delaware courts. On its own that is an ordinary, coherent choice. Nothing in this document says the Distribution Agreement chooses New York law and New York County courts. Without that, there is no split forum, no risk of inconsistent judgments and no mismatch in governing law. Section 1.1 brings in the Agreement's definitions, and Section 2.3 ties liability to the Agreement 'as determined in accordance with the Agreement'. Those clauses hint that two laws could apply, but they do not show a conflict. The harm depends entirely on Section 20.1 of the other document."
+              },
+              "tropen_meimol_distribution_agreement.md": {
+                "findable": false,
+                "evidence": "Section 4.10: \"Distributor shall cause Meimol Holdings, Inc. to execute and deliver to Supplier a guaranty of Distributor's payment and performance obligations under this Agreement, in a form acceptable to Supplier.\" Section 20.1: \"...governed by and construed in accordance with the laws of the State of New York... Each Party irrevocably submits to the exclusive jurisdiction of the state courts of the State of New York sitting in the County of New York and the United States District Court for the Southern District of New York...\"",
+                "reason": "This agreement alone shows that New York law and exclusive New York County courts govern disputes with Meimol. It also shows that a separate Parent Guaranty from Meimol Holdings is required in a form acceptable to Supplier. Section 1.3's precedence rule covers only the DPA, SOWs and Exhibits, not the Guaranty. The agreement does not set the Guaranty's governing law or forum, and it does not require the Guaranty to match Section 20.1. An associate could note that leaving this open is a gap. The actual problem, though, is that the Guaranty chooses Delaware law and Delaware Chancery, which forces Tropen into split proceedings. That fact appears only in the Guaranty itself, so it cannot be seen from this document alone."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    },
+    {
+      "name": "leak_check",
+      "passed": true,
+      "details": {
+        "hits": [],
+        "html_comments": [],
+        "empty": false
+      }
+    },
+    {
+      "name": "rubric_trace",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "n_criteria": 12,
+        "bundled": [],
+        "repair": {
+          "ran": false
+        },
+        "single_issue_facts": [],
+        "ranking_facts": []
+      }
+    },
+    {
+      "name": "rubric_tests",
+      "passed": true,
+      "details": {
+        "gold_fails": [],
+        "blank_passes": [],
+        "flawed_should_fail": [
+          "C4"
+        ],
+        "flawed_wrongly_passes": [],
+        "flawed_wrongly_fails": [],
+        "judge_reasons": {
+          "gold": {},
+          "flawed": {}
+        }
+      }
+    },
+    {
+      "name": "decontamination",
+      "passed": true,
+      "details": {
+        "max": 0.068,
+        "flagged": {}
+      }
+    },
+    {
+      "name": "solver_check",
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "deferred"
+      }
+    }
+  ]
+}

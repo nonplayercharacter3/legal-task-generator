@@ -1,0 +1,126 @@
+{
+  "matter_id": "s531-m0003",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I3\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 1,
+        "checked": 60
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I3"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Escrow Agreement Section 9.6: \"This Agreement, and all claims or causes of action arising out of or relating to this Agreement, the Escrow Fund or the transactions contemplated by this Agreement, shall be governed by and construed in accordance with the laws of the State of Delaware ... Any suit, action or proceeding arising out of or relating to this Agreement shall be brought exclusively in the Court of Chancery of the State of Delaware. This includes any dispute concerning a Claim Notice, an Objection Notice, a Disputed Amount or any disbursement from the Escrow Fund.\" SPA Section 11.9: \"Any legal suit, Action or proceeding arising out of or based upon this Agreement, the Ancillary Agreements or the transactions contemplated hereby or thereby shall be instituted exclusively in the state or federal courts sitting in the Borough of Manhattan, New York County.\" SPA Section 11.12: \"...except that the terms of the Escrow Agreement shall prevail as to indemnification claims and the Escrow Fund.\"",
+            "reason": "The problem is present and it hurts Buyer. The SPA picks New York law and exclusive Manhattan courts for all disputes, and it expressly covers the Ancillary Agreements, which include the Escrow Agreement. The Escrow Agreement picks Delaware law and the exclusive jurisdiction of the Delaware Court of Chancery for Claim Notices and Disputed Amounts. SPA Section 11.12 does not cure the conflict. It makes the Escrow Agreement prevail on indemnification claims and the Escrow Fund, which sends the escrow dispute to Delaware. The underlying indemnity questions, such as breach, Losses, the Cap and the Deductible, remain under New York law in Manhattan. A Disputed Amount can be released only by Joint Written Instructions or a Final Order. That means Buyer, as the indemnified party, could have to litigate one claim in two exclusive forums under two bodies of law. This invites parallel proceedings and forum fights over Buyer's main post-closing remedy. The issue is still actionable. Closing was April 22, 2026, so the Escrow Release Date is about October 22, 2026, after the latest date the folder states. The Ventura class action claim is also reserved and unresolved. Nothing in the folder reconciles the two clauses.",
+            "alone": {
+              "escrow_agreement.md": {
+                "findable": false,
+                "evidence": "Section 9.6: \"This Agreement, and all claims or causes of action arising out of or relating to this Agreement, the Escrow Fund or the transactions contemplated by this Agreement, shall be governed by and construed in accordance with the laws of the State of Delaware ... shall be brought exclusively in the Court of Chancery of the State of Delaware. This includes any dispute concerning a Claim Notice, an Objection Notice, a Disputed Amount or any disbursement from the Escrow Fund.\"",
+                "reason": "On its own, this document shows that escrow and indemnity-claim disputes go to Delaware law and the exclusive jurisdiction of the Delaware Court of Chancery. That is an ordinary, internally consistent clause. The document never states what law or forum the Purchase Agreement chooses. It also contains no precedence clause like SPA Section 11.12. The New York entities and the Section 3.1 cross-references to Article IX are not enough to tell a reader that the SPA picks New York law and Manhattan courts. So the conflict between two exclusive forums and two governing laws, and the resulting harm to Buyer, can only be seen by reading the SPA."
+              },
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "11.12 Order of Precedence. In the event of any conflict or inconsistency between the terms of this Agreement and the terms of any Ancillary Agreement, the terms of this Agreement shall prevail, except that the terms of the Escrow Agreement shall prevail as to indemnification claims and the Escrow Fund.",
+                "reason": "The SPA alone shows three things. Sections 11.8 and 11.9 choose New York law and the exclusive jurisdiction of the Manhattan courts. Section 11.12 lets the Escrow Agreement prevail as to indemnification claims and the Escrow Fund. Section 9.6 routes indemnity payments first through the Escrow Fund. A careful associate might flag the carve-out in 11.12 as a risk and ask to see the Escrow Agreement's terms. The SPA does not say what law or forum the Escrow Agreement chooses. The Escrow Agreement is only referenced as an Exhibit A form. Nothing in this document shows that the Escrow Agreement picks Delaware law and the exclusive jurisdiction of the Court of Chancery. The actual harm (two conflicting exclusive forums and two bodies of law for one indemnity claim) depends on Escrow Agreement Section 9.6, which is not provided. If the Escrow Agreement also chose New York, there would be no conflict."
+              }
+            }
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA §6.6: \"If Buyer does not deliver to Seller a written objection to a Schedule Supplement within ten (10) Business Days after delivery of such Schedule Supplement, such Schedule Supplement shall be deemed to have cured any inaccuracy in or breach of any representation or warranty disclosed therein for purposes of the indemnification provisions of Article IX.\" Disclosure Schedule Part B §2.1: \"It was delivered to Buyer on March 20, 2026, by email of a PDF document to Buyer's General Counsel...\" Seller Note §5.4: \"By letter dated April 14, 2026, Maker delivered to Holder a written objection under Section 6.6 ... Holder disputes that objection as ineffective.\"",
+            "reason": "Schedule Update No. 1 is a proper Section 6.6 supplement. The Ventura complaint was filed March 13, 2026, after the March 2 signing, and the update was delivered on Friday, March 20, 2026 by a method that Section 11.2 permits. Counting ten New York City bank Business Days from that date (March 23 through April 3) puts the deadline at April 3, 2026. Buyer's April 14 objection was therefore late. As a result, the putative class action under the New York Labor Law (overtime, spread-of-hours and wage notices, covering about 340 employees over six years) is deemed cured for Article IX purposes. That costs Buyer, the client, its indemnity claim under §9.2(a), its escrow recovery and its set-off right under §9.8 and Seller Note §5.1 for this exposure. Nothing in the folder cures the problem. Section 6.6 has no exception for matters that arose after signing; it applies to exactly those matters. Seller has not waived the deadline: Holder expressly disputes the objection. The problem is still actionable. Buyer has not accepted the result, since Seller Note §5.4 reserves Buyer's set-off and withholding rights and records the dispute. The issue therefore remains live and material for Buyer to assess and contest, for example by checking when delivery was effective or arguing that Seller waived the deadline or is estopped from relying on it.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver to Seller a written objection to a Schedule Supplement within ten (10) Business Days after delivery of such Schedule Supplement, such Schedule Supplement shall be deemed to have cured any inaccuracy in or breach of any representation or warranty disclosed therein for purposes of the indemnification provisions of Article IX.",
+                "reason": "The SPA alone sets out the ten-Business-Day objection window in Section 6.6, the deemed-cure consequence for Article IX indemnification, and the definition of Business Day. A reader could see that this mechanism is a risk for Buyer in general. The SPA does not show that any Schedule Supplement was delivered, its delivery date (March 20, 2026), or that it disclosed a wage-and-hour class action. It also does not show when Buyer objected (April 14, 2026) or that Holder disputes the objection. Those facts come from the Disclosure Schedule and the Seller Note. Without them, a reader cannot find that the objection was late or that a specific claim has been cured against Buyer."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "This Schedule Update No. 1 is a Schedule Supplement under Section 6.6 of the Agreement. It was delivered to Buyer on March 20, 2026, by email of a PDF document to Buyer's General Counsel, with a copy by nationally recognized overnight courier, in accordance with Section 11.2 of the Agreement.",
+                "reason": "The document shows that the supplement was delivered under SPA Section 6.6 on March 20, 2026. It also shows that the supplement adds the Bronx Plant wage-and-hour putative class action. It does not state the ten-Business-Day objection window, the deemed-cure effect on Article IX indemnification, or the definition of Business Day, all of which are in the SPA. It also does not show when or whether Buyer objected, since the April 14, 2026 objection date appears only in the Seller Note. Without the SPA's cure mechanism and the Note's objection date, an associate reading this document alone could not tell that the objection was late or that Buyer lost its indemnity and set-off rights."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": false,
+            "evidence": "SPA Section 9.1: \"The representations and warranties of Seller contained in this Agreement, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date.\" Escrow Agreement Section 4.1: \"The 'Escrow Release Date' is the date that is six (6) months after the Closing Date.\"",
+            "reason": "findable from escrow_agreement.md alone, so it does not need two documents",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"The representations and warranties of Seller contained in this Agreement, other than the Fundamental Representations, shall survive the Closing until the Escrow Release Date.\" (Section 9.1); \"'Escrow Release Date' has the meaning set forth in the Escrow Agreement.\" (Section 1.1)",
+                "reason": "The SPA alone shows that the general representations (environmental 4.14, employment 4.17, tax 4.13, contracts 4.11) survive only until the Escrow Release Date. It also shows that this date is defined entirely by reference to the Escrow Agreement, and the SPA gives no length or date for it. Nothing in the SPA, including the $2,425,000 escrow amount, reveals that the period is only six months. A reader of this document alone cannot tell whether the survival period is too short to protect Buyer. The SPA also limits the exposure in part: Section 9.2(c) keeps pre-closing Taxes indemnifiable until the statute of limitations, and Section 9.2(d) covers Specified Environmental Matters at the Yonkers Plant for five years. The fact that makes this a problem, the six-month release date, comes only from Escrow Agreement Section 4.1, which I have not been given."
+              },
+              "escrow_agreement.md": {
+                "findable": true,
+                "evidence": "Section 3.1: \"At any time before 5:00 p.m. Eastern Time on the Escrow Release Date, Buyer may deliver one or more Claim Notices...\"; Section 4.1: \"The \"Escrow Release Date\" is the date that is six (6) months after the Closing Date.\"; Section 5.3: \"other than claims arising from Fraud, the Escrow Fund shall be the sole and exclusive source of recovery for the Buyer Indemnified Parties for all Losses under the Purchase Agreement. Disbursement of the full Escrow Fund to Buyer, or release of the Escrow Fund under Article 4, shall satisfy all such obligations of Seller, other than claims arising from Fraud.\"",
+                "reason": "This document alone produces the six-month cutoff. Claim Notices must be delivered before the Escrow Release Date, which is six months after the April 22, 2026 Closing (about October 22, 2026). Section 5.3 makes the Escrow Fund the sole and exclusive source of non-fraud recovery for all Losses under the Purchase Agreement. It also says that release under Article 4 satisfies all of Seller's obligations. So a careful associate reading only this agreement could see that every non-fraud indemnity claim of the Buyer Indemnified Parties must be noticed within six months or is lost. For an industrial laundry target, that plainly hurts Buyer, because environmental, wage-and-hour and tax exposures typically surface later. The document does not show SPA Section 9.1's survival language, the list of Fundamental Representations, or the specific environmental, employment, tax and customer representations (Sections 4.14 and 4.17). The overall harm is visible without them, and on this document's terms the cutoff appears to reach even fundamental-representation claims."
+              }
+            }
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Seller Note Section 9.1: \"Holder may sell, assign, transfer, pledge or grant participations in this Note, in whole or in part, to any Person without notice to or consent of Maker, subject only to compliance with the Securities Act and applicable state securities Laws.\" Section 9.3: \"Each transferee of this Note, or of any part of it, shall have all the rights of Holder under this Note to the extent of the interest transferred, including the rights under Sections 6 and 8.\" Section 6.1(b) requires \"a customer-level revenue report showing, for each customer of the Company, the revenue recognized by the Company from that customer.\"",
+            "reason": "The problem is present and it hurts Buyer, the Maker. Holder can transfer the Note to anyone without Buyer's consent or notice, while Buyer itself cannot assign (Section 9.4). Section 9.3 expressly gives every transferee the Section 6 reporting rights and the Section 8 default and acceleration rights. Those reports include monthly customer-by-customer revenue data. Nothing in the Note limits who may be a transferee and nothing imposes confidentiality on a transferee. The SPA protections do not close the gap: the confidentiality covenant (SPA 6.7) and the non-compete (SPA 6.9) bind only Seller and its Affiliates and Representatives, not an unaffiliated assignee. Transferees do take subject to set-off (Sections 5 and 9.1), but that does not stop the leak of competitively sensitive data or a competitor holding default leverage. The Note is outstanding until April 22, 2030, and the folder shows no acceptance that would moot the issue. Buyer can still act on it, for example by seeking an amendment adding a competitor or consent restriction on transfers and confidentiality undertakings for transferees."
+          },
+          {
+            "issue": "I5",
+            "present": true,
+            "evidence": "Annex B: \"For purposes of Sections 6.3 and 7.2(d), the Required Consents are: 1. The consent of the landlord under the Yonkers Plant Lease ... 2. The consent of the landlord under the Bronx Plant Lease ...\" Disclosure Schedule 4.11(c), Item 3: \"If a change of control of Provider occurs without Customer's prior written consent, Customer may terminate upon thirty (30) days' notice to Provider, without payment of any termination fee and without liability for the unamortized cost of linen inventory dedicated to Customer.\"",
+            "reason": "Read together, the two documents leave the St. Aubry consent outside both the deal mechanics and the indemnity.\n\n- **Not a condition or covenant.** Section 6.3 (Seller's efforts covenant) and Section 7.2(d) (Buyer's closing condition) both reach only the 'Required Consents.' Annex B defines those as the two plant-lease landlord consents. The St. Aubry consent required by Section 16.2 of that agreement is in neither.\n- **No indemnity.** Schedule 4.11(c) expressly discloses the St. Aubry consent requirement and termination right. That disclosure qualifies the Section 4.11 contracts representation, and under Section 11.3 its relevance to 4.11(b) is reasonably apparent. Buyer therefore has no indemnity claim under Section 9.2(a) if St. Aubry terminates.\n- **Closing occurred without it.** The Escrow Agreement and Seller Note confirm closing on April 22, 2026. Nothing in the folder shows St. Aubry consented or waived its right.\n- **The customer matters.** St. Aubry is the Company's largest customer, with $7.41M of FY2025 revenue (Schedule 4.12). It is also an exclusive-provider relationship. Its no-fee, no-inventory-liability termination right on 30 days' notice is therefore a serious unprotected exposure for Buyer.\n- **Still actionable.** The termination right survives closing. Buyer can still seek a post-closing consent or waiver from St. Aubry and plan for the risk. This is a continuing exposure, not a lapsed window that the client has accepted.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "Annex B lists only \"1. The consent of the landlord under the Yonkers Plant Lease... 2. The consent of the landlord under the Bronx Plant Lease...\"; Section 4.11(c): \"Except as set forth in Schedule 4.11(c), no Material Contract requires the consent of, or notice to, any Person in connection with... any change of control of the Company.\"",
+                "reason": "From the SPA alone, a reader sees that Annex B is limited to the two plant landlord consents, that Sections 6.3 and 7.2(d) reach only those Required Consents, and that Schedule 4.11(c) carves exceptions out of the contracts representation. The SPA does not show that any customer contract needs consent. It does not mention St. Aubry, its Linen Services Agreement, the change-of-control consent requirement, or the 30-day termination right. Those facts appear only in Disclosure Schedule 4.11(c), which is not provided here. The SPA also does not show that closing occurred without that consent; that comes from the Escrow Agreement and Seller Note. An associate could flag a general drafting gap: other consents disclosed in Schedule 4.11(c) are not tied into Annex B. But the specific harm, an unconsented major hospital customer that can terminate, cannot be seen without the other documents."
+              },
+              "disclosure_schedule.md": {
+                "findable": false,
+                "evidence": "If a change of control of Provider occurs without Customer's prior written consent, Customer may terminate upon thirty (30) days' notice to Provider, without payment of any termination fee and without liability for the unamortized cost of linen inventory dedicated to Customer.",
+                "reason": "On its own, this schedule shows three things. First, the St. Aubry agreement requires St. Aubry's consent to a change of control. Second, the deal is a change of control. Third, St. Aubry is the Company's largest customer, at $7.41M in FY2025. So a careful associate would flag St. Aubry's consent as something that needs to be obtained. The schedule does not show that this consent is missing from the deal protections. It does not show that Annex B lists only the two landlord consents, so that the St. Aubry consent is neither a closing condition under SPA 7.2(d) nor covered by Seller's efforts covenant in 6.3. It also does not show how the SPA's indemnity and disclosure provisions operate to remove any indemnity remedy. Finally, it does not show that the deal closed on April 22, 2026 without St. Aubry's consent. Disclosing a consent requirement is routine and is not a problem in itself. The harm to Buyer comes from the SPA terms and the closing documents, which are not in this schedule."
+              }
+            }
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "Escrow Agreement Section 5.3: \"Buyer and Seller agree that, other than claims arising from Fraud, the Escrow Fund shall be the sole and exclusive source of recovery for the Buyer Indemnified Parties for all Losses under the Purchase Agreement. Disbursement of the full Escrow Fund to Buyer, or release of the Escrow Fund under Article 4, shall satisfy all such obligations of Seller, other than claims arising from Fraud.\" SPA Section 11.12: \"...the terms of the Escrow Agreement shall prevail as to indemnification claims and the Escrow Fund.\"",
+            "reason": "The problem is present and hurts the client. Seller is the indemnitor under SPA Article IX, and Buyer is the indemnified party. Section 9.5(c) of the SPA takes three categories outside the $4,850,000 Cap: Fraud, Fundamental Representations, and the Specified Environmental Matters under Section 9.2(d), which concern the PCE contamination already found at Yonkers. Those carve-out claims are capped only at the Purchase Price. Section 9.6 also lets Buyer recover beyond the escrow, first by set-off against the Seller Note and then by direct payment from Seller. Escrow Agreement Section 5.3 was signed later, at Closing, and makes the $2,425,000 Escrow Fund the sole and exclusive source of recovery for all Losses except Fraud. SPA Section 11.12 expressly makes the Escrow Agreement prevail on indemnification claims and the Escrow Fund. Read together, these provisions cut off recovery above the escrow for the Fundamental Representation and environmental carve-outs. They also halve effective recovery for general representation breaches compared with the $4,850,000 Cap. They also undercut the Seller Note set-off that Buyer reserved for the Ventura wage-and-hour class action. Section 5.3 further says that release of the escrow \"shall satisfy all such obligations of Seller,\" and the escrow is released six months after Closing. Nothing in the folder cures or limits this result. The matter is set at the latest date the folder states, around April–May 2026, so the October 22, 2026 Escrow Release Date has not passed. The issue is therefore still actionable, for example through an amendment or a clarifying agreement."
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}
