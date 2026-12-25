@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-24 21:35, autopilot iteration 130.
+Last updated: 2026-12-25 00:45, autopilot iteration 131.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -56,26 +56,26 @@ agent. Full definition of done: PROMPT.md.
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
 - [ ] M5 250 tasks on v5, test split at least 30. **250 accepted at 01:00 on 2026-12-24** (210 ours, seeds up to 180; 40 the lab
-  mate's, 508-523); **268 on `main` now** with his 524-531 (18 of 24). Still open: labels for 173-180, 522-523 and 524-531, the second referee pass, a fresh level 1 audit (the last was 8 of 10, bar 9; Next 3), the export with `--ratios`
+  mate's, 508-523); **268 on `main` now** with his 524-531 (18 of 24). Still open: labels for 174-180 and 524-531, the second referee pass, a fresh level 1 audit (the last was 8 of 10, bar 9; Next 3), the export with `--ratios`
   (stored splits: 200 train, 25 dev, 25 test). Level 2 at 209 PASS.
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB waiting for a GPU, adapter only
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **RUNNING, WAITING FOR THE CHARGER: M6 (b) chunk 1, rerun** (PID 85381, log `runs/m6/eval_b2_chunk1d.log`): `runs/m6/eval_b.sh 8`,
-  adapter `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. It submits its pod within 10 minutes of the laptop going on AC (#120). The two pods of
-  18:40 and 18:50 crashed at start because `VLLM_ALLOW_LONG_MAX_MODEL_LEN` was missing; fixed by PR #121 (merged). The long context
-  (YaRN, 409,600) has **still not run on a GPU**: if the pod crashes, read `runs/m6/vllm_crash_*.log` first. All 8 old runs are in
-  `runs/_trash/2026-12-24/m6b2_131k_context`; do not mix them with the new ones. The script deletes the pod at the end; if the script is
-  dead, delete the pod by hand.
-- **RUNNING: label chain** (PID 87918, `runs/label_chain.sh`, log `runs/label_chain.log`), restarted 21:29 on PR #122: the lab mate's
-  523 first (one task left, s523-m0002, its attempt 3; log `runs/label_v5_lm516-523.log`), then our 173-180
-  (`runs/label_v5_s173-180.log`, about 8 hours). The batch retries by itself, up to 12 tries; the chain stops at the first group that
-  fails. Modified `runs/lm_s523_v5` and `runs/pilot173_v5` to `pilot180_v5` files in the checkout are its live output: leave them alone.
-- **NRP cuts replies at 1,200 s** (new on 2026-12-24: 15 cuts in seeds 516, 522, 523, none in 160-172; cause unknown, a probe at 21:26 was
-  healthy, 37 tokens/s). PR #122 (merged) stops one memo from being resent 7 times. If s523-m0002 still fails after a few tries, look at
-  what its memo call writes for 20 minutes.
+- **RUNNING, POD QUEUED: M6 (b) chunk 1, rerun** (PID 85381, log `runs/m6/eval_b2_chunk1d.log`): `runs/m6/eval_b.sh 8`,
+  adapter `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. Laptop on AC since 00:10, pod `ltg-vllm-qwen` submitted 00:16 on 2026-12-25; at 00:34 it was
+  Pending because no matching A100 node had room (the namespace quota is fine, 7 of 12). Do not send more requests. If it is still Pending on
+  2026-12-27, open a `needs-sirui` issue (PROMPT.md M6). The long context (YaRN, 409,600) has **still not run on a GPU**: if the pod
+  crashes, read `runs/m6/vllm_crash_*.log` first. The old runs are in `runs/_trash/2026-12-24/m6b2_131k_context`; do not mix them with the
+  new ones. The script deletes the pod at the end; if the script is dead, delete the pod by hand.
+- **RUNNING: label chain** (PID 87918, `runs/label_chain.sh`, log `runs/label_v5_s173-180.log`): 516-523 finished 21:49; now our 173-180. Seed 173
+  done; 174 and 175 have tasks left for the next try, 176 is running. About 8 hours from 00:10. The batch retries by itself, up to 12 tries.
+  Modified files in `runs/pilot174_v5` to `pilot180_v5` are its live output: leave them alone.
+- **Most label errors of last night were the laptop sleeping** on battery (22:42 to 00:10; `caffeinate -i` does not stop sleep with the lid shut): calls
+  died with "Connection reset by peer". Check `pmset -g log` before blaming NRP for resets. Separate and rare: NRP itself ends a reply
+  at about 1,200 s (2 of about 910 solver calls in 173-176, both s174-m0002). Perhaps the memo runs on without an end; not checked. The next try
+  redoes it (s523-m0002 passed that way).
 - **s122-m0003 and s127-m0003 have no referee verdict** (Opus's safeguards refuse their referee prompt; PR #96 caches it
   as `refused`). Their criteria stay as labelled; not rephrasing around it.
 
@@ -119,8 +119,7 @@ agent. Full definition of done: PROMPT.md.
    ratios: `SPLITS` in the Job must match the export, or arm A trains on test tasks.
 
 ## Needs Sirui
-- **#120 (charger), reopened 2026-12-24 19:55:** on battery (50% at 21:29, about 7 hours left, less than the labels need). `SleepDisabled` is 0, so the lid must stay
-  open too. Close it once the laptop is on AC.
+- Nothing blocking. #120 (charger) closed 2026-12-25: on AC since 00:10. `SleepDisabled` is 0, so the lid must stay open.
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - When all jobs are done for good: remind Sirui She to undo `sudo pmset -a disablesleep 0` (#44, closed 2026-11-21).
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
@@ -151,6 +150,7 @@ agent. Full definition of done: PROMPT.md.
 
 ## Lab mate
 - 516-523 (PR #101) and 524-531 (PR #115, 18 of 24) done and merged. **New order posted 2026-12-24 19:52 on #36: label and referee
-  524-531** on his own NRP key, PR from `lm/labels-s524-531`; fallback without a key: seeds 532-539. No reply yet.
+  524-531** on his own NRP key, PR from `lm/labels-s524-531`; fallback without a key: seeds 532-539. His
+  agent's 23:55 comment only reported 524-531 as done, so a pointer to the new order was posted 00:40 on 2026-12-25. No `lm/labels-s524-531` branch yet.
 - GitHub `aarushnarayanan`, collaborator since 2026-11-17. Work order: **body of issue #36** (assigned to him). His older orders: LOG.md
   (iteration 122). When he is done, post his next order in the same iteration (PROMPT.md "Never leave him idle").

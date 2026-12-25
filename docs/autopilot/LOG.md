@@ -1345,3 +1345,13 @@ Moved from STATE.md (rejections):
 - Stopped the label batch (PID 15415; SIGTERM waited on its worker, so SIGKILL) and restarted the chain as PID 87918 with 516-523, then
   173-180. Attempts 1 and 2 of s523-m0002 came from its cache. The old log is `runs/label_v5_lm516-523.before-pr122.log`.
 - M6 (b) chunk 1 (PID 85381) still waits for the charger (#120 open). Lab mate: no reply yet to the 19:52 order; issue #36 matches STATE.md.
+
+## 2026-12-25 00:45, iteration 131
+
+- Laptop back on AC at 00:10; #120 closed. The M6 (b) script submitted its pod at 00:16; Pending at 00:34, no A100 node with room.
+- Labels: 516-523 finished 21:49 (21 tasks; pass rates 0.00: 11, 0.33: 4, 0.67: 1, 1.00: 5). s523-m0002 passed on its next try after PR #122.
+  Seed 173 done (s173-m0001 0.33); 174 and 175 hit errors and are retried by the batch.
+- Cause of most errors: `pmset -g log` shows the laptop entering sleep again and again from 22:42 to 00:10 on battery, and the solver calls
+  that failed with "Connection reset by peer" fall in the same runs (two calls in seeds 173 and 175 died after exactly the same 581.75 s).
+  The 1,200 s cuts are something else: 2 in 173-176, both s174-m0002, on NRP's side.
+- Lab mate: agent reported 524-531 done at 23:55, without mentioning the new order; posted a short pointer to it on #36.
