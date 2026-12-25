@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "test",
-  "solver_pass_rate": null,
+  "solver_pass_rate": 0.333,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 1,
+      "pass_rate": 0.333
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -168,8 +182,79 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 0.333,
+        "unsolved": false,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 1,
+            "pass_rate": 0.333
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C4",
+                "C5",
+                "C9"
+              ],
+              "steps": 49,
+              "files_opened": [
+                "data_processing_addendum.md",
+                "master_services_agreement.md",
+                "mutual_nda.md",
+                "office_lease_wilmington.md",
+                "order_form_001.md",
+                "parent_guaranty.md",
+                "quality_agreement.md",
+                "service_level_schedule.md",
+                "side_letter_amendment.md",
+                "statement_of_work_001.md"
+              ]
+            },
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 49,
+              "files_opened": [
+                "data_processing_addendum.md",
+                "master_services_agreement.md",
+                "mutual_nda.md",
+                "office_lease_wilmington.md",
+                "order_form_001.md",
+                "parent_guaranty.md",
+                "quality_agreement.md",
+                "service_level_schedule.md",
+                "side_letter_amendment.md",
+                "statement_of_work_001.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C4",
+                "C6"
+              ],
+              "steps": 47,
+              "files_opened": [
+                "data_processing_addendum.md",
+                "master_services_agreement.md",
+                "mutual_nda.md",
+                "office_lease_wilmington.md",
+                "order_form_001.md",
+                "parent_guaranty.md",
+                "quality_agreement.md",
+                "service_level_schedule.md",
+                "side_letter_amendment.md",
+                "statement_of_work_001.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
