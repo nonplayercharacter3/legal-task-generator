@@ -4,11 +4,25 @@
   "failed_gate": null,
   "reason": null,
   "split": "train",
-  "solver_pass_rate": null,
+  "solver_pass_rate": 0.333,
   "unsolved": false,
-  "difficulty": [],
-  "label_pending": true,
-  "labelled_by": null,
+  "difficulty": [
+    {
+      "model": "qwen3-small",
+      "attempts": 3,
+      "passes": 1,
+      "pass_rate": 0.333
+    }
+  ],
+  "label_pending": false,
+  "labelled_by": {
+    "config": "configs/pilot_nrp_solver.toml",
+    "models": [
+      "qwen3-small"
+    ],
+    "probe_without_documents_passed": false,
+    "solver_max_steps": 50
+  },
   "gates": [
     {
       "name": "ledger_schema",
@@ -150,8 +164,70 @@
       "name": "solver_check",
       "passed": true,
       "details": {
-        "skipped": true,
-        "reason": "deferred"
+        "probe_without_documents_passed": false,
+        "pass_rate": 0.333,
+        "unsolved": false,
+        "difficulty": [
+          {
+            "model": "qwen3-small",
+            "attempts": 3,
+            "passes": 1,
+            "pass_rate": 0.333
+          }
+        ],
+        "runs": {
+          "qwen3-small": [
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C2"
+              ],
+              "steps": 45,
+              "files_opened": [
+                "cryotrak_platform_service_level_schedule.md",
+                "loupel_insurance_certificate_cover_letter.md",
+                "loupel_moutox_distribution_agreement.md",
+                "loupel_moutox_quality_agreement.md",
+                "moutox_holdings_parent_guaranty.md",
+                "moutox_price_adjustment_notice_letter.md",
+                "moutox_vendor_onboarding_form.md",
+                "sow_01_unit_installation_services.md"
+              ]
+            },
+            {
+              "passed": true,
+              "failed_criteria": [],
+              "steps": 45,
+              "files_opened": [
+                "cryotrak_platform_service_level_schedule.md",
+                "loupel_insurance_certificate_cover_letter.md",
+                "loupel_moutox_distribution_agreement.md",
+                "loupel_moutox_quality_agreement.md",
+                "moutox_holdings_parent_guaranty.md",
+                "moutox_price_adjustment_notice_letter.md",
+                "moutox_vendor_onboarding_form.md",
+                "sow_01_unit_installation_services.md"
+              ]
+            },
+            {
+              "passed": false,
+              "failed_criteria": [
+                "C2"
+              ],
+              "steps": 46,
+              "files_opened": [
+                "cryotrak_platform_service_level_schedule.md",
+                "loupel_insurance_certificate_cover_letter.md",
+                "loupel_moutox_distribution_agreement.md",
+                "loupel_moutox_quality_agreement.md",
+                "moutox_holdings_parent_guaranty.md",
+                "moutox_price_adjustment_notice_letter.md",
+                "moutox_vendor_onboarding_form.md",
+                "sow_01_unit_installation_services.md"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
