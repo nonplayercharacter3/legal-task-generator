@@ -14,7 +14,7 @@ Backend: `claude_sdk`. Accepted **3 of 3** candidate matters.
 | rubric_trace | 3 | 3 | 0 | 0 |
 | rubric_tests | 3 | 3 | 0 | 0 |
 | decontamination | 3 | 3 | 0 | 0 |
-| solver_check | 3 | 0 | 0 | 3 |
+| solver_check | 3 | 3 | 0 | 0 |
 
 Bundled issue criteria (`gates.check_bundling`): 1 matter(s) flagged in the final rubric; 0 repair(s) ran, 0 cleared.
 
@@ -24,16 +24,17 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
+| qwen3-small | 3 | 0.00: 3 |
 
-**3 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+**3 accepted task(s) are marked unsolved (no attempt passed): check they are not broken.**
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
-| s179-m0001 | accepted (label pending) | train |  |  |
-| s179-m0002 | accepted (label pending) | train |  |  |
-| s179-m0003 | accepted (label pending) | train |  |  |
+| s179-m0001 | accepted (unsolved) | train | qwen3-small 0.00 |  |
+| s179-m0002 | accepted (unsolved) | train | qwen3-small 0.00 |  |
+| s179-m0003 | accepted (unsolved) | train | qwen3-small 0.00 |  |
 
 ## Variety
 
@@ -54,5 +55,6 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 1 | 1330 | 155 | 0 |
 | issue_solo_verifier | 8 | 145189 | 3608 | 0 |
 | issue_verifier | 5 | 574134 | 4654 | 0 |
-| judge | 3 | 24431 | 2420 | 0 |
+| judge | 16 | 145054 | 19093 | 0 |
 | rubric_writer | 1 | 8065 | 2706 | 0 |
+| solver | 534 | 14894172 | 426362 | 4 |
