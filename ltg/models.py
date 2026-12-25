@@ -179,7 +179,9 @@ class OpenAICompatClient:
                 retryable, wait = not isinstance(e, KeyError), None
                 # A server that went silent until the timeout (round 28: a qwen3-small memo on NRP) mostly stays
                 # silent, and each retry costs a whole `timeout`; rate limits, 5xx and dropped connections do not.
-                if isinstance(e, TimeoutError) or isinstance(getattr(e, "reason", None), TimeoutError):
+                # A reply cut after longer than that costs as much (2026-12-24: NRP cut memos at 1,200 s, 3 in a row).
+                late = time.time() - t0 > self.timeout
+                if late or isinstance(e, TimeoutError) or isinstance(getattr(e, "reason", None), TimeoutError):
                     timeouts += 1
                     retryable = timeouts <= self.timeout_retries
             self.log.add(CallRecord(role=role, model=model, seconds=round(time.time() - t0, 2), ok=False, error=last_err))

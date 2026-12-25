@@ -328,6 +328,17 @@ def test_a_slow_but_steady_stream_longer_than_timeout_passes_until_max_seconds(s
     assert [r.ok for r in log.records] == [False, False]
 
 
+def test_a_stream_cut_after_longer_than_timeout_is_retried_like_a_timeout(sse):
+    # Seed 523 (2026-12-24): NRP cut each memo stream at 1,200 s; as a dropped connection it could cost 7 x 20 minutes
+    url, state = sse
+    state["finish"], state["gap"] = None, 0.15  # 0.45 s in all, never silent for 0.4 s
+    for timeout, tries in ((0.4, 2), (60, 4)):  # a cut that came early keeps every retry
+        log = CallLog()
+        with pytest.raises(ModelError, match="before a finish_reason"):
+            OpenAICompatClient(url, "m", stream=True, timeout=timeout, max_retries=3, log=log).complete("solver", "s", "u")
+        assert len(log.records) == tries
+
+
 def test_stream_settings_reach_role_clients_and_keep_old_runs_resumable(tmp_path):
     over = {"kind": "openai_compat", "model": "q", "stream": True, "max_seconds": 900}
     solver = build_client(load_config(None, {"backend": {"kind": "fake", "roles": {"solver": over}}}), CallLog()).routes["solver"]
