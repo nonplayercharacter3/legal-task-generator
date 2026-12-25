@@ -1382,3 +1382,11 @@ Moved from STATE.md (rejections):
 - 16 of 30 tasks: adapter 784, base 784 of 887; all-pass 4 and 3. Chunk 3 started 06:53 (PID 29372), pod Pending 24 seconds later.
 - Labels: 177, 178, 179 committed and refereed by the batch; s180-m0003 is the last task of ours without a label.
 - Lab mate: no branch, no comment since our 00:34 pointer. Issue #36 is open, assigned and matches STATE.md.
+
+## 2026-12-25 07:45, iteration 134
+
+- M6 (b) chunk 3, first start (PID 29372): pod ready 07:26, no task run. The adapter load passed the 60 s limit of the `curl` in
+  `runs/m6/eval_b.sh` (about 45 s on the three earlier pods), so the script saw no adapter at 07:27 and deleted the pod. The server log shows no
+  error, only that the load had not returned; why it was slower is not known. Limit raised to 900 s (local script, not in the repo).
+- Restarted 07:41 as PID 30858; pod Pending 75 seconds later. The old log is `runs/m6/eval_b2_chunk3a.log`.
+- Labels: s180-m0003 on attempt 2 of 3. Lab mate: no branch and no new comment; issue #36 is open, assigned and matches STATE.md.
