@@ -54,7 +54,12 @@ class NRPAdapter(BasetenAdapter):
         self.client.chat.completions.create = lambda **k: create(**k, extra_body={"reasoning_effort": "low"})
 
     def chat(self, messages, tools):
-        r = super().chat(messages, tools)
+        try:
+            r = super().chat(messages, tools)
+        except openai.BadRequestError as e:
+            if "maximum context length" in str(e):  # vLLM's wording; LAB's loop knows only OpenAI's, and then scores what was written
+                raise RuntimeError(f"context_length_exceeded: {e}") from e
+            raise
         for k in ("reasoning", "reasoning_content"):
             r.message.pop(k, None)
         return r
