@@ -66,6 +66,9 @@ spec:
           value: /weights/huggingface
         - name: VLLM_ALLOW_RUNTIME_LORA_UPDATING
           value: "True"
+        # vLLM refuses a --max-model-len over the config's 262144 without this, YaRN or not (2 pods crashed, 2026-12-24).
+        - name: VLLM_ALLOW_LONG_MAX_MODEL_LEN
+          value: "1"
       ports:
         - containerPort: 8000
       readinessProbe:
