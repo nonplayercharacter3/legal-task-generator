@@ -1367,3 +1367,18 @@ Moved from STATE.md (rejections):
 - Labels: 173 to 176 complete, 9 tasks left in 177 to 180; 7 tries ended in an error so far (dropped streams, timeouts) and are retried.
 - Lab mate: no new comment and no `lm/labels-s524-531` branch; issue #36 is open, assigned and matches STATE.md. His old branch
   `lm/cheaper-check-roles` is the closed PR #100: nothing to do.
+
+## 2026-12-25 07:00, iteration 133
+
+- M6 (b) chunk 2 ended 06:41 (pod ready 04:54, deleted by the script): 7 of 8 scored by the run. Criteria passed, adapter against base `s1`:
+  55 and 52 of 58; 48 and 49 of 58; 59 and 58 of 59; 59 and 59 of 62; 58 and 59 of 63; 76 and 76 of 76 (the adapter hit the 60-turn cap here,
+  with its file written); 72 and 70 of 78.
+- The eighth, `employment-agreement-playbook-escalation/scenario-01`, crashed at turn 13 with 377,601 input tokens: the memo was written and
+  validated, then the model read page PNGs as text. LAB's loop stops at an overflow and grades the output, but knows only OpenAI's error
+  wording. Graded the existing output with `--judge-only`: 57 of 57 (base 57 of 57). It has no `metrics.json`.
+- PR #123 (merged, ba830f6): `lab_run.py` passes vLLM's overflow message on in the wording the loop knows. Checked with the real loop and
+  client against a local stub server (caught with the change, crash without, an unrelated 400 still raises); 190 tests pass. Not yet seen on
+  the pod.
+- 16 of 30 tasks: adapter 784, base 784 of 887; all-pass 4 and 3. Chunk 3 started 06:53 (PID 29372), pod Pending 24 seconds later.
+- Labels: 177, 178, 179 committed and refereed by the batch; s180-m0003 is the last task of ours without a label.
+- Lab mate: no branch, no comment since our 00:34 pointer. Issue #36 is open, assigned and matches STATE.md.

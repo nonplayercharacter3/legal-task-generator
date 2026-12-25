@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-25 04:35, autopilot iteration 132.
+Last updated: 2026-12-25 07:00, autopilot iteration 133.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -63,16 +63,17 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **RUNNING, POD QUEUED: M6 (b) chunk 2** (PID 17630, log `runs/m6/eval_b2_chunk2.log`, started 04:31 on 2026-12-25): `runs/m6/eval_b.sh 8`,
-  adapter `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. Chunk 1 took 2 h 45 min once its pod was ready. If the pod is still Pending on
+- **RUNNING, POD QUEUED: M6 (b) chunk 3** (PID 29372, log `runs/m6/eval_b2_chunk3.log`, started 06:53 on 2026-12-25): `runs/m6/eval_b.sh 8`,
+  adapter `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. Chunk 2 took 1 h 45 min once its pod was ready. If the pod is still Pending on
   2026-12-27, open a `needs-sirui` issue (PROMPT.md M6). The script deletes the pod at the end; if the script is dead, delete the pod by hand.
-- **M6 (b) chunk 1 done 04:23: 8 of 8 scored, 0 grading errors, the 409,600 context works.** Adapter 300 of 376 criteria (79.8%), base 304 (80.9%),
-  1 of 8 all-pass each: no movement so far, too few tasks to conclude. One task on each side scored near 0 because the model used
-  all 60 turns without writing a file (different tasks); on the other 6 the adapter has 270 of 295, the base 267. Old runs are in
-  `runs/_trash/2026-12-24/m6b2_131k_context`; do not mix them in.
-- **RUNNING: label chain** (PID 87918, `runs/label_chain.sh`, log `runs/label_v5_s173-180.log`): 516-523 finished 21:49; now our 173-180. At 04:30: 173 to 176
-  done, 178 and 179 have one task each labelled, 9 tasks left in 177 to 180. The batch retries by itself, up to 12 tries.
-  Modified files in `runs/pilot177_v5` to `pilot180_v5` are its live output: leave them alone.
+- **M6 (b) after chunks 1 and 2: 16 of 30 tasks scored, 0 grading errors, no movement.** Adapter 784 of 887 criteria (88.4%), base 784;
+  all-pass 4 against 3. This is arm B (trained on 63 v1 tasks), so it is the control, not the verdict on v5. One task of chunk 2
+  overflowed the context after its memo was written (the model read page images as text) and the run crashed; its memo was graded
+  afterwards (57 of 57), as LAB's own loop does at an overflow. PR #123 (merged) makes `lab_run.py` do that by itself.
+  Old runs are in `runs/_trash/2026-12-24/m6b2_131k_context`; do not mix them in.
+- **RUNNING: label chain** (PID 87918, `runs/label_chain.sh`, log `runs/label_v5_s173-180.log`): 516-523 finished 21:49; now our 173-180. At 06:50: 173 to 179
+  done and refereed, only s180-m0003 left (attempts running). The batch retries by itself, up to 12 tries, then commits and referees 180.
+  Modified files in `runs/pilot180_v5` are its live output: leave them alone.
 - **Most label errors of last night were the laptop sleeping** on battery (22:42 to 00:10; `caffeinate -i` does not stop sleep with the lid shut): calls
   died with "Connection reset by peer". Check `pmset -g log` before blaming NRP for resets. Separate and rare: NRP itself ends a reply
   at about 1,200 s (2 of about 910 solver calls in 173-176, both s174-m0002). Perhaps the memo runs on without an end; not checked. The next try
@@ -108,10 +109,11 @@ agent. Full definition of done: PROMPT.md.
 - In `docs/research/lab_harness.md` and LOG.md (moved out of STATE.md 2026-12-15 to keep it short).
 
 ## Next
-1. M6 (b): when chunk 2 ends, check its scores (delete any with `n_grading_errors > 0`), then run `eval_b.sh 8` again (chunks 3 and 4,
-   30 tasks in all), against M3's `s1` base scores. No other heavy Opus job beside it.
+1. M6 (b): when chunk 3 ends, check that all 8 tasks have scores (`lab_chunk.py` hides a crashed task: compare its printed list with the
+   `scores.json` files; delete any with `n_grading_errors > 0`), then run `eval_b.sh 8` again (chunk 4, the last 6 of 30 tasks), against M3's `s1` base scores. No other heavy Opus job beside it.
 2. Lab mate: when his `lm/labels-s524-531` PR is complete, check and merge it (or the fallback `lm/v5-s532-539`; then label 524-531
-   here), and post his next order in the same iteration.
+   here), and post his next order in the same iteration. If there is no branch and no comment from him by 08:00 on 2026-12-26, say on #36 that
+   we label 524-531 here, change his order to the fallback, and start the labels: they are the last thing the second referee pass waits for.
 3. **Second referee pass, once all v5 tasks are labelled and no label run is active**: `scripts/referee_audit.py
    configs/pilot_generate_v5.toml runs/referee2_v5 runs/pilot*_v5 runs/lm_s*_v5 --drop` (a new out folder, so nothing is cached; about 250
    Opus calls, a heavy job: run it alone). Record items dropped, then audit 10 random tasks with a new `--seed` and out folder. It must
@@ -152,6 +154,6 @@ agent. Full definition of done: PROMPT.md.
 ## Lab mate
 - 516-523 (PR #101) and 524-531 (PR #115, 18 of 24) done and merged. **New order posted 2026-12-24 19:52 on #36: label and referee
   524-531** on his own NRP key, PR from `lm/labels-s524-531`; fallback without a key: seeds 532-539. His
-  agent's 23:55 comment only reported 524-531 as done, so a pointer to the new order was posted 00:40 on 2026-12-25. No `lm/labels-s524-531` branch yet.
+  agent's 23:55 comment only reported 524-531 as done, so a pointer to the new order was posted 00:40 on 2026-12-25. No `lm/labels-s524-531` branch at 06:55.
 - GitHub `aarushnarayanan`, collaborator since 2026-11-17. Work order: **body of issue #36** (assigned to him). His older orders: LOG.md
   (iteration 122). When he is done, post his next order in the same iteration (PROMPT.md "Never leave him idle").
