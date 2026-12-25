@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-24 20:00, autopilot iteration 129.
+Last updated: 2026-12-24 21:35, autopilot iteration 130.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -69,10 +69,13 @@ agent. Full definition of done: PROMPT.md.
   (YaRN, 409,600) has **still not run on a GPU**: if the pod crashes, read `runs/m6/vllm_crash_*.log` first. All 8 old runs are in
   `runs/_trash/2026-12-24/m6b2_131k_context`; do not mix them with the new ones. The script deletes the pod at the end; if the script is
   dead, delete the pod by hand.
-- **RUNNING: label chain** (PID 86903, `runs/label_chain.sh`, log `runs/label_chain.log`): 165-172 done 12:11; on the lab mate's 516-523 since
-  12:11 (log `runs/label_v5_lm516-523.log`; 516 to 521 committed by 17:10; at 19:50 522's last task was on attempt 3 of 3 and 523 was running), then 173-180. About 8 hours a group, so done about 2026-12-25 05:00
-  (a guess). The batch retries by itself, up to 12 tries; the chain stops at the first group that fails. Modified `runs/lm_s516_v5` to
-  `lm_s523_v5` files in the checkout are its live output: leave them alone.
+- **RUNNING: label chain** (PID 87918, `runs/label_chain.sh`, log `runs/label_chain.log`), restarted 21:29 on PR #122: the lab mate's
+  523 first (one task left, s523-m0002, its attempt 3; log `runs/label_v5_lm516-523.log`), then our 173-180
+  (`runs/label_v5_s173-180.log`, about 8 hours). The batch retries by itself, up to 12 tries; the chain stops at the first group that
+  fails. Modified `runs/lm_s523_v5` and `runs/pilot173_v5` to `pilot180_v5` files in the checkout are its live output: leave them alone.
+- **NRP cuts replies at 1,200 s** (new on 2026-12-24: 15 cuts in seeds 516, 522, 523, none in 160-172; cause unknown, a probe at 21:26 was
+  healthy, 37 tokens/s). PR #122 (merged) stops one memo from being resent 7 times. If s523-m0002 still fails after a few tries, look at
+  what its memo call writes for 20 minutes.
 - **s122-m0003 and s127-m0003 have no referee verdict** (Opus's safeguards refuse their referee prompt; PR #96 caches it
   as `refused`). Their criteria stay as labelled; not rephrasing around it.
 
@@ -116,7 +119,7 @@ agent. Full definition of done: PROMPT.md.
    ratios: `SPLITS` in the Job must match the export, or arm A trains on test tasks.
 
 ## Needs Sirui
-- **#120 (charger), reopened 2026-12-24 19:55:** on battery again (60%, under 3 hours left). `SleepDisabled` is 0, so the lid must stay
+- **#120 (charger), reopened 2026-12-24 19:55:** on battery (50% at 21:29, about 7 hours left, less than the labels need). `SleepDisabled` is 0, so the lid must stay
   open too. Close it once the laptop is on AC.
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - When all jobs are done for good: remind Sirui She to undo `sudo pmset -a disablesleep 0` (#44, closed 2026-11-21).

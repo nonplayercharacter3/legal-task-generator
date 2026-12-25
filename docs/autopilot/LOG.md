@@ -1333,3 +1333,15 @@ Moved from STATE.md (rejections):
 - Lab mate: seed 531 (1 of 3) arrived, batch complete. PR #115 checked (349 files, all his run folders, no traces or logs, CI green) and merged
   (e9f1fe1): 268 v5 tasks on `main`, 228 with a label. Seed 531's two rejections read, both correct (STATE.md). Next order posted on #36.
 - Tokens of his 18 tasks in the solver format: median 65,220, longest 82,375, none over 92,160.
+
+## 2026-12-24 21:35, iteration 130
+
+- Label run stuck on s523-m0002 attempt 3 since 20:10: NRP closed the memo stream at almost exactly 1,200 s, 3 times in a row. Across all
+  runs' logs there are 27 such cuts, 15 of them in seeds 516 (1), 522 (4) and 523 (10), none in 160-172. The client counted each as a cheap
+  dropped connection and would resend up to 6 times (140 minutes a call). PR #122 (merged, e93bec4): a failed call that lasted longer than
+  `timeout` uses up `timeout_retries` (1). 190 tests pass; the new one fails without the change.
+- Probe at 21:26: a short and a 59k-token prompt both answered in about 15 s, 37 tokens/s, so NRP was healthy. Why the cut memos ran 20
+  minutes is not known.
+- Stopped the label batch (PID 15415; SIGTERM waited on its worker, so SIGKILL) and restarted the chain as PID 87918 with 516-523, then
+  173-180. Attempts 1 and 2 of s523-m0002 came from its cache. The old log is `runs/label_v5_lm516-523.before-pr122.log`.
+- M6 (b) chunk 1 (PID 85381) still waits for the charger (#120 open). Lab mate: no reply yet to the 19:52 order; issue #36 matches STATE.md.
