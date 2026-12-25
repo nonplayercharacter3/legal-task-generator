@@ -1,0 +1,102 @@
+{
+  "matter_id": "s531-m0002",
+  "accepted": false,
+  "failed_gate": "issue_check",
+  "reason": "missing: [\"I5\"]",
+  "split": null,
+  "solver_pass_rate": null,
+  "unsolved": false,
+  "difficulty": [],
+  "label_pending": false,
+  "labelled_by": null,
+  "gates": [
+    {
+      "name": "ledger_schema",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "consistency",
+      "passed": true,
+      "details": {
+        "mismatches": [],
+        "reworded": 2,
+        "checked": 63
+      }
+    },
+    {
+      "name": "issue_check",
+      "passed": false,
+      "details": {
+        "missing": [
+          "I5"
+        ],
+        "results": [
+          {
+            "issue": "I1",
+            "present": true,
+            "evidence": "Schedule 4.6, item 1: \"The agreement requires the prior written consent of Larkspur Hospitality Group, LLC to any change of control of the Company, including any transfer of a majority of the outstanding capital stock of the Company. If such consent is not obtained, Larkspur Hospitality Group, LLC may terminate the agreement upon written notice to the Company.\" By contrast, Schedule 7.2(d) (Required Consents) lists only: \"1. Consent of the landlord under the Lease to the transfer of the Shares to Buyer contemplated by this Agreement.\"",
+            "reason": "Section 6.4 (Seller's efforts covenant) and Section 7.2(d) (closing condition) reach only 'Required Consents', which is defined by reference to Schedule 7.2(d). That schedule lists only the landlord consent, and the landlord consent was obtained in the estoppel certificate. Because the Larkspur consent is disclosed on Schedule 4.6, it falls outside the Section 4.6 consents representation. So its absence is not an indemnifiable breach under Section 9.2(a). Seller had no covenant to obtain it. Nothing in the folder shows Larkspur consented, and the closing press release says only that venue relationships continue. The change of control occurred at the June 30, 2026 Closing. Larkspur's termination right under a Material Contract (a master venue supply agreement) therefore remains live, and Buyer has no clear recourse against Seller. This is not a lapsed window that the client has accepted. The exposure continues, and Buyer can still act on it, for example by approaching Larkspur for a consent or waiver now. One caveat: the folder does not say Larkspur is the Company's largest customer. The core gap is nonetheless present and still matters to Buyer."
+          },
+          {
+            "issue": "I2",
+            "present": true,
+            "evidence": "SPA Section 9.1: \"The representations and warranties contained in this Agreement other than the Fundamental Representations (the \"General Representations\") shall survive the Closing until the First Installment Date (as defined in the Seller Note).\" Seller Note Section 2.1: \"The first installment is due on September 30, 2026 (the \"First Installment Date\").\" The Note's Issue Date and the Closing are both June 30, 2026. LOI ¶6.2: General Representations \"would survive Closing for 18 months after Closing.\"",
+            "reason": "Read together, the two provisions cut survival of every General Representation to about 92 days after the June 30, 2026 Closing. That covers the financial statements, undisclosed liabilities, fleet title and condition, material contracts and customers, and employment and compliance representations. The LOI contemplated 18 months. Section 9.1 states that the survival periods replace the statute of limitations, and Delaware enforces such contractual shortening. Buyer, the firm's client, is the indemnified party, so it bears the loss. Partial mitigants exist: the Fundamental and Tax representations survive longer, and the Pre-Closing Liabilities and Pre-Closing Taxes indemnities under Sections 9.2(c)-(d) arguably survive as agreements. These do not cure the gap, because the rep-based claims would still expire. The problem is still actionable. The latest date in the folder is September 15, 2026 (the Bill of Sale), and the window closes September 30, 2026. Buyer can therefore still serve written claim notices with reasonable specificity under Section 9.1 to preserve its claims, or seek an amendment. Nothing in the folder shows Buyer has accepted the lapse.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "\"The representations and warranties contained in this Agreement other than the Fundamental Representations (the \"General Representations\") shall survive the Closing until the First Installment Date (as defined in the Seller Note).\"",
+                "reason": "The SPA itself shows that survival of the General Representations is tied to the First Installment Date, a term defined only in the Seller Note. The SPA never states that date or how far it falls after Closing. On its face, the clause reads as an ordinary choice to line up survival with the setoff mechanics in Section 9.8. Two facts are needed to see the problem, and neither appears in this document: (1) the Seller Note sets the First Installment Date at September 30, 2026, about 90 days after a June 30 Closing; (2) the Letter of Intent had agreed an 18-month survival period. The SPA does say it supersedes the LOI, but it does not give the LOI's terms. Without those facts, an associate could not tell from this document alone that the survival window is unusually short and harms Buyer."
+              },
+              "seller_note.md": {
+                "findable": false,
+                "evidence": "The first installment is due on September 30, 2026 (the \"First Installment Date\").",
+                "reason": "The note sets the First Installment Date at September 30, 2026, three months after the June 30, 2026 Issue Date and Closing. Read alone, that is an ordinary quarterly amortization term, and nothing in the note ties survival of the General Representations to that date. The note's setoff rights under Section 4.1 run to Article IX claims without any reference to a survival cutoff. The harm to the Buyer comes only from Purchase Agreement Section 9.1, which ends survival on the First Installment Date, and from the LOI's agreed 18-month period. Neither appears in this document, so an associate reading the note alone would not see the survival gap."
+              }
+            }
+          },
+          {
+            "issue": "I3",
+            "present": true,
+            "evidence": "Key Employee Agreement Section 7.1: \"The Company shall indemnify, defend and hold harmless the Executive from and against any and all Losses arising out of or relating to any act or omission of the Executive in his capacity as an officer, director or employee of the Company, whether before or after the Effective Date ... The Company's obligations under this Section 7.1 apply without limitation as to amount. They do not apply to Losses finally adjudicated by a court of competent jurisdiction to have resulted from the Executive's fraud or willful misconduct.\" SPA Section 12.8: \"Each Ancillary Agreement controls over this Agreement as to the matters it addresses.\"",
+            "reason": "The problem is present and unresolved. The Key Employee Agreement is an Ancillary Agreement under the SPA. Section 7.1 makes the Company, now Buyer's wholly owned subsidiary, indemnify Remound without any cap. It expressly covers his conduct before the Effective Date, and the only carve-out is adjudicated fraud or willful misconduct. That reaches mere negligence and pre-closing breaches by Remound as President, which are the same conduct behind Seller's and the Seller Indemnitor's joint and several liability for Pre-Closing Liabilities and rep breaches under SPA 9.2 and 9.7. SPA 9.7 does say the Seller Indemnitor has no right of \"contribution, indemnification, subrogation or reimbursement against the Company.\" However, SPA 12.8 makes the Key Employee Agreement control over the SPA as to matters it addresses. Neither document carves Article IX payments out of the 7.1 indemnity. The $1,850,000 Cap in SPA 9.5(a) limits only Seller-side Article IX liability and does not limit the Company's 7.1 obligation. The result is that Remound can claim that any Article IX recovery Buyer obtains from him is a Loss arising from his acts as an officer, and push it back onto the Company. Under 7.2 the Company must also advance his defense costs. That loops Buyer's recovery back to Buyer and leaves the Company with uncapped exposure. The Key Employee Agreement is in effect and nothing in the folder fixes this, so it remains actionable for Buyer, for example by amending the agreement or getting a written waiver from Remound."
+          },
+          {
+            "issue": "I4",
+            "present": true,
+            "evidence": "Seller Note Section 4.2: \"The aggregate Losses recoverable by Maker and the other Buyer Indemnitees under the Purchase Agreement and this Note, by setoff or otherwise, shall not exceed the Cap, other than Losses arising from Fraud.\" SPA Section 9.5(b) carves out from the Cap \"(i) Fraud, (ii) any inaccuracy in or breach of any Fundamental Representation, or (iii) any Pre-Closing Taxes,\" and SPA Section 12.8 states: \"Each Ancillary Agreement controls over this Agreement as to matters it addresses.\"",
+            "reason": "The Seller Note is an Ancillary Agreement under the SPA definition. Section 4.2 of the Note expressly addresses the aggregate Losses recoverable under the Purchase Agreement, and it applies 'by setoff or otherwise', so it is not limited to setoff. Its only carve-out is Fraud. Under SPA Section 12.8, the Note controls on this matter. That lets Seller argue that claims for breach of Fundamental Representations (title, capitalization, authority, brokers) and for Pre-Closing Taxes are now subject to the $1,850,000 Cap. Those claims were uncapped in the SPA and the LOI, so the Note's definition of the Cap is not just a matter of scope. The narrowing hurts Buyer, the firm's client, as the indemnified party. Nothing in the folder cures it or shows it was intended. The issue remains actionable: the survival periods for Fundamental Representations and taxes run until statute of limitations plus 60 days, no such claim has yet been capped in practice, and the client can seek a corrective amendment with Holder under Note Section 9.1 or prepare its construction arguments."
+          },
+          {
+            "issue": "I5",
+            "present": false,
+            "evidence": "Bill of Sale Section 1.1: \"In this Bill of Sale, \"Affiliate Fleet Assets\" means the items listed on Annex A.\" Bill of Sale Section 9.2: \"This Bill of Sale is delivered under the Purchase Agreement. Except as expressly provided in this Bill of Sale, nothing in it expands, limits or otherwise affects any representation, warranty, covenant, indemnity or other right or obligation of any party under the Purchase Agreement.\"",
+            "reason": "The omission is real: Annex A lists only chiavari chairs and banquet tables, so the Halden Lounge Collection was not conveyed. But the claimed problem, that Seller's Section 2.4 obligation is now discharged, does not hold.\n\n- **The narrow definition is scoped.** The Bill of Sale defines \"Affiliate Fleet Assets\" only \"in this Bill of Sale.\" It does not redefine the SPA term, which still expressly includes the Halden Lounge Collection.\n- **Section 2.4's discharge sentence does not reach this document.** The SPA defines \"Bill of Sale\" as the instrument conveying the Affiliate Fleet Assets as the SPA defines them. A partial conveyance is not that instrument.\n- **Section 12.8 points the same way.** It makes the Bill of Sale control as to the matters it addresses. One of those matters, in its own Section 9.2, is that nothing in it limits or affects any obligation under the Purchase Agreement. So the governing ancillary document itself preserves Seller's full SPA obligation.\n\nAs a result, Buyer keeps its remedies for the unconveyed Halden items:\n- Seller's continuing obligation under Section 2.4, now past the 90-day deadline;\n- the further-assurances covenant in Section 6.10;\n- Section 2.4's bar on the Fleet Owner disposing of the assets;\n- indemnity under Section 9.2(b), with Seller Indemnitor liability under Section 9.7;\n- setoff against the Seller Note under Section 4.1, which expressly covers Section 2.4.\n\nThe documents cure the discharge theory. What remains is an ordinary breach the client can enforce, not a waiver or discharge."
+          },
+          {
+            "issue": "I6",
+            "present": true,
+            "evidence": "SPA §2.6(b): \"Buyer may, within 30 days after delivery of the Fleet Count Certificate, deliver to Seller a written notice (a \"Fleet Shortfall Notice\")... If Buyer does not deliver a Fleet Shortfall Notice within such period, the Fleet Count Certificate shall be final and binding on the parties and no Fleet Shortfall Adjustment shall be payable other than any Fleet Shortfall Adjustment shown on the face of the Fleet Count Certificate.\" Bill of Sale §5.1: \"Seller delivered the Fleet Count Certificate to Buyer under Section 2.6(a) of the Purchase Agreement on July 24, 2026. Buyer delivered its Fleet Shortfall Notice to Seller on September 4, 2026.\"",
+            "reason": "Read together, the documents show the Buyer (the client) missed the SPA §2.6(b) deadline. The Fleet Count Certificate was delivered on July 24, 2026, which was timely under the 45-day window in §2.6(a). The 30-day notice window therefore closed on August 23, 2026. The client's Fleet Shortfall Notice was not delivered until September 4, 2026, twelve days late. Under §2.6(b), the Seller can argue the certificate is final and binding and that no Seller Note principal reduction is available. Nothing in the folder cures the lateness. Bill of Sale §5.3 and §5.4 only reserve each side's rights and confirm that neither side waives its position. Seller expressly reserves its rights and has not accepted the notice or agreed to any adjustment, and Bill of Sale §9.2 says the SPA is unaffected. The issue is still actionable. The dispute was unresolved as of September 15, 2026, and nothing records the client accepting the certificate. The client faces losing a potentially significant principal reduction on the Seller Note it owes. It needs to weigh arguments such as waiver or estoppel, or alternative routes such as an indemnity or setoff claim under §4.10(c) and Article IX, before the General Representations expire on the September 30, 2026 First Installment Date.",
+            "alone": {
+              "stock_purchase_agreement.md": {
+                "findable": false,
+                "evidence": "If Buyer does not deliver a Fleet Shortfall Notice within such period, the Fleet Count Certificate shall be final and binding on the parties and no Fleet Shortfall Adjustment shall be payable other than any Fleet Shortfall Adjustment shown on the face of the Fleet Count Certificate.",
+                "reason": "The SPA alone sets the rule in Section 2.6(b). Buyer has 30 days after the Fleet Count Certificate is delivered to give a Fleet Shortfall Notice. If it misses that window, the certificate becomes final and Buyer loses the Seller Note principal reduction. The SPA also sets the certificate deadline at 45 days after Closing. It does not show when the certificate was actually delivered (July 24, 2026) or when Buyer sent its notice (September 4, 2026). Those dates come only from the Bill of Sale (D5). Without them, an associate reading the SPA could see a deadline risk in general but could not tell that the window was missed. The actual problem, a notice 12 days late, depends on the other document."
+              },
+              "bill_of_sale.md": {
+                "findable": false,
+                "evidence": "Seller delivered the Fleet Count Certificate to Buyer under Section 2.6(a) of the Purchase Agreement on July 24, 2026. Buyer delivered its Fleet Shortfall Notice to Seller on September 4, 2026.",
+                "reason": "The Bill of Sale gives both dates: certificate delivered July 24, 2026 and Buyer's Fleet Shortfall Notice delivered September 4, 2026, a gap of 42 days. It also shows the claim is disputed and that Buyer reserves it, tying it to Section 2.6 of the Purchase Agreement and Section 3.4 of the Seller Note. It does not say how long Buyer had to give the notice, and it does not say that a late notice makes the certificate final and cuts off the Fleet Shortfall Adjustment. Those terms are in Purchase Agreement Section 2.6(b). Without that document, an associate cannot tell that the notice was late or that the lateness bars the Seller Note reduction. The reservation of rights in Section 5 suggests Buyer still treats the claim as live."
+              }
+            }
+          }
+        ],
+        "absent_parties": []
+      }
+    }
+  ]
+}
