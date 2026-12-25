@@ -1390,3 +1390,14 @@ Moved from STATE.md (rejections):
   error, only that the load had not returned; why it was slower is not known. Limit raised to 900 s (local script, not in the repo).
 - Restarted 07:41 as PID 30858; pod Pending 75 seconds later. The old log is `runs/m6/eval_b2_chunk3a.log`.
 - Labels: s180-m0003 on attempt 2 of 3. Lab mate: no branch and no new comment; issue #36 is open, assigned and matches STATE.md.
+
+## 2026-12-25 11:25, iteration 135
+
+- M6 (b) chunk 3 ended 09:43 (pod ready 07:58, deleted by the script). All 8 agent runs finished, but the Claude 5-hour limit (reset 11:00) cut the
+  judging of 5: 345 criteria errored. The outputs are intact, so only the errored criteria are judged again, not the tasks rerun.
+  `runs/lab_sample/regrade2.py` (local) now takes the tag from `LAB_TAG`. Old `scores.json` copies: `runs/_trash/2026-12-25/lab_m6b2_errored2`.
+- Started 11:20: `runs/m6/chunk4_chain.sh` (PID 48691): re-judge, then chunk 4 (last 6 tasks) on the pod, then re-judge again if needed.
+- Labels: s180-m0003 done, the chain ended 08:16 (exit 0). All 250 v5 tasks up to seed 180 and 523 are labelled; 18 (524-531) are not.
+- Second referee pass started on those 250, verdicts only (`runs/referee2_warm.sh`, PID 51561, output `runs/referee2_v5`). It waits while the LAB
+  chain is judging. Dropping criteria is a later, separate step.
+- Lab mate: no branch and no comment since our 00:34 pointer. Issue #36 is open, assigned and matches STATE.md.
