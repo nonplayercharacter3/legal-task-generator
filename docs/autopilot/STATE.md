@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-25 00:45, autopilot iteration 131.
+Last updated: 2026-12-25 04:35, autopilot iteration 132.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -63,15 +63,16 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **RUNNING, POD QUEUED: M6 (b) chunk 1, rerun** (PID 85381, log `runs/m6/eval_b2_chunk1d.log`): `runs/m6/eval_b.sh 8`,
-  adapter `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. Laptop on AC since 00:10, pod `ltg-vllm-qwen` submitted 00:16 on 2026-12-25; at 00:34 it was
-  Pending because no matching A100 node had room (the namespace quota is fine, 7 of 12). Do not send more requests. If it is still Pending on
-  2026-12-27, open a `needs-sirui` issue (PROMPT.md M6). The long context (YaRN, 409,600) has **still not run on a GPU**: if the pod
-  crashes, read `runs/m6/vllm_crash_*.log` first. The old runs are in `runs/_trash/2026-12-24/m6b2_131k_context`; do not mix them with the
-  new ones. The script deletes the pod at the end; if the script is dead, delete the pod by hand.
-- **RUNNING: label chain** (PID 87918, `runs/label_chain.sh`, log `runs/label_v5_s173-180.log`): 516-523 finished 21:49; now our 173-180. Seed 173
-  done; 174 and 175 have tasks left for the next try, 176 is running. About 8 hours from 00:10. The batch retries by itself, up to 12 tries.
-  Modified files in `runs/pilot174_v5` to `pilot180_v5` are its live output: leave them alone.
+- **RUNNING, POD QUEUED: M6 (b) chunk 2** (PID 17630, log `runs/m6/eval_b2_chunk2.log`, started 04:31 on 2026-12-25): `runs/m6/eval_b.sh 8`,
+  adapter `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. Chunk 1 took 2 h 45 min once its pod was ready. If the pod is still Pending on
+  2026-12-27, open a `needs-sirui` issue (PROMPT.md M6). The script deletes the pod at the end; if the script is dead, delete the pod by hand.
+- **M6 (b) chunk 1 done 04:23: 8 of 8 scored, 0 grading errors, the 409,600 context works.** Adapter 300 of 376 criteria (79.8%), base 304 (80.9%),
+  1 of 8 all-pass each: no movement so far, too few tasks to conclude. One task on each side scored near 0 because the model used
+  all 60 turns without writing a file (different tasks); on the other 6 the adapter has 270 of 295, the base 267. Old runs are in
+  `runs/_trash/2026-12-24/m6b2_131k_context`; do not mix them in.
+- **RUNNING: label chain** (PID 87918, `runs/label_chain.sh`, log `runs/label_v5_s173-180.log`): 516-523 finished 21:49; now our 173-180. At 04:30: 173 to 176
+  done, 178 and 179 have one task each labelled, 8 tasks left in 177 to 180. The batch retries by itself, up to 12 tries.
+  Modified files in `runs/pilot177_v5` to `pilot180_v5` are its live output: leave them alone.
 - **Most label errors of last night were the laptop sleeping** on battery (22:42 to 00:10; `caffeinate -i` does not stop sleep with the lid shut): calls
   died with "Connection reset by peer". Check `pmset -g log` before blaming NRP for resets. Separate and rare: NRP itself ends a reply
   at about 1,200 s (2 of about 910 solver calls in 173-176, both s174-m0002). Perhaps the memo runs on without an end; not checked. The next try
@@ -107,8 +108,8 @@ agent. Full definition of done: PROMPT.md.
 - In `docs/research/lab_harness.md` and LOG.md (moved out of STATE.md 2026-12-15 to keep it short).
 
 ## Next
-1. M6 (b): when chunk 1 ends, check its scores (delete any with `n_grading_errors > 0`), then run `eval_b.sh 8` again, 4 chunks for
-   the 30 tasks, against M3's `s1` base scores. No other heavy Opus job beside it.
+1. M6 (b): when chunk 2 ends, check its scores (delete any with `n_grading_errors > 0`), then run `eval_b.sh 8` again (chunks 3 and 4,
+   30 tasks in all), against M3's `s1` base scores. No other heavy Opus job beside it.
 2. Lab mate: when his `lm/labels-s524-531` PR is complete, check and merge it (or the fallback `lm/v5-s532-539`; then label 524-531
    here), and post his next order in the same iteration.
 3. **Second referee pass, once all v5 tasks are labelled and no label run is active**: `scripts/referee_audit.py

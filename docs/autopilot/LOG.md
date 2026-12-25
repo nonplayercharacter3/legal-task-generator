@@ -1355,3 +1355,15 @@ Moved from STATE.md (rejections):
   that failed with "Connection reset by peer" fall in the same runs (two calls in seeds 173 and 175 died after exactly the same 581.75 s).
   The 1,200 s cuts are something else: 2 in 173-176, both s174-m0002, on NRP's side.
 - Lab mate: agent reported 524-531 done at 23:55, without mentioning the new order; posted a short pointer to it on #36.
+
+## 2026-12-25 04:35, iteration 132
+
+- M6 (b) chunk 1 finished (pod ready 01:38, done 04:23, pod deleted by the script). 8 of 8 scored, 0 grading errors. Criteria passed, adapter
+  against base `s1`, in the order of the log: 31/31 and 31/31; 29/40 and 0/40; 39/41 and 40/41; 1/41 and 37/41; 45/54 and 43/54; 51/55 and
+  50/55; 54/57 and 52/57; 50/57 and 51/57. Sum 300 and 304 of 376; all-pass 1 of 8 each.
+- The 1/41 (adapter) and the 0/40 (base) are runs that hit LAB's 60-turn cap with an empty output folder, not harness errors, so both count.
+  The adapter's 29/40 also hit the cap: it wrote the redline but no cover note.
+- Chunk 2 started 04:31 (PID 17630); its pod was Pending 45 seconds later. NRP's llms.txt read first; the pod keeps to it.
+- Labels: 173 to 176 complete, 8 tasks left in 177 to 180; 7 tries ended in an error so far (dropped streams, timeouts) and are retried.
+- Lab mate: no new comment and no `lm/labels-s524-531` branch; issue #36 is open, assigned and matches STATE.md. His old branch
+  `lm/cheaper-check-roles` is the closed PR #100: nothing to do.
