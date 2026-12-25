@@ -71,7 +71,7 @@ agent. Full definition of done: PROMPT.md.
   all 60 turns without writing a file (different tasks); on the other 6 the adapter has 270 of 295, the base 267. Old runs are in
   `runs/_trash/2026-12-24/m6b2_131k_context`; do not mix them in.
 - **RUNNING: label chain** (PID 87918, `runs/label_chain.sh`, log `runs/label_v5_s173-180.log`): 516-523 finished 21:49; now our 173-180. At 04:30: 173 to 176
-  done, 178 and 179 have one task each labelled, 8 tasks left in 177 to 180. The batch retries by itself, up to 12 tries.
+  done, 178 and 179 have one task each labelled, 9 tasks left in 177 to 180. The batch retries by itself, up to 12 tries.
   Modified files in `runs/pilot177_v5` to `pilot180_v5` are its live output: leave them alone.
 - **Most label errors of last night were the laptop sleeping** on battery (22:42 to 00:10; `caffeinate -i` does not stop sleep with the lid shut): calls
   died with "Connection reset by peer". Check `pmset -g log` before blaming NRP for resets. Separate and rare: NRP itself ends a reply

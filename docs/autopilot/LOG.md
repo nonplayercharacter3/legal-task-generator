@@ -1364,6 +1364,6 @@ Moved from STATE.md (rejections):
 - The 1/41 (adapter) and the 0/40 (base) are runs that hit LAB's 60-turn cap with an empty output folder, not harness errors, so both count.
   The adapter's 29/40 also hit the cap: it wrote the redline but no cover note.
 - Chunk 2 started 04:31 (PID 17630); its pod was Pending 45 seconds later. NRP's llms.txt read first; the pod keeps to it.
-- Labels: 173 to 176 complete, 8 tasks left in 177 to 180; 7 tries ended in an error so far (dropped streams, timeouts) and are retried.
+- Labels: 173 to 176 complete, 9 tasks left in 177 to 180; 7 tries ended in an error so far (dropped streams, timeouts) and are retried.
 - Lab mate: no new comment and no `lm/labels-s524-531` branch; issue #36 is open, assigned and matches STATE.md. His old branch
   `lm/cheaper-check-roles` is the closed PR #100: nothing to do.
