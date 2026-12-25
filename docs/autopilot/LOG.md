@@ -1323,3 +1323,13 @@ Moved from STATE.md (rejections):
 - Wrote his next order (labels for 524-531) to `runs/.autopilot/lm_next_order.md`, to post when PR #115 is merged. Test-run in a scratch clone:
   generate with labels deferred, merge, then label on a second branch: 25 of 25 labelled and committed to the branch; the referee step errors on
   the fake model (no such role) and leaves the criteria alone, so only the real run covers it.
+
+## 2026-12-24 20:00, iteration 129
+
+- M6 (b) chunk 1: both pods (18:40, 18:50) crashed at start. vLLM refuses a context over 262,144 unless `VLLM_ALLOW_LONG_MAX_MODEL_LEN=1` is
+  set; the model card sets it, PR #118 had left it out. PR #121 (merged) adds it, checked by a server dry run only. Stopped PID 22181, deleted
+  its Pending pod, restarted as PID 85381, which also clears the two nodes it had wrongly excluded. It waits for AC: the laptop is on battery
+  again (#120 reopened).
+- Lab mate: seed 531 (1 of 3) arrived, batch complete. PR #115 checked (349 files, all his run folders, no traces or logs, CI green) and merged
+  (e9f1fe1): 268 v5 tasks on `main`, 228 with a label. Seed 531's two rejections read, both correct (STATE.md). Next order posted on #36.
+- Tokens of his 18 tasks in the solver format: median 65,220, longest 82,375, none over 92,160.
