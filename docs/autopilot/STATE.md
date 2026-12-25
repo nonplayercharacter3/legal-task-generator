@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-24 14:45, autopilot iteration 127.
+Last updated: 2026-12-24 18:55, autopilot iteration 128.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -64,21 +64,22 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **WAITING FOR THE CHARGER: M6 (b) chunk 1, rerun** (PID 22181, log `runs/m6/eval_b2_chunk1c.log`, started 2026-12-24 14:40): `runs/m6/eval_b.sh 8`,
-  adapter `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. The laptop is on battery and the script submits the pod only on AC (it checks every 10
-  minutes). Replaces PID 14091, whose pod sat Pending for 3 hours. PR #119 (merged): the pod may now also run in US Central and downloads the
+- **RUNNING: M6 (b) chunk 1, rerun** (PID 22181, log `runs/m6/eval_b2_chunk1c.log`): `runs/m6/eval_b.sh 8`,
+  adapter `arm-b-v1-solver` epoch 3, LAB tag `m6b2`. The laptop is on AC again; the pod was submitted at 18:40 on 2026-12-24 and got a GPU
+  after about 5 minutes. PR #119 (merged): the pod may now also run in US Central and downloads the
   weights to the node's disk. Neither that nor PR #118's long context (YaRN, 409,600) has **run on a GPU yet**: if the pod crashes, read
   `runs/m6/vllm_crash_*.log` first. All 8 old runs are in `runs/_trash/2026-12-24/m6b2_131k_context`; do not mix them with the new ones.
-  The script deletes the pod at the end; if the script is dead, delete the pod by hand. If it has not started by 2026-12-26 12:00, open a
-  `needs-sirui` issue.
+  The script deletes the pod at the end; if the script is dead, delete the pod by hand.
 - **RUNNING: label chain** (PID 86903, `runs/label_chain.sh`, log `runs/label_chain.log`): 165-172 done 12:11; on the lab mate's 516-523 since
-  12:11 (log `runs/label_v5_lm516-523.log`; 516 to 518 committed at 14:40), then 173-180. About 8 hours a group, so done about 2026-12-25 05:00
+  12:11 (log `runs/label_v5_lm516-523.log`; 516 to 521 committed by 17:10, 522 and 523 left), then 173-180. About 8 hours a group, so done about 2026-12-25 05:00
   (a guess). The batch retries by itself, up to 12 tries; the chain stops at the first group that fails. Modified `runs/lm_s516_v5` to
   `lm_s523_v5` files in the checkout are its live output: leave them alone.
 - **s122-m0003 and s127-m0003 have no referee verdict** (Opus's safeguards refuse their referee prompt; PR #96 caches it
   as `refused`). Their criteria stay as labelled; not rephrasing around it.
 
 ## M5 rejections (watch list)
+- s530-m0002 (read 2026-12-24 on his branch), `consistency` F8, correct: the drafter added the platform subscriptions to the "Products"
+  definition. Same class as the next entry: the drafter widening a ledger clause.
 - Lab mate's 524 and 525 (3 rejections, read 2026-12-24 on his branch), all `consistency`, all correct. s524-m0001 F6 and s525-m0003 F5:
   the drafter added the buyer's Sections 5.1 and 5.2 to the Fundamental Representations (new class, 2 cases). s525-m0001 F6: the closing
   checklist adds a Louisiana carve-out to the APA's Delaware law. With the order-of-precedence provisos, the drafter widening a
@@ -103,8 +104,11 @@ agent. Full definition of done: PROMPT.md.
 ## Next
 1. M6 (b): when chunk 1 ends, check its scores (delete any with `n_grading_errors > 0`), then run `eval_b.sh 8` again, 4 chunks for
    the 30 tasks, against M3's `s1` base scores. No other heavy Opus job beside it.
-2. When the lab mate's 524-531 are done: read the rejections, check and merge PR #115, post his next order (no more generation is
-   needed at 250 unless the audits cut tasks: pick a job then), and add 524-531 to the labels after the chain.
+2. When the lab mate's 524-531 are done (531 is the only one left): check and merge PR #115, then post his next order in the same
+   iteration. **It is written: `runs/.autopilot/lm_next_order.md`** (label and referee 524-531 on his own NRP key; without a key, generate
+   532-539). Fill in `@DATE@` and `@SHA@`, `gh issue edit 36 --title "Lab mate: labels for v5 seeds 524 to 531" --body-file`, and comment.
+   The label-only flow was test-run on 2026-12-24 in a scratch clone (the referee step has no fake, but our chain runs that same command).
+   Do not label 524-531 here unless he falls back. Count the tokens of 524-531 (limit 92,160).
 3. **Second referee pass, once all v5 tasks are labelled and no label run is active**: `scripts/referee_audit.py
    configs/pilot_generate_v5.toml runs/referee2_v5 runs/pilot*_v5 runs/lm_s*_v5 --drop` (a new out folder, so nothing is cached; about 250
    Opus calls, a heavy job: run it alone). Record items dropped, then audit 10 random tasks with a new `--seed` and out folder. It must
@@ -113,12 +117,14 @@ agent. Full definition of done: PROMPT.md.
    ratios: `SPLITS` in the Job must match the export, or arm A trains on test tasks.
 
 ## Needs Sirui
-- **# (open): plug the laptop in.** On battery since about 14:20 on 2026-12-24, and `SleepDisabled` is 0 again. Close it once on AC.
+- Nothing open. #120 (charger) closed 2026-12-24: on AC since 18:40. `SleepDisabled` is 0, so the lid must stay open.
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - When all jobs are done for good: remind Sirui She to undo `sudo pmset -a disablesleep 0` (#44, closed 2026-11-21).
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-24: the lab mate's next job is labelling his own 524-531, not more seeds: 250 is reached and labels are the bottleneck before the
+  second referee pass.
 - 2026-12-24: the adapter is served with the same long context as the base had on NRP (YaRN factor 4 from the model card; NRP does not publish
   its exact flags). The two tasks already scored without it are rerun, so all 30 adapter runs share one setting.
 - 2026-12-24: final splits are `--ratios 0.76,0.10,0.14`: the stored splits give only 25 test tasks, the goal is 30. A task's split
@@ -142,7 +148,7 @@ agent. Full definition of done: PROMPT.md.
 
 ## Lab mate
 - 516-523 done and merged (PR #101). **524-531 running since 2026-12-23 22:58** (his PID 62930), branch `lm/v5-s524-531`, PR #115 open:
-  seeds 524 to 528 are in (2, 1, 3, 3, 3 of 3), the last at 02:49 on 2026-12-24. Nothing since, though a seed took about 45 minutes, so on 2026-12-24 a comment
-  on #36 asked him to check whether the batch is waiting or stuck. Leave the PR until all 8 seeds are in. #36 matches this.
+  seeds 524 to 530 are in (2, 1, 3, 3, 3, 3, 2 of 3), the last at 18:40 on 2026-12-24; it is moving again after a gap from 02:49 to
+  15:20. Leave the PR until seed 531 is in. #36 matches this.
 - GitHub `aarushnarayanan`, collaborator since 2026-11-17. Work order: **body of issue #36** (assigned to him). His older orders: LOG.md
   (iteration 122). When he is done, post his next order in the same iteration (PROMPT.md "Never leave him idle").

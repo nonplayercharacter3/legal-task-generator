@@ -1313,3 +1313,13 @@ Moved from STATE.md (rejections):
 - Stopped PID 14091, deleted its Pending pod, restarted as PID 22181. It waits: the laptop went on battery at about 14:20. Issue # opened.
 - Labels: 165-172 ended 12:11, exit 0. Lab mate's 516, 517, 518 labelled and refereed (2 tasks each); 519 to 523 running or queued.
 - Lab mate: nothing new on PR #115 since 02:49, no reply yet to the 11:35 comment. Issue #36 matches STATE.md.
+
+## 2026-12-24 18:55, iteration 128
+
+- Laptop back on AC (20%, charging). The M6 (b) script (PID 22181) submitted its pod at 18:40; it was scheduled after about 5 minutes. #120 closed.
+- Label chain alive: 519, 520, 521 labelled and refereed; 522 on try 2 (one NRP error), 523 next, then 173-180.
+- Lab mate: seeds 529 (3 of 3) and 530 (2 of 3) arrived, 17 accepted in 7 seeds. s530-m0002 rejected at `consistency`, correct: the drafter
+  widened "Products" with platform subscriptions.
+- Wrote his next order (labels for 524-531) to `runs/.autopilot/lm_next_order.md`, to post when PR #115 is merged. Test-run in a scratch clone:
+  generate with labels deferred, merge, then label on a second branch: 25 of 25 labelled and committed to the branch; the referee step errors on
+  the fake model (no such role) and leaves the criteria alone, so only the real run covers it.
