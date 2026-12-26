@@ -13,7 +13,7 @@ Backend: `claude_sdk`. Accepted **1 of 3** candidate matters.
 | rubric_trace | 1 | 1 | 0 | 0 |
 | rubric_tests | 1 | 1 | 0 | 0 |
 | decontamination | 1 | 1 | 0 | 0 |
-| solver_check | 1 | 0 | 0 | 1 |
+| solver_check | 1 | 1 | 0 | 0 |
 
 Bundled issue criteria (`gates.check_bundling`): 1 matter(s) flagged in the final rubric; 0 repair(s) ran, 0 cleared.
 
@@ -23,15 +23,16 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 
 | Model | Tasks | Pass rate: tasks |
 | --- | ---: | --- |
+| qwen3-small | 1 | 0.00: 1 |
 
-**1 accepted task(s) wait for `ltg label`: solver_check was deferred, so they have no difficulty label and no leak probe yet.**
+**1 accepted task(s) are marked unsolved (no attempt passed): check they are not broken.**
 
 ## Matters
 
 | Matter | Result | Split | Pass rate per model | Reason |
 | --- | --- | --- | --- | --- |
 | s525-m0001 | rejected at consistency |  |  | mismatches: [{"fact": "F6", "key": "Asset Purchase Agreement governing law", "filename": "closing_checklist.md", "ledger": "State of Delaware", "document": "Sta |
-| s525-m0002 | accepted (label pending) | train |  |  |
+| s525-m0002 | accepted (unsolved) | train | qwen3-small 0.00 |  |
 | s525-m0003 | rejected at consistency |  |  | mismatches: [{"fact": "F5", "key": "SPA definition of Fundamental Representations", "filename": "stock_purchase_agreement.md", "ledger": "Representations in Sec |
 
 ## Variety
@@ -53,6 +54,7 @@ Pass rates of the accepted tasks per labelling model. Difficulty is a label, not
 | instruction_writer | 1 | 1334 | 134 | 0 |
 | issue_solo_verifier | 8 | 115164 | 3591 | 0 |
 | issue_verifier | 5 | 578251 | 4577 | 0 |
-| judge | 3 | 23080 | 2241 | 0 |
+| judge | 7 | 65208 | 6010 | 0 |
 | ledger_writer | 5 | 26314 | 75751 | 0 |
 | rubric_writer | 1 | 8066 | 2515 | 0 |
+| solver | 176 | 4912617 | 112772 | 1 |
