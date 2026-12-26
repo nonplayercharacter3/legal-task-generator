@@ -1401,3 +1401,23 @@ Moved from STATE.md (rejections):
 - Second referee pass started on those 250, verdicts only (`runs/referee2_warm.sh`, PID 51561, output `runs/referee2_v5`). It waits while the LAB
   chain is judging. Dropping criteria is a later, separate step.
 - Lab mate: no branch and no comment since our 00:34 pointer. Issue #36 is open, assigned and matches STATE.md.
+
+## 2026-12-25 16:35, iteration 136
+
+- M6 (b)+(c) for arm B finished. Chunk 4 (last 6 tasks): pod ready 11:41, deleted by the script 12:53; the usage limit cut its judging, re-judged
+  16:16 to 16:23. All 30 tasks scored under `m6b2`, 0 grading errors. Adapter against base `s1`: (b) 1121 and 1132 of 1255, (c) 586 and 528
+  of 672, all 1707 and 1660 of 1927; all-pass 4 and 3. Bootstrap interval of the total change -4.7 to 11.4 points: no measurable change.
+- Runs with no output file: base 3 (`strategic-partnership ... scenario-03` at 60 turns, `firm-knowledge/tasks/200` at 14, `draft-motion-in-limine` at 7),
+  adapter 1 (`channel-distribution ... scenario-02` at 60). Without those 4 tasks: -0.5 points. Written up in `pilot_finetune.md`.
+- Second referee pass (PID 51561): the 16 lab-mate folders are judged, our folders follow. It sat out the usage limit from 11:36 to 16:24.
+- Lab mate: no branch and no comment since our 00:34 pointer. Issue #36 is open and assigned; the deadline in STATE.md "Next" stays 08:00 on 2026-12-26.
+- Issue #36: one stale sentence corrected (all other tasks are labelled now); the job itself is unchanged.
+- Moved here from STATE.md, rejections read 2026-12-23:
+  - Seeds 175 and 177 (2 rejections, read 2026-12-23). **s177-m0001 `issue_check` I4, FALSE**: detect term "delivered on 3 July
+    2026" drafted with 21 words inside, the matcher allowed 15; fixed by PR #114 (b30f0bf, now 30). s175-m0001 `issue_check` I4, correct:
+    a two-document issue findable from the disclosure schedule alone (`uncapped_indemnity`).
+  - Seed 173 (2 rejections, read 2026-12-23), both correct. s173-m0002 `consistency` F4: the drafter added a proviso to the
+    order of precedence (3rd case, with s515-m0003 and s518-m0002): **fix the drafter after M5**. s173-m0003 `ledger_schema`:
+    I5 contradicts a fact inside its own document, and all issues sit in one document.
+  - s164-m0001 `issue_check` I5 (read 2026-12-23), correct: `defined_term_inconsistency`, the MSA alone shows the harm. With
+    s168-m0001 and s517-m0002 this issue type is now 3 of the recent cases: fix the ledger writer for this type after M5.

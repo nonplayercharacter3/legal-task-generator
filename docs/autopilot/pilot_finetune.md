@@ -109,6 +109,24 @@ Base for (b)+(c): M3's tag `s1` scores (NRP `qwen3-small`, the same checkpoint a
 reasoning "low", same judge), so only the adapter is run (tag `m6b`, `runs/m6/eval_b.sh`, chunks of 8). This saves
 about 1,750 Opus calls; if the adapter's change is borderline, re-run the base on the pod to rule out a serving gap.
 
+## Arm B result, measures (b) and (c) (2026-12-25)
+All 30 frozen LAB tasks, adapter `arm-b-v1-solver` epoch 3 (tag `m6b2`) against the base's M3 scores (tag `s1`), one run per task, same harness and Opus
+judge, 0 grading errors on either side. Intervals are 95% bootstraps over tasks.
+
+| set | tasks | base criteria | adapter criteria | change (points) | all-pass, base and adapter |
+|---|---|---|---|---|---|
+| (b) contracts and corporate-ma | 20 | 1132 of 1255 (90.2%) | 1121 (89.3%) | -0.9 (-9.2 to 6.5) | 3 and 4 |
+| (c) other areas | 10 | 528 of 672 (78.6%) | 586 (87.2%) | +8.6 (-2.0 to 30.1) | 0 and 0 |
+| all | 30 | 1660 of 1927 (86.1%) | 1707 (88.6%) | +2.4 (-4.7 to 11.4) | 3 and 4 |
+
+**No measurable change.** The large differences come from runs that left no output file: 3 for the base (one at the 60-turn cap, two that stopped
+after 7 and 14 turns) and 1 for the adapter (at the cap). Without those 4 tasks the change is -0.5 points over 26 tasks. Fewer empty runs
+(1 against 3) may be chance: each task was run once.
+
+Limits: the base ran on NRP's endpoint and the adapter on our pod, so a serving gap is not ruled out. One adapter task
+(`employment-agreement-playbook-escalation/scenario-01`) ended on a context overflow and its existing output was graded.
+Arm B is the control (63 v1 tasks); this says nothing yet about v5, which arm A tests.
+
 ## Reading the result
 As in EVALUATION.md level 4: (a) and (b) up with (c) not down more than 2 points means useful; (a) up and (b) flat
 means the model learned our format, not LAB's skill; (a) flat means check training first. With 20 LAB tasks a change

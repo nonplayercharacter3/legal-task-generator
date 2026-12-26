@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-25 11:25, autopilot iteration 135.
+Last updated: 2026-12-25 16:35, autopilot iteration 136.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -58,21 +58,17 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M5 250 tasks on v5, test split at least 30. **250 accepted at 01:00 on 2026-12-24** (210 ours, seeds up to 180; 40 the lab
   mate's, 508-523); **268 on `main` now** with his 524-531 (18 of 24). Still open: labels for 524-531, the second referee pass, a fresh level 1 audit (the last was 8 of 10, bar 9; Next 3), the export with `--ratios`
   (stored splits: 200 train, 25 dev, 25 test). Level 2 at 209 PASS.
-- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB waiting for a GPU, adapter only
+- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB done 2026-12-25: no measurable change. Arm A is next, after the second referee pass and the final export
 - [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **RUNNING: M6 (b) chunk 3 re-judging, then chunk 4** (PID 48691, `runs/m6/chunk4_chain.sh`, log `runs/m6/eval_b2_chunk4.log`, started 11:20 on
-  2026-12-25). Chunk 3 ran all 8 tasks, but the Claude 5-hour limit cut the judging of 5 (reset 11:00). The agents' files are intact, so only
-  the errored criteria are judged again (`runs/lab_sample/regrade2.py` with `LAB_TAG=m6b2`). Then the chain starts the pod for the last 6 of
-  30 tasks, deletes it, and re-judges whatever a limit cut there. If the pod is still Pending on 2026-12-27, open a `needs-sirui` issue
-  (PROMPT.md M6). If the chain is dead, check for a pod named `ltg-vllm-qwen` and delete it by hand.
-- **RUNNING: second referee pass, verdicts only** (PID 51561, `runs/referee2_warm.sh 48691`, log `runs/referee2_warm.log`, output `runs/referee2_v5`):
-  judges the 250 labelled v5 tasks and changes no data. It works only while the LAB pod is queued or after the chain has ended, so there is
-  one heavy Opus job at a time. Cached per task: safe to stop and restart. It retries by itself after a usage limit.
-- **M6 (b) after chunks 1 and 2: 16 of 30 tasks, no movement.** Adapter 784 of 887 criteria (88.4%), base 784; all-pass 4 against 3. This is arm B
-  (trained on 63 v1 tasks), so it is the control, not the verdict on v5. Old runs are in `runs/_trash/2026-12-24/m6b2_131k_context`; do not mix them in.
+- **RUNNING: second referee pass, verdicts only** (PID 51561, `runs/referee2_warm.sh`, log `runs/referee2_warm.log`, output `runs/referee2_v5`):
+  judges the 250 labelled v5 tasks and changes no data. The lab mate's 16 folders (508-523) are judged; our `pilot*` folders follow. Cached per task: safe to stop
+  and restart. It retries by itself after a usage limit. It is the one heavy Opus job now.
+- **M6 (b)+(c) for arm B done 2026-12-25: no measurable change** on 30 LAB tasks (criteria 88.6% against 86.1%, interval -4.7 to 11.4 points; -0.5 without the
+  4 tasks where one side left no output file; all-pass 4 against 3). Table in `pilot_finetune.md`. Arm B is the control (63 v1 tasks), not the
+  verdict on v5. The chain ended 16:23 and its pod is deleted; no ltg pods or jobs in `ecepxie`.
 - **All labels of ours are done** (seeds up to 180, chain ended 08:16 on 2026-12-25). Only the lab mate's 18 tasks (524-531) have none.
 - **Most label errors of last night were the laptop sleeping** on battery (22:42 to 00:10; `caffeinate -i` does not stop sleep with the lid shut): calls
   died with "Connection reset by peer". Check `pmset -g log` before blaming NRP for resets. Separate and rare: NRP itself ends a reply
@@ -91,17 +87,9 @@ agent. Full definition of done: PROMPT.md.
   the drafter added the buyer's Sections 5.1 and 5.2 to the Fundamental Representations (new class, 2 cases). s525-m0001 F6: the closing
   checklist adds a Louisiana carve-out to the APA's Delaware law. With the order-of-precedence provisos, the drafter widening a
   ledger clause is the largest open class: fix after M5. Seeds 178 to 180 had no rejection.
-- Seeds 175 and 177 (2 rejections, read 2026-12-23). **s177-m0001 `issue_check` I4, FALSE**: detect term "delivered on 3 July
-  2026" drafted with 21 words inside, the matcher allowed 15; fixed by PR #114 (b30f0bf, now 30). s175-m0001 `issue_check` I4, correct:
-  a two-document issue findable from the disclosure schedule alone (`uncapped_indemnity`).
-- Seed 173 (2 rejections, read 2026-12-23), both correct. s173-m0002 `consistency` F4: the drafter added a proviso to the
-  order of precedence (3rd case, with s515-m0003 and s518-m0002): **fix the drafter after M5**. s173-m0003 `ledger_schema`:
-  I5 contradicts a fact inside its own document, and all issues sit in one document.
-- s164-m0001 `issue_check` I5 (read 2026-12-23), correct: `defined_term_inconsistency`, the MSA alone shows the harm. With
-  s168-m0001 and s517-m0002 this issue type is now 3 of the recent cases: fix the ledger writer for this type after M5.
 - First seeds with PR #107's prompt layout (162-164, 170-172, 15 matters): drafter output as before (8.2 documents and
   38k words a matter, against 8.3 and 38k). `issue_check` rejections among them: s170-m0003 and s164-m0001, both correct.
-- Older rejections are in LOG.md (seeds 110-124: iteration 113; 133-148: iteration 116; 149-156: iteration 118; 157-170 and 516-522: iteration 126). Classes still open, each to fix only if it grows:
+- Older rejections are in LOG.md (seeds 164, 173, 175 and 177: iteration 136; seeds 110-124: iteration 113; 133-148: iteration 116; 149-156: iteration 118; 157-170 and 516-522: iteration 126). Classes still open: `defined_term_inconsistency` harmless or findable from one document (3 or more cases; fix the ledger writer after M5); fix only if they grow:
   `ledger_schema` issues contradicting facts in their own document (3 of about 80); a filename holding a detect term
   (2 cases); a gold failing a format criterion on an aside (s110-m0001, 1 case).
 
@@ -109,8 +97,7 @@ agent. Full definition of done: PROMPT.md.
 - In `docs/research/lab_harness.md` and LOG.md (moved out of STATE.md 2026-12-15 to keep it short).
 
 ## Next
-1. M6 (b): when the chain ends, check that all 30 tasks have scores with `n_grading_errors` 0 under tag `m6b2`, compare with `s1`, and write the
-   result into `docs/autopilot/pilot_finetune.md`.
+1. When the verdicts run ends, check `runs/referee2_warm.log` for `SKIPPED` and that every one of the 250 tasks has a verdict (s122-m0003 and s127-m0003: refused).
 2. Lab mate: when his `lm/labels-s524-531` PR is complete, check and merge it (or the fallback `lm/v5-s532-539`; then label 524-531
    here), and post his next order in the same iteration. If there is no branch and no comment from him by 08:00 on 2026-12-26, say on #36 that
    we label 524-531 here, change his order to the fallback, and start the labels: they are the last thing the second referee pass waits for.
@@ -156,6 +143,6 @@ agent. Full definition of done: PROMPT.md.
 ## Lab mate
 - 516-523 (PR #101) and 524-531 (PR #115, 18 of 24) done and merged. **New order posted 2026-12-24 19:52 on #36: label and referee
   524-531** on his own NRP key, PR from `lm/labels-s524-531`; fallback without a key: seeds 532-539. His
-  agent's 23:55 comment only reported 524-531 as done, so a pointer to the new order was posted 00:40 on 2026-12-25. No `lm/labels-s524-531` branch at 11:20.
+  agent's 23:55 comment only reported 524-531 as done, so a pointer to the new order was posted 00:40 on 2026-12-25. No `lm/labels-s524-531` branch at 16:27.
 - GitHub `aarushnarayanan`, collaborator since 2026-11-17. Work order: **body of issue #36** (assigned to him). His older orders: LOG.md
   (iteration 122). When he is done, post his next order in the same iteration (PROMPT.md "Never leave him idle").
