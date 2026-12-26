@@ -9,6 +9,15 @@ Last updated: 2026-12-26 14:35, autopilot iteration 137.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
+**Generation stopped (Sirui She, 2026-12-26). This overrides every rule below about starting batches.** Start no new
+generation batch, ours or the lab mate's, and no round of 3 either, until she says so. Labels, referee passes, audits,
+the export and training go on. The work now is data quality, in this order: (1) the second referee pass with `--drop`
+and the fresh audit (Next 3); (2) the final export and arm A (Next 4), the only test of whether the data helps;
+(3) a referee from another model family on the existing tasks, since Opus writes, verifies, judges and referees;
+(4) the lawyer read (Needs Sirui). Generator changes for a later version (a wider issue library, larger checklists, the
+drafter widening ledger clauses, harmless `defined_term_inconsistency` issues) may be prepared as PRs but not run.
+The lab mate's order for 532-539 on #36 is not withdrawn yet: Sirui She decides whether to tell him.
+
 **Speed-up to 250 (Sirui She, 2026-12-22; she raised her Claude limit). Started 18:28; standing rules:**
 1. Up to two generation batches at once, `--no-label`. Batch B (165-172) ended and merged (#103); its worktree and branch
    are gone and its run files are in the main checkout. No new batch B unless the count says so.
