@@ -1421,3 +1421,16 @@ Moved from STATE.md (rejections):
     I5 contradicts a fact inside its own document, and all issues sit in one document.
   - s164-m0001 `issue_check` I5 (read 2026-12-23), correct: `defined_term_inconsistency`, the MSA alone shows the harm. With
     s168-m0001 and s517-m0002 this issue type is now 3 of the recent cases: fix the ledger writer for this type after M5.
+
+## 2026-12-26 14:35, iteration 137
+
+- The laptop slept on battery with the lid shut for much of the time until about 14:00 (`pmset -g log`), so the second referee pass moved slowly
+  (seed 176 at 09:04, 177 at 12:45). On AC with the lid open since; #120 stays closed.
+- Lab mate: no branch and no comment by the 08:00 deadline. Issue #36 changed to generating seeds 532-539 (title, body, one comment); it tells him
+  to say so if he had started the label job. The command was first test-run on `fake_demo` in a scratch clone with a local bare origin: 2 seeds
+  committed and pushed; only the PR step fails there, for lack of a GitHub remote.
+- Started labels for 524-531 here (PID 32105): `ltg batch --config configs/pilot_generate_v5.toml --seeds 524-531 --out-pattern "runs/lm_s{seed}_v5"
+  --label-config configs/pilot_nrp_solver.toml --referee-config configs/pilot_generate_v5.toml --label-parallel 3 --retry-wait 5
+  --lock runs/.batch-label.lock --author "Sirui She <...>"`.
+- Second referee pass at 14:30: 241 tasks judged, 216 clean, 3 refused by safeguards (new: s163-m0002), 28 criteria still in the rubrics ruled unfair
+  in 22 tasks (24 too strict, 4 one route). Nothing dropped yet: that waits for the labels.

@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-25 16:35, autopilot iteration 136.
+Last updated: 2026-12-26 14:35, autopilot iteration 137.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -13,8 +13,8 @@ Last updated: 2026-12-25 16:35, autopilot iteration 136.
 1. Up to two generation batches at once, `--no-label`. Batch B (165-172) ended and merged (#103); its worktree and branch
    are gone and its run files are in the main checkout. No new batch B unless the count says so.
 2. One label run at a time, `--label-parallel 3` (6 NRP requests, the cap).
-3. **Do not collide with the lab mate.** From issue #36 he now labels his own 524-531 (branch `lm/labels-s524-531`);
-   without an NRP key he generates 532-539 (`lm/v5-s532-539`). Folders `runs/lm_s<seed>_v5`, one PR per batch. Our seeds stay below 500 (next free: 181).
+3. **Do not collide with the lab mate.** From issue #36 (order of 2026-12-26) he generates 532-539 (`lm/v5-s532-539`); **we label his merged
+   524-531 here**. Folders `runs/lm_s<seed>_v5`, one PR per batch. Our seeds stay below 500 (next free: 181).
    Never generate, label or edit his folders while they exist only on his branch. Merge his batch PRs in seed order
    once a batch is complete. Never push to his branches.
 
@@ -63,18 +63,19 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **RUNNING: second referee pass, verdicts only** (PID 51561, `runs/referee2_warm.sh`, log `runs/referee2_warm.log`, output `runs/referee2_v5`):
-  judges the 250 labelled v5 tasks and changes no data. The lab mate's 16 folders (508-523) are judged; our `pilot*` folders follow. Cached per task: safe to stop
-  and restart. It retries by itself after a usage limit. It is the one heavy Opus job now.
+- **RUNNING: labels and first referee step for 524-531** (18 tasks; PID 32105, started 14:28 on 2026-12-26, log `runs/label_v5_lm524-531.log`, lock
+  `runs/.batch-label.lock`, commits to `main` by itself). Expected end about 23:00. To resume: the same command (LOG.md, iteration 137).
+- **RUNNING, nearly done: second referee pass, verdicts only** (PID 51561, log `runs/referee2_warm.log`, output `runs/referee2_v5`). 241 of the 250
+  judged at 14:30 (left: seeds 180, 97, 98, 99); 216 clean, 3 refused, 28 criteria in 22 tasks to drop. Cached per task: safe to restart.
 - **M6 (b)+(c) for arm B done 2026-12-25: no measurable change** on 30 LAB tasks (criteria 88.6% against 86.1%, interval -4.7 to 11.4 points; -0.5 without the
   4 tasks where one side left no output file; all-pass 4 against 3). Table in `pilot_finetune.md`. Arm B is the control (63 v1 tasks), not the
   verdict on v5. The chain ended 16:23 and its pod is deleted; no ltg pods or jobs in `ecepxie`.
-- **All labels of ours are done** (seeds up to 180, chain ended 08:16 on 2026-12-25). Only the lab mate's 18 tasks (524-531) have none.
+- **All labels up to seed 180 and 523 are done** (2026-12-25). Only 524-531 (18 tasks) are left, running now.
 - **Most label errors of last night were the laptop sleeping** on battery (22:42 to 00:10; `caffeinate -i` does not stop sleep with the lid shut): calls
   died with "Connection reset by peer". Check `pmset -g log` before blaming NRP for resets. Separate and rare: NRP itself ends a reply
   at about 1,200 s (2 of about 910 solver calls in 173-176, both s174-m0002). Perhaps the memo runs on without an end; not checked. The next try
   redoes it (s523-m0002 passed that way).
-- **s122-m0003 and s127-m0003 have no referee verdict** (Opus's safeguards refuse their referee prompt; PR #96 caches it
+- **s122-m0003 and s127-m0003 (and s163-m0002 in the second pass) have no referee verdict** (Opus's safeguards refuse their referee prompt; PR #96 caches it
   as `refused`). Their criteria stay as labelled; not rephrasing around it.
 
 ## M5 rejections (watch list)
@@ -97,10 +98,9 @@ agent. Full definition of done: PROMPT.md.
 - In `docs/research/lab_harness.md` and LOG.md (moved out of STATE.md 2026-12-15 to keep it short).
 
 ## Next
-1. When the verdicts run ends, check `runs/referee2_warm.log` for `SKIPPED` and that every one of the 250 tasks has a verdict (s122-m0003 and s127-m0003: refused).
-2. Lab mate: when his `lm/labels-s524-531` PR is complete, check and merge it (or the fallback `lm/v5-s532-539`; then label 524-531
-   here), and post his next order in the same iteration. If there is no branch and no comment from him by 08:00 on 2026-12-26, say on #36 that
-   we label 524-531 here, change his order to the fallback, and start the labels: they are the last thing the second referee pass waits for.
+1. When the verdicts run ends, check `runs/referee2_warm.log` for `SKIPPED` and that every one of the 250 tasks has a verdict (refused: s122-m0003, s127-m0003, s163-m0002).
+2. Lab mate: when his `lm/v5-s532-539` PR is complete, check and merge it and post his next order in the same iteration. If he says on #36 that he
+   already started labelling 524-531, stop PID 32105 and let his run finish. The final export does not wait for 532-539.
 3. **Second referee pass, the step that changes data, once the verdicts run has ended, all v5 tasks are labelled and no label run is active**: `scripts/referee_audit.py
    configs/pilot_generate_v5.toml runs/referee2_v5 runs/pilot*_v5 runs/lm_s*_v5 --drop` (the same out folder as the verdicts run,
    so only 524-531 still need calls). Record items dropped, then audit 10 random tasks with a new `--seed` and out folder. It must
@@ -109,12 +109,14 @@ agent. Full definition of done: PROMPT.md.
    ratios: `SPLITS` in the Job must match the export, or arm A trains on test tasks.
 
 ## Needs Sirui
-- Nothing blocking. #120 (charger) closed 2026-12-25: on AC since 00:10. `SleepDisabled` is 0, so the lid must stay open.
+- Nothing blocking. The laptop slept on battery with the lid shut until about 14:00 on 2026-12-26; on AC with the lid open since. `SleepDisabled`
+  is 0, so the lid must stay open (#120, closed, has the instructions).
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - When all jobs are done for good: remind Sirui She to undo `sudo pmset -a disablesleep 0` (#44, closed 2026-11-21).
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-26: 524-531 are labelled here, not by the lab mate (no sign of a start by the 08:00 deadline); he generates 532-539 as a margin.
 - 2026-12-25: the second referee pass starts on the 250 labelled tasks without waiting for 524-531. It only stores verdicts; dropping criteria
   still waits for all labels.
 - 2026-12-24: the lab mate's next job is labelling his own 524-531, not more seeds: 250 is reached and labels are the bottleneck before the
@@ -141,8 +143,7 @@ agent. Full definition of done: PROMPT.md.
 - Decisions from 2026-12-03 to 2026-12-08: moved to LOG.md (iteration 114); 2026-12-14 to 2026-12-20: iteration 116.
 
 ## Lab mate
-- 516-523 (PR #101) and 524-531 (PR #115, 18 of 24) done and merged. **New order posted 2026-12-24 19:52 on #36: label and referee
-  524-531** on his own NRP key, PR from `lm/labels-s524-531`; fallback without a key: seeds 532-539. His
-  agent's 23:55 comment only reported 524-531 as done, so a pointer to the new order was posted 00:40 on 2026-12-25. No `lm/labels-s524-531` branch at 16:27.
+- 516-523 (PR #101) and 524-531 (PR #115, 18 of 24) done and merged. **New order posted 2026-12-26 on #36:
+  generate seeds 532-539**, `--no-label`, PR from `lm/v5-s532-539`, no NRP key needed. Last seen: his comment of 23:55 on 2026-12-24.
 - GitHub `aarushnarayanan`, collaborator since 2026-11-17. Work order: **body of issue #36** (assigned to him). His older orders: LOG.md
   (iteration 122). When he is done, post his next order in the same iteration (PROMPT.md "Never leave him idle").
