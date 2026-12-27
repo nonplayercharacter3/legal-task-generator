@@ -1477,3 +1477,14 @@ Moved from STATE.md (rejections):
     ledger clause is the largest open class: fix after M5. Seeds 178 to 180 had no rejection.
   - First seeds with PR #107's prompt layout (162-164, 170-172, 15 matters): drafter output as before (8.2 documents and
     38k words a matter, against 8.3 and 38k). `issue_check` rejections among them: s170-m0003 and s164-m0001, both correct.
+
+## 2026-12-26 22:20, iteration 140
+
+- The DeepSeek calibration had ended with `stream ended before a finish_reason` after 8 of 20 verdicts: one failed call stopped every other task.
+  PR #127: a failed call skips its task, 5 failures stop the run, the script still exits with an error and drops nothing on partial verdicts
+  (so `ltg batch` behaves as before). 194 tests pass, CI green.
+- 8 verdicts read: 8 of Opus's 14 dropped criteria also flagged; missed s119 C1 C2, s128 C2, s135 C2 C11, s142 C4. Flagged by DeepSeek alone: s119 C7,
+  s162 C4, s142 C6. No planted issue ruled unreal.
+- Restarted: 11 tasks at normal effort (2 workers), and 4 at low effort (1 worker) to compare speed and verdicts.
+- Arm A: row 56 of 204 in epoch 1, loss 0.80 to 0.83, about 665 tokens/s, no error.
+- Lab mate: no comment and no PR. Issue #36 is open, assigned and matches STATE.md.

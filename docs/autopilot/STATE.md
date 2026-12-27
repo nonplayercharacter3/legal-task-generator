@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-26 21:35, autopilot iteration 139.
+Last updated: 2026-12-26 22:20, autopilot iteration 140.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -75,10 +75,12 @@ agent. Full definition of done: PROMPT.md.
   `fit` event 61.9 GiB peak, 68.5 GiB used on the card. It resumed at row 32 of epoch 1 (`/cache/ltg-sft/arm-a-v5/state.pt`); 204 train, 31 dev, none
   dropped. About 18 hours. Check: `kubectl logs -n ecepxie job/ltg-train-sft | grep event | tail`. Do not apply it twice. When it ends: measures
   (a), (b) and (c) as for arm B, (a) on the checklists as they are now; then delete the Job.
-- **DeepSeek referee calibration** (PID 64916, started 21:09, log `runs/referee_ds_calib.log`, output `runs/referee_ds_calib/`): 20 tasks listed in
-  `runs/referee_ds_calib.txt` (first 10: the second pass dropped a criterion there; last 10: Opus never dropped one), rubrics as before any drop.
-  Slow: 2 verdicts by 21:31 (7 to 16 minutes a call), so 2 to 3 hours in all. All 268 at this pace is about a day: if the verdicts are good, try a lower
-  `reasoning_effort` on a few tasks first. NRP cuts replies at about 1,200 s, so the longest calls may be retried. If it failed on some tasks, run the command in Next 1 again: finished ones are cached.
+- **DeepSeek referee calibration, second start** (22:06 on 2026-12-26). The first run ended after 8 of 20 tasks because NRP cut one reply; PR #127 (merged)
+  makes one failed call skip only that task. Two processes now, 3 requests together:
+  - PID 67143: the 11 tasks left except s137-m0001, normal effort, 2 workers, `runs/referee_ds_calib/`, log `runs/referee_ds_calib.log` (started
+    from the code before #127, so one failure still ends it; rerun the Next 1 command, finished tasks are cached). About 1 to 1.5 hours.
+  - PID 67144: `reasoning_effort = "low"` on s137-m0001, s119-m0002, s162-m0001 and s128-m0003, `runs/referee_ds_low/`, log `runs/referee_ds_low.log`:
+    is it faster, and does it flag the same criteria? s137-m0001 is probably the task that was cut (it is the one without a verdict before others).
 - Labels for 524-531, the second referee pass and the audit are done.
 - **M6 (b)+(c) for arm B done 2026-12-25: no measurable change** on 30 LAB tasks (criteria 88.6% against 86.1%, interval -4.7 to 11.4 points; -0.5 without the
   4 tasks where one side left no output file; all-pass 4 against 3). Table in `pilot_finetune.md`. Arm B is the control (63 v1 tasks), not the
@@ -107,10 +109,14 @@ agent. Full definition of done: PROMPT.md.
    --original --workers 3'`. NRP allows 16 requests at once, but all together at most 35% of the context, so 3 workers.
    **When it ends:** (i) count how many criteria Opus dropped (either pass) DeepSeek also flags; (ii) read by hand each criterion only DeepSeek flags,
    above all in the last 10 tasks: is it right? Then decide on all 268, **verdicts only**. Never `--drop` on its word alone.
-   First verdict, s119-m0002: it flags C8 (dropped by Opus) and C7 (kept: must state the whole order of precedence), not C1 and C2 (dropped).
+   **First 8 verdicts (all from the group where Opus dropped something):** DeepSeek flags 8 of the 14 criteria Opus dropped, and 3 Opus kept. Read by hand:
+   s142-m0001 C6 (a general precedence rule; fails 2 of 3 memos) is a fair hit, s119-m0002 C7 (the whole order of precedence; all memos pass) a mild one,
+   s162-m0001 C4 (the finding itself, failed 1 of 3) is wrong: keep. All planted issues in the 8 are real by its reading. It lists 5 to 11
+   "ignored" unplanted problems per task, too many to use. The 10 clean tasks decide how many false flags it makes.
+   If the verdicts hold up, all 268 at normal effort is about 15 to 20 hours of free NRP calls; use low effort only if it agrees.
 2. Arm A: wait for the end, then measure (Running jobs).
 3. Lab mate: when his `lm/v5-s532-539` PR is complete, check and merge it and post his next order in the same iteration. Not started as far as we can see
-   (no branch, no comment at 21:08 on 2026-12-26). His new tasks need labels and a referee pass, and the export does not wait for them.
+   (no comment and no PR at 22:05 on 2026-12-26). His new tasks need labels and a referee pass, and the export does not wait for them.
 4. After 1: rebuild `handoff/v5` with the same options (LOG.md, iteration 138) and fill in the notes for Pengtao (M7).
 
 ## Needs Sirui
