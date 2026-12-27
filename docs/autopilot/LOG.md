@@ -1434,3 +1434,23 @@ Moved from STATE.md (rejections):
   --lock runs/.batch-label.lock --author "Sirui She <...>"`.
 - Second referee pass at 14:30: 241 tasks judged, 216 clean, 3 refused by safeguards (new: s163-m0002), 28 criteria still in the rubrics ruled unfair
   in 22 tasks (24 too strict, 4 one route). Nothing dropped yet: that waits for the labels.
+
+## 2026-12-26 21:06, iteration 138
+
+- Labels for 524-531 ended 20:47 (exit 0): 18 tasks, pass rates 0.00: 10, 0.33: 1, 0.67: 4, 1.00: 3.
+- Arm A's first Job (applied 16:07, `REF` f36716a) failed twice; the retry's log is `runs/m6/arm_a_try2.log` (local), the first pod's log is gone. It
+  resumed at row 32, reached row 48 and ran out of GPU memory in `up_proj`: 5.54 GiB asked, 5.51 free. peft computes LoRA outputs in float32, and the
+  MLP is 17,408 wide: two such blocks at about 85k tokens. Fit test 7 had passed at 92,160, so the margin was too thin to rely on.
+- PR #124 (f9f40c2): each MLP runs in pieces of 8,192 tokens, and the longest task runs once before the first epoch (`fit` event). On a tiny CPU model
+  the gradients agree to 6e-6 in float32. Not yet seen on a GPU. Failed Job deleted and applied again 20:59; Pending at 21:04.
+- Second referee pass with `--drop` on all 268 tasks: 242 clean, 3 refused, 29 criteria dropped in 23 tasks (dbe8463, verdicts in
+  `runs/referee2_v5/summary.json`).
+- Found while checking it: `relabel` forgot criteria dropped in an earlier pass, so six tasks fell to pass rate 0 (should be 3, 1, 1, 1, 2 and 1 of 3).
+  Fixed in PR #125 (73443e9) and those labels recomputed before anything was committed. No label already on `main` was wrong.
+- Level 1 audit, 10 random tasks (`--seed 1226`, `runs/audit_v5_final`): 10 of 10 clean, PASS (bar 9); always-failed criteria: 6 genuine misses. The auditor
+  is the model that did the dropping, on tasks it had just cleaned, so this says little about what Opus itself overlooks.
+- Level 2 on all 268 (no model calls): documents median 8, folder words median 39,322, instruction words median 72, naming every file 0% (all pass),
+  two-document problems 854 of 1,369 = 62% (pass), industries 30 (pass), checklist median 12 (soft miss, as before). Labels: all-pass 31.7%, items 89.8%.
+- Export: 204 train, 31 dev, 33 test. `handoff/v5` built with `scripts/build_handoff.py --out handoff/v5 --runs runs/pilot*_v5 runs/lm_s*_v5 --base-model
+  Qwen/Qwen3.8-27B --include-unsolved --include-held --include-pending --format solver --ratios 0.76,0.10,0.14`.
+- Lab mate: no branch and no comment since the new order. Issue #36 is open, assigned and matches STATE.md.

@@ -5,16 +5,15 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-26 14:35, autopilot iteration 137.
+Last updated: 2026-12-26 21:06, autopilot iteration 138.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
 **Generation stopped (Sirui She, 2026-12-26). This overrides every rule below about starting batches.** Start no new
 generation batch, ours or the lab mate's, and no round of 3 either, until she says so. Labels, referee passes, audits,
-the export and training go on. The work now is data quality, in this order: (1) the second referee pass with `--drop`
-and the fresh audit (Next 3); (2) the final export and arm A (Next 4), the only test of whether the data helps;
-(3) a referee from another model family on the existing tasks, since Opus writes, verifies, judges and referees;
-(4) the lawyer read (Needs Sirui). Generator changes for a later version (a wider issue library, larger checklists, the
+the export and training go on. The work now is data quality, in this order: (1) second referee pass and fresh audit: **done 2026-12-26**;
+(2) arm A, the only test of whether the data helps: **queued for a GPU** (the export is built); (3) a referee from another model
+family on the existing tasks, since Opus writes, verifies, judges and referees: **next**; (4) the lawyer read (Needs Sirui). Generator changes for a later version (a wider issue library, larger checklists, the
 drafter widening ledger clauses, harmless `defined_term_inconsistency` issues) may be prepared as PRs but not run.
 The lab mate's order for 532-539 on #36 is not withdrawn yet: Sirui She decides whether to tell him.
 
@@ -64,28 +63,25 @@ agent. Full definition of done: PROMPT.md.
 - [x] M2 At least 20 v2 tasks, labelled: 30 accepted (s45-s60), 24 labelled by 2026-11-18
 - [x] M3 LAB baseline frozen and scored; v2 tasks through LAB's tool: 264fbd2 (`docs/research/lab_harness.md`)
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
-- [ ] M5 250 tasks on v5, test split at least 30. **250 accepted at 01:00 on 2026-12-24** (210 ours, seeds up to 180; 40 the lab
-  mate's, 508-523); **268 on `main` now** with his 524-531 (18 of 24). Still open: labels for 524-531, the second referee pass, a fresh level 1 audit (the last was 8 of 10, bar 9; Next 3), the export with `--ratios`
-  (stored splits: 200 train, 25 dev, 25 test). Level 2 at 209 PASS.
-- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB done 2026-12-25: no measurable change. Arm A is next, after the second referee pass and the final export
-- [ ] M7 Handoff package and notes for Pengtao. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
+- [x] M5 250 tasks on v5, test split at least 30. Done 2026-12-26: 268 accepted and labelled (dbe8463); second referee pass dropped 29 unfair
+  criteria in 23 tasks; level 1 audit 10 of 10 (same referee model as the pass, so not an independent check); level 2 on all 268 PASS.
+  Export with `--ratios 0.76,0.10,0.14`: 204 train, 31 dev, 33 test. The other-family referee (Next 1) may still drop criteria.
+- [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB done 2026-12-25: no measurable change. Arm A: see Running jobs
+- [ ] M7 Handoff package and notes for Pengtao. A first `handoff/v5` is built (gitignored, 66 MB, from dbe8463); rebuild after any more drops. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **RUNNING: arm A training** (Job `ltg-train-sft` in `ecepxie`, applied 2026-12-26 about 15:50 by Sirui She's session on her word,
-  `REF` f36716a, all 268 v5 tasks, `--ratios 0.76,0.10,0.14`, adapters to `/cache/ltg-sft/arm-a-v5`). It did not wait for the second
-  referee pass: that pass changes only checklists, and training uses the instruction, the documents and the gold memo; a task's split
-  comes from its id, so later exports with the same ratios agree. Do not apply the Job again or delete it. When it ends, run
-  measures (a), (b) and (c) as for arm B; grade (a) on the checklists after the `--drop` pass. First real GPU run of PR #117: read
-  `kubectl logs -n ecepxie job/ltg-train-sft | grep event` for a stop on a task over 92,160 tokens.
-- **RUNNING: labels and first referee step for 524-531** (18 tasks; PID 32105, started 14:28 on 2026-12-26, log `runs/label_v5_lm524-531.log`, lock
-  `runs/.batch-label.lock`, commits to `main` by itself). Expected end about 23:00. To resume: the same command (LOG.md, iteration 137).
-- **RUNNING, nearly done: second referee pass, verdicts only** (PID 51561, log `runs/referee2_warm.log`, output `runs/referee2_v5`). 241 of the 250
-  judged at 14:30 (left: seeds 180, 97, 98, 99); 216 clean, 3 refused, 28 criteria in 22 tasks to drop. Cached per task: safe to restart.
+- **PENDING: arm A training, second start** (Job `ltg-train-sft` in `ecepxie`, applied 2026-12-26 20:59 from `runs/m6/arm_a_job.yaml`, `REF` f9f40c2; Pending
+  for an A100 at 21:04). The first Job failed twice: out of GPU memory on a task of about 85k tokens (5.54 GiB asked, 5.51 free). PR #124 runs each
+  MLP in pieces (same result) and first tries the longest task. **Read the `fit` event**: `kubectl logs -n ecepxie job/ltg-train-sft | grep event`;
+  if there is none and the pod failed, read the error before starting it again. It resumes from row 32 of epoch 1 (`/cache/ltg-sft/arm-a-v5/state.pt`),
+  all 268 tasks, same splits as the export. Do not apply it twice. About 18 hours once it starts. When it ends: measures (a), (b) and (c) as for
+  arm B, (a) on the checklists as they are now; then delete the Job.
+- No other job runs: labels for 524-531 ended 20:47 (exit 0), the second referee pass and the audit are done.
 - **M6 (b)+(c) for arm B done 2026-12-25: no measurable change** on 30 LAB tasks (criteria 88.6% against 86.1%, interval -4.7 to 11.4 points; -0.5 without the
   4 tasks where one side left no output file; all-pass 4 against 3). Table in `pilot_finetune.md`. Arm B is the control (63 v1 tasks), not the
   verdict on v5. The chain ended 16:23 and its pod is deleted; no ltg pods or jobs in `ecepxie`.
-- **All labels up to seed 180 and 523 are done** (2026-12-25). Only 524-531 (18 tasks) are left, running now.
+- **All 268 v5 tasks are labelled** (pass rates 0.00: 123, 0.33: 69, 0.67: 42, 1.00: 34).
 - **Most label errors of last night were the laptop sleeping** on battery (22:42 to 00:10; `caffeinate -i` does not stop sleep with the lid shut): calls
   died with "Connection reset by peer". Check `pmset -g log` before blaming NRP for resets. Separate and rare: NRP itself ends a reply
   at about 1,200 s (2 of about 910 solver calls in 173-176, both s174-m0002). Perhaps the memo runs on without an end; not checked. The next try
@@ -113,15 +109,15 @@ agent. Full definition of done: PROMPT.md.
 - In `docs/research/lab_harness.md` and LOG.md (moved out of STATE.md 2026-12-15 to keep it short).
 
 ## Next
-1. When the verdicts run ends, check `runs/referee2_warm.log` for `SKIPPED` and that every one of the 250 tasks has a verdict (refused: s122-m0003, s127-m0003, s163-m0002).
-2. Lab mate: when his `lm/v5-s532-539` PR is complete, check and merge it and post his next order in the same iteration. If he says on #36 that he
-   already started labelling 524-531, stop PID 32105 and let his run finish. The final export does not wait for 532-539.
-3. **Second referee pass, the step that changes data, once the verdicts run has ended, all v5 tasks are labelled and no label run is active**: `scripts/referee_audit.py
-   configs/pilot_generate_v5.toml runs/referee2_v5 runs/pilot*_v5 runs/lm_s*_v5 --drop` (the same out folder as the verdicts run,
-   so only 524-531 still need calls). Record items dropped, then audit 10 random tasks with a new `--seed` and out folder. It must
-   reach 9 of 10 before the final export. This pass comes before arm A trains.
-4. Then the final export, `--format solver --ratios 0.76,0.10,0.14` (188 train, 31 dev, 31 test on the 250), and train arm A with the same
-   ratios: `SPLITS` in the Job must match the export, or arm A trains on test tasks.
+1. **A referee from another model family** (Sirui She's order, step 3). NRP hosts candidates: `glm-5`, `deepseek-v4-flash`, `minimax-m2`, `gpt-oss`; not
+   Qwen, which is the model being trained. `scripts/referee_audit.py` takes any config: add one whose `referee` role is an `openai_compat` backend (PR),
+   new out folder, at most 6 NRP requests at once. First a calibration on about 10 tasks, half of them ones where Opus found an unfair criterion
+   (use `rubric.original.json`): does it find those, and are its other findings right when read by hand? Only then all 268, **verdicts only**.
+   Do not `--drop` on its word alone: read where it disagrees with Opus.
+2. Arm A: check the `fit` event, then wait for the end.
+3. Lab mate: when his `lm/v5-s532-539` PR is complete, check and merge it and post his next order in the same iteration. Not started as far as we can see
+   (no branch, no comment at 21:03 on 2026-12-26). His new tasks need labels and a referee pass, and the export does not wait for them.
+4. After 1: rebuild `handoff/v5` with the same options (LOG.md, iteration 138) and fill in the notes for Pengtao (M7).
 
 ## Needs Sirui
 - Nothing blocking. The laptop slept on battery with the lid shut until about 14:00 on 2026-12-26; on AC with the lid open since. `SleepDisabled`
@@ -131,6 +127,7 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-26: arm A restarts with the MLP in pieces instead of autocast or dropping long tasks: same arithmetic as arm B, every task kept.
 - 2026-12-26: 524-531 are labelled here, not by the lab mate (no sign of a start by the 08:00 deadline); he generates 532-539 as a margin.
 - 2026-12-25: the second referee pass starts on the 250 labelled tasks without waiting for 524-531. It only stores verdicts; dropping criteria
   still waits for all labels.
