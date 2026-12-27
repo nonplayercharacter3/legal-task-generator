@@ -72,6 +72,12 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
+- **RUNNING: arm A training** (Job `ltg-train-sft` in `ecepxie`, applied 2026-12-26 about 15:50 by Sirui She's session on her word,
+  `REF` f36716a, all 268 v5 tasks, `--ratios 0.76,0.10,0.14`, adapters to `/cache/ltg-sft/arm-a-v5`). It did not wait for the second
+  referee pass: that pass changes only checklists, and training uses the instruction, the documents and the gold memo; a task's split
+  comes from its id, so later exports with the same ratios agree. Do not apply the Job again or delete it. When it ends, run
+  measures (a), (b) and (c) as for arm B; grade (a) on the checklists after the `--drop` pass. First real GPU run of PR #117: read
+  `kubectl logs -n ecepxie job/ltg-train-sft | grep event` for a stop on a task over 92,160 tokens.
 - **RUNNING: labels and first referee step for 524-531** (18 tasks; PID 32105, started 14:28 on 2026-12-26, log `runs/label_v5_lm524-531.log`, lock
   `runs/.batch-label.lock`, commits to `main` by itself). Expected end about 23:00. To resume: the same command (LOG.md, iteration 137).
 - **RUNNING, nearly done: second referee pass, verdicts only** (PID 51561, log `runs/referee2_warm.log`, output `runs/referee2_v5`). 241 of the 250
