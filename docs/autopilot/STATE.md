@@ -5,14 +5,14 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-26 21:30, autopilot iteration 139.
+Last updated: 2026-12-26 21:35, autopilot iteration 139.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
 **Generation stopped (Sirui She, 2026-12-26). This overrides every rule below about starting batches.** Start no new
 generation batch, ours or the lab mate's, and no round of 3 either, until she says so. Labels, referee passes, audits,
 the export and training go on. The work now is data quality, in this order: (1) second referee pass and fresh audit: **done 2026-12-26**;
-(2) arm A, the only test of whether the data helps: **training since 21:18 on 2026-12-26**; (3) a referee from another model
+(2) arm A, the only test of whether the data helps: **training since 21:20 on 2026-12-26**; (3) a referee from another model
 family on the existing tasks, since Opus writes, verifies, judges and referees: **calibration running**; (4) the lawyer read (Needs Sirui). Generator changes for a later version (a wider issue library, larger checklists, the
 drafter widening ledger clauses, harmless `defined_term_inconsistency` issues) may be prepared as PRs but not run.
 The lab mate's order for 532-539 on #36 is not withdrawn yet: Sirui She decides whether to tell him.
@@ -71,13 +71,14 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **Arm A is training** (Job `ltg-train-sft` in `ecepxie`, `REF` f9f40c2, on an A100 since about 21:18 on 2026-12-26). The longest task now fits:
+- **Arm A is training** (Job `ltg-train-sft` in `ecepxie`, `REF` f9f40c2, on an A100 since 21:10 on 2026-12-26, training since 21:20). The longest task now fits:
   `fit` event 61.9 GiB peak, 68.5 GiB used on the card. It resumed at row 32 of epoch 1 (`/cache/ltg-sft/arm-a-v5/state.pt`); 204 train, 31 dev, none
   dropped. About 18 hours. Check: `kubectl logs -n ecepxie job/ltg-train-sft | grep event | tail`. Do not apply it twice. When it ends: measures
   (a), (b) and (c) as for arm B, (a) on the checklists as they are now; then delete the Job.
-- **DeepSeek referee calibration** (PID 64916, started about 21:12, log `runs/referee_ds_calib.log`, output `runs/referee_ds_calib/`): 20 tasks listed in
+- **DeepSeek referee calibration** (PID 64916, started 21:09, log `runs/referee_ds_calib.log`, output `runs/referee_ds_calib/`): 20 tasks listed in
   `runs/referee_ds_calib.txt` (first 10: the second pass dropped a criterion there; last 10: Opus never dropped one), rubrics as before any drop.
-  First verdict took about 4 minutes, others longer. If it failed on some tasks, run the command in Next 1 again: finished ones are cached.
+  Slow: 2 verdicts by 21:31 (7 to 16 minutes a call), so 2 to 3 hours in all. All 268 at this pace is about a day: if the verdicts are good, try a lower
+  `reasoning_effort` on a few tasks first. NRP cuts replies at about 1,200 s, so the longest calls may be retried. If it failed on some tasks, run the command in Next 1 again: finished ones are cached.
 - Labels for 524-531, the second referee pass and the audit are done.
 - **M6 (b)+(c) for arm B done 2026-12-25: no measurable change** on 30 LAB tasks (criteria 88.6% against 86.1%, interval -4.7 to 11.4 points; -0.5 without the
   4 tasks where one side left no output file; all-pass 4 against 3). Table in `pilot_finetune.md`. Arm B is the control (63 v1 tasks), not the
@@ -91,17 +92,8 @@ agent. Full definition of done: PROMPT.md.
   as `refused`). Their criteria stay as labelled; not rephrasing around it.
 
 ## M5 rejections (watch list)
-- Seed 531 (2 rejections, read 2026-12-24), both `issue_check`, both correct. s531-m0002 I5 (`defined_term_inconsistency`): the Bill of
-  Sale's own Section 9.2 keeps the seller's obligation alive, so the claimed discharge fails. s531-m0003 I3 (`survival_gap`): a two-document
-  issue findable from the escrow agreement alone.
-- s530-m0002 (read 2026-12-24 on his branch), `consistency` F8, correct: the drafter added the platform subscriptions to the "Products"
-  definition. Same class as the next entry: the drafter widening a ledger clause.
-- Lab mate's 524 and 525 (3 rejections, read 2026-12-24 on his branch), all `consistency`, all correct. s524-m0001 F6 and s525-m0003 F5:
-  the drafter added the buyer's Sections 5.1 and 5.2 to the Fundamental Representations (new class, 2 cases). s525-m0001 F6: the closing
-  checklist adds a Louisiana carve-out to the APA's Delaware law. With the order-of-precedence provisos, the drafter widening a
-  ledger clause is the largest open class: fix after M5. Seeds 178 to 180 had no rejection.
-- First seeds with PR #107's prompt layout (162-164, 170-172, 15 matters): drafter output as before (8.2 documents and
-  38k words a matter, against 8.3 and 38k). `issue_check` rejections among them: s170-m0003 and s164-m0001, both correct.
+- Generator classes to fix later (nothing runs now): the drafter widening a ledger clause (largest open class; order-of-precedence provisos, added
+  sections or products, a Louisiana carve-out), and the ones in the next entry. Reads of seeds 524-531 and 162-172: LOG.md, iteration 139.
 - Older rejections are in LOG.md (seeds 164, 173, 175 and 177: iteration 136; seeds 110-124: iteration 113; 133-148: iteration 116; 149-156: iteration 118; 157-170 and 516-522: iteration 126). Classes still open: `defined_term_inconsistency` harmless or findable from one document (3 or more cases; fix the ledger writer after M5); fix only if they grow:
   `ledger_schema` issues contradicting facts in their own document (3 of about 80); a filename holding a detect term
   (2 cases); a gold failing a format criterion on an aside (s110-m0001, 1 case).

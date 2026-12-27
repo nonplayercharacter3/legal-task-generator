@@ -1455,13 +1455,25 @@ Moved from STATE.md (rejections):
   Qwen/Qwen3.8-27B --include-unsolved --include-held --include-pending --format solver --ratios 0.76,0.10,0.14`.
 - Lab mate: no branch and no comment since the new order. Issue #36 is open, assigned and matches STATE.md.
 
-## 2026-12-26 21:30, iteration 139
+## 2026-12-26 21:35, iteration 139
 
 - Arm A got its A100 and passed the fit check on the longest task (91,159 tokens): 61.9 GiB peak, 68.5 GiB used on the card. Training from row 32 of
   epoch 1. PR #124 is now seen on a GPU.
 - PR #126 (3f29e63): `configs/referee_nrp.toml` and `scripts/referee_audit.py --original` (reads the rubric before any drop; refuses `--drop`). 192 tests pass.
 - NRP pages read: fair use allows 16 requests for `deepseek`, 2 for `glm`, 8 for `minimax`; all requests in flight at most 35% of the context;
   48k output tokens a minute per key and model. `deepseek-v4-flash` answers as DeepSeek-V4.1-Flash-1214.
-- Calibration started on 20 tasks (seed 1226: 10 of the 23 with a second-pass drop, 10 of the 152 clean ones never cut). One verdict by 21:22,
-  s119-m0002: 6 of 6 issues real; flags C7 and C8. Opus had dropped C1, C2 and C8.
+- Calibration started on 20 tasks (seed 1226: 10 of the 23 with a second-pass drop, 10 of the 152 clean ones never cut). Two verdicts by 21:31
+  (7 to 16 minutes a call). s119-m0002: 6 of 6 issues real; flags C7 and C8. Opus had dropped C1, C2 and C8.
 - Lab mate: no branch and no comment since the new order. Issue #36 is open, assigned and matches STATE.md.
+- Moved here from STATE.md, M5 rejections read 2026-12-24:
+  - Seed 531 (2 rejections, read 2026-12-24), both `issue_check`, both correct. s531-m0002 I5 (`defined_term_inconsistency`): the Bill of
+    Sale's own Section 9.2 keeps the seller's obligation alive, so the claimed discharge fails. s531-m0003 I3 (`survival_gap`): a two-document
+    issue findable from the escrow agreement alone.
+  - s530-m0002 (read 2026-12-24 on his branch), `consistency` F8, correct: the drafter added the platform subscriptions to the "Products"
+    definition. Same class as the next entry: the drafter widening a ledger clause.
+  - Lab mate's 524 and 525 (3 rejections, read 2026-12-24 on his branch), all `consistency`, all correct. s524-m0001 F6 and s525-m0003 F5:
+    the drafter added the buyer's Sections 5.1 and 5.2 to the Fundamental Representations (new class, 2 cases). s525-m0001 F6: the closing
+    checklist adds a Louisiana carve-out to the APA's Delaware law. With the order-of-precedence provisos, the drafter widening a
+    ledger clause is the largest open class: fix after M5. Seeds 178 to 180 had no rejection.
+  - First seeds with PR #107's prompt layout (162-164, 170-172, 15 matters): drafter output as before (8.2 documents and
+    38k words a matter, against 8.3 and 38k). `issue_check` rejections among them: s170-m0003 and s164-m0001, both correct.
