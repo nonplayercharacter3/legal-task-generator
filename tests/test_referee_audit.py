@@ -81,6 +81,15 @@ def test_drop_also_removes_unfair_criteria_the_solver_sometimes_passed(tmp_path)
     assert [c["id"] for c in task["rubric"]] == ["C3"] and task["difficulty"][0]["passes"] == 2
 
 
+def test_a_second_drop_remembers_the_first(tmp_path):
+    t = _task(tmp_path)
+    gates = json.loads((t / "gates.json").read_text())
+    gates["gates"][0]["details"]["difficulty"] = [{"model": "q", "attempts": 2, "passes": 0, "pass_rate": 0.0}]
+    (t / "gates.json").write_text(json.dumps(gates))
+    assert relabel(t, ["C2"], "first")[1][0]["passes"] == 1
+    assert relabel(t, ["C1"], "second")[1][0]["passes"] == 2
+
+
 def test_always_failed_skips_criteria_already_dropped(tmp_path):
     t = _task(tmp_path)
     (t / "rubric.json").write_text(json.dumps({"criteria": [{"id": "C1"}]}))  # C2 dropped after labelling
