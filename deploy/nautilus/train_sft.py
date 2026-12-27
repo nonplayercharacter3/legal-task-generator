@@ -18,6 +18,7 @@ SEQ, EPOCHS, ACCUM, LR = int(os.environ["SEQ"]), int(os.environ["EPOCHS"]), int(
 SAVE_STEPS = int(os.environ.get("SAVE_STEPS", "4"))
 OFFLOAD = os.environ.get("OFFLOAD") == "1"
 CHUNK = 2048  # memo tokens per piece of the loss
+MLP_CHUNK = 8192  # tokens per piece of each MLP
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -75,6 +76,19 @@ model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentran
 targets = [n for n, m in model.named_modules() if isinstance(m, (torch.nn.Linear, bitsandbytes.nn.Linear4bit))
            and "visual" not in n and "vision" not in n and not n.endswith("lm_head")]
 model = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.0, target_modules=targets))
+
+
+def chunk_mlp(mlp):
+    # peft computes each LoRA output in float32: on the 17,408-wide MLP layers that is two 5.5 GiB blocks at 85k tokens,
+    # and arm A's first run (2026-12-26) ran out of memory there after 48 tasks. An MLP treats every token alone, so
+    # running it piece by piece gives the same result.
+    whole = mlp.forward
+    mlp.forward = lambda x: torch.cat([whole(piece) for piece in x.split(MLP_CHUNK, dim=1)], dim=1)
+
+
+for n, m in model.named_modules():
+    if n.endswith(".mlp") and "visual" not in n:
+        chunk_mlp(m)
 model.train()  # from_pretrained returns eval mode, where gradient checkpointing is silently skipped
 opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=LR)
 state = {"epoch": 1, "losses": [], "ids": [r["id"] for r in train]}
@@ -120,6 +134,13 @@ def offload():
 # on a short piece while the GPU is empty. No optimizer step, the gradients are thrown away.
 memo_loss({"ids": train[0]["ids"][:4096], "memo": 1024}).backward()
 opt.zero_grad(set_to_none=True)
+torch.cuda.empty_cache()
+# The longest task once, gradients thrown away: if it does not fit, the Job stops in minutes, not hours into an epoch.
+with offload():
+    memo_loss(max(train, key=lambda r: len(r["ids"]))).backward()
+opt.zero_grad(set_to_none=True)
+log(event="fit", peak_gib=round(torch.cuda.max_memory_allocated() / 2**30, 1),
+    gpu_used_gib=round((lambda free, total: total - free)(*torch.cuda.mem_get_info()) / 2**30, 1))
 torch.cuda.empty_cache()
 
 for epoch in range(state["epoch"], EPOCHS + 1):
