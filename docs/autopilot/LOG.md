@@ -1498,3 +1498,21 @@ Moved from STATE.md (rejections):
   - 2026-12-11: M6 (b)+(c) base = M3's tag `s1` LAB scores (NRP qwen3-small is the pod's checkpoint; same harness,
     reasoning low, judge); only the adapter is run, saving about 1,750 Opus calls. Re-run the base on the pod only if
     the adapter's change is borderline.
+
+## 2026-12-26 23:48 to 2026-12-27 00:05, iteration 141
+- Calibration of the DeepSeek referee: both processes of iteration 140 had ended. Low effort finished its 4 tasks. The normal-effort one stopped on a cut
+  reply (code from before #127) with 18 of 20 tasks in; the last two (s137-m0001, s154-m0001) were started again (PID 71021).
+- Against Opus on the 18: 9 of 17 dropped criteria also flagged; 8 flagged that Opus kept, 5 of them in the 9 clean tasks. Read against the documents:
+  - fair: s106-m0003 C6 (SPA 9.2(d) covers the whole regulatory matter "including all Remediation Costs", so narrowing that term does not cut the
+    indemnity to consultant fees alone); s123-m0001 C3 (wants free sharing of reports with prospective assignees, but APA 10.1 keeps them confidential and
+    APA 11.3 puts the APA first); s142-m0001 C6 (read in iteration 140).
+  - mild: s172-m0001 C8 (a general precedence rule, all memos pass), s119-m0002 C7.
+  - wrong: s133-m0001 C5 (an ordinary one-number fact criterion), s162-m0001 C4, s168-m0002 C2 (it claims § 8106(c) has a one-year minimum).
+- That last claim led to a check of the statute (delcode.delaware.gov): § 8106(c) allows a period "specified in such written contract" up to 20 years and
+  has no minimum. The one-year minimum is in 6 Del. C. § 2-725 (sales of goods), which § 8106(c) overrides. One reference answer said the same false thing
+  (s176-m0001, while calling a six-month period enforceable); the clause is removed.
+- 17 more reference answers cite § 8106(c) for *shortened* periods: s101-m0002, s113-m0003, s118-m0001, s120-m0002, s123-m0001, s126-m0003, s143-m0002,
+  s157-m0003, s167-m0003, s168-m0002, s171-m0002, s178-m0002, s508-m0003, s520-m0001, s527-m0001, s527-m0003, s529-m0002. Conclusion unaffected, no criterion
+  mentions the statute; left as they are, a question for the lawyer read. The habit starts in the ledger writer: a generator fix for a later version.
+- Other statutes and cases cited in the reference answers (a pattern search, not a full check): about 10 passages read, nothing plainly wrong.
+- Started the DeepSeek referee on all 268 tasks at low effort (PID 71394). Arm A training normally. No sign of the lab mate starting 532-539.

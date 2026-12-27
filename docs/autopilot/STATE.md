@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-26 22:07, autopilot iteration 140.
+Last updated: 2026-12-27 00:05, autopilot iteration 141.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -13,7 +13,7 @@ Last updated: 2026-12-26 22:07, autopilot iteration 140.
 generation batch, ours or the lab mate's, and no round of 3 either, until she says so. Labels, referee passes, audits,
 the export and training go on. The work now is data quality, in this order: (1) second referee pass and fresh audit: **done 2026-12-26**;
 (2) arm A, the only test of whether the data helps: **training since 21:20 on 2026-12-26**; (3) a referee from another model
-family on the existing tasks, since Opus writes, verifies, judges and referees: **calibration running**; (4) the lawyer read (Needs Sirui). Generator changes for a later version (a wider issue library, larger checklists, the
+family on the existing tasks, since Opus writes, verifies, judges and referees: **calibrated, now reading all 268**; (4) the lawyer read (Needs Sirui). Generator changes for a later version (a wider issue library, larger checklists, the
 drafter widening ledger clauses, harmless `defined_term_inconsistency` issues) may be prepared as PRs but not run.
 The lab mate's order for 532-539 on #36 is not withdrawn yet: Sirui She decides whether to tell him.
 
@@ -73,14 +73,12 @@ agent. Full definition of done: PROMPT.md.
 ## Running jobs
 - **Arm A is training** (Job `ltg-train-sft` in `ecepxie`, `REF` f9f40c2, on an A100 since 21:10 on 2026-12-26, training since 21:20). The longest task now fits:
   `fit` event 61.9 GiB peak, 68.5 GiB used on the card. It resumed at row 32 of epoch 1 (`/cache/ltg-sft/arm-a-v5/state.pt`); 204 train, 31 dev, none
-  dropped. About 18 hours. Check: `kubectl logs -n ecepxie job/ltg-train-sft | grep event | tail`. Do not apply it twice. When it ends: measures
+  dropped. Row 120 of 204 in epoch 1 at 23:50, loss 0.77 to 0.83; expected end about 14:00 to 15:00 on 2026-12-27. Check: `kubectl logs -n ecepxie job/ltg-train-sft | grep event | tail`. Do not apply it twice. When it ends: measures
   (a), (b) and (c) as for arm B, (a) on the checklists as they are now; then delete the Job.
-- **DeepSeek referee calibration, second start** (22:04 on 2026-12-26). The first run ended after 8 of 20 tasks because NRP cut one reply; PR #127 (merged)
-  makes one failed call skip only that task. Two processes now, 3 requests together:
-  - PID 67143: the 11 tasks left except s137-m0001, normal effort, 2 workers, `runs/referee_ds_calib/`, log `runs/referee_ds_calib.log` (started
-    from the code before #127, so one failure still ends it; rerun the Next 1 command, finished tasks are cached). About 1 to 1.5 hours.
-  - PID 67144: `reasoning_effort = "low"` on s137-m0001, s119-m0002, s162-m0001 and s128-m0003, `runs/referee_ds_low/`, log `runs/referee_ds_low.log`:
-    is it faster, and does it flag the same criteria? s137-m0001 is probably the task that was cut (it is the one without a verdict before others).
+- **DeepSeek referee on all 268 v5 tasks, verdicts only** (PID 71394, started 2026-12-26 23:57): `runs/referee_ds_v5.sh`, log `runs/referee_ds_v5.log`,
+  verdicts in `runs/referee_ds_v5/`, config `runs/referee_ds_v5.toml` (`configs/referee_nrp.toml` plus `reasoning_effort = "low"`), 3 workers.
+  It first waits for PID 71021 (the last two calibration tasks at normal effort, s137-m0001 and s154-m0001, log `runs/referee_ds_calib2.log`).
+  Estimate about 6 hours, from only 4 low-effort tasks. It retries up to 6 times and keeps finished tasks.
 - Labels for 524-531, the second referee pass and the audit are done.
 - **M6 (b)+(c) for arm B done 2026-12-25: no measurable change** on 30 LAB tasks (criteria 88.6% against 86.1%, interval -4.7 to 11.4 points; -0.5 without the
   4 tasks where one side left no output file; all-pass 4 against 3). Table in `pilot_finetune.md`. Arm B is the control (63 v1 tasks), not the
@@ -104,29 +102,34 @@ agent. Full definition of done: PROMPT.md.
 - In `docs/research/lab_harness.md` and LOG.md (moved out of STATE.md 2026-12-15 to keep it short).
 
 ## Next
-1. **A referee from another model family** (Sirui She's order, step 3). PR #126 (merged): `configs/referee_nrp.toml` (DeepSeek V4.1 Flash on NRP) and
-   `--original`. Rerun: `zsh -lc '.venv/bin/python scripts/referee_audit.py configs/referee_nrp.toml runs/referee_ds_calib $(cat runs/referee_ds_calib.txt)
-   --original --workers 3'`. NRP allows 16 requests at once, but all together at most 35% of the context, so 3 workers.
-   **When it ends:** (i) count how many criteria Opus dropped (either pass) DeepSeek also flags; (ii) read by hand each criterion only DeepSeek flags,
-   above all in the last 10 tasks: is it right? Then decide on all 268, **verdicts only**. Never `--drop` on its word alone.
-   **First 8 verdicts (all from the group where Opus dropped something):** DeepSeek flags 8 of the 14 criteria Opus dropped, and 3 Opus kept. Read by hand:
-   s142-m0001 C6 (a general precedence rule; fails 2 of 3 memos) is a fair hit, s119-m0002 C7 (the whole order of precedence; all memos pass) a mild one,
-   s162-m0001 C4 (the finding itself, failed 1 of 3) is wrong: keep. All planted issues in the 8 are real by its reading. It lists 5 to 11
-   "ignored" unplanted problems per task, too many to use. The 10 clean tasks decide how many false flags it makes.
-   If the verdicts hold up, all 268 at normal effort is about 15 to 20 hours of free NRP calls; use low effort only if it agrees.
+1. **A referee from another model family** (Sirui She's order, step 3). Calibration, 18 of 20 tasks at normal effort:
+   - It flags 9 of the 17 criteria Opus dropped, and 8 that Opus kept. Read by hand, those 8 are 3 fair (s142-m0001 C6, s106-m0003 C6,
+     s123-m0001 C3), 2 mild (s119-m0002 C7, s172-m0001 C8) and 3 wrong (s162-m0001 C4, s133-m0001 C5, s168-m0002 C2). No planted issue called unreal.
+   - So it finds things Opus misses, but it is wrong too often to drop anything on its word. Use it as a list of places to read.
+   - Low effort gave the same flags as normal on 3 tasks, except one wrong flag it did not repeat, and is faster. Only 3 tasks, so check again.
+   **When the 268 are done:** (i) compare low with normal on the calibration tasks whose rubric had no drop: does low still flag s106-m0003 C6
+   and s123-m0001 C3? If not, low misses the useful ones: rerun at normal effort. (ii) Read every criterion only it flags (perhaps 100), `broken`
+   and `punished` first, against the documents. (iii) Drop only the ones that hold up, with `scripts/drop_criteria.py`.
+   s106-m0003 C6 and s123-m0001 C3 are fair hits not acted on yet: decide them in that same pass.
 2. Arm A: wait for the end, then measure (Running jobs).
 3. Lab mate: when his `lm/v5-s532-539` PR is complete, check and merge it and post his next order in the same iteration. Not started as far as we can see
    (no comment and no PR at 22:05 on 2026-12-26). His new tasks need labels and a referee pass, and the export does not wait for them.
 4. After 1: rebuild `handoff/v5` with the same options (LOG.md, iteration 138) and fill in the notes for Pengtao (M7).
 
 ## Needs Sirui
+- The laptop was on battery (98%, about 8 hours) at 23:55 on 2026-12-26: please plug it in, a referee run works through the night.
 - Nothing blocking. The laptop slept on battery with the lid shut until about 14:00 on 2026-12-26; on AC with the lid open since. `SleepDisabled`
   is 0, so the lid must stay open (#120, closed, has the instructions).
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - When all jobs are done for good: remind Sirui She to undo `sudo pmset -a disablesleep 0` (#44, closed 2026-11-21).
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
+  One question for that person: 17 reference answers cite 10 Del. C. § 8106(c) as the reason Delaware enforces a *shortened* claims period. The
+  statute is mainly known for allowing periods up to 20 years. The conclusion looks right, but is it the right citation? (list: LOG.md, iteration 141)
 
 ## Decisions
+- 2026-12-27: DeepSeek reads all 268 at low effort, verdicts only: 3 of its 8 extra flags were fair, the calls are free and the key is idle.
+- 2026-12-27: one false legal sentence removed by hand from the reference answer of s176-m0001 (a one-year minimum that § 8106(c) does not have). Arm A
+  is training on the old sentence; not worth a restart. The next handoff build picks up the fix.
 - 2026-12-26: the other-family referee is DeepSeek V4.1 Flash: strongest non-Qwen model NRP hosts by its own table, and `glm` allows only 2 requests.
   Calibration uses 20 tasks, not 10: the calls are free, and both kinds of task get 10.
 - 2026-12-26: arm A restarts with the MLP in pieces instead of autocast or dropping long tasks: same arithmetic as arm B, every task kept.
