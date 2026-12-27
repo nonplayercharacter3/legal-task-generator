@@ -13,6 +13,9 @@ Arguments may be run folders (every task under accepted/) or task folders. Repli
 --drop removes every criterion the referee rules unfair: an always-failed one ruled too_strict or broken, and any listed
 under unfair_criteria (too strict, route-bound or broken) even if the solver passed it sometimes, since a correct memo
 can fail it (scripts/drop_criteria.py, no further model calls). It then relabels the task from its stored grades.
+
+--original shows the referee the rubric as it was before any drop (rubric.original.json), to calibrate a new referee
+model on criteria already ruled unfair. Use its own <out> folder: the cache does not record which rubric was read.
 """
 
 import argparse
@@ -70,9 +73,10 @@ def always_failed(gates: dict) -> list[str]:
     return sorted(set.intersection(*sets))
 
 
-def payload(folder: Path) -> dict:
+def payload(folder: Path, original: bool = False) -> dict:
     gates = json.loads((folder / "gates.json").read_text())
-    rubric = json.loads((folder / "rubric.json").read_text())["criteria"]
+    first = folder / "rubric.original.json"
+    rubric = json.loads((first if original and first.exists() else folder / "rubric.json").read_text())["criteria"]
     ids = {c["id"] for c in rubric}  # labels predate a referee drop: skip criteria no longer in the rubric
     return {
         "instruction": (folder / "instruction.md").read_text(),
@@ -84,14 +88,14 @@ def payload(folder: Path) -> dict:
     }
 
 
-def audit(client, folder: Path, out: Path) -> dict:
+def audit(client, folder: Path, out: Path, original: bool = False) -> dict:
     name = f"{folder.parent.parent.name}/{folder.name}"
     cache = out / folder.parent.parent.name / f"{folder.name}.json"
     if cache.exists():
         got = json.loads(cache.read_text())
     else:
         try:
-            got = call_json(client, "referee", REFEREE, render_input(payload(folder)))
+            got = call_json(client, "referee", REFEREE, render_input(payload(folder, original)))
         except ModelError as e:
             if REFUSAL not in str(e):
                 raise
@@ -111,7 +115,10 @@ def main(argv: list[str] | None = None, client=None) -> dict:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--drop", action="store_true", help="drop criteria the referee rules unfair")
+    ap.add_argument("--original", action="store_true", help="audit the rubric as it was before any drop")
     a = ap.parse_args(argv)
+    if a.drop and a.original:
+        ap.error("--original only calibrates a referee; it cannot be combined with --drop")
 
     folders = task_folders(a.paths)
     if a.drop:  # an unlabelled task has no memos to judge and nothing to relabel; its verdict would be cached too
@@ -125,7 +132,7 @@ def main(argv: list[str] | None = None, client=None) -> dict:
         client = build_client(load_config(a.config), CallLog())
     out = Path(a.out)
     with ThreadPoolExecutor(a.workers) as pool:
-        results = list(pool.map(lambda f: audit(client, f, out), folders))
+        results = list(pool.map(lambda f: audit(client, f, out, a.original), folders))
 
     verdicts = [v.get("verdict") for r in results for v in r.get("always_failed", [])]
     summary = {
