@@ -1478,7 +1478,7 @@ Moved from STATE.md (rejections):
   - First seeds with PR #107's prompt layout (162-164, 170-172, 15 matters): drafter output as before (8.2 documents and
     38k words a matter, against 8.3 and 38k). `issue_check` rejections among them: s170-m0003 and s164-m0001, both correct.
 
-## 2026-12-26 22:20, iteration 140
+## 2026-12-26 22:07, iteration 140
 
 - The DeepSeek calibration had ended with `stream ended before a finish_reason` after 8 of 20 verdicts: one failed call stopped every other task.
   PR #127: a failed call skips its task, 5 failures stop the run, the script still exits with an error and drops nothing on partial verdicts
@@ -1488,3 +1488,13 @@ Moved from STATE.md (rejections):
 - Restarted: 11 tasks at normal effort (2 workers), and 4 at low effort (1 worker) to compare speed and verdicts.
 - Arm A: row 56 of 204 in epoch 1, loss 0.80 to 0.83, about 665 tokens/s, no error.
 - Lab mate: no comment and no PR. Issue #36 is open, assigned and matches STATE.md.
+- Moved here from STATE.md, decisions of 2026-12-11 to 2026-12-22:
+  - 2026-12-22: labels do not wait for batches A and B: 149-156 are labelled next, one label run at a time, so NRP is
+    not idle overnight. The judge's Opus use is light, and `ltg batch` waits out a limit by itself.
+  - 2026-12-22: `referee_audit.py --drop` skips tasks without labels (PR #102). The earlier 508-515 run hit the usage
+    limit; its referee then judged 13 unlabelled tasks without memos and cut 7 rubrics. Those rubrics were restored
+    before anything was committed, and the 13 verdicts are redone after labelling.
+  - 2026-12-13 (Sirui She, #77 option A): level 3 all-pass is read length-matched; v5 passes M4; no v6.
+  - 2026-12-11: M6 (b)+(c) base = M3's tag `s1` LAB scores (NRP qwen3-small is the pod's checkpoint; same harness,
+    reasoning low, judge); only the adapter is run, saving about 1,750 Opus calls. Re-run the base on the pod only if
+    the adapter's change is borderline.

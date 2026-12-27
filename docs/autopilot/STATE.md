@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-26 22:20, autopilot iteration 140.
+Last updated: 2026-12-26 22:07, autopilot iteration 140.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -75,7 +75,7 @@ agent. Full definition of done: PROMPT.md.
   `fit` event 61.9 GiB peak, 68.5 GiB used on the card. It resumed at row 32 of epoch 1 (`/cache/ltg-sft/arm-a-v5/state.pt`); 204 train, 31 dev, none
   dropped. About 18 hours. Check: `kubectl logs -n ecepxie job/ltg-train-sft | grep event | tail`. Do not apply it twice. When it ends: measures
   (a), (b) and (c) as for arm B, (a) on the checklists as they are now; then delete the Job.
-- **DeepSeek referee calibration, second start** (22:06 on 2026-12-26). The first run ended after 8 of 20 tasks because NRP cut one reply; PR #127 (merged)
+- **DeepSeek referee calibration, second start** (22:04 on 2026-12-26). The first run ended after 8 of 20 tasks because NRP cut one reply; PR #127 (merged)
   makes one failed call skip only that task. Two processes now, 3 requests together:
   - PID 67143: the 11 tasks left except s137-m0001, normal effort, 2 workers, `runs/referee_ds_calib/`, log `runs/referee_ds_calib.log` (started
     from the code before #127, so one failure still ends it; rerun the Next 1 command, finished tasks are cached). About 1 to 1.5 hours.
@@ -144,15 +144,7 @@ agent. Full definition of done: PROMPT.md.
   The rubric writer's fact criteria are the class to fix in the generator after M5.
 - 2026-12-23: arm A stays without autocast if 92,160 fits, so both arms are trained with the same arithmetic.
 - 2026-12-23: M6 (b) with the old adapter dropped; arm B is retrained on the solver format first, else it cannot be compared with arm A.
-- 2026-12-22: labels do not wait for batches A and B: 149-156 are labelled next, one label run at a time, so NRP is
-  not idle overnight. The judge's Opus use is light, and `ltg batch` waits out a limit by itself.
-- 2026-12-22: `referee_audit.py --drop` skips tasks without labels (PR #102). The earlier 508-515 run hit the usage
-  limit; its referee then judged 13 unlabelled tasks without memos and cut 7 rubrics. Those rubrics were restored
-  before anything was committed, and the 13 verdicts are redone after labelling.
-- 2026-12-13 (Sirui She, #77 option A): level 3 all-pass is read length-matched; v5 passes M4; no v6.
-- 2026-12-11: M6 (b)+(c) base = M3's tag `s1` LAB scores (NRP qwen3-small is the pod's checkpoint; same harness,
-  reasoning low, judge); only the adapter is run, saving about 1,750 Opus calls. Re-run the base on the pod only if
-  the adapter's change is borderline.
+- Decisions from 2026-12-11 to 2026-12-22: moved to LOG.md (iteration 140).
 - Decisions from 2026-11-17 to 2026-11-29: moved to LOG.md (iteration 97).
 - Decisions from 2026-12-03 to 2026-12-08: moved to LOG.md (iteration 114); 2026-12-14 to 2026-12-20: iteration 116.
 
