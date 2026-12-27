@@ -75,7 +75,7 @@ agent. Full definition of done: PROMPT.md.
   `fit` event 61.9 GiB peak, 68.5 GiB used on the card. It resumed at row 32 of epoch 1 (`/cache/ltg-sft/arm-a-v5/state.pt`); 204 train, 31 dev, none
   dropped. Row 120 of 204 in epoch 1 at 23:50, loss 0.77 to 0.83; expected end about 14:00 to 15:00 on 2026-12-27. Check: `kubectl logs -n ecepxie job/ltg-train-sft | grep event | tail`. Do not apply it twice. When it ends: measures
   (a), (b) and (c) as for arm B, (a) on the checklists as they are now; then delete the Job.
-- **DeepSeek referee on all 268 v5 tasks, verdicts only** (PID 71394, started 2026-12-26 23:57): `runs/referee_ds_v5.sh`, log `runs/referee_ds_v5.log`,
+- **DeepSeek referee on all 268 v5 tasks, verdicts only** (PID 71394, started 2026-12-26 23:50): `runs/referee_ds_v5.sh`, log `runs/referee_ds_v5.log`,
   verdicts in `runs/referee_ds_v5/`, config `runs/referee_ds_v5.toml` (`configs/referee_nrp.toml` plus `reasoning_effort = "low"`), 3 workers.
   It first waits for PID 71021 (the last two calibration tasks at normal effort, s137-m0001 and s154-m0001, log `runs/referee_ds_calib2.log`).
   Estimate about 6 hours, from only 4 low-effort tasks. It retries up to 6 times and keeps finished tasks.
@@ -117,7 +117,7 @@ agent. Full definition of done: PROMPT.md.
 4. After 1: rebuild `handoff/v5` with the same options (LOG.md, iteration 138) and fill in the notes for Pengtao (M7).
 
 ## Needs Sirui
-- The laptop was on battery (98%, about 8 hours) at 23:55 on 2026-12-26: please plug it in, a referee run works through the night.
+- The laptop was on battery (98%, about 8 hours) at 23:50 on 2026-12-26: please plug it in, a referee run works through the night.
 - Nothing blocking. The laptop slept on battery with the lid shut until about 14:00 on 2026-12-26; on AC with the lid open since. `SleepDisabled`
   is 0, so the lid must stay open (#120, closed, has the instructions).
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
@@ -127,8 +127,8 @@ agent. Full definition of done: PROMPT.md.
   statute is mainly known for allowing periods up to 20 years. The conclusion looks right, but is it the right citation? (list: LOG.md, iteration 141)
 
 ## Decisions
-- 2026-12-27: DeepSeek reads all 268 at low effort, verdicts only: 3 of its 8 extra flags were fair, the calls are free and the key is idle.
-- 2026-12-27: one false legal sentence removed by hand from the reference answer of s176-m0001 (a one-year minimum that § 8106(c) does not have). Arm A
+- 2026-12-26: DeepSeek reads all 268 at low effort, verdicts only: 3 of its 8 extra flags were fair, the calls are free and the key is idle.
+- 2026-12-26: one false legal sentence removed by hand from the reference answer of s176-m0001 (a one-year minimum that § 8106(c) does not have). Arm A
   is training on the old sentence; not worth a restart. The next handoff build picks up the fix.
 - 2026-12-26: the other-family referee is DeepSeek V4.1 Flash: strongest non-Qwen model NRP hosts by its own table, and `glm` allows only 2 requests.
   Calibration uses 20 tasks, not 10: the calls are free, and both kinds of task get 10.
