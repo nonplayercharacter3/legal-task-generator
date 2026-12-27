@@ -5,7 +5,7 @@ model calls.
 
 For each matter folder: rubric.json is first kept as rubric.original.json, then the criteria are removed from
 rubric.json and task.json; task.json records `relabelled: {"dropped": [...], "by": ...}`. Each attempt's pass is
-recomputed from its stored `failed_criteria` minus the dropped ones, and the difficulty label, pass rate and
+recomputed from its stored `failed_criteria` that are still in the rubric, and the difficulty label, pass rate and
 `unsolved` are updated in task.json and gates.json. The stored per-attempt grades stay as they were judged.
 Run reports (report.json, report.md) are not rewritten. Prints old and new labels.
 """
@@ -33,6 +33,7 @@ def relabel(matter: Path, dropped: list[str], by: str) -> tuple[list[dict], list
         original.write_text((matter / "rubric.json").read_text())
     rubric["criteria"] = [c for c in rubric["criteria"] if c["id"] not in dropped]
     _write(matter / "rubric.json", rubric)
+    kept = {c["id"] for c in rubric["criteria"]}  # not "minus dropped": stored grades also name earlier drops
 
     gates = json.loads((matter / "gates.json").read_text())
     sc = next(g for g in gates["gates"] if g["name"] == "solver_check")["details"]
@@ -40,7 +41,7 @@ def relabel(matter: Path, dropped: list[str], by: str) -> tuple[list[dict], list
     new = []
     for d in sc["difficulty"]:
         runs = sc["runs"][d["model"]]
-        passes = sum(not (set(r["failed_criteria"]) - set(dropped)) for r in runs)
+        passes = sum(not (set(r["failed_criteria"]) & kept) for r in runs)
         new.append({**d, "passes": passes, "pass_rate": round(passes / max(d["attempts"], 1), 3)})
     unsolved = not any(d["passes"] for d in new)
     sc.update({"difficulty": new, "pass_rate": new[0]["pass_rate"], "unsolved": unsolved})
