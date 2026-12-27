@@ -1454,3 +1454,14 @@ Moved from STATE.md (rejections):
 - Export: 204 train, 31 dev, 33 test. `handoff/v5` built with `scripts/build_handoff.py --out handoff/v5 --runs runs/pilot*_v5 runs/lm_s*_v5 --base-model
   Qwen/Qwen3.8-27B --include-unsolved --include-held --include-pending --format solver --ratios 0.76,0.10,0.14`.
 - Lab mate: no branch and no comment since the new order. Issue #36 is open, assigned and matches STATE.md.
+
+## 2026-12-26 21:30, iteration 139
+
+- Arm A got its A100 and passed the fit check on the longest task (91,159 tokens): 61.9 GiB peak, 68.5 GiB used on the card. Training from row 32 of
+  epoch 1. PR #124 is now seen on a GPU.
+- PR #126 (3f29e63): `configs/referee_nrp.toml` and `scripts/referee_audit.py --original` (reads the rubric before any drop; refuses `--drop`). 192 tests pass.
+- NRP pages read: fair use allows 16 requests for `deepseek`, 2 for `glm`, 8 for `minimax`; all requests in flight at most 35% of the context;
+  48k output tokens a minute per key and model. `deepseek-v4-flash` answers as DeepSeek-V4.1-Flash-1214.
+- Calibration started on 20 tasks (seed 1226: 10 of the 23 with a second-pass drop, 10 of the 152 clean ones never cut). One verdict by 21:22,
+  s119-m0002: 6 of 6 issues real; flags C7 and C8. Opus had dropped C1, C2 and C8.
+- Lab mate: no branch and no comment since the new order. Issue #36 is open, assigned and matches STATE.md.

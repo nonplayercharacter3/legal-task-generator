@@ -5,15 +5,15 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-26 21:06, autopilot iteration 138.
+Last updated: 2026-12-26 21:30, autopilot iteration 139.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
 **Generation stopped (Sirui She, 2026-12-26). This overrides every rule below about starting batches.** Start no new
 generation batch, ours or the lab mate's, and no round of 3 either, until she says so. Labels, referee passes, audits,
 the export and training go on. The work now is data quality, in this order: (1) second referee pass and fresh audit: **done 2026-12-26**;
-(2) arm A, the only test of whether the data helps: **queued for a GPU** (the export is built); (3) a referee from another model
-family on the existing tasks, since Opus writes, verifies, judges and referees: **next**; (4) the lawyer read (Needs Sirui). Generator changes for a later version (a wider issue library, larger checklists, the
+(2) arm A, the only test of whether the data helps: **training since 21:18 on 2026-12-26**; (3) a referee from another model
+family on the existing tasks, since Opus writes, verifies, judges and referees: **calibration running**; (4) the lawyer read (Needs Sirui). Generator changes for a later version (a wider issue library, larger checklists, the
 drafter widening ledger clauses, harmless `defined_term_inconsistency` issues) may be prepared as PRs but not run.
 The lab mate's order for 532-539 on #36 is not withdrawn yet: Sirui She decides whether to tell him.
 
@@ -71,13 +71,14 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **PENDING: arm A training, second start** (Job `ltg-train-sft` in `ecepxie`, applied 2026-12-26 20:59 from `runs/m6/arm_a_job.yaml`, `REF` f9f40c2; Pending
-  for an A100 at 21:04). The first Job failed twice: out of GPU memory on a task of about 85k tokens (5.54 GiB asked, 5.51 free). PR #124 runs each
-  MLP in pieces (same result) and first tries the longest task. **Read the `fit` event**: `kubectl logs -n ecepxie job/ltg-train-sft | grep event`;
-  if there is none and the pod failed, read the error before starting it again. It resumes from row 32 of epoch 1 (`/cache/ltg-sft/arm-a-v5/state.pt`),
-  all 268 tasks, same splits as the export. Do not apply it twice. About 18 hours once it starts. When it ends: measures (a), (b) and (c) as for
-  arm B, (a) on the checklists as they are now; then delete the Job.
-- No other job runs: labels for 524-531 ended 20:47 (exit 0), the second referee pass and the audit are done.
+- **Arm A is training** (Job `ltg-train-sft` in `ecepxie`, `REF` f9f40c2, on an A100 since about 21:18 on 2026-12-26). The longest task now fits:
+  `fit` event 61.9 GiB peak, 68.5 GiB used on the card. It resumed at row 32 of epoch 1 (`/cache/ltg-sft/arm-a-v5/state.pt`); 204 train, 31 dev, none
+  dropped. About 18 hours. Check: `kubectl logs -n ecepxie job/ltg-train-sft | grep event | tail`. Do not apply it twice. When it ends: measures
+  (a), (b) and (c) as for arm B, (a) on the checklists as they are now; then delete the Job.
+- **DeepSeek referee calibration** (PID 64916, started about 21:12, log `runs/referee_ds_calib.log`, output `runs/referee_ds_calib/`): 20 tasks listed in
+  `runs/referee_ds_calib.txt` (first 10: the second pass dropped a criterion there; last 10: Opus never dropped one), rubrics as before any drop.
+  First verdict took about 4 minutes, others longer. If it failed on some tasks, run the command in Next 1 again: finished ones are cached.
+- Labels for 524-531, the second referee pass and the audit are done.
 - **M6 (b)+(c) for arm B done 2026-12-25: no measurable change** on 30 LAB tasks (criteria 88.6% against 86.1%, interval -4.7 to 11.4 points; -0.5 without the
   4 tasks where one side left no output file; all-pass 4 against 3). Table in `pilot_finetune.md`. Arm B is the control (63 v1 tasks), not the
   verdict on v5. The chain ended 16:23 and its pod is deleted; no ltg pods or jobs in `ecepxie`.
@@ -109,14 +110,15 @@ agent. Full definition of done: PROMPT.md.
 - In `docs/research/lab_harness.md` and LOG.md (moved out of STATE.md 2026-12-15 to keep it short).
 
 ## Next
-1. **A referee from another model family** (Sirui She's order, step 3). NRP hosts candidates: `glm-5`, `deepseek-v4-flash`, `minimax-m2`, `gpt-oss`; not
-   Qwen, which is the model being trained. `scripts/referee_audit.py` takes any config: add one whose `referee` role is an `openai_compat` backend (PR),
-   new out folder, at most 6 NRP requests at once. First a calibration on about 10 tasks, half of them ones where Opus found an unfair criterion
-   (use `rubric.original.json`): does it find those, and are its other findings right when read by hand? Only then all 268, **verdicts only**.
-   Do not `--drop` on its word alone: read where it disagrees with Opus.
-2. Arm A: check the `fit` event, then wait for the end.
+1. **A referee from another model family** (Sirui She's order, step 3). PR #126 (merged): `configs/referee_nrp.toml` (DeepSeek V4.1 Flash on NRP) and
+   `--original`. Rerun: `zsh -lc '.venv/bin/python scripts/referee_audit.py configs/referee_nrp.toml runs/referee_ds_calib $(cat runs/referee_ds_calib.txt)
+   --original --workers 3'`. NRP allows 16 requests at once, but all together at most 35% of the context, so 3 workers.
+   **When it ends:** (i) count how many criteria Opus dropped (either pass) DeepSeek also flags; (ii) read by hand each criterion only DeepSeek flags,
+   above all in the last 10 tasks: is it right? Then decide on all 268, **verdicts only**. Never `--drop` on its word alone.
+   First verdict, s119-m0002: it flags C8 (dropped by Opus) and C7 (kept: must state the whole order of precedence), not C1 and C2 (dropped).
+2. Arm A: wait for the end, then measure (Running jobs).
 3. Lab mate: when his `lm/v5-s532-539` PR is complete, check and merge it and post his next order in the same iteration. Not started as far as we can see
-   (no branch, no comment at 21:03 on 2026-12-26). His new tasks need labels and a referee pass, and the export does not wait for them.
+   (no branch, no comment at 21:08 on 2026-12-26). His new tasks need labels and a referee pass, and the export does not wait for them.
 4. After 1: rebuild `handoff/v5` with the same options (LOG.md, iteration 138) and fill in the notes for Pengtao (M7).
 
 ## Needs Sirui
@@ -127,6 +129,8 @@ agent. Full definition of done: PROMPT.md.
 - Someone with legal training to read 10 tasks (EVALUATION.md level 1, human check). Not blocking batches.
 
 ## Decisions
+- 2026-12-26: the other-family referee is DeepSeek V4.1 Flash: strongest non-Qwen model NRP hosts by its own table, and `glm` allows only 2 requests.
+  Calibration uses 20 tasks, not 10: the calls are free, and both kinds of task get 10.
 - 2026-12-26: arm A restarts with the MLP in pieces instead of autocast or dropping long tasks: same arithmetic as arm B, every task kept.
 - 2026-12-26: 524-531 are labelled here, not by the lab mate (no sign of a start by the 08:00 deadline); he generates 532-539 as a margin.
 - 2026-12-25: the second referee pass starts on the 250 labelled tasks without waiting for 524-531. It only stores verdicts; dropping criteria
