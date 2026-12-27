@@ -126,3 +126,16 @@ def test_drop_leaves_a_task_still_waiting_for_labels_untouched(tmp_path):
     with pytest.raises(SystemExit):
         relabel(t, ["C1"], "by hand")
     assert {p: p.read_text() for p in t.rglob("*") if p.is_file()} == before
+
+
+def test_original_shows_the_rubric_before_any_drop(tmp_path):
+    t = _task(tmp_path)
+    (t / "rubric.original.json").write_text((t / "rubric.json").read_text())
+    (t / "rubric.json").write_text(json.dumps({"criteria": [{"id": "C1"}]}))
+    now, before = Stub(), Stub()
+    audit_main(["unused.toml", str(tmp_path / "a"), str(tmp_path / "run")], client=now)
+    audit_main(["unused.toml", str(tmp_path / "b"), str(tmp_path / "run"), "--original"], client=before)
+    assert [c["id"] for c in now.seen[0][1]["rubric"]] == ["C1"] and now.seen[0][1]["always_failed"] == []
+    assert [c["id"] for c in before.seen[0][1]["rubric"]] == ["C1", "C2"] and before.seen[0][1]["always_failed"] == ["C2"]
+    with pytest.raises(SystemExit):
+        audit_main(["unused.toml", str(tmp_path / "b"), str(tmp_path / "run"), "--original", "--drop"], client=before)

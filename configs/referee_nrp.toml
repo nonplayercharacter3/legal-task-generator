@@ -1,0 +1,16 @@
+# Referee from another model family (2026-12-26): Opus writes, verifies, judges and referees the tasks, so its own
+# audit cannot show what it overlooks. DeepSeek on NRP reads the same folders; Qwen is left out, it is the model being
+# trained. Only for scripts/referee_audit.py, verdicts first, never with --drop before its findings are read:
+#   .venv/bin/python scripts/referee_audit.py configs/referee_nrp.toml runs/<out> runs/*_v5 --workers 3
+# NRP fair use (checked 2026-12-26): all requests in flight together at most 35% of the model's context (1,048,576
+# tokens). A folder with its memos is 65k to 110k tokens, so 3 workers. 48k output tokens a minute.
+
+[backend]
+kind = "openai_compat"
+base_url = "https://ellm.nrp-nautilus.io/v1"
+default_model = "deepseek-v4-flash"
+api_key_env = "NRP_LLM_API_KEY"
+temperature = 0.2
+max_tokens = 64000                  # it reasons before answering
+max_retries = 6
+stream = true
