@@ -1499,7 +1499,7 @@ Moved from STATE.md (rejections):
     reasoning low, judge); only the adapter is run, saving about 1,750 Opus calls. Re-run the base on the pod only if
     the adapter's change is borderline.
 
-## 2026-12-26 23:48 to 2026-12-27 00:05, iteration 141
+## 2026-12-26 23:48 to 2026-12-26 23:53, iteration 141
 - Calibration of the DeepSeek referee: both processes of iteration 140 had ended. Low effort finished its 4 tasks. The normal-effort one stopped on a cut
   reply (code from before #127) with 18 of 20 tasks in; the last two (s137-m0001, s154-m0001) were started again (PID 71021).
 - Against Opus on the 18: 9 of 17 dropped criteria also flagged; 8 flagged that Opus kept, 5 of them in the 9 clean tasks. Read against the documents:
@@ -1516,3 +1516,9 @@ Moved from STATE.md (rejections):
   mentions the statute; left as they are, a question for the lawyer read. The habit starts in the ledger writer: a generator fix for a later version.
 - Other statutes and cases cited in the reference answers (a pattern search, not a full check): about 10 passages read, nothing plainly wrong.
 - Started the DeepSeek referee on all 268 tasks at low effort (PID 71394). Arm A training normally. No sign of the lab mate starting 532-539.
+- Decisions of 2026-12-23, moved from STATE.md:
+  - 2026-12-23: the level 1 miss on 148-156 is fixed in the data, not with a v6: a second referee pass over all v5 tasks drops what the
+    first pass let through. Sirui She's rule of 2026-12-08 allows the referee route, and v5 is 10 tasks short of 250.
+    The rubric writer's fact criteria are the class to fix in the generator after M5.
+  - 2026-12-23: arm A stays without autocast if 92,160 fits, so both arms are trained with the same arithmetic.
+  - 2026-12-23: M6 (b) with the old adapter dropped; arm B is retrained on the solver format first, else it cannot be compared with arm A.

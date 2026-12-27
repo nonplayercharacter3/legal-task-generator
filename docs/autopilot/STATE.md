@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-27 00:05, autopilot iteration 141.
+Last updated: 2026-12-26 23:53, autopilot iteration 141.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -142,12 +142,7 @@ agent. Full definition of done: PROMPT.md.
   its exact flags). The two tasks already scored without it are rerun, so all 30 adapter runs share one setting.
 - 2026-12-24: final splits are `--ratios 0.76,0.10,0.14`: the stored splits give only 25 test tasks, the goal is 30. A task's split
   depends only on its id, so the lab mate's extra tasks do not move others.
-- 2026-12-23: the level 1 miss on 148-156 is fixed in the data, not with a v6: a second referee pass over all v5 tasks drops what the
-  first pass let through. Sirui She's rule of 2026-12-08 allows the referee route, and v5 is 10 tasks short of 250.
-  The rubric writer's fact criteria are the class to fix in the generator after M5.
-- 2026-12-23: arm A stays without autocast if 92,160 fits, so both arms are trained with the same arithmetic.
-- 2026-12-23: M6 (b) with the old adapter dropped; arm B is retrained on the solver format first, else it cannot be compared with arm A.
-- Decisions from 2026-12-11 to 2026-12-22: moved to LOG.md (iteration 140).
+- Decisions of 2026-12-23: moved to LOG.md (iteration 141); 2026-12-11 to 2026-12-22: iteration 140.
 - Decisions from 2026-11-17 to 2026-11-29: moved to LOG.md (iteration 97).
 - Decisions from 2026-12-03 to 2026-12-08: moved to LOG.md (iteration 114); 2026-12-14 to 2026-12-20: iteration 116.
 
