@@ -5,14 +5,14 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-27 08:12, autopilot iteration 142.
+Last updated: 2026-12-27 15:40, autopilot iteration 143.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
 **Generation stopped (Sirui She, 2026-12-26). This overrides every rule below about starting batches.** Start no new
 generation batch, ours or the lab mate's, and no round of 3 either, until she says so. Labels, referee passes, audits,
 the export and training go on. The work now is data quality, in this order: (1) second referee pass and fresh audit: **done 2026-12-26**;
-(2) arm A, the only test of whether the data helps: **training since 21:20 on 2026-12-26**; (3) a referee from another model
+(2) arm A, the only test of whether the data helps: **trained; large gain on our own test tasks (2026-12-27), LAB still to run**; (3) a referee from another model
 family on the existing tasks, since Opus writes, verifies, judges and referees: **done 2026-12-27, 17 criteria dropped**; (4) the lawyer read (Needs Sirui). Generator changes for a later version (a wider issue library, larger checklists, the
 drafter widening ledger clauses, harmless `defined_term_inconsistency` issues) may be prepared as PRs but not run.
 The lab mate's order for 532-539 on #36 is not withdrawn yet: Sirui She decides whether to tell him.
@@ -71,12 +71,12 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **Arm A is training** (Job `ltg-train-sft`, `REF` f9f40c2, 204 train, 31 dev). Dev loss 0.726 after epoch 1, 0.695 after epoch 2 (08:02 on 2026-12-27; arm B
-  ended at 0.736 on its own dev tasks, not comparable). Epoch 3 should end about 13:50. Check: `kubectl logs -n ecepxie job/ltg-train-sft | grep event | tail`.
-- **Arm A chain** (PID 85000, `runs/m6/arm_a_chain.sh`, log `runs/m6/arm_a_chain.log`, not yet seen working end to end): waits for the Job, saves its
-  log, deletes it, takes the epoch with the lowest dev loss, starts the vLLM pod (`runs/m6/eval_pod.sh`), writes the memos of base and adapter on the
-  33 test tasks, deletes the pod, then judges here (368 criteria each, about 740 Opus calls). Results `runs/m6/a2_{qwen3.8-27b,arm-a-v5}.json`.
-  If it stops early, check that no pod or Job is left. Expected end between 16:00 and 19:00, longer if no A100 is free.
+- **Arm A on LAB, chunk 1 of 4** (PID 95318, log `runs/m6/eval_a_chunk1.log`, tag `m6a`, 8 tasks): started 2026-12-27 15:35 and **waiting for the laptop
+  to be on AC power** (it checks every 10 minutes; no pod exists until then). After that: pod, 8 LAB runs, Opus grading, pod deleted.
+  Then chunks 2 to 4, one at a time: `AD=arm-a-v5 EP=3 TAG=m6a bash runs/m6/eval_b.sh 8` (start with `nohup caffeinate -i`). Check `n_grading_errors`
+  in each `scores.json` after a chunk. The base is tag `s1`, all 30 scored.
+- **Arm A measure (a) done 2026-12-27:** on the 33 test tasks all-pass 1 (base) to 21 (adapter), items 67.9% to 95.4%. The base's agentic labels add up to
+  about 9 of 33. Not yet evidence about LAB. Table and limits in `pilot_finetune.md`. Training Job and pod are deleted.
 - Labels for 524-531, the second referee pass and the audit are done.
 - **M6 (b)+(c) for arm B done 2026-12-25: no measurable change** on 30 LAB tasks (criteria 88.6% against 86.1%, interval -4.7 to 11.4 points; -0.5 without the
   4 tasks where one side left no output file; all-pass 4 against 3). Table in `pilot_finetune.md`. Arm B is the control (63 v1 tasks), not the
@@ -101,14 +101,15 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. The other-family referee is done (LOG.md, iteration 142). Nothing open there.
-2. Arm A: read measure (a) when the chain ends and write it into `pilot_finetune.md`. Then (b) and (c) on LAB in chunks of 8:
-   `AD=arm-a-v5 EP=<epoch> TAG=m6a bash runs/m6/eval_b.sh 8` (one heavy Opus job at a time).
+2. Arm A: (b) and (c) on LAB, chunks 1 to 4 (see Running jobs; one heavy Opus job at a time). Then compare with `s1` in pairs, as for arm B.
 3. Lab mate: when his `lm/v5-s532-539` PR is complete, check and merge it and post his next order in the same iteration. Not started as far as we can see
-   (no comment and no PR at 22:05 on 2026-12-26). His new tasks need labels and a referee pass, and the export does not wait for them.
+   (no comment and no PR at 15:35 on 2026-12-27). His new tasks need labels and a referee pass, and the export does not wait for them.
 4. After 2: fill in the notes for Pengtao (M7) from `docs/autopilot/handoff_notes_draft.md`.
 
 ## Needs Sirui
-- Nothing blocking. The laptop slept on battery with the lid shut until about 14:00 on 2026-12-26; on AC with the lid open since. `SleepDisabled`
+- **Plug the laptop in and leave the lid open:** the LAB runs for arm A wait for AC power (on battery since some time before 15:34 on 2026-12-27).
+  If it is still on battery at the next iteration, open a `needs-sirui` issue.
+- The laptop slept on battery with the lid shut until about 14:00 on 2026-12-26; on AC with the lid open since. `SleepDisabled`
   is 0, so the lid must stay open (#120, closed, has the instructions).
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - When all jobs are done for good: remind Sirui She to undo `sudo pmset -a disablesleep 0` (#44, closed 2026-11-21).

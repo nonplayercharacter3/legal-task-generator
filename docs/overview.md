@@ -50,8 +50,9 @@ and 8 are not done yet.
 6. **Scale up.** Move from a handful of assignments to hundreds. *Under way: 46 sound assignments so far, about 4 kept
    per hour in overnight batches.*
 7. **Fine-tune Qwen** on the assignments, most likely by handing them to the lab's own post-training agent, which picks
-   the method, writes the training code and runs it on a GPU. *Not started.*
-8. **Measure Qwen on LAB again** and compare with step 5. *Not started.*
+   the method, writes the training code and runs it on a GPU. *A small pilot of our own is trained (2026-12-27); the
+   lab's agent has not been used yet.*
+8. **Measure Qwen on LAB again** and compare with step 5. *Next, with the pilot model.*
 
 ## Where we are
 
@@ -72,8 +73,11 @@ assignments have passed every check so far, all screened against LAB's text.
   to our sizes (39.7%, `scripts/length_matched_allpass.py`). Scaling to 250 v5 tasks started on 2026-12-14 (seeds 109
   up on the laptop, 508 up for the lab mate) and reached 250 accepted tasks on 2026-12-24 (268 with the lab mate's last batch); generation was stopped on 2026-12-26 (Sirui She) to work on data quality.
   The same day a second check of every checklist removed 29 unfair items, a fresh audit passed (10 of 10), and all 268
-  tasks are labelled: 204 to train on, 31 to tune with, 33 kept back as the test. Next: a check by a different model, and
-  the training run that shows whether the tasks help.
+  tasks are labelled: 204 to train on, 31 to tune with, 33 kept back as the test. A
+  different model (DeepSeek) then read all 268, and 17 more items were dropped.
+- **First training run on v5 (2026-12-27).** A small fine-tune of Qwen 27B on the 204 training tasks took it from 1 to 21
+  of our 33 test tasks passed in full. That shows it learned our tasks; the LAB runs that show whether the skill carries
+  over come next.
 - **Waiting on a person:** a read-through of the round 9 assignments and s12-m0003, and someone with legal training to
   review the list of planted problems.
 

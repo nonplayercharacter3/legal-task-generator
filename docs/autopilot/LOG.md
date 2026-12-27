@@ -1546,3 +1546,13 @@ Moved from STATE.md (rejections):
 - Arm A: epoch 2 done 08:02, dev loss 0.695 (epoch 1: 0.726). `runs/m6/arma_test.jsonl` built (33 tasks, 368 criteria, mean label 0.27) and the evaluation chain started (PID 85000).
 - Lab mate: no branch and no comment since the order of 2026-12-26. Issue #36 is open, assigned and matches STATE.md.
 - Moved here from STATE.md, calibration (18 of 20 tasks at normal effort): DeepSeek flags 9 of the 17 criteria Opus dropped and 8 that Opus kept: 3 fair, 2 mild, 3 wrong.
+
+## 2026-12-27 15:34 to 15:40, iteration 143
+- The arm A chain worked end to end: training ended 13:49 (dev loss 0.726, 0.6953, 0.6946), pod ready 14:13, memos done and pod deleted 15:24, judging done 15:30.
+  No ltg pod or Job is left in `ecepxie`.
+- Measure (a), 33 v5 test tasks, 368 criteria: base 1 all-pass and 250 items; adapter 21 all-pass and 351 items (+27.4 points, 22.9 to 32.1). By kind, base
+  and adapter: issue 65 and 144 of 159, fact 13 and 32 of 33, negative 127 and 130 of 131, format 45 and 45 of 45. Better on 32 tasks, equal on 1.
+- Checked because the jump is large: no test task is in `handoff/v5/data/train.jsonl`; no empty memo on either side; part of one adapter memo read (s107-m0002),
+  it finds the planted issues with sections and quotes. Not checked against the documents. The labels of these 33 tasks add up to 9.0; 17 are unsolved and the adapter solves 9 of them.
+- Started LAB chunk 1 for arm A (tag `m6a`, PID 95318). The laptop is on battery, so the script waits for AC before it asks for a GPU.
+- Lab mate: no new branch or comment. Issue #36 is open, assigned and matches STATE.md.

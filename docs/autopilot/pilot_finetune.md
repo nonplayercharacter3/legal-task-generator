@@ -127,6 +127,24 @@ Limits: the base ran on NRP's endpoint and the adapter on our pod, so a serving 
 (`employment-agreement-playbook-escalation/scenario-01`) ended on a context overflow and its existing output was graded.
 Arm B is the control (63 v1 tasks); this says nothing yet about v5, which arm A tests.
 
+## Arm A result, measure (a) (2026-12-27)
+Arm A is `arm-a-v5`: 204 v5 train tasks, 3 epochs, dev loss 0.726, 0.695, 0.695 (epoch 3 is lowest by 0.0007 and is used). The 33 v5 test tasks (none in
+the train split), 368 criteria, base and adapter on the same vLLM pod, greedy, 12k new tokens, thinking off for both, Opus judge, one run per task.
+
+| model | all-pass | items | issue items | fact items | negative items | format items |
+|---|---|---|---|---|---|---|
+| base `qwen3.8-27b` | 1 of 33 (3%) | 250 of 368 (67.9%) | 65 of 159 | 13 of 33 | 127 of 131 | 45 of 45 |
+| `arm-a-v5` (epoch 3) | 21 of 33 (64%, stderr 8) | 351 of 368 (95.4%) | 144 of 159 | 32 of 33 | 130 of 131 | 45 of 45 |
+
+The change in items is +27.4 points (95% bootstrap over tasks 22.9 to 32.1). The adapter passed more items than the base on 32 of 33 tasks and the same
+number on one. The gain is in finding the planted issues, not in the layout: the base already passed every format item.
+
+The base is weaker in this one-shot format with thinking off. The fairer reference is the stored labels (base model, agentic, reasoning "low", 3 attempts):
+they add up to about 9 of 33. The adapter's 21 is well above that, and it solved 9 of the 17 tasks that no labelling attempt solved.
+
+Limits: the test tasks come from the same generator as the training tasks, and the training memos were written by the model that judges (Opus). So this
+shows the adapter learned to do our tasks. Whether that carries over is for (b) and (c) on LAB. Arm B was not run on these 33 tasks.
+
 ## Reading the result
 As in EVALUATION.md level 4: (a) and (b) up with (c) not down more than 2 points means useful; (a) up and (b) flat
 means the model learned our format, not LAB's skill; (a) flat means check training first. With 20 LAB tasks a change
