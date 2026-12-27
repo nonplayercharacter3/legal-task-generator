@@ -16,6 +16,11 @@ Fill in the bracketed numbers then.
 - Usefulness pilot (M6, QLoRA on Qwen 27B, arm B, 63 v1 train tasks): on our dev tasks all-pass 0 of 9 to 4 of 9,
   items 73.8% to 94.3% (memo format partly explains the base score). On LAB: [result of M6 (b)+(c)].
 
+## Know before you train
+- Each criterion has a `kind`: `issue`, `fact`, `format` or `negative`. The `fact` ones (301 of 3,049) ask for one plain deal fact, such as the price. A good
+  memo usually states it but could leave it out: 90% passed, and before the last cleanup 23 of 804 attempts failed on facts alone. Leave them out of the
+  all-pass rule for a reward about legal judgment only.
+
 ## Questions only Pengtao can answer
 1. Which machine runs the post-training agent (Nautilus `ecepxie` A100s, another cluster, a cloud box)? It decides
    whether the folder needs container or path changes.

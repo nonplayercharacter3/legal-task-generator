@@ -1522,3 +1522,27 @@ Moved from STATE.md (rejections):
     The rubric writer's fact criteria are the class to fix in the generator after M5.
   - 2026-12-23: arm A stays without autocast if 92,160 fits, so both arms are trained with the same arithmetic.
   - 2026-12-23: M6 (b) with the old adapter dropped; arm B is retrained on the solver format first, else it cannot be compared with arm A.
+
+## 2026-12-27 08:05 to 08:12, iteration 142
+- The DeepSeek referee finished all 268 v5 tasks at 08:04 (2 tries). It calls 168 clean and flags 130 criteria in 99 tasks: 97 fact, 27 issue, 5 negative, 1 format. One planted
+  issue is called unreal (s163-m0002 I2), and its two criteria had already been dropped. Three "punished" extras: s97-m0003, s519-m0003, s123-m0001.
+- Low against normal effort on the 19 calibration tasks done at both: low found 2 of the 3 fair hits (s142-m0001 C6, s123-m0001 C3; missed s106-m0003 C6) and repeated none of
+  the 3 wrong ones. No rerun at normal effort. So it can still miss real cases.
+- The 33 non-fact flags were all read; about 20 were checked against the documents, the rest judged from the criterion and the reason. Dropped (5):
+  - s526-m0001 C1: says the tax indemnity is now capped, but SPA 9.5(a) caps only 9.2(a) claims and 9.2(c) covers pre-closing taxes. The reference answer says so itself.
+  - s106-m0003 C6 and s123-m0001 C3: read in iteration 141.
+  - s132-m0003 C1: also demands the remark that the Term Sheet is superseded; one memo had both halves of the finding without it.
+  - s163-m0002 C6: a precedence fact that only served the dropped issue I2.
+- Kept, main reasons: a comparison with the term sheet or LOI is the planted two-document finding (s113-m0003, s129-m0002, s150-m0001, s166-m0003, s170-m0002); blank signature lines are in
+  every document of s97-m0003, so they do not make the side letter a draft; "effectively unprotected" (s120-m0002) was flagged on the false one-year minimum again; s144-m0001 C4 and
+  s143-m0002 C1 are arguable but the reference answers meet the counter-argument.
+- Fact criteria, all 314 listed: 12 break the rubric writer's rule (one fact, never a list or a whole ranking) and are dropped: s110-m0003 C5, s122-m0001 C7, s122-m0002 C7, s142-m0003 C7,
+  s155-m0003 C6, s180-m0001 C6, s129-m0003 C7, s130-m0003 C5, s511-m0003 C7, s144-m0001 C8, s107-m0003 C5, s531-m0001 C5. The other flagged ones stay (STATE.md, Decisions).
+  Before the drops: 107 of 942 fact grades failed; 23 of 804 attempts failed on facts alone; without any fact criterion 7 of 123 unsolved tasks would be solved once.
+- Commit 3f1a7ab, CI green. One label moved (s144-m0001, 0/3 to 1/3). Pass rates now 0.00: 122, 0.33: 70, 0.67: 42, 1.00: 34.
+- Level 2 on all 268 again: documents median 8, instruction words median 72, naming every file 0% (pass); all-pass 31.8%, items 89.9%. Folder words, industries and two-document
+  problems do not depend on the rubric (iteration 138).
+- `handoff/v5` rebuilt with the options of iteration 138: 204 train, 31 dev, 33 test. The previous build is kept as `handoff/v5_20261226`.
+- Arm A: epoch 2 done 08:02, dev loss 0.695 (epoch 1: 0.726). `runs/m6/arma_test.jsonl` built (33 tasks, 368 criteria, mean label 0.27) and the evaluation chain started (PID 85000).
+- Lab mate: no branch and no comment since the order of 2026-12-26. Issue #36 is open, assigned and matches STATE.md.
+- Moved here from STATE.md, calibration (18 of 20 tasks at normal effort): DeepSeek flags 9 of the 17 criteria Opus dropped and 8 that Opus kept: 3 fair, 2 mild, 3 wrong.

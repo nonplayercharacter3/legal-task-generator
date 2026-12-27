@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-26 23:53, autopilot iteration 141.
+Last updated: 2026-12-27 08:12, autopilot iteration 142.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -13,7 +13,7 @@ Last updated: 2026-12-26 23:53, autopilot iteration 141.
 generation batch, ours or the lab mate's, and no round of 3 either, until she says so. Labels, referee passes, audits,
 the export and training go on. The work now is data quality, in this order: (1) second referee pass and fresh audit: **done 2026-12-26**;
 (2) arm A, the only test of whether the data helps: **training since 21:20 on 2026-12-26**; (3) a referee from another model
-family on the existing tasks, since Opus writes, verifies, judges and referees: **calibrated, now reading all 268**; (4) the lawyer read (Needs Sirui). Generator changes for a later version (a wider issue library, larger checklists, the
+family on the existing tasks, since Opus writes, verifies, judges and referees: **done 2026-12-27, 17 criteria dropped**; (4) the lawyer read (Needs Sirui). Generator changes for a later version (a wider issue library, larger checklists, the
 drafter widening ledger clauses, harmless `defined_term_inconsistency` issues) may be prepared as PRs but not run.
 The lab mate's order for 532-539 on #36 is not withdrawn yet: Sirui She decides whether to tell him.
 
@@ -65,20 +65,18 @@ agent. Full definition of done: PROMPT.md.
 - [x] M4 Generator passes EVALUATION.md levels 1-3. v2: level 2 miss (folder words). Cycle 1 v3 (PR #50): level 1 miss (5 of 8 clean), level 3 items 0.4 points out. Cycle 2 v4 (PR #63-#65): level 3 items 8.4 points out (addressee criteria). Cycle 3 v5 (PR #68): level 1 audit pass (9 of 10), level 2 pass, level 3 items pass, all-pass miss (25 points; length-matched 38.9% vs 35%); strong check done (no item failed by both Opus and Qwen); M4 PASSED on #77 option A (2026-12-13), length-matched all-pass script PR #87
 - [x] M5 250 tasks on v5, test split at least 30. Done 2026-12-26: 268 accepted and labelled (dbe8463); second referee pass dropped 29 unfair
   criteria in 23 tasks; level 1 audit 10 of 10 (same referee model as the pass, so not an independent check); level 2 on all 268 PASS.
-  Export with `--ratios 0.76,0.10,0.14`: 204 train, 31 dev, 33 test. The other-family referee (Next 1) may still drop criteria.
+  Export with `--ratios 0.76,0.10,0.14`: 204 train, 31 dev, 33 test. The DeepSeek referee then led to 17 more drops (3f1a7ab, 2026-12-27).
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB done 2026-12-25: no measurable change. Arm A: see Running jobs
-- [ ] M7 Handoff package and notes for Pengtao. A first `handoff/v5` is built (gitignored, 66 MB, from dbe8463); rebuild after any more drops. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
+- [ ] M7 Handoff package and notes for Pengtao. `handoff/v5` rebuilt 2026-12-27 after the DeepSeek drops (gitignored; same 204/31/33 split; the older build is `handoff/v5_20261226`). Rebuild after any more drops. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **Arm A is training** (Job `ltg-train-sft` in `ecepxie`, `REF` f9f40c2, on an A100 since 21:10 on 2026-12-26, training since 21:20). The longest task now fits:
-  `fit` event 61.9 GiB peak, 68.5 GiB used on the card. It resumed at row 32 of epoch 1 (`/cache/ltg-sft/arm-a-v5/state.pt`); 204 train, 31 dev, none
-  dropped. Row 120 of 204 in epoch 1 at 23:50, loss 0.77 to 0.83; expected end about 14:00 to 15:00 on 2026-12-27. Check: `kubectl logs -n ecepxie job/ltg-train-sft | grep event | tail`. Do not apply it twice. When it ends: measures
-  (a), (b) and (c) as for arm B, (a) on the checklists as they are now; then delete the Job.
-- **DeepSeek referee on all 268 v5 tasks, verdicts only** (PID 71394, started 2026-12-26 23:50): `runs/referee_ds_v5.sh`, log `runs/referee_ds_v5.log`,
-  verdicts in `runs/referee_ds_v5/`, config `runs/referee_ds_v5.toml` (`configs/referee_nrp.toml` plus `reasoning_effort = "low"`), 3 workers.
-  It first waits for PID 71021 (the last two calibration tasks at normal effort, s137-m0001 and s154-m0001, log `runs/referee_ds_calib2.log`).
-  Estimate about 6 hours, from only 4 low-effort tasks. It retries up to 6 times and keeps finished tasks.
+- **Arm A is training** (Job `ltg-train-sft`, `REF` f9f40c2, 204 train, 31 dev). Dev loss 0.726 after epoch 1, 0.695 after epoch 2 (08:02 on 2026-12-27; arm B
+  ended at 0.736 on its own dev tasks, not comparable). Epoch 3 should end about 13:50. Check: `kubectl logs -n ecepxie job/ltg-train-sft | grep event | tail`.
+- **Arm A chain** (PID 85000, `runs/m6/arm_a_chain.sh`, log `runs/m6/arm_a_chain.log`, not yet seen working end to end): waits for the Job, saves its
+  log, deletes it, takes the epoch with the lowest dev loss, starts the vLLM pod (`runs/m6/eval_pod.sh`), writes the memos of base and adapter on the
+  33 test tasks, deletes the pod, then judges here (368 criteria each, about 740 Opus calls). Results `runs/m6/a2_{qwen3.8-27b,arm-a-v5}.json`.
+  If it stops early, check that no pod or Job is left. Expected end between 16:00 and 19:00, longer if no A100 is free.
 - Labels for 524-531, the second referee pass and the audit are done.
 - **M6 (b)+(c) for arm B done 2026-12-25: no measurable change** on 30 LAB tasks (criteria 88.6% against 86.1%, interval -4.7 to 11.4 points; -0.5 without the
   4 tasks where one side left no output file; all-pass 4 against 3). Table in `pilot_finetune.md`. Arm B is the control (63 v1 tasks), not the
@@ -102,22 +100,14 @@ agent. Full definition of done: PROMPT.md.
 - In `docs/research/lab_harness.md` and LOG.md (moved out of STATE.md 2026-12-15 to keep it short).
 
 ## Next
-1. **A referee from another model family** (Sirui She's order, step 3). Calibration, 18 of 20 tasks at normal effort:
-   - It flags 9 of the 17 criteria Opus dropped, and 8 that Opus kept. Read by hand, those 8 are 3 fair (s142-m0001 C6, s106-m0003 C6,
-     s123-m0001 C3), 2 mild (s119-m0002 C7, s172-m0001 C8) and 3 wrong (s162-m0001 C4, s133-m0001 C5, s168-m0002 C2). No planted issue called unreal.
-   - So it finds things Opus misses, but it is wrong too often to drop anything on its word. Use it as a list of places to read.
-   - Low effort gave the same flags as normal on 3 tasks, except one wrong flag it did not repeat, and is faster. Only 3 tasks, so check again.
-   **When the 268 are done:** (i) compare low with normal on the calibration tasks whose rubric had no drop: does low still flag s106-m0003 C6
-   and s123-m0001 C3? If not, low misses the useful ones: rerun at normal effort. (ii) Read every criterion only it flags (perhaps 100), `broken`
-   and `punished` first, against the documents. (iii) Drop only the ones that hold up, with `scripts/drop_criteria.py`.
-   s106-m0003 C6 and s123-m0001 C3 are fair hits not acted on yet: decide them in that same pass.
-2. Arm A: wait for the end, then measure (Running jobs).
+1. The other-family referee is done (LOG.md, iteration 142). Nothing open there.
+2. Arm A: read measure (a) when the chain ends and write it into `pilot_finetune.md`. Then (b) and (c) on LAB in chunks of 8:
+   `AD=arm-a-v5 EP=<epoch> TAG=m6a bash runs/m6/eval_b.sh 8` (one heavy Opus job at a time).
 3. Lab mate: when his `lm/v5-s532-539` PR is complete, check and merge it and post his next order in the same iteration. Not started as far as we can see
    (no comment and no PR at 22:05 on 2026-12-26). His new tasks need labels and a referee pass, and the export does not wait for them.
-4. After 1: rebuild `handoff/v5` with the same options (LOG.md, iteration 138) and fill in the notes for Pengtao (M7).
+4. After 2: fill in the notes for Pengtao (M7) from `docs/autopilot/handoff_notes_draft.md`.
 
 ## Needs Sirui
-- The laptop was on battery (98%, about 8 hours) at 23:50 on 2026-12-26: please plug it in, a referee run works through the night.
 - Nothing blocking. The laptop slept on battery with the lid shut until about 14:00 on 2026-12-26; on AC with the lid open since. `SleepDisabled`
   is 0, so the lid must stay open (#120, closed, has the instructions).
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
@@ -127,6 +117,9 @@ agent. Full definition of done: PROMPT.md.
   statute is mainly known for allowing periods up to 20 years. The conclusion looks right, but is it the right citation? (list: LOG.md, iteration 141)
 
 ## Decisions
+- 2026-12-27: criteria asking for one plain deal fact (price, closing date, cap amount) stay. DeepSeek flagged 97 of 314 as "background", but passed the same
+  kind in other tasks, so dropping only its picks would be noise. They cost little: 23 of 804 attempts failed on such facts alone. The export marks them
+  `kind: fact`, so whoever trains can leave them out. Dropped instead: the 12 that break our own "one fact, no list" rule, over all 314.
 - 2026-12-26: DeepSeek reads all 268 at low effort, verdicts only: 3 of its 8 extra flags were fair, the calls are free and the key is idle.
 - 2026-12-26: one false legal sentence removed by hand from the reference answer of s176-m0001 (a one-year minimum that § 8106(c) does not have). Arm A
   is training on the old sentence; not worth a restart. The next handoff build picks up the fix.
