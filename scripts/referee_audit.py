@@ -31,6 +31,7 @@ from ltg.models import CallLog, ModelError, call_json, render_input  # noqa: E40
 
 # Opus's safeguards refuse some referee prompts every time (s122-m0003, s127-m0003, 2026-12); retrying never helps.
 REFUSAL = "safeguards flagged"
+MAX_ERRORS = 5  # one task's failed call does not stop the others (2026-12-26); this many stop the run
 from drop_criteria import relabel  # noqa: E402
 
 REFEREE = """You audit one generated legal-review task before it is used to train models. You see the partner's
@@ -131,8 +132,22 @@ def main(argv: list[str] | None = None, client=None) -> dict:
     if client is None:
         client = build_client(load_config(a.config), CallLog())
     out = Path(a.out)
+    errors: list[ModelError] = []
+
+    def one(folder: Path) -> dict | None:
+        if len(errors) >= MAX_ERRORS:  # a usage limit or a dead endpoint: do not call for every task left
+            return None
+        try:
+            return audit(client, folder, out, a.original)
+        except ModelError as e:
+            print(f"{folder.parent.parent.name}/{folder.name}: {str(e)[:300]}", flush=True)
+            errors.append(e)
+            return None
+
     with ThreadPoolExecutor(a.workers) as pool:
-        results = list(pool.map(lambda f: audit(client, f, out, a.original), folders))
+        results = list(pool.map(one, folders))
+    if errors:  # nothing dropped on part of the verdicts; those already in are cached, so a rerun asks only for the rest
+        raise errors[-1]
 
     verdicts = [v.get("verdict") for r in results for v in r.get("always_failed", [])]
     summary = {

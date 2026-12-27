@@ -115,6 +115,31 @@ def test_a_safeguards_refusal_skips_that_task_and_is_cached(tmp_path):
     assert len(stub.seen) == 1  # cached: not asked again
 
 
+@pytest.mark.parametrize("broken, calls", [(1, 9), (9, 5)])
+def test_a_failed_call_does_not_stop_the_other_tasks_but_many_do(tmp_path, broken, calls):
+    """2026-12-26: one reply NRP cut off ended a run of 20 tasks after 8."""
+    import shutil
+
+    from ltg.models import ModelError
+
+    class Flaky(Stub):
+        def complete(self, role, system, user):
+            self.n = getattr(self, "n", 0) + 1
+            if self.n <= broken:
+                raise ModelError("referee: ConnectionError: stream ended before a finish_reason")
+            return super().complete(role, system, user)
+
+    t = _task(tmp_path)
+    for i in range(2, 10):
+        shutil.copytree(t, t.parent / f"s1-m000{i}")
+    stub = Flaky(unfair=["C1"])
+    rubrics = [p.read_text() for p in sorted(t.parent.glob("*/rubric.json"))]
+    with pytest.raises(ModelError):  # still a failure for `ltg batch`, which waits and reruns
+        audit_main(["unused.toml", str(tmp_path / "out"), str(tmp_path / "run"), "--drop", "--workers", "1"], client=stub)
+    assert stub.n == calls and len(list((tmp_path / "out").rglob("s1-*.json"))) == calls - min(broken, calls)
+    assert [p.read_text() for p in sorted(t.parent.glob("*/rubric.json"))] == rubrics  # no drop on part of the verdicts
+
+
 def test_drop_leaves_a_task_still_waiting_for_labels_untouched(tmp_path):
     """2026-12-22: a label run hit the usage limit, and the referee cut rubric.json before failing on the missing label."""
     t = _task(tmp_path)
