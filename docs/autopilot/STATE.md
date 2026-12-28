@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-27 15:40, autopilot iteration 143.
+Last updated: 2026-12-27 19:45, autopilot iteration 144.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -71,8 +71,10 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **Arm A on LAB, chunk 1 of 4** (PID 95318, log `runs/m6/eval_a_chunk1.log`, tag `m6a`, 8 tasks): started 2026-12-27 15:35 and **waiting for the laptop
-  to be on AC power** (it checks every 10 minutes; no pod exists until then). After that: pod, 8 LAB runs, Opus grading, pod deleted.
+- **Arm A on LAB, chunk 1 of 4** (PID 15521, log `runs/m6/eval_a_chunk1.log`, tag `m6a`, 8 tasks): **waiting for a free A100.** The laptop is on
+  AC power since about 18:15, but colleagues' pods hold all 12 of the namespace's A100 requests (5 of them only queued). The script asks
+  every 2 minutes for at least 8 hours (until about 03:40 on 2026-12-28), then gives up. No LAB task has run yet. After the pod starts: 8 LAB runs, Opus grading, pod deleted.
+  If it gave up, start it again. The two-day limit for trying (PROMPT.md, M6) ends 2026-12-29 18:15; then open a `needs-sirui` issue.
   Then chunks 2 to 4, one at a time: `AD=arm-a-v5 EP=3 TAG=m6a bash runs/m6/eval_b.sh 8` (start with `nohup caffeinate -i`). Check `n_grading_errors`
   in each `scores.json` after a chunk. The base is tag `s1`, all 30 scored.
 - **Arm A measure (a) done 2026-12-27:** on the 33 test tasks all-pass 1 (base) to 21 (adapter), items 67.9% to 95.4%. The base's agentic labels add up to
@@ -103,12 +105,11 @@ agent. Full definition of done: PROMPT.md.
 1. The other-family referee is done (LOG.md, iteration 142). Nothing open there.
 2. Arm A: (b) and (c) on LAB, chunks 1 to 4 (see Running jobs; one heavy Opus job at a time). Then compare with `s1` in pairs, as for arm B.
 3. Lab mate: when his `lm/v5-s532-539` PR is complete, check and merge it and post his next order in the same iteration. Not started as far as we can see
-   (no comment and no PR at 15:35 on 2026-12-27). His new tasks need labels and a referee pass, and the export does not wait for them.
-4. After 2: fill in the notes for Pengtao (M7) from `docs/autopilot/handoff_notes_draft.md`.
+   (no comment and no PR at 19:39 on 2026-12-27). His new tasks need labels and a referee pass, and the export does not wait for them.
+4. After 2: put the LAB result into `docs/autopilot/handoff_notes_draft.md` (every other number is in since 2026-12-27) and copy it to `handoff/v5/NOTES_FOR_PENGTAO.md` (M7).
 
 ## Needs Sirui
-- **Plug the laptop in and leave the lid open:** the LAB runs for arm A wait for AC power (on battery since some time before 15:34 on 2026-12-27).
-  If it is still on battery at the next iteration, open a `needs-sirui` issue.
+- **Keep the laptop plugged in with the lid open** while the arm A LAB runs wait and run (it is on AC now).
 - The laptop slept on battery with the lid shut until about 14:00 on 2026-12-26; on AC with the lid open since. `SleepDisabled`
   is 0, so the lid must stay open (#120, closed, has the instructions).
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.

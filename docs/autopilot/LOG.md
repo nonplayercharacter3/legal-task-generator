@@ -1556,3 +1556,11 @@ Moved from STATE.md (rejections):
   it finds the planted issues with sections and quotes. Not checked against the documents. The labels of these 33 tasks add up to 9.0; 17 are unsolved and the adapter solves 9 of them.
 - Started LAB chunk 1 for arm A (tag `m6a`, PID 95318). The laptop is on battery, so the script waits for AC before it asks for a GPU.
 - Lab mate: no new branch or comment. Issue #36 is open, assigned and matches STATE.md.
+
+## 2026-12-27 19:38 to 19:45, iteration 144
+- LAB chunk 1 for arm A has not started. It waited for AC power until about 18:15; since then the A100 quota refused the pod (12 of 12 requested: 7 by
+  running pods of colleagues, 5 by queued ones). Our other options are closed: quota 0 for H100, H200 and GH200, the RTX PRO 6000 nodes are reserved, and one
+  48 GB card is too small for the 409,600-token context. Two L40s might work, not tried.
+- Restarted the script (old PID 95318, new 15521) so it asks for the GPU every 2 minutes instead of 10; same limit of 8 hours. Nothing was lost.
+- Notes for Pengtao: all numbers filled in except arm A on LAB.
+- Lab mate: no PR and no new comment. Issue #36 is open, assigned and matches STATE.md.
