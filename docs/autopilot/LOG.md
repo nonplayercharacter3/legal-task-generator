@@ -1564,3 +1564,11 @@ Moved from STATE.md (rejections):
 - Restarted the script (old PID 95318, new 15521) so it asks for the GPU every 2 minutes instead of 10; same limit of 8 hours. Nothing was lost.
 - Notes for Pengtao: all numbers filled in except arm A on LAB.
 - Lab mate: no PR and no new comment. Issue #36 is open, assigned and matches STATE.md.
+
+## 2026-12-28 02:22 to 02:28, iteration 145
+- Arm A LAB chunk 1 ran: an A100 came free after 21:04, pod ready 23:52, adapter served 23:55, done 02:18, pod deleted. 8 tasks, 0 grading errors, every task
+  left its output files. Criteria, base (`s1`) and adapter (`m6a`), of 376: 304 and 335. One task (co-sell first-turn redline, scenario-03) is 0 and 38 because the
+  base left no output; the other 7 are 304 and 297 of 336. Partial (8 of 30), so nothing is concluded.
+- Time per chunk of 8: about 2 h 25 min on the pod, grading about 1 minute a task. The queue costs more than the run, so the last 22 tasks go as two chunks of 11
+  (`runs/m6/arm_a_rest.sh`, PID 31696). First request refused at 02:23: 12 of 12 A100 requests in use.
+- Lab mate: no branch and no comment since the order of 2026-12-26. Issue #36 is open, assigned and matches STATE.md.

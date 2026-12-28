@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-27 19:45, autopilot iteration 144.
+Last updated: 2026-12-28 02:28, autopilot iteration 145.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -71,12 +71,12 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **Arm A on LAB, chunk 1 of 4** (PID 15521, log `runs/m6/eval_a_chunk1.log`, tag `m6a`, 8 tasks): **waiting for a free A100.** The laptop is on
-  AC power since about 18:15, but colleagues' pods hold all 12 of the namespace's A100 requests (5 of them only queued). The script asks
-  every 2 minutes for at least 8 hours (until about 03:40 on 2026-12-28), then gives up. No LAB task has run yet. After the pod starts: 8 LAB runs, Opus grading, pod deleted.
-  If it gave up, start it again. The two-day limit for trying (PROMPT.md, M6) ends 2026-12-29 18:15; then open a `needs-sirui` issue.
-  Then chunks 2 to 4, one at a time: `AD=arm-a-v5 EP=3 TAG=m6a bash runs/m6/eval_b.sh 8` (start with `nohup caffeinate -i`). Check `n_grading_errors`
-  in each `scores.json` after a chunk. The base is tag `s1`, all 30 scored.
+- **Arm A on LAB: chunk 1 done (8 of 30 tasks), the other 22 queued.** Chunk 1 against the base, same tasks: 335 against 304 of 376 criteria, 0 grading
+  errors. But the whole gain is one task where the base left no output file (38 against 0); on the other 7 it is 297 against 304, so no sign of a gain yet.
+  Running: `runs/m6/arm_a_rest.sh` (PID 31696, log `runs/m6/arm_a_rest.log`, chunk logs `runs/m6/eval_a_chunk{2,3}.log`): two pods of 11 tasks, about 3.5 hours
+  each once a pod is up, re-judging grading errors after each, then the paired table. All 12 A100 requests are taken again, so chunk 2 waits
+  first (it asks every 2 minutes, for about 8 hours). If it gives up, start the same script again: scored tasks are skipped.
+  Table so far: `.venv/bin/python runs/m6/cmp.py m6a` (base is tag `s1`, all 30 scored). After each chunk check that no task lost its output file.
 - **Arm A measure (a) done 2026-12-27:** on the 33 test tasks all-pass 1 (base) to 21 (adapter), items 67.9% to 95.4%. The base's agentic labels add up to
   about 9 of 33. Not yet evidence about LAB. Table and limits in `pilot_finetune.md`. Training Job and pod are deleted.
 - Labels for 524-531, the second referee pass and the audit are done.
@@ -103,9 +103,9 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. The other-family referee is done (LOG.md, iteration 142). Nothing open there.
-2. Arm A: (b) and (c) on LAB, chunks 1 to 4 (see Running jobs; one heavy Opus job at a time). Then compare with `s1` in pairs, as for arm B.
+2. Arm A: (b) and (c) on LAB, the last 22 tasks (see Running jobs; one heavy Opus job at a time). Then compare with `s1` in pairs, as for arm B.
 3. Lab mate: when his `lm/v5-s532-539` PR is complete, check and merge it and post his next order in the same iteration. Not started as far as we can see
-   (no comment and no PR at 19:39 on 2026-12-27). His new tasks need labels and a referee pass, and the export does not wait for them.
+   (no comment and no PR at 02:23 on 2026-12-28). His new tasks need labels and a referee pass, and the export does not wait for them.
 4. After 2: put the LAB result into `docs/autopilot/handoff_notes_draft.md` (every other number is in since 2026-12-27) and copy it to `handoff/v5/NOTES_FOR_PENGTAO.md` (M7).
 
 ## Needs Sirui
@@ -119,6 +119,7 @@ agent. Full definition of done: PROMPT.md.
   statute is mainly known for allowing periods up to 20 years. The conclusion looks right, but is it the right citation? (list: LOG.md, iteration 141)
 
 ## Decisions
+- 2026-12-28: the last 22 LAB tasks run as two pods of 11 instead of three of 8: every pod request can wait hours in the queue, and 11 tasks fit the 6-hour pod limit.
 - 2026-12-27: criteria asking for one plain deal fact (price, closing date, cap amount) stay. DeepSeek flagged 97 of 314 as "background", but passed the same
   kind in other tasks, so dropping only its picks would be noise. They cost little: 23 of 804 attempts failed on such facts alone. The export marks them
   `kind: fact`, so whoever trains can leave them out. Dropped instead: the 12 that break our own "one fact, no list" rule, over all 314.
