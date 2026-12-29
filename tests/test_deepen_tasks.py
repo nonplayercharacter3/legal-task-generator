@@ -78,3 +78,47 @@ def test_deepen_drops_a_detail_that_hangs_on_the_omitted_issue(tmp_path):
     r = deepen_tasks.deepen(Tied(), tmp_path)
     assert r["ok"] and list(r["details_tied_to_omitted_issue"]) == ["D1"] and r["criteria"] == 1
     assert [c["id"] for c in json.loads((tmp_path / "rubric.deep.json").read_text())["criteria"]] == ["C1"]
+
+
+def test_deepen_rewrites_an_answer_that_uses_answer_key_words(tmp_path):
+    make_task(tmp_path)
+    ledger = json.loads((tmp_path / "ledger.json").read_text())
+    (tmp_path / "ledger.json").write_text(json.dumps({**ledger, "documents": [{"id": "D1", "distractor": True}]}))
+
+    class Leaky(Stub):
+        leaks = 1
+
+        def complete(self, role, system, user, **kw):
+            out = super().complete(role, system, user, **kw)
+            if role == "answer_writer":
+                assert '"distractor"' not in user
+                self.leaks -= 1
+                return out + (" The NDA is a distractor." if self.leaks >= 0 else " Seed planted in spring.")
+            return out
+
+    assert deepen_tasks.deepen(Leaky(), tmp_path)["ok"]
+    assert "distractor" not in (tmp_path / "answers.deep.json").read_text()
+
+    for f in tmp_path.glob("*deep*"):
+        f.unlink()
+    always = Leaky()
+    always.leaks = 99
+    with pytest.raises(ValueError, match="answer-key words"):
+        deepen_tasks.deepen(always, tmp_path)
+    assert not list(tmp_path.glob("*deep*"))
+
+
+def test_deepen_waits_out_a_usage_limit(tmp_path, monkeypatch):
+    make_task(tmp_path)
+    waits = []
+    monkeypatch.setattr(deepen_tasks.time, "sleep", waits.append)
+    monkeypatch.setattr(deepen_tasks, "load_config", lambda _: None)
+
+    class Limited(Stub):
+        def complete(self, *a, **kw):
+            if not waits:
+                raise RuntimeError("You've hit your session limit")
+            return super().complete(*a, **kw)
+
+    (r,) = deepen_tasks.main(["cfg", str(tmp_path)], client=Limited())
+    assert waits == [1800] and r["ok"]

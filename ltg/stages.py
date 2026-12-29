@@ -195,10 +195,15 @@ def write_rubric(client: ModelClient, spec: MatterSpec, ledger: Ledger, instruct
     return rubric, repair
 
 
+def unmarked(ledger: dict) -> dict:
+    """The ledger without the documents' `distractor` flags: 59 of 204 v5 training memos called a document "distractor"."""
+    return {**ledger, "documents": [{k: v for k, v in d.items() if k != "distractor"} for d in ledger.get("documents", [])]}
+
+
 def write_answers(client: ModelClient, ledger: Ledger, instruction: str, rubric: Rubric, docs: Documents, omit: str) -> Answers:
     """Gold and flawed answers, one call each. The pipeline picks the omitted issue, so it is always a real id."""
     payload = {
-        "ledger": ledger.to_dict(),
+        "ledger": unmarked(ledger.to_dict()),
         "instruction": instruction,
         "rubric": rubric.to_dict(),
         "documents": [{"filename": f, "content": c} for f, c in docs.items()],
