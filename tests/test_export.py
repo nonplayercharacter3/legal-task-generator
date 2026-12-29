@@ -312,3 +312,21 @@ def test_solver_format_is_the_prompt_the_labeller_sends(cfg, tmp_path):
         system, user, gold = row["messages"]
         assert system["content"] == prompts.SOLVER_WRITE and user["content"] == reader.sent
         assert gold["content"] == training_memo(json.loads((matter / "answers.json").read_text())["gold"])
+
+
+def test_deep_export_uses_only_checked_thorough_versions(cfg, tmp_path, capsys):
+    Pipeline(cfg).run()
+    good, bad = sorted((Path(cfg.run.out_dir) / "accepted").iterdir())[:2]
+    for m, ok in ((good, True), (bad, False)):
+        (m / "deep.json").write_text(json.dumps({"ok": ok}))
+        (m / "instruction.deep.md").write_text("DEEP ASK\n")
+        (m / "answers.deep.json").write_text(json.dumps({"gold": "DEEP GOLD", "flawed": "x"}))
+        (m / "rubric.deep.json").write_text(json.dumps({"criteria": [{"id": "D1", "kind": "detail", "text": "t", "hints": ["h"]}]}))
+    out = tmp_path / "export"
+    for fmt in ("plain", "solver"):
+        assert main(["export", "--runs", cfg.run.out_dir, "--out", str(out), "--include-unsolved", "--deep", "--format", fmt]) == 0
+        assert "without a passed thorough version" in capsys.readouterr().out
+        rows = [json.loads(l) for s in ("train", "dev", "test") for l in (out / f"{s}.jsonl").read_text().splitlines()]
+        assert [r["eval"]["matter_id"] for r in rows] == [good.name]
+        assert "DEEP ASK" in rows[0]["messages"][1]["content"] and rows[0]["messages"][2]["content"] == "DEEP GOLD"
+        assert rows[0]["eval"]["rubric"] == [{"id": "D1", "kind": "detail", "text": "t"}] and rows[0]["eval"]["difficulty"] == []
