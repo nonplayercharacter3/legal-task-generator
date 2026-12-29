@@ -2,7 +2,8 @@
 
 For each task folder: an Opus call adds "detail" criteria from the ledger and documents (target 30 or more criteria in
 all), the answer writer rewrites gold and flawed as complete work product, and the judge tests the result: a detail
-criterion the new gold fails is dropped, the flawed answer may fail only criteria of the issue it omits. The stored
+criterion the new gold fails is dropped, and so is one the flawed answer fails although it belongs to another issue or
+a fact; the flawed answer may fail only criteria of the issue it omits. The stored
 solver memos are then graded on the larger checklist. With --referee-config a model from another family rules on every
 detail ("must", "optional", "broken") and only "must" stays: the gold is written with the rubric in view, so it cannot
 show that a detail is too much to ask (first 9 tasks, 2026-12-28: DeepSeek ruled 109 of 260 optional). Writes
@@ -121,6 +122,10 @@ def deepen(client, folder: Path, referee=None) -> dict:
     rubric = Rubric(criteria=[c for c in rubric.criteria if c.id not in dropped])
     f, f_why = judge_with_reasons(client, flawed, rubric)
     may_fail = {c.id for c in rubric.criteria if c.source in omit}
+    # A detail filed under a fact or another issue that the flawed answer still lacks hangs on the omitted issue: drop it.
+    tied = {c.id: f_why[c.id] for c in rubric.criteria if c.kind == "detail" and c.id not in may_fail and not f[c.id]}
+    rubric = Rubric(criteria=[c for c in rubric.criteria if c.id not in tied])
+    f = {c: ok for c, ok in f.items() if c not in tied}
     gold_fails = [c.id for c in rubric.criteria if not g[c.id]]
     flawed_wrong = [c for c, ok in f.items() if not ok and c not in may_fail]
     solver = {}
@@ -129,7 +134,7 @@ def deepen(client, folder: Path, referee=None) -> dict:
         solver[memo.stem] = [c for c, ok in s.items() if not ok]
     result = {
         "task": folder.name, "criteria": len(rubric.criteria), "details_kept": len(rubric.criteria) - len(old["criteria"]),
-        "details_dropped": {c: g_why[c] for c in dropped}, "referee_dropped": {i: v for i, v in ruled.items() if v.get("verdict") != "must"}, "gold_words": len(gold.split()), "flawed_words": len(flawed.split()),
+        "details_dropped": {c: g_why[c] for c in dropped}, "details_tied_to_omitted_issue": tied, "referee_dropped": {i: v for i, v in ruled.items() if v.get("verdict") != "must"}, "gold_words": len(gold.split()), "flawed_words": len(flawed.split()),
         "gold_fails": {c: g_why[c] for c in gold_fails}, "flawed_wrongly_fails": {c: f_why[c] for c in flawed_wrong},
         "flawed_fails_omitted_issue": any(not f[c.id] for c in rubric.criteria if c.kind == "issue" and c.source in omit),
         "solver_failed": solver,

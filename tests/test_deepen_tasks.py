@@ -63,3 +63,18 @@ def test_deepen_drops_details_gold_fails_and_keeps_task_files(tmp_path):
     r = deepen_tasks.deepen(Stub(), tmp_path, referee=Stub())
     assert list(r["referee_dropped"]) == ["D2"] and not r["details_dropped"] and r["criteria"] == 2
     assert [c["id"] for c in json.loads((tmp_path / "rubric.deep.json").read_text())["criteria"]] == ["C1", "D1"]
+
+
+def test_deepen_drops_a_detail_that_hangs_on_the_omitted_issue(tmp_path):
+    make_task(tmp_path)
+
+    class Tied(Stub):
+        def complete(self, role, system, user, **kw):
+            out = super().complete(role, system, user, **kw)
+            if role == "judge" and '"response": "FLAWED' in user:
+                out = json.dumps({"results": [{**x, "pass": False} for x in json.loads(out)["results"]]})
+            return out
+
+    r = deepen_tasks.deepen(Tied(), tmp_path)
+    assert r["ok"] and list(r["details_tied_to_omitted_issue"]) == ["D1"] and r["criteria"] == 1
+    assert [c["id"] for c in json.loads((tmp_path / "rubric.deep.json").read_text())["criteria"]] == ["C1"]
