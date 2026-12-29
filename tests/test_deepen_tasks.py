@@ -2,12 +2,15 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import deepen_tasks  # noqa: E402
 
 
 class Stub:
     """Gold carries D1 only; the flawed answer omits I1."""
+    words = 1000
 
     def complete(self, role, system, user, **_):
         if role == "rubric_writer":
@@ -16,14 +19,14 @@ class Stub:
         if role == "referee":
             return json.dumps({"verdicts": [{"id": "D1", "verdict": "must"}, {"id": "D2", "verdict": "optional"}]})
         if role == "answer_writer":
-            return "FLAWED" if '"omit_issue"' in user else "GOLD"
+            return " ".join(["FLAWED" if '"omit_issue"' in user else "GOLD"] * self.words)
         payload = json.loads(user[user.index("{"):user.rindex("}") + 1])
-        r = payload["response"]
+        r = payload["response"].split()[0]
         ok = {"C1": r == "GOLD", "D1": r in ("GOLD", "FLAWED"), "D2": False}
         return json.dumps({"results": [{"id": c["id"], "pass": ok[c["id"]], "reason": "r"} for c in payload["criteria"]]})
 
 
-def test_deepen_drops_details_gold_fails_and_keeps_task_files(tmp_path):
+def make_task(tmp_path):
     (tmp_path / "docs").mkdir()
     (tmp_path / "solver").mkdir()
     (tmp_path / "docs" / "a.md").write_text("doc")
@@ -33,6 +36,20 @@ def test_deepen_drops_details_gold_fails_and_keeps_task_files(tmp_path):
     rubric = {"criteria": [{"id": "C1", "text": "finds it", "kind": "issue", "source": "I1", "hints": []}]}
     (tmp_path / "rubric.json").write_text(json.dumps(rubric))
     (tmp_path / "answers.json").write_text(json.dumps({"gold": "g", "flawed": "f", "flawed_omits": ["I1"]}))
+    return rubric
+
+
+def test_deepen_stores_nothing_for_a_refused_answer(tmp_path):
+    make_task(tmp_path)
+    stub = Stub()
+    stub.words = 47
+    with pytest.raises(ValueError, match="only 47 words"):
+        deepen_tasks.deepen(stub, tmp_path)
+    assert not list(tmp_path.glob("*deep*"))
+
+
+def test_deepen_drops_details_gold_fails_and_keeps_task_files(tmp_path):
+    rubric = make_task(tmp_path)
 
     r = deepen_tasks.deepen(Stub(), tmp_path)
 
@@ -46,3 +63,18 @@ def test_deepen_drops_details_gold_fails_and_keeps_task_files(tmp_path):
     r = deepen_tasks.deepen(Stub(), tmp_path, referee=Stub())
     assert list(r["referee_dropped"]) == ["D2"] and not r["details_dropped"] and r["criteria"] == 2
     assert [c["id"] for c in json.loads((tmp_path / "rubric.deep.json").read_text())["criteria"]] == ["C1", "D1"]
+
+
+def test_deepen_drops_a_detail_that_hangs_on_the_omitted_issue(tmp_path):
+    make_task(tmp_path)
+
+    class Tied(Stub):
+        def complete(self, role, system, user, **kw):
+            out = super().complete(role, system, user, **kw)
+            if role == "judge" and '"response": "FLAWED' in user:
+                out = json.dumps({"results": [{**x, "pass": False} for x in json.loads(out)["results"]]})
+            return out
+
+    r = deepen_tasks.deepen(Tied(), tmp_path)
+    assert r["ok"] and list(r["details_tied_to_omitted_issue"]) == ["D1"] and r["criteria"] == 1
+    assert [c["id"] for c in json.loads((tmp_path / "rubric.deep.json").read_text())["criteria"]] == ["C1"]

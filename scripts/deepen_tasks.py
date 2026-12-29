@@ -2,7 +2,8 @@
 
 For each task folder: an Opus call adds "detail" criteria from the ledger and documents (target 30 or more criteria in
 all), the answer writer rewrites gold and flawed as complete work product, and the judge tests the result: a detail
-criterion the new gold fails is dropped, the flawed answer may fail only criteria of the issue it omits. The stored
+criterion the new gold fails is dropped, and so is one the flawed answer fails although it belongs to another issue or
+a fact; the flawed answer may fail only criteria of the issue it omits. The stored
 solver memos are then graded on the larger checklist. With --referee-config a model from another family rules on every
 detail ("must", "optional", "broken") and only "must" stays: the gold is written with the rubric in view, so it cannot
 show that a detail is too much to ask (first 9 tasks, 2026-12-28: DeepSeek ruled 109 of 260 optional). Writes
@@ -32,12 +33,12 @@ documents and the existing rubric, which has one criterion per issue plus a few 
 
 Add criteria of kind "detail": single points a complete, careful piece of work on this matter states, which the
 existing criteria do not already require. A partner checking the work line by line would look for each of them.
-Write between 18 and 30, spread over all issues:
+Write 3 to 5 for each issue and at most 4 for the matter, fewer where the rules below leave fewer:
 - for each issue (source = the issue id): the operative provision it turns on, named by document and section; each
   figure, date, period or threshold the conclusion depends on, as the documents state it; the result of each
-  calculation the documents allow (a date counted out, an amount, a percentage), with the result stated; the practical
-  consequence for the client in this matter's own terms; and the specific fix when the ledger's `expected_finding`
-  names one.
+  calculation the conclusion depends on (a date counted out, an amount, a percentage), with the result stated; the
+  practical consequence for the client in this matter's own terms; and at most one on the fix, only when the ledger's
+  `expected_finding` names one.
 - for the matter (source = a fact id): key terms a complete review states because the advice rests on them.
 Rules:
 - One point per criterion, checkable as present or absent. Never two points joined by "and".
@@ -45,6 +46,11 @@ Rules:
   only in the ledger. Never a point the ledger hedges ("may", "could").
 - Never demand one legal argument where another sound argument reaches the same conclusion; details are facts,
   figures, provisions and consequences, not routes.
+- Test each point: take it out of a memo that finds the issue. If the conclusion, its size and the advice still stand,
+  leave the point out. That excludes a precedence or definitions clause that only confirms the conclusion, a list of
+  what a definition or schedule contains, and background such as a general cap or whether a letter of intent binds.
+- Word a fix by the problem it must solve, so that any sound route passes ("recommends a change that lets the client
+  recover losses found after the escrow ends"), never as one particular amendment, clause or drafting choice.
 - Never repeat an existing criterion or another detail in different words.
 - A response that misses an issue entirely must still be able to pass every detail whose source is another issue or
   a fact.
@@ -67,7 +73,8 @@ the task if it misses any one criterion. You see the partner's instruction, the 
 "detail" criteria. For each criterion decide, as a careful senior associate:
 - "must": any complete, correct piece of work answering this instruction states this point; leaving it out is a real gap.
 - "optional": a correct and thorough answer could reasonably leave it out, state it at a different level of precision,
-  or reach the same advice another way.
+  or reach the same advice another way. This includes a criterion that accepts only one particular fix where another
+  would protect the client as well, and a clause that only confirms a conclusion which stands without it.
 - "broken": it misstates the documents, depends on something the documents do not say, or cannot be judged from a response.
 Be strict about "must": when in doubt, "optional".
 Reply with ONLY a JSON object: {"verdicts": [{"id": str, "verdict": "must"|"optional"|"broken", "reason": str}]}"""
@@ -105,6 +112,9 @@ def deepen(client, folder: Path, referee=None) -> dict:
         return call_text(client, "answer_writer", prompts.ANSWER_WRITER + THOROUGH, render_input({**base, "rubric": rubric.to_dict(), **what}))
 
     gold, flawed = write(write="gold"), write(write="flawed", omit_issue=omit[0])
+    for name, answer in (("gold", gold), ("flawed", flawed)):
+        if len(answer.split()) < 1000:  # a refusal or a stub (s171-m0002, 47 words): store nothing
+            raise ValueError(f"{name} answer is only {len(answer.split())} words: {answer[:200]}")
     g, g_why = judge_with_reasons(client, gold, rubric)
     # A detail the complete answer does not carry is not something a correct answer must say: drop it. The task's own
     # criteria are never dropped here; a gold that fails one of them fails the check.
@@ -112,6 +122,10 @@ def deepen(client, folder: Path, referee=None) -> dict:
     rubric = Rubric(criteria=[c for c in rubric.criteria if c.id not in dropped])
     f, f_why = judge_with_reasons(client, flawed, rubric)
     may_fail = {c.id for c in rubric.criteria if c.source in omit}
+    # A detail filed under a fact or another issue that the flawed answer still lacks hangs on the omitted issue: drop it.
+    tied = {c.id: f_why[c.id] for c in rubric.criteria if c.kind == "detail" and c.id not in may_fail and not f[c.id]}
+    rubric = Rubric(criteria=[c for c in rubric.criteria if c.id not in tied])
+    f = {c: ok for c, ok in f.items() if c not in tied}
     gold_fails = [c.id for c in rubric.criteria if not g[c.id]]
     flawed_wrong = [c for c, ok in f.items() if not ok and c not in may_fail]
     solver = {}
@@ -120,7 +134,7 @@ def deepen(client, folder: Path, referee=None) -> dict:
         solver[memo.stem] = [c for c, ok in s.items() if not ok]
     result = {
         "task": folder.name, "criteria": len(rubric.criteria), "details_kept": len(rubric.criteria) - len(old["criteria"]),
-        "details_dropped": {c: g_why[c] for c in dropped}, "referee_dropped": {i: v for i, v in ruled.items() if v.get("verdict") != "must"}, "gold_words": len(gold.split()), "flawed_words": len(flawed.split()),
+        "details_dropped": {c: g_why[c] for c in dropped}, "details_tied_to_omitted_issue": tied, "referee_dropped": {i: v for i, v in ruled.items() if v.get("verdict") != "must"}, "gold_words": len(gold.split()), "flawed_words": len(flawed.split()),
         "gold_fails": {c: g_why[c] for c in gold_fails}, "flawed_wrongly_fails": {c: f_why[c] for c in flawed_wrong},
         "flawed_fails_omitted_issue": any(not f[c.id] for c in rubric.criteria if c.kind == "issue" and c.source in omit),
         "solver_failed": solver,
