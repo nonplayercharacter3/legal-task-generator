@@ -72,8 +72,15 @@ def training_memo(gold: str) -> str:
 FORMATS = ("plain", "solver")
 
 
-def example(matter: Path, labels: list[dict], split: str | None = None, fmt: str = "plain") -> dict:
+def is_deep(matter: Path) -> bool:
+    f = matter / "deep.json"
+    return f.exists() and json.loads(f.read_text())["ok"]
+
+
+def example(matter: Path, labels: list[dict], split: str | None = None, fmt: str = "plain", deep: bool = False) -> dict:
     task = json.loads((matter / "task.json").read_text())
+    x = ".deep" if deep else ""
+    instruction = (matter / "instruction.deep.md").read_text(encoding="utf-8").rstrip() if deep else task["instruction"]
     if fmt == "solver":
         # What `ltg label` sends when the solver writes its memo: same system prompt, same JSON transcript, the
         # documents in the order and page size the labeller used. The plain format pastes the folder in one block,
@@ -82,16 +89,16 @@ def example(matter: Path, labels: list[dict], split: str | None = None, fmt: str
         names = json.loads(done.read_text())["docs"] if done.exists() else sorted(task["documents"])
         folder = {n: (matter / "docs" / n).read_text(encoding="utf-8") for n in names}
         page_chars = _settings(matter.parent.parent).get("gates", {}).get("solver_page_chars", 6000)
-        user = memo_input(task["instruction"], folder, read_all(folder, page_chars))
+        user = memo_input(instruction, folder, read_all(folder, page_chars))
     else:
         docs = "\n\n".join(f"### {name}\n\n{(matter / 'docs' / name).read_text()}" for name in sorted(task["documents"]))
-        user = f"{task['instruction']}\n\n## Documents\n\n{docs}"
-    criteria = json.loads((matter / "rubric.json").read_text())["criteria"]
+        user = f"{instruction}\n\n## Documents\n\n{docs}"
+    criteria = json.loads((matter / f"rubric{x}.json").read_text())["criteria"]
     return {
         "messages": [
             {"role": "system", "content": prompts.SOLVER_WRITE},
             {"role": "user", "content": user},
-            {"role": "assistant", "content": training_memo(json.loads((matter / "answers.json").read_text())["gold"])},
+            {"role": "assistant", "content": training_memo(json.loads((matter / f"answers{x}.json").read_text())["gold"])},
         ],
         "eval": {
             "task_id": task_id(matter),
@@ -101,18 +108,20 @@ def example(matter: Path, labels: list[dict], split: str | None = None, fmt: str
             "agreement_type": task["agreement_type"],
             "jurisdiction": task["jurisdiction"],
             "rubric": [{"id": c["id"], "kind": c["kind"], "text": c["text"]} for c in criteria],
-            "difficulty": labels,
+            "difficulty": [] if deep else labels,  # the labels are on the task's own instruction and rubric
         },
     }
 
 
 def export(runs: list[str], out: str, model: str | None = None, min_pass: float = 0.0, max_pass: float = 1.0,
            include_unsolved: bool = False, include_held: bool = False, include_pending: bool = False,
-           ratios: dict[str, float] | None = None, fmt: str = "plain") -> dict:
+           ratios: dict[str, float] | None = None, fmt: str = "plain", deep: bool = False) -> dict:
     """Write <out>/{train,dev,test}.jsonl from every matter folder holding a task.json (accepted, or relabelled
     under rejected/). A task held by a person (`hold: {"reason", "by"}` in task.json) is left out unless
     `include_held`, and one still waiting for `ltg label` (`label_pending`: no label, no leak probe) unless
     `include_pending`. With `model`, keep only tasks that model labelled with min_pass <= pass_rate <= max_pass.
+    With `deep`, use the thorough version scripts/deepen_tasks.py wrote beside the task (instruction, rubric, gold) and
+    leave out tasks without one whose checks passed; the filters still read the task's own labels.
     With `ratios` ({"train", "dev", "test"}), each task's split is assigned again from its matter id and its run's
     salt, ignoring the stored one: hashing keeps it deterministic, stable when tasks join, and twin drafts of one matter
     id in the same split. Returns counts per split, the task ids dropped as duplicates (two run folders with one name),
@@ -124,6 +133,8 @@ def export(runs: list[str], out: str, model: str | None = None, min_pass: float 
     dupes = sorted(k for k, v in found.items() if len(v) > 1)
     lines: dict[str, list[str]] = {s: [] for s in SPLITS}
     skipped = {"held": 0, "pending": 0, "unsolved": 0, "outside_band": 0}
+    if deep:
+        skipped["not_deep"] = 0
     moved = 0
     for tid, (matter, *rest) in sorted(found.items()):
         if rest:
@@ -145,11 +156,14 @@ def export(runs: list[str], out: str, model: str | None = None, min_pass: float 
             if not mine or not min_pass <= mine[0]["pass_rate"] <= max_pass:
                 skipped["outside_band"] += 1
                 continue
+        if deep and not is_deep(matter):
+            skipped["not_deep"] += 1
+            continue
         split = None
         if ratios is not None:
             split = assign_split(task["task_id"], ratios, settings.get("splits", {}).get("salt", "ltg-v0"))
             moved += split != task["split"]
-        ex = example(matter, labels, split, fmt)
+        ex = example(matter, labels, split, fmt, deep)
         lines[ex["eval"]["split"]].append(json.dumps(ex, ensure_ascii=False))
     Path(out).mkdir(parents=True, exist_ok=True)
     for s, ls in lines.items():

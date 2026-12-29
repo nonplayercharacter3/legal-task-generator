@@ -19,3 +19,9 @@ def test_convert_writes_lab_task(tmp_path):
     assert cfg["deliverables"] == {"memo.md": "memo.md"} and "memo.md" in cfg["instructions"]
     assert cfg["criteria"][0]["match_criteria"].startswith("PASS if the memo satisfies")
     assert "does not make the following claim" in cfg["criteria"][1]["match_criteria"]
+
+    (m / "instruction.deep.md").write_text("Review in depth.\n")
+    (m / "rubric.deep.json").write_text(json.dumps({"criteria": crit + [{"id": "D1", "kind": "detail", "text": "States Z."}]}))
+    deep = to_lab_format.convert(m, tmp_path / "tasks", deep=True)
+    cfg = json.loads((tmp_path / "tasks" / deep / "task.json").read_text())
+    assert deep == name + "__deep" and cfg["instructions"].startswith("Review in depth.") and len(cfg["criteria"]) == 3

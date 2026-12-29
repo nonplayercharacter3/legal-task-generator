@@ -114,12 +114,13 @@ def cmd_export(args: argparse.Namespace) -> int:
         print("--min-pass and --max-pass select a band of one model's labels: add --model", file=sys.stderr)
         return 2
     res = export(args.runs, args.out, args.model, args.min_pass, args.max_pass, args.include_unsolved, args.include_held,
-                 args.include_pending, ratios, args.format)
+                 args.include_pending, ratios, args.format, args.deep)
     for tid, paths in res["duplicates"].items():
         print(f"duplicate task id {tid}, kept neither: {', '.join(paths)}", file=sys.stderr)
     sk = res["skipped"]
     print("exported " + ", ".join(f"{s} {n}" for s, n in res["counts"].items()) + f" -> {args.out}"
-          + f" (left out: {sk['held']} held, {sk['pending']} waiting for labels, {sk['unsolved']} unsolved, {sk['outside_band']} outside the band)"
+          + f" (left out: {sk['held']} held, {sk['pending']} waiting for labels, {sk['unsolved']} unsolved, {sk['outside_band']} outside the band"
+          + (f", {sk['not_deep']} without a passed thorough version" if args.deep else "") + ")"
           + (f"; splits re-assigned by --ratios, {res['moved']} moved" if ratios else ""))
     return 0
 
@@ -166,6 +167,7 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--ratios", metavar="TRAIN,DEV,TEST", help="re-assign every task's split from its matter id, e.g. 0.7,0.15,0.15 (default: the split stored at acceptance)")
     e.add_argument("--format", choices=("plain", "solver"), default="plain",
                    help="user turn: plain = instruction plus every document in one block; solver = the agentic solver's memo prompt after reading every page, the prompt `ltg label` grades")
+    e.add_argument("--deep", action="store_true", help="export the thorough versions scripts/deepen_tasks.py wrote (instruction, rubric, gold), leaving out tasks without one")
     e.set_defaults(func=cmd_export)
 
     args = p.parse_args(argv)
