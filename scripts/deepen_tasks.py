@@ -32,12 +32,12 @@ documents and the existing rubric, which has one criterion per issue plus a few 
 
 Add criteria of kind "detail": single points a complete, careful piece of work on this matter states, which the
 existing criteria do not already require. A partner checking the work line by line would look for each of them.
-Write between 18 and 30, spread over all issues:
+Write 3 to 5 for each issue and at most 4 for the matter, fewer where the rules below leave fewer:
 - for each issue (source = the issue id): the operative provision it turns on, named by document and section; each
   figure, date, period or threshold the conclusion depends on, as the documents state it; the result of each
-  calculation the documents allow (a date counted out, an amount, a percentage), with the result stated; the practical
-  consequence for the client in this matter's own terms; and the specific fix when the ledger's `expected_finding`
-  names one.
+  calculation the conclusion depends on (a date counted out, an amount, a percentage), with the result stated; the
+  practical consequence for the client in this matter's own terms; and at most one on the fix, only when the ledger's
+  `expected_finding` names one.
 - for the matter (source = a fact id): key terms a complete review states because the advice rests on them.
 Rules:
 - One point per criterion, checkable as present or absent. Never two points joined by "and".
@@ -45,6 +45,11 @@ Rules:
   only in the ledger. Never a point the ledger hedges ("may", "could").
 - Never demand one legal argument where another sound argument reaches the same conclusion; details are facts,
   figures, provisions and consequences, not routes.
+- Test each point: take it out of a memo that finds the issue. If the conclusion, its size and the advice still stand,
+  leave the point out. That excludes a precedence or definitions clause that only confirms the conclusion, a list of
+  what a definition or schedule contains, and background such as a general cap or whether a letter of intent binds.
+- Word a fix by the problem it must solve, so that any sound route passes ("recommends a change that lets the client
+  recover losses found after the escrow ends"), never as one particular amendment, clause or drafting choice.
 - Never repeat an existing criterion or another detail in different words.
 - A response that misses an issue entirely must still be able to pass every detail whose source is another issue or
   a fact.
@@ -67,7 +72,8 @@ the task if it misses any one criterion. You see the partner's instruction, the 
 "detail" criteria. For each criterion decide, as a careful senior associate:
 - "must": any complete, correct piece of work answering this instruction states this point; leaving it out is a real gap.
 - "optional": a correct and thorough answer could reasonably leave it out, state it at a different level of precision,
-  or reach the same advice another way.
+  or reach the same advice another way. This includes a criterion that accepts only one particular fix where another
+  would protect the client as well, and a clause that only confirms a conclusion which stands without it.
 - "broken": it misstates the documents, depends on something the documents do not say, or cannot be judged from a response.
 Be strict about "must": when in doubt, "optional".
 Reply with ONLY a JSON object: {"verdicts": [{"id": str, "verdict": "must"|"optional"|"broken", "reason": str}]}"""
