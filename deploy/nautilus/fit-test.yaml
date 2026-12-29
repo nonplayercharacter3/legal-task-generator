@@ -37,6 +37,12 @@ data:
                and "visual" not in n and "vision" not in n and not n.endswith("lm_head")]
     print(len(targets), "LoRA targets, e.g.", targets[:3], flush=True)
     model = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.0, target_modules=targets))
+    def chunk_mlp(mlp, size=8192):  # as in train_sft.py (PR #124)
+        whole = mlp.forward
+        mlp.forward = lambda x: torch.cat([whole(piece) for piece in x.split(size, dim=1)], dim=1)
+    for n, m in model.named_modules():
+        if n.endswith(".mlp") and "visual" not in n:
+            chunk_mlp(m)
     model.train()  # from_pretrained returns eval mode, where gradient checkpointing is silently skipped
     print("training", model.training, "checkpointing", model.is_gradient_checkpointing, flush=True)
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=1e-4)
@@ -85,6 +91,7 @@ data:
             opt.zero_grad(set_to_none=True)
             loss = None
         run["peak_gib"] = round(torch.cuda.max_memory_allocated() / 2**30, 1)
+        run["gpu_used_gib"] = round((lambda free, total: total - free)(*torch.cuda.mem_get_info()) / 2**30, 1)
         print(json.dumps(run), flush=True)
         result["runs"].append(run)
     print("RESULT", json.dumps(result), flush=True)
@@ -124,9 +131,11 @@ spec:
             # losses equal, 82k fits (64.8 GiB peak), 98k misses by about 0.6 GiB. Fit test 6: just above v5's longest task;
             # out of memory at 92,160 while tuning the kernels. Fit test 7: kernels tuned on a short backward first;
             # "autocast" at 98k is the fallback if tasks get longer.
+            # Fit test 8 (arm C, 2026-12-29): with the MLP in pieces arm A's longest task (91,159) took 61.9 GiB, not about
+            # 70, so the thorough versions (up to about 103k tokens, memos up to about 16k) may fit without dropping any.
             - {name: PYTORCH_ALLOC_CONF, value: "expandable_segments:True"}
-            - {name: RUNS, value: "offload:92160,offload:94208,autocast:98304"}
-            - {name: MEMO, value: "8192"}
+            - {name: RUNS, value: "offload:98304,offload:104448,offload:108544"}
+            - {name: MEMO, value: "16384"}
             - {name: HF_HOME, value: /work/huggingface}
           resources:
             # memory: 64Gi loaded the model; offload at 64k keeps about 45 GB of activations in pinned CPU RAM

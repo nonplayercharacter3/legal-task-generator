@@ -2,7 +2,9 @@
 # The pod downloads this public repo at REF (code and the committed run folders, no ConfigMap), runs `ltg export`
 # over RUNS, then deploy/nautilus/train_sft.py. Adapters and log.jsonl go to PVC ltg-hf-cache under OUT, where the
 # vLLM eval pod (vllm-qwen.yaml) can serve them; base weights (about 54 GB) download to the pod's own disk.
-# Defaults are arm A (v5: about 188 train tasks, longest 91,165 tokens, about 6 hours per epoch with offloading).
+# Defaults are arm C (M10): the thorough versions of the v5 tasks (`--deep`), everything else as in arm A. EXPORT_ARGS=""
+# and OUT=/cache/ltg-sft/arm-a-v5 are arm A (204 train tasks, longest 91,165 tokens, about 6 hours per epoch).
+# REF must hold the committed `.deep` files: the export leaves out tasks without them, and says how many.
 # SPLITS must be the ratios of the final export (`ltg export --ratios`): with other ratios, or the stored splits, the
 # Job would train on tasks that export keeps for the test split. REF should be a commit, so the data cannot change
 # between a preempted pod and its retry.
@@ -10,7 +12,8 @@
 # runs/pilot12_vllm runs/pilot*_gen", SPLITS="", SEQ=36864, OFFLOAD=0, 64Gi of memory and a 12-hour deadline.
 # The export is `--format solver` (the labeller's memo prompt) and training is thinking off, both since 2026-12-23:
 # adapter arm-b-v1 was trained before that on the plain format and is not comparable; retrain arm B into a new OUT.
-# A task longer than SEQ stops the Job (DROP_OK=1 trains without it): v5 needs more than 64k, see pilot_finetune.md.
+# A task longer than SEQ stops the Job (DROP_OK=1 trains without it). The thorough memos add 7,300 to 11,400 tokens a
+# task (8 measured), so the longest should be about 100k to 103k; at arm A's 92,160 some 16 to 25 of 235 would be dropped.
 #
 # A Job whose command ends on its own (NRP rule: no sleep anywhere). backoffLimit 1: a preempted pod retries and
 # resumes from OUT/state.pt, saved about once an hour.
@@ -47,15 +50,16 @@ spec:
               mkdir -p /work/src
               python -c "import io, sys, tarfile, urllib.request; tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen(sys.argv[1]).read())).extractall('/work/src')" "https://codeload.github.com/nonplayercharacter3/legal-task-generator/tar.gz/$REF"
               cd /work/src/legal-task-generator-*
-              python -m ltg export --runs $RUNS --out /work/data --include-unsolved --include-held --include-pending --format solver $SPLITS
+              python -m ltg export --runs $RUNS --out /work/data --include-unsolved --include-held --include-pending --format solver $SPLITS $EXPORT_ARGS
               DATA=/work/data python deploy/nautilus/train_sft.py
           env:
             - {name: REF, value: main}
             - {name: RUNS, value: "runs/pilot*_v5 runs/lm_s*_v5"}
             - {name: SPLITS, value: "--ratios 0.76,0.10,0.14"}
+            - {name: EXPORT_ARGS, value: "--deep"}
             - {name: MODEL, value: Qwen/Qwen3.8-27B}
-            - {name: OUT, value: /cache/ltg-sft/arm-a-v5}  # a new folder per arm: a Job resumes from the state.pt it finds in OUT
-            - {name: SEQ, value: "92160"}
+            - {name: OUT, value: /cache/ltg-sft/arm-c-v5}  # a new folder per arm: a Job resumes from the state.pt it finds in OUT
+            - {name: SEQ, value: "104448"}  # fit test 8 checks this length
             - {name: OFFLOAD, value: "1"}
             - {name: PYTORCH_ALLOC_CONF, value: "expandable_segments:True"}  # fit test 4 lost 18 GiB to fragmentation
             - {name: EPOCHS, value: "3"}

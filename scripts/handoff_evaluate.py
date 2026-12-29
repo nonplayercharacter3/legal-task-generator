@@ -57,7 +57,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--data", default=str(HERE / "dev.jsonl"), help="the grader's tasks")
     p.add_argument("--limit", type=int, default=-1, help="tasks to grade from the front of the file; -1 grades all")
     p.add_argument("--json-output-file", default=None)
-    p.add_argument("--max-new-tokens", type=int, default=12000)
+    p.add_argument("--max-new-tokens", type=int, default=20000)  # M9 reference memos run to about 16,000 tokens
     p.add_argument("--dtype", default="bfloat16", choices=("bfloat16", "float16", "float32"))
     p.add_argument("--judge", default="sdk", choices=("sdk", "openai"))
     p.add_argument("--judge-model", default="opus", help="sdk: a Claude model or alias; openai: the endpoint's model id")

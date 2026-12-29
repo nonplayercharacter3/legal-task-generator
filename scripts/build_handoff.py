@@ -72,7 +72,7 @@ Pass rates in the train split: {labels}.
 `criteria_pass_rate` and per-task results with the judge's reason for every failed criterion. The contract:
 
 - **Prompt.** The task's system and user messages through the model's own chat template, nothing else.
-- **Decoding.** Greedy, at most 12000 new tokens. A `<think>` block is removed before judging.
+- **Decoding.** Greedy, at most 20000 new tokens. A `<think>` block is removed before judging.
 - **Judge.** An LLM grades the memo against each criterion, strictly and from the memo text alone. An issue
   criterion passes on any sound route to its conclusion. A negative criterion passes when the memo does not make
   the claim; quoting, rejecting or warning against it is not making it.
