@@ -22,6 +22,7 @@ first pilot showed".** Arm A did not move LAB; the trained model writes shorter 
 after arm A's last 11 LAB tasks: M9 (thorough gold answers and 30 or more criteria on the existing tasks, 10 tasks first),
 then M10 (arm C, same Job, scored on the frozen 30 and on the fresh 40 in `runs/probe/sample.json`). No new matters.
 M9's depth criteria are separate criteria traced to the ledger; if Sirui She objects to that on reading the first 10, stop.
+**M9's first 10 tasks are being done by Sirui She's session (2026-12-28 evening; branch `feat/deepen-tasks`, `scripts/deepen_tasks.py`, Opus).** Do not start M9 yourself until that session writes its result here or its PR is open.
 **Probe jobs of that session may still run:** `runs/probe/run_all.sh` (base Qwen on NRP, 3 requests, LAB tags `pc` and `ph`,
 podman containers `lab-sandbox-*`). Do not stop it or delete its containers; it ends by itself. Its numbers: `runs/probe/cmp.py`.
 
