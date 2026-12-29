@@ -17,6 +17,14 @@ family on the existing tasks, since Opus writes, verifies, judges and referees: 
 drafter widening ledger clauses, harmless `defined_term_inconsistency` issues) may be prepared as PRs but not run.
 The lab mate's order for 532-539 on #36 is not withdrawn yet: Sirui She decides whether to tell him.
 
+**New program after arm A (Sirui She's session, 2026-12-28): M9 to M11 in PROMPT.md; findings in EVALUATION.md, "What the
+first pilot showed".** Arm A did not move LAB; the trained model writes shorter deliverables and misses more. Next work,
+after arm A's last 11 LAB tasks: M9 (thorough gold answers and 30 or more criteria on the existing tasks, 10 tasks first),
+then M10 (arm C, same Job, scored on the frozen 30 and on the fresh 40 in `runs/probe/sample.json`). No new matters.
+M9's depth criteria are separate criteria traced to the ledger; if Sirui She objects to that on reading the first 10, stop.
+**Probe jobs of that session may still run:** `runs/probe/run_all.sh` (base Qwen on NRP, 3 requests, LAB tags `pc` and `ph`,
+podman containers `lab-sandbox-*`). Do not stop it or delete its containers; it ends by itself. Its numbers: `runs/probe/cmp.py`.
+
 **Speed-up to 250 (Sirui She, 2026-12-22; she raised her Claude limit). Started 18:28; standing rules:**
 1. Up to two generation batches at once, `--no-label`. Batch B (165-172) ended and merged (#103); its worktree and branch
    are gone and its run files are in the main checkout. No new batch B unless the count says so.

@@ -99,6 +99,26 @@ Each one says what done looks like. Mark them `[x]` in STATE.md with the commit 
 - **M7. Handoff package** from the final export: `scripts/build_handoff.py`, plus `handoff/<name>/NOTES_FOR_PENGTAO.md`
   (what is in it, test split kept back, the questions only he can answer: which machine runs the post-training agent,
   which base model, how many tasks he wants).
+- **M9. Thorough answers and deeper checklists on the existing tasks (Sirui She's session, 2026-12-28; why: EVALUATION.md
+  "What the first pilot showed").** No new matters. For each kept v5 task, from its ledger and documents only:
+  (1) add depth criteria per issue, each its own criterion, each traced to the ledger: where the problem is (document and
+  section), why it matters to the client, its size where the ledger carries numbers (the arithmetic), and that a specific
+  fix is recommended; add a criterion for every ledger fact a careful review must state. Target 30 or more criteria a task.
+  A criterion still never demands one particular harm or remedy the ledger does not carry (round 12's rule stays).
+  (2) rewrite the gold answer so it is complete against the larger checklist and at least twice as long as now; the
+  flawed answer follows it. (3) run `rubric_tests`, the referee and the labels again on the changed tasks.
+  Order: 10 tasks first, read every one, then the rest. Code by PR. Done: at least 150 train tasks whose gold passes its
+  larger checklist, audit of 10 passes level 1.
+- **M10. Arm C: train on the M9 tasks and test on LAB.** Same Job and settings as arm A, only the data changes. Score on
+  the 30 frozen LAB tasks and on the fresh sample in `runs/probe/sample.json` (40 tasks, never read by a person or used
+  for tuning; base runs exist under tag `pc`, made on NRP, so run the base once more on the pod for the pairs).
+  Read with EVALUATION.md level 4 plus the three numbers under "What the first pilot showed". Done: table in
+  `pilot_finetune.md`.
+- **M11. Only if M10 shows a gain or a clear partial gain:** training rows as working sessions (read files with tools,
+  write the deliverable file, call finish) in place of documents pasted into one prompt; then a second work type
+  (a redline or a first draft) in rounds of 3. Each is its own arm, compared in pairs with arm C. If M10 shows nothing,
+  stop and open a `needs-sirui` issue with the failure kinds of arm C.
+- M7 and M8 wait for M10. Generation of new matters stays stopped until Sirui She says so; rounds of 3 for M11 need her word.
 - **M8. Finish.** Docs current (definition of done item 7), STATE.md says `STATUS: DONE` with a plain summary of what
   was built and the evaluation numbers.
 

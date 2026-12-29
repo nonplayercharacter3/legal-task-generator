@@ -102,6 +102,25 @@ Read the result:
 - (a) flat: the tasks or the training are broken; check the training first (loss, a few outputs), then the data.
 - Use the same items on both runs and compare them in pairs; with 30 LAB tasks, small differences are noise.
 
+## What the first pilot showed (2026-12-28), and what level 4 also checks from now on
+
+Arm A (204 v5 tasks) raised our own test split (all-pass 1 to 21 of 33) and did not move LAB (19 of 30 scored: 1,024 to
+1,018 of 1,101 criteria on the tasks where both sides left a file). So "(a) up but (b) flat". Checks on why:
+- Base Qwen's 160 LAB failures on tasks with output, sorted by hand and by DeepSeek: missed the point 34%, found it but
+  stopped short 31%, wrong 16%, required detail left out 15%, form 4%. Our checklists test almost only the first kind.
+- After training the model wrote less on LAB: median deliverable 9,100 words (base) to 6,900 (adapter), shorter on 14 of
+  18 tasks; missed 20 to 27 and detail left out 13 to 19 on the same tasks. Our gold memos have a median of 3,255 words
+  against about 12 criteria; LAB has about 57 criteria a task.
+- A page of working habits in the system prompt (finish in time, cover every requirement, show the numbers, match the
+  form) did not help base Qwen on 10 fresh LAB tasks: 382 and 379 of 438 criteria on the 9 where both sides left a file
+  (one of those 9 was not graded, 49 grading errors each side, counted 0 for both); one habits run quit with no file.
+  So the behaviour has to be trained, not prompted.
+- Training rows are documents pasted into one prompt followed by the memo; LAB needs 15 to 60 tool steps and a saved file.
+
+Every later arm also reports, in pairs against the base on LAB: (1) words in the deliverable, (2) failed criteria by
+kind (`runs/probe/classify.py`, DeepSeek), (3) runs with no output file or no finish. An arm that shortens the
+deliverable or raises "missed" or "detail" is a fail even if our own test split goes up.
+
 ## What gets recorded per generator version
 
 In `docs/autopilot/LOG.md`, one block per evaluation: version and config, task count, level 1 audit result, level 2
