@@ -111,6 +111,9 @@ def deepen(client, folder: Path, referee=None) -> dict:
         return call_text(client, "answer_writer", prompts.ANSWER_WRITER + THOROUGH, render_input({**base, "rubric": rubric.to_dict(), **what}))
 
     gold, flawed = write(write="gold"), write(write="flawed", omit_issue=omit[0])
+    for name, answer in (("gold", gold), ("flawed", flawed)):
+        if len(answer.split()) < 1000:  # a refusal or a stub (s171-m0002, 47 words): store nothing
+            raise ValueError(f"{name} answer is only {len(answer.split())} words: {answer[:200]}")
     g, g_why = judge_with_reasons(client, gold, rubric)
     # A detail the complete answer does not carry is not something a correct answer must say: drop it. The task's own
     # criteria are never dropped here; a gold that fails one of them fails the check.
