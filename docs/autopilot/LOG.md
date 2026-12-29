@@ -1642,3 +1642,17 @@ Moved out of STATE.md in iteration 147:
 - Read s179-m0002: ledger, checklist and the opening half of the gold. The dates I recounted (Aug 29, May 29, May 31) are right and all six issues are there. The other two reads wait for the third try.
 - Removed 10 leftover `lab-sandbox-*` containers (8 from the stopped probe jobs, 2 from the timed-out runs); their outputs are in mounted folders and stay.
 - Arm A, last 11 LAB tasks: pod still Pending, script alive (PID 31696), laptop on AC. Lab mate: nothing new since 2026-12-26; #36 open, assigned, matches STATE.md.
+
+## 2026-12-29 12:55 to 13:10, iteration 149: arm A done on LAB, M9 third try passed, full set started
+- Arm A's last 11 LAB tasks were graded by 12:41 (0 grading errors). Result in STATE.md and `pilot_finetune.md`: no measurable gain, shorter deliverables.
+- M9 third try, 9 of 9 pass their checks, 19 to 33 criteria. Fresh runs (tag `deep2`), criteria passed: s524 14/23, s106 14/22, s109 28/33 (1 grading error), s117 18/22, s146
+  16/23, s153 16/19, s171 4/25 with no memo; s132 and s179 ran out of the 90 minutes. With a memo 106 of 142 (74.6%); with s171 110 of 167 (65.9%).
+  Second against third try, details of an issue the memo found: fresh 54/74 and 46/54, stored 294/411 and 222/288. Details of a missed issue: fresh 7/34 and 5/22.
+- Checked all 9 golds by script: quotes from the documents are verbatim and cited sections exist (the exceptions are proposed new wording). Read s146-m0002,
+  s171-m0002 and s179-m0002 in full.
+- Defect class found in the read: answer-key words. "Distractor" or "planted issue" stands in 59 of 204 v5 train memos, 2 of arm A's 33 test answers and 0 of its 30 LAB
+  outputs. Cause: the answer writer saw the ledger's `distractor` flags. PR #132 (200 tests pass, CI green) removes the flag, forbids the words, writes an answer again if one slips
+  through, and makes `deepen_tasks.py` wait out a usage limit. The 5 stored answers with such words were edited by hand (13 replacements; the versions before are in
+  `runs/_trash/2026-12-29/deepen_third9_before_words/`). Their grades were not run again: only labels of documents without issues changed.
+- Work list: 235 train and dev tasks of the final export, less the 8 of the first 9 in it (s153-m0001 is a test task) and s509-m0003: 226.
+- Removed 2 leftover `lab-sandbox-*` containers of the timed-out runs. Lab mate: no `lm/v5-s532-539` branch or PR; #36 open, assigned, matches STATE.md.

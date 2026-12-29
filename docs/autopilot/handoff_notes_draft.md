@@ -2,7 +2,7 @@
 
 Draft written 2026-12-12, numbers filled in 2026-12-27 from the export after the DeepSeek drops (`handoff/v5`). The final version
 goes to `handoff/<name>/NOTES_FOR_PENGTAO.md`, beside the folder `scripts/build_handoff.py` builds from the final export.
-Only the arm A result on LAB is still open (in brackets). Check the counts again if the export is rebuilt.
+Every number is in since 2026-12-29. Check the counts again if the export is rebuilt (it will be, with the M9 answers).
 
 ## What is in the folder
 - `README.md`: the task statement for the post-training agent (`aibuildai-inc/aibuildai-llm-posttrain-agent`).
@@ -20,7 +20,8 @@ Only the arm A result on LAB is still open (in brackets). Check the counts again
 - Usefulness pilot (M6, QLoRA on Qwen 27B, 3 epochs, one run per task):
   - Arm A, the 204 v5 train tasks, on our 33 test tasks: all-pass 1 to 21, items 67.9% to 95.4%. This format (one shot, thinking off)
     is hard on the base; used the way we label (agentic, thinking on), the base solves about 9 of the 33.
-  - Arm A on the 30 LAB tasks: [result of M6 (b)+(c)]. Until then, the gain is shown only on tasks from our own generator.
+  - Arm A on the 30 LAB tasks: no measurable gain. Items 86.1% to 90.6% (95% interval of the change -1.0 to 12.9 points), all from 3 tasks where the
+    base left no file; where both left one, 91.2% to 90.5%. Its deliverables were shorter on 24 of 27. So the gain is shown only on our own tasks.
   - Arm B, the control, 63 older and easier v1 tasks: no measurable change on LAB (items 86.1% to 88.6%, 95% interval of the change
     -4.7 to 11.4 points).
 

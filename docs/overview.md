@@ -76,8 +76,9 @@ it does better on LAB. The history, oldest first:
   tasks are labelled: 204 to train on, 31 to tune with, 33 kept back as the test. A
   different model (DeepSeek) then read all 268, and 17 more items were dropped.
 - **First training run on v5 (2026-12-27).** A small fine-tune of Qwen 27B on the 204 training tasks took it from 1 to 21
-  of our 33 test tasks passed in full. That shows it learned our tasks; the LAB runs that show whether the skill carries
-  over are 19 of 30 done and show no measurable gain so far.
+  of our 33 test tasks passed in full. That shows it learned our tasks; on all 30 LAB
+  tasks (2026-12-29) the skill did not measurably carry over: where both models finished, 91.2% of items before and 90.5% after,
+  with shorter work. The longer reference answers now being written for the training tasks are meant to fix that.
 - **Waiting on a person:** a read-through of the round 9 assignments and s12-m0003, and someone with legal training to
   review the list of planted problems.
 

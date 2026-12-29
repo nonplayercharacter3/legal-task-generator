@@ -145,6 +145,26 @@ they add up to about 9 of 33. The adapter's 21 is well above that, and it solved
 Limits: the test tasks come from the same generator as the training tasks, and the training memos were written by the model that judges (Opus). So this
 shows the adapter learned to do our tasks. Whether that carries over is for (b) and (c) on LAB. Arm B was not run on these 33 tasks.
 
+## Arm A result, measures (b) and (c) (2026-12-29)
+All 30 frozen LAB tasks, adapter `arm-a-v5` epoch 3 (tag `m6a`) against the base's M3 scores (tag `s1`), one run per task, same harness and Opus judge,
+0 grading errors on either side. Intervals are 95% bootstraps over tasks.
+
+| set | tasks | base criteria | adapter criteria | change (points) | all-pass, base and adapter |
+|---|---|---|---|---|---|
+| (b) contracts and corporate-ma | 20 | 1132 of 1255 (90.2%) | 1162 (92.6%) | +2.4 (-1.7 to 9.9) | 3 and 2 |
+| (c) other areas | 10 | 528 of 672 (78.6%) | 584 (86.9%) | +8.3 (-1.8 to 29.1) | 0 and 0 |
+| all | 30 | 1660 of 1927 (86.1%) | 1746 (90.6%) | +4.5 (-1.0 to 12.9) | 3 and 2 |
+| all, where both left a file | 27 | 1660 of 1820 (91.2%) | 1648 (90.5%) | -0.7 (-1.9 to 0.6) | 3 and 2 |
+
+**No measurable change in the quality of the work.** The whole gain comes from 3 tasks where the base left no output file and the adapter did (the
+adapter always did). That may be a real effect or chance: each task was run once, and arm B, trained on easier tasks, showed the same pattern.
+On the 27 tasks both finished, the adapter's deliverables are shorter on 24 (median 9,628 words to 7,622) and it fails 172 criteria against 160. By the
+rule in EVALUATION.md ("shortens the deliverable") arm A is a fail, though our own test split went from 1 to 21 of 33. This is why M9 writes longer
+reference answers and larger checklists.
+
+Also found on 2026-12-29: 59 of the 204 training memos used words from our answer key ("distractor", "planted issue"). The adapter repeated them in 2 of its
+33 answers on our test split and in none on LAB. Fixed for the M9 answers (PR #132). Same limit as arm B: the base ran on NRP, the adapter on our pod.
+
 ## Reading the result
 As in EVALUATION.md level 4: (a) and (b) up with (c) not down more than 2 points means useful; (a) up and (b) flat
 means the model learned our format, not LAB's skill; (a) flat means check training first. With 20 LAB tasks a change
