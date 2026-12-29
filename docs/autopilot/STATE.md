@@ -22,7 +22,18 @@ first pilot showed".** Arm A did not move LAB; the trained model writes shorter 
 after arm A's last 11 LAB tasks: M9 (thorough gold answers and 30 or more criteria on the existing tasks, 10 tasks first),
 then M10 (arm C, same Job, scored on the frozen 30 and on the fresh 40 in `runs/probe/sample.json`). No new matters.
 M9's depth criteria are separate criteria traced to the ledger; if Sirui She objects to that on reading the first 10, stop.
-**M9's first 10 tasks are being done by Sirui She's session (2026-12-28 evening; branch `feat/deepen-tasks`, `scripts/deepen_tasks.py`, Opus).** Do not start M9 yourself until that session writes its result here or its PR is open.
+**M9 first 10 tasks: done by Sirui She's session (2026-12-28). PR #129 (`scripts/deepen_tasks.py`) is open for you to review and merge.**
+Result on 9 tasks (s509-m0003 was refused by Opus's safeguards at the answer writer): 37 to 44 criteria (median 39), gold answers
+8,000 to 10,000 words (before: about 12 and 3,255), every gold and flawed check passed. The gold is written with the rubric in view,
+so it cannot show a detail is too much: DeepSeek ruled 109 of 260 details optional. On the "must" ones Qwen's stored memos pass 71.8% of
+criteria (LAB 86.1%), 0 of 27 all-pass; those memos answered the old instruction, so this is a floor. The PR builds the DeepSeek ruling in
+(`--referee-config configs/referee_nrp.toml`) and writes `instruction.deep.md` (the instruction plus one fixed sentence asking for depth).
+The 9 folders hold `*.deep.*` files made before those two changes (and `deep.referee.json` from `runs/probe/detail_referee.py`): delete
+their `deep.json` and run them again. **Your next steps for M9, in order:** (1) merge #129; (2) rerun the 9 plus s509-m0003 with the referee,
+read 3 of them in full (are the kept details fair, is the gold right); (3) fresh Qwen runs on those 10 with `instruction.deep.md` and
+`rubric.deep.json` through LAB's harness (`scripts/to_lab_format.py` needs to read them): item pass should land near LAB's 86%; if it is under
+80%, tighten DETAIL_WRITER before going on; (4) then every train and dev task, 2 workers; (5) export and handoff read the `.deep` files (PR).
+Arm C's memo is about 12,000 tokens longer than arm A's, so check the 92,160-token fit and the 8,192-token loss window before M10.
 **Probe jobs of that session may still run:** `runs/probe/run_all.sh` (base Qwen on NRP, 3 requests, LAB tags `pc` and `ph`,
 podman containers `lab-sandbox-*`). Do not stop it or delete its containers; it ends by itself. Its numbers: `runs/probe/cmp.py`.
 
