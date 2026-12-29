@@ -1582,3 +1582,12 @@ Moved from STATE.md (rejections):
 - The laptop has been on battery since about 15:15 (48%). The script deletes a pod that gets ready on battery, so opened #128 asking for the charger.
 - `docs/overview.md`: "Where we are" still said step 6 and 46 assignments; brought up to date.
 - Lab mate: no branch, PR or comment since the order of 2026-12-26. Issue #36 is open, assigned and matches STATE.md.
+
+## 2026-12-29 02:30 to 02:41, iteration 147
+- Merged PR #129 (`scripts/deepen_tasks.py`, M9) after reading it and running the suite (195 passed). Wrote and merged PR #130: `ltg export --deep` and
+  `to_lab_format.py --deep` read the thorough versions; an export row then has an empty `difficulty`, because the labels belong to the old instruction and rubric.
+- Moved the first `.deep` files of 9 tasks to `runs/_trash/2026-12-29/deepen_first9/` and started the rerun of those 9 plus s509-m0003 with the DeepSeek
+  ruling built in (PID 61781). A second script (PID 62683, `runs/probe/deep10_lab.py`, not committed) waits for it and then runs and grades Qwen once per task.
+  No results yet.
+- Arm A, last 11 LAB tasks: the script gave its pod back while the laptop was on battery. On AC again since about 23:58; pod accepted 00:06, still Pending. Closed #128.
+- Lab mate: no branch, PR or comment since the order of 2026-12-26. Issue #36 is open, assigned and matches STATE.md.
