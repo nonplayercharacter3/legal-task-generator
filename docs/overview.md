@@ -1,6 +1,6 @@
 # Legal Task Generator Overview
 
-High-level picture for people, kept current as the project moves (updated 2026-11-08). Working detail for Claude
+High-level picture for people, kept current as the project moves (updated 2026-12-28). Working detail for Claude
 Code sessions is in `CLAUDE.md` ("Now"); the plain-English history of rounds is in `docs/stage_and_plan.md`.
 
 ## What we're building
@@ -33,8 +33,8 @@ Training and testing (ahead)
 
 ## The steps
 
-Eight steps take us from an empty repo to a trained model; the first four are done, step 6 is under way, and steps 5, 7
-and 8 are not done yet.
+Eight steps take us from an empty repo to a trained model. Steps 1 to 6 are done; steps 7 and 8 are under way with a small
+pilot model.
 
 1. **Build the machine with a fake model.** Every stage and check runs offline, so the plumbing can be tested for
    free. *Done (October).*
@@ -45,21 +45,21 @@ and 8 are not done yet.
    past tasks relabelled November 8).*
 4. **Package assignments as training files.** A standard chat-style format with the checklist attached for grading.
    *Done (merged November 4).*
-5. **Measure Qwen on LAB before training.** The "before" score, so we can show improvement. *Feasibility checked November 4: LAB's tool can run Qwen with no code changes;
-   grading needs a small add-on for our own judge, plus a few installs on the laptop.*
-6. **Scale up.** Move from a handful of assignments to hundreds. *Under way: 46 sound assignments so far, about 4 kept
-   per hour in overnight batches.*
+5. **Measure Qwen on LAB before training.** The "before" score, so we can show improvement. *Done: on a fixed
+   sample of 30 LAB tasks Qwen passes 86.1% of checklist items and 10% of whole checklists.*
+6. **Scale up.** Move from a handful of assignments to hundreds. *Done (December 26): 268 assignments
+   from generator version v5. No new ones are being made (Sirui She).*
 7. **Fine-tune Qwen** on the assignments, most likely by handing them to the lab's own post-training agent, which picks
    the method, writes the training code and runs it on a GPU. *A small pilot of our own is trained (2026-12-27); the
    lab's agent has not been used yet.*
-8. **Measure Qwen on LAB again** and compare with step 5. *Next, with the pilot model.*
+8. **Measure Qwen on LAB again** and compare with step 5. *Under way with the pilot model: 19 of 30
+   tasks scored on 2026-12-28, no measurable gain so far.*
 
 ## Where we are
 
-We are in step 6: the machine works end to end on real models and runs on its own in overnight batches. 46
-assignments have passed every check so far, all screened against LAB's text.
+We are in steps 7 and 8: 268 labelled v5 assignments are ready, a pilot model is trained on them, and we are measuring whether
+it does better on LAB. The history, oldest first:
 
-- **Running:** the university's hosted Qwen works again since November 5; the Qwen pod on Nautilus is the fallback.
 - **Paused 2026-11-11 (Sirui She):** no new batches after seeds 37 to 44 until the LAB comparison is in; the generator gets the v2 changes first (bigger folders, more distractors, issues that need two documents).
 - **From 2026-11-17 an autopilot drives the project** (`docs/autopilot/`: goal, milestones, state). Batches now run with one command, `ltg batch` (README). First v2 batch, seeds 46 to 53, started 2026-11-17 to get about 20 v2 tasks and judge whether v2 is hard enough.
 - **Generator versions (2026-12-03):** v2 was as hard as LAB but its folders were too short; v3 (longer documents)
@@ -77,7 +77,7 @@ assignments have passed every check so far, all screened against LAB's text.
   different model (DeepSeek) then read all 268, and 17 more items were dropped.
 - **First training run on v5 (2026-12-27).** A small fine-tune of Qwen 27B on the 204 training tasks took it from 1 to 21
   of our 33 test tasks passed in full. That shows it learned our tasks; the LAB runs that show whether the skill carries
-  over come next.
+  over are 19 of 30 done and show no measurable gain so far.
 - **Waiting on a person:** a read-through of the round 9 assignments and s12-m0003, and someone with legal training to
   review the list of planted problems.
 

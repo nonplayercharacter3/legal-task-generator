@@ -1572,3 +1572,13 @@ Moved from STATE.md (rejections):
 - Time per chunk of 8: about 2 h 25 min on the pod, grading about 1 minute a task. The queue costs more than the run, so the last 22 tasks go as two chunks of 11
   (`runs/m6/arm_a_rest.sh`, PID 31696). First request refused at 02:23: 12 of 12 A100 requests in use.
 - Lab mate: no branch and no comment since the order of 2026-12-26. Issue #36 is open, assigned and matches STATE.md.
+
+## 2026-12-28 18:27 to 18:36, iteration 146
+- Arm A LAB chunk 2 (11 tasks): pod ready 05:51, runs done and pod deleted 08:17. One task hit the Claude usage limit while being graded (59 of 93 errors) and
+  was graded again at 11:06: 90 of 93, 0 errors.
+- 19 of 30 tasks, all from set (b): criteria 1024 (base) and 1056 (adapter) of 1141, +2.8 points (95% bootstrap over tasks -1.7 to 10.9); all-pass 3 and 2.
+  Without the co-sell first-turn redline, where the base left no output: 1024 and 1018 of 1101, -0.5 points (-2.2 to 1.0). Partial; the verdict waits for all 30.
+- Chunk 3 (last 11): the quota let the pod in at about 12:09, and it has been Pending for more than 6 hours because no A100 is free on the nodes it may use. Left queued.
+- The laptop has been on battery since about 15:15 (48%). The script deletes a pod that gets ready on battery, so opened #128 asking for the charger.
+- `docs/overview.md`: "Where we are" still said step 6 and 46 assignments; brought up to date.
+- Lab mate: no branch, PR or comment since the order of 2026-12-26. Issue #36 is open, assigned and matches STATE.md.

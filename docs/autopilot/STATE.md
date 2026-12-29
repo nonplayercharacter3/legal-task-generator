@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-28 02:28, autopilot iteration 145.
+Last updated: 2026-12-28 18:35, autopilot iteration 146.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -71,12 +71,13 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **Arm A on LAB: chunk 1 done (8 of 30 tasks), the other 22 queued.** Chunk 1 against the base, same tasks: 335 against 304 of 376 criteria, 0 grading
-  errors. But the whole gain is one task where the base left no output file (38 against 0); on the other 7 it is 297 against 304, so no sign of a gain yet.
-  Running: `runs/m6/arm_a_rest.sh` (PID 31696, log `runs/m6/arm_a_rest.log`, chunk logs `runs/m6/eval_a_chunk{2,3}.log`): two pods of 11 tasks, about 3.5 hours
-  each once a pod is up, re-judging grading errors after each, then the paired table. All 12 A100 requests are taken again, so chunk 2 waits
-  first (it asks every 2 minutes, for about 8 hours). If it gives up, start the same script again: scored tasks are skipped.
-  Table so far: `.venv/bin/python runs/m6/cmp.py m6a` (base is tag `s1`, all 30 scored). After each chunk check that no task lost its output file.
+- **Arm A on LAB: 19 of 30 tasks scored, no measurable gain so far; the last 11 wait for a GPU.** Criteria, base and adapter: 1024 and 1056 of 1141
+  (+2.8 points, 95% interval -1.7 to 10.9). Without the one task where the base left no output file: 1024 and 1018 of 1101 (-0.5, -2.2 to 1.0).
+  All-pass 3 and 2. 0 grading errors, every adapter run left its output files. The 19 are all from set (b); 1 task of (b) and the 10 of (c) are left.
+  Running: `runs/m6/arm_a_rest.sh` (PID 31696, log `runs/m6/arm_a_rest.log`), now in chunk 3 (`runs/m6/eval_a_chunk3.log`). Its pod `ltg-vllm-qwen` was
+  accepted at about 12:09 on 2026-12-28 and is Pending: no A100 is free on the nodes it may use. Leave it queued. Once up it needs about 3.5 hours.
+  **On battery the script deletes a pod that becomes ready** and queues again (issue #128). If the script is gone, check for a left-over pod, delete it, and
+  run the script again: scored tasks are skipped. Table: `.venv/bin/python runs/m6/cmp.py m6a` (base is tag `s1`). When done: no ltg pod may be left.
 - **Arm A measure (a) done 2026-12-27:** on the 33 test tasks all-pass 1 (base) to 21 (adapter), items 67.9% to 95.4%. The base's agentic labels add up to
   about 9 of 33. Not yet evidence about LAB. Table and limits in `pilot_finetune.md`. Training Job and pod are deleted.
 - Labels for 524-531, the second referee pass and the audit are done.
@@ -103,14 +104,14 @@ agent. Full definition of done: PROMPT.md.
 
 ## Next
 1. The other-family referee is done (LOG.md, iteration 142). Nothing open there.
-2. Arm A: (b) and (c) on LAB, the last 22 tasks (see Running jobs; one heavy Opus job at a time). Then compare with `s1` in pairs, as for arm B.
+2. Arm A: (b) and (c) on LAB, the last 11 tasks (see Running jobs; one heavy Opus job at a time). Then compare with `s1` in pairs, as for arm B.
 3. Lab mate: when his `lm/v5-s532-539` PR is complete, check and merge it and post his next order in the same iteration. Not started as far as we can see
-   (no comment and no PR at 02:23 on 2026-12-28). His new tasks need labels and a referee pass, and the export does not wait for them.
+   (no comment, branch or PR at 18:27 on 2026-12-28). His new tasks need labels and a referee pass, and the export does not wait for them.
 4. After 2: put the LAB result into `docs/autopilot/handoff_notes_draft.md` (every other number is in since 2026-12-27) and copy it to `handoff/v5/NOTES_FOR_PENGTAO.md` (M7).
 
 ## Needs Sirui
-- **Keep the laptop plugged in with the lid open** while the arm A LAB runs wait and run (it is on AC now).
-- The laptop slept on battery with the lid shut until about 14:00 on 2026-12-26; on AC with the lid open since. `SleepDisabled`
+- **Issue #128 (2026-12-28): plug the laptop in, lid open.** On battery since about 15:15, 48% at 18:27. The last LAB run needs it. Close it once on AC.
+- The laptop slept on battery with the lid shut until about 14:00 on 2026-12-26; on AC with the lid open until 2026-12-28. `SleepDisabled`
   is 0, so the lid must stay open (#120, closed, has the instructions).
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
 - When all jobs are done for good: remind Sirui She to undo `sudo pmset -a disablesleep 0` (#44, closed 2026-11-21).
