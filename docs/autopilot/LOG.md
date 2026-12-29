@@ -1656,3 +1656,12 @@ Moved out of STATE.md in iteration 147:
   `runs/_trash/2026-12-29/deepen_third9_before_words/`). Their grades were not run again: only labels of documents without issues changed.
 - Work list: 235 train and dev tasks of the final export, less the 8 of the first 9 in it (s153-m0001 is a test task) and s509-m0003: 226.
 - Removed 2 leftover `lab-sandbox-*` containers of the timed-out runs. Lab mate: no `lm/v5-s532-539` branch or PR; #36 open, assigned, matches STATE.md.
+
+## Iteration 150 (2026-12-29 13:11 to 13:17)
+- M9 full set (PID 8543) running, no task finished yet 9 minutes in (normal: about 20 minutes a task). Lab mate: #36 matches STATE.md, no activity.
+- M10 preparation, PR #133 (merged c850d23): training Job exports `--deep` into `arm-c-v5`, `SEQ` 104,448; fit test uses PR #124's MLP pieces and a 16,384-token
+  memo; handoff grader 20,000 new tokens (12,000 would cut off the new memos). All test files pass, CI green, both YAML files pass a server dry run.
+- STATE.md said the training loss had an 8,192-token window. It has none: 8,192 was only the fit test's memo size.
+- Token counts with the real Qwen tokenizer: `pilot_finetune.md`, "Arm C lengths". `tokenizers` 1.0 has no `encode` on `Tokenizer`; pin `tokenizers<1`.
+- Fit test 8 applied 13:14, Pending for an A100 (10 of 12 in the namespace quota were in use).
+- Adapter's 172 LAB failures by kind: missed 42 (base 55), shallow 58 (49), detail 39 (24), wrong 26 (25), form 7 (7).

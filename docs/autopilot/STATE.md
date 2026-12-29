@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-29 13:10, autopilot iteration 149.
+Last updated: 2026-12-29 13:17, autopilot iteration 150.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -26,10 +26,11 @@ issue's details in fresh LAB-harness runs (46 of 54; was 73%) and 77% on stored 
 graded, under the 80% bar, but 28 of the 36 failures are issues the memo missed and what hangs on them. That is honest difficulty, so the full set was started.
 19 to 33 criteria a task. I read 3 tasks in full (s146-m0002, s171-m0002, s179-m0002): sound; their one defect, answer-key words, is fixed (PR #132).
 **Next steps, in order:**
-1. **M10 preparation, can be done now while M9 runs** (code by PR): in the training Job (`deploy/nautilus/train-sft.yaml` and its script): `--deep` in the export; leave
-   out rows over 92,160 tokens instead of stopping (estimate: 15 to 21 of 204, so at least 180 stay); widen the 8,192-token loss window, since the new memos are about
-   10,000 to 13,000 tokens (needs a GPU fit test). The Job reads the repo at `REF`, so the `.deep` files must be on `main` first.
-   Check the handoff grader's limit of 12,000 new tokens too. The handoff builder does not read `.deep` files yet (M7 waits for M10).
+1. **M10 preparation: merged (PR #133), one GPU check open.** The training Job now exports the thorough versions, writes to `arm-c-v5` and takes tasks up to
+   104,448 tokens, so no task should need dropping (longest expected about 100k to 103k). **Read fit test 8** (`kubectl logs -n ecepxie job/ltg-fit-test`, last line;
+   logs are gone a day after it ends), write it into `pilot_finetune.md`, then `kubectl delete -n ecepxie -f deploy/nautilus/fit-test.yaml`. If 104,448 does
+   not fit but 98,304 does: `SEQ` 98304 with `DROP_OK=1` (about 1 to 4 tasks lost). The loss needed no change: it always covered the whole memo. The handoff
+   grader now allows 20,000 new tokens. The handoff builder does not read `.deep` files yet (M7 waits for M10).
 2. When M9 ends: count `"ok": true` in `runs/deepen_all.log`, run it again for tasks with an `error` (finished ones are skipped), audit 10 random tasks (level 1; read
    for answer-key words, wrong dates, over-strict details), commit the `.deep` files as results (`git add -f` the four files a task).
 3. Then arm C (M10).
@@ -79,10 +80,11 @@ agent. Full definition of done: PROMPT.md.
 - **M9 full set:** PID 8543, log `runs/deepen_all.log` (one line a finished task), 226 tasks from `runs/probe/deep_all_folders.txt`, 4 workers, started 13:07 on
   2026-12-29. At the third try's pace (9 tasks in about 45 minutes) it ends about 08:00 on 2026-12-30, later if a usage limit is hit: the script waits those out
   itself. It is the one heavy Opus job; shortest tasks first. Its referee uses up to 4 NRP requests.
+- **Fit test 8:** Job `ltg-fit-test` in `ecepxie`, applied 13:14 on 2026-12-29, waiting for an A100 at 13:16. Ends on its own; deadline 6 hours with queue time.
 - **Arm A on LAB done 2026-12-29, no measurable gain:** criteria 86.1% to 90.6% (interval -1.0 to 12.9), all of it from 3 tasks where the base left no file; on the
   27 where both did, 91.2% to 90.5% (-1.9 to 0.6). All-pass 3 and 2. Deliverables shorter on 24 of 27, median 9,628 to 7,622 words; failed criteria 160 to 172.
-  Table in `pilot_finetune.md`. Pod deleted; no ltg pods in `ecepxie`. DeepSeek is sorting the adapter's 172 failures by kind (`runs/probe/kinds30_m6a.json`;
-  base: missed 55, shallow 49, wrong 25, detail 24, form 7). Add the counts to `pilot_finetune.md` when the file is there.
+  Table in `pilot_finetune.md`. Pod deleted; no ltg pods in `ecepxie`. Failure kinds are in
+  `pilot_finetune.md`: it misses fewer points than the base, but more are shallow or lack a detail.
 - **Arm A measure (a) done 2026-12-27:** on the 33 test tasks all-pass 1 (base) to 21 (adapter), items 67.9% to 95.4%. The base's agentic labels add up to
   about 9 of 33. Not yet evidence about LAB. Table and limits in `pilot_finetune.md`. Training Job and pod are deleted.
 - Labels for 524-531, the second referee pass and the audit are done.
@@ -125,6 +127,7 @@ agent. Full definition of done: PROMPT.md.
   statute is mainly known for allowing periods up to 20 years. The conclusion looks right, but is it the right citation? (list: LOG.md, iteration 141)
 
 ## Decisions
+- 2026-12-29: arm C trains with a longer cap (104,448 tokens) instead of dropping 16 to 25 of the 235 tasks: they are the longest and closest to LAB, and PR #124 freed GPU memory.
 - 2026-12-29: the full M9 set started although the pooled pass rate (75%) is under the 80% bar: what is left is mostly missed issues, not unfair details.
 - 2026-12-29: the old reference answers keep their answer-key words (59 of 204 train rows); the M9 answers replace them for training. Do not train on the old ones again.
 - 2026-12-29: M9 asks for 3 to 5 details an issue instead of 18 to 30 a task, and a fix is graded by the problem it solves. A fair checklist matters more than

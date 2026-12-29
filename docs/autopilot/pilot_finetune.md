@@ -59,6 +59,10 @@ and keeps every v5 task (250 counted on 2026-12-24, longest 91,165). At about 11
 **Arm B retrained on the solver format (2026-12-23):** 63 train tasks, 3 epochs of about 30 minutes, 51.2 GiB peak. Train loss
 0.850, 0.767, 0.700; dev loss 0.779, 0.747, 0.736. Epoch 3 is used (`/cache/ltg-sft/arm-b-v1-solver/epoch3`).
 
+**Arm C lengths (2026-12-29):** on the first 8 train and dev tasks the thorough memos are 12,800 to 15,700 tokens and add 7,300 to 11,400 a task. Applied to
+all 235 tasks, the longest would be about 100k to 103k, with 16 to 25 over 92,160. Since PR #124 arm A's longest task (91,159) took 61.9 GiB instead of
+about 70, so fit test 8 tries 98,304, 104,448 and 108,544 tokens with a 16,384-token memo (PR #133). Result: not in yet.
+
 ## Method
 QLoRA SFT (4-bit NF4 base, bf16 compute; rank 16, alpha 32, all linear layers), loss on the assistant turn only, learning rate 1e-4, 3 epochs,
 batch 1 with gradient accumulation 8, keep the checkpoint with the lowest dev loss. `transformers` + `peft` + `trl`,
@@ -161,6 +165,15 @@ adapter always did). That may be a real effect or chance: each task was run once
 On the 27 tasks both finished, the adapter's deliverables are shorter on 24 (median 9,628 words to 7,622) and it fails 172 criteria against 160. By the
 rule in EVALUATION.md ("shortens the deliverable") arm A is a fail, though our own test split went from 1 to 21 of 33. This is why M9 writes longer
 reference answers and larger checklists.
+
+Failed criteria by kind on those 27 tasks, sorted by DeepSeek from the judge's reasons (a rough sort by one model, not checked by hand):
+
+| model | missed the point | shallow | detail absent | wrong | form | total |
+|---|---|---|---|---|---|---|
+| base | 55 | 49 | 24 | 25 | 7 | 160 |
+| `arm-a-v5` | 42 | 58 | 39 | 26 | 7 | 172 |
+
+The adapter misses fewer points outright, but treats more of them thinly. This fits the shorter deliverables, and it is what the M9 answers aim at.
 
 Also found on 2026-12-29: 59 of the 204 training memos used words from our answer key ("distractor", "planted issue"). The adapter repeated them in 2 of its
 33 answers on our test split and in none on LAB. Fixed for the M9 answers (PR #132). Same limit as arm B: the base ran on NRP, the adapter on our pod.
