@@ -34,8 +34,7 @@ read 3 of them in full (are the kept details fair, is the gold right); (3) fresh
 `rubric.deep.json` through LAB's harness (`scripts/to_lab_format.py` needs to read them): item pass should land near LAB's 86%; if it is under
 80%, tighten DETAIL_WRITER before going on; (4) then every train and dev task, 2 workers; (5) export and handoff read the `.deep` files (PR).
 Arm C's memo is about 12,000 tokens longer than arm A's, so check the 92,160-token fit and the 8,192-token loss window before M10.
-**Probe jobs of that session may still run:** `runs/probe/run_all.sh` (base Qwen on NRP, 3 requests, LAB tags `pc` and `ph`,
-podman containers `lab-sandbox-*`). Do not stop it or delete its containers; it ends by itself. Its numbers: `runs/probe/cmp.py`.
+**The probe jobs of that session were stopped at 02:28 on 2026-12-29** (runs hung on NRP calls for hours; the 10 graded pairs are the result, `runs/probe/cmp.py`). Five `lab-sandbox-*` podman containers from them are still up: remove them only when no LAB run of yours is going.
 
 **Speed-up to 250 (Sirui She, 2026-12-22; she raised her Claude limit). Started 18:28; standing rules:**
 1. Up to two generation batches at once, `--no-label`. Batch B (165-172) ended and merged (#103); its worktree and branch
