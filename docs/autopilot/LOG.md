@@ -1626,3 +1626,19 @@ Moved out of STATE.md in iteration 147:
   its exact flags). The two tasks already scored without it are rerun, so all 30 adapter runs share one setting.
 - 2026-12-24: final splits are `--ratios 0.76,0.10,0.14`: the stored splits give only 25 test tasks, the goal is 30. A task's split
   depends only on its id, so the lab mate's extra tasks do not move others.
+
+## 2026-12-29, iteration 148: M9 second try read, detail rules tightened, third try started
+
+- Second try (PID 61781, 10 tasks): 9 written, s509-m0003 refused by Opus's safeguards again (left out). 26 to 38 criteria, golds 7,583 to 9,850 words, no gold
+  failure. DeepSeek dropped 4 to 14 details a task. Two not ok: s171-m0002 (flawed answer was a 47-word refusal), s153-m0001 (D22, filed under a fact, needs the omitted issue).
+- Fresh Qwen runs through LAB's harness (tag `deep1`), passed criteria: s106 12/27, s117 23/33, s146 24/32, s153 22/26, s171 17/28, s179 25/38; s132 4/28 with no memo (its
+  last reply used up all 32,000 output tokens); s109 and s524 hit the one-hour limit. Pooled 127 of 212 (59.9%), without s132 123 of 184 (66.8%). 0 grading errors.
+- Where the failures are, fresh runs and stored memos: details of an issue the memo found 54/74 and 294/411 (73% and 72%); details of an issue it missed 7/34 and 23/102;
+  issue criteria 18/29 and 100/129. By kind, on stored memos that found the issue: fixes 77/122 (63%), provisions 108/152 (71%), figures and dates 99/134 (74%), others 33/42 (79%).
+  The kinds come from a keyword sort, so they are rough.
+- PR #131 (merged, 198 tests pass, CI green), one commit each: detail rules in the writer and the referee; answers under 1,000 words are an error and store nothing;
+  details that hang on the omitted issue are dropped and recorded.
+- Second-try files moved to `runs/_trash/2026-12-29/deepen_second9/`. Third try on the same 9 started 04:21 (PID 71175), its LAB check waits behind it (PID 71176, tag `deep2`).
+- Read s179-m0002: ledger, checklist and the opening half of the gold. The dates I recounted (Aug 29, May 29, May 31) are right and all six issues are there. The other two reads wait for the third try.
+- Removed 10 leftover `lab-sandbox-*` containers (8 from the stopped probe jobs, 2 from the timed-out runs); their outputs are in mounted folders and stay.
+- Arm A, last 11 LAB tasks: pod still Pending, script alive (PID 31696), laptop on AC. Lab mate: nothing new since 2026-12-26; #36 open, assigned, matches STATE.md.

@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-29 02:40, autopilot iteration 147.
+Last updated: 2026-12-29 04:24, autopilot iteration 148.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -22,17 +22,18 @@ first pilot showed".** Arm A did not move LAB; the trained model writes shorter 
 after arm A's last 11 LAB tasks: M9 (thorough gold answers and 30 or more criteria on the existing tasks, 10 tasks first),
 then M10 (arm C, same Job, scored on the frozen 30 and on the fresh 40 in `runs/probe/sample.json`). No new matters.
 M9's depth criteria are separate criteria traced to the ledger; if Sirui She objects to that on reading the first 10, stop.
-**M9, the first 10 tasks (running since 02:32 on 2026-12-29).** PR #129 (`scripts/deepen_tasks.py`) and PR #130 (`--deep` in `ltg export` and
-`scripts/to_lab_format.py`) are merged. The first try (9 tasks, Sirui She's session) had 37 to 44 criteria and golds of 8,000 to 10,000 words, but DeepSeek
-ruled 109 of 260 details optional. So the 9 and s509-m0003 run again with DeepSeek ruling on each detail; the first versions are in
-`runs/_trash/2026-12-29/deepen_first9/`. **Next steps, in order:** (1) read `runs/deepen10b.log`, then 3 of the 10 in full (are the kept details fair, is
-the gold right); (2) read `runs/probe/deep10_lab.log`: one fresh Qwen run per task on the new instruction, graded on the new checklist. Item pass should be
-near LAB's 86%; under 80%, tighten DETAIL_WRITER before going on (the old memos passed 71.8%, a floor); (3) then every train and dev task,
-2 workers; (4) export with `--deep`. The handoff builder does not read the `.deep` files yet (M7 waits for M10).
-If s509-m0003 is refused by Opus's safeguards again, leave it out; do not rephrase around it.
+**M9, the first tasks: second try missed, third try running since 04:21 on 2026-12-29.** Second try: fresh Qwen runs through LAB's harness passed 123 of 184
+criteria (67%) on the 7 tasks that left a memo (127 of 212 with the one that left none; 2 more ran out of time). The bar is about 80%, LAB is at 86%. Two causes:
+(a) when a memo misses an issue, that issue's details fall with it (7 of 34 passed), which is honest difficulty; (b) even where the issue was found, only 72%
+of its details passed (stored memos 294 of 411), because some asked for one particular fix, a clause that only confirms the conclusion, or background. PR #131
+(merged) fixes (b), stores nothing when an answer is a refusal (s171-m0002 had a 47-word one), and drops details that hang on the omitted issue.
+**Next steps, in order:** (1) read `runs/deepen9c.log`: compare with the second try (`runs/_trash/2026-12-29/deepen_second9/`) on the same stored memos: share of
+details passed where the issue was found (was 72%), and criteria per task (was 26 to 38); (2) read `runs/probe/deep9_lab.log` (tag `deep2`): pooled item pass,
+with and without runs that left no memo; (3) read 3 tasks in full (s179-m0002's second-try gold: opening half read, sound); (4) if the pooled rate is still under 80%, look at whether what is left is (a)
+only, and decide then; do not start the full set before that; (5) then every train and dev task, 2 workers; (6) export with `--deep`. The handoff builder does
+not read the `.deep` files yet (M7 waits for M10). **s509-m0003 is left out**: Opus's safeguards refused it again; do not rephrase around it.
 Arm C's memo is about 12,000 tokens longer than arm A's, so check the 92,160-token fit and the 8,192-token loss window before M10. The handoff grader's
 limit of 12,000 new tokens may also be too short for memos of this length.
-**The probe jobs of that session were stopped at 02:28 on 2026-12-29** (runs hung on NRP calls for hours; the 10 graded pairs are the result, `runs/probe/cmp.py`). Eight idle `lab-sandbox-*` podman containers from them (tags `pc`, `ph`) are still up: remove them only when no LAB run of yours is going.
 
 **Speed-up to 250 (Sirui She, 2026-12-22; she raised her Claude limit). Started 18:28; standing rules:**
 1. Up to two generation batches at once, `--no-label`. Batch B (165-172) ended and merged (#103); its worktree and branch
@@ -70,14 +71,15 @@ agent. Full definition of done: PROMPT.md.
   criteria in 23 tasks; level 1 audit 10 of 10 (same referee model as the pass, so not an independent check); level 2 on all 268 PASS.
   Export with `--ratios 0.76,0.10,0.14`: 204 train, 31 dev, 33 test. The DeepSeek referee then led to 17 more drops (3f1a7ab, 2026-12-27).
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB done 2026-12-25: no measurable change. Arm A: see Running jobs
-- [ ] M9 Thorough answers and larger checklists: first 10 tasks running (see top). M10 (arm C) and M11 follow, PROMPT.md
+- [ ] M9 Thorough answers and larger checklists: first tasks on their third try (see top). M10 (arm C) and M11 follow, PROMPT.md
 - [ ] M7 Handoff package and notes for Pengtao. `handoff/v5` rebuilt 2026-12-27 after the DeepSeek drops (gitignored; same 204/31/33 split; the older build is `handoff/v5_20261226`). Rebuild after any more drops. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **M9 rerun:** PID 61781, log `runs/deepen10b.log`, 4 workers, started 02:32, expected end about 03:15.
-- **M9 check through LAB's harness:** PID 62683, log `runs/probe/deep10_lab.log`, tag `deep1`. It waits for the rerun, then runs Qwen on NRP (4 at a time, one hour
-  limit each) and grades. Expected end about 04:30. After a usage limit, grade the errors again with `LAB_TAG=deep1 .venv/bin/python runs/lab_sample/regrade2.py`.
+- **M9 third try:** PID 71175, log `runs/deepen9c.log`, 9 tasks, 4 workers, started 04:21, expected end about 05:15.
+- **M9 check through LAB's harness:** PID 71176, log `runs/probe/deep9_lab.log`, tag `deep2`. It waits for the rerun, then runs Qwen on NRP (4 at a time, 90 minutes
+  limit each) and grades. Expected end about 07:00. After a usage limit, grade the errors again with `LAB_TAG=deep2 .venv/bin/python runs/lab_sample/regrade2.py`.
+  A run stopped by the time limit leaves its `lab-sandbox-*` podman container up: remove those once no LAB run is going (10 old ones removed at 04:22).
 - **Arm A on LAB: 19 of 30 tasks scored, no measurable gain so far; the last 11 wait for a GPU.** Criteria, base and adapter: 1024 and 1056 of 1141
   (+2.8 points, 95% interval -1.7 to 10.9). Without the one task where the base left no output file: 1024 and 1018 of 1101 (-0.5, -2.2 to 1.0).
   All-pass 3 and 2. 0 grading errors, every adapter run left its output files. The 19 are all from set (b); 1 task of (b) and the 10 of (c) are left.
@@ -113,7 +115,7 @@ agent. Full definition of done: PROMPT.md.
 1. The other-family referee is done (LOG.md, iteration 142). Nothing open there.
 2. Arm A: (b) and (c) on LAB, the last 11 tasks (see Running jobs; one heavy Opus job at a time). Then compare with `s1` in pairs, as for arm B.
 3. Lab mate: when his `lm/v5-s532-539` PR is complete, check and merge it and post his next order in the same iteration. Not started as far as we can see
-   (no comment, branch or PR at 02:31 on 2026-12-29). His new tasks need labels and a referee pass, and the export does not wait for them.
+   (no comment, branch or PR at 04:18 on 2026-12-29). His new tasks need labels and a referee pass, and the export does not wait for them.
 4. After 2: put the LAB result into `docs/autopilot/handoff_notes_draft.md` (every other number is in since 2026-12-27) and copy it to `handoff/v5/NOTES_FOR_PENGTAO.md` (M7).
 
 ## Needs Sirui
@@ -127,6 +129,8 @@ agent. Full definition of done: PROMPT.md.
   statute is mainly known for allowing periods up to 20 years. The conclusion looks right, but is it the right citation? (list: LOG.md, iteration 141)
 
 ## Decisions
+- 2026-12-29: M9 asks for 3 to 5 details an issue instead of 18 to 30 a task, and a fix is graded by the problem it solves. A fair checklist matters more than
+  reaching 30 criteria: an unfair one would train the model to guess our wording. Hard but fair details stay, so none was dropped for being failed.
 - 2026-12-28: the last 22 LAB tasks run as two pods of 11 instead of three of 8: every pod request can wait hours in the queue, and 11 tasks fit the 6-hour pod limit.
 - 2026-12-27: criteria asking for one plain deal fact (price, closing date, cap amount) stay. DeepSeek flagged 97 of 314 as "background", but passed the same
   kind in other tasks, so dropping only its picks would be noise. They cost little: 23 of 804 attempts failed on such facts alone. The export marks them
