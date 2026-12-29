@@ -1,0 +1,3 @@
+We represent Pouvaiv Building Products Holdings, LLC, which is buying all of the Kestrin stock from Proudex Glass Industries, Inc. and issuing a Seller Note as part of the price. Please review all eight documents in the folder and prepare a memo to me. For each issue, give its location (document and section), explain why it matters to Pouvaiv, and recommend a fix. We need this to protect the client's position before the deal moves forward.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

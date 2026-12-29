@@ -1,0 +1,3 @@
+We act for Voudus Industrial Supply LLC, the distributor under its distribution agreement with Bretax Coated Fabrics, Inc. The client wants to understand where it stands under the arrangement. Please review all nine documents in the folder and prepare a memo to me listing each issue you identify, where it appears (document and section), why it matters for Voudus, and your recommended fix. Flag anything needing urgent client attention up front.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

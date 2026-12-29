@@ -1,0 +1,3 @@
+We represent Dikeil Animal Health Holdings, Inc., the buyer in a stock purchase from Suvaith Diagnostics Group, LLC. Before we go further, the client needs to understand where the deal documents leave it exposed. Please review all ten documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Dikeil, and your recommended fix. Flag anything you cannot resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

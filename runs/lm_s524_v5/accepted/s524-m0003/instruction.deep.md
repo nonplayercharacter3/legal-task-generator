@@ -1,0 +1,3 @@
+We act for Steipend Cold Chain Logistics, Inc., which licenses software from Betil Thermal Systems, Inc. for its temperature-controlled warehouse operations. Please review the six documents in the folder and send me a memo listing each issue you find. For each one, give the document and section where it appears, explain why it matters to Steipend, and recommend a fix. Keep it practical so I can use it in advising the client.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

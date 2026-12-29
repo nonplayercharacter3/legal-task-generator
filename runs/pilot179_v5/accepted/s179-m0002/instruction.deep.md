@@ -1,0 +1,3 @@
+We represent Bogeth Elevator Group, Inc. as buyer in its asset acquisition from Nemol Lift & Escalator Co., LLC. Please review all eight documents in the folder and prepare a memo to me covering every issue you identify. For each issue, state the document and section where it appears, explain why it matters for Bogeth, and recommend a specific fix. Flag anything needing my immediate attention at the top, and keep the memo concise enough to use when we discuss next steps with the client.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

@@ -1,0 +1,3 @@
+We act for Bouveil Pharmaceuticals Holdings, Inc. as buyer in its proposed stock purchase from Trupel Life Sciences Partners, L.P. Before we go back to the other side, please review all seven documents in the folder and send me a memo identifying each issue you find. For each, note the document and section where it appears, explain why it matters for Bouveil, and recommend a fix. Keep it practical and prioritized so I can use it in our next negotiation call.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.
