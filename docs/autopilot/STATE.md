@@ -43,22 +43,8 @@ limit of 12,000 new tokens may also be too short for memos of this length.
    Never generate, label or edit his folders while they exist only on his branch. Merge his batch PRs in seed order
    once a batch is complete. Never push to his branches.
 
-**Review #104 (outside reviewer t2ance) worked through on 2026-12-23 (Sirui She's session). Three PRs, rules for each:**
-- **PR #106** (gold memo header): merged 2026-12-24 (0b821d4), after v5 reached 250. The export now drops the To, From and Date
-  lines (250 of 250 v5 memos checked: no placeholder left). Rebuild any handoff export made before it. Arm B was trained on
-  v1 memos that still had those lines; arm A's will not: say so when the two are compared.
-- **PR #107** (issue verifier and drafter laid out for the cache): **merged 2026-12-23 (3aaa1f7) on Sirui She's word**, before
-  250: she read the two flipped verdicts (s114-m0002 I2, s141-m0002 I2) and found both sound. Not neutral (74 of 76
-  verdicts as stored) and the 3-matter round was not run, so read the `issue_check` rejections and the drafter's
-  output of the first seeds generated after the merge. Batches restarted after it use the new layout.
-- PRs #105, #108 to #112 merged 2026-12-23 (details in LOG.md). `issue_check` details may now carry `not_verified`.
-- **PR #113** (a52407d): the attention kernels are tuned on a short backward before training. Merged 2026-12-23.
-- **M6 arm A fits one A100 with every task kept:** recounted 2026-12-24 on all 268 tasks: longest 91,165 tokens, none over
-  92,160 (the lab mate's 18 from 524-531: median 65,220, longest 82,375). A task over 92,160 stops the Job.
-- **PR #117 (training Job, merged 2026-12-24):** `deploy/nautilus/train-sft.yaml` now defaults to arm A, exports with the final splits, and
-  saves about every hour (killed and resumed on a tiny CPU model: same adapters; not yet run on the GPU). Set `REF` to a commit.
-- **PR #116 (merged 2026-12-24):** `build_handoff.py` counts documents and issues from the shipped tasks and takes `--format solver`.
-- A reply to #104 is drafted for Sirui She to post; do not answer it yourself.
+**Review #104:** worked through on 2026-12-23 (PRs #105 to #117; details in LOG.md, iteration 147). A reply is drafted for Sirui She to post; do not answer it
+yourself. For arm C: a task over 92,160 tokens stops the training Job.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -145,21 +131,7 @@ agent. Full definition of done: PROMPT.md.
 - 2026-12-27: criteria asking for one plain deal fact (price, closing date, cap amount) stay. DeepSeek flagged 97 of 314 as "background", but passed the same
   kind in other tasks, so dropping only its picks would be noise. They cost little: 23 of 804 attempts failed on such facts alone. The export marks them
   `kind: fact`, so whoever trains can leave them out. Dropped instead: the 12 that break our own "one fact, no list" rule, over all 314.
-- 2026-12-26: DeepSeek reads all 268 at low effort, verdicts only: 3 of its 8 extra flags were fair, the calls are free and the key is idle.
-- 2026-12-26: one false legal sentence removed by hand from the reference answer of s176-m0001 (a one-year minimum that § 8106(c) does not have). Arm A
-  is training on the old sentence; not worth a restart. The next handoff build picks up the fix.
-- 2026-12-26: the other-family referee is DeepSeek V4.1 Flash: strongest non-Qwen model NRP hosts by its own table, and `glm` allows only 2 requests.
-  Calibration uses 20 tasks, not 10: the calls are free, and both kinds of task get 10.
-- 2026-12-26: arm A restarts with the MLP in pieces instead of autocast or dropping long tasks: same arithmetic as arm B, every task kept.
-- 2026-12-26: 524-531 are labelled here, not by the lab mate (no sign of a start by the 08:00 deadline); he generates 532-539 as a margin.
-- 2026-12-25: the second referee pass starts on the 250 labelled tasks without waiting for 524-531. It only stores verdicts; dropping criteria
-  still waits for all labels.
-- 2026-12-24: the lab mate's next job is labelling his own 524-531, not more seeds: 250 is reached and labels are the bottleneck before the
-  second referee pass.
-- 2026-12-24: the adapter is served with the same long context as the base had on NRP (YaRN factor 4 from the model card; NRP does not publish
-  its exact flags). The two tasks already scored without it are rerun, so all 30 adapter runs share one setting.
-- 2026-12-24: final splits are `--ratios 0.76,0.10,0.14`: the stored splits give only 25 test tasks, the goal is 30. A task's split
-  depends only on its id, so the lab mate's extra tasks do not move others.
+- Decisions from 2026-12-24 to 2026-12-26: moved to LOG.md (iteration 147).
 - Decisions of 2026-12-23: moved to LOG.md (iteration 141); 2026-12-11 to 2026-12-22: iteration 140.
 - Decisions from 2026-11-17 to 2026-11-29: moved to LOG.md (iteration 97).
 - Decisions from 2026-12-03 to 2026-12-08: moved to LOG.md (iteration 114); 2026-12-14 to 2026-12-20: iteration 116.
