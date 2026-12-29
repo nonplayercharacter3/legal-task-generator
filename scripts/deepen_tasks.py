@@ -16,16 +16,22 @@ the details grade) and deep.json (the checks and grades) beside the task's files
 
 import argparse
 import json
+import re
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ltg import prompts  # noqa: E402
+from ltg.batch import limit_wait  # noqa: E402
 from ltg.config import build_client, load_config  # noqa: E402
 from ltg.models import CallLog, call_json, call_text, render_input  # noqa: E402
 from ltg.schema import Rubric  # noqa: E402
-from ltg.stages import judge_with_reasons  # noqa: E402
+from ltg.stages import judge_with_reasons, unmarked  # noqa: E402
+
+# Words only someone who has seen the answer key would write ("planted in spring" is a seed company's word, so not alone).
+KEY_WORDS = re.compile(r"\bdistractors?\b|\bplanted (?:issue|defect|error|problem)s?\b|\banswer key\b|\brubric\b", re.I)
 
 DETAIL_WRITER = """You extend the grading rubric of a legal agent task. The rubric is graded all-pass and each criterion is
 judged from the response alone. You receive the answer key (ledger: facts and planted issues), the instruction, the
@@ -109,7 +115,12 @@ def deepen(client, folder: Path, referee=None) -> dict:
     rubric = Rubric.from_dict({"criteria": old["criteria"] + added})
 
     def write(**what) -> str:
-        return call_text(client, "answer_writer", prompts.ANSWER_WRITER + THOROUGH, render_input({**base, "rubric": rubric.to_dict(), **what}))
+        user = render_input({**base, "ledger": unmarked(ledger), "rubric": rubric.to_dict(), **what})
+        for _ in range(2):
+            answer = call_text(client, "answer_writer", prompts.ANSWER_WRITER + THOROUGH, user)
+            if not KEY_WORDS.search(answer):
+                return answer
+        raise ValueError(f"{what['write']} answer uses answer-key words: {sorted(set(KEY_WORDS.findall(answer)))}")
 
     gold, flawed = write(write="gold"), write(write="flawed", omit_issue=omit[0])
     for name, answer in (("gold", gold), ("flawed", flawed)):
@@ -158,10 +169,17 @@ def main(argv=None, client=None) -> list[dict]:
     referee = build_client(load_config(a.referee_config), CallLog()) if a.referee_config else None
 
     def one(folder: str):
-        try:
-            r = deepen(client, Path(folder), referee)
-        except Exception as e:  # one task's failed call does not stop the others
-            r = {"task": Path(folder).name, "error": f"{type(e).__name__}: {e}"}
+        while True:
+            try:
+                r = deepen(client, Path(folder), referee)
+            except Exception as e:  # one task's failed call does not stop the others
+                wait = limit_wait(str(e), 1800)
+                if wait is not None:  # a usage limit: wait for the reset, then do this task again
+                    print(f"{Path(folder).name}: usage limit, waiting {wait / 60:.0f} min", flush=True)
+                    time.sleep(wait)
+                    continue
+                r = {"task": Path(folder).name, "error": f"{type(e).__name__}: {e}"}
+            break
         print(json.dumps({k: (len(v) if isinstance(v, dict) and k != "solver_failed" else v) for k, v in r.items()}), flush=True)
         return r
 
