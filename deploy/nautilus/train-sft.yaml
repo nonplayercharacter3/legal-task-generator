@@ -26,11 +26,11 @@ metadata:
   name: ltg-train-sft
 spec:
   backoffLimit: 1
-  activeDeadlineSeconds: 172800    # counts queue time too; arm A trains in about 18 hours
   ttlSecondsAfterFinished: 86400
   template:
     spec:
       restartPolicy: Never
+      activeDeadlineSeconds: 172800   # on the pod, so queue time does not count (fit test 8 ended unscheduled, 2026-12-29)
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:

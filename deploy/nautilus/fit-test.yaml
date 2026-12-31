@@ -102,11 +102,11 @@ metadata:
   name: ltg-fit-test
 spec:
   backoffLimit: 0                  # an out-of-memory failure would only repeat
-  activeDeadlineSeconds: 21600     # counts queue time too; ends a stuck run
   ttlSecondsAfterFinished: 86400
   template:
     spec:
       restartPolicy: Never
+      activeDeadlineSeconds: 21600   # on the pod, so queue time does not count (fit test 8 ended unscheduled, 2026-12-29)
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:

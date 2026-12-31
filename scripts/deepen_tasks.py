@@ -176,7 +176,10 @@ def main(argv=None, client=None) -> list[dict]:
                 wait = limit_wait(str(e), 1800)
                 if wait is not None:  # a usage limit: wait for the reset, then do this task again
                     print(f"{Path(folder).name}: usage limit, waiting {wait / 60:.0f} min", flush=True)
-                    time.sleep(wait)
+                    end = time.time() + wait
+                    while wait > 0:  # wall clock, as in ltg/batch.py: time.sleep stands still while the laptop sleeps
+                        time.sleep(min(wait, 600))
+                        wait = min(wait - 600, end - time.time())
                     continue
                 r = {"task": Path(folder).name, "error": f"{type(e).__name__}: {e}"}
             break

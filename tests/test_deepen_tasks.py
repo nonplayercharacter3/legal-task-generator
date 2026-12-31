@@ -121,4 +121,26 @@ def test_deepen_waits_out_a_usage_limit(tmp_path, monkeypatch):
             return super().complete(*a, **kw)
 
     (r,) = deepen_tasks.main(["cfg", str(tmp_path)], client=Limited())
-    assert waits == [1800] and r["ok"]
+    assert waits == [600, 600, 600] and r["ok"]
+
+
+def test_deepen_limit_wait_ends_by_the_wall_clock(tmp_path, monkeypatch):
+    make_task(tmp_path)
+    clock, waits = [0.0], []
+
+    def sleep(s):  # the laptop sleeps two hours inside the first wait
+        waits.append(s)
+        clock[0] += s + 7200
+
+    monkeypatch.setattr(deepen_tasks.time, "time", lambda: clock[0])
+    monkeypatch.setattr(deepen_tasks.time, "sleep", sleep)
+    monkeypatch.setattr(deepen_tasks, "load_config", lambda _: None)
+
+    class Limited(Stub):
+        def complete(self, *a, **kw):
+            if not waits:
+                raise RuntimeError("You've hit your session limit")
+            return super().complete(*a, **kw)
+
+    (r,) = deepen_tasks.main(["cfg", str(tmp_path)], client=Limited())
+    assert waits == [600] and r["ok"]
