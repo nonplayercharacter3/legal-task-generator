@@ -1677,3 +1677,16 @@ Moved out of STATE.md in iteration 147:
   configs/pilot_generate_v5.toml --referee-config configs/referee_nrp.toml --workers 4 $(cat runs/probe/deep_all_folders.txt) >> runs/deepen_all.log 2>&1 &`
 - Fit test 8 submitted again, Pending. The A100 quota has room (5 of 12 before it); the nodes are full.
 - Lab mate: no `lm/v5-s532-539` branch, PR or comment since 2026-12-26; #36 open, assigned, matches STATE.md.
+
+## 2026-12-31 06:38 to 06:50, iteration 152: fit test 8 passed, first audit of the M9 tasks
+- M9 (PID 50223): 93 of 226 written, running again since the 5-hour limit reset at 06:20. No task ended in an error. 102 `deep.json` files with the first 9 set: 95 `ok`.
+  The 7 not ok all fail only on "the flawed answer must miss its omitted issue": s172-m0002, and s520-m0002, s125-m0003, s132-m0003, s147-m0002, s151-m0003 and
+  s163-m0002, which are on the known list. No reference answer fails its own checklist.
+- Mechanical checks over all 102: no "distractor" or "planted" in any answer (PR #132 works). 17 of 5,677 cited section numbers are not in the documents: 1 is a citation of an outside rule or
+  law (s123-m0001, 42 C.F.R. § 447.510), the 16 others were read and are proposed new clauses.
+- Audit sample (seed 152): s131-m0002, s158-m0003, s530-m0001, s129-m0001, s108-m0001, s522-m0003, s157-m0001, s512-m0001, s527-m0001, s524-m0003. Read each checklist against the
+  ledger's findings and recounted its dates and sums: all right, no detail looks unfair. Read about half of one whole answer (s530-m0001, issues 1 to 3): sound, dates and sums right.
+  The documents and the other nine answers were not read in this pass.
+- Fit test 8: numbers in `pilot_finetune.md`, "Arm C lengths"; Job and ConfigMap deleted. The likely cause of the CPU-memory kill at 108,544 (not checked): a saved
+  layer there passes 1 GiB, and pinned memory is handed out in powers of two, so each takes 2 GiB. 104,448 stays just under.
+- Laptop on AC; #135 closed. Lab mate: no branch, PR or comment since 2026-12-26; #36 open, assigned, matches STATE.md.
