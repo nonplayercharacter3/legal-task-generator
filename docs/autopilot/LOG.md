@@ -1665,3 +1665,15 @@ Moved out of STATE.md in iteration 147:
 - Token counts with the real Qwen tokenizer: `pilot_finetune.md`, "Arm C lengths". `tokenizers` 1.0 has no `encode` on `Tokenizer`; pin `tokenizers<1`.
 - Fit test 8 applied 13:14, Pending for an A100 (10 of 12 in the namespace quota were in use).
 - Adapter's 172 LAB failures by kind: missed 42 (base 55), shallow 58 (49), detail 39 (24), wrong 26 (25), form 7 (7).
+
+## 2026-12-30 20:27 to 20:33, iteration 151: M9 restarted after the weekly limit, two waiting bugs fixed
+- The weekly Claude limit was used up from 2026-12-29 20:02 to 2026-12-30 20:00; no session ran in between (every start was refused).
+- M9 had written 16 of 226 tasks: 14 `ok`, 21 to 35 criteria, golds 7,310 to 9,731 words, no gold failure. Not ok: s172-m0002 (another issue of the matter
+  rests on the omitted renewal clause, so the flawed answer states it anyway) and s151-m0003 (its omitted issue has no issue criterion; 8 of the 226 are like that, list in STATE.md).
+- PR #134 (merged 0eed00d, 201 tests pass, CI green), one commit each. (1) `deepen_tasks.py` slept through a limit with one `time.sleep`, which stands still
+  while the laptop sleeps: it was still waiting at 20:27 for a 20:00 reset. It now follows the wall clock, as `ltg batch` already did. (2) The fit test and training Jobs had
+  a deadline that counts queue time; fit test 8 ended without a GPU (events: insufficient A100s on the nodes). The deadline is now on the pod.
+- Stopped PID 8543 (all 4 workers were only waiting) and started PID 50223 from the merged code: `nohup .venv/bin/python scripts/deepen_tasks.py
+  configs/pilot_generate_v5.toml --referee-config configs/referee_nrp.toml --workers 4 $(cat runs/probe/deep_all_folders.txt) >> runs/deepen_all.log 2>&1 &`
+- Fit test 8 submitted again, Pending. The A100 quota has room (5 of 12 before it); the nodes are full.
+- Lab mate: no `lm/v5-s532-539` branch, PR or comment since 2026-12-26; #36 open, assigned, matches STATE.md.

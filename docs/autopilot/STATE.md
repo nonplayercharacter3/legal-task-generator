@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-29 13:17, autopilot iteration 150.
+Last updated: 2026-12-30 20:33, autopilot iteration 151. The Claude weekly limit stopped everything from 2026-12-29 20:02 to 2026-12-30 20:00.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -21,18 +21,21 @@ The lab mate's order for 532-539 on #36 is not withdrawn yet: Sirui She decides 
 first pilot showed".** Arm A did not move LAB; the trained model writes shorter deliverables and misses more. Next work: M9 (thorough gold answers and 30 or more criteria on the existing tasks, 10 tasks first),
 then M10 (arm C, same Job, scored on the frozen 30 and on the fresh 40 in `runs/probe/sample.json`). No new matters.
 M9's depth criteria are separate criteria traced to the ledger; if Sirui She objects to that on reading the first 10, stop.
-**M9: the first 9 tasks passed, the other 226 are running since 13:07 on 2026-12-29.** Third try: where a memo found the issue it now passes 85% of that
+**M9: the first 9 tasks passed, the other 226 are running: 16 written, restarted 2026-12-30 about 20:30.** Third try: where a memo found the issue it now passes 85% of that
 issue's details in fresh LAB-harness runs (46 of 54; was 73%) and 77% on stored memos (was 72%). Pooled 106 of 142 (75%) on the 6 runs that left a memo and were
 graded, under the 80% bar, but 28 of the 36 failures are issues the memo missed and what hangs on them. That is honest difficulty, so the full set was started.
 19 to 33 criteria a task. I read 3 tasks in full (s146-m0002, s171-m0002, s179-m0002): sound; their one defect, answer-key words, is fixed (PR #132).
 **Next steps, in order:**
-1. **M10 preparation: merged (PR #133), one GPU check open.** The training Job now exports the thorough versions, writes to `arm-c-v5` and takes tasks up to
-   104,448 tokens, so no task should need dropping (longest expected about 100k to 103k). **Read fit test 8** (`kubectl logs -n ecepxie job/ltg-fit-test`, last line;
-   logs are gone a day after it ends), write it into `pilot_finetune.md`, then `kubectl delete -n ecepxie -f deploy/nautilus/fit-test.yaml`. If 104,448 does
-   not fit but 98,304 does: `SEQ` 98304 with `DROP_OK=1` (about 1 to 4 tasks lost). The loss needed no change: it always covered the whole memo. The handoff
-   grader now allows 20,000 new tokens. The handoff builder does not read `.deep` files yet (M7 waits for M10).
-2. When M9 ends: count `"ok": true` in `runs/deepen_all.log`, run it again for tasks with an `error` (finished ones are skipped), audit 10 random tasks (level 1; read
+1. **M10 preparation: merged (PR #133), one GPU check open.** The training Job exports the thorough versions, writes to `arm-c-v5` and takes tasks up to
+   104,448 tokens, so no task should need dropping (longest expected about 100k to 103k). Fit test 8 never got a GPU on 2026-12-29 and was submitted again on
+   2026-12-30. **Read it** (`kubectl logs -n ecepxie job/ltg-fit-test`, last line; logs are gone a day after it ends), write it into `pilot_finetune.md`, then
+   `kubectl delete -n ecepxie -f deploy/nautilus/fit-test.yaml`. If 104,448 does not fit but 98,304 does: `SEQ` 98304 with `DROP_OK=1` (about 1 to 4 tasks lost).
+   The handoff builder does not read `.deep` files yet (M7 waits for M10).
+2. When M9 ends: count the tasks with `"ok": true` in their `deep.json` (a restart prints finished tasks again, so log lines count double), run it again for tasks with an `error` (finished ones are skipped), audit 10 random tasks (level 1; read
    for answer-key words, wrong dates, over-strict details), commit the `.deep` files as results (`git add -f` the four files a task).
+   Up to 8 tasks get `"ok": false` only because their omitted issue has no issue criterion any more (an earlier referee pass dropped it), so the check cannot
+   see the flawed answer miss it: s151-m0003, s132-m0003, s520-m0002, s147-m0002, s163-m0002, s125-m0003, s177-m0003, s124-m0002. The gold is not the
+   problem. The export leaves them out; to recover them, judge the stored flawed answer again and count the omitted issue's details. Not needed for the 150.
 3. Then arm C (M10).
 **s509-m0003 is left out**: Opus's safeguards refused it twice; do not rephrase around it.
 
@@ -77,10 +80,12 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **M9 full set:** PID 8543, log `runs/deepen_all.log` (one line a finished task), 226 tasks from `runs/probe/deep_all_folders.txt`, 4 workers, started 13:07 on
-  2026-12-29. At the third try's pace (9 tasks in about 45 minutes) it ends about 08:00 on 2026-12-30, later if a usage limit is hit: the script waits those out
-  itself. It is the one heavy Opus job; shortest tasks first. Its referee uses up to 4 NRP requests.
-- **Fit test 8:** Job `ltg-fit-test` in `ecepxie`, applied 13:14 on 2026-12-29, waiting for an A100 at 13:16. Ends on its own; deadline 6 hours with queue time.
+- **M9 full set:** PID 50223, log `runs/deepen_all.log` (appended; one line a finished task), 226 tasks from `runs/probe/deep_all_folders.txt`, 4 workers.
+  16 written in the first hour on 2026-12-29 (14 `ok`), then the limits hit. At that pace the other 210 need about 13 hours of running plus limit waits, so
+  not before 2026-12-31 midday. It is the one heavy Opus job; its referee uses up to 4 NRP requests. If the process is gone, start the same command
+  again (`ps` line in LOG.md, iteration 151): finished tasks are skipped.
+- **Fit test 8:** Job `ltg-fit-test` in `ecepxie`, submitted again 2026-12-30 about 20:30, Pending for an A100. Its 6-hour deadline now starts when the pod runs
+  (PR #134), so it can wait in the queue as long as needed. Delete it if arm C is ready first: the training Job would show the same.
 - **Arm A on LAB done 2026-12-29, no measurable gain:** criteria 86.1% to 90.6% (interval -1.0 to 12.9), all of it from 3 tasks where the base left no file; on the
   27 where both did, 91.2% to 90.5% (-1.9 to 0.6). All-pass 3 and 2. Deliverables shorter on 24 of 27, median 9,628 to 7,622 words; failed criteria 160 to 172.
   Table in `pilot_finetune.md`. Pod deleted; no ltg pods in `ecepxie`. Failure kinds are in
@@ -117,7 +122,7 @@ agent. Full definition of done: PROMPT.md.
 4. M7: the notes draft has every number since 2026-12-29. The package is rebuilt after M10.
 
 ## Needs Sirui
-- Nothing urgent. The laptop is on AC again since about 23:58 on 2026-12-28 (#128 closed): keep it plugged in with the lid open.
+- **Plug the laptop in and keep the lid open** while M9 runs (issue #135; close it once on AC) (it was on battery at 20:31 on 2026-12-30). With the lid shut it sleeps and the work stands still.
 - The laptop slept on battery with the lid shut until about 14:00 on 2026-12-26; on AC with the lid open until 2026-12-28. `SleepDisabled`
   is 0, so the lid must stay open (#120, closed, has the instructions).
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
