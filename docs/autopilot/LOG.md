@@ -1679,7 +1679,8 @@ Moved out of STATE.md in iteration 147:
 - Lab mate: no `lm/v5-s532-539` branch, PR or comment since 2026-12-26; #36 open, assigned, matches STATE.md.
 
 ## 2026-12-31 06:38 to 06:50, iteration 152: fit test 8 passed, first audit of the M9 tasks
-- M9 (PID 50223): 93 of 226 written, running again since the 5-hour limit reset at 06:20. No task ended in an error. 102 `deep.json` files with the first 9 set: 95 `ok`.
+- M9 (PID 50223): 93 of 226 written, running again since the 5-hour limit reset at 06:20. One task ended in an error: s134-m0002, where Opus stopped partway
+  through the reference answer and then declined to go on with it (99 words came back, so the length check refused it). Nothing was saved for it; the rerun at the end tries it once more. 102 `deep.json` files with the first 9 set: 95 `ok`.
   The 7 not ok all fail only on "the flawed answer must miss its omitted issue": s172-m0002, and s520-m0002, s125-m0003, s132-m0003, s147-m0002, s151-m0003 and
   s163-m0002, which are on the known list. No reference answer fails its own checklist.
 - Mechanical checks over all 102: no "distractor" or "planted" in any answer (PR #132 works). 17 of 5,677 cited section numbers are not in the documents: 1 is a citation of an outside rule or

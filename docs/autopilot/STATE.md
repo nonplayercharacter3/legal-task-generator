@@ -36,7 +36,8 @@ graded, under the 80% bar, but 28 of the 36 failures are issues the memo missed 
    see the flawed answer miss it: s151-m0003, s132-m0003, s520-m0002, s147-m0002, s163-m0002, s125-m0003, s177-m0003, s124-m0002. The gold is not the
    problem. The export leaves them out; to recover them, judge the stored flawed answer again and count the omitted issue's details. Not needed for the 150.
 3. Then arm C (M10).
-**s509-m0003 is left out**: Opus's safeguards refused it twice; do not rephrase around it.
+**s509-m0003 is left out**: Opus's safeguards refused it twice; do not rephrase around it. s134-m0002 was declined once (2026-12-31): the rerun after M9 tries it again;
+if it is declined again, leave it out too.
 
 **Speed-up to 250 (Sirui She, 2026-12-22; she raised her Claude limit). Started 18:28; standing rules:**
 1. Up to two generation batches at once, `--no-label`. Batch B (165-172) ended and merged (#103); its worktree and branch
