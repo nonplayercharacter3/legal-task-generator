@@ -1,0 +1,3 @@
+We represent Vaidous Student Transit Holdings, LLC as buyer in its asset purchase from Lariv Coach Lines, Inc. Before we go back to the other side, please review all nine documents in the folder and send me a memo. For each issue, say where it appears (document and section), why it matters to Vaidous as buyer, and what fix you recommend. Flag anything you think needs to go to the client right away.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

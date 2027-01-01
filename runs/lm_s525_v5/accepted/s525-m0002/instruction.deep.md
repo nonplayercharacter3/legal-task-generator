@@ -1,0 +1,3 @@
+We act for Vagand Student Transit, LLC, the school bus operator and Customer under its master services agreement with Vaikart Fleet Services, Inc. The client wants to understand where it stands under the arrangement. Please review all ten documents in the folder and prepare a memo to me that lists each issue you find, where it appears (document and section), why it matters for the client, and your recommended fix.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

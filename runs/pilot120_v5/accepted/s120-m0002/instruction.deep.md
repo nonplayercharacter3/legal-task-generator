@@ -1,0 +1,3 @@
+We represent Sorond Textile Care Holdings, LLC as buyer in its asset purchase from Sugen Linen Services, Inc. Please review all nine documents in the folder and prepare a memo to me identifying each issue you find, where it appears (document and section), why it matters for Sorond, and your recommended fix. Sorond also signs some of these documents in other capacities, so keep its interests across all of them in view.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

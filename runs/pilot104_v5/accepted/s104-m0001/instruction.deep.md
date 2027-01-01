@@ -1,0 +1,3 @@
+We act for Gileind Bakehouse, Inc., which supplies Faisor Burger Co., LLC under a supply agreement. The client wants to understand where it stands under the arrangement. Please review all ten documents in the folder and prepare a memo to me that lists each issue you identify, where it appears (document and section), why it matters for Gileind, and your recommended fix. Keep it practical and prioritized so we can advise the client promptly.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

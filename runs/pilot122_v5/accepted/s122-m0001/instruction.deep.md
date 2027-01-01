@@ -1,0 +1,3 @@
+We represent Teidour Hospitality Partners, LLC, the buyer in its asset purchase from Trabosk Inn Holdings, LLC. Teidour also issues the seller note and receives services under the transition services arrangement. Please review all ten documents in the folder and send me a memo. For each issue, give the document and section where it appears, why it matters for Teidour, and a recommended fix. I need this before we finalize Teidour's position.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

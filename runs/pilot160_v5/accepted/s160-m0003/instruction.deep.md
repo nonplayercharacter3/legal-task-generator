@@ -1,0 +1,3 @@
+We represent Ropeind Vertical Services, Inc., the buyer and maker of the Seller Note, in its stock purchase from Brovex Lift Group LLC. Please review all nine documents in the folder and send me a memo listing each issue you find, where it appears (document and section), why it matters for Ropeind, and your recommended fix. We need a clear picture of where the client stands before we go back to the other side.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

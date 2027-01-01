@@ -1,0 +1,3 @@
+We represent Pabour Renewables Holdings, LLC, the buyer in its proposed asset purchase from Prasel Rooftop Solar, Inc. Before we go back to the other side, the client needs a clear view of where the deal documents leave it exposed. Please review all nine documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Pabour, and your recommended fix. Please flag anything you can't resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

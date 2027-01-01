@@ -1,0 +1,3 @@
+We represent Bouboux Live Holdings, Inc., the buyer in a stock purchase from Glaguth Entertainment Group, LLC. Before we go back to the other side, please review all ten documents in the folder and prepare a memo to me. For each issue, give its location (document and section), explain why it matters to Bouboux Live, and recommend a fix. Please flag anything you can't resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

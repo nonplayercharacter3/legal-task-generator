@@ -1,0 +1,3 @@
+We represent Draisin Student Mobility Holdings, Inc., the buyer in a proposed stock purchase from Mabaind Family Holdings, LLC. Before we go back to the other side, I need a clear picture of where the client stands. Please review all ten documents in the folder and prepare a memo to me. For each issue, give where it appears (document and section), why it matters to Draisin, and a recommended fix. Keep it concise and practical.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

@@ -1,0 +1,3 @@
+We represent Glarein Aviation Holdings, Inc. as buyer in its proposed stock purchase from Rapav Hospitality Group, LLC. Please review all ten documents in the folder and prepare a memo to me identifying each issue you find. For each, note where it appears (document and section), why it matters to Glarein, and your recommended fix. Flag anything you can't resolve from the documents alone. Please keep it concise and organized so I can work from it on our next call with the client.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

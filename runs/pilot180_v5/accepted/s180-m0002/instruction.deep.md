@@ -1,0 +1,3 @@
+We act for Rudert Water Solutions, Inc., the buyer in its asset acquisition from Drivund Chemical Company LLC. Before we advise Rudert on next steps, please review all ten documents in the folder and send me a memo. For each issue you find, state where it appears (document and section), why it matters to Rudert, and your recommended fix. Rank the issues by importance, and flag anything you need from the client to finish.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

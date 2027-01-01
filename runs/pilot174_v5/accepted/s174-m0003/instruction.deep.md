@@ -1,0 +1,3 @@
+We act for Stanort Linen Holdings, LLC as buyer in its proposed stock purchase from Leineis Textile Services Group, Inc. Before we go back to the other side, please review all ten documents in the folder and prepare a memo to me. For each issue you identify, state where it appears (document and section), why it matters for Stanort, and your recommended fix. Flag anything that needs my attention before we respond.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

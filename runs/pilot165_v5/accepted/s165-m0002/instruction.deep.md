@@ -1,0 +1,3 @@
+We act for Pririrt Cathode Materials, Inc., the buyer under its supply agreement with Kaibun Recovery Systems, LLC. The client wants to understand where it stands under the arrangement. Please review all ten documents in the folder and send me a memo that lists each issue you find. For each one, give its location (document and section), why it matters for the client, and your recommended fix. Flag anything you can't resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

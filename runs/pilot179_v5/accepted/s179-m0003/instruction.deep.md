@@ -1,0 +1,3 @@
+We represent Varos Outdoor Holdings, Inc. in its asset acquisition from Tubath Gear Co. Varos is the buyer, the maker of the seller note, and the employer under the key employee agreement. Please review all ten documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Varos, and your recommended fix. Flag anything that needs my attention before we go back to the other side.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

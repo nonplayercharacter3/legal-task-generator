@@ -1,0 +1,3 @@
+We represent Zitur Materials Recovery, LLC as buyer in its asset purchase from Zeikaiv Battery Reclamation, Inc. Please review all of the documents in the folder and prepare a memo to me identifying each issue you find. For each, note where it appears (document and section), why it matters for Zitur, and your recommended fix. I'd like this to inform our position before we go back to the other side, so prioritize what most affects our client.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

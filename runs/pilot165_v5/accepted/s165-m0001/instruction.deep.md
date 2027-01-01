@@ -1,0 +1,3 @@
+We act for Prodeil Feeder Lines, LLC, the buyer in its asset purchase from Keimeth Shipping Company, which also involves a transition services arrangement and a seller note our client will issue. Please review all nine documents in the folder and send me a memo listing each issue you find, where it appears (document and section), why it matters for Prodeil, and your recommended fix. We need this ahead of closing.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

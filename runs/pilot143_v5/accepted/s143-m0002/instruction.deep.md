@@ -1,0 +1,3 @@
+We represent Bourol Energy Holdings, LLC as buyer in its stock purchase from Bragousk Solar Partners, L.P. Please review all ten documents in the folder and send me a memo listing each issue you find. For each one, give the document and section where it appears, why it matters for Bourol, and your recommended fix. Bourol needs this to understand where it stands before we go back to the other side, so prioritize what affects its position most.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

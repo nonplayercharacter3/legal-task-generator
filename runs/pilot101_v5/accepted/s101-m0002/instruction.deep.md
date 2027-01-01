@@ -1,0 +1,3 @@
+We represent Finaiv Imaging Holdings, Inc. as buyer in its proposed stock purchase from Dripul Medical Systems Group, LLC. Before we go back to the other side, I need to understand where the client stands. Please review all eight documents in the folder and prepare a memo to me that lists each issue you identify, where it appears (document and section), why it matters for Finaiv, and your recommended fix. Flag anything you think needs immediate attention.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

@@ -1,0 +1,3 @@
+We act for Fomeind Diagnostics, Inc., the buyer in its asset purchase from Gleipis Imaging Systems, LLC. Before we go back to the other side, please review all ten documents in the folder and prepare a memo to me. For each issue, give its location by document and section, explain why it matters for Fomeind, and recommend a fix. Put the most significant points first. Flag anything you can't resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

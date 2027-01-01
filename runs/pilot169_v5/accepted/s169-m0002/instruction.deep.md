@@ -1,0 +1,3 @@
+We act for Lapaith Glazing Holdings, Inc. as buyer in its stock purchase from Mevath Industries, Inc., and the client will also receive services under a transition services arrangement. Please review all the documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for the client, and a recommended fix. The client needs this before signing.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

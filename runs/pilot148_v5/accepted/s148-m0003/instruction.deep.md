@@ -1,0 +1,3 @@
+Our client Kuband Dental Partners, LLC, a dental service organization, is the customer under a master services agreement with Stugev Clinical Systems, Inc. Please review all ten documents in the folder and prepare a memo to me listing each issue you identify. For each, note where it appears (document and section), explain why it matters for Kuband, and recommend a fix. Flag anything you cannot resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.
