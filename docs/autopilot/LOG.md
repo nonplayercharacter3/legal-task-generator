@@ -1717,3 +1717,10 @@ Moved out of STATE.md in iteration 147:
 - Tokens over all 219 train and dev rows (real tokenizer, slightly over-counted for the chat template): longest 101,471, longest memo 17,429 (fit test 8 used 16,384), 15 rows over arm A's 92,160, none over 104,448.
 - Arm C: `train-sft.yaml` with only REF changed (to eb61d63), applied 03:30. A100 quota was at 6 of 12. Pending.
 - Lab mate: #36 open, assigned, not updated since 2026-12-26; no PR open.
+
+## 2027-01-01 05:34 to 05:35, iteration 155: arm C still waits for a GPU
+- Job `ltg-train-sft` Pending for 2 hours. The scheduler finds no allowed node with a free A100 80GB and 8 CPUs and 160 GiB beside it. The namespace quota is not the limit (7 of 12 A100s).
+- Looked for another GPU type, so the base model's 40 fresh LAB runs could start now: none fits our rules. H100 and H200 have quota 0, the RTX PRO 6000 nodes are
+  tainted, and one 48 GB card is too small for the 363k-token prompts. Two L40s might fit by memory arithmetic (not tried), but our rule is 1 GPU. So the base runs still wait for arm C's GPU.
+- Started a local watcher (PID 74379, `runs/m6/arm_c_watch.sh`): it ends at the first training step or on a failure, and the loop wakes then. No model calls.
+- Lab mate: #36 open, assigned, matches STATE.md; no branch, PR or comment since 2026-12-26. Laptop on AC.

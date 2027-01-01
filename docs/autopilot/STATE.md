@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2027-01-01 03:31, autopilot iteration 154.
+Last updated: 2027-01-01 05:35, autopilot iteration 155.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -27,8 +27,8 @@ over the bar of 150, and the level 1 audit passed (iterations 152 and 153). Left
 - 9 written tasks where the check cannot tell that the flawed answer misses its omitted issue (s172-m0002 and the 8 listed in LOG.md, iteration 154). Their answers are fine.
 - 7 tasks Opus declined or its safeguards stopped: s509-m0003, s134-m0002, s103-m0003, s520-m0003, s141-m0001, s149-m0003, s164-m0003. Do not resend or rephrase them.
 **Next steps, in order:**
-1. **Arm C trains (M10):** see Running jobs. In the first 10 minutes after it starts, check `nvidia-smi` in the pod (GPU use over 40%) and the `data` line of its log
-   (189 train, 30 dev, nothing dropped). If it is still Pending, leave it in the queue: do not submit a second one.
+1. **Arm C trains (M10):** see Running jobs. Read `runs/m6/arm_c_watch.log`: GPU use must be over 40%, and the `data` lines must say 189 train, 30 dev, nothing dropped.
+   If it is still Pending, leave it in the queue: do not submit a second one.
 2. Once arm C has its GPU: run the base model on the pod over the fresh 40 LAB tasks (`runs/probe/sample.json`; driver `runs/probe/run_all.sh` ran them on NRP,
    it needs the pod endpoint and a new tag). About 11 tasks fit one 6-hour pod, so about 4 pods. Before that it would compete with arm C for the same few A100s.
 3. When arm C ends: delete the Job, serve the epoch with the lowest dev loss, score the 30 frozen and the 40 fresh LAB tasks (`runs/m6/arm_a_chain.sh` is the pattern),
@@ -76,9 +76,11 @@ agent. Full definition of done: PROMPT.md.
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **Arm C training:** Job `ltg-train-sft` in `ecepxie`, submitted 2027-01-01 03:30, Pending (waiting for an A100) when this was written. Data pinned to eb61d63, output
+- **Arm C training:** Job `ltg-train-sft` in `ecepxie`, submitted 2027-01-01 03:30, still Pending at 05:35 (no node has a free A100 with enough CPU and memory; the quota has room, 7 of 12). Data pinned to eb61d63, output
   `/cache/ltg-sft/arm-c-v5`, 3 epochs. Each epoch is likely longer than arm A's estimated 6 hours (longer tasks). Progress: `kubectl logs -n ecepxie -f job/ltg-train-sft | grep event`.
-  Delete the Job when it ends. No laptop job is running.
+  Delete the Job when it ends.
+- **Laptop job:** PID 74379, `runs/m6/arm_c_watch.sh` (log beside it), waits for the first training step, records the data lines and a minute of GPU use, then ends.
+  It makes no model calls. If it ended early, the log says why (a failed pod, or an expired cluster login).
 - **Arm A on LAB done 2026-12-29, no measurable gain:** criteria 86.1% to 90.6% (interval -1.0 to 12.9), all of it from 3 tasks where the base left no file; on the
   27 where both did, 91.2% to 90.5% (-1.9 to 0.6). All-pass 3 and 2. Deliverables shorter on 24 of 27, median 9,628 to 7,622 words; failed criteria 160 to 172.
   Table in `pilot_finetune.md`. Pod deleted; no ltg pods in `ecepxie`. Failure kinds are in
