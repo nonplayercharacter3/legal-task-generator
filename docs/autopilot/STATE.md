@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-31 21:45, autopilot iteration 153.
+Last updated: 2027-01-01 03:31, autopilot iteration 154.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -21,25 +21,18 @@ The lab mate's order for 532-539 on #36 is not withdrawn yet: Sirui She decides 
 first pilot showed".** Arm A did not move LAB; the trained model writes shorter deliverables and misses more. Next work: M9 (thorough gold answers and 30 or more criteria on the existing tasks, 10 tasks first),
 then M10 (arm C, same Job, scored on the frozen 30 and on the fresh 40 in `runs/probe/sample.json`). No new matters.
 M9's depth criteria are separate criteria traced to the ledger; if Sirui She objects to that on reading the first 10, stop.
-**M9: the first 9 tasks passed, the other 226 are running: 178 written by 18:34 on 2026-12-31 (169 pass every check), 48 to come.** Third try: where a memo found the issue it now passes 85% of that
-issue's details in fresh LAB-harness runs (46 of 54; was 73%) and 77% on stored memos (was 72%). Pooled 106 of 142 (75%) on the 6 runs that left a memo and were
-graded, under the 80% bar, but 28 of the 36 failures are issues the memo missed and what hangs on them. That is honest difficulty, so the full set was started.
-19 to 33 criteria a task. I read 3 tasks in full (s146-m0002, s171-m0002, s179-m0002): sound; their one defect, answer-key words, is fixed (PR #132).
+**M9 done (2027-01-01).** 228 of the 235 train and dev tasks, and one test task, have a thorough answer and a larger checklist (19 to 41 criteria, median 29, below
+the target of 30; answers median 8,608 words). 220 of the 229 pass every check; all files are on `main` (eb61d63). The `--deep` export gives 189 train, 30 dev and 1 test task,
+over the bar of 150, and the level 1 audit passed (iterations 152 and 153). Left out:
+- 9 written tasks where the check cannot tell that the flawed answer misses its omitted issue (s172-m0002 and the 8 listed in LOG.md, iteration 154). Their answers are fine.
+- 7 tasks Opus declined or its safeguards stopped: s509-m0003, s134-m0002, s103-m0003, s520-m0003, s141-m0001, s149-m0003, s164-m0003. Do not resend or rephrase them.
 **Next steps, in order:**
-1. **M10 preparation: done.** Fit test 8 passed on 2026-12-31: 98,304 tokens peak 67.4 GiB, 104,448 peak 72.1 GiB, both under the A100's 80 GB. The pod then ran
-   out of its 160 GB of ordinary memory at 108,544, so 104,448 is the ceiling. Counted with the real tokenizer on 96 finished tasks, the longest is 91,946 and the
-   longest still to come should stay under about 103,000: arm C trains with `SEQ` 104448 as the Job file has it, and drops nothing. Job deleted.
-   The handoff builder does not read `.deep` files yet (M7 waits for M10).
-2. When M9 ends: run the same command again for tasks with an `error` (finished ones are skipped), count the tasks with `"ok": true` in `deep.json`, run the word check
-   over the new ones, and commit their `.deep` files (`git add -f` the four files a task). The 187 finished so far are on `main` (bfadada). A trial export with `--deep` gives
-   153 train and 24 dev tasks, so M9's bar of 150 is already met. **The level 1 audit is done and passes:** 10 checklists (iteration 152) and 3 whole answers (iteration 153).
-   Up to 8 tasks get `"ok": false` only because their omitted issue has no issue criterion any more (an earlier referee pass dropped it), so the check cannot
-   see the flawed answer miss it: s151-m0003, s132-m0003, s520-m0002, s147-m0002, s163-m0002, s125-m0003, s177-m0003, s124-m0002. The gold is not the
-   problem. The export leaves them out; to recover them, judge the stored flawed answer again and count the omitted issue's details. Not needed for the 150.
-3. Then arm C (M10): `kubectl apply` the training Job with REF set to the commit that holds the last `.deep` files. Not earlier: on a partial set arm C would differ from
-   arm A in its tasks as well as in the answers.
-**s509-m0003 is left out**: Opus's safeguards refused it twice; do not rephrase around it. s134-m0002 was declined once (2026-12-31): the rerun after M9 tries it again;
-if it is declined again, leave it out too.
+1. **Arm C trains (M10):** see Running jobs. In the first 10 minutes after it starts, check `nvidia-smi` in the pod (GPU use over 40%) and the `data` line of its log
+   (189 train, 30 dev, nothing dropped). If it is still Pending, leave it in the queue: do not submit a second one.
+2. Once arm C has its GPU: run the base model on the pod over the fresh 40 LAB tasks (`runs/probe/sample.json`; driver `runs/probe/run_all.sh` ran them on NRP,
+   it needs the pod endpoint and a new tag). About 11 tasks fit one 6-hour pod, so about 4 pods. Before that it would compete with arm C for the same few A100s.
+3. When arm C ends: delete the Job, serve the epoch with the lowest dev loss, score the 30 frozen and the 40 fresh LAB tasks (`runs/m6/arm_a_chain.sh` is the pattern),
+   read with EVALUATION.md level 4, table in `pilot_finetune.md`. The handoff builder does not read `.deep` files yet (M7).
 
 **Speed-up to 250 (Sirui She, 2026-12-22; she raised her Claude limit). Started 18:28; standing rules:**
 1. Up to two generation batches at once, `--no-label`. Batch B (165-172) ended and merged (#103); its worktree and branch
@@ -51,7 +44,7 @@ if it is declined again, leave it out too.
    once a batch is complete. Never push to his branches.
 
 **Review #104:** worked through on 2026-12-23 (PRs #105 to #117; details in LOG.md, iteration 147). A reply is drafted for Sirui She to post; do not answer it
-yourself. For arm C: a task over 92,160 tokens stops the training Job.
+yourself. For arm C: a task over 104,448 tokens would stop the training Job; none is.
 
 ## Goal
 A one-command batch tool (`ltg batch`) that builds a dataset of LAB-like contract-review tasks, with the tasks shown
@@ -77,15 +70,15 @@ agent. Full definition of done: PROMPT.md.
   criteria in 23 tasks; level 1 audit 10 of 10 (same referee model as the pass, so not an independent check); level 2 on all 268 PASS.
   Export with `--ratios 0.76,0.10,0.14`: 204 train, 31 dev, 33 test. The DeepSeek referee then led to 17 more drops (3f1a7ab, 2026-12-27).
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB done 2026-12-25: no measurable change. Arm A done 2026-12-29: up on our tasks, flat on LAB. Arm C is M10
-- [ ] M9 Thorough answers and larger checklists: first 9 done, 178 of the other 226 done, audit passed (see top). M10 (arm C) and M11 follow, PROMPT.md
+- [x] M9 Thorough answers and larger checklists: 219 of 235 train and dev tasks pass every check, audit passed (eb61d63, 2027-01-01)
+- [ ] M10 Arm C: training submitted 2027-01-01. M11 only if it gains, PROMPT.md
 - [ ] M7 Handoff package and notes for Pengtao. `handoff/v5` rebuilt 2026-12-27 after the DeepSeek drops (gitignored; same 204/31/33 split; the older build is `handoff/v5_20261226`). Rebuild after any more drops. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
-- **M9 full set:** PID 50223, log `runs/deepen_all.log` (appended; one line a finished task), 226 tasks from `runs/probe/deep_all_folders.txt`, 4 workers.
-  178 of 226 written. It waited for the 5-hour limit from 18:34 to about 21:22 on 2026-12-31 and is working again (4 workers). At about 7 tasks an hour the other 48 need
-  about 7 hours, so expect the end around 05:00 on 2027-01-01, later if another limit hits. It is the one heavy Opus job; its referee uses up to 4 NRP requests. If the process is gone, start
-  the same command again (LOG.md, iteration 151): finished tasks are skipped.
+- **Arm C training:** Job `ltg-train-sft` in `ecepxie`, submitted 2027-01-01 03:30, Pending (waiting for an A100) when this was written. Data pinned to eb61d63, output
+  `/cache/ltg-sft/arm-c-v5`, 3 epochs. Each epoch is likely longer than arm A's estimated 6 hours (longer tasks). Progress: `kubectl logs -n ecepxie -f job/ltg-train-sft | grep event`.
+  Delete the Job when it ends. No laptop job is running.
 - **Arm A on LAB done 2026-12-29, no measurable gain:** criteria 86.1% to 90.6% (interval -1.0 to 12.9), all of it from 3 tasks where the base left no file; on the
   27 where both did, 91.2% to 90.5% (-1.9 to 0.6). All-pass 3 and 2. Deliverables shorter on 24 of 27, median 9,628 to 7,622 words; failed criteria 160 to 172.
   Table in `pilot_finetune.md`. Pod deleted; no ltg pods in `ecepxie`. Failure kinds are in
@@ -122,7 +115,7 @@ agent. Full definition of done: PROMPT.md.
 4. M7: the notes draft has every number since 2026-12-29. The package is rebuilt after M10.
 
 ## Needs Sirui
-- Nothing to do now, but **keep the laptop plugged in with the lid open** while M9 runs. It has been on AC since the night of 2026-12-30 (#135 closed).
+- Nothing to do now. Training runs on the cluster, not on the laptop. The LAB scoring after it needs the laptop on AC with the lid open.
 - The laptop slept on battery with the lid shut until about 14:00 on 2026-12-26; on AC with the lid open until 2026-12-28. `SleepDisabled`
   is 0, so the lid must stay open (#120, closed, has the instructions).
 - Laptop ran its battery to 1% and hibernated 07:49-10:48 on 2026-12-03: keep it on AC while batches run.
@@ -132,6 +125,8 @@ agent. Full definition of done: PROMPT.md.
   statute is mainly known for allowing periods up to 20 years. The conclusion looks right, but is it the right citation? (list: LOG.md, iteration 141)
 
 ## Decisions
+- 2027-01-01: the 6 M9 tasks Opus declined or its safeguards stopped are left out, not sent again (this replaces the plan to retry s134-m0002). 219 tasks are enough.
+  Arm C therefore trains on 189 of arm A's 204 train tasks (none new), so the two arms differ a little in their tasks as well as in the answers.
 - 2026-12-29: arm C trains with a longer cap (104,448 tokens) instead of dropping 16 to 25 of the 235 tasks: they are the longest and closest to LAB, and PR #124 freed GPU memory.
 - 2026-12-29: the full M9 set started although the pooled pass rate (75%) is under the 80% bar: what is left is mostly missed issues, not unfair details.
 - 2026-12-29: the old reference answers keep their answer-key words (59 of 204 train rows); the M9 answers replace them for training. Do not train on the old ones again.

@@ -1704,3 +1704,16 @@ Moved out of STATE.md in iteration 147:
 - Committed the finished `.deep` files (bfadada). The message says 187 tasks; 178 are new in it, the first 9 were on `main` already. Trial export with `--deep`: 153 train, 24 dev, 1 test.
 - Arm C not started: it waits for the last 48 tasks, so that it trains on the same tasks as arm A as far as possible.
 - Lab mate: no branch, PR or comment since 2026-12-26; #36 open, assigned, matches STATE.md. No ltg pods or jobs in `ecepxie`. Laptop on AC.
+
+## 2027-01-01 03:28 to 03:31, iteration 154: M9 done, arm C submitted
+- M9 (PID 50223) ended by itself; the log's last line is from 03:21. 229 tasks written (with the first 9), 220 `ok`: 228 and 219 of the 235
+  train and dev tasks, plus s153-m0001, which the final ratios put in the test split (the commit message of eb61d63 says 229 of 235, which is one too many). Criteria 19 to 41 (median 29, 111 of 229 have 30 or more),
+  golds 6,648 to 10,466 words (median 8,608). No gold fails its own checklist. The 42 new ones have no answer-key words.
+- The 9 not ok, all on "the flawed answer must miss its omitted issue": s172-m0002, s151-m0003, s132-m0003, s520-m0002, s147-m0002, s163-m0002, s125-m0003, s177-m0003, s124-m0002.
+- 6 not written. Safeguards error: s141-m0001, s164-m0003. Opus was stopped partway and would not go on: s134-m0002, s103-m0003, s149-m0003. Opus declined to write a flawed
+  memo that hides an exposure: s520-m0003. Not run again.
+- Committed the last 42 tasks (168 files, eb61d63). Export with `--deep` and the final ratios: 189 train, 30 dev, 1 test. Every train task is in arm A's train split and every dev task in its
+  dev split. Missing against arm A: 15 train, 1 dev.
+- Tokens over all 219 train and dev rows (real tokenizer, slightly over-counted for the chat template): longest 101,471, longest memo 17,429 (fit test 8 used 16,384), 15 rows over arm A's 92,160, none over 104,448.
+- Arm C: `train-sft.yaml` with only REF changed (to eb61d63), applied 03:30. A100 quota was at 6 of 12. Pending.
+- Lab mate: #36 open, assigned, not updated since 2026-12-26; no PR open.

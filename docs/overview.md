@@ -71,7 +71,7 @@ it does better on LAB. The history, oldest first:
   dropped that and matches LAB's item pass rate (86.0% vs 86.1%). Its whole-checklist pass rate (35%) is higher than
   LAB's (10%) only because our checklists are a sixth as long; Sirui She decided to compare it with LAB's checklists cut
   to our sizes (39.7%, `scripts/length_matched_allpass.py`). Scaling to 250 v5 tasks started on 2026-12-14 (seeds 109
-  up on the laptop, 508 up for the lab mate) and reached 250 accepted tasks on 2026-12-24 (268 with the lab mate's last batch); generation was stopped on 2026-12-26 (Sirui She) to work on data quality; the first training pilot (arm A) raised our own test tasks but not LAB, so from 2026-12-28 the work is thorough reference answers and larger checklists on the existing tasks, then a second pilot (arm C).
+  up on the laptop, 508 up for the lab mate) and reached 250 accepted tasks on 2026-12-24 (268 with the lab mate's last batch); generation was stopped on 2026-12-26 (Sirui She) to work on data quality; the first training pilot (arm A) raised our own test tasks but not LAB, so from 2026-12-28 the work is thorough reference answers and larger checklists on the existing tasks (done 2027-01-01 for 219 of the 235 train and dev tasks), then a second pilot (arm C, submitted the same day) (arm C).
   The same day a second check of every checklist removed 29 unfair items, a fresh audit passed (10 of 10), and all 268
   tasks are labelled: 204 to train on, 31 to tune with, 33 kept back as the test. A
   different model (DeepSeek) then read all 268, and 17 more items were dropped.

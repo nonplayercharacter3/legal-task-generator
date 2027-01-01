@@ -4,7 +4,7 @@ Context for any Claude Code session working in this repo (for people, `docs/stag
 English). A person should read `docs/overview.md` first, the high-level picture. Then read this file, then README.md,
 then "Working with other people and sessions" below before you change anything.
 
-## Now (updated 2026-11-17)
+## Now (updated 2027-01-01)
 
 **Autopilot (2026-11-17).** An unattended loop (`scripts/autopilot.sh`, prompt and state in `docs/autopilot/`) now
 plans and runs the work; `docs/autopilot/STATE.md` is the current picture and supersedes `inbox.md`. `ltg batch`
@@ -16,6 +16,7 @@ Arm A finished training; on our 33 test tasks all-pass went from 1 (base) to 21 
 **2026-12-28:** arm A did not move LAB (19 of 30 scored); the trained model writes shorter LAB deliverables and misses more, and a habits prompt did not help the base model. Next: thorough gold answers and larger checklists on the existing tasks, then arm C (PROMPT.md M9 to M11; EVALUATION.md, "What the first pilot showed").
 **2026-12-29:** arm A is scored on all 30 LAB tasks: no measurable gain (91.2% to 90.5% of items where both left a file, shorter deliverables on 24 of 27; `pilot_finetune.md`).
 M9's first 9 tasks passed the read; the other 226 train and dev tasks are being rewritten. Reference answers no longer use answer-key words (PR #132). Next: arm C (M10).
+**2027-01-01:** M9 is done: 219 of the 235 train and dev tasks have a thorough answer and a larger checklist that pass every check (189 train, 30 dev). Arm C (M10) is submitted and waits for a GPU.
 **2026-12-03:** v3 (longer folders) missed M4 narrowly; generator v4 (`configs/pilot_generate_v4.toml`, more negative criteria) runs with `ltg batch --referee-config`, a referee that drops unfair criteria after labels (PR #63, #64). **2026-12-13:** Sirui She chose option A on #77 (all-pass read length-matched, `scripts/length_matched_allpass.py`, PR #87: LAB 39.7% vs ours 35%), so v5 passes M4; M5 (v5 batches toward 250, seeds 109 up, lab mate 508 up) started 2026-12-14. **2026-12-24:** v5 has 250 accepted tasks on `main`; still open are the last labels, a second referee pass and a fresh audit (STATE.md). **2026-12-10:** v5 (no named addressee in format criteria) passes level 2 and LAB item pass (86.0% vs 86.1%) but misses the all-pass bar (35% vs 10%), which is checklist length (LAB cut to our sizes: 38.9%); issue #77 asks Sirui She how to read the bar. v2 batch seeds 46 to 53 (2026-11-17): 13 of 24 accepted, labels running; 8 rejections were two-document issues findable from one document, 2 were matcher noise, both fixed in PR #40 from seed 54. The lab mate's v2 seeds 500 to 507 are issue #36.
 
 **Goal.** Generate long-horizon contract-review tasks (instruction, matter folder, all-pass rubric) that the lab can

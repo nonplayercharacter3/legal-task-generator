@@ -65,6 +65,8 @@ about 70, so fit test 8 tries 98,304, 104,448 and 108,544 tokens with a 16,384-t
 (2026-12-31): 98,304 fits (67.4 GiB peak, 154 s for the second step), 104,448 fits (72.1 GiB, 167 s), and at 108,544 the pod was killed for using more than its
 160Gi of CPU memory. So arm C trains at 104,448. Counted on the 96 thorough train and dev tasks finished by then: longest 91,946, longest memo 16,550,
 5,794 to 11,407 tokens added a task; the longest task still to be rewritten (91,160 now) should end under about 103,000, so none is dropped.
+Final count (2027-01-01) on the 189 train and 30 dev tasks arm C trains on: longest 101,471, longest memo 17,429, 15 tasks over 92,160, none over 104,448. Arm A had 204 and 31;
+the 16 missing ones have no passed thorough version. Job submitted 2027-01-01 03:30 on commit eb61d63.
 
 ## Method
 QLoRA SFT (4-bit NF4 base, bf16 compute; rank 16, alpha 32, all linear layers), loss on the assistant turn only, learning rate 1e-4, 3 epochs,
