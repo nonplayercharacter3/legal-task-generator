@@ -5,7 +5,7 @@ STATUS: RUNNING
 Plain-words picture of where the project is. The autopilot reads this first and rewrites it last, every iteration.
 Keep it under about 150 lines; history goes to LOG.md.
 
-Last updated: 2026-12-31 06:50, autopilot iteration 152.
+Last updated: 2026-12-31 21:45, autopilot iteration 153.
 
 **Weekly limit lifted early (2026-12-21, Sirui She):** Opus jobs run again; ignore "resets 2026-12-23" in older logs.
 
@@ -21,7 +21,7 @@ The lab mate's order for 532-539 on #36 is not withdrawn yet: Sirui She decides 
 first pilot showed".** Arm A did not move LAB; the trained model writes shorter deliverables and misses more. Next work: M9 (thorough gold answers and 30 or more criteria on the existing tasks, 10 tasks first),
 then M10 (arm C, same Job, scored on the frozen 30 and on the fresh 40 in `runs/probe/sample.json`). No new matters.
 M9's depth criteria are separate criteria traced to the ledger; if Sirui She objects to that on reading the first 10, stop.
-**M9: the first 9 tasks passed, the other 226 are running: 93 written by 06:40 on 2026-12-31.** Third try: where a memo found the issue it now passes 85% of that
+**M9: the first 9 tasks passed, the other 226 are running: 178 written by 18:34 on 2026-12-31 (169 pass every check), 48 to come.** Third try: where a memo found the issue it now passes 85% of that
 issue's details in fresh LAB-harness runs (46 of 54; was 73%) and 77% on stored memos (was 72%). Pooled 106 of 142 (75%) on the 6 runs that left a memo and were
 graded, under the 80% bar, but 28 of the 36 failures are issues the memo missed and what hangs on them. That is honest difficulty, so the full set was started.
 19 to 33 criteria a task. I read 3 tasks in full (s146-m0002, s171-m0002, s179-m0002): sound; their one defect, answer-key words, is fixed (PR #132).
@@ -30,12 +30,14 @@ graded, under the 80% bar, but 28 of the 36 failures are issues the memo missed 
    out of its 160 GB of ordinary memory at 108,544, so 104,448 is the ceiling. Counted with the real tokenizer on 96 finished tasks, the longest is 91,946 and the
    longest still to come should stay under about 103,000: arm C trains with `SEQ` 104448 as the Job file has it, and drops nothing. Job deleted.
    The handoff builder does not read `.deep` files yet (M7 waits for M10).
-2. When M9 ends: count the tasks with `"ok": true` in their `deep.json` (a restart prints finished tasks again, so log lines count double), run it again for tasks with an `error` (finished ones are skipped), finish the level 1 audit (the checklists of 10 random
-   tasks were read on 2026-12-31 and are clean, see LOG.md, iteration 152; still to do: read about 3 whole answers from the later tasks and run the word check over all), commit the `.deep` files as results (`git add -f` the four files a task).
+2. When M9 ends: run the same command again for tasks with an `error` (finished ones are skipped), count the tasks with `"ok": true` in `deep.json`, run the word check
+   over the new ones, and commit their `.deep` files (`git add -f` the four files a task). The 187 finished so far are on `main` (bfadada). A trial export with `--deep` gives
+   153 train and 24 dev tasks, so M9's bar of 150 is already met. **The level 1 audit is done and passes:** 10 checklists (iteration 152) and 3 whole answers (iteration 153).
    Up to 8 tasks get `"ok": false` only because their omitted issue has no issue criterion any more (an earlier referee pass dropped it), so the check cannot
    see the flawed answer miss it: s151-m0003, s132-m0003, s520-m0002, s147-m0002, s163-m0002, s125-m0003, s177-m0003, s124-m0002. The gold is not the
    problem. The export leaves them out; to recover them, judge the stored flawed answer again and count the omitted issue's details. Not needed for the 150.
-3. Then arm C (M10).
+3. Then arm C (M10): `kubectl apply` the training Job with REF set to the commit that holds the last `.deep` files. Not earlier: on a partial set arm C would differ from
+   arm A in its tasks as well as in the answers.
 **s509-m0003 is left out**: Opus's safeguards refused it twice; do not rephrase around it. s134-m0002 was declined once (2026-12-31): the rerun after M9 tries it again;
 if it is declined again, leave it out too.
 
@@ -75,14 +77,14 @@ agent. Full definition of done: PROMPT.md.
   criteria in 23 tasks; level 1 audit 10 of 10 (same referee model as the pass, so not an independent check); level 2 on all 268 PASS.
   Export with `--ratios 0.76,0.10,0.14`: 204 train, 31 dev, 33 test. The DeepSeek referee then led to 17 more drops (3f1a7ab, 2026-12-27).
 - [ ] M6 Usefulness pilot fine-tune: plan (`docs/autopilot/pilot_finetune.md`, Qwen 27B QLoRA). Fit test 3 (2026-12-11): fits one A100, plain 32k 58.5 GiB, offload 64k 59.4 GiB. Training Job PR #81 (`deploy/nautilus/train-sft.yaml`); arm B (v1, 63 train, 5 dev) trained 2026-12-11 (3 epochs, dev loss 0.781, 0.748, 0.736; adapters `/cache/ltg-sft/arm-b-v1/epoch{1,2,3}`); measure (a) done: base 0/9 all-pass, 73.8% items; adapter 4/9, 94.3% (thinking off; base handicapped by the format, labels say about 4.7/9 agentic). (b)+(c) on LAB done 2026-12-25: no measurable change. Arm A done 2026-12-29: up on our tasks, flat on LAB. Arm C is M10
-- [ ] M9 Thorough answers and larger checklists: first 9 done, 226 running (see top). M10 (arm C) and M11 follow, PROMPT.md
+- [ ] M9 Thorough answers and larger checklists: first 9 done, 178 of the other 226 done, audit passed (see top). M10 (arm C) and M11 follow, PROMPT.md
 - [ ] M7 Handoff package and notes for Pengtao. `handoff/v5` rebuilt 2026-12-27 after the DeepSeek drops (gitignored; same 204/31/33 split; the older build is `handoff/v5_20261226`). Rebuild after any more drops. Draft of the notes: `docs/autopilot/handoff_notes_draft.md` (2026-12-12)
 - [ ] M8 Docs current, STATUS: DONE
 
 ## Running jobs
 - **M9 full set:** PID 50223, log `runs/deepen_all.log` (appended; one line a finished task), 226 tasks from `runs/probe/deep_all_folders.txt`, 4 workers.
-  93 of 226 written by 06:40 on 2026-12-31, about 77 of them in the last 10 hours including two limit waits. At that pace the other 133 need about 17 hours, so
-  expect the end around midnight, later if a longer limit hits. It is the one heavy Opus job; its referee uses up to 4 NRP requests. If the process is gone, start
+  178 of 226 written. It waited for the 5-hour limit from 18:34 to about 21:22 on 2026-12-31 and is working again (4 workers). At about 7 tasks an hour the other 48 need
+  about 7 hours, so expect the end around 05:00 on 2027-01-01, later if another limit hits. It is the one heavy Opus job; its referee uses up to 4 NRP requests. If the process is gone, start
   the same command again (LOG.md, iteration 151): finished tasks are skipped.
 - **Arm A on LAB done 2026-12-29, no measurable gain:** criteria 86.1% to 90.6% (interval -1.0 to 12.9), all of it from 3 tasks where the base left no file; on the
   27 where both did, 91.2% to 90.5% (-1.9 to 0.6). All-pass 3 and 2. Deliverables shorter on 24 of 27, median 9,628 to 7,622 words; failed criteria 160 to 172.
@@ -116,7 +118,7 @@ agent. Full definition of done: PROMPT.md.
 1. The other-family referee is done (LOG.md, iteration 142). Nothing open there.
 2. M9 and M10: see the next steps at the top.
 3. Lab mate: when his `lm/v5-s532-539` PR is complete, check and merge it and post his next order in the same iteration. Not started as far as we can see
-   (no comment, branch or PR at 06:40 on 2026-12-31). His new tasks need labels and a referee pass, and the export does not wait for them.
+   (no comment, branch or PR at 21:35 on 2026-12-31). His new tasks need labels and a referee pass, and the export does not wait for them.
 4. M7: the notes draft has every number since 2026-12-29. The package is rebuilt after M10.
 
 ## Needs Sirui

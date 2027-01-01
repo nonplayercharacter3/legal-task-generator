@@ -1691,3 +1691,16 @@ Moved out of STATE.md in iteration 147:
 - Fit test 8: numbers in `pilot_finetune.md`, "Arm C lengths"; Job and ConfigMap deleted. The likely cause of the CPU-memory kill at 108,544 (not checked): a saved
   layer there passes 1 GiB, and pinned memory is handed out in powers of two, so each takes 2 GiB. 104,448 stays just under.
 - Laptop on AC; #135 closed. Lab mate: no branch, PR or comment since 2026-12-26; #36 open, assigned, matches STATE.md.
+
+## 2026-12-31 21:34 to 21:45, iteration 153: M9 at 178 of 226, audit finished, results so far committed
+- M9 (PID 50223) waited for the 5-hour limit from 18:34 and had 4 fresh Opus calls running at 21:36. 178 of 226 written, 169 `ok`. The 9 others fail only on "the flawed
+  answer must miss its omitted issue": s172-m0002 and the 8 on the known list. 20 to 41 criteria (median 30, 91 of 178 have 30 or more), golds 6,648 to 10,466 words (median 8,602).
+- Word check over the 178: no answer-key words. All hits are ordinary uses (acceptance criteria, stock ledger, planted seed).
+- Quotes of 40 characters or more in the 178 golds: 8,931, of which 1,870 are not word for word in the folder. I looked at samples only: they were proposed new wording or
+  quotes that open with a bracketed letter ("[i]n"); no misquote seen. Cited section numbers missing from the documents, in the 85 later tasks: 23, all proposed new sections or outside law.
+- Read 3 later answers in full (seed 153: s111-m0003, s169-m0003, s151-m0002) with their ledgers and checklists, not the documents. Sound: every planted issue is there, and the
+  dates and sums I recounted are right. Small slips, left as they are: s111 calls the data indemnity Geigor's only uncapped obligation (unpaid fees and willful misconduct are
+  uncapped too) and has one muddled next step about insurance; s151 writes "Amendment No. 5.2" for Amendment No. 1 section 5.2. Level 1 audit of M9: pass.
+- Committed the finished `.deep` files (bfadada). The message says 187 tasks; 178 are new in it, the first 9 were on `main` already. Trial export with `--deep`: 153 train, 24 dev, 1 test.
+- Arm C not started: it waits for the last 48 tasks, so that it trains on the same tasks as arm A as far as possible.
+- Lab mate: no branch, PR or comment since 2026-12-26; #36 open, assigned, matches STATE.md. No ltg pods or jobs in `ecepxie`. Laptop on AC.
