@@ -1,0 +1,3 @@
+We represent Meileis Auto Exchange Holdings, LLC, the buyer, in its asset purchase from Dugos Vehicle Auctions, Inc. Before we go back to the other side, please review all eight documents in the folder and prepare a memo to me. For each issue you identify, state where it appears (document and section), why it matters for our client, and your recommended fix. Please flag anything you can't resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

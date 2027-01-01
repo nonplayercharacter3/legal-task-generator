@@ -1,0 +1,3 @@
+We act for Supoun Animal Health Labs, Inc. on its asset acquisition from Neimoul Diagnostics, LLC, including the related transition services and IP assignment arrangements. Please review all eight documents in the folder and prepare a memo to me identifying each issue you find. For each, note where it appears (document and section), why it matters for Supoun, and your recommended fix. Flag anything needing urgent attention before signing.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

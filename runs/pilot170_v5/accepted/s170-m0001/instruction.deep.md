@@ -1,0 +1,3 @@
+We represent Gaisas Dental Partners, LLC, the buyer in its stock purchase from Glameind Health Holdings, Inc. Before we advise the client on next steps, please review all seven documents in the folder and send me a memo on the issues you find. For each issue, give the document and section where it appears, explain why it matters to Gaisas, and recommend a fix. Keep it practical and prioritized so I can take it straight to the client.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

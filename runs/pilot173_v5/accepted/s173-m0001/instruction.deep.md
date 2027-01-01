@@ -1,0 +1,3 @@
+We act for Loupel Cold Chain Solutions, LLC, a distributor and installation service provider, on its distribution arrangement with Moutox Refrigeration Technologies, Inc. Please review all eight documents in the folder and prepare a memo to me identifying each issue you find. For each, note where it appears (document and section), explain why it matters for Loupel, and recommend a fix. Loupel wants a clear picture of its position before taking next steps.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

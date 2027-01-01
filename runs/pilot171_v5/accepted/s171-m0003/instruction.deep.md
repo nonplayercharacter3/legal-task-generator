@@ -1,0 +1,3 @@
+We act for Faidaisk Ship Supply LLC, the Houston ship chandler and coatings distributor, on its distribution arrangement with Tripel Marine Coatings Americas, Inc. The client needs to understand where it stands under the documents before deciding next steps. Please review all nine documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for the client, and your recommended fix.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

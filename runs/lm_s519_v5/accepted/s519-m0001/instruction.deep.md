@@ -1,0 +1,3 @@
+We represent Stonur Interactive Holdings, Inc., the buyer in its stock purchase from Zudeil Entertainment Group, LLC. Stonur wants a clear picture of where it stands under the deal documents. Please review all eight documents in the folder and prepare a memo to me listing each issue you find. For each issue, give the document and section where it appears, explain why it matters to Stonur, and recommend a fix.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

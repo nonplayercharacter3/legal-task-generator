@@ -1,0 +1,3 @@
+We act for Pririv Pictures Holdings LLC, the buyer, on its asset purchase from Regir Films, Inc. Before we go further, the client needs a clear picture of where it stands. Please review all nine documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for the client, and your recommended fix. Prioritize by significance to the client.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

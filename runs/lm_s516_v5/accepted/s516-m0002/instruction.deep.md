@@ -1,0 +1,3 @@
+We act for Drigax Recovery Technologies, Inc., a lithium-ion battery recycler supplying recovered battery materials, on its distribution arrangement with Preidaisk Battery Materials Distribution, LLC. Please review all eight documents in the folder and prepare a memo to me listing each issue you identify, where it appears (document and section), why it matters for Drigax, and your recommended fix. Flag anything you can't resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

@@ -1,0 +1,3 @@
+We represent Nebiv Brewing Company, LLC, which is buying contract canning services from Podouth Packaging Co., Inc. under a master services agreement. Before the client commits, please review all six documents in the folder and prepare a memo to me that lists each issue you find, where it appears (document and section), why it matters for Nebiv, and your recommended fix. Keep it practical so we can take it straight to the client.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

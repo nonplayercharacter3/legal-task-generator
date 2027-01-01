@@ -1,0 +1,3 @@
+We represent Mimirt Dental Group, P.C., the buyer in its asset purchase from Beigoul Family Dental, P.C. Please review all six documents in the folder and send me a memo identifying every issue that matters for our client before we move forward. For each issue, note where it appears (document and section), why it matters for Mimirt, and your recommended fix. Flag anything you think needs my attention first.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

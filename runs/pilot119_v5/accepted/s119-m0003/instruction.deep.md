@@ -1,0 +1,3 @@
+Our client, Trodil Safetywear Manufacturing, Inc., buys from Gopusk Technical Fabrics, LLC under a supply agreement, and Trodil wants a clear picture of where it stands. Please review all seven documents in the folder and send me a memo. For each issue, say where it appears (document and section), why it matters to Trodil, and what fix you recommend. Flag anything you can't resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

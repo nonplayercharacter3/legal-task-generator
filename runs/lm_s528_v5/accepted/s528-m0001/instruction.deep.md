@@ -1,0 +1,3 @@
+We act for Doumus Live Holdings, LLC, the buyer under its stock purchase agreement with Tisoun Entertainment Group, Inc., and the maker of the Seller Note. Before we advise the client on its position, please review all eight documents in the folder and prepare a memo to me. For each issue, state where it appears (document and section), why it matters for the client, and your recommended fix. Please flag anything you cannot resolve from the documents.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

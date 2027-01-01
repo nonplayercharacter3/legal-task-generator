@@ -1,0 +1,3 @@
+We act for Soudeir Organic Farms, Inc., the buyer and brand owner, on its supply agreement with Pedov Dairy Processing, LLC. Please review all seven documents in the folder and prepare a memo to me identifying each issue you find. For each, note the document and section where it appears, explain why it matters for Soudeir, and recommend a fix. Keep it practical; the client needs a clear picture of where it stands.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

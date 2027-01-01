@@ -1,0 +1,3 @@
+We act for Trurer Water Solutions, LLC, the distributor under its distribution agreement with Foreil Chemical Company. Trurer wants to understand its position under the arrangement. Please review all the documents in the folder and send me a memo that lists each issue you find, where it appears (document and section), why it matters to Trurer, and your recommended fix. Keep it practical and prioritized; flag anything that needs urgent attention.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

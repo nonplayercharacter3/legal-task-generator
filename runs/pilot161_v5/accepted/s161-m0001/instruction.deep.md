@@ -1,0 +1,3 @@
+We represent Preibax Organic Foods Holdings, LLC, the buyer in its stock purchase from Prousosk Dairy Holdings, Inc. Before we go back to the other side, I need to know where the client stands. Please review all nine documents in the folder and send me a memo that lists each issue you find, where it appears (document and section), why it matters for Preibax, and your recommended fix. Keep it practical and prioritize what matters most to the client.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

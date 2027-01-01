@@ -1,0 +1,3 @@
+We act for Lipiv Live Productions, LLC, the customer under a supply agreement with Draibosk Staging Systems, Inc. Lipiv needs to understand its position under the arrangement before it relies on it for upcoming productions. Please review all nine documents in the folder and send me a memo listing each issue you find, where it appears (document and section), why it matters for Lipiv, and your recommended fix.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

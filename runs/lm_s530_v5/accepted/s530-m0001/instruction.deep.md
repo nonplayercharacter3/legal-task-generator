@@ -1,0 +1,3 @@
+We represent Tropen Orthopedics, Inc., which supplies orthopedic implants, in its distribution arrangement with Meimol Surgical Distribution, LLC. Please review all eight documents in the folder and prepare a memo to me identifying each issue you find. For each, note the document and section where it appears, explain why it matters to Tropen, and recommend a fix. Keep it practical; Tropen needs a clear view of its position.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

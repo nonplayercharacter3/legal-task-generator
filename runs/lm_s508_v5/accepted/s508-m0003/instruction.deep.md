@@ -1,0 +1,3 @@
+We represent Peibith Maritime Holdings, LLC, the buyer in its stock purchase from Kagouv Shipping Group, Inc., and Peibith is also the maker of the Seller Note. Please review all nine documents in the folder and send me a memo identifying each issue you find. For each one, give the document and section where it appears, explain why it matters for Peibith, and recommend a fix. I'd like this before we advise the client on next steps.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

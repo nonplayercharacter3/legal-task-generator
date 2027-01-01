@@ -1,0 +1,3 @@
+We represent Mekeis Organic Dairy Cooperative, Inc., the licensee under a software license arrangement with Foguv Systems, LLC. The client needs to understand its position under the deal. Please review all seven documents in the folder and prepare a memo to me listing each issue you identify, where it appears (document and section), why it matters for Mekeis, and your recommended fix. Flag anything you can't resolve from the documents themselves.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

@@ -1,0 +1,3 @@
+We represent Tarin Therapeutics, Inc., the buyer in its stock purchase from Peisath Holdings LLC, and Tarin needs a clear view of its exposure before it commits further. Please review all eight documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Tarin, and your recommended fix. Prioritize the issues by significance to Tarin.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

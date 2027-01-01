@@ -1,0 +1,3 @@
+Veinosk Therapeutics, Inc. is our client and the customer under its master services agreement with Dumes Cold Chain Services, LLC for services supporting Zelvantra. Please review all six documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Veinosk, and your recommended fix. Veinosk needs a clear picture of its position under this arrangement.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

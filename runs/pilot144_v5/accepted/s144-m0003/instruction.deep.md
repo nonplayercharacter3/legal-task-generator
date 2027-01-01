@@ -1,0 +1,3 @@
+Our client, Lepeix Venue Group, Inc., is the customer under its master services agreement with Rigon Event Rentals, LLC, and needs a clear picture of where it stands. Please review all nine documents in the folder and prepare a memo to me that lists each issue you find, where it appears (document and section), why it matters for Lepeix, and your recommended fix. Keep it practical and prioritized for the client.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

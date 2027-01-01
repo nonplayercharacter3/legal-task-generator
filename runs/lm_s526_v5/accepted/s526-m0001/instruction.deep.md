@@ -1,0 +1,3 @@
+We represent Memar Renewables Group, Inc. as buyer in its stock purchase from Truval Capital Partners LLC; Memar is also maker of the Seller Note. Please review all nine documents in the folder and send me a memo listing each issue you find, where it appears (document and section), why it matters for Memar, and your recommended fix. We need this to advise the client on its position before the deal moves forward.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

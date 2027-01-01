@@ -1,0 +1,3 @@
+Kegund Interactive, Inc. is our client and buys physical game media and packaging from Vebaisk Media Manufacturing, LLC under a supply agreement. Kegund needs to understand its position under that arrangement. Please review all seven documents in the folder and send me a memo. For each issue, give the document and section where it appears, explain why it matters to Kegund, and recommend a fix. Keep the memo practical. I want to be able to use it directly with the client.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

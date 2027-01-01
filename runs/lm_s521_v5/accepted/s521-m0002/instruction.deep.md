@@ -1,0 +1,3 @@
+We act for Ridun Interactive, Inc., a video game publisher licensing engine technology from Glaikoux Engine Technologies Ltd. Ridun needs to understand its position under the software license arrangement before going further. Please review all the documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Ridun, and your recommended fix. Keep it practical.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

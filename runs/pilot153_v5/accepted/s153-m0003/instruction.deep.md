@@ -1,0 +1,3 @@
+We represent Gavour Boutique Hotels, LLC, licensee under a software license agreement with Tikos Hospitality Systems, Inc. The client wants to understand its position under the arrangement. Please review all ten documents in the folder and prepare a memo to me listing each issue you identify, where it appears (document and section), why it matters for Gavour, and your recommended fix. Flag anything you can't resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

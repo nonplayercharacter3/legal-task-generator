@@ -1,0 +1,3 @@
+Feiveirt Artisan Bakeries, Inc. is the target in a proposed acquisition, and we need to understand its position under its software license agreement with Valaith Software Systems, Inc. Please review all six documents in the folder and prepare a memo to me that lists each issue you identify, where it appears (document and section), why it matters for Feiveirt, and your recommended fix. Keep it practical; I'll use it to advise the client on the deal.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

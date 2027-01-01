@@ -1,0 +1,3 @@
+We represent Tupos Aerial Systems, Inc., the buyer in a proposed asset purchase from Banos AgriDrone Technologies, LLC. Before we advise Tupos on moving forward, please review all nine documents in the folder and prepare a memo to me. For each issue you identify, state where it appears (document and section), why it matters for Tupos, and your recommended fix. Please keep it practical and prioritized so we can raise the key points with the client promptly.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

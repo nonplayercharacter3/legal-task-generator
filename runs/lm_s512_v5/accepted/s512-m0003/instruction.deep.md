@@ -1,0 +1,3 @@
+We act for Seirous Releasing, LLC, an independent film distributor, as customer under its supply agreement with Besund Cinema Labs, Inc. The client needs a clear view of where it stands under the arrangement. Please review all six documents in the folder and prepare a memo to me listing each issue you identify, where it appears (document and section), why it matters for Seirous, and your recommended fix. Keep it practical and prioritized.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

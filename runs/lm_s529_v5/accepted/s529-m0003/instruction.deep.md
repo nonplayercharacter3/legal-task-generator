@@ -1,0 +1,3 @@
+We act for Teirisk Outdoor Holdings, Inc., the buyer, on its proposed stock purchase from Gaigeil Ventures LLC. Before we go back to the other side, please review all eight documents in the folder and prepare a memo to me. For each issue you identify, state where it appears (document and section), explain why it matters for Teirisk, and recommend a fix. Keep it practical and prioritized so I can use it in our next client call.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

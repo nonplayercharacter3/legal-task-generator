@@ -1,0 +1,3 @@
+Our client, Rares Live Entertainment, LLC, is the customer under a supply agreement with Glebas Staging & Rigging Co. for its 2027 Brandywine Riverfront Summer Series, and needs to understand where it stands before the season. Please review all seven documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Rares, and your recommended fix.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

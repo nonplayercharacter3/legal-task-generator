@@ -1,0 +1,3 @@
+We act for Tanesk Organic Creamery, Inc., which is appointing Ludeix Fresh Distribution LLC as a distributor of its organic dairy products. Please review all seven documents in the folder and send me a memo identifying each issue that matters for Tanesk. For each one, state where it appears (document and section), explain why it matters to the client, and recommend a fix. Keep it practical; I'd like it in time to brief the client.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

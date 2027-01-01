@@ -1,0 +1,3 @@
+We act for Pelind Data Centers, LLC, the customer under a master services agreement with Reigaith Thermal Services, Inc. Pelind needs to understand where it stands under the arrangement. Please review all seven documents in the folder and prepare a memo to me listing each issue you find. For each one, give the document and section where it appears, explain why it matters for Pelind, and recommend a fix. Flag anything you can't resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

@@ -1,0 +1,3 @@
+We represent Mepour Vertical Transport Holdings, LLC, the buyer, in its stock purchase from Pegix Building Systems Corp. Before we go back to the other side, I need to know where the client stands. Please review all eight documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Mepour, and your recommended fix. Keep it practical so I can use it in negotiations.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

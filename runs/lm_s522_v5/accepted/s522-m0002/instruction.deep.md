@@ -1,0 +1,3 @@
+We act for Bodux Imaging Systems, Inc., an MRI scanner manufacturer licensing software from Zarun Software Ltd. Bodux needs a clear picture of where it stands under the license arrangement. Please review all nine documents in the folder and send me a memo that lists each issue you find, where it appears (document and section), why it matters for Bodux, and your recommended fix. Keep it practical; the client will act on it.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

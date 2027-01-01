@@ -1,0 +1,3 @@
+Our client Preipoun AgroAero, LLC, a New York drone survey and spray-application operator, is licensing software from Vaveir Systems, Inc. and needs to understand its position before relying on the deal. Please review all eight documents in the folder and prepare a memo to me listing each issue you find: where it appears (document and section), why it matters for Preipoun, and your recommended fix. Flag anything you can't resolve from the documents themselves.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

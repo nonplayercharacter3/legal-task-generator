@@ -1,0 +1,3 @@
+We represent Soraix Composites Corp., the buyer in its stock purchase from Paineiv Industrial Holdings, LLC. Before we advise Soraix on next steps, please review all nine documents in the folder and prepare a memo to me. For each issue you identify, state where it appears (document and section), explain why it matters for Soraix, and recommend a fix. Please flag anything you think needs my immediate attention.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

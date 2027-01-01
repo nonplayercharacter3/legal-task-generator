@@ -1,0 +1,3 @@
+Kimoul Dental Partners, LLC, our dental support organization client, licenses and uses the Chairside platform from Mibeir Practice Systems, Inc. under a master services agreement. Please review all ten documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters to Kimoul, and your recommended fix. Keep it practical; the client needs to understand its position under the arrangement.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

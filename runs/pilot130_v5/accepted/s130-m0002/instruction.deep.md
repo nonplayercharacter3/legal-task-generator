@@ -1,0 +1,3 @@
+We act for Peitos Trailworks, Inc., the outdoor apparel brand, as supplier on its distribution arrangement with Kiraith Outfitters Distribution LLC. Please review all six documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Peitos, and your recommended fix. Flag anything needing my input before we go back to the counterparty.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

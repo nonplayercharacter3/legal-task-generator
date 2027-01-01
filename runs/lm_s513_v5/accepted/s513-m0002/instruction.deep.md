@@ -1,0 +1,3 @@
+Our client, Draigair Thermal Services, LLC, is the licensee under a software license arrangement with Glorond Controls, Inc. and wants to understand where it stands under the deal. Please review all nine documents in the folder and prepare a memo to me listing each issue you find. For each one, say where it appears (document and section), why it matters for Draigair, and what fix you recommend. Keep it concise.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

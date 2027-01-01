@@ -1,0 +1,3 @@
+We represent Glapov Orthopaedic Holdings, Inc. as buyer in its stock purchase from Gaiseis MedTech Holdings, LLC. Please review all seven documents in the folder and send me a memo listing each issue you find, where it appears (document and section), why it matters for Glapov, and your recommended fix. Treat the set as a whole and flag anything that could hurt our client's position before signing or closing. Please prioritize the most significant points first.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

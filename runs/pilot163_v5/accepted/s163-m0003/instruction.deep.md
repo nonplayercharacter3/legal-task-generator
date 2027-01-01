@@ -1,0 +1,3 @@
+We act for Dropail Auto Auctions, Inc. on its supply agreement with Stepoth Fleet Leasing, LLC, and the client wants to understand its position under the arrangement. Please review all nine documents in the folder and prepare a memo to me. For each issue, give the document and section where it appears, explain why it matters to Dropail, and recommend a fix. Keep it practical; the client will act on it.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

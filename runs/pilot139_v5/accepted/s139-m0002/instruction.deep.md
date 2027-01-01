@@ -1,0 +1,3 @@
+We represent Draibosk Facade Group, Inc., the buyer in its stock purchase from Tekairt Industries LLC, and the maker of the seller note. Please review all nine documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Draibosk, and your recommended fix. We need a clear picture of our client's position before we move forward.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

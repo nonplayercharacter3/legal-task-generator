@@ -1,0 +1,3 @@
+We act for Kegir Hearthworks Bakery, Inc., which supplies and manufactures bakery products, on its distribution agreement with Sunel Foodservice Distribution, LLC. Please review all ten documents in the folder and prepare a memo to me. For each issue, state where it appears by document and section, explain why it matters for Kegir, and recommend a fix. The client wants a clear picture of its position under the arrangement, so be thorough and keep each point concise.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

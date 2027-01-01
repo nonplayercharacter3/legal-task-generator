@@ -1,0 +1,3 @@
+We represent Stoumith Brewing Co., LLC, the buyer in its asset acquisition from Leidail Craft Ales, Inc., and the client wants to know where it stands under the deal documents. Please review all eight documents in the folder and prepare a memo to me. For each issue, list where it appears (document and section), explain why it matters for Stoumith, and recommend a fix. Keep the memo practical so I can take it straight to the client.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

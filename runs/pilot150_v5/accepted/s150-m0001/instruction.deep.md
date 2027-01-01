@@ -1,0 +1,3 @@
+We act for Bratoul Aquachem, Inc., a water treatment chemicals manufacturer, as licensee under a software license agreement with Nalous Process Systems, LLC. The client wants to understand its position under the arrangement. Please review all ten documents in the folder and send me a memo listing each issue you identify, where it appears (document and section), why it matters for Bratoul, and your recommended fix.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

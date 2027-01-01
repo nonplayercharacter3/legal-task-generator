@@ -1,0 +1,3 @@
+We act for Treipurt Auto Remarketing, Inc., which operates wholesale used-car auctions, on its distribution arrangement with Teital Lanetech, LLC. Please review all seven documents in the folder and prepare a memo to me that lists each issue you identify, where it appears (document and section), why it matters for Treipurt, and your recommended fix. Treipurt needs a clear picture of where it stands before deciding next steps.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

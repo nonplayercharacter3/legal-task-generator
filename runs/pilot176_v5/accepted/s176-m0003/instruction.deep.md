@@ -1,0 +1,3 @@
+We represent Gurol Solar Installations, LLC, a distributor and installer, in its distribution relationship with Preilan Photovoltaics Corp. The client wants to understand its position under the arrangement. Please review all seven documents in the folder and prepare a memo to me that lists each issue you find, where it appears (document and section), why it matters for Gurol, and your recommended fix. Keep it practical and prioritized so I can walk the client through it.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

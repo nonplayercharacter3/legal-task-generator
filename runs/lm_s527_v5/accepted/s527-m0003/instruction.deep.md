@@ -1,0 +1,3 @@
+We act for Breloun Outdoor Holdings, Inc., the buyer in its stock purchase from Praver Family Holdings, LLC. Before we go further, the client wants to understand its exposure under the deal documents. Please review all seven documents in the folder and send me a memo that lists each issue, says where it appears (document and section), explains why it matters for Breloun, and recommends a fix. Flag anything you think is urgent at the top.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

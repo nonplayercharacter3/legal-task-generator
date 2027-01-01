@@ -1,0 +1,3 @@
+We represent Glimav Student Transportation, LLC as buyer in its asset purchase from Fadun Bus Lines, Inc. Before we go back to the other side, the client needs to know where the deal documents leave it exposed. Please review all seven documents in the folder and prepare a memo to me that lists each issue you find, where it appears (document and section), why it matters for Glimav, and your recommended fix. Keep it practical; flag anything you're unsure about.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

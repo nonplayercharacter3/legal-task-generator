@@ -1,0 +1,3 @@
+We act for Faimur Event Holdings, LLC, the buyer in its stock purchase from Feiduv Rentals Group, Inc., which also takes services under a related transition services agreement. Please review all seven documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Faimur, and your recommended fix. Flag anything needing my attention before we respond.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

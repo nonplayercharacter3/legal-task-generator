@@ -1,0 +1,3 @@
+We act for Stisoux Water Chemistries, Inc., the buyer in its asset purchase from Radeil Coagulants LLC. Please review all seven documents in the folder before we advise the client on its position. Send me a memo listing each issue you find, where it appears (document and section), why it matters for Stisoux, and your recommended fix. Flag anything you think needs my attention before we go back to the other side.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

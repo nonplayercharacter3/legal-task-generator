@@ -1,0 +1,3 @@
+We act for Seibourt Battery Recovery, Inc., licensee under its software license agreement with Vapous Systems, LLC, which supports operations at its Sparks, Nevada black mass refining facility. Please review all nine documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Seibourt, and your recommended fix. Flag anything you can't resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

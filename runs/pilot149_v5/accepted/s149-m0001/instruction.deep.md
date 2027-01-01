@@ -1,0 +1,3 @@
+We act for Tusal Maritime Holdings, Inc., the buyer in its stock purchase from Kaibeix Shipping Group Ltd. Tusal will also receive transition services after closing. Before we advise Tusal on next steps, please review all nine documents in the folder. Send me a memo that lists each issue you find, where it appears (document and section), why it matters for Tusal, and a recommended fix. Flag anything you think needs my attention first.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

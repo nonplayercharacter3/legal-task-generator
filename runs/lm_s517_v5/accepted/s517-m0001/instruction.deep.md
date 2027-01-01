@@ -1,0 +1,3 @@
+We act for Geikirt Orthopedic Holdings, Inc., the buyer, in its proposed stock purchase from Metind Surgical Group, LLC. Before we go back to the other side, please review all eight documents in the folder and prepare a memo to me. For each issue, give where it appears (document and section), why it matters for Geikirt, and a recommended fix. Prioritize the items that most affect the client's position.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

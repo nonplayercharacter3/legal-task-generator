@@ -1,0 +1,3 @@
+We represent Terask Seed Genetics, Inc., a seed breeding company running corn, soybean, wheat and canola programs, as licensee in a software license with Mukourt Genomics Software, LLC. Please review all seven documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Terask, and your recommended fix. Flag anything you can't resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

@@ -1,0 +1,3 @@
+We act for Tanur Aerial Systems, Inc., the buyer in its asset purchase from Breidour Robotics, Inc. Before we sign off, please review all nine documents in the folder and prepare a memo to me. For each issue, list where it appears (document and section), explain why it matters for Tanur, and recommend a fix. Cover everything relevant to Tanur's position across the transaction documents, not just the purchase agreement itself.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

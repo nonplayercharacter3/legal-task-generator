@@ -1,0 +1,3 @@
+We act for Ligus Pet Nutrition, Inc., which buys freeze-dried protein inclusions from Mapaith Ingredients LLC under a supply agreement. The client wants to understand its position under the arrangement. Please review all seven documents in the folder and prepare a memo to me listing each issue you identify, where it appears (document and section), why it matters for Ligus, and your recommended fix.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

@@ -1,0 +1,3 @@
+We act for Mebos Student Transportation, Inc., the school bus operator and customer under its master services agreement with Brolur Fleet Systems LLC. Mebos wants a clear picture of where it stands under the arrangement. Please review all eight documents in the folder and prepare a memo to me that lists each issue you find, where it appears (document and section), why it matters for Mebos, and your recommended fix. Keep it practical; flag anything you can't resolve from the documents.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

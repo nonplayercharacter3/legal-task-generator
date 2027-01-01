@@ -1,0 +1,3 @@
+We act for Likour Dental Partners, LLC, the customer under its master services agreement with Badoun Clinical Reprocessing, Inc. The client wants to understand where it stands under the arrangement. Please review all ten documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Likour, and your recommended fix. Flag anything you cannot resolve from the documents.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

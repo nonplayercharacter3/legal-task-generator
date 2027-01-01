@@ -1,0 +1,3 @@
+We represent Zovath Veterinary Diagnostics, Inc., which runs a veterinary reference laboratory and is the licensee under a software license agreement with Kogein Systems, LLC. Zovath needs a clear view of where it stands under this arrangement. Please review all seven documents in the folder and send me a memo listing each issue you find, where it appears (document and section), why it matters to Zovath, and your recommended fix.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

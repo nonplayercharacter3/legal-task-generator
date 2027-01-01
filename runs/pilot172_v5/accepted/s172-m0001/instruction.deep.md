@@ -1,0 +1,3 @@
+We represent Zousein Orthopaedics Holdings, Inc., the buyer in its asset purchase from Zaisisk Medical Technologies, LLC. Before we advise the client on its position, please review all nine documents in the folder. Prepare a memo to me that lists each issue you identify, where it appears (document and section), why it matters for Zousein, and your recommended fix. Please flag anything you could not resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

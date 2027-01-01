@@ -1,0 +1,3 @@
+Danar Hospitality Group, LLC, which owns and operates boutique hotels, is the licensee under a software license arrangement with Stelox Systems, Inc. Please review all of the documents in the folder and prepare a memo to me. For each issue, state where it appears (document and section), explain why it matters for Danar, and recommend a fix. Keep the memo practical so we can raise these points with the client.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

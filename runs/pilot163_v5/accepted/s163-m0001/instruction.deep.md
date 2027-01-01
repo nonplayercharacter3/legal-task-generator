@@ -1,0 +1,3 @@
+Teses Solar Installations, LLC, our client, is the customer under its supply agreement with Lidos Photovoltaic Supply Corp. and wants to understand where it stands. Please review all eight documents in the folder and write me a memo. List each issue you find, say where it appears (document and section), explain why it matters to Teses, and recommend a fix. Flag anything you can't resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

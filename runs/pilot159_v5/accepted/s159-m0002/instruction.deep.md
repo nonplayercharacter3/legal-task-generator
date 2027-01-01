@@ -1,0 +1,3 @@
+We represent Trulail Linen Systems, LLC, the distributor under its distribution agreement with Presaiv Chemical Works, Inc. Trulail wants to understand where it stands under the arrangement. Please review all seven documents in the folder and prepare a memo to me. For each issue, state where it appears (document and section), why it matters for Trulail, and your recommended fix. Flag anything you could not resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

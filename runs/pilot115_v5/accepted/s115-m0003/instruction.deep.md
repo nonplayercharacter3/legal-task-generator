@@ -1,0 +1,3 @@
+We represent Luraisk AgriGenomics, Inc., the buyer in its stock purchase from Glegal Seed Holdings, LLC, and the maker of the Seller Note. Please review all ten documents in the folder and send me a memo identifying each issue you find. For each, note the document and section where it appears, why it matters to Luraisk, and your recommended fix. Luraisk needs this to understand its exposure before the deal moves forward.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

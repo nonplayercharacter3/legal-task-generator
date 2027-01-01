@@ -1,0 +1,3 @@
+Our client, Glaril Hospitality Group, LLC, owns and operates hotels in the New York area and is the customer under a master services agreement with Dagail Textile Care, Inc. Glaril wants to understand where it stands under this arrangement. Please review all six documents in the folder and send me a memo that lists each issue you find, identifies where it appears (document and section), explains why it matters for Glaril, and recommends a fix.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

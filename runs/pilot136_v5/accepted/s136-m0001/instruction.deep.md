@@ -1,0 +1,3 @@
+Peidath Pictures LLC, an independent film distributor, is the customer under a master services agreement with Noraiv Media Services, Inc. We need a clear picture of where the client stands before it relies on this relationship. Please review all the documents in the folder and prepare a memo to me. For each issue, state where it appears (document and section), explain why it matters to Peidath, and recommend a fix. Keep it practical, and flag anything that needs urgent attention.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

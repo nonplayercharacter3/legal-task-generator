@@ -1,0 +1,3 @@
+We act for Suneis Auto Exchange Holdings, LLC, the buyer in its proposed asset purchase from Zenein Vehicle Auctions, Inc. Please review all six documents in the folder and prepare a memo to me that lists each issue you find, identifies where it appears (document and section), explains why it matters for our client, and recommends a fix. Keep the memo focused on what the client needs to know before we move forward. Let me know if anything in the folder is unclear.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

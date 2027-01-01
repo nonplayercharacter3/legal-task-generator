@@ -1,0 +1,3 @@
+We represent Drevouv Outfitters Distribution, LLC, the distributor under its distribution agreement with Tugeth Alpine Gear, Inc. The client wants to understand where it stands before it decides on next steps. Please review all nine documents in the folder and send me a memo. For each issue, state where it appears by document and section, why it matters to Drevouv, and your recommended fix. Flag anything you could not resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

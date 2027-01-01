@@ -1,0 +1,3 @@
+Our client, Gilon Data Halls, LLC, is the customer under a master services agreement with Broumiv Thermal Services, Inc., and needs a clear picture of where it stands under that arrangement. Please review all six documents in the folder and prepare a memo to me that lists each issue you find, where it appears (document and section), why it matters for Gilon, and a recommended fix. Keep it practical and prioritized.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

@@ -1,0 +1,3 @@
+We represent Zumaisk Venue Holdings, Inc. as buyer in its proposed stock purchase from Lenil Event Group, LLC. Before we go back to the other side, I need to understand where the client stands. Please review all nine documents in the folder and send me a memo listing each issue you find, where it appears (document and section), why it matters for Zumaisk, and your recommended fix. Prioritize the items that matter most to the client.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

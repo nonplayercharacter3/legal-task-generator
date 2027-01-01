@@ -1,0 +1,3 @@
+We act for Keipun Cold Chain Solutions, Inc., the customer under its supply agreement with Vumath Thermal Packaging, LLC. Keipun wants a clear view of where it stands under the arrangement. Please review all ten documents in the folder and prepare a memo to me that lists each issue you find, where it appears (document and section), why it matters for Keipun, and a recommended fix. Flag anything you cannot resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

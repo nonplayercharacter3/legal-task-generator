@@ -1,0 +1,3 @@
+We act for Geigor Pet Nutrition, Inc., which owns its pet food brands and formulas and is the customer under a master services agreement with Droulan Co-Pack Services, LLC. Geigor needs a clear picture of where it stands under this arrangement. Please review all ten documents in the folder and send me a memo listing each issue you find, where it appears (document and section), why it matters for Geigor, and your recommended fix.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

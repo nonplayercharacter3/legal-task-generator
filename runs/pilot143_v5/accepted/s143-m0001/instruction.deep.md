@@ -1,0 +1,3 @@
+We represent Movath Event Rentals, LLC as buyer in its asset purchase from Drosaix Party & Tent Supply, Inc. Before we go further, I need to understand where the client stands. Please review all ten documents in the folder and prepare a memo to me that lists each issue you find, where it appears (document and section), why it matters for Movath, and your recommended fix. Keep it practical and prioritized. Flag anything you can't resolve from the documents themselves.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

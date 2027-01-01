@@ -1,0 +1,3 @@
+Seidux Interactive Publishing, Inc. is the customer under its master services agreement with Taboth Game Services LLC, and needs a review of where it stands under that arrangement. Please review all six documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Seidux, and your recommended fix. Keep it practical and prioritized.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

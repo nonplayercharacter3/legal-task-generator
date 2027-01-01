@@ -1,0 +1,3 @@
+We act for Prourour Therapeutics, Inc., the customer and product NDA holder, on its supply agreement with Tramousk Pharma Manufacturing LLC. Please review all seven documents in the folder and send me a memo that lists each issue you find, where it appears (document and section), why it matters for Prourour, and your recommended fix. Prioritize the points that matter most commercially and from a regulatory standpoint.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

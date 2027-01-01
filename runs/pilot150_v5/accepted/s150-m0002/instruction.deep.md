@@ -1,0 +1,3 @@
+Our client, Zibel Inflight Provisions, LLC, a regional airline caterer running flight kitchens, is the licensee under a software license with Puseirt Galley Systems, Inc. Please review all seven documents in the folder and send me a memo listing each issue you find. For each, give the document and section where it appears, explain why it matters to Zibel, and recommend a fix. We need a clear view of Zibel's position under the arrangement.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

@@ -1,0 +1,3 @@
+We represent Leirouv Orthopedics Holdings, Inc., the buyer under a stock purchase agreement with Gleisuth Medical Partners, LLC. Before we finalize our position, please review all eight documents in the folder and prepare a memo to me. For each issue, state where it appears (document and section), why it matters for Leirouv, and your recommended fix. Keep it practical; I'll use it to frame our comments.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

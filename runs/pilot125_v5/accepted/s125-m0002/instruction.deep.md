@@ -1,0 +1,3 @@
+We act for Febeix Medical Imaging, Inc., the CT and MRI scanner manufacturer, as licensee and customer under its software license agreement with Lousisk Analytics Corp. Febeix needs to understand where it stands under the deal. Please review all ten documents in the folder and send me a memo listing each issue you find, where it appears (document and section), why it matters for Febeix, and your recommended fix.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

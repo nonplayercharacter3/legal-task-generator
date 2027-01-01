@@ -1,0 +1,3 @@
+We act for Nogon Orthopedics, Inc., which licenses surgical planning software from Peipart Surgical Systems, LLC. The client wants a clear view of where it stands under the license. Please review all eight documents in the folder and prepare a memo to me listing each issue you identify, where it appears (document and section), why it matters for Nogon, and your recommended fix. Keep it practical; the client will act on it.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

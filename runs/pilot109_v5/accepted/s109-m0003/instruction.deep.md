@@ -1,0 +1,3 @@
+Peiten Brewing Holdings, LLC is buying assets from Fakisk Brewing Company, and we need to know where the deal documents leave Peiten exposed before signing. Please review all nine documents in the folder and send me a memo. For each issue, give the document and section where it appears, explain why it matters to Peiten, and recommend a fix. Flag anything you think needs to go back to the client before we respond to the other side.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

@@ -1,0 +1,3 @@
+We represent Dupul Dental Partners, LLC, the buyer in its stock purchase from Rasesk Dental Holdings, Inc. Dupul is also maker of the seller note and service recipient under the transition services agreement. Please review all ten documents in the folder and prepare a memo to me listing each issue you find, where it appears (document and section), why it matters for Dupul, and your recommended fix.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

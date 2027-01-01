@@ -1,0 +1,3 @@
+We act for Glovousk Cold Chain Holdings, LLC as buyer in its stock purchase from Mudeis Logistics Group, Inc.; Glovousk will also receive services under a transition services arrangement. Please review all eight documents in the folder and send me a memo listing each issue you find, where it appears (document and section), why it matters for Glovousk, and your recommended fix. Flag anything needing urgent attention.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

@@ -1,0 +1,3 @@
+We represent Tomart Remarketing Group, Inc., the buyer of the auction business assets of Brousaiv Auto Auction, LLC under an asset purchase agreement. Before we go further, please review all seven documents in the folder and send me a memo. For each issue, say where it appears (document and section), why it matters for Tomart, and what fix you recommend. Keep it practical; I'll use it to set our position with the other side.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

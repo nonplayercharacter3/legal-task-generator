@@ -1,0 +1,3 @@
+We act for Meikein Pet Nutrition Holdings, Inc., the buyer in its asset purchase from Neiner Petfoods, Inc. Before we finalize, the client needs a clear picture of where the deal documents leave it exposed. Please review all nine documents in the folder and send me a memo that lists each issue, where it appears (document and section), why it matters for Meikein, and your recommended fix. Flag anything that needs the client's input.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

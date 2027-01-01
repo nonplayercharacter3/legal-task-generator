@@ -1,0 +1,3 @@
+Gagor Hospitality Group, LLC is the customer under its master services agreement with Troutaith Commercial Laundry, Inc., and we need a clear picture of where the client stands under that arrangement. Please review all ten documents in the folder and prepare a memo to me that lists each issue you identify, where it appears (document and section), why it matters for Gagor, and your recommended fix. Flag anything you can't resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

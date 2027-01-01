@@ -1,0 +1,3 @@
+We represent Nepis Event Holdings, LLC as buyer in its stock purchase from Stamairt Hospitality Group, Inc. Before we go further, I need a clear picture of where the client stands. Please review all seven documents in the folder and send me a memo listing each issue you find, where it appears (document and section), why it matters for Nepis, and your recommended fix. Prioritize what most affects the client's position.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

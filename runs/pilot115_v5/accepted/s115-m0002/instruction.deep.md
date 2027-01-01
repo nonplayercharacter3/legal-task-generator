@@ -1,0 +1,3 @@
+We represent Duneix Air Provisions Holdings, Inc., the buyer in its stock purchase from Rainin Hospitality Group, LLC and the maker of the seller note. Please review all six documents in the folder and send me a memo that lists each issue you find. For each one, give the document and section where it appears, explain why it matters to Duneix, and recommend a fix. Flag anything you think needs attention before we go back to Rainin.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

@@ -1,0 +1,3 @@
+We represent Gloukir Releasing LLC as buyer in its asset purchase from Seitesk Films, Inc. Before we go further, I need a clear picture of where the client stands. Please review all eight documents in the folder and send me a memo that lists each issue you find, where it appears (document and section), why it matters for Gloukir, and your recommended fix. Keep it practical and prioritized so I can raise points with the client promptly.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

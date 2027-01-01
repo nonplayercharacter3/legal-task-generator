@@ -1,0 +1,3 @@
+We represent Teiteir Recovery Holdings, LLC, the buyer in its asset acquisition from Sounaix Battery Reclamation, Inc. Before we advise the client on its position, please review all seven documents in the folder and prepare a memo to me. For each issue you identify, state where it appears (document and section), explain why it matters for Teiteir, and recommend a fix. Please flag anything that needs the client's input.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

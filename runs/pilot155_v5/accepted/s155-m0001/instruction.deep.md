@@ -1,0 +1,3 @@
+We represent Roupan Veterinary Supply, LLC, the distributor, in its distribution arrangement with Troubil Diagnostics, Inc. Please review all ten documents in the folder and prepare a memo to me. For each issue you find, state where it appears (document and section), explain why it matters to Roupan, and recommend a fix. Flag anything you cannot resolve from the documents alone. I'd like the memo by end of week.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

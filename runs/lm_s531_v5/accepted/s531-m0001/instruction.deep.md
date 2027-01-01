@@ -1,0 +1,3 @@
+We act for Tremus Thermal Systems, Inc., which supplies and manufactures coolant distribution units, on its distribution agreement with Stopir Infrastructure Partners LLC. Please review all seven documents in the folder and prepare a memo to me that lists each issue you identify, where it appears (document and section), why it matters for Tremus, and your recommended fix. Flag anything that needs my attention before we respond to Stopir.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

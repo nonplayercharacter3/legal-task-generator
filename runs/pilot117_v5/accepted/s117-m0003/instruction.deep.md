@@ -1,0 +1,3 @@
+We represent Brevairt Pictures, LLC, the buyer in its acquisition of a film library, distribution business and related assets from Salouv Films, Inc. Please review all seven documents in the folder and prepare a memo to me identifying each issue you find. For each, note where it appears (document and section), why it matters for Brevairt, and your recommended fix. We need this to understand our position before closing.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

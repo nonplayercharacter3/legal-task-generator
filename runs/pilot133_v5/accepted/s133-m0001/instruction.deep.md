@@ -1,0 +1,3 @@
+We represent Voukix Glazing Distribution, LLC, the distributor under its distribution agreement with Geipoux Glassworks, Inc. The client wants to understand its position under the arrangement. Please review all eight documents in the folder and prepare a memo to me that lists each issue you identify, where it appears (document and section), why it matters for Voukix, and a recommended fix. Keep it practical and prioritized so I can walk the client through it.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

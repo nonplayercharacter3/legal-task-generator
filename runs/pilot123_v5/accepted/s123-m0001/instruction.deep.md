@@ -1,0 +1,3 @@
+We represent Zouloun Therapeutics, LLC, the buyer in its asset purchase from Rairous Laboratories, Inc. Before we advise the client on its position, please review all six documents in the folder and prepare a memo to me. For each issue, state where it appears (document and section), why it matters for Zouloun, and your recommended fix. Keep it practical and prioritized so I can take it straight to the client.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

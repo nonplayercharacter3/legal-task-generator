@@ -1,0 +1,3 @@
+We act for Rogaind Outfitters, Inc., the customer under its supply agreement with Tevaix Technical Textiles, LLC. Rogaind needs a clear view of its position under the arrangement. Please review all ten documents in the folder and prepare a memo to me that lists each issue you find, where it appears (document and section), why it matters for Rogaind, and your recommended fix. Flag anything you cannot resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

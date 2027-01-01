@@ -1,0 +1,3 @@
+Trouvaix Auto Exchange, LLC, which runs wholesale used-vehicle auctions, is the customer under a master services agreement with Stamind Vehicle Services, Inc. and needs to understand where it stands. Please review all ten documents in the folder and prepare a memo to me that lists each issue you identify, where it appears (document and section), why it matters for Trouvaix, and your recommended fix.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

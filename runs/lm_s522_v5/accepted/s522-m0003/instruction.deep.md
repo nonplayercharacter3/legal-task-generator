@@ -1,0 +1,3 @@
+We act for Stutov AgriAerial, Inc., a precision-agriculture drone operator and integrator, on its supply agreement with Primix Sensing Technologies, LLC. Before the client relies on the arrangement, please review all eight documents in the folder and prepare a memo to me. For each issue, state where it appears (document and section), why it matters for Stutov, and your recommended fix. Flag anything you cannot resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

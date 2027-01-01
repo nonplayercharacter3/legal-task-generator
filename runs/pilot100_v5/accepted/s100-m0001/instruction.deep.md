@@ -1,0 +1,3 @@
+We represent Gibeil Renewables Holdings, LLC, the buyer under its stock purchase agreement with Stikin Energy Partners, Inc., and the maker of the Seller Note. Please review all nine documents in the folder and prepare a memo to me. For each issue, give the document and section where it appears, explain why it matters for Gibeil, and recommend a fix. The client needs to understand its position under the deal documents, so be precise on references.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

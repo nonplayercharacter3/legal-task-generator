@@ -1,0 +1,3 @@
+We represent Stinal Trail Supply, LLC, the distributor under its distribution agreement with Toulus Mountainworks, Inc. The client wants to understand where it stands under the arrangement. Please review all seven documents in the folder and prepare a memo to me that lists each issue you identify, where it appears (document and section), why it matters for Stinal Trail, and your recommended fix. Please flag anything you can't resolve from the documents alone.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.

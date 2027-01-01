@@ -1,0 +1,3 @@
+Fisund Imaging Partners, Inc., which runs outpatient imaging centers, is the customer under a master services agreement with Lopair Biomedical Services, LLC, and wants to understand where it stands under that arrangement. Please review all seven documents in the folder and send me a memo listing each issue you find, where it appears (document and section), why it matters for Fisund, and your recommended fix. Flag anything you can't resolve from the documents themselves.
+
+Be complete. For each point give the provision (document and section), the figures and dates it turns on with any calculation worked out, what it means for the client, and the change you recommend.
