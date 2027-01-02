@@ -26,6 +26,14 @@ the target of 30; answers median 8,608 words). 220 of the 229 pass every check; 
 over the bar of 150, and the level 1 audit passed (iterations 152 and 153). Left out:
 - 9 written tasks where the check cannot tell that the flawed answer misses its omitted issue (s172-m0002 and the 8 listed in LOG.md, iteration 154). Their answers are fine.
 - 7 tasks Opus declined or its safeguards stopped: s509-m0003, s134-m0002, s103-m0003, s520-m0003, s141-m0001, s149-m0003, s164-m0003. Do not resend or rephrase them.
+**Issue #136 (outside reviewer t2ance, 2027-01-02), read by Sirui She's session. Do not answer it yourself; a reply is drafted for her to post.** Rules from it:
+- **Arm C is read against a base run on the same pod, on the frozen 30 as well as the fresh 40** (arm A's base `s1` ran on NRP). Report the share of runs that left a
+  deliverable separately from the item rate on tasks where both sides left one. The comparison with arm A also on the tasks both arms trained on only in words, not as a number (arm C has 15 fewer train tasks).
+- Checked here: 964 of 4,028 kept details (23.9%) begin "The response recommends/proposes/advises" and repeat the parent criterion's "recommends a fix"; 261 are fact-sourced.
+  Arm C trains on the data as it is. Before any later arm or wider use: drop those duplicates (no model calls: `scripts/drop_criteria.py` style), vary the fixed DEPTH sentence and the
+  answer's four fixed sections, and check case names and `[date]` or `D<n>` strings in the deep answers (6 deep answers cite "GRT, Inc. v. ..."; 27 cite 10 Del. C. 8106). These go to the lawyer read too.
+- If arm C is flat on LAB, do not lengthen memos further: M11 starts with training rows as tool-step sessions with thinking as in evaluation, and a second work type (redline). Needs Sirui She's word for rounds of 3.
+
 **Next steps, in order:**
 1. **Arm C trains (M10):** see Running jobs. Read `runs/m6/arm_c_watch.log`: GPU use must be over 40%, and the `data` lines must say 189 train, 30 dev, nothing dropped.
    If it is still Pending, leave it in the queue: do not submit a second one.
